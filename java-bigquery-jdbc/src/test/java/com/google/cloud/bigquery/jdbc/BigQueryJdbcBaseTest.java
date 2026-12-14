@@ -20,6 +20,7 @@ import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryOptions;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
+import com.google.gson.JsonObject;
 import java.lang.reflect.Method;
 import java.sql.Connection;
 import java.sql.DriverManager;
@@ -100,5 +101,19 @@ public class BigQueryJdbcBaseTest {
 
   protected static URIBuilder getUriOAuthExternal() {
     return getBaseUri().append("OAuthType", 4).append("OAuthPvtKey", fake_pkcs8_key);
+  }
+
+  static JsonObject buildServiceAccountJson(String email, String projectId, String universeDomain) {
+    JsonObject json = new JsonObject();
+    json.addProperty("type", "service_account");
+    json.addProperty("project_id", projectId);
+    json.addProperty("private_key_id", "key-id-" + email);
+    json.addProperty("private_key", fake_pkcs8_key);
+    json.addProperty("client_email", email);
+    json.addProperty("client_id", "123456");
+    if (universeDomain != null) {
+      json.addProperty("universe_domain", universeDomain);
+    }
+    return json;
   }
 }

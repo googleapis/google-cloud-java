@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NetAppClient netAppClient = NetAppClient.create()) {
  *   StoragePoolName name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]");
  *   StoragePool response = netAppClient.getStoragePool(name);
@@ -102,7 +102,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createStoragePoolAsync(CreateStoragePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createStoragePoolAsync(LocationName parent, StoragePool storagePool, String storagePoolId)
  *           <li><p> createStoragePoolAsync(String parent, StoragePool storagePool, String storagePoolId)
@@ -141,7 +141,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateStoragePoolAsync(UpdateStoragePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateStoragePoolAsync(StoragePool storagePool, FieldMask updateMask)
  *      </ul>
@@ -160,7 +160,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteStoragePoolAsync(DeleteStoragePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteStoragePoolAsync(StoragePoolName name)
  *           <li><p> deleteStoragePoolAsync(String name)
@@ -249,7 +249,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createVolumeAsync(CreateVolumeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createVolumeAsync(LocationName parent, Volume volume, String volumeId)
  *           <li><p> createVolumeAsync(String parent, Volume volume, String volumeId)
@@ -269,7 +269,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateVolumeAsync(UpdateVolumeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateVolumeAsync(Volume volume, FieldMask updateMask)
  *      </ul>
@@ -288,7 +288,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteVolumeAsync(DeleteVolumeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteVolumeAsync(VolumeName name)
  *           <li><p> deleteVolumeAsync(String name)
@@ -323,7 +323,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startSplitAsync(StartSplitRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startSplitAsync(VolumeName name)
  *           <li><p> startSplitAsync(String name)
@@ -416,7 +416,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSnapshotAsync(CreateSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSnapshotAsync(VolumeName parent, Snapshot snapshot, String snapshotId)
  *           <li><p> createSnapshotAsync(String parent, Snapshot snapshot, String snapshotId)
@@ -436,7 +436,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSnapshotAsync(DeleteSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSnapshotAsync(SnapshotName name)
  *           <li><p> deleteSnapshotAsync(String name)
@@ -456,7 +456,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSnapshotAsync(UpdateSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSnapshotAsync(Snapshot snapshot, FieldMask updateMask)
  *      </ul>
@@ -514,7 +514,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createActiveDirectoryAsync(CreateActiveDirectoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createActiveDirectoryAsync(LocationName parent, ActiveDirectory activeDirectory, String activeDirectoryId)
  *           <li><p> createActiveDirectoryAsync(String parent, ActiveDirectory activeDirectory, String activeDirectoryId)
@@ -534,7 +534,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateActiveDirectoryAsync(UpdateActiveDirectoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateActiveDirectoryAsync(ActiveDirectory activeDirectory, FieldMask updateMask)
  *      </ul>
@@ -553,7 +553,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteActiveDirectoryAsync(DeleteActiveDirectoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteActiveDirectoryAsync(ActiveDirectoryName name)
  *           <li><p> deleteActiveDirectoryAsync(String name)
@@ -593,7 +593,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createKmsConfigAsync(CreateKmsConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createKmsConfigAsync(LocationName parent, KmsConfig kmsConfig, String kmsConfigId)
  *           <li><p> createKmsConfigAsync(String parent, KmsConfig kmsConfig, String kmsConfigId)
@@ -632,7 +632,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateKmsConfigAsync(UpdateKmsConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateKmsConfigAsync(KmsConfig kmsConfig, FieldMask updateMask)
  *      </ul>
@@ -680,7 +680,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteKmsConfigAsync(DeleteKmsConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteKmsConfigAsync(KmsConfigName name)
  *           <li><p> deleteKmsConfigAsync(String name)
@@ -739,7 +739,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createReplicationAsync(CreateReplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createReplicationAsync(VolumeName parent, Replication replication, String replicationId)
  *           <li><p> createReplicationAsync(String parent, Replication replication, String replicationId)
@@ -759,7 +759,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteReplicationAsync(DeleteReplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteReplicationAsync(ReplicationName name)
  *           <li><p> deleteReplicationAsync(String name)
@@ -779,7 +779,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateReplicationAsync(UpdateReplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateReplicationAsync(Replication replication, FieldMask updateMask)
  *      </ul>
@@ -873,7 +873,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBackupVaultAsync(CreateBackupVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupVaultAsync(LocationName parent, BackupVault backupVault, String backupVaultId)
  *           <li><p> createBackupVaultAsync(String parent, BackupVault backupVault, String backupVaultId)
@@ -932,7 +932,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBackupVaultAsync(UpdateBackupVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupVaultAsync(BackupVault backupVault, FieldMask updateMask)
  *      </ul>
@@ -951,7 +951,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBackupVaultAsync(DeleteBackupVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupVaultAsync(BackupVaultName name)
  *           <li><p> deleteBackupVaultAsync(String name)
@@ -971,7 +971,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBackupAsync(CreateBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupAsync(BackupVaultName parent, Backup backup, String backupId)
  *           <li><p> createBackupAsync(String parent, Backup backup, String backupId)
@@ -1030,7 +1030,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBackupAsync(DeleteBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupAsync(BackupName name)
  *           <li><p> deleteBackupAsync(String name)
@@ -1050,7 +1050,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBackupAsync(UpdateBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupAsync(Backup backup, FieldMask updateMask)
  *      </ul>
@@ -1069,7 +1069,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBackupPolicyAsync(CreateBackupPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupPolicyAsync(LocationName parent, BackupPolicy backupPolicy, String backupPolicyId)
  *           <li><p> createBackupPolicyAsync(String parent, BackupPolicy backupPolicy, String backupPolicyId)
@@ -1128,7 +1128,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBackupPolicyAsync(UpdateBackupPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupPolicyAsync(BackupPolicy backupPolicy, FieldMask updateMask)
  *      </ul>
@@ -1147,7 +1147,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBackupPolicyAsync(DeleteBackupPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupPolicyAsync(BackupPolicyName name)
  *           <li><p> deleteBackupPolicyAsync(String name)
@@ -1206,7 +1206,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createQuotaRuleAsync(CreateQuotaRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createQuotaRuleAsync(VolumeName parent, QuotaRule quotaRule, String quotaRuleId)
  *           <li><p> createQuotaRuleAsync(String parent, QuotaRule quotaRule, String quotaRuleId)
@@ -1226,7 +1226,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateQuotaRuleAsync(UpdateQuotaRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateQuotaRuleAsync(QuotaRule quotaRule, FieldMask updateMask)
  *      </ul>
@@ -1245,7 +1245,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteQuotaRuleAsync(DeleteQuotaRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteQuotaRuleAsync(QuotaRuleName name)
  *           <li><p> deleteQuotaRuleAsync(String name)
@@ -1319,7 +1319,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createHostGroupAsync(CreateHostGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHostGroupAsync(LocationName parent, HostGroup hostGroup, String hostGroupId)
  *           <li><p> createHostGroupAsync(String parent, HostGroup hostGroup, String hostGroupId)
@@ -1339,7 +1339,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateHostGroupAsync(UpdateHostGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateHostGroupAsync(HostGroup hostGroup, FieldMask updateMask)
  *      </ul>
@@ -1358,7 +1358,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteHostGroupAsync(DeleteHostGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteHostGroupAsync(HostGroupName name)
  *           <li><p> deleteHostGroupAsync(String name)
@@ -1434,7 +1434,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> restoreVolumeAsync(RestoreVolumeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> restoreVolumeAsync(StoragePoolName name, BackupSource backupSource, OntapVolumeTarget ontapVolumeTarget)
  *           <li><p> restoreVolumeAsync(String name, BackupSource backupSource, OntapVolumeTarget ontapVolumeTarget)
@@ -1474,7 +1474,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBackupConfigAsync(UpdateBackupConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupConfigAsync(StoragePoolName name, String volumeUuid, BackupConfig backupConfig, FieldMask updateMask)
  *           <li><p> updateBackupConfigAsync(String name, String volumeUuid, BackupConfig backupConfig, FieldMask updateMask)
@@ -1522,8 +1522,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of NetAppSettings to create().
  * For example:
@@ -1535,12 +1536,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NetAppSettings netAppSettings =
  *     NetAppSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NetAppClient netAppClient = NetAppClient.create(netAppSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * netAppClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1550,9 +1554,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NetAppSettings netAppSettings = NetAppSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NetAppClient netAppClient = NetAppClient.create(netAppSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * netAppClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1563,9 +1570,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * NetAppSettings netAppSettings = NetAppSettings.newHttpJsonBuilder().build();
  * NetAppClient netAppClient = NetAppClient.create(netAppSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * netAppClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1655,7 +1664,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (StoragePool element : netAppClient.listStoragePools(parent).iterateAll()) {
@@ -1686,7 +1695,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (StoragePool element : netAppClient.listStoragePools(parent).iterateAll()) {
@@ -1715,7 +1724,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListStoragePoolsRequest request =
    *       ListStoragePoolsRequest.newBuilder()
@@ -1749,7 +1758,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListStoragePoolsRequest request =
    *       ListStoragePoolsRequest.newBuilder()
@@ -1784,7 +1793,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListStoragePoolsRequest request =
    *       ListStoragePoolsRequest.newBuilder()
@@ -1825,7 +1834,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   StoragePool storagePool = StoragePool.newBuilder().build();
@@ -1864,7 +1873,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   StoragePool storagePool = StoragePool.newBuilder().build();
@@ -1903,7 +1912,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateStoragePoolRequest request =
    *       CreateStoragePoolRequest.newBuilder()
@@ -1934,7 +1943,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateStoragePoolRequest request =
    *       CreateStoragePoolRequest.newBuilder()
@@ -1965,7 +1974,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateStoragePoolRequest request =
    *       CreateStoragePoolRequest.newBuilder()
@@ -1994,7 +2003,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StoragePoolName name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]");
    *   StoragePool response = netAppClient.getStoragePool(name);
@@ -2021,7 +2030,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString();
    *   StoragePool response = netAppClient.getStoragePool(name);
@@ -2047,7 +2056,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetStoragePoolRequest request =
    *       GetStoragePoolRequest.newBuilder()
@@ -2075,7 +2084,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetStoragePoolRequest request =
    *       GetStoragePoolRequest.newBuilder()
@@ -2102,7 +2111,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StoragePool storagePool = StoragePool.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2138,7 +2147,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateStoragePoolRequest request =
    *       UpdateStoragePoolRequest.newBuilder()
@@ -2168,7 +2177,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateStoragePoolRequest request =
    *       UpdateStoragePoolRequest.newBuilder()
@@ -2198,7 +2207,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateStoragePoolRequest request =
    *       UpdateStoragePoolRequest.newBuilder()
@@ -2226,7 +2235,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StoragePoolName name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]");
    *   netAppClient.deleteStoragePoolAsync(name).get();
@@ -2256,7 +2265,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString();
    *   netAppClient.deleteStoragePoolAsync(name).get();
@@ -2282,7 +2291,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteStoragePoolRequest request =
    *       DeleteStoragePoolRequest.newBuilder()
@@ -2311,7 +2320,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteStoragePoolRequest request =
    *       DeleteStoragePoolRequest.newBuilder()
@@ -2340,7 +2349,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteStoragePoolRequest request =
    *       DeleteStoragePoolRequest.newBuilder()
@@ -2368,7 +2377,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ValidateDirectoryServiceRequest request =
    *       ValidateDirectoryServiceRequest.newBuilder()
@@ -2399,7 +2408,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ValidateDirectoryServiceRequest request =
    *       ValidateDirectoryServiceRequest.newBuilder()
@@ -2430,7 +2439,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ValidateDirectoryServiceRequest request =
    *       ValidateDirectoryServiceRequest.newBuilder()
@@ -2460,7 +2469,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SwitchActiveReplicaZoneRequest request =
    *       SwitchActiveReplicaZoneRequest.newBuilder()
@@ -2489,7 +2498,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SwitchActiveReplicaZoneRequest request =
    *       SwitchActiveReplicaZoneRequest.newBuilder()
@@ -2518,7 +2527,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SwitchActiveReplicaZoneRequest request =
    *       SwitchActiveReplicaZoneRequest.newBuilder()
@@ -2547,7 +2556,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Volume element : netAppClient.listVolumes(parent).iterateAll()) {
@@ -2578,7 +2587,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Volume element : netAppClient.listVolumes(parent).iterateAll()) {
@@ -2606,7 +2615,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListVolumesRequest request =
    *       ListVolumesRequest.newBuilder()
@@ -2640,7 +2649,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListVolumesRequest request =
    *       ListVolumesRequest.newBuilder()
@@ -2674,7 +2683,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListVolumesRequest request =
    *       ListVolumesRequest.newBuilder()
@@ -2714,7 +2723,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   Volume response = netAppClient.getVolume(name);
@@ -2741,7 +2750,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   Volume response = netAppClient.getVolume(name);
@@ -2767,7 +2776,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetVolumeRequest request =
    *       GetVolumeRequest.newBuilder()
@@ -2795,7 +2804,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetVolumeRequest request =
    *       GetVolumeRequest.newBuilder()
@@ -2822,7 +2831,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Volume volume = Volume.newBuilder().build();
@@ -2860,7 +2869,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Volume volume = Volume.newBuilder().build();
@@ -2898,7 +2907,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateVolumeRequest request =
    *       CreateVolumeRequest.newBuilder()
@@ -2929,7 +2938,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateVolumeRequest request =
    *       CreateVolumeRequest.newBuilder()
@@ -2960,7 +2969,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateVolumeRequest request =
    *       CreateVolumeRequest.newBuilder()
@@ -2989,7 +2998,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   Volume volume = Volume.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3022,7 +3031,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateVolumeRequest request =
    *       UpdateVolumeRequest.newBuilder()
@@ -3052,7 +3061,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateVolumeRequest request =
    *       UpdateVolumeRequest.newBuilder()
@@ -3082,7 +3091,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateVolumeRequest request =
    *       UpdateVolumeRequest.newBuilder()
@@ -3110,7 +3119,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   netAppClient.deleteVolumeAsync(name).get();
@@ -3138,7 +3147,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   netAppClient.deleteVolumeAsync(name).get();
@@ -3164,7 +3173,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteVolumeRequest request =
    *       DeleteVolumeRequest.newBuilder()
@@ -3194,7 +3203,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteVolumeRequest request =
    *       DeleteVolumeRequest.newBuilder()
@@ -3224,7 +3233,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteVolumeRequest request =
    *       DeleteVolumeRequest.newBuilder()
@@ -3253,7 +3262,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RevertVolumeRequest request =
    *       RevertVolumeRequest.newBuilder()
@@ -3284,7 +3293,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RevertVolumeRequest request =
    *       RevertVolumeRequest.newBuilder()
@@ -3315,7 +3324,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RevertVolumeRequest request =
    *       RevertVolumeRequest.newBuilder()
@@ -3345,7 +3354,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   Volume response = netAppClient.startSplitAsync(name).get();
@@ -3376,7 +3385,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   Volume response = netAppClient.startSplitAsync(name).get();
@@ -3405,7 +3414,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StartSplitRequest request =
    *       StartSplitRequest.newBuilder()
@@ -3436,7 +3445,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StartSplitRequest request =
    *       StartSplitRequest.newBuilder()
@@ -3467,7 +3476,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StartSplitRequest request =
    *       StartSplitRequest.newBuilder()
@@ -3496,7 +3505,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   SplitStatus response = netAppClient.getSplitStatus(name);
@@ -3526,7 +3535,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   SplitStatus response = netAppClient.getSplitStatus(name);
@@ -3555,7 +3564,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetSplitStatusRequest request =
    *       GetSplitStatusRequest.newBuilder()
@@ -3585,7 +3594,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetSplitStatusRequest request =
    *       GetSplitStatusRequest.newBuilder()
@@ -3613,7 +3622,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EstablishVolumePeeringRequest request =
    *       EstablishVolumePeeringRequest.newBuilder()
@@ -3647,7 +3656,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EstablishVolumePeeringRequest request =
    *       EstablishVolumePeeringRequest.newBuilder()
@@ -3681,7 +3690,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EstablishVolumePeeringRequest request =
    *       EstablishVolumePeeringRequest.newBuilder()
@@ -3714,7 +3723,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   for (Snapshot element : netAppClient.listSnapshots(parent).iterateAll()) {
@@ -3746,7 +3755,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   for (Snapshot element : netAppClient.listSnapshots(parent).iterateAll()) {
@@ -3775,7 +3784,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListSnapshotsRequest request =
    *       ListSnapshotsRequest.newBuilder()
@@ -3809,7 +3818,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListSnapshotsRequest request =
    *       ListSnapshotsRequest.newBuilder()
@@ -3843,7 +3852,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListSnapshotsRequest request =
    *       ListSnapshotsRequest.newBuilder()
@@ -3883,7 +3892,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SnapshotName name = SnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]");
    *   Snapshot response = netAppClient.getSnapshot(name);
@@ -3911,7 +3920,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = SnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]").toString();
    *   Snapshot response = netAppClient.getSnapshot(name);
@@ -3938,7 +3947,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetSnapshotRequest request =
    *       GetSnapshotRequest.newBuilder()
@@ -3967,7 +3976,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetSnapshotRequest request =
    *       GetSnapshotRequest.newBuilder()
@@ -3995,7 +4004,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   Snapshot snapshot = Snapshot.newBuilder().build();
@@ -4034,7 +4043,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   Snapshot snapshot = Snapshot.newBuilder().build();
@@ -4073,7 +4082,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateSnapshotRequest request =
    *       CreateSnapshotRequest.newBuilder()
@@ -4104,7 +4113,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateSnapshotRequest request =
    *       CreateSnapshotRequest.newBuilder()
@@ -4135,7 +4144,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateSnapshotRequest request =
    *       CreateSnapshotRequest.newBuilder()
@@ -4164,7 +4173,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SnapshotName name = SnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]");
    *   netAppClient.deleteSnapshotAsync(name).get();
@@ -4193,7 +4202,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = SnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]").toString();
    *   netAppClient.deleteSnapshotAsync(name).get();
@@ -4220,7 +4229,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteSnapshotRequest request =
    *       DeleteSnapshotRequest.newBuilder()
@@ -4250,7 +4259,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteSnapshotRequest request =
    *       DeleteSnapshotRequest.newBuilder()
@@ -4280,7 +4289,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteSnapshotRequest request =
    *       DeleteSnapshotRequest.newBuilder()
@@ -4308,7 +4317,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   Snapshot snapshot = Snapshot.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4339,7 +4348,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateSnapshotRequest request =
    *       UpdateSnapshotRequest.newBuilder()
@@ -4369,7 +4378,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateSnapshotRequest request =
    *       UpdateSnapshotRequest.newBuilder()
@@ -4399,7 +4408,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateSnapshotRequest request =
    *       UpdateSnapshotRequest.newBuilder()
@@ -4427,7 +4436,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ActiveDirectory element : netAppClient.listActiveDirectories(parent).iterateAll()) {
@@ -4459,7 +4468,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ActiveDirectory element : netAppClient.listActiveDirectories(parent).iterateAll()) {
@@ -4488,7 +4497,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListActiveDirectoriesRequest request =
    *       ListActiveDirectoriesRequest.newBuilder()
@@ -4523,7 +4532,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListActiveDirectoriesRequest request =
    *       ListActiveDirectoriesRequest.newBuilder()
@@ -4558,7 +4567,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListActiveDirectoriesRequest request =
    *       ListActiveDirectoriesRequest.newBuilder()
@@ -4600,7 +4609,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ActiveDirectoryName name =
    *       ActiveDirectoryName.of("[PROJECT]", "[LOCATION]", "[ACTIVE_DIRECTORY]");
@@ -4630,7 +4639,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       ActiveDirectoryName.of("[PROJECT]", "[LOCATION]", "[ACTIVE_DIRECTORY]").toString();
@@ -4658,7 +4667,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetActiveDirectoryRequest request =
    *       GetActiveDirectoryRequest.newBuilder()
@@ -4688,7 +4697,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetActiveDirectoryRequest request =
    *       GetActiveDirectoryRequest.newBuilder()
@@ -4719,7 +4728,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ActiveDirectory activeDirectory = ActiveDirectory.newBuilder().build();
@@ -4758,7 +4767,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ActiveDirectory activeDirectory = ActiveDirectory.newBuilder().build();
@@ -4797,7 +4806,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateActiveDirectoryRequest request =
    *       CreateActiveDirectoryRequest.newBuilder()
@@ -4828,7 +4837,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateActiveDirectoryRequest request =
    *       CreateActiveDirectoryRequest.newBuilder()
@@ -4859,7 +4868,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateActiveDirectoryRequest request =
    *       CreateActiveDirectoryRequest.newBuilder()
@@ -4890,7 +4899,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ActiveDirectory activeDirectory = ActiveDirectory.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4927,7 +4936,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateActiveDirectoryRequest request =
    *       UpdateActiveDirectoryRequest.newBuilder()
@@ -4957,7 +4966,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateActiveDirectoryRequest request =
    *       UpdateActiveDirectoryRequest.newBuilder()
@@ -4987,7 +4996,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateActiveDirectoryRequest request =
    *       UpdateActiveDirectoryRequest.newBuilder()
@@ -5017,7 +5026,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ActiveDirectoryName name =
    *       ActiveDirectoryName.of("[PROJECT]", "[LOCATION]", "[ACTIVE_DIRECTORY]");
@@ -5048,7 +5057,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       ActiveDirectoryName.of("[PROJECT]", "[LOCATION]", "[ACTIVE_DIRECTORY]").toString();
@@ -5076,7 +5085,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteActiveDirectoryRequest request =
    *       DeleteActiveDirectoryRequest.newBuilder()
@@ -5107,7 +5116,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteActiveDirectoryRequest request =
    *       DeleteActiveDirectoryRequest.newBuilder()
@@ -5138,7 +5147,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteActiveDirectoryRequest request =
    *       DeleteActiveDirectoryRequest.newBuilder()
@@ -5169,7 +5178,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (KmsConfig element : netAppClient.listKmsConfigs(parent).iterateAll()) {
@@ -5200,7 +5209,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (KmsConfig element : netAppClient.listKmsConfigs(parent).iterateAll()) {
@@ -5228,7 +5237,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListKmsConfigsRequest request =
    *       ListKmsConfigsRequest.newBuilder()
@@ -5262,7 +5271,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListKmsConfigsRequest request =
    *       ListKmsConfigsRequest.newBuilder()
@@ -5296,7 +5305,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListKmsConfigsRequest request =
    *       ListKmsConfigsRequest.newBuilder()
@@ -5337,7 +5346,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   KmsConfig kmsConfig = KmsConfig.newBuilder().build();
@@ -5375,7 +5384,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   KmsConfig kmsConfig = KmsConfig.newBuilder().build();
@@ -5413,7 +5422,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateKmsConfigRequest request =
    *       CreateKmsConfigRequest.newBuilder()
@@ -5444,7 +5453,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateKmsConfigRequest request =
    *       CreateKmsConfigRequest.newBuilder()
@@ -5475,7 +5484,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateKmsConfigRequest request =
    *       CreateKmsConfigRequest.newBuilder()
@@ -5504,7 +5513,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   KmsConfigName name = KmsConfigName.of("[PROJECT]", "[LOCATION]", "[KMS_CONFIG]");
    *   KmsConfig response = netAppClient.getKmsConfig(name);
@@ -5531,7 +5540,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = KmsConfigName.of("[PROJECT]", "[LOCATION]", "[KMS_CONFIG]").toString();
    *   KmsConfig response = netAppClient.getKmsConfig(name);
@@ -5557,7 +5566,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetKmsConfigRequest request =
    *       GetKmsConfigRequest.newBuilder()
@@ -5585,7 +5594,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetKmsConfigRequest request =
    *       GetKmsConfigRequest.newBuilder()
@@ -5612,7 +5621,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   KmsConfig kmsConfig = KmsConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5648,7 +5657,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateKmsConfigRequest request =
    *       UpdateKmsConfigRequest.newBuilder()
@@ -5678,7 +5687,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateKmsConfigRequest request =
    *       UpdateKmsConfigRequest.newBuilder()
@@ -5708,7 +5717,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateKmsConfigRequest request =
    *       UpdateKmsConfigRequest.newBuilder()
@@ -5737,7 +5746,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EncryptVolumesRequest request =
    *       EncryptVolumesRequest.newBuilder()
@@ -5767,7 +5776,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EncryptVolumesRequest request =
    *       EncryptVolumesRequest.newBuilder()
@@ -5797,7 +5806,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EncryptVolumesRequest request =
    *       EncryptVolumesRequest.newBuilder()
@@ -5824,7 +5833,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VerifyKmsConfigRequest request =
    *       VerifyKmsConfigRequest.newBuilder()
@@ -5852,7 +5861,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VerifyKmsConfigRequest request =
    *       VerifyKmsConfigRequest.newBuilder()
@@ -5881,7 +5890,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   KmsConfigName name = KmsConfigName.of("[PROJECT]", "[LOCATION]", "[KMS_CONFIG]");
    *   netAppClient.deleteKmsConfigAsync(name).get();
@@ -5909,7 +5918,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = KmsConfigName.of("[PROJECT]", "[LOCATION]", "[KMS_CONFIG]").toString();
    *   netAppClient.deleteKmsConfigAsync(name).get();
@@ -5935,7 +5944,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteKmsConfigRequest request =
    *       DeleteKmsConfigRequest.newBuilder()
@@ -5964,7 +5973,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteKmsConfigRequest request =
    *       DeleteKmsConfigRequest.newBuilder()
@@ -5993,7 +6002,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteKmsConfigRequest request =
    *       DeleteKmsConfigRequest.newBuilder()
@@ -6020,7 +6029,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   for (Replication element : netAppClient.listReplications(parent).iterateAll()) {
@@ -6052,7 +6061,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   for (Replication element : netAppClient.listReplications(parent).iterateAll()) {
@@ -6082,7 +6091,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListReplicationsRequest request =
    *       ListReplicationsRequest.newBuilder()
@@ -6116,7 +6125,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListReplicationsRequest request =
    *       ListReplicationsRequest.newBuilder()
@@ -6151,7 +6160,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListReplicationsRequest request =
    *       ListReplicationsRequest.newBuilder()
@@ -6192,7 +6201,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ReplicationName name =
    *       ReplicationName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[REPLICATION]");
@@ -6221,7 +6230,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       ReplicationName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[REPLICATION]").toString();
@@ -6249,7 +6258,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetReplicationRequest request =
    *       GetReplicationRequest.newBuilder()
@@ -6279,7 +6288,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetReplicationRequest request =
    *       GetReplicationRequest.newBuilder()
@@ -6308,7 +6317,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   Replication replication = Replication.newBuilder().build();
@@ -6348,7 +6357,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   Replication replication = Replication.newBuilder().build();
@@ -6388,7 +6397,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateReplicationRequest request =
    *       CreateReplicationRequest.newBuilder()
@@ -6419,7 +6428,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateReplicationRequest request =
    *       CreateReplicationRequest.newBuilder()
@@ -6450,7 +6459,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateReplicationRequest request =
    *       CreateReplicationRequest.newBuilder()
@@ -6479,7 +6488,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ReplicationName name =
    *       ReplicationName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[REPLICATION]");
@@ -6511,7 +6520,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       ReplicationName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[REPLICATION]").toString();
@@ -6539,7 +6548,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteReplicationRequest request =
    *       DeleteReplicationRequest.newBuilder()
@@ -6570,7 +6579,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteReplicationRequest request =
    *       DeleteReplicationRequest.newBuilder()
@@ -6601,7 +6610,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteReplicationRequest request =
    *       DeleteReplicationRequest.newBuilder()
@@ -6630,7 +6639,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   Replication replication = Replication.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6664,7 +6673,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateReplicationRequest request =
    *       UpdateReplicationRequest.newBuilder()
@@ -6694,7 +6703,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateReplicationRequest request =
    *       UpdateReplicationRequest.newBuilder()
@@ -6724,7 +6733,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateReplicationRequest request =
    *       UpdateReplicationRequest.newBuilder()
@@ -6752,7 +6761,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StopReplicationRequest request =
    *       StopReplicationRequest.newBuilder()
@@ -6784,7 +6793,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StopReplicationRequest request =
    *       StopReplicationRequest.newBuilder()
@@ -6816,7 +6825,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StopReplicationRequest request =
    *       StopReplicationRequest.newBuilder()
@@ -6846,7 +6855,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ResumeReplicationRequest request =
    *       ResumeReplicationRequest.newBuilder()
@@ -6877,7 +6886,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ResumeReplicationRequest request =
    *       ResumeReplicationRequest.newBuilder()
@@ -6908,7 +6917,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ResumeReplicationRequest request =
    *       ResumeReplicationRequest.newBuilder()
@@ -6937,7 +6946,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ReverseReplicationDirectionRequest request =
    *       ReverseReplicationDirectionRequest.newBuilder()
@@ -6968,7 +6977,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ReverseReplicationDirectionRequest request =
    *       ReverseReplicationDirectionRequest.newBuilder()
@@ -6999,7 +7008,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ReverseReplicationDirectionRequest request =
    *       ReverseReplicationDirectionRequest.newBuilder()
@@ -7030,7 +7039,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EstablishPeeringRequest request =
    *       EstablishPeeringRequest.newBuilder()
@@ -7065,7 +7074,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EstablishPeeringRequest request =
    *       EstablishPeeringRequest.newBuilder()
@@ -7100,7 +7109,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   EstablishPeeringRequest request =
    *       EstablishPeeringRequest.newBuilder()
@@ -7134,7 +7143,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SyncReplicationRequest request =
    *       SyncReplicationRequest.newBuilder()
@@ -7166,7 +7175,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SyncReplicationRequest request =
    *       SyncReplicationRequest.newBuilder()
@@ -7198,7 +7207,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   SyncReplicationRequest request =
    *       SyncReplicationRequest.newBuilder()
@@ -7227,7 +7236,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BackupVault backupVault = BackupVault.newBuilder().build();
@@ -7267,7 +7276,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BackupVault backupVault = BackupVault.newBuilder().build();
@@ -7307,7 +7316,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupVaultRequest request =
    *       CreateBackupVaultRequest.newBuilder()
@@ -7338,7 +7347,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupVaultRequest request =
    *       CreateBackupVaultRequest.newBuilder()
@@ -7369,7 +7378,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupVaultRequest request =
    *       CreateBackupVaultRequest.newBuilder()
@@ -7398,7 +7407,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupVaultName name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]");
    *   BackupVault response = netAppClient.getBackupVault(name);
@@ -7426,7 +7435,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]").toString();
    *   BackupVault response = netAppClient.getBackupVault(name);
@@ -7453,7 +7462,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetBackupVaultRequest request =
    *       GetBackupVaultRequest.newBuilder()
@@ -7481,7 +7490,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetBackupVaultRequest request =
    *       GetBackupVaultRequest.newBuilder()
@@ -7508,7 +7517,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupVault element : netAppClient.listBackupVaults(parent).iterateAll()) {
@@ -7540,7 +7549,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupVault element : netAppClient.listBackupVaults(parent).iterateAll()) {
@@ -7570,7 +7579,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupVaultsRequest request =
    *       ListBackupVaultsRequest.newBuilder()
@@ -7604,7 +7613,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupVaultsRequest request =
    *       ListBackupVaultsRequest.newBuilder()
@@ -7639,7 +7648,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupVaultsRequest request =
    *       ListBackupVaultsRequest.newBuilder()
@@ -7680,7 +7689,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupVault backupVault = BackupVault.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7716,7 +7725,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupVaultRequest request =
    *       UpdateBackupVaultRequest.newBuilder()
@@ -7746,7 +7755,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupVaultRequest request =
    *       UpdateBackupVaultRequest.newBuilder()
@@ -7776,7 +7785,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupVaultRequest request =
    *       UpdateBackupVaultRequest.newBuilder()
@@ -7804,7 +7813,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupVaultName name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]");
    *   netAppClient.deleteBackupVaultAsync(name).get();
@@ -7835,7 +7844,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]").toString();
    *   netAppClient.deleteBackupVaultAsync(name).get();
@@ -7862,7 +7871,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupVaultRequest request =
    *       DeleteBackupVaultRequest.newBuilder()
@@ -7891,7 +7900,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupVaultRequest request =
    *       DeleteBackupVaultRequest.newBuilder()
@@ -7920,7 +7929,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupVaultRequest request =
    *       DeleteBackupVaultRequest.newBuilder()
@@ -7949,7 +7958,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupVaultName parent = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]");
    *   Backup backup = Backup.newBuilder().build();
@@ -7990,7 +7999,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]").toString();
    *   Backup backup = Backup.newBuilder().build();
@@ -8031,7 +8040,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupRequest request =
    *       CreateBackupRequest.newBuilder()
@@ -8064,7 +8073,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupRequest request =
    *       CreateBackupRequest.newBuilder()
@@ -8097,7 +8106,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupRequest request =
    *       CreateBackupRequest.newBuilder()
@@ -8126,7 +8135,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]", "[BACKUP]");
    *   Backup response = netAppClient.getBackup(name);
@@ -8154,7 +8163,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]", "[BACKUP]").toString();
@@ -8182,7 +8191,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -8211,7 +8220,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -8239,7 +8248,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupVaultName parent = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]");
    *   for (Backup element : netAppClient.listBackups(parent).iterateAll()) {
@@ -8275,7 +8284,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]").toString();
    *   for (Backup element : netAppClient.listBackups(parent).iterateAll()) {
@@ -8308,7 +8317,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -8342,7 +8351,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -8376,7 +8385,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -8416,7 +8425,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]", "[BACKUP]");
    *   netAppClient.deleteBackupAsync(name).get();
@@ -8445,7 +8454,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP_VAULT]", "[BACKUP]").toString();
@@ -8473,7 +8482,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -8503,7 +8512,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -8533,7 +8542,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -8561,7 +8570,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   Backup backup = Backup.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8594,7 +8603,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -8624,7 +8633,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -8654,7 +8663,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -8682,7 +8691,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BackupPolicy backupPolicy = BackupPolicy.newBuilder().build();
@@ -8722,7 +8731,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BackupPolicy backupPolicy = BackupPolicy.newBuilder().build();
@@ -8762,7 +8771,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupPolicyRequest request =
    *       CreateBackupPolicyRequest.newBuilder()
@@ -8793,7 +8802,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupPolicyRequest request =
    *       CreateBackupPolicyRequest.newBuilder()
@@ -8824,7 +8833,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateBackupPolicyRequest request =
    *       CreateBackupPolicyRequest.newBuilder()
@@ -8853,7 +8862,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupPolicyName name = BackupPolicyName.of("[PROJECT]", "[LOCATION]", "[BACKUP_POLICY]");
    *   BackupPolicy response = netAppClient.getBackupPolicy(name);
@@ -8881,7 +8890,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = BackupPolicyName.of("[PROJECT]", "[LOCATION]", "[BACKUP_POLICY]").toString();
    *   BackupPolicy response = netAppClient.getBackupPolicy(name);
@@ -8908,7 +8917,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetBackupPolicyRequest request =
    *       GetBackupPolicyRequest.newBuilder()
@@ -8936,7 +8945,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetBackupPolicyRequest request =
    *       GetBackupPolicyRequest.newBuilder()
@@ -8963,7 +8972,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupPolicy element : netAppClient.listBackupPolicies(parent).iterateAll()) {
@@ -8994,7 +9003,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupPolicy element : netAppClient.listBackupPolicies(parent).iterateAll()) {
@@ -9023,7 +9032,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupPoliciesRequest request =
    *       ListBackupPoliciesRequest.newBuilder()
@@ -9058,7 +9067,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupPoliciesRequest request =
    *       ListBackupPoliciesRequest.newBuilder()
@@ -9093,7 +9102,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupPoliciesRequest request =
    *       ListBackupPoliciesRequest.newBuilder()
@@ -9135,7 +9144,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupPolicy backupPolicy = BackupPolicy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -9171,7 +9180,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupPolicyRequest request =
    *       UpdateBackupPolicyRequest.newBuilder()
@@ -9201,7 +9210,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupPolicyRequest request =
    *       UpdateBackupPolicyRequest.newBuilder()
@@ -9231,7 +9240,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupPolicyRequest request =
    *       UpdateBackupPolicyRequest.newBuilder()
@@ -9259,7 +9268,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   BackupPolicyName name = BackupPolicyName.of("[PROJECT]", "[LOCATION]", "[BACKUP_POLICY]");
    *   netAppClient.deleteBackupPolicyAsync(name).get();
@@ -9290,7 +9299,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = BackupPolicyName.of("[PROJECT]", "[LOCATION]", "[BACKUP_POLICY]").toString();
    *   netAppClient.deleteBackupPolicyAsync(name).get();
@@ -9318,7 +9327,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupPolicyRequest request =
    *       DeleteBackupPolicyRequest.newBuilder()
@@ -9347,7 +9356,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupPolicyRequest request =
    *       DeleteBackupPolicyRequest.newBuilder()
@@ -9376,7 +9385,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteBackupPolicyRequest request =
    *       DeleteBackupPolicyRequest.newBuilder()
@@ -9403,7 +9412,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   for (QuotaRule element : netAppClient.listQuotaRules(parent).iterateAll()) {
@@ -9434,7 +9443,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   for (QuotaRule element : netAppClient.listQuotaRules(parent).iterateAll()) {
@@ -9462,7 +9471,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListQuotaRulesRequest request =
    *       ListQuotaRulesRequest.newBuilder()
@@ -9496,7 +9505,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListQuotaRulesRequest request =
    *       ListQuotaRulesRequest.newBuilder()
@@ -9530,7 +9539,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListQuotaRulesRequest request =
    *       ListQuotaRulesRequest.newBuilder()
@@ -9571,7 +9580,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   QuotaRuleName name = QuotaRuleName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[QUOTA_RULE]");
    *   QuotaRule response = netAppClient.getQuotaRule(name);
@@ -9598,7 +9607,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       QuotaRuleName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[QUOTA_RULE]").toString();
@@ -9625,7 +9634,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetQuotaRuleRequest request =
    *       GetQuotaRuleRequest.newBuilder()
@@ -9655,7 +9664,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetQuotaRuleRequest request =
    *       GetQuotaRuleRequest.newBuilder()
@@ -9684,7 +9693,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   QuotaRule quotaRule = QuotaRule.newBuilder().build();
@@ -9723,7 +9732,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   QuotaRule quotaRule = QuotaRule.newBuilder().build();
@@ -9762,7 +9771,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateQuotaRuleRequest request =
    *       CreateQuotaRuleRequest.newBuilder()
@@ -9793,7 +9802,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateQuotaRuleRequest request =
    *       CreateQuotaRuleRequest.newBuilder()
@@ -9824,7 +9833,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateQuotaRuleRequest request =
    *       CreateQuotaRuleRequest.newBuilder()
@@ -9853,7 +9862,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   QuotaRule quotaRule = QuotaRule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -9889,7 +9898,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateQuotaRuleRequest request =
    *       UpdateQuotaRuleRequest.newBuilder()
@@ -9919,7 +9928,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateQuotaRuleRequest request =
    *       UpdateQuotaRuleRequest.newBuilder()
@@ -9949,7 +9958,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateQuotaRuleRequest request =
    *       UpdateQuotaRuleRequest.newBuilder()
@@ -9977,7 +9986,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   QuotaRuleName name = QuotaRuleName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[QUOTA_RULE]");
    *   netAppClient.deleteQuotaRuleAsync(name).get();
@@ -10005,7 +10014,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name =
    *       QuotaRuleName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[QUOTA_RULE]").toString();
@@ -10032,7 +10041,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteQuotaRuleRequest request =
    *       DeleteQuotaRuleRequest.newBuilder()
@@ -10063,7 +10072,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteQuotaRuleRequest request =
    *       DeleteQuotaRuleRequest.newBuilder()
@@ -10094,7 +10103,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteQuotaRuleRequest request =
    *       DeleteQuotaRuleRequest.newBuilder()
@@ -10123,7 +10132,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RestoreBackupFilesRequest request =
    *       RestoreBackupFilesRequest.newBuilder()
@@ -10156,7 +10165,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RestoreBackupFilesRequest request =
    *       RestoreBackupFilesRequest.newBuilder()
@@ -10190,7 +10199,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RestoreBackupFilesRequest request =
    *       RestoreBackupFilesRequest.newBuilder()
@@ -10222,7 +10231,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (HostGroup element : netAppClient.listHostGroups(parent).iterateAll()) {
@@ -10254,7 +10263,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (HostGroup element : netAppClient.listHostGroups(parent).iterateAll()) {
@@ -10283,7 +10292,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListHostGroupsRequest request =
    *       ListHostGroupsRequest.newBuilder()
@@ -10318,7 +10327,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListHostGroupsRequest request =
    *       ListHostGroupsRequest.newBuilder()
@@ -10353,7 +10362,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListHostGroupsRequest request =
    *       ListHostGroupsRequest.newBuilder()
@@ -10394,7 +10403,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   HostGroupName name = HostGroupName.of("[PROJECT]", "[LOCATION]", "[HOST_GROUP]");
    *   HostGroup response = netAppClient.getHostGroup(name);
@@ -10422,7 +10431,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = HostGroupName.of("[PROJECT]", "[LOCATION]", "[HOST_GROUP]").toString();
    *   HostGroup response = netAppClient.getHostGroup(name);
@@ -10449,7 +10458,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetHostGroupRequest request =
    *       GetHostGroupRequest.newBuilder()
@@ -10477,7 +10486,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetHostGroupRequest request =
    *       GetHostGroupRequest.newBuilder()
@@ -10504,7 +10513,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   HostGroup hostGroup = HostGroup.newBuilder().build();
@@ -10542,7 +10551,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   HostGroup hostGroup = HostGroup.newBuilder().build();
@@ -10580,7 +10589,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateHostGroupRequest request =
    *       CreateHostGroupRequest.newBuilder()
@@ -10611,7 +10620,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateHostGroupRequest request =
    *       CreateHostGroupRequest.newBuilder()
@@ -10642,7 +10651,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   CreateHostGroupRequest request =
    *       CreateHostGroupRequest.newBuilder()
@@ -10671,7 +10680,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   HostGroup hostGroup = HostGroup.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10706,7 +10715,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateHostGroupRequest request =
    *       UpdateHostGroupRequest.newBuilder()
@@ -10736,7 +10745,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateHostGroupRequest request =
    *       UpdateHostGroupRequest.newBuilder()
@@ -10766,7 +10775,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateHostGroupRequest request =
    *       UpdateHostGroupRequest.newBuilder()
@@ -10794,7 +10803,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   HostGroupName name = HostGroupName.of("[PROJECT]", "[LOCATION]", "[HOST_GROUP]");
    *   netAppClient.deleteHostGroupAsync(name).get();
@@ -10823,7 +10832,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = HostGroupName.of("[PROJECT]", "[LOCATION]", "[HOST_GROUP]").toString();
    *   netAppClient.deleteHostGroupAsync(name).get();
@@ -10850,7 +10859,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteHostGroupRequest request =
    *       DeleteHostGroupRequest.newBuilder()
@@ -10879,7 +10888,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteHostGroupRequest request =
    *       DeleteHostGroupRequest.newBuilder()
@@ -10908,7 +10917,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   DeleteHostGroupRequest request =
    *       DeleteHostGroupRequest.newBuilder()
@@ -10935,7 +10944,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapPostRequest request =
    *       ExecuteOntapPostRequest.newBuilder()
@@ -10964,7 +10973,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapPostRequest request =
    *       ExecuteOntapPostRequest.newBuilder()
@@ -10994,7 +11003,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapGetRequest request =
    *       ExecuteOntapGetRequest.newBuilder().setOntapPath("ontapPath-1869187159").build();
@@ -11020,7 +11029,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapGetRequest request =
    *       ExecuteOntapGetRequest.newBuilder().setOntapPath("ontapPath-1869187159").build();
@@ -11047,7 +11056,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapDeleteRequest request =
    *       ExecuteOntapDeleteRequest.newBuilder().setOntapPath("ontapPath-1869187159").build();
@@ -11073,7 +11082,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapDeleteRequest request =
    *       ExecuteOntapDeleteRequest.newBuilder().setOntapPath("ontapPath-1869187159").build();
@@ -11100,7 +11109,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapPatchRequest request =
    *       ExecuteOntapPatchRequest.newBuilder()
@@ -11129,7 +11138,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ExecuteOntapPatchRequest request =
    *       ExecuteOntapPatchRequest.newBuilder()
@@ -11159,7 +11168,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StoragePoolName name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]");
    *   BackupSource backupSource = BackupSource.newBuilder().build();
@@ -11199,7 +11208,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString();
    *   BackupSource backupSource = BackupSource.newBuilder().build();
@@ -11237,7 +11246,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RestoreVolumeRequest request =
    *       RestoreVolumeRequest.newBuilder()
@@ -11266,7 +11275,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RestoreVolumeRequest request =
    *       RestoreVolumeRequest.newBuilder()
@@ -11295,7 +11304,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   RestoreVolumeRequest request =
    *       RestoreVolumeRequest.newBuilder()
@@ -11322,7 +11331,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StoragePoolName parent = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]");
    *   for (VolumeBackupConfig element : netAppClient.listBackupConfigs(parent).iterateAll()) {
@@ -11355,7 +11364,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String parent = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString();
    *   for (VolumeBackupConfig element : netAppClient.listBackupConfigs(parent).iterateAll()) {
@@ -11386,7 +11395,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupConfigsRequest request =
    *       ListBackupConfigsRequest.newBuilder()
@@ -11420,7 +11429,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupConfigsRequest request =
    *       ListBackupConfigsRequest.newBuilder()
@@ -11455,7 +11464,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListBackupConfigsRequest request =
    *       ListBackupConfigsRequest.newBuilder()
@@ -11496,7 +11505,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   StoragePoolName name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]");
    *   String volumeUuid = "volumeUuid-1552535051";
@@ -11543,7 +11552,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   String name = StoragePoolName.of("[PROJECT]", "[LOCATION]", "[STORAGE_POOL]").toString();
    *   String volumeUuid = "volumeUuid-1552535051";
@@ -11587,7 +11596,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupConfigRequest request =
    *       UpdateBackupConfigRequest.newBuilder()
@@ -11619,7 +11628,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupConfigRequest request =
    *       UpdateBackupConfigRequest.newBuilder()
@@ -11652,7 +11661,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   UpdateBackupConfigRequest request =
    *       UpdateBackupConfigRequest.newBuilder()
@@ -11694,7 +11703,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -11739,7 +11748,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -11784,7 +11793,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -11823,7 +11832,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = netAppClient.getLocation(request);
@@ -11848,7 +11857,7 @@ public class NetAppClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NetAppClient netAppClient = NetAppClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = netAppClient.getLocationCallable().futureCall(request);

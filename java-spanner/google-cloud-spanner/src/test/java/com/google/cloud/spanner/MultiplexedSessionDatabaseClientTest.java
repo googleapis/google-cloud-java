@@ -19,7 +19,9 @@ package com.google.cloud.spanner;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeFalse;
@@ -46,14 +48,19 @@ import java.lang.reflect.Field;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
 import org.junit.After;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -669,6 +676,168 @@ public class MultiplexedSessionDatabaseClientTest {
   }
 
   @Test
+  public void testMaintainerServiceConfiguration() {
+    ScheduledThreadPoolExecutor executor = MultiplexedSessionDatabaseClient.getMaintainerService();
+    assertEquals(1, executor.getCorePoolSize());
+    assertTrue(executor.getRemoveOnCancelPolicy());
+    assertTrue(executor.allowsCoreThreadTimeOut());
+    assertEquals(60L, executor.getKeepAliveTime(TimeUnit.SECONDS));
+    assertFalse(executor.isShutdown());
+    assertFalse(executor.isTerminated());
+  }
+
+  @Test
+  public void testCloseImmediatelyRemovesMaintainerTaskFromQueue() {
+    try (SpannerImpl spanner = createTestSpanner();
+        SessionClient sessionClient = new ImmediateMultiplexedSessionClient(spanner)) {
+      MultiplexedSessionDatabaseClient client =
+          new MultiplexedSessionDatabaseClient(sessionClient, Clock.systemUTC());
+      try {
+        ScheduledFuture<?> future = client.getMaintainer().getScheduledFuture();
+        assertNotNull(future);
+        assertTrue(
+            MultiplexedSessionDatabaseClient.getMaintainerService().getQueue().contains(future));
+
+        client.close();
+        assertTrue(future.isCancelled());
+        assertFalse(
+            MultiplexedSessionDatabaseClient.getMaintainerService().getQueue().contains(future));
+
+        // Repeat close must be an idempotent no-op.
+        client.close();
+        assertTrue(future.isCancelled());
+        assertFalse(
+            MultiplexedSessionDatabaseClient.getMaintainerService().getQueue().contains(future));
+      } finally {
+        client.close();
+      }
+    }
+  }
+
+  @Test
+  public void testCloseRemovesOnlyClosedClientMaintainerTask() {
+    AtomicReference<Instant> currentInstant = new AtomicReference<>(Instant.now());
+    Clock clock = createMutableClock(currentInstant);
+    try (SpannerImpl spanner = createTestSpanner();
+        SessionClient firstSessionClient = new ImmediateMultiplexedSessionClient(spanner);
+        SessionClient secondSessionClient = new ImmediateMultiplexedSessionClient(spanner)) {
+      MultiplexedSessionDatabaseClient firstClient =
+          new MultiplexedSessionDatabaseClient(firstSessionClient, clock);
+      MultiplexedSessionDatabaseClient secondClient =
+          new MultiplexedSessionDatabaseClient(secondSessionClient, clock);
+      try {
+        ScheduledFuture<?> firstFuture = firstClient.getMaintainer().getScheduledFuture();
+        ScheduledFuture<?> secondFuture = secondClient.getMaintainer().getScheduledFuture();
+        assertNotNull(firstFuture);
+        assertNotNull(secondFuture);
+        assertTrue(
+            MultiplexedSessionDatabaseClient.getMaintainerService()
+                .getQueue()
+                .contains(firstFuture));
+        assertTrue(
+            MultiplexedSessionDatabaseClient.getMaintainerService()
+                .getQueue()
+                .contains(secondFuture));
+
+        SessionReference initialSecondSession = secondClient.getCurrentSessionReference();
+        firstClient.close();
+        assertTrue(firstFuture.isCancelled());
+        assertFalse(
+            MultiplexedSessionDatabaseClient.getMaintainerService()
+                .getQueue()
+                .contains(firstFuture));
+        assertFalse(secondFuture.isCancelled());
+        assertTrue(
+            MultiplexedSessionDatabaseClient.getMaintainerService()
+                .getQueue()
+                .contains(secondFuture));
+
+        // Second client remains active and refreshes its session when expiration passes.
+        currentInstant.set(currentInstant.get().plus(Duration.ofDays(8)));
+        secondClient.getMaintainer().maintain();
+        assertNotEquals(initialSecondSession, secondClient.getCurrentSessionReference());
+
+        secondClient.close();
+        assertTrue(secondFuture.isCancelled());
+        assertFalse(
+            MultiplexedSessionDatabaseClient.getMaintainerService()
+                .getQueue()
+                .contains(secondFuture));
+      } finally {
+        firstClient.close();
+        secondClient.close();
+      }
+    }
+  }
+
+  @Test
+  public void testMaintainerExecutorIdleTimeoutRespawnAndValidation() throws Exception {
+    IllegalArgumentException zeroException =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> MultiplexedSessionDatabaseClient.createMaintainerService(0L, TimeUnit.SECONDS));
+    assertTrue(zeroException.getMessage().contains("keepAliveTime must be > 0"));
+    IllegalArgumentException negativeException =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> MultiplexedSessionDatabaseClient.createMaintainerService(-1L, TimeUnit.SECONDS));
+    assertTrue(negativeException.getMessage().contains("keepAliveTime must be > 0"));
+    NullPointerException nullUnitException =
+        assertThrows(
+            NullPointerException.class,
+            () -> MultiplexedSessionDatabaseClient.createMaintainerService(60L, null));
+    assertTrue(nullUnitException.getMessage().contains("timeUnit must not be null"));
+
+    ScheduledThreadPoolExecutor executor =
+        MultiplexedSessionDatabaseClient.createMaintainerService(1L, TimeUnit.NANOSECONDS);
+    try {
+      ScheduledFuture<?> future =
+          executor.scheduleAtFixedRate(() -> {}, 10L, 10L, TimeUnit.MINUTES);
+      assertEquals(1, executor.getPoolSize());
+      assertTrue(executor.getQueue().contains(future));
+
+      future.cancel(false);
+      assertFalse(executor.getQueue().contains(future));
+      awaitPoolSizeZero(executor);
+
+      CountDownLatch ran = new CountDownLatch(1);
+      AtomicInteger poolSizeDuringTask = new AtomicInteger();
+      executor.submit(
+          () -> {
+            poolSizeDuringTask.set(executor.getPoolSize());
+            ran.countDown();
+          });
+      assertTrue(ran.await(5L, TimeUnit.SECONDS));
+      assertEquals(1, poolSizeDuringTask.get());
+    } finally {
+      executor.shutdownNow();
+    }
+  }
+
+  @Test
+  public void testCloseBeforeSessionReadyDoesNotEnqueueMaintainerTask() {
+    try (SpannerImpl spanner = createTestSpanner();
+        DeferredMultiplexedSessionClient sessionClient =
+            new DeferredMultiplexedSessionClient(spanner)) {
+      MultiplexedSessionDatabaseClient client =
+          new MultiplexedSessionDatabaseClient(sessionClient, Clock.systemUTC());
+      try {
+        assertNull(client.getMaintainer().getScheduledFuture());
+
+        client.close();
+        sessionClient.deliverSession();
+
+        assertNull(client.getMaintainer().getScheduledFuture());
+        SpannerException exception =
+            assertThrows(SpannerException.class, client::getCurrentSessionReference);
+        assertEquals(ErrorCode.FAILED_PRECONDITION, exception.getErrorCode());
+      } finally {
+        client.close();
+      }
+    }
+  }
+
+  @Test
   public void testChannelPrimeSessionSourceLifecycleAndNonBlockingAccessor() throws Exception {
     assumeTrue(isJava8());
     Clock clock = mock(Clock.class);
@@ -824,5 +993,76 @@ public class MultiplexedSessionDatabaseClientTest {
       consumer.onSessionCreateFailure(
           SpannerExceptionFactory.newSpannerException(ErrorCode.UNAUTHENTICATED, "test"), 1);
     }
+  }
+
+  private static final class ImmediateMultiplexedSessionClient extends SessionClient {
+    private final AtomicInteger sessionCounter = new AtomicInteger();
+
+    private ImmediateMultiplexedSessionClient(SpannerImpl spanner) {
+      super(spanner, TEST_DATABASE_ID, new TestExecutorFactory());
+    }
+
+    @Override
+    void asyncCreateMultiplexedSession(SessionConsumer consumer) {
+      String name =
+          TEST_DATABASE_ID.getName() + "/sessions/mux-" + sessionCounter.incrementAndGet();
+      SessionReference reference =
+          new SessionReference(
+              name, null, com.google.protobuf.Timestamp.getDefaultInstance(), true, null);
+      consumer.onSessionReady(new SessionImpl(getSpanner(), reference));
+    }
+  }
+
+  private static final class DeferredMultiplexedSessionClient extends SessionClient {
+    private final AtomicReference<SessionConsumer> pendingConsumer = new AtomicReference<>();
+
+    private DeferredMultiplexedSessionClient(SpannerImpl spanner) {
+      super(spanner, TEST_DATABASE_ID, new TestExecutorFactory());
+    }
+
+    @Override
+    void asyncCreateMultiplexedSession(SessionConsumer consumer) {
+      pendingConsumer.set(consumer);
+    }
+
+    void deliverSession() {
+      SessionConsumer consumer = pendingConsumer.get();
+      assertNotNull(consumer);
+      SessionReference reference =
+          new SessionReference(
+              TEST_DATABASE_ID.getName() + "/sessions/mux-late",
+              null,
+              com.google.protobuf.Timestamp.getDefaultInstance(),
+              true,
+              null);
+      consumer.onSessionReady(new SessionImpl(getSpanner(), reference));
+    }
+  }
+
+  private static Clock createMutableClock(AtomicReference<Instant> currentInstant) {
+    return new Clock() {
+      @Override
+      public ZoneId getZone() {
+        return ZoneId.of("UTC");
+      }
+
+      @Override
+      public Clock withZone(ZoneId zone) {
+        return this;
+      }
+
+      @Override
+      public Instant instant() {
+        return currentInstant.get();
+      }
+    };
+  }
+
+  private static void awaitPoolSizeZero(ScheduledThreadPoolExecutor executor) {
+    long deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(5L);
+    while (executor.getPoolSize() > 0 && System.nanoTime() < deadlineNanos) {
+      LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(1L));
+    }
+    assertEquals(0, executor.getPoolSize());
   }
 }

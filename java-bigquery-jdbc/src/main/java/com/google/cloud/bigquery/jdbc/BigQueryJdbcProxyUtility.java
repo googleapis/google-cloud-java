@@ -69,10 +69,12 @@ final class BigQueryJdbcProxyUtility {
       "^([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$";
   private static final String[] DEFAULT_CONSCRYPT_NAMED_GROUPS =
       new String[] {"X25519MLKEM768", "MLKEM1024", "X25519", "secp256r1", "secp384r1"};
-  private static final Provider CONSCRYPT_PROVIDER = createConscryptProvider();
-  private static final HttpTransport DEFAULT_TRANSPORT =
-      HttpJsonConscryptUtils.configureConscryptSecurityProvider(new NetHttpTransport.Builder())
-          .build();
+
+  private static final class DefaultTransportHolder {
+    private static final HttpTransport INSTANCE =
+        HttpJsonConscryptUtils.configureConscryptSecurityProvider(new NetHttpTransport.Builder())
+            .build();
+  }
 
   static final class SslConfig {
     final SSLContext sslContext;
@@ -86,23 +88,12 @@ final class BigQueryJdbcProxyUtility {
 
   private BigQueryJdbcProxyUtility() {}
 
-  private static Provider createConscryptProvider() {
-    try {
-      return Conscrypt.newProvider();
-    } catch (SecurityException | LinkageError t) {
-      LOG.fine(
-          "Conscrypt native library unavailable, falling back to default SSL provider: "
-              + t.getMessage());
-      return null;
-    }
-  }
-
   private static SSLConnectionSocketFactory createSslConnectionSocketFactory(
-      SSLContext sslContext) {
+      SSLContext sslContext, boolean useConscrypt) {
     return new SSLConnectionSocketFactory(sslContext) {
       @Override
       protected void prepareSocket(SSLSocket socket) throws IOException {
-        if (CONSCRYPT_PROVIDER != null && Conscrypt.isConscrypt(socket)) {
+        if (useConscrypt && Conscrypt.isConscrypt(socket)) {
           try {
             Conscrypt.setNamedGroups(socket, DEFAULT_CONSCRYPT_NAMED_GROUPS);
           } catch (Exception e) {
@@ -306,7 +297,7 @@ final class BigQueryJdbcProxyUtility {
               sslTrustStoreProvider,
               callerClassName));
     } else {
-      httpTransportOptionsBuilder.setHttpTransportFactory(() -> DEFAULT_TRANSPORT);
+      httpTransportOptionsBuilder.setHttpTransportFactory(() -> DefaultTransportHolder.INSTANCE);
     }
 
     if (connectTimeout != null) {
@@ -340,6 +331,7 @@ final class BigQueryJdbcProxyUtility {
     }
     httpClientBuilder.useSystemProperties();
 
+    Provider conscryptProvider = HttpJsonConscryptUtils.getConscryptProvider();
     if (sslTrustStorePath != null) {
       SslConfig sslConfig =
           createSslConfig(
@@ -347,12 +339,12 @@ final class BigQueryJdbcProxyUtility {
               sslTrustStorePassword,
               sslTrustStoreType,
               sslTrustStoreProvider,
-              CONSCRYPT_PROVIDER);
-      configureHttpClientSsl(httpClientBuilder, sslConfig.sslContext);
-    } else if (CONSCRYPT_PROVIDER != null) {
+              conscryptProvider);
+      configureHttpClientSsl(httpClientBuilder, sslConfig.sslContext, conscryptProvider != null);
+    } else if (conscryptProvider != null) {
       try {
-        SslConfig sslConfig = createSslConfig(null, null, null, null, CONSCRYPT_PROVIDER);
-        configureHttpClientSsl(httpClientBuilder, sslConfig.sslContext);
+        SslConfig sslConfig = createSslConfig(null, null, null, null, conscryptProvider);
+        configureHttpClientSsl(httpClientBuilder, sslConfig.sslContext, true);
       } catch (BigQueryJdbcRuntimeException e) {
         LOG.fine(
             "Failed to configure Conscrypt SSLContext for proxy HTTP transport. Falling back to"
@@ -367,8 +359,9 @@ final class BigQueryJdbcProxyUtility {
   }
 
   private static void configureHttpClientSsl(
-      HttpClientBuilder httpClientBuilder, SSLContext sslContext) {
-    SSLConnectionSocketFactory sslSocketFactory = createSslConnectionSocketFactory(sslContext);
+      HttpClientBuilder httpClientBuilder, SSLContext sslContext, boolean useConscrypt) {
+    SSLConnectionSocketFactory sslSocketFactory =
+        createSslConnectionSocketFactory(sslContext, useConscrypt);
     httpClientBuilder.setConnectionManager(
         PoolingHttpClientConnectionManagerBuilder.create()
             .setSSLSocketFactory(sslSocketFactory)

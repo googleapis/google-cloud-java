@@ -45,9 +45,9 @@ public final class TelemetryTestUtils {
     TelemetryManager.closeInstance();
   }
 
-  /** Closes the shared instance and clears the global opt-out kill switch. */
+  /** Closes the shared instance without flushing and clears the global opt-out kill switch. */
   public static void reset() {
-    TelemetryManager.closeInstance();
+    TelemetryManager.disableGlobally(null);
     TelemetryManager.resetGlobalDisableForTest();
   }
 }

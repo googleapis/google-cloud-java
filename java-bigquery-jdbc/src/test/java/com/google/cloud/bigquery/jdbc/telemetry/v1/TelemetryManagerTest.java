@@ -23,10 +23,14 @@ import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.api.client.http.LowLevelHttpRequest;
+import com.google.api.client.testing.http.MockHttpTransport;
+import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.cloud.bigquery.JobStatistics.QueryStatistics;
 import java.sql.SQLException;
 import java.util.Properties;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
@@ -246,5 +250,47 @@ public class TelemetryManagerTest {
     assertEquals("", TelemetryManager.extractSqlState(null));
     assertEquals("", TelemetryManager.extractSqlState(new RuntimeException("no state")));
     assertEquals("", TelemetryManager.extractSqlState(new SQLException("none", (String) null)));
+  }
+
+  @Test
+  public void testGetInstance_nullPropertiesRespectsSystemPropertyOptOut() {
+    String key = "BIGQUERY_JDBC_TELEMETRY_ENABLED";
+    String previous = System.getProperty(key);
+    System.setProperty(key, "false");
+    try {
+      assertNull(TelemetryManager.getInstance());
+      assertFalse(TelemetryManager.isInitialized());
+    } finally {
+      if (previous == null) {
+        System.clearProperty(key);
+      } else {
+        System.setProperty(key, previous);
+      }
+    }
+  }
+
+  @Test
+  public void testOptOut_dropsPendingEventsWithoutFlushing() {
+    AtomicInteger requestCount = new AtomicInteger(0);
+    MockHttpTransport countingTransport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestCount.incrementAndGet();
+            return new MockLowLevelHttpRequest(url);
+          }
+        };
+    TelemetryConfiguration config = TelemetryConfiguration.builder().setEnabled(true).build();
+    TelemetryManager.init(config, new ClearcutTransport(countingTransport, config));
+    TelemetryManager.recordConnectionAttempt(
+        Status.STATUS_SUCCESS, 0, AuthenticationType.AUTHENTICATION_TYPE_TOKEN);
+
+    Properties optOut = new Properties();
+    optOut.setProperty("EnableDiagnosticTelemetry", "0");
+    assertNull(TelemetryManager.getInstance(optOut));
+
+    assertFalse(TelemetryManager.isInitialized());
+    assertEquals(0, requestCount.get());
+    assertNull(TelemetryManager.getInstance());
   }
 }

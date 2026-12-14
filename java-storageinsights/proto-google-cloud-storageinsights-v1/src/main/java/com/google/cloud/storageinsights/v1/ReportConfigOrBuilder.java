@@ -30,11 +30,13 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * name of resource. It will be of form
-   * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;.
+   * Identifier. Name of resource.
+   *
+   * Format:
+   * `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`.
    * </pre>
    *
-   * <code>string name = 1;</code>
+   * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
    *
    * @return The name.
    */
@@ -44,11 +46,13 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * name of resource. It will be of form
-   * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;.
+   * Identifier. Name of resource.
+   *
+   * Format:
+   * `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`.
    * </pre>
    *
-   * <code>string name = 1;</code>
+   * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
    *
    * @return The bytes for name.
    */
@@ -58,7 +62,8 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Output only. [Output only] Create time stamp
+   * Output only. The UTC time at which the inventory report configuration was
+   * created. This is auto-populated.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp create_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -72,7 +77,8 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Output only. [Output only] Create time stamp
+   * Output only. The UTC time at which the inventory report configuration was
+   * created. This is auto-populated.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp create_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -86,7 +92,8 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Output only. [Output only] Create time stamp
+   * Output only. The UTC time at which the inventory report configuration was
+   * created. This is auto-populated.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp create_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -98,7 +105,8 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Output only. [Output only] Update time stamp
+   * Output only. The UTC time at which the inventory report configuration was
+   * updated. This is auto-populated.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp update_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -112,7 +120,8 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Output only. [Output only] Update time stamp
+   * Output only. The UTC time at which the inventory report configuration was
+   * updated. This is auto-populated.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp update_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -126,7 +135,8 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Output only. [Output only] Update time stamp
+   * Output only. The UTC time at which the inventory report configuration was
+   * updated. This is auto-populated.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp update_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -138,10 +148,12 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * The frequency of report generation.
+   * Optional. The frequency of the inventory report generation.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return Whether the frequencyOptions field is set.
    */
@@ -151,10 +163,12 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * The frequency of report generation.
+   * Optional. The frequency of the inventory report generation.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return The frequencyOptions.
    */
@@ -164,10 +178,12 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * The frequency of report generation.
+   * Optional. The frequency of the inventory report generation.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    */
   com.google.cloud.storageinsights.v1.FrequencyOptionsOrBuilder getFrequencyOptionsOrBuilder();
 
@@ -249,7 +265,7 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Report for exporting object metadata.
+   * Options for including object metadata in an inventory report.
    * </pre>
    *
    * <code>
@@ -264,7 +280,7 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Report for exporting object metadata.
+   * Options for including object metadata in an inventory report.
    * </pre>
    *
    * <code>
@@ -279,7 +295,7 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Report for exporting object metadata.
+   * Options for including object metadata in an inventory report.
    * </pre>
    *
    * <code>
@@ -293,10 +309,10 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 10;</code>
+   * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   int getLabelsCount();
 
@@ -304,10 +320,10 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 10;</code>
+   * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   boolean containsLabels(java.lang.String key);
 
@@ -319,10 +335,10 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 10;</code>
+   * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   java.util.Map<java.lang.String, java.lang.String> getLabelsMap();
 
@@ -330,10 +346,10 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 10;</code>
+   * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   /* nullable */
   java.lang.String getLabelsOrDefault(
@@ -345,10 +361,10 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 10;</code>
+   * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   java.lang.String getLabelsOrThrow(java.lang.String key);
 
@@ -356,11 +372,11 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * User provided display name which can be empty and limited to 256 characters
-   * that is editable.
+   * Optional. User provided display name that can be empty and limited to 256
+   * characters that is editable..
    * </pre>
    *
-   * <code>string display_name = 11;</code>
+   * <code>string display_name = 11 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The displayName.
    */
@@ -370,11 +386,11 @@ public interface ReportConfigOrBuilder
    *
    *
    * <pre>
-   * User provided display name which can be empty and limited to 256 characters
-   * that is editable.
+   * Optional. User provided display name that can be empty and limited to 256
+   * characters that is editable..
    * </pre>
    *
-   * <code>string display_name = 11;</code>
+   * <code>string display_name = 11 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bytes for displayName.
    */

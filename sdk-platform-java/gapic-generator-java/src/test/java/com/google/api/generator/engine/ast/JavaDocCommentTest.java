@@ -220,19 +220,17 @@ class JavaDocCommentTest {
         LineFormatter.lines(
             "<p> <b>Warning: </b>This method is for internal use only. Please do not use it"
                 + " directly.\n",
+            "@return This is the correct method return text.\n",
             "@throws java.lang.RuntimeException if the remote call fails.\n",
-            "@deprecated Use the {@link ShelfBookName} class instead.\n",
-            "@return This is the correct method return text.");
+            "@deprecated Use the {@link ShelfBookName} class instead.");
     assertEquals(expected, javaDocComment.comment());
   }
 
   @Test
   void createJavaDocComment_allComponents() {
     // No matter what order `setThrows`, `setDeprecated`, and `setReturn` are called,
-    // They will be printed at the end. And `@param` should be grouped,
-    // they should always be printed right before `@throws`, `@deprecated` and
-    // `@return`.
-    // All other add methods should keep the order of how they are added.
+    // they will be printed at the end in standard Javadoc order: @param, @return, @throws,
+    // @deprecated. All other add methods keep the order in which they are added.
     String content = "this is a test comment";
     String deprecatedText = "Use the {@link ArchivedBookName} class instead.";
     String internalOnlyText =
@@ -281,9 +279,9 @@ class JavaDocCommentTest {
                 + " directly.\n",
             "@param shelfName The name of the shelf where books are published to.\n",
             "@param shelf The shelf to create.\n",
+            "@return This is the method return text.\n",
             "@throws com.google.api.gax.rpc.ApiException if the remote call fails.\n",
-            "@deprecated Use the {@link ArchivedBookName} class instead.\n",
-            "@return This is the method return text.");
+            "@deprecated Use the {@link ArchivedBookName} class instead.");
     assertEquals(expected, javaDocComment.comment());
   }
 }

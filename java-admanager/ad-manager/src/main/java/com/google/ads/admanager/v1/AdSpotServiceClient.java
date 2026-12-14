@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
  *   AdSpotName name = AdSpotName.of("[NETWORK_CODE]", "[AD_SPOT]");
  *   AdSpot response = adSpotServiceClient.getAdSpot(name);
@@ -177,8 +177,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AdSpotServiceSettings to
  * create(). For example:
@@ -190,12 +191,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AdSpotServiceSettings adSpotServiceSettings =
  *     AdSpotServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create(adSpotServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adSpotServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -205,10 +209,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AdSpotServiceSettings adSpotServiceSettings =
  *     AdSpotServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create(adSpotServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adSpotServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -275,7 +282,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   AdSpotName name = AdSpotName.of("[NETWORK_CODE]", "[AD_SPOT]");
    *   AdSpot response = adSpotServiceClient.getAdSpot(name);
@@ -303,7 +310,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   String name = AdSpotName.of("[NETWORK_CODE]", "[AD_SPOT]").toString();
    *   AdSpot response = adSpotServiceClient.getAdSpot(name);
@@ -330,7 +337,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   GetAdSpotRequest request =
    *       GetAdSpotRequest.newBuilder()
@@ -358,7 +365,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   GetAdSpotRequest request =
    *       GetAdSpotRequest.newBuilder()
@@ -385,7 +392,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (AdSpot element : adSpotServiceClient.listAdSpots(parent).iterateAll()) {
@@ -417,7 +424,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (AdSpot element : adSpotServiceClient.listAdSpots(parent).iterateAll()) {
@@ -446,7 +453,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   ListAdSpotsRequest request =
    *       ListAdSpotsRequest.newBuilder()
@@ -481,7 +488,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   ListAdSpotsRequest request =
    *       ListAdSpotsRequest.newBuilder()
@@ -516,7 +523,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   ListAdSpotsRequest request =
    *       ListAdSpotsRequest.newBuilder()
@@ -557,7 +564,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   AdSpot adSpot = AdSpot.newBuilder().build();
@@ -590,7 +597,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   AdSpot adSpot = AdSpot.newBuilder().build();
@@ -620,7 +627,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   CreateAdSpotRequest request =
    *       CreateAdSpotRequest.newBuilder()
@@ -649,7 +656,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   CreateAdSpotRequest request =
    *       CreateAdSpotRequest.newBuilder()
@@ -677,7 +684,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateAdSpotRequest> requests = new ArrayList<>();
@@ -714,7 +721,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateAdSpotRequest> requests = new ArrayList<>();
@@ -748,7 +755,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   BatchCreateAdSpotsRequest request =
    *       BatchCreateAdSpotsRequest.newBuilder()
@@ -777,7 +784,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   BatchCreateAdSpotsRequest request =
    *       BatchCreateAdSpotsRequest.newBuilder()
@@ -807,7 +814,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   AdSpot adSpot = AdSpot.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -837,7 +844,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   UpdateAdSpotRequest request =
    *       UpdateAdSpotRequest.newBuilder()
@@ -866,7 +873,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   UpdateAdSpotRequest request =
    *       UpdateAdSpotRequest.newBuilder()
@@ -894,7 +901,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateAdSpotRequest> requests = new ArrayList<>();
@@ -931,7 +938,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateAdSpotRequest> requests = new ArrayList<>();
@@ -965,7 +972,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   BatchUpdateAdSpotsRequest request =
    *       BatchUpdateAdSpotsRequest.newBuilder()
@@ -994,7 +1001,7 @@ public class AdSpotServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
    *   BatchUpdateAdSpotsRequest request =
    *       BatchUpdateAdSpotsRequest.newBuilder()

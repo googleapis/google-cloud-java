@@ -22,9 +22,7 @@ import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.connection.ClientSideStatementImpl.CompileException;
 import com.google.common.base.Preconditions;
-import com.google.common.collect.Sets;
 import java.util.Collections;
-import java.util.Set;
 import java.util.regex.Pattern;
 
 @InternalApi
@@ -89,6 +87,16 @@ public class SpannerStatementParser extends AbstractStatementParser {
   @Override
   boolean supportsLineFeedInQuotedString() {
     return false;
+  }
+
+  @Override
+  boolean supportsCommentStyleHints() {
+    return false;
+  }
+
+  @Override
+  boolean startsWithStatementHint(String sql) {
+    return sql.startsWith("@");
   }
 
   @Override
@@ -221,41 +229,6 @@ public class SpannerStatementParser extends AbstractStatementParser {
     return res.toString().trim();
   }
 
-  /** Removes any statement hints at the beginning of the statement. */
-  @Override
-  String removeStatementHint(String sql) {
-    // Valid statement hints at the beginning of a query statement can only contain a fixed set of
-    // possible values. Although it is possible to add a @{FORCE_INDEX=...} as a statement hint, the
-    // only allowed value is _BASE_TABLE. This means that we can safely assume that the statement
-    // hint will not contain any special characters, for example a closing curly brace or one of the
-    // keywords SELECT, UPDATE, DELETE, WITH, and that we can keep the check simple by just
-    // searching for the first occurrence of a keyword that should be preceded by a closing curly
-    // brace at the end of the statement hint.
-    int startStatementHintIndex = sql.indexOf('{');
-    // Statement hints are allowed for both queries and DML statements.
-    int startQueryIndex = -1;
-    String upperCaseSql = sql.toUpperCase();
-    Set<String> selectAndDmlStatements =
-        Sets.union(selectStatements, dmlStatements).immutableCopy();
-    for (String keyword : selectAndDmlStatements) {
-      startQueryIndex = upperCaseSql.indexOf(keyword);
-      if (startQueryIndex > -1) {
-        break;
-      }
-    }
-    if (startQueryIndex > -1) {
-      int endStatementHintIndex = sql.substring(0, startQueryIndex).lastIndexOf('}');
-      if (startStatementHintIndex == -1 || startStatementHintIndex > endStatementHintIndex) {
-        // Looks like an invalid statement hint. Just ignore at this point and let the caller handle
-        // the invalid query.
-        return sql;
-      }
-      return removeCommentsAndTrim(sql.substring(endStatementHintIndex + 1));
-    }
-    // Seems invalid, just return the original statement.
-    return sql;
-  }
-
   private boolean isReturning(String sql, int index) {
     return (index >= 1)
         && (index + 12 <= sql.length())
@@ -321,5 +294,71 @@ public class SpannerStatementParser extends AbstractStatementParser {
       }
     }
     return false;
+  }
+
+  @Override
+  String quoteIdentifierInternal(String identifier) {
+    int length = identifier.length();
+    int firstEscapeIndex = -1;
+    for (int index = 0; index < length; index++) {
+      char character = identifier.charAt(index);
+      if (needsGoogleSqlIdentifierEscape(character)) {
+        firstEscapeIndex = index;
+        break;
+      }
+    }
+    if (firstEscapeIndex == -1) {
+      return "`" + identifier + "`";
+    }
+    StringBuilder quoted = new StringBuilder(length + 8);
+    quoted.append(BACKTICK_QUOTE);
+    quoted.append(identifier, 0, firstEscapeIndex);
+    for (int index = firstEscapeIndex; index < length; index++) {
+      char character = identifier.charAt(index);
+      switch (character) {
+        case BACKSLASH:
+          quoted.append("\\\\");
+          break;
+        case BACKTICK_QUOTE:
+          quoted.append("\\`");
+          break;
+        case '\b':
+          quoted.append("\\b");
+          break;
+        case '\f':
+          quoted.append("\\f");
+          break;
+        case '\n':
+          quoted.append("\\n");
+          break;
+        case '\r':
+          quoted.append("\\r");
+          break;
+        case '\t':
+          quoted.append("\\t");
+          break;
+        default:
+          if (isAsciiControlChar(character)) {
+            quoted.append("\\x");
+            if (character < 0x10) {
+              quoted.append('0');
+            }
+            quoted.append(Integer.toHexString(character));
+          } else {
+            quoted.append(character);
+          }
+          break;
+      }
+    }
+    quoted.append(BACKTICK_QUOTE);
+    return quoted.toString();
+  }
+
+  private static boolean needsGoogleSqlIdentifierEscape(char character) {
+    return character == BACKSLASH || character == BACKTICK_QUOTE || isAsciiControlChar(character);
+  }
+
+  private static boolean isAsciiControlChar(char character) {
+    return character < ' ' || character == 0x7F;
   }
 }

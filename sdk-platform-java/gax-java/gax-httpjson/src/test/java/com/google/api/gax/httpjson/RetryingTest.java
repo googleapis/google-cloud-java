@@ -259,11 +259,7 @@ class RetryingTest {
   void retryOnStatusUnknown() {
     ImmutableSet<StatusCode.Code> retryable = ImmutableSet.of(Code.UNKNOWN);
     HttpResponseException throwable =
-        new HttpResponseException.Builder(
-                HttpStatusCodes.STATUS_CODE_TEMPORARY_REDIRECT,
-                "temporary redirect",
-                new HttpHeaders())
-            .build();
+        new HttpResponseException.Builder(600, "unknown status", new HttpHeaders()).build();
     Mockito.when(callInt.futureCall((Integer) any(), (ApiCallContext) any()))
         .thenReturn(ApiFutures.<Integer>immediateFailedFuture(throwable))
         .thenReturn(ApiFutures.<Integer>immediateFailedFuture(throwable))
@@ -282,6 +278,29 @@ class RetryingTest {
     ArgumentCaptor<Integer> argumentCaptor = ArgumentCaptor.forClass(Integer.class);
     verify(callInt, atLeastOnce()).futureCall(argumentCaptor.capture(), any(ApiCallContext.class));
     assertThat(argumentCaptor.getAllValues()).containsExactly(0, 0, 0, 0).inOrder();
+  }
+
+  @Test
+  void noRetryOnRedirectEvenWhenStatusUnknownIsRetryable() {
+    ImmutableSet<StatusCode.Code> retryable = ImmutableSet.of(Code.UNKNOWN);
+    HttpResponseException throwable =
+        new HttpResponseException.Builder(
+                HttpStatusCodes.STATUS_CODE_TEMPORARY_REDIRECT,
+                "temporary redirect",
+                new HttpHeaders())
+            .build();
+    Mockito.when(callInt.futureCall((Integer) any(), (ApiCallContext) any()))
+        .thenReturn(ApiFutures.<Integer>immediateFailedFuture(throwable));
+    UnaryCallSettings<Integer, Integer> callSettings =
+        createSettings(retryable, FAST_RETRY_SETTINGS);
+    UnaryCallable<Integer, Integer> callable =
+        HttpJsonCallableFactory.createUnaryCallable(
+            callInt, callSettings, httpJsonCallSettings, clientContext);
+    ApiException exception = assertThrows(ApiException.class, () -> callable.call(initialRequest));
+    assertThat(exception.isRetryable()).isFalse();
+    assertThat(exception).hasCauseThat().isSameInstanceAs(throwable);
+    assertThat(tracerFactory.getInstance().getAttemptsStarted().get()).isEqualTo(1);
+    assertThat(tracerFactory.getInstance().getAttemptsFailed().get()).isEqualTo(0);
   }
 
   @Test

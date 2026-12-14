@@ -131,8 +131,8 @@ public class SpannerPool {
       if (options.getOAuthTokenHash() != null) {
         return new CredentialsKey(options.getOAuthTokenHash());
       }
-      if (options.getEncodedCredentialsHash() != null) {
-        return new CredentialsKey(options.getEncodedCredentialsHash());
+      if (options.getCredentials() instanceof SpannerOmniCredentials) {
+        return new CredentialsKey(options.getCredentials());
       }
       if (options.getCredentialsProvider() != null && options.getCredentials() != null) {
         return new CredentialsKey(options.getCredentials());
@@ -140,11 +140,11 @@ public class SpannerPool {
       if (options.getFixedCredentials() != null) {
         return new CredentialsKey(options.getFixedCredentials());
       }
+      if (options.getEncodedCredentialsHash() != null) {
+        return new CredentialsKey(options.getEncodedCredentialsHash());
+      }
       if (options.getCredentialsUrl() != null) {
         return new CredentialsKey(options.getCredentialsUrl());
-      }
-      if (options.getCredentials() instanceof SpannerOmniCredentials) {
-        return new CredentialsKey(options.getCredentials());
       }
       return new CredentialsKey(DEFAULT_CREDENTIALS_KEY);
     }
@@ -585,6 +585,14 @@ public class SpannerPool {
     return builder.build().getService();
   }
 
+  @VisibleForTesting
+  boolean hasConnectionKey(ConnectionOptions options) {
+    SpannerPoolKey key = SpannerPoolKey.of(options);
+    synchronized (this) {
+      return connections.containsKey(key);
+    }
+  }
+
   /**
    * Remove the given {@link ConnectionImpl} from the list of connections that should be monitored
    * by this pool.
@@ -725,6 +733,7 @@ public class SpannerPool {
               // Even if the close operation failed, we should remove the spanner object as it is no
               // longer valid.
               spanners.remove(entry.getKey());
+              connections.remove(entry.getKey());
               keysToBeRemoved.add(entry.getKey());
             }
           }

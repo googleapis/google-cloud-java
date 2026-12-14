@@ -41,7 +41,8 @@ public class ConnectionPropertyValue<T> {
     Preconditions.checkNotNull(property, "property must not be null");
     if (!property.isValidValue(value)) {
       throw SpannerExceptionFactory.newSpannerException(
-          ErrorCode.INVALID_ARGUMENT, "Invalid value for property " + property + ": " + value);
+          ErrorCode.INVALID_ARGUMENT,
+          ConnectionProperty.formatInvalidValueMessage(property, value));
     }
     return new ConnectionPropertyValue<>(property, value, value);
   }

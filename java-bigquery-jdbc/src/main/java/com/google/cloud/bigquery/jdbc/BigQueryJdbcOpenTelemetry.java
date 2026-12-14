@@ -18,41 +18,51 @@ package com.google.cloud.bigquery.jdbc;
 
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.auth.Credentials;
-import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.logging.Logging;
 import com.google.cloud.logging.LoggingOptions;
-import com.google.common.hash.Hashing;
+import com.google.common.annotations.VisibleForTesting;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.baggage.Baggage;
+import io.opentelemetry.api.baggage.propagation.W3CBaggagePropagator;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanKind;
 import io.opentelemetry.api.trace.StatusCode;
 import io.opentelemetry.api.trace.Tracer;
+import io.opentelemetry.api.trace.propagation.W3CTraceContextPropagator;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.Scope;
+import io.opentelemetry.context.propagation.ContextPropagators;
+import io.opentelemetry.context.propagation.TextMapPropagator;
 import io.opentelemetry.exporter.otlp.http.trace.OtlpHttpSpanExporter;
 import io.opentelemetry.exporter.otlp.http.trace.OtlpHttpSpanExporterBuilder;
 import io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporter;
+import io.opentelemetry.exporter.otlp.trace.OtlpGrpcSpanExporterBuilder;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
-import io.opentelemetry.sdk.autoconfigure.AutoConfiguredOpenTelemetrySdk;
+import io.opentelemetry.sdk.common.CompletableResultCode;
 import io.opentelemetry.sdk.common.export.ProxyOptions;
+import io.opentelemetry.sdk.resources.Resource;
+import io.opentelemetry.sdk.trace.SdkTracerProvider;
+import io.opentelemetry.sdk.trace.SdkTracerProviderBuilder;
+import io.opentelemetry.sdk.trace.SpanLimits;
+import io.opentelemetry.sdk.trace.export.BatchSpanProcessor;
+import io.opentelemetry.sdk.trace.export.SpanExporter;
 import java.net.InetSocketAddress;
-import java.net.URI;
-import java.nio.charset.StandardCharsets;
 import java.sql.SQLException;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Objects;
 import java.util.concurrent.Callable;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.Supplier;
 import java.util.logging.Handler;
 import java.util.logging.Logger;
 
@@ -69,65 +79,17 @@ class BigQueryJdbcOpenTelemetry {
   public static final String DB_STATEMENT_KEY = "db.statement";
   public static final String DB_STATEMENT_COUNT_KEY = "db.statement.count";
   public static final String DB_BATCH_STATEMENTS_KEY = "db.batch.statements";
-  private static final String OTEL_TRACES_EXPORTER = "otel.traces.exporter";
-  private static final String OTEL_EXPORTER_OTLP_ENDPOINT = "otel.exporter.otlp.endpoint";
-  private static final String OTEL_LOGS_EXPORTER = "otel.logs.exporter";
-  private static final String OTEL_METRICS_EXPORTER = "otel.metrics.exporter";
-  private static final String GOOGLE_CLOUD_PROJECT = "google.cloud.project";
-  private static final String OTLP_ENDPOINT_VALUE = "https://telemetry.googleapis.com:443";
-  private static final URI OTLP_ENDPOINT_URI = URI.create(OTLP_ENDPOINT_VALUE);
-  private static final String EXPORTER_NONE = "none";
-  private static final String EXPORTER_OTLP = "otlp";
-  private static final String OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT =
-      "otel.span.attribute.value.length.limit";
-  private static final String OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT =
-      "otel.attribute.value.length.limit";
-  private static final String DEFAULT_ATTRIBUTE_LENGTH_LIMIT = "32768";
+
+  private static final String OTEL_EXPORTER_OTLP_PROTOCOL_PROPERTY = "otel.exporter.otlp.protocol";
+  private static final String OTEL_EXPORTER_OTLP_PROTOCOL_ENV = "OTEL_EXPORTER_OTLP_PROTOCOL";
+  static final String PROTOCOL_GRPC = "grpc";
+  static final String PROTOCOL_HTTP_PROTOBUF = "http/protobuf";
+  private static final String OTLP_GRPC_ENDPOINT = "https://telemetry.googleapis.com:443";
+  private static final String OTLP_HTTP_ENDPOINT = OTLP_GRPC_ENDPOINT + "/v1/traces";
+  private static final int DEFAULT_ATTRIBUTE_LENGTH_LIMIT = 32768;
+  private static final long SHUTDOWN_TIMEOUT_SECONDS = 10L;
   private static final BigQueryJdbcCustomLogger LOG =
-      new BigQueryJdbcCustomLogger("BigQueryJdbcOpenTelemetry");
-
-  private static final class SdkCacheKey {
-    private final String projectId;
-    private final String credentialsHashOrPath;
-    private final boolean enableTrace;
-    private final String proxyHost;
-    private final String proxyPort;
-
-    SdkCacheKey(
-        String projectId,
-        String credentialsHashOrPath,
-        boolean enableTrace,
-        Map<String, String> proxyProperties) {
-      this.projectId = projectId;
-      this.credentialsHashOrPath = credentialsHashOrPath;
-      this.enableTrace = enableTrace;
-      this.proxyHost =
-          proxyProperties != null
-              ? proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME)
-              : null;
-      this.proxyPort =
-          proxyProperties != null
-              ? proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME)
-              : null;
-    }
-
-    @Override
-    public boolean equals(Object o) {
-      if (this == o) return true;
-      if (o == null || getClass() != o.getClass()) return false;
-      SdkCacheKey that = (SdkCacheKey) o;
-      return enableTrace == that.enableTrace
-          && Objects.equals(projectId, that.projectId)
-          && Objects.equals(credentialsHashOrPath, that.credentialsHashOrPath)
-          && Objects.equals(proxyHost, that.proxyHost)
-          && Objects.equals(proxyPort, that.proxyPort);
-    }
-
-    @Override
-    public int hashCode() {
-      return Objects.hash(projectId, credentialsHashOrPath, enableTrace, proxyHost, proxyPort);
-    }
-  }
+      new BigQueryJdbcCustomLogger(BigQueryJdbcOpenTelemetry.class.getName());
 
   private static final class CachedSdk {
     final OpenTelemetrySdk sdk;
@@ -138,7 +100,7 @@ class BigQueryJdbcOpenTelemetry {
     }
   }
 
-  private static final ConcurrentHashMap<SdkCacheKey, CachedSdk> sdkCache =
+  private static final ConcurrentHashMap<TelemetrySdkCacheKey, CachedSdk> sdkCache =
       new ConcurrentHashMap<>();
 
   static class TelemetryConfig {
@@ -157,10 +119,54 @@ class BigQueryJdbcOpenTelemetry {
   private static final ConcurrentHashMap<String, TelemetryConfig> connectionConfigs =
       new ConcurrentHashMap<>();
 
+  private static final AtomicBoolean shutdownHookRegistered = new AtomicBoolean(false);
+  private static final AtomicBoolean unrecognizedProtocolWarningLogged = new AtomicBoolean(false);
+
   private BigQueryJdbcOpenTelemetry() {}
 
   static {
     ensureGlobalHandlerAttached();
+  }
+
+  private static void ensureShutdownHookRegistered() {
+    if (!shutdownHookRegistered.compareAndSet(false, true)) {
+      return;
+    }
+    try {
+      Runtime.getRuntime()
+          .addShutdownHook(
+              new Thread(
+                  BigQueryJdbcOpenTelemetry::shutdownAllSdks, "bigquery-jdbc-otel-shutdown"));
+    } catch (IllegalStateException | SecurityException e) {
+      // JVM is already shutting down or runtime policy prohibits shutdown hooks.
+      LOG.fine("Unable to register OpenTelemetry shutdown hook: %s", e.getMessage());
+    }
+  }
+
+  @VisibleForTesting
+  static void shutdownAllSdks() {
+    unrecognizedProtocolWarningLogged.set(false);
+    List<CompletableResultCode> shutdownResults = new ArrayList<>();
+    for (TelemetrySdkCacheKey cacheKey : new ArrayList<>(sdkCache.keySet())) {
+      CachedSdk removed = sdkCache.remove(cacheKey);
+      if (removed != null) {
+        shutdownResults.add(removed.sdk.shutdown());
+      }
+    }
+    if (shutdownResults.isEmpty()) {
+      return;
+    }
+    CompletableResultCode combined =
+        CompletableResultCode.ofAll(shutdownResults)
+            .join(SHUTDOWN_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+    if (!combined.isSuccess()) {
+      LOG.warning("OpenTelemetry SDK shutdown did not complete cleanly.");
+    }
+  }
+
+  @VisibleForTesting
+  static int getSdkCacheSizeForTest() {
+    return sdkCache.size();
   }
 
   public static synchronized void ensureGlobalHandlerAttached() {
@@ -203,23 +209,6 @@ class BigQueryJdbcOpenTelemetry {
       String effectiveCredentials,
       String effectiveProjectId,
       Credentials fallbackCredentials,
-      HeaderProvider headerProvider) {
-    return createLoggingClient(
-        enableGcpLogExporter,
-        customOpenTelemetry,
-        effectiveCredentials,
-        effectiveProjectId,
-        fallbackCredentials,
-        headerProvider,
-        null);
-  }
-
-  static Logging createLoggingClient(
-      boolean enableGcpLogExporter,
-      OpenTelemetry customOpenTelemetry,
-      String effectiveCredentials,
-      String effectiveProjectId,
-      Credentials fallbackCredentials,
       HeaderProvider headerProvider,
       String universeDomain) {
 
@@ -230,7 +219,9 @@ class BigQueryJdbcOpenTelemetry {
     try {
       Credentials credentials;
       if (effectiveCredentials != null) {
-        credentials = resolveCredentialsFromString(effectiveCredentials);
+        credentials =
+            TelemetryTransportConfig.resolveCredentialsFromString(
+                effectiveCredentials, Collections.emptyMap(), null);
       } else {
         credentials = fallbackCredentials;
       }
@@ -258,7 +249,7 @@ class BigQueryJdbcOpenTelemetry {
     }
 
     AtomicBoolean shouldClose = new AtomicBoolean(false);
-    for (Map.Entry<SdkCacheKey, CachedSdk> entry : sdkCache.entrySet()) {
+    for (Map.Entry<TelemetrySdkCacheKey, CachedSdk> entry : sdkCache.entrySet()) {
       if (entry.getValue().sdk == openTelemetry) {
         sdkCache.computeIfPresent(
             entry.getKey(),
@@ -277,35 +268,18 @@ class BigQueryJdbcOpenTelemetry {
     }
 
     if (shouldClose.get() && openTelemetry instanceof OpenTelemetrySdk) {
-      try {
-        ((OpenTelemetrySdk) openTelemetry).close();
-      } catch (Exception e) {
-        // Swallow exceptions so that telemetry shutdown failures (e.g. flush timeouts)
-        // do not propagate and disrupt the core BigQueryConnection.close() logic.
-        // Throwing here could prevent the core connection from cleaning up correctly.
-        LOG.warning("Failed to close OpenTelemetry SDK: %s", e.getMessage());
-      }
+      closeSdkQuietly((OpenTelemetrySdk) openTelemetry);
     }
   }
 
-  private static Credentials resolveCredentialsFromString(String credsString) {
-    Map<String, String> authProperties = new java.util.HashMap<>();
-    authProperties.put(
-        BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME,
-        BigQueryJdbcOAuthUtility.AuthType.GOOGLE_SERVICE_ACCOUNT.name()); // Service Account
-
-    if (!BigQueryJdbcOAuthUtility.isFileExists(credsString)) {
-      authProperties.put(BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PROPERTY_NAME, credsString);
-    } else {
-      authProperties.put(BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PATH_PROPERTY_NAME, credsString);
+  private static void closeSdkQuietly(OpenTelemetrySdk sdk) {
+    try {
+      sdk.close();
+    } catch (Exception e) {
+      // Swallow exceptions so that telemetry shutdown failures (e.g. flush timeouts)
+      // do not propagate and disrupt the core BigQueryConnection.close() logic.
+      LOG.warning("Failed to close OpenTelemetry SDK: %s", e.getMessage());
     }
-
-    return BigQueryJdbcOAuthUtility.getCredentials(
-        authProperties,
-        new java.util.HashMap<>(),
-        false,
-        null,
-        BigQueryJdbcOpenTelemetry.class.getName());
   }
 
   public static TelemetryConfig getConnectionConfig(String connectionId) {
@@ -316,55 +290,55 @@ class BigQueryJdbcOpenTelemetry {
     return connectionConfigs.values();
   }
 
-  private static Map<String, String> getAuthHeaders(Credentials credentials, String projectId) {
-    try {
+  /** Supplies Google auth and user-project headers for OTLP trace export. */
+  private static final class TraceAuthHeaderSupplier implements Supplier<Map<String, String>> {
+    private final Credentials credentials;
+    private final String projectId;
 
-      Map<String, List<String>> metadata = credentials.getRequestMetadata();
-      Map<String, String> headers = new HashMap<>();
-      metadata.forEach(
-          (headerKey, headerValues) -> {
-            if (!headerValues.isEmpty()) {
-              headers.put(headerKey, headerValues.get(0));
-            }
-          });
-      if (projectId != null && !projectId.isEmpty()) {
-        headers.put("x-goog-user-project", projectId);
-        headers.put("x-goog-request-params", "project=" + projectId);
-        headers.put("x-goog-request-reason", "bigquery-jdbc");
+    private TraceAuthHeaderSupplier(Credentials credentials, String projectId) {
+      this.credentials = credentials;
+      this.projectId = projectId;
+    }
+
+    @Override
+    public Map<String, String> get() {
+      try {
+        Map<String, List<String>> metadata = credentials.getRequestMetadata();
+        Map<String, String> headers = new HashMap<>();
+        metadata.forEach(
+            (headerKey, headerValues) -> {
+              if (!headerValues.isEmpty()) {
+                headers.put(headerKey, headerValues.get(0));
+              }
+            });
+        if (projectId != null) {
+          headers.put("x-goog-user-project", projectId);
+          headers.put("x-goog-request-params", "project=" + projectId);
+          headers.put("x-goog-request-reason", "bigquery-jdbc");
+        }
+        return headers;
+      } catch (Exception e) {
+        // Log the warning and return an empty map so any dynamic refresh failure fails cleanly
+        // without attaching credentials or disrupting JDBC execution.
+        LOG.warning(e, "Failed to get auth headers");
+        return Collections.emptyMap();
       }
-      return headers;
-    } catch (Exception e) {
-      // We log the warning and return an empty map, allowing the exporter to fail gracefully
-      // with a standard OTLP response code (e.g., 401 Unauthorized) handled by OTel.
-      LOG.warning(e, "Failed to get auth headers");
-      return new HashMap<>();
     }
-  }
-
-  private static String getCredentialsIdentifier(String credentials) {
-    if (credentials == null) {
-      return "";
-    }
-    byte[] credsBytes = credentials.getBytes(StandardCharsets.UTF_8);
-    if (BigQueryJdbcOAuthUtility.isJson(credsBytes)) {
-      return Hashing.sha256().hashString(credentials, StandardCharsets.UTF_8).toString();
-    }
-    return credentials;
   }
 
   /**
-   * Initializes or returns the OpenTelemetry instance based on hybrid logic. Prefer
-   * customOpenTelemetry if provided; fallback to an auto-configured GCP exporter if requested.
+   * Initializes or returns the OpenTelemetry instance for a connection. Prefers {@code
+   * customOpenTelemetry} or {@code GlobalOpenTelemetry} when configured; otherwise builds and
+   * caches a driver-owned programmatic {@link OpenTelemetrySdk} isolated from ambient {@code
+   * OTEL_*} endpoint, header, sampler, and exporter settings.
    */
-  public static OpenTelemetry getOpenTelemetry(
+  static OpenTelemetry getOpenTelemetry(
       boolean useGlobalOpenTelemetry,
       boolean enableGcpTraceExporter,
       boolean enableGcpLogExporter,
       OpenTelemetry customOpenTelemetry,
-      String gcpTelemetryCredentials,
-      String gcpTelemetryProjectId,
-      Credentials fallbackCredentials,
-      Map<String, String> proxyProperties) {
+      TelemetryTransportConfig transportConfig)
+      throws BigQueryJdbcException {
 
     if (customOpenTelemetry != null) {
       return customOpenTelemetry;
@@ -378,12 +352,15 @@ class BigQueryJdbcOpenTelemetry {
       return OpenTelemetry.noop();
     }
 
-    SdkCacheKey key =
-        new SdkCacheKey(
-            gcpTelemetryProjectId,
-            getCredentialsIdentifier(gcpTelemetryCredentials),
-            enableGcpTraceExporter,
-            proxyProperties);
+    String protocol = null;
+    TelemetrySdkCacheKey key;
+    if (enableGcpTraceExporter) {
+      protocol = resolveOtlpProtocol();
+      key = TelemetrySdkCacheKey.forTrace(protocol, transportConfig);
+    } else {
+      key = TelemetrySdkCacheKey.forLogOnly(transportConfig.projectId);
+    }
+
     CachedSdk fastCheck = sdkCache.get(key);
     if (fastCheck != null) {
       CachedSdk result =
@@ -398,114 +375,161 @@ class BigQueryJdbcOpenTelemetry {
       }
     }
 
-    Map<String, String> props = new HashMap<>();
+    OpenTelemetrySdk newSdk =
+        buildOpenTelemetrySdk(enableGcpTraceExporter, transportConfig, protocol);
+    ensureShutdownHookRegistered();
 
-    if (enableGcpTraceExporter) {
-      props.put(OTEL_TRACES_EXPORTER, EXPORTER_OTLP);
-      props.put(OTEL_EXPORTER_OTLP_ENDPOINT, OTLP_ENDPOINT_VALUE);
-    } else {
-      props.put(OTEL_TRACES_EXPORTER, EXPORTER_NONE);
-    }
-
-    // Logs are handled directly via GCP logging
-    props.put(OTEL_LOGS_EXPORTER, EXPORTER_NONE);
-    // Metrics are deferred to a future phase
-    props.put(OTEL_METRICS_EXPORTER, EXPORTER_NONE);
-
-    if (gcpTelemetryProjectId != null) {
-      props.put(GOOGLE_CLOUD_PROJECT, gcpTelemetryProjectId);
-    }
-
-    // Set safe, generous default limits on attribute value lengths (32KB) to protect
-    // customers from GCP Cloud Trace 64KB span ingestion failures when logging massive
-    // exception stack traces or database schema metadata.
-    // Respect any existing user configuration overrides.
-    if (!props.containsKey(OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT)) {
-      props.put(OTEL_SPAN_ATTRIBUTE_VALUE_LENGTH_LIMIT, DEFAULT_ATTRIBUTE_LENGTH_LIMIT);
-    }
-    if (!props.containsKey(OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT)) {
-      props.put(OTEL_ATTRIBUTE_VALUE_LENGTH_LIMIT, DEFAULT_ATTRIBUTE_LENGTH_LIMIT);
-    }
-
-    AutoConfiguredOpenTelemetrySdk autoConfigured =
-        AutoConfiguredOpenTelemetrySdk.builder()
-            .addPropertiesSupplier(() -> props)
-            .addResourceCustomizer(
-                (resource, configProperties) -> {
-                  if (gcpTelemetryProjectId != null) {
-                    return resource.merge(
-                        io.opentelemetry.sdk.resources.Resource.builder()
-                            .put("gcp.project_id", gcpTelemetryProjectId)
-                            .build());
-                  }
-                  return resource;
-                })
-            .addSpanExporterCustomizer(
-                (spanExporter, configProperties) -> {
-                  try {
-                    Credentials credentials;
-                    if (gcpTelemetryCredentials != null) {
-                      credentials = resolveCredentialsFromString(gcpTelemetryCredentials);
-                    } else {
-                      credentials = fallbackCredentials;
-                    }
-
-                    if (credentials instanceof GoogleCredentials) {
-                      GoogleCredentials googleCredentials = (GoogleCredentials) credentials;
-                      if (googleCredentials.createScopedRequired()) {
-                        credentials =
-                            googleCredentials.createScoped(
-                                Collections.singletonList(
-                                    "https://www.googleapis.com/auth/cloud-platform"));
-                      }
-                    }
-
-                    final Credentials finalCredentials = credentials;
-
-                    if (spanExporter instanceof OtlpHttpSpanExporter) {
-                      OtlpHttpSpanExporterBuilder builder =
-                          ((OtlpHttpSpanExporter) spanExporter).toBuilder();
-                      builder.setHeaders(
-                          () -> getAuthHeaders(finalCredentials, gcpTelemetryProjectId));
-
-                      ProxyOptions proxyOptions = createProxyOptions(proxyProperties);
-                      if (proxyOptions != null) {
-                        builder.setProxy(proxyOptions);
-                      }
-
-                      return builder.build();
-                    }
-                    if (spanExporter instanceof OtlpGrpcSpanExporter) {
-                      return ((OtlpGrpcSpanExporter) spanExporter)
-                          .toBuilder()
-                              .setHeaders(
-                                  () -> getAuthHeaders(finalCredentials, gcpTelemetryProjectId))
-                              .build();
-                    }
-                  } catch (Exception e) {
-                    LOG.warning(
-                        e,
-                        "Failed to resolve telemetry credentials. Telemetry will be exported using"
-                            + " default OpenTelemetry configuration (custom authentication headers"
-                            + " will not be injected).");
-                  }
-                  return spanExporter;
-                })
-            .build();
-
-    OpenTelemetrySdk newSdk = autoConfigured.getOpenTelemetrySdk();
-
-    return sdkCache.compute(
+    CachedSdk computed =
+        sdkCache.compute(
             key,
-            (k, cachedSdk) -> {
-              if (cachedSdk != null) {
-                cachedSdk.refCount.incrementAndGet();
-                newSdk.close(); // Clean up the duplicate we just made
-                return cachedSdk;
+            (k, existingSdk) -> {
+              if (existingSdk != null) {
+                existingSdk.refCount.incrementAndGet();
+                return existingSdk;
               }
               return new CachedSdk(newSdk);
-            })
-        .sdk;
+            });
+
+    if (computed.sdk != newSdk) {
+      closeSdkQuietly(newSdk);
+    }
+    return computed.sdk;
+  }
+
+  private static OpenTelemetrySdk buildOpenTelemetrySdk(
+      boolean enableGcpTraceExporter, TelemetryTransportConfig transportConfig, String protocol)
+      throws BigQueryJdbcException {
+
+    Resource resource = Resource.getDefault();
+    if (transportConfig.projectId != null) {
+      resource =
+          resource.merge(
+              Resource.builder().put("gcp.project_id", transportConfig.projectId).build());
+    }
+
+    SdkTracerProviderBuilder tracerProviderBuilder =
+        SdkTracerProvider.builder()
+            .setResource(resource)
+            .setSpanLimits(
+                SpanLimits.builder()
+                    .setMaxAttributeValueLength(DEFAULT_ATTRIBUTE_LENGTH_LIMIT)
+                    .build());
+
+    if (enableGcpTraceExporter) {
+      Credentials resolvedExporterCredentials =
+          transportConfig.resolveCredentials(TelemetryTransportConfig.CLOUD_PLATFORM_SCOPE);
+      ProxyOptions proxyOptions =
+          transportConfig.hasProxy() ? createProxyOptions(transportConfig.proxyProperties) : null;
+
+      SpanExporter spanExporter =
+          buildSpanExporter(
+              protocol,
+              transportConfig.otlpEndpointOverride,
+              transportConfig.projectId,
+              resolvedExporterCredentials,
+              proxyOptions);
+      tracerProviderBuilder.addSpanProcessor(BatchSpanProcessor.builder(spanExporter).build());
+    }
+
+    return OpenTelemetrySdk.builder()
+        .setTracerProvider(tracerProviderBuilder.build())
+        .setPropagators(
+            ContextPropagators.create(
+                TextMapPropagator.composite(
+                    W3CTraceContextPropagator.getInstance(), W3CBaggagePropagator.getInstance())))
+        .build();
+  }
+
+  static String resolveOtlpProtocol() {
+    return resolveOtlpProtocol(
+        () -> getSystemPropertySafely(OTEL_EXPORTER_OTLP_PROTOCOL_PROPERTY),
+        () -> getEnvSafely(OTEL_EXPORTER_OTLP_PROTOCOL_ENV));
+  }
+
+  private static String getSystemPropertySafely(String key) {
+    try {
+      return System.getProperty(key);
+    } catch (SecurityException e) {
+      return null;
+    }
+  }
+
+  private static String getEnvSafely(String key) {
+    try {
+      return System.getenv(key);
+    } catch (SecurityException e) {
+      return null;
+    }
+  }
+
+  @VisibleForTesting
+  static String resolveOtlpProtocol(
+      Supplier<String> sysPropSupplier, Supplier<String> envSupplier) {
+    String configuredProtocol = sysPropSupplier.get();
+    if (configuredProtocol == null || configuredProtocol.trim().isEmpty()) {
+      configuredProtocol = envSupplier.get();
+    }
+    if (configuredProtocol != null) {
+      String trimmed = configuredProtocol.trim();
+      if (PROTOCOL_HTTP_PROTOBUF.equalsIgnoreCase(trimmed)) {
+        return PROTOCOL_HTTP_PROTOBUF;
+      }
+      if (!trimmed.isEmpty()
+          && !PROTOCOL_GRPC.equalsIgnoreCase(trimmed)
+          && unrecognizedProtocolWarningLogged.compareAndSet(false, true)) {
+        LOG.warning("Unsupported OTLP protocol '%s'; defaulting to '%s'.", trimmed, PROTOCOL_GRPC);
+      }
+    }
+    return PROTOCOL_GRPC;
+  }
+
+  @VisibleForTesting
+  static SpanExporter buildSpanExporter(
+      String protocol,
+      String endpointOverride,
+      String projectId,
+      Credentials credentials,
+      ProxyOptions proxyOptions) {
+    Supplier<Map<String, String>> headersSupplier =
+        credentials != null ? new TraceAuthHeaderSupplier(credentials, projectId) : null;
+
+    if (PROTOCOL_HTTP_PROTOBUF.equals(protocol)) {
+      String endpoint = endpointOverride != null ? endpointOverride : OTLP_HTTP_ENDPOINT;
+      LOG.fine(
+          "Building OpenTelemetry trace exporter: protocol=%s endpoint=%s proxy=%s",
+          protocol, endpoint, proxyOptions != null);
+      OtlpHttpSpanExporterBuilder httpBuilder =
+          OtlpHttpSpanExporter.builder().setEndpoint(endpoint);
+      if (headersSupplier != null) {
+        httpBuilder.setHeaders(headersSupplier);
+      }
+      if (proxyOptions != null) {
+        httpBuilder.setProxy(proxyOptions);
+      }
+      return httpBuilder.build();
+    }
+
+    String endpoint = endpointOverride != null ? endpointOverride : OTLP_GRPC_ENDPOINT;
+    if (proxyOptions != null) {
+      LOG.warning(
+          "Proxy configuration is ignored for gRPC OTLP protocol. Use 'http/protobuf' if proxy"
+              + " support is required.");
+    }
+    LOG.fine(
+        "Building OpenTelemetry trace exporter: protocol=%s endpoint=%s proxy=%s",
+        protocol, endpoint, false);
+    OtlpGrpcSpanExporterBuilder grpcBuilder = OtlpGrpcSpanExporter.builder().setEndpoint(endpoint);
+    if (headersSupplier != null) {
+      grpcBuilder.setHeaders(headersSupplier);
+    }
+    return grpcBuilder.build();
+  }
+
+  private static ProxyOptions createProxyOptions(Map<String, String> proxyProperties) {
+    String host = proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME);
+    int port =
+        Integer.parseInt(proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME));
+    return ProxyOptions.create(InetSocketAddress.createUnresolved(host, port));
   }
 
   /** Gets a Tracer for the JDBC driver instrumentation scope. */
@@ -560,26 +584,5 @@ class BigQueryJdbcOpenTelemetry {
     } finally {
       span.end();
     }
-  }
-
-  private static ProxyOptions createProxyOptions(Map<String, String> proxyProperties) {
-    if (proxyProperties == null) {
-      return null;
-    }
-
-    final String host = proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME);
-    final String portStr = proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME);
-    if (host == null || host.isEmpty() || portStr == null || portStr.isEmpty()) {
-      return null;
-    }
-
-    int port;
-    try {
-      port = Integer.parseInt(portStr);
-    } catch (NumberFormatException e) {
-      throw new BigQueryJdbcRuntimeException("Invalid proxy port number: " + portStr, e);
-    }
-
-    return ProxyOptions.create(InetSocketAddress.createUnresolved(host, port));
   }
 }

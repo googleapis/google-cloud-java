@@ -63,7 +63,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
  *   HubName name = HubName.of("[PROJECT]", "[HUB]");
  *   Hub response = hubServiceClient.getHub(name);
@@ -127,7 +127,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createHubAsync(CreateHubRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHubAsync(LocationName parent, Hub hub, String hubId)
  *           <li><p> createHubAsync(String parent, Hub hub, String hubId)
@@ -147,7 +147,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateHubAsync(UpdateHubRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateHubAsync(Hub hub, FieldMask updateMask)
  *      </ul>
@@ -166,7 +166,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteHubAsync(DeleteHubRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteHubAsync(HubName name)
  *           <li><p> deleteHubAsync(String name)
@@ -265,7 +265,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSpokeAsync(CreateSpokeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSpokeAsync(LocationName parent, Spoke spoke, String spokeId)
  *           <li><p> createSpokeAsync(String parent, Spoke spoke, String spokeId)
@@ -285,7 +285,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSpokeAsync(UpdateSpokeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSpokeAsync(Spoke spoke, FieldMask updateMask)
  *      </ul>
@@ -304,7 +304,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> rejectHubSpokeAsync(RejectHubSpokeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> rejectHubSpokeAsync(HubName name, SpokeName spokeUri)
  *           <li><p> rejectHubSpokeAsync(HubName name, String spokeUri)
@@ -326,7 +326,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> acceptHubSpokeAsync(AcceptHubSpokeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> acceptHubSpokeAsync(HubName name, SpokeName spokeUri)
  *           <li><p> acceptHubSpokeAsync(HubName name, String spokeUri)
@@ -348,7 +348,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> acceptSpokeUpdateAsync(AcceptSpokeUpdateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> acceptSpokeUpdateAsync(HubName name, SpokeName spokeUri, String spokeEtag)
  *           <li><p> acceptSpokeUpdateAsync(HubName name, String spokeUri, String spokeEtag)
@@ -370,7 +370,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> rejectSpokeUpdateAsync(RejectSpokeUpdateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> rejectSpokeUpdateAsync(HubName name, SpokeName spokeUri, String spokeEtag)
  *           <li><p> rejectSpokeUpdateAsync(HubName name, String spokeUri, String spokeEtag)
@@ -392,7 +392,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSpokeAsync(DeleteSpokeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSpokeAsync(SpokeName name)
  *           <li><p> deleteSpokeAsync(String name)
@@ -529,7 +529,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGroupAsync(UpdateGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGroupAsync(Group group, FieldMask updateMask)
  *      </ul>
@@ -548,7 +548,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGatewayAdvertisedRouteAsync(CreateGatewayAdvertisedRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGatewayAdvertisedRouteAsync(SpokeName parent, GatewayAdvertisedRoute gatewayAdvertisedRoute, String gatewayAdvertisedRouteId)
  *           <li><p> createGatewayAdvertisedRouteAsync(String parent, GatewayAdvertisedRoute gatewayAdvertisedRoute, String gatewayAdvertisedRouteId)
@@ -607,7 +607,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGatewayAdvertisedRouteAsync(UpdateGatewayAdvertisedRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGatewayAdvertisedRouteAsync(GatewayAdvertisedRoute gatewayAdvertisedRoute, FieldMask updateMask)
  *      </ul>
@@ -626,7 +626,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGatewayAdvertisedRouteAsync(DeleteGatewayAdvertisedRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGatewayAdvertisedRouteAsync(GatewayAdvertisedRouteName name)
  *           <li><p> deleteGatewayAdvertisedRouteAsync(String name)
@@ -716,8 +716,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of HubServiceSettings to
  * create(). For example:
@@ -729,12 +730,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * HubServiceSettings hubServiceSettings =
  *     HubServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * HubServiceClient hubServiceClient = HubServiceClient.create(hubServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * hubServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -744,10 +748,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * HubServiceSettings hubServiceSettings =
  *     HubServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * HubServiceClient hubServiceClient = HubServiceClient.create(hubServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * hubServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -823,7 +830,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Hub element : hubServiceClient.listHubs(parent).iterateAll()) {
@@ -852,7 +859,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Hub element : hubServiceClient.listHubs(parent).iterateAll()) {
@@ -880,7 +887,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListHubsRequest request =
    *       ListHubsRequest.newBuilder()
@@ -914,7 +921,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListHubsRequest request =
    *       ListHubsRequest.newBuilder()
@@ -947,7 +954,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListHubsRequest request =
    *       ListHubsRequest.newBuilder()
@@ -987,7 +994,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   Hub response = hubServiceClient.getHub(name);
@@ -1014,7 +1021,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   Hub response = hubServiceClient.getHub(name);
@@ -1040,7 +1047,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetHubRequest request =
    *       GetHubRequest.newBuilder().setName(HubName.of("[PROJECT]", "[HUB]").toString()).build();
@@ -1066,7 +1073,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetHubRequest request =
    *       GetHubRequest.newBuilder().setName(HubName.of("[PROJECT]", "[HUB]").toString()).build();
@@ -1091,7 +1098,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Hub hub = Hub.newBuilder().build();
@@ -1127,7 +1134,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Hub hub = Hub.newBuilder().build();
@@ -1159,7 +1166,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateHubRequest request =
    *       CreateHubRequest.newBuilder()
@@ -1190,7 +1197,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateHubRequest request =
    *       CreateHubRequest.newBuilder()
@@ -1222,7 +1229,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateHubRequest request =
    *       CreateHubRequest.newBuilder()
@@ -1252,7 +1259,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   Hub hub = Hub.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1285,7 +1292,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateHubRequest request =
    *       UpdateHubRequest.newBuilder()
@@ -1315,7 +1322,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateHubRequest request =
    *       UpdateHubRequest.newBuilder()
@@ -1346,7 +1353,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateHubRequest request =
    *       UpdateHubRequest.newBuilder()
@@ -1375,7 +1382,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   hubServiceClient.deleteHubAsync(name).get();
@@ -1402,7 +1409,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   hubServiceClient.deleteHubAsync(name).get();
@@ -1428,7 +1435,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteHubRequest request =
    *       DeleteHubRequest.newBuilder()
@@ -1457,7 +1464,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteHubRequest request =
    *       DeleteHubRequest.newBuilder()
@@ -1487,7 +1494,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteHubRequest request =
    *       DeleteHubRequest.newBuilder()
@@ -1517,7 +1524,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   for (Spoke element : hubServiceClient.listHubSpokes(name).iterateAll()) {
@@ -1548,7 +1555,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   for (Spoke element : hubServiceClient.listHubSpokes(name).iterateAll()) {
@@ -1578,7 +1585,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListHubSpokesRequest request =
    *       ListHubSpokesRequest.newBuilder()
@@ -1615,7 +1622,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListHubSpokesRequest request =
    *       ListHubSpokesRequest.newBuilder()
@@ -1652,7 +1659,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListHubSpokesRequest request =
    *       ListHubSpokesRequest.newBuilder()
@@ -1693,7 +1700,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   for (HubStatusEntry element : hubServiceClient.queryHubStatus(name).iterateAll()) {
@@ -1722,7 +1729,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   for (HubStatusEntry element : hubServiceClient.queryHubStatus(name).iterateAll()) {
@@ -1750,7 +1757,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   QueryHubStatusRequest request =
    *       QueryHubStatusRequest.newBuilder()
@@ -1785,7 +1792,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   QueryHubStatusRequest request =
    *       QueryHubStatusRequest.newBuilder()
@@ -1821,7 +1828,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   QueryHubStatusRequest request =
    *       QueryHubStatusRequest.newBuilder()
@@ -1863,7 +1870,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Spoke element : hubServiceClient.listSpokes(parent).iterateAll()) {
@@ -1892,7 +1899,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Spoke element : hubServiceClient.listSpokes(parent).iterateAll()) {
@@ -1920,7 +1927,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListSpokesRequest request =
    *       ListSpokesRequest.newBuilder()
@@ -1954,7 +1961,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListSpokesRequest request =
    *       ListSpokesRequest.newBuilder()
@@ -1987,7 +1994,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListSpokesRequest request =
    *       ListSpokesRequest.newBuilder()
@@ -2027,7 +2034,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   SpokeName name = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
    *   Spoke response = hubServiceClient.getSpoke(name);
@@ -2054,7 +2061,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
    *   Spoke response = hubServiceClient.getSpoke(name);
@@ -2080,7 +2087,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetSpokeRequest request =
    *       GetSpokeRequest.newBuilder()
@@ -2108,7 +2115,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetSpokeRequest request =
    *       GetSpokeRequest.newBuilder()
@@ -2135,7 +2142,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Spoke spoke = Spoke.newBuilder().build();
@@ -2171,7 +2178,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Spoke spoke = Spoke.newBuilder().build();
@@ -2207,7 +2214,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateSpokeRequest request =
    *       CreateSpokeRequest.newBuilder()
@@ -2239,7 +2246,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateSpokeRequest request =
    *       CreateSpokeRequest.newBuilder()
@@ -2271,7 +2278,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateSpokeRequest request =
    *       CreateSpokeRequest.newBuilder()
@@ -2301,7 +2308,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   Spoke spoke = Spoke.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2334,7 +2341,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateSpokeRequest request =
    *       UpdateSpokeRequest.newBuilder()
@@ -2365,7 +2372,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateSpokeRequest request =
    *       UpdateSpokeRequest.newBuilder()
@@ -2396,7 +2403,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateSpokeRequest request =
    *       UpdateSpokeRequest.newBuilder()
@@ -2427,7 +2434,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   SpokeName spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
@@ -2462,7 +2469,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   String spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
@@ -2497,7 +2504,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   SpokeName spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
@@ -2532,7 +2539,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   String spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
@@ -2564,7 +2571,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   RejectHubSpokeRequest request =
    *       RejectHubSpokeRequest.newBuilder()
@@ -2598,7 +2605,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   RejectHubSpokeRequest request =
    *       RejectHubSpokeRequest.newBuilder()
@@ -2632,7 +2639,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   RejectHubSpokeRequest request =
    *       RejectHubSpokeRequest.newBuilder()
@@ -2662,7 +2669,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   SpokeName spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
@@ -2695,7 +2702,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   String spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
@@ -2728,7 +2735,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   SpokeName spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
@@ -2761,7 +2768,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   String spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
@@ -2791,7 +2798,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   AcceptHubSpokeRequest request =
    *       AcceptHubSpokeRequest.newBuilder()
@@ -2822,7 +2829,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   AcceptHubSpokeRequest request =
    *       AcceptHubSpokeRequest.newBuilder()
@@ -2853,7 +2860,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   AcceptHubSpokeRequest request =
    *       AcceptHubSpokeRequest.newBuilder()
@@ -2882,7 +2889,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   SpokeName spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
@@ -2919,7 +2926,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   String spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
@@ -2956,7 +2963,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   SpokeName spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
@@ -2993,7 +3000,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   String spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
@@ -3030,7 +3037,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   AcceptSpokeUpdateRequest request =
    *       AcceptSpokeUpdateRequest.newBuilder()
@@ -3062,7 +3069,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   AcceptSpokeUpdateRequest request =
    *       AcceptSpokeUpdateRequest.newBuilder()
@@ -3095,7 +3102,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   AcceptSpokeUpdateRequest request =
    *       AcceptSpokeUpdateRequest.newBuilder()
@@ -3126,7 +3133,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   SpokeName spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
@@ -3163,7 +3170,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName name = HubName.of("[PROJECT]", "[HUB]");
    *   String spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
@@ -3200,7 +3207,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   SpokeName spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
@@ -3237,7 +3244,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubName.of("[PROJECT]", "[HUB]").toString();
    *   String spokeUri = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
@@ -3274,7 +3281,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   RejectSpokeUpdateRequest request =
    *       RejectSpokeUpdateRequest.newBuilder()
@@ -3307,7 +3314,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   RejectSpokeUpdateRequest request =
    *       RejectSpokeUpdateRequest.newBuilder()
@@ -3341,7 +3348,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   RejectSpokeUpdateRequest request =
    *       RejectSpokeUpdateRequest.newBuilder()
@@ -3373,7 +3380,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   SpokeName name = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
    *   hubServiceClient.deleteSpokeAsync(name).get();
@@ -3401,7 +3408,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
    *   hubServiceClient.deleteSpokeAsync(name).get();
@@ -3427,7 +3434,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteSpokeRequest request =
    *       DeleteSpokeRequest.newBuilder()
@@ -3457,7 +3464,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteSpokeRequest request =
    *       DeleteSpokeRequest.newBuilder()
@@ -3487,7 +3494,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteSpokeRequest request =
    *       DeleteSpokeRequest.newBuilder()
@@ -3515,7 +3522,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   RouteTableName name = RouteTableName.of("[PROJECT]", "[HUB]", "[ROUTE_TABLE]");
    *   RouteTable response = hubServiceClient.getRouteTable(name);
@@ -3542,7 +3549,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = RouteTableName.of("[PROJECT]", "[HUB]", "[ROUTE_TABLE]").toString();
    *   RouteTable response = hubServiceClient.getRouteTable(name);
@@ -3568,7 +3575,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetRouteTableRequest request =
    *       GetRouteTableRequest.newBuilder()
@@ -3596,7 +3603,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetRouteTableRequest request =
    *       GetRouteTableRequest.newBuilder()
@@ -3623,7 +3630,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubRouteName name = HubRouteName.of("[PROJECT]", "[HUB]", "[ROUTE_TABLE]", "[ROUTE]");
    *   Route response = hubServiceClient.getRoute(name);
@@ -3650,7 +3657,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = HubRouteName.of("[PROJECT]", "[HUB]", "[ROUTE_TABLE]", "[ROUTE]").toString();
    *   Route response = hubServiceClient.getRoute(name);
@@ -3676,7 +3683,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetRouteRequest request =
    *       GetRouteRequest.newBuilder()
@@ -3704,7 +3711,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetRouteRequest request =
    *       GetRouteRequest.newBuilder()
@@ -3731,7 +3738,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   RouteTableName parent = RouteTableName.of("[PROJECT]", "[HUB]", "[ROUTE_TABLE]");
    *   for (Route element : hubServiceClient.listRoutes(parent).iterateAll()) {
@@ -3760,7 +3767,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = RouteTableName.of("[PROJECT]", "[HUB]", "[ROUTE_TABLE]").toString();
    *   for (Route element : hubServiceClient.listRoutes(parent).iterateAll()) {
@@ -3788,7 +3795,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListRoutesRequest request =
    *       ListRoutesRequest.newBuilder()
@@ -3822,7 +3829,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListRoutesRequest request =
    *       ListRoutesRequest.newBuilder()
@@ -3855,7 +3862,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListRoutesRequest request =
    *       ListRoutesRequest.newBuilder()
@@ -3895,7 +3902,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName parent = HubName.of("[PROJECT]", "[HUB]");
    *   for (RouteTable element : hubServiceClient.listRouteTables(parent).iterateAll()) {
@@ -3926,7 +3933,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = HubName.of("[PROJECT]", "[HUB]").toString();
    *   for (RouteTable element : hubServiceClient.listRouteTables(parent).iterateAll()) {
@@ -3954,7 +3961,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListRouteTablesRequest request =
    *       ListRouteTablesRequest.newBuilder()
@@ -3988,7 +3995,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListRouteTablesRequest request =
    *       ListRouteTablesRequest.newBuilder()
@@ -4023,7 +4030,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListRouteTablesRequest request =
    *       ListRouteTablesRequest.newBuilder()
@@ -4064,7 +4071,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GroupName name = GroupName.of("[PROJECT]", "[HUB]", "[GROUP]");
    *   Group response = hubServiceClient.getGroup(name);
@@ -4091,7 +4098,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name = GroupName.of("[PROJECT]", "[HUB]", "[GROUP]").toString();
    *   Group response = hubServiceClient.getGroup(name);
@@ -4117,7 +4124,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetGroupRequest request =
    *       GetGroupRequest.newBuilder()
@@ -4145,7 +4152,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetGroupRequest request =
    *       GetGroupRequest.newBuilder()
@@ -4172,7 +4179,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   HubName parent = HubName.of("[PROJECT]", "[HUB]");
    *   for (Group element : hubServiceClient.listGroups(parent).iterateAll()) {
@@ -4201,7 +4208,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = HubName.of("[PROJECT]", "[HUB]").toString();
    *   for (Group element : hubServiceClient.listGroups(parent).iterateAll()) {
@@ -4229,7 +4236,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -4263,7 +4270,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -4296,7 +4303,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListGroupsRequest request =
    *       ListGroupsRequest.newBuilder()
@@ -4336,7 +4343,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   Group group = Group.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4369,7 +4376,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -4400,7 +4407,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -4431,7 +4438,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateGroupRequest request =
    *       UpdateGroupRequest.newBuilder()
@@ -4460,7 +4467,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   SpokeName parent = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
    *   GatewayAdvertisedRoute gatewayAdvertisedRoute = GatewayAdvertisedRoute.newBuilder().build();
@@ -4503,7 +4510,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
    *   GatewayAdvertisedRoute gatewayAdvertisedRoute = GatewayAdvertisedRoute.newBuilder().build();
@@ -4546,7 +4553,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateGatewayAdvertisedRouteRequest request =
    *       CreateGatewayAdvertisedRouteRequest.newBuilder()
@@ -4579,7 +4586,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateGatewayAdvertisedRouteRequest request =
    *       CreateGatewayAdvertisedRouteRequest.newBuilder()
@@ -4612,7 +4619,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   CreateGatewayAdvertisedRouteRequest request =
    *       CreateGatewayAdvertisedRouteRequest.newBuilder()
@@ -4644,7 +4651,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GatewayAdvertisedRouteName name =
    *       GatewayAdvertisedRouteName.of(
@@ -4676,7 +4683,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name =
    *       GatewayAdvertisedRouteName.of(
@@ -4706,7 +4713,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetGatewayAdvertisedRouteRequest request =
    *       GetGatewayAdvertisedRouteRequest.newBuilder()
@@ -4738,7 +4745,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetGatewayAdvertisedRouteRequest request =
    *       GetGatewayAdvertisedRouteRequest.newBuilder()
@@ -4770,7 +4777,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   SpokeName parent = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]");
    *   for (GatewayAdvertisedRoute element :
@@ -4803,7 +4810,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String parent = SpokeName.of("[PROJECT]", "[LOCATION]", "[SPOKE]").toString();
    *   for (GatewayAdvertisedRoute element :
@@ -4833,7 +4840,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListGatewayAdvertisedRoutesRequest request =
    *       ListGatewayAdvertisedRoutesRequest.newBuilder()
@@ -4869,7 +4876,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListGatewayAdvertisedRoutesRequest request =
    *       ListGatewayAdvertisedRoutesRequest.newBuilder()
@@ -4905,7 +4912,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListGatewayAdvertisedRoutesRequest request =
    *       ListGatewayAdvertisedRoutesRequest.newBuilder()
@@ -4948,7 +4955,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GatewayAdvertisedRoute gatewayAdvertisedRoute = GatewayAdvertisedRoute.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4991,7 +4998,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateGatewayAdvertisedRouteRequest request =
    *       UpdateGatewayAdvertisedRouteRequest.newBuilder()
@@ -5023,7 +5030,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateGatewayAdvertisedRouteRequest request =
    *       UpdateGatewayAdvertisedRouteRequest.newBuilder()
@@ -5055,7 +5062,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   UpdateGatewayAdvertisedRouteRequest request =
    *       UpdateGatewayAdvertisedRouteRequest.newBuilder()
@@ -5086,7 +5093,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GatewayAdvertisedRouteName name =
    *       GatewayAdvertisedRouteName.of(
@@ -5118,7 +5125,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   String name =
    *       GatewayAdvertisedRouteName.of(
@@ -5149,7 +5156,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteGatewayAdvertisedRouteRequest request =
    *       DeleteGatewayAdvertisedRouteRequest.newBuilder()
@@ -5182,7 +5189,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteGatewayAdvertisedRouteRequest request =
    *       DeleteGatewayAdvertisedRouteRequest.newBuilder()
@@ -5215,7 +5222,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   DeleteGatewayAdvertisedRouteRequest request =
    *       DeleteGatewayAdvertisedRouteRequest.newBuilder()
@@ -5248,7 +5255,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -5281,7 +5288,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -5315,7 +5322,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -5354,7 +5361,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = hubServiceClient.getLocation(request);
@@ -5379,7 +5386,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = hubServiceClient.getLocationCallable().futureCall(request);
@@ -5405,7 +5412,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -5437,7 +5444,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -5467,7 +5474,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -5497,7 +5504,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -5530,7 +5537,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -5564,7 +5571,7 @@ public class HubServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HubServiceClient hubServiceClient = HubServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

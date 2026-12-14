@@ -25,6 +25,10 @@ import com.google.storage.v2.RewriteObjectRequest;
 import com.google.storage.v2.RewriteResponse;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
+/**
+ * gRPC {@link CopyWriter}. Records the RewriteObject operation once, when the copy completes or
+ * fails; a writer abandoned before completion records no operation.
+ */
 final class GapicCopyWriter extends CopyWriter {
 
   // needed for #getResult
@@ -111,7 +115,7 @@ final class GapicCopyWriter extends CopyWriter {
 
   private void recordOperation(@Nullable Throwable error) {
     if (metricsContext != null) {
-      metricsContext.recordOperation(storage.getOptions().getStorageClientMetrics(), error);
+      metricsContext.recordOperation(error);
     }
   }
 }

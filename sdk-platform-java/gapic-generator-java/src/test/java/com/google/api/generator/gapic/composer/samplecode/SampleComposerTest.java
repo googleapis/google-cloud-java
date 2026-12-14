@@ -55,7 +55,7 @@ class SampleComposerTest {
             "// - It may require correct/in-range values for request initialization.\n",
             "// - It may require specifying regional endpoints when creating the service client as"
                 + " shown in\n",
-            "// https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
+            "// https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
             "System.out.println(\"testing\");");
 
     assertEquals(expected, sampleResult);
@@ -93,7 +93,7 @@ class SampleComposerTest {
             "    // - It may require specifying regional endpoints when creating the service client"
                 + " as shown in\n",
             "    //"
-                + " https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
+                + " https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
             "  }\n",
             "}\n",
             "// [END apiname_generated_Echo_CreateExecutableSample_EmptyStatementSample_sync]\n");
@@ -135,7 +135,7 @@ class SampleComposerTest {
             "    // - It may require specifying regional endpoints when creating the service client"
                 + " as shown in\n",
             "    //"
-                + " https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
+                + " https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
             "    System.out.println(\"Testing CreateExecutableSampleMethodArgsNoVar\");\n",
             "  }\n",
             "}\n",
@@ -187,7 +187,7 @@ class SampleComposerTest {
             "    // - It may require specifying regional endpoints when creating the service client"
                 + " as shown in\n",
             "    //"
-                + " https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
+                + " https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
             "    System.out.println(content);\n",
             "  }\n",
             "}\n",
@@ -280,7 +280,7 @@ class SampleComposerTest {
             "    // - It may require specifying regional endpoints when creating the service client"
                 + " as shown in\n",
             "    //"
-                + " https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
+                + " https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library\n",
             "    System.out.println(content);\n",
             "    System.out.println(num);\n",
             "    System.out.println(thing.response());\n",

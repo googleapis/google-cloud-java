@@ -1080,6 +1080,12 @@ public class Blob extends BlobInfo {
    *   <li>The default credentials, if no credentials were passed to {@link StorageOptions}
    * </ol>
    *
+   * <p>Warning: By default, {@code signUrl} uses V2 signing. The legacy V2 signing process isn't
+   * considered secure and lacks the security protections of V4 signing. For stronger security, use
+   * the <a href="https://cloud.google.com/storage/docs/access-control/signed-urls">V4 signing
+   * process</a> via {@link SignUrlOption#withV4Signature()} instead and migrate any existing V2
+   * signed URL workflows to V4.
+   *
    * <p>Example of creating a signed URL for the blob that is valid for 2 weeks, using the default
    * credentials for signing the URL:
    *
