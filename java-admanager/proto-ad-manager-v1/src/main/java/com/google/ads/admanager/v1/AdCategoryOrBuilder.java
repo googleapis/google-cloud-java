@@ -53,4 +53,202 @@ public interface AdCategoryOrBuilder
    * @return The bytes for name.
    */
   com.google.protobuf.ByteString getNameBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Display name of the AdCategory.
+   * </pre>
+   *
+   * <code>optional string display_name = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return Whether the displayName field is set.
+   */
+  boolean hasDisplayName();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Display name of the AdCategory.
+   * </pre>
+   *
+   * <code>optional string display_name = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The displayName.
+   */
+  java.lang.String getDisplayName();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Display name of the AdCategory.
+   * </pre>
+   *
+   * <code>optional string display_name = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The bytes for displayName.
+   */
+  com.google.protobuf.ByteString getDisplayNameBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource name of the `AdCategory` parent.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string parent = 5 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return Whether the parent field is set.
+   */
+  boolean hasParent();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource name of the `AdCategory` parent.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string parent = 5 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The parent.
+   */
+  java.lang.String getParent();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource name of the `AdCategory` parent.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string parent = 5 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for parent.
+   */
+  com.google.protobuf.ByteString getParentBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the `AdCategory` children.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return A list containing the children.
+   */
+  java.util.List<java.lang.String> getChildrenList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the `AdCategory` children.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The count of children.
+   */
+  int getChildrenCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the `AdCategory` children.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The children at the given index.
+   */
+  java.lang.String getChildren(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the `AdCategory` children.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The bytes of the children at the given index.
+   */
+  com.google.protobuf.ByteString getChildrenBytes(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The type of the AdCategory.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType type = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the type field is set.
+   */
+  boolean hasType();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The type of the AdCategory.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType type = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for type.
+   */
+  int getTypeValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The type of the AdCategory.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType type = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The type.
+   */
+  com.google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType getType();
 }

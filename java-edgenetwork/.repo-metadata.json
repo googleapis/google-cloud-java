@@ -11,5 +11,6 @@
   "repo_short": "java-edgenetwork",
   "distribution_name": "com.google.cloud:google-cloud-edgenetwork",
   "api_id": "edgenetwork.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=187192\u0026template=1162689"
 }

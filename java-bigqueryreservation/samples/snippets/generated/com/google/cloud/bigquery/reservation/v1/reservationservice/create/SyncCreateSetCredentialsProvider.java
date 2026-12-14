@@ -18,9 +18,9 @@ package com.google.cloud.bigquery.reservation.v1.samples;
 
 // [START bigqueryreservation_v1_generated_ReservationService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.bigquery.reservation.v1.ReservationServiceClient;
 import com.google.cloud.bigquery.reservation.v1.ReservationServiceSettings;
-import com.google.cloud.bigquery.reservation.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     ReservationServiceSettings reservationServiceSettings =
         ReservationServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     ReservationServiceClient reservationServiceClient =
         ReservationServiceClient.create(reservationServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    reservationServiceClient.close();
   }
 }
 // [END bigqueryreservation_v1_generated_ReservationService_Create_SetCredentialsProvider_sync]

@@ -19,7 +19,6 @@ package com.google.dataflow.v1beta3.samples;
 // [START dataflow_v1beta3_generated_JobsV1Beta3_Create_SetEndpoint_sync]
 import com.google.dataflow.v1beta3.JobsV1Beta3Client;
 import com.google.dataflow.v1beta3.JobsV1Beta3Settings;
-import com.google.dataflow.v1beta3.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     JobsV1Beta3Settings jobsV1Beta3Settings =
         JobsV1Beta3Settings.newBuilder().setEndpoint(myEndpoint).build();
     JobsV1Beta3Client jobsV1Beta3Client = JobsV1Beta3Client.create(jobsV1Beta3Settings);
+    // Reuse the client across requests, and close it on application shutdown.
+    jobsV1Beta3Client.close();
   }
 }
 // [END dataflow_v1beta3_generated_JobsV1Beta3_Create_SetEndpoint_sync]

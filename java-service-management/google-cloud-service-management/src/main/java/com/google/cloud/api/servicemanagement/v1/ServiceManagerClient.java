@@ -83,7 +83,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
  *   String serviceName = "serviceName-1928572192";
  *   ManagedService response = serviceManagerClient.getService(serviceName);
@@ -149,7 +149,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createServiceAsync(CreateServiceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createServiceAsync(ManagedService service)
  *      </ul>
@@ -169,7 +169,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteServiceAsync(DeleteServiceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteServiceAsync(String serviceName)
  *      </ul>
@@ -189,7 +189,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> undeleteServiceAsync(UndeleteServiceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeleteServiceAsync(String serviceName)
  *      </ul>
@@ -266,7 +266,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> submitConfigSourceAsync(SubmitConfigSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> submitConfigSourceAsync(String serviceName, ConfigSource configSource, boolean validateOnly)
  *      </ul>
@@ -325,7 +325,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createServiceRolloutAsync(CreateServiceRolloutRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createServiceRolloutAsync(String serviceName, Rollout rollout)
  *      </ul>
@@ -404,8 +404,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ServiceManagerSettings to
  * create(). For example:
@@ -417,12 +418,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ServiceManagerSettings serviceManagerSettings =
  *     ServiceManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ServiceManagerClient serviceManagerClient = ServiceManagerClient.create(serviceManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * serviceManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -432,10 +436,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ServiceManagerSettings serviceManagerSettings =
  *     ServiceManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ServiceManagerClient serviceManagerClient = ServiceManagerClient.create(serviceManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * serviceManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -446,10 +453,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ServiceManagerSettings serviceManagerSettings =
  *     ServiceManagerSettings.newHttpJsonBuilder().build();
  * ServiceManagerClient serviceManagerClient = ServiceManagerClient.create(serviceManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * serviceManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -544,7 +553,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   String producerProjectId = "producerProjectId-1297373534";
    *   String consumerId = "consumerId-166238287";
@@ -584,7 +593,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   ListServicesRequest request =
    *       ListServicesRequest.newBuilder()
@@ -620,7 +629,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   ListServicesRequest request =
    *       ListServicesRequest.newBuilder()
@@ -657,7 +666,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   ListServicesRequest request =
    *       ListServicesRequest.newBuilder()
@@ -696,7 +705,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   String serviceName = "serviceName-1928572192";
    *   ManagedService response = serviceManagerClient.getService(serviceName);
@@ -723,7 +732,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   GetServiceRequest request =
    *       GetServiceRequest.newBuilder().setServiceName("serviceName-1928572192").build();
@@ -749,7 +758,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   GetServiceRequest request =
    *       GetServiceRequest.newBuilder().setServiceName("serviceName-1928572192").build();
@@ -783,7 +792,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   ManagedService service = ManagedService.newBuilder().build();
    *   ManagedService response = serviceManagerClient.createServiceAsync(service).get();
@@ -818,7 +827,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   CreateServiceRequest request =
    *       CreateServiceRequest.newBuilder().setService(ManagedService.newBuilder().build()).build();
@@ -853,7 +862,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   CreateServiceRequest request =
    *       CreateServiceRequest.newBuilder().setService(ManagedService.newBuilder().build()).build();
@@ -888,7 +897,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   CreateServiceRequest request =
    *       CreateServiceRequest.newBuilder().setService(ManagedService.newBuilder().build()).build();
@@ -919,7 +928,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   String serviceName = "serviceName-1928572192";
    *   serviceManagerClient.deleteServiceAsync(serviceName).get();
@@ -953,7 +962,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   DeleteServiceRequest request =
    *       DeleteServiceRequest.newBuilder().setServiceName("serviceName-1928572192").build();
@@ -985,7 +994,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   DeleteServiceRequest request =
    *       DeleteServiceRequest.newBuilder().setServiceName("serviceName-1928572192").build();
@@ -1017,7 +1026,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   DeleteServiceRequest request =
    *       DeleteServiceRequest.newBuilder().setServiceName("serviceName-1928572192").build();
@@ -1047,7 +1056,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   String serviceName = "serviceName-1928572192";
    *   UndeleteServiceResponse response =
@@ -1082,7 +1091,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   UndeleteServiceRequest request =
    *       UndeleteServiceRequest.newBuilder().setServiceName("serviceName-1928572192").build();
@@ -1113,7 +1122,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   UndeleteServiceRequest request =
    *       UndeleteServiceRequest.newBuilder().setServiceName("serviceName-1928572192").build();
@@ -1144,7 +1153,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   UndeleteServiceRequest request =
    *       UndeleteServiceRequest.newBuilder().setServiceName("serviceName-1928572192").build();
@@ -1171,7 +1180,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   String serviceName = "serviceName-1928572192";
    *   for (Service element : serviceManagerClient.listServiceConfigs(serviceName).iterateAll()) {
@@ -1203,7 +1212,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   ListServiceConfigsRequest request =
    *       ListServiceConfigsRequest.newBuilder()
@@ -1237,7 +1246,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   ListServiceConfigsRequest request =
    *       ListServiceConfigsRequest.newBuilder()
@@ -1271,7 +1280,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   ListServiceConfigsRequest request =
    *       ListServiceConfigsRequest.newBuilder()
@@ -1311,7 +1320,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   String serviceName = "serviceName-1928572192";
    *   String configId = "configId-580140035";
@@ -1351,7 +1360,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   GetServiceConfigRequest request =
    *       GetServiceConfigRequest.newBuilder()
@@ -1380,7 +1389,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   GetServiceConfigRequest request =
    *       GetServiceConfigRequest.newBuilder()
@@ -1414,7 +1423,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   String serviceName = "serviceName-1928572192";
    *   Service serviceConfig = Service.newBuilder().build();
@@ -1453,7 +1462,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   CreateServiceConfigRequest request =
    *       CreateServiceConfigRequest.newBuilder()
@@ -1487,7 +1496,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   CreateServiceConfigRequest request =
    *       CreateServiceConfigRequest.newBuilder()
@@ -1525,7 +1534,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   String serviceName = "serviceName-1928572192";
    *   ConfigSource configSource = ConfigSource.newBuilder().build();
@@ -1577,7 +1586,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   SubmitConfigSourceRequest request =
    *       SubmitConfigSourceRequest.newBuilder()
@@ -1618,7 +1627,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   SubmitConfigSourceRequest request =
    *       SubmitConfigSourceRequest.newBuilder()
@@ -1659,7 +1668,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   SubmitConfigSourceRequest request =
    *       SubmitConfigSourceRequest.newBuilder()
@@ -1690,7 +1699,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   String serviceName = "serviceName-1928572192";
    *   String filter = "filter-1274492040";
@@ -1734,7 +1743,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   ListServiceRolloutsRequest request =
    *       ListServiceRolloutsRequest.newBuilder()
@@ -1769,7 +1778,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   ListServiceRolloutsRequest request =
    *       ListServiceRolloutsRequest.newBuilder()
@@ -1804,7 +1813,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   ListServiceRolloutsRequest request =
    *       ListServiceRolloutsRequest.newBuilder()
@@ -1845,7 +1854,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   String serviceName = "serviceName-1928572192";
    *   String rolloutId = "rolloutId551248556";
@@ -1879,7 +1888,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   GetServiceRolloutRequest request =
    *       GetServiceRolloutRequest.newBuilder()
@@ -1908,7 +1917,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   GetServiceRolloutRequest request =
    *       GetServiceRolloutRequest.newBuilder()
@@ -1948,7 +1957,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   String serviceName = "serviceName-1928572192";
    *   Rollout rollout = Rollout.newBuilder().build();
@@ -1994,7 +2003,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   CreateServiceRolloutRequest request =
    *       CreateServiceRolloutRequest.newBuilder()
@@ -2035,7 +2044,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   CreateServiceRolloutRequest request =
    *       CreateServiceRolloutRequest.newBuilder()
@@ -2076,7 +2085,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   CreateServiceRolloutRequest request =
    *       CreateServiceRolloutRequest.newBuilder()
@@ -2113,7 +2122,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   Any newConfig = Any.newBuilder().build();
    *   Any oldConfig = Any.newBuilder().build();
@@ -2161,7 +2170,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   GenerateConfigReportRequest request =
    *       GenerateConfigReportRequest.newBuilder()
@@ -2198,7 +2207,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   GenerateConfigReportRequest request =
    *       GenerateConfigReportRequest.newBuilder()
@@ -2230,7 +2239,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2262,7 +2271,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2292,7 +2301,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2322,7 +2331,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2355,7 +2364,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2389,7 +2398,7 @@ public class ServiceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ServiceManagerClient serviceManagerClient = ServiceManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

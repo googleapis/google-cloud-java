@@ -1,0 +1,39 @@
+{
+  "schema": "1.0",
+  "comment": "This file maps proto services/RPCs to the corresponding library clients/methods",
+  "language": "java",
+  "protoPackage": "google.cloud.universalledger.v1",
+  "libraryPackage": "com.google.cloud.universalledger.v1",
+  "services": {
+    "UniversalLedger": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "UniversalLedgerClient",
+          "rpcs": {
+            "GetEndpoint": {
+              "methods": ["getEndpoint", "getEndpoint", "getEndpoint", "getEndpointCallable"]
+            },
+            "ListEndpoints": {
+              "methods": ["listEndpoints", "listEndpoints", "listEndpoints", "listEndpointsPagedCallable", "listEndpointsCallable"]
+            },
+            "QueryAccount": {
+              "methods": ["queryAccount", "queryAccount", "queryAccountCallable"]
+            },
+            "QueryData": {
+              "methods": ["queryData", "queryData", "queryDataCallable"]
+            },
+            "QueryTransactionState": {
+              "methods": ["queryTransactionState", "queryTransactionState", "queryTransactionStateCallable"]
+            },
+            "SubmitOperationalTransaction": {
+              "methods": ["submitOperationalTransaction", "submitOperationalTransaction", "submitOperationalTransactionCallable"]
+            },
+            "SubmitTransaction": {
+              "methods": ["submitTransaction", "submitTransaction", "submitTransactionCallable"]
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -56,8 +56,9 @@ public interface Batch extends DatastoreBatchWriter {
    * {@inheritDoc}
    *
    * <p>If an entity for {@code entity.getKey()} does not exist, {@code entity} is inserted.
-   * Otherwise, {@link #submit()} will throw a {@link DatastoreException} with {@link
-   * DatastoreException#getReason()} equal to {@code "ALREADY_EXISTS"}.
+   * Otherwise, {@link #submit()} will throw a {@link com.google.cloud.datastore.DatastoreException
+   * DatastoreException} with {@link DatastoreException#getReason()} equal to {@code
+   * "ALREADY_EXISTS"}.
    *
    * @param entity the entity to be added to the datastore
    * @return The entity that was added
@@ -70,9 +71,9 @@ public interface Batch extends DatastoreBatchWriter {
    * {@inheritDoc}
    *
    * <p>If none of entities' keys exist, all entities are inserted. If any of entities' keys already
-   * exists, {@link #submit()} will throw a {@link DatastoreException} with {@link
-   * DatastoreException#getReason()} equal to {@code "ALREADY_EXISTS"}. All entities in {@code
-   * entities} whose key did not exist are inserted.
+   * exists, {@link #submit()} will throw a {@link com.google.cloud.datastore.DatastoreException
+   * DatastoreException} with {@link DatastoreException#getReason()} equal to {@code
+   * "ALREADY_EXISTS"}. All entities in {@code entities} whose key did not exist are inserted.
    *
    * @param entities entities to be added to the datastore
    * @return A list of entities that have been added

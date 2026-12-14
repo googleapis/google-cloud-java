@@ -19,7 +19,6 @@ package com.google.cloud.policytroubleshooter.v1.samples;
 // [START policytroubleshooter_v1_generated_IamChecker_Create_SetEndpoint_sync]
 import com.google.cloud.policytroubleshooter.v1.IamCheckerClient;
 import com.google.cloud.policytroubleshooter.v1.IamCheckerSettings;
-import com.google.cloud.policytroubleshooter.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     IamCheckerSettings iamCheckerSettings =
         IamCheckerSettings.newBuilder().setEndpoint(myEndpoint).build();
     IamCheckerClient iamCheckerClient = IamCheckerClient.create(iamCheckerSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    iamCheckerClient.close();
   }
 }
 // [END policytroubleshooter_v1_generated_IamChecker_Create_SetEndpoint_sync]

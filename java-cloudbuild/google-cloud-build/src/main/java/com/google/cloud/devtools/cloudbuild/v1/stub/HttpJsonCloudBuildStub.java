@@ -16,6 +16,8 @@
 
 package com.google.cloud.devtools.cloudbuild.v1.stub;
 
+import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBitbucketServerConfigsPagedResponse;
+import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBitbucketServerRepositoriesPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBuildTriggersPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListBuildsPagedResponse;
 import static com.google.cloud.devtools.cloudbuild.v1.CloudBuildClient.ListWorkerPoolsPagedResponse;
@@ -38,35 +40,63 @@ import com.google.api.gax.rpc.RequestParamsBuilder;
 import com.google.api.gax.rpc.UnaryCallable;
 import com.google.api.pathtemplate.PathTemplate;
 import com.google.cloudbuild.v1.ApproveBuildRequest;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesResponse;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata;
+import com.google.cloudbuild.v1.BitbucketServerConfig;
 import com.google.cloudbuild.v1.Build;
 import com.google.cloudbuild.v1.BuildOperationMetadata;
 import com.google.cloudbuild.v1.BuildTrigger;
 import com.google.cloudbuild.v1.CancelBuildRequest;
+import com.google.cloudbuild.v1.CreateBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.CreateBuildRequest;
 import com.google.cloudbuild.v1.CreateBuildTriggerRequest;
+import com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.CreateWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.CreateWorkerPoolRequest;
 import com.google.cloudbuild.v1.DefaultServiceAccount;
+import com.google.cloudbuild.v1.DeleteBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.DeleteBuildTriggerRequest;
+import com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.DeleteWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.DeleteWorkerPoolRequest;
+import com.google.cloudbuild.v1.GetBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.GetBuildRequest;
 import com.google.cloudbuild.v1.GetBuildTriggerRequest;
 import com.google.cloudbuild.v1.GetDefaultServiceAccountRequest;
+import com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.GetWorkerPoolRequest;
+import com.google.cloudbuild.v1.GitHubEnterpriseConfig;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse;
 import com.google.cloudbuild.v1.ListBuildTriggersRequest;
 import com.google.cloudbuild.v1.ListBuildTriggersResponse;
 import com.google.cloudbuild.v1.ListBuildsRequest;
 import com.google.cloudbuild.v1.ListBuildsResponse;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse;
 import com.google.cloudbuild.v1.ListWorkerPoolsRequest;
 import com.google.cloudbuild.v1.ListWorkerPoolsResponse;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookRequest;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookResponse;
+import com.google.cloudbuild.v1.RegionalWebhookRequest;
+import com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest;
 import com.google.cloudbuild.v1.RetryBuildRequest;
 import com.google.cloudbuild.v1.RunBuildTriggerRequest;
+import com.google.cloudbuild.v1.UpdateBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.UpdateBuildTriggerRequest;
+import com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.UpdateWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.UpdateWorkerPoolRequest;
+import com.google.cloudbuild.v1.WebhookRequest;
 import com.google.cloudbuild.v1.WorkerPool;
 import com.google.common.collect.ImmutableMap;
 import com.google.longrunning.Operation;
@@ -92,12 +122,22 @@ import org.jspecify.annotations.NullMarked;
 public class HttpJsonCloudBuildStub extends CloudBuildStub {
   private static final TypeRegistry typeRegistry =
       TypeRegistry.newBuilder()
-          .add(Empty.getDescriptor())
           .add(DeleteWorkerPoolOperationMetadata.getDescriptor())
+          .add(DeleteGitHubEnterpriseConfigOperationMetadata.getDescriptor())
+          .add(BatchCreateBitbucketServerConnectedRepositoriesResponse.getDescriptor())
+          .add(GitHubEnterpriseConfig.getDescriptor())
+          .add(BitbucketServerConfig.getDescriptor())
+          .add(CreateWorkerPoolOperationMetadata.getDescriptor())
+          .add(DeleteBitbucketServerConfigOperationMetadata.getDescriptor())
+          .add(BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata.getDescriptor())
+          .add(Empty.getDescriptor())
+          .add(UpdateGitHubEnterpriseConfigOperationMetadata.getDescriptor())
+          .add(CreateGitHubEnterpriseConfigOperationMetadata.getDescriptor())
           .add(UpdateWorkerPoolOperationMetadata.getDescriptor())
           .add(Build.getDescriptor())
+          .add(UpdateBitbucketServerConfigOperationMetadata.getDescriptor())
           .add(WorkerPool.getDescriptor())
-          .add(CreateWorkerPoolOperationMetadata.getDescriptor())
+          .add(CreateBitbucketServerConfigOperationMetadata.getDescriptor())
           .add(BuildOperationMetadata.getDescriptor())
           .build();
 
@@ -594,6 +634,115 @@ public class HttpJsonCloudBuildStub extends CloudBuildStub {
                       HttpJsonOperationSnapshot.create(response))
               .build();
 
+  private static final ApiMethodDescriptor<WebhookRequest, Empty>
+      receiveGitHubDotComWebhookMethodDescriptor =
+          ApiMethodDescriptor.<WebhookRequest, Empty>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/ReceiveGitHubDotComWebhook")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<WebhookRequest>newBuilder()
+                      .setPath(
+                          "/v1/githubDotComWebhook:receive",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<WebhookRequest> serializer =
+                                ProtoRestSerializer.create();
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<WebhookRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "webhookKey", request.getWebhookKey());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create().toBody("body", request.getBody(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Empty>newBuilder()
+                      .setDefaultInstance(Empty.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<RegionalWebhookRequest, Empty>
+      receiveRegionalWebhookMethodDescriptor =
+          ApiMethodDescriptor.<RegionalWebhookRequest, Empty>newBuilder()
+              .setFullMethodName("google.devtools.cloudbuild.v1.CloudBuild/ReceiveRegionalWebhook")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<RegionalWebhookRequest>newBuilder()
+                      .setPath(
+                          "/v1/{location=locations/*}/regionalWebhook",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<RegionalWebhookRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "location", request.getLocation());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<RegionalWebhookRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "webhookKey", request.getWebhookKey());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create().toBody("body", request.getBody(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Empty>newBuilder()
+                      .setDefaultInstance(Empty.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<WebhookRequest, Empty> receiveWebhookMethodDescriptor =
+      ApiMethodDescriptor.<WebhookRequest, Empty>newBuilder()
+          .setFullMethodName("google.devtools.cloudbuild.v1.CloudBuild/ReceiveWebhook")
+          .setHttpMethod("POST")
+          .setType(ApiMethodDescriptor.MethodType.UNARY)
+          .setRequestFormatter(
+              ProtoMessageRequestFormatter.<WebhookRequest>newBuilder()
+                  .setPath(
+                      "/v1/webhook",
+                      request -> {
+                        Map<String, String> fields = new HashMap<>();
+                        ProtoRestSerializer<WebhookRequest> serializer =
+                            ProtoRestSerializer.create();
+                        return fields;
+                      })
+                  .setQueryParamsExtractor(
+                      request -> {
+                        Map<String, List<String>> fields = new HashMap<>();
+                        ProtoRestSerializer<WebhookRequest> serializer =
+                            ProtoRestSerializer.create();
+                        serializer.putQueryParam(fields, "webhookKey", request.getWebhookKey());
+                        serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                        return fields;
+                      })
+                  .setRequestBodyExtractor(
+                      request ->
+                          ProtoRestSerializer.create().toBody("body", request.getBody(), true))
+                  .build())
+          .setResponseParser(
+              ProtoMessageResponseParser.<Empty>newBuilder()
+                  .setDefaultInstance(Empty.getDefaultInstance())
+                  .setDefaultTypeRegistry(typeRegistry)
+                  .build())
+          .build();
+
   private static final ApiMethodDescriptor<
           ReceiveTriggerWebhookRequest, ReceiveTriggerWebhookResponse>
       receiveTriggerWebhookMethodDescriptor =
@@ -634,6 +783,557 @@ public class HttpJsonCloudBuildStub extends CloudBuildStub {
                       .setDefaultInstance(ReceiveTriggerWebhookResponse.getDefaultInstance())
                       .setDefaultTypeRegistry(typeRegistry)
                       .build())
+              .build();
+
+  private static final ApiMethodDescriptor<CreateBitbucketServerConfigRequest, Operation>
+      createBitbucketServerConfigMethodDescriptor =
+          ApiMethodDescriptor.<CreateBitbucketServerConfigRequest, Operation>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/CreateBitbucketServerConfig")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<CreateBitbucketServerConfigRequest>newBuilder()
+                      .setPath(
+                          "/v1/{parent=projects/*/locations/*}/bitbucketServerConfigs",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<CreateBitbucketServerConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<CreateBitbucketServerConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(
+                                fields,
+                                "bitbucketServerConfigId",
+                                request.getBitbucketServerConfigId());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody(
+                                      "bitbucketServerConfig",
+                                      request.getBitbucketServerConfig(),
+                                      true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Operation>newBuilder()
+                      .setDefaultInstance(Operation.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .setOperationSnapshotFactory(
+                  (CreateBitbucketServerConfigRequest request, Operation response) ->
+                      HttpJsonOperationSnapshot.create(response))
+              .build();
+
+  private static final ApiMethodDescriptor<UpdateBitbucketServerConfigRequest, Operation>
+      updateBitbucketServerConfigMethodDescriptor =
+          ApiMethodDescriptor.<UpdateBitbucketServerConfigRequest, Operation>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/UpdateBitbucketServerConfig")
+              .setHttpMethod("PATCH")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<UpdateBitbucketServerConfigRequest>newBuilder()
+                      .setPath(
+                          "/v1/{bitbucketServerConfig.name=projects/*/locations/*/bitbucketServerConfigs/*}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<UpdateBitbucketServerConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(
+                                fields,
+                                "bitbucketServerConfig.name",
+                                request.getBitbucketServerConfig().getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<UpdateBitbucketServerConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "updateMask", request.getUpdateMask());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody(
+                                      "bitbucketServerConfig",
+                                      request.getBitbucketServerConfig(),
+                                      true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Operation>newBuilder()
+                      .setDefaultInstance(Operation.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .setOperationSnapshotFactory(
+                  (UpdateBitbucketServerConfigRequest request, Operation response) ->
+                      HttpJsonOperationSnapshot.create(response))
+              .build();
+
+  private static final ApiMethodDescriptor<GetBitbucketServerConfigRequest, BitbucketServerConfig>
+      getBitbucketServerConfigMethodDescriptor =
+          ApiMethodDescriptor.<GetBitbucketServerConfigRequest, BitbucketServerConfig>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/GetBitbucketServerConfig")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<GetBitbucketServerConfigRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/bitbucketServerConfigs/*}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<GetBitbucketServerConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<GetBitbucketServerConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<BitbucketServerConfig>newBuilder()
+                      .setDefaultInstance(BitbucketServerConfig.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsResponse>
+      listBitbucketServerConfigsMethodDescriptor =
+          ApiMethodDescriptor
+              .<ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsResponse>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/ListBitbucketServerConfigs")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<ListBitbucketServerConfigsRequest>newBuilder()
+                      .setPath(
+                          "/v1/{parent=projects/*/locations/*}/bitbucketServerConfigs",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<ListBitbucketServerConfigsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<ListBitbucketServerConfigsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<ListBitbucketServerConfigsResponse>newBuilder()
+                      .setDefaultInstance(ListBitbucketServerConfigsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<DeleteBitbucketServerConfigRequest, Operation>
+      deleteBitbucketServerConfigMethodDescriptor =
+          ApiMethodDescriptor.<DeleteBitbucketServerConfigRequest, Operation>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/DeleteBitbucketServerConfig")
+              .setHttpMethod("DELETE")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<DeleteBitbucketServerConfigRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/locations/*/bitbucketServerConfigs/*}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<DeleteBitbucketServerConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<DeleteBitbucketServerConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Operation>newBuilder()
+                      .setDefaultInstance(Operation.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .setOperationSnapshotFactory(
+                  (DeleteBitbucketServerConfigRequest request, Operation response) ->
+                      HttpJsonOperationSnapshot.create(response))
+              .build();
+
+  private static final ApiMethodDescriptor<
+          ListBitbucketServerRepositoriesRequest, ListBitbucketServerRepositoriesResponse>
+      listBitbucketServerRepositoriesMethodDescriptor =
+          ApiMethodDescriptor
+              .<ListBitbucketServerRepositoriesRequest, ListBitbucketServerRepositoriesResponse>
+                  newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/ListBitbucketServerRepositories")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<ListBitbucketServerRepositoriesRequest>newBuilder()
+                      .setPath(
+                          "/v1/{parent=projects/*/locations/*/bitbucketServerConfigs/*}/repos",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<ListBitbucketServerRepositoriesRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<ListBitbucketServerRepositoriesRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "pageSize", request.getPageSize());
+                            serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<ListBitbucketServerRepositoriesResponse>newBuilder()
+                      .setDefaultInstance(
+                          ListBitbucketServerRepositoriesResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<RemoveBitbucketServerConnectedRepositoryRequest, Empty>
+      removeBitbucketServerConnectedRepositoryMethodDescriptor =
+          ApiMethodDescriptor.<RemoveBitbucketServerConnectedRepositoryRequest, Empty>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/RemoveBitbucketServerConnectedRepository")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<RemoveBitbucketServerConnectedRepositoryRequest>newBuilder()
+                      .setPath(
+                          "/v1/{config=projects/*/locations/*/bitbucketServerConfigs/*}:removeBitbucketServerConnectedRepository",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<RemoveBitbucketServerConnectedRepositoryRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "config", request.getConfig());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<RemoveBitbucketServerConnectedRepositoryRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearConfig().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Empty>newBuilder()
+                      .setDefaultInstance(Empty.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>
+      batchCreateBitbucketServerConnectedRepositoriesMethodDescriptor =
+          ApiMethodDescriptor
+              .<BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/BatchCreateBitbucketServerConnectedRepositories")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter
+                      .<BatchCreateBitbucketServerConnectedRepositoriesRequest>newBuilder()
+                      .setPath(
+                          "/v1/{parent=projects/*/locations/*/bitbucketServerConfigs/*}/connectedRepositories:batchCreate",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    BatchCreateBitbucketServerConnectedRepositoriesRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<
+                                    BatchCreateBitbucketServerConnectedRepositoriesRequest>
+                                serializer = ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("*", request.toBuilder().clearParent().build(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Operation>newBuilder()
+                      .setDefaultInstance(Operation.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .setOperationSnapshotFactory(
+                  (BatchCreateBitbucketServerConnectedRepositoriesRequest request,
+                      Operation response) -> HttpJsonOperationSnapshot.create(response))
+              .build();
+
+  private static final ApiMethodDescriptor<CreateGitHubEnterpriseConfigRequest, Operation>
+      createGitHubEnterpriseConfigMethodDescriptor =
+          ApiMethodDescriptor.<CreateGitHubEnterpriseConfigRequest, Operation>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/CreateGitHubEnterpriseConfig")
+              .setHttpMethod("POST")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<CreateGitHubEnterpriseConfigRequest>newBuilder()
+                      .setPath(
+                          "/v1/{parent=projects/*}/githubEnterpriseConfigs",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<CreateGitHubEnterpriseConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setAdditionalPaths(
+                          "/v1/{parent=projects/*/locations/*}/githubEnterpriseConfigs")
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<CreateGitHubEnterpriseConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(
+                                fields, "gheConfigId", request.getGheConfigId());
+                            serializer.putQueryParam(fields, "projectId", request.getProjectId());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody("config", request.getConfig(), true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Operation>newBuilder()
+                      .setDefaultInstance(Operation.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .setOperationSnapshotFactory(
+                  (CreateGitHubEnterpriseConfigRequest request, Operation response) ->
+                      HttpJsonOperationSnapshot.create(response))
+              .build();
+
+  private static final ApiMethodDescriptor<UpdateGitHubEnterpriseConfigRequest, Operation>
+      updateGitHubEnterpriseConfigMethodDescriptor =
+          ApiMethodDescriptor.<UpdateGitHubEnterpriseConfigRequest, Operation>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/UpdateGitHubEnterpriseConfig")
+              .setHttpMethod("PATCH")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<UpdateGitHubEnterpriseConfigRequest>newBuilder()
+                      .setPath(
+                          "/v1/{githubEnterpriseConfig.name=projects/*/githubEnterpriseConfigs/*}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<UpdateGitHubEnterpriseConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(
+                                fields,
+                                "githubEnterpriseConfig.name",
+                                request.getGithubEnterpriseConfig().getName());
+                            return fields;
+                          })
+                      .setAdditionalPaths(
+                          "/v1/{githubEnterpriseConfig.name=projects/*/locations/*/githubEnterpriseConfigs/*}")
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<UpdateGitHubEnterpriseConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "updateMask", request.getUpdateMask());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(
+                          request ->
+                              ProtoRestSerializer.create()
+                                  .toBody(
+                                      "githubEnterpriseConfig",
+                                      request.getGithubEnterpriseConfig(),
+                                      true))
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Operation>newBuilder()
+                      .setDefaultInstance(Operation.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .setOperationSnapshotFactory(
+                  (UpdateGitHubEnterpriseConfigRequest request, Operation response) ->
+                      HttpJsonOperationSnapshot.create(response))
+              .build();
+
+  private static final ApiMethodDescriptor<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>
+      getGitHubEnterpriseConfigMethodDescriptor =
+          ApiMethodDescriptor.<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/GetGitHubEnterpriseConfig")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<GetGitHubEnterpriseConfigRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/githubEnterpriseConfigs/*}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<GetGitHubEnterpriseConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setAdditionalPaths(
+                          "/v1/{name=projects/*/locations/*/githubEnterpriseConfigs/*}")
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<GetGitHubEnterpriseConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "configId", request.getConfigId());
+                            serializer.putQueryParam(fields, "projectId", request.getProjectId());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<GitHubEnterpriseConfig>newBuilder()
+                      .setDefaultInstance(GitHubEnterpriseConfig.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<
+          ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+      listGitHubEnterpriseConfigsMethodDescriptor =
+          ApiMethodDescriptor
+              .<ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/ListGitHubEnterpriseConfigs")
+              .setHttpMethod("GET")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<ListGithubEnterpriseConfigsRequest>newBuilder()
+                      .setPath(
+                          "/v1/{parent=projects/*}/githubEnterpriseConfigs",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<ListGithubEnterpriseConfigsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "parent", request.getParent());
+                            return fields;
+                          })
+                      .setAdditionalPaths(
+                          "/v1/{parent=projects/*/locations/*}/githubEnterpriseConfigs")
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<ListGithubEnterpriseConfigsRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "projectId", request.getProjectId());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<ListGithubEnterpriseConfigsResponse>newBuilder()
+                      .setDefaultInstance(ListGithubEnterpriseConfigsResponse.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .build();
+
+  private static final ApiMethodDescriptor<DeleteGitHubEnterpriseConfigRequest, Operation>
+      deleteGitHubEnterpriseConfigMethodDescriptor =
+          ApiMethodDescriptor.<DeleteGitHubEnterpriseConfigRequest, Operation>newBuilder()
+              .setFullMethodName(
+                  "google.devtools.cloudbuild.v1.CloudBuild/DeleteGitHubEnterpriseConfig")
+              .setHttpMethod("DELETE")
+              .setType(ApiMethodDescriptor.MethodType.UNARY)
+              .setRequestFormatter(
+                  ProtoMessageRequestFormatter.<DeleteGitHubEnterpriseConfigRequest>newBuilder()
+                      .setPath(
+                          "/v1/{name=projects/*/githubEnterpriseConfigs/*}",
+                          request -> {
+                            Map<String, String> fields = new HashMap<>();
+                            ProtoRestSerializer<DeleteGitHubEnterpriseConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putPathParam(fields, "name", request.getName());
+                            return fields;
+                          })
+                      .setAdditionalPaths(
+                          "/v1/{name=projects/*/locations/*/githubEnterpriseConfigs/*}")
+                      .setQueryParamsExtractor(
+                          request -> {
+                            Map<String, List<String>> fields = new HashMap<>();
+                            ProtoRestSerializer<DeleteGitHubEnterpriseConfigRequest> serializer =
+                                ProtoRestSerializer.create();
+                            serializer.putQueryParam(fields, "configId", request.getConfigId());
+                            serializer.putQueryParam(fields, "projectId", request.getProjectId());
+                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
+                            return fields;
+                          })
+                      .setRequestBodyExtractor(request -> null)
+                      .build())
+              .setResponseParser(
+                  ProtoMessageResponseParser.<Operation>newBuilder()
+                      .setDefaultInstance(Operation.getDefaultInstance())
+                      .setDefaultTypeRegistry(typeRegistry)
+                      .build())
+              .setOperationSnapshotFactory(
+                  (DeleteGitHubEnterpriseConfigRequest request, Operation response) ->
+                      HttpJsonOperationSnapshot.create(response))
               .build();
 
   private static final ApiMethodDescriptor<CreateWorkerPoolRequest, Operation>
@@ -895,8 +1595,76 @@ public class HttpJsonCloudBuildStub extends CloudBuildStub {
   private final UnaryCallable<RunBuildTriggerRequest, Operation> runBuildTriggerCallable;
   private final OperationCallable<RunBuildTriggerRequest, Build, BuildOperationMetadata>
       runBuildTriggerOperationCallable;
+  private final UnaryCallable<WebhookRequest, Empty> receiveGitHubDotComWebhookCallable;
+  private final UnaryCallable<RegionalWebhookRequest, Empty> receiveRegionalWebhookCallable;
+  private final UnaryCallable<WebhookRequest, Empty> receiveWebhookCallable;
   private final UnaryCallable<ReceiveTriggerWebhookRequest, ReceiveTriggerWebhookResponse>
       receiveTriggerWebhookCallable;
+  private final UnaryCallable<CreateBitbucketServerConfigRequest, Operation>
+      createBitbucketServerConfigCallable;
+  private final OperationCallable<
+          CreateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          CreateBitbucketServerConfigOperationMetadata>
+      createBitbucketServerConfigOperationCallable;
+  private final UnaryCallable<UpdateBitbucketServerConfigRequest, Operation>
+      updateBitbucketServerConfigCallable;
+  private final OperationCallable<
+          UpdateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          UpdateBitbucketServerConfigOperationMetadata>
+      updateBitbucketServerConfigOperationCallable;
+  private final UnaryCallable<GetBitbucketServerConfigRequest, BitbucketServerConfig>
+      getBitbucketServerConfigCallable;
+  private final UnaryCallable<ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsResponse>
+      listBitbucketServerConfigsCallable;
+  private final UnaryCallable<
+          ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsPagedResponse>
+      listBitbucketServerConfigsPagedCallable;
+  private final UnaryCallable<DeleteBitbucketServerConfigRequest, Operation>
+      deleteBitbucketServerConfigCallable;
+  private final OperationCallable<
+          DeleteBitbucketServerConfigRequest, Empty, DeleteBitbucketServerConfigOperationMetadata>
+      deleteBitbucketServerConfigOperationCallable;
+  private final UnaryCallable<
+          ListBitbucketServerRepositoriesRequest, ListBitbucketServerRepositoriesResponse>
+      listBitbucketServerRepositoriesCallable;
+  private final UnaryCallable<
+          ListBitbucketServerRepositoriesRequest, ListBitbucketServerRepositoriesPagedResponse>
+      listBitbucketServerRepositoriesPagedCallable;
+  private final UnaryCallable<RemoveBitbucketServerConnectedRepositoryRequest, Empty>
+      removeBitbucketServerConnectedRepositoryCallable;
+  private final UnaryCallable<BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>
+      batchCreateBitbucketServerConnectedRepositoriesCallable;
+  private final OperationCallable<
+          BatchCreateBitbucketServerConnectedRepositoriesRequest,
+          BatchCreateBitbucketServerConnectedRepositoriesResponse,
+          BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+      batchCreateBitbucketServerConnectedRepositoriesOperationCallable;
+  private final UnaryCallable<CreateGitHubEnterpriseConfigRequest, Operation>
+      createGitHubEnterpriseConfigCallable;
+  private final OperationCallable<
+          CreateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          CreateGitHubEnterpriseConfigOperationMetadata>
+      createGitHubEnterpriseConfigOperationCallable;
+  private final UnaryCallable<UpdateGitHubEnterpriseConfigRequest, Operation>
+      updateGitHubEnterpriseConfigCallable;
+  private final OperationCallable<
+          UpdateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          UpdateGitHubEnterpriseConfigOperationMetadata>
+      updateGitHubEnterpriseConfigOperationCallable;
+  private final UnaryCallable<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>
+      getGitHubEnterpriseConfigCallable;
+  private final UnaryCallable<
+          ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+      listGitHubEnterpriseConfigsCallable;
+  private final UnaryCallable<DeleteGitHubEnterpriseConfigRequest, Operation>
+      deleteGitHubEnterpriseConfigCallable;
+  private final OperationCallable<
+          DeleteGitHubEnterpriseConfigRequest, Empty, DeleteGitHubEnterpriseConfigOperationMetadata>
+      deleteGitHubEnterpriseConfigOperationCallable;
   private final UnaryCallable<CreateWorkerPoolRequest, Operation> createWorkerPoolCallable;
   private final OperationCallable<
           CreateWorkerPoolRequest, WorkerPool, CreateWorkerPoolOperationMetadata>
@@ -944,6 +1712,33 @@ public class HttpJsonCloudBuildStub extends CloudBuildStub {
       PathTemplate.create("projects/*/locations/{location=*}/triggers/*");
   private static final PathTemplate RUN_BUILD_TRIGGER_0_PATH_TEMPLATE =
       PathTemplate.create("projects/*/locations/{location=*}/triggers/*");
+  private static final PathTemplate CREATE_BITBUCKET_SERVER_CONFIG_0_PATH_TEMPLATE =
+      PathTemplate.create("projects/*/locations/{location=*}");
+  private static final PathTemplate UPDATE_BITBUCKET_SERVER_CONFIG_0_PATH_TEMPLATE =
+      PathTemplate.create("projects/*/locations/{location=*}/bitbucketServerConfigs/*");
+  private static final PathTemplate GET_BITBUCKET_SERVER_CONFIG_0_PATH_TEMPLATE =
+      PathTemplate.create("projects/*/locations/{location=*}/bitbucketServerConfigs/*");
+  private static final PathTemplate LIST_BITBUCKET_SERVER_CONFIGS_0_PATH_TEMPLATE =
+      PathTemplate.create("projects/*/locations/{location=*}");
+  private static final PathTemplate DELETE_BITBUCKET_SERVER_CONFIG_0_PATH_TEMPLATE =
+      PathTemplate.create("projects/*/locations/{location=*}/bitbucketServerConfigs/*");
+  private static final PathTemplate LIST_BITBUCKET_SERVER_REPOSITORIES_0_PATH_TEMPLATE =
+      PathTemplate.create("projects/*/locations/{location=*}/bitbucketServerConfigs/*");
+  private static final PathTemplate REMOVE_BITBUCKET_SERVER_CONNECTED_REPOSITORY_0_PATH_TEMPLATE =
+      PathTemplate.create("projects/*/locations/{location=*}/bitbucketServerConfigs/*");
+  private static final PathTemplate
+      BATCH_CREATE_BITBUCKET_SERVER_CONNECTED_REPOSITORIES_0_PATH_TEMPLATE =
+          PathTemplate.create("projects/*/locations/{location=*}/bitbucketServerConfigs/*");
+  private static final PathTemplate CREATE_GIT_HUB_ENTERPRISE_CONFIG_0_PATH_TEMPLATE =
+      PathTemplate.create("projects/*/locations/{location=*}");
+  private static final PathTemplate UPDATE_GIT_HUB_ENTERPRISE_CONFIG_0_PATH_TEMPLATE =
+      PathTemplate.create("projects/*/locations/{location=*}/githubEnterpriseConfigs/*");
+  private static final PathTemplate GET_GIT_HUB_ENTERPRISE_CONFIG_0_PATH_TEMPLATE =
+      PathTemplate.create("projects/*/locations/{location=*}/githubEnterpriseConfigs/*");
+  private static final PathTemplate LIST_GIT_HUB_ENTERPRISE_CONFIGS_0_PATH_TEMPLATE =
+      PathTemplate.create("projects/*/locations/{location=*}");
+  private static final PathTemplate DELETE_GIT_HUB_ENTERPRISE_CONFIG_0_PATH_TEMPLATE =
+      PathTemplate.create("projects/*/locations/{location=*}/githubEnterpriseConfigs/*");
   private static final PathTemplate CREATE_WORKER_POOL_0_PATH_TEMPLATE =
       PathTemplate.create("projects/*/locations/{location=*}");
   private static final PathTemplate GET_WORKER_POOL_0_PATH_TEMPLATE =
@@ -1173,6 +1968,27 @@ public class HttpJsonCloudBuildStub extends CloudBuildStub {
                 })
             .setResourceNameExtractor(request -> request.getName())
             .build();
+    HttpJsonCallSettings<WebhookRequest, Empty> receiveGitHubDotComWebhookTransportSettings =
+        HttpJsonCallSettings.<WebhookRequest, Empty>newBuilder()
+            .setMethodDescriptor(receiveGitHubDotComWebhookMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .build();
+    HttpJsonCallSettings<RegionalWebhookRequest, Empty> receiveRegionalWebhookTransportSettings =
+        HttpJsonCallSettings.<RegionalWebhookRequest, Empty>newBuilder()
+            .setMethodDescriptor(receiveRegionalWebhookMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .setParamsExtractor(
+                request -> {
+                  RequestParamsBuilder builder = RequestParamsBuilder.create();
+                  builder.add("location", String.valueOf(request.getLocation()));
+                  return builder.build();
+                })
+            .build();
+    HttpJsonCallSettings<WebhookRequest, Empty> receiveWebhookTransportSettings =
+        HttpJsonCallSettings.<WebhookRequest, Empty>newBuilder()
+            .setMethodDescriptor(receiveWebhookMethodDescriptor)
+            .setTypeRegistry(typeRegistry)
+            .build();
     HttpJsonCallSettings<ReceiveTriggerWebhookRequest, ReceiveTriggerWebhookResponse>
         receiveTriggerWebhookTransportSettings =
             HttpJsonCallSettings
@@ -1185,6 +2001,223 @@ public class HttpJsonCloudBuildStub extends CloudBuildStub {
                       builder.add("name", String.valueOf(request.getName()));
                       builder.add("project_id", String.valueOf(request.getProjectId()));
                       builder.add("trigger", String.valueOf(request.getTrigger()));
+                      return builder.build();
+                    })
+                .build();
+    HttpJsonCallSettings<CreateBitbucketServerConfigRequest, Operation>
+        createBitbucketServerConfigTransportSettings =
+            HttpJsonCallSettings.<CreateBitbucketServerConfigRequest, Operation>newBuilder()
+                .setMethodDescriptor(createBitbucketServerConfigMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          request.getParent(),
+                          "location",
+                          CREATE_BITBUCKET_SERVER_CONFIG_0_PATH_TEMPLATE);
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    HttpJsonCallSettings<UpdateBitbucketServerConfigRequest, Operation>
+        updateBitbucketServerConfigTransportSettings =
+            HttpJsonCallSettings.<UpdateBitbucketServerConfigRequest, Operation>newBuilder()
+                .setMethodDescriptor(updateBitbucketServerConfigMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      if (request.getBitbucketServerConfig() != null) {
+                        builder.add(
+                            request.getBitbucketServerConfig().getName(),
+                            "location",
+                            UPDATE_BITBUCKET_SERVER_CONFIG_0_PATH_TEMPLATE);
+                      }
+                      return builder.build();
+                    })
+                .build();
+    HttpJsonCallSettings<GetBitbucketServerConfigRequest, BitbucketServerConfig>
+        getBitbucketServerConfigTransportSettings =
+            HttpJsonCallSettings
+                .<GetBitbucketServerConfigRequest, BitbucketServerConfig>newBuilder()
+                .setMethodDescriptor(getBitbucketServerConfigMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          request.getName(),
+                          "location",
+                          GET_BITBUCKET_SERVER_CONFIG_0_PATH_TEMPLATE);
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsResponse>
+        listBitbucketServerConfigsTransportSettings =
+            HttpJsonCallSettings
+                .<ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsResponse>newBuilder()
+                .setMethodDescriptor(listBitbucketServerConfigsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          request.getParent(),
+                          "location",
+                          LIST_BITBUCKET_SERVER_CONFIGS_0_PATH_TEMPLATE);
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    HttpJsonCallSettings<DeleteBitbucketServerConfigRequest, Operation>
+        deleteBitbucketServerConfigTransportSettings =
+            HttpJsonCallSettings.<DeleteBitbucketServerConfigRequest, Operation>newBuilder()
+                .setMethodDescriptor(deleteBitbucketServerConfigMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          request.getName(),
+                          "location",
+                          DELETE_BITBUCKET_SERVER_CONFIG_0_PATH_TEMPLATE);
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getName())
+                .build();
+    HttpJsonCallSettings<
+            ListBitbucketServerRepositoriesRequest, ListBitbucketServerRepositoriesResponse>
+        listBitbucketServerRepositoriesTransportSettings =
+            HttpJsonCallSettings
+                .<ListBitbucketServerRepositoriesRequest, ListBitbucketServerRepositoriesResponse>
+                    newBuilder()
+                .setMethodDescriptor(listBitbucketServerRepositoriesMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          request.getParent(),
+                          "location",
+                          LIST_BITBUCKET_SERVER_REPOSITORIES_0_PATH_TEMPLATE);
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    HttpJsonCallSettings<RemoveBitbucketServerConnectedRepositoryRequest, Empty>
+        removeBitbucketServerConnectedRepositoryTransportSettings =
+            HttpJsonCallSettings
+                .<RemoveBitbucketServerConnectedRepositoryRequest, Empty>newBuilder()
+                .setMethodDescriptor(removeBitbucketServerConnectedRepositoryMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          request.getConfig(),
+                          "location",
+                          REMOVE_BITBUCKET_SERVER_CONNECTED_REPOSITORY_0_PATH_TEMPLATE);
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getConfig())
+                .build();
+    HttpJsonCallSettings<BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>
+        batchCreateBitbucketServerConnectedRepositoriesTransportSettings =
+            HttpJsonCallSettings
+                .<BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>newBuilder()
+                .setMethodDescriptor(
+                    batchCreateBitbucketServerConnectedRepositoriesMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          request.getParent(),
+                          "location",
+                          BATCH_CREATE_BITBUCKET_SERVER_CONNECTED_REPOSITORIES_0_PATH_TEMPLATE);
+                      return builder.build();
+                    })
+                .setResourceNameExtractor(request -> request.getParent())
+                .build();
+    HttpJsonCallSettings<CreateGitHubEnterpriseConfigRequest, Operation>
+        createGitHubEnterpriseConfigTransportSettings =
+            HttpJsonCallSettings.<CreateGitHubEnterpriseConfigRequest, Operation>newBuilder()
+                .setMethodDescriptor(createGitHubEnterpriseConfigMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          request.getParent(),
+                          "location",
+                          CREATE_GIT_HUB_ENTERPRISE_CONFIG_0_PATH_TEMPLATE);
+                      return builder.build();
+                    })
+                .build();
+    HttpJsonCallSettings<UpdateGitHubEnterpriseConfigRequest, Operation>
+        updateGitHubEnterpriseConfigTransportSettings =
+            HttpJsonCallSettings.<UpdateGitHubEnterpriseConfigRequest, Operation>newBuilder()
+                .setMethodDescriptor(updateGitHubEnterpriseConfigMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      if (request.getGithubEnterpriseConfig() != null) {
+                        builder.add(
+                            request.getGithubEnterpriseConfig().getName(),
+                            "location",
+                            UPDATE_GIT_HUB_ENTERPRISE_CONFIG_0_PATH_TEMPLATE);
+                      }
+                      return builder.build();
+                    })
+                .build();
+    HttpJsonCallSettings<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>
+        getGitHubEnterpriseConfigTransportSettings =
+            HttpJsonCallSettings
+                .<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>newBuilder()
+                .setMethodDescriptor(getGitHubEnterpriseConfigMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          request.getName(),
+                          "location",
+                          GET_GIT_HUB_ENTERPRISE_CONFIG_0_PATH_TEMPLATE);
+                      return builder.build();
+                    })
+                .build();
+    HttpJsonCallSettings<ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+        listGitHubEnterpriseConfigsTransportSettings =
+            HttpJsonCallSettings
+                .<ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+                    newBuilder()
+                .setMethodDescriptor(listGitHubEnterpriseConfigsMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          request.getParent(),
+                          "location",
+                          LIST_GIT_HUB_ENTERPRISE_CONFIGS_0_PATH_TEMPLATE);
+                      return builder.build();
+                    })
+                .build();
+    HttpJsonCallSettings<DeleteGitHubEnterpriseConfigRequest, Operation>
+        deleteGitHubEnterpriseConfigTransportSettings =
+            HttpJsonCallSettings.<DeleteGitHubEnterpriseConfigRequest, Operation>newBuilder()
+                .setMethodDescriptor(deleteGitHubEnterpriseConfigMethodDescriptor)
+                .setTypeRegistry(typeRegistry)
+                .setParamsExtractor(
+                    request -> {
+                      RequestParamsBuilder builder = RequestParamsBuilder.create();
+                      builder.add(
+                          request.getName(),
+                          "location",
+                          DELETE_GIT_HUB_ENTERPRISE_CONFIG_0_PATH_TEMPLATE);
                       return builder.build();
                     })
                 .build();
@@ -1348,11 +2381,141 @@ public class HttpJsonCloudBuildStub extends CloudBuildStub {
             settings.runBuildTriggerOperationSettings(),
             clientContext,
             httpJsonOperationsStub);
+    this.receiveGitHubDotComWebhookCallable =
+        callableFactory.createUnaryCallable(
+            receiveGitHubDotComWebhookTransportSettings,
+            settings.receiveGitHubDotComWebhookSettings(),
+            clientContext);
+    this.receiveRegionalWebhookCallable =
+        callableFactory.createUnaryCallable(
+            receiveRegionalWebhookTransportSettings,
+            settings.receiveRegionalWebhookSettings(),
+            clientContext);
+    this.receiveWebhookCallable =
+        callableFactory.createUnaryCallable(
+            receiveWebhookTransportSettings, settings.receiveWebhookSettings(), clientContext);
     this.receiveTriggerWebhookCallable =
         callableFactory.createUnaryCallable(
             receiveTriggerWebhookTransportSettings,
             settings.receiveTriggerWebhookSettings(),
             clientContext);
+    this.createBitbucketServerConfigCallable =
+        callableFactory.createUnaryCallable(
+            createBitbucketServerConfigTransportSettings,
+            settings.createBitbucketServerConfigSettings(),
+            clientContext);
+    this.createBitbucketServerConfigOperationCallable =
+        callableFactory.createOperationCallable(
+            createBitbucketServerConfigTransportSettings,
+            settings.createBitbucketServerConfigOperationSettings(),
+            clientContext,
+            httpJsonOperationsStub);
+    this.updateBitbucketServerConfigCallable =
+        callableFactory.createUnaryCallable(
+            updateBitbucketServerConfigTransportSettings,
+            settings.updateBitbucketServerConfigSettings(),
+            clientContext);
+    this.updateBitbucketServerConfigOperationCallable =
+        callableFactory.createOperationCallable(
+            updateBitbucketServerConfigTransportSettings,
+            settings.updateBitbucketServerConfigOperationSettings(),
+            clientContext,
+            httpJsonOperationsStub);
+    this.getBitbucketServerConfigCallable =
+        callableFactory.createUnaryCallable(
+            getBitbucketServerConfigTransportSettings,
+            settings.getBitbucketServerConfigSettings(),
+            clientContext);
+    this.listBitbucketServerConfigsCallable =
+        callableFactory.createUnaryCallable(
+            listBitbucketServerConfigsTransportSettings,
+            settings.listBitbucketServerConfigsSettings(),
+            clientContext);
+    this.listBitbucketServerConfigsPagedCallable =
+        callableFactory.createPagedCallable(
+            listBitbucketServerConfigsTransportSettings,
+            settings.listBitbucketServerConfigsSettings(),
+            clientContext);
+    this.deleteBitbucketServerConfigCallable =
+        callableFactory.createUnaryCallable(
+            deleteBitbucketServerConfigTransportSettings,
+            settings.deleteBitbucketServerConfigSettings(),
+            clientContext);
+    this.deleteBitbucketServerConfigOperationCallable =
+        callableFactory.createOperationCallable(
+            deleteBitbucketServerConfigTransportSettings,
+            settings.deleteBitbucketServerConfigOperationSettings(),
+            clientContext,
+            httpJsonOperationsStub);
+    this.listBitbucketServerRepositoriesCallable =
+        callableFactory.createUnaryCallable(
+            listBitbucketServerRepositoriesTransportSettings,
+            settings.listBitbucketServerRepositoriesSettings(),
+            clientContext);
+    this.listBitbucketServerRepositoriesPagedCallable =
+        callableFactory.createPagedCallable(
+            listBitbucketServerRepositoriesTransportSettings,
+            settings.listBitbucketServerRepositoriesSettings(),
+            clientContext);
+    this.removeBitbucketServerConnectedRepositoryCallable =
+        callableFactory.createUnaryCallable(
+            removeBitbucketServerConnectedRepositoryTransportSettings,
+            settings.removeBitbucketServerConnectedRepositorySettings(),
+            clientContext);
+    this.batchCreateBitbucketServerConnectedRepositoriesCallable =
+        callableFactory.createUnaryCallable(
+            batchCreateBitbucketServerConnectedRepositoriesTransportSettings,
+            settings.batchCreateBitbucketServerConnectedRepositoriesSettings(),
+            clientContext);
+    this.batchCreateBitbucketServerConnectedRepositoriesOperationCallable =
+        callableFactory.createOperationCallable(
+            batchCreateBitbucketServerConnectedRepositoriesTransportSettings,
+            settings.batchCreateBitbucketServerConnectedRepositoriesOperationSettings(),
+            clientContext,
+            httpJsonOperationsStub);
+    this.createGitHubEnterpriseConfigCallable =
+        callableFactory.createUnaryCallable(
+            createGitHubEnterpriseConfigTransportSettings,
+            settings.createGitHubEnterpriseConfigSettings(),
+            clientContext);
+    this.createGitHubEnterpriseConfigOperationCallable =
+        callableFactory.createOperationCallable(
+            createGitHubEnterpriseConfigTransportSettings,
+            settings.createGitHubEnterpriseConfigOperationSettings(),
+            clientContext,
+            httpJsonOperationsStub);
+    this.updateGitHubEnterpriseConfigCallable =
+        callableFactory.createUnaryCallable(
+            updateGitHubEnterpriseConfigTransportSettings,
+            settings.updateGitHubEnterpriseConfigSettings(),
+            clientContext);
+    this.updateGitHubEnterpriseConfigOperationCallable =
+        callableFactory.createOperationCallable(
+            updateGitHubEnterpriseConfigTransportSettings,
+            settings.updateGitHubEnterpriseConfigOperationSettings(),
+            clientContext,
+            httpJsonOperationsStub);
+    this.getGitHubEnterpriseConfigCallable =
+        callableFactory.createUnaryCallable(
+            getGitHubEnterpriseConfigTransportSettings,
+            settings.getGitHubEnterpriseConfigSettings(),
+            clientContext);
+    this.listGitHubEnterpriseConfigsCallable =
+        callableFactory.createUnaryCallable(
+            listGitHubEnterpriseConfigsTransportSettings,
+            settings.listGitHubEnterpriseConfigsSettings(),
+            clientContext);
+    this.deleteGitHubEnterpriseConfigCallable =
+        callableFactory.createUnaryCallable(
+            deleteGitHubEnterpriseConfigTransportSettings,
+            settings.deleteGitHubEnterpriseConfigSettings(),
+            clientContext);
+    this.deleteGitHubEnterpriseConfigOperationCallable =
+        callableFactory.createOperationCallable(
+            deleteGitHubEnterpriseConfigTransportSettings,
+            settings.deleteGitHubEnterpriseConfigOperationSettings(),
+            clientContext,
+            httpJsonOperationsStub);
     this.createWorkerPoolCallable =
         callableFactory.createUnaryCallable(
             createWorkerPoolTransportSettings, settings.createWorkerPoolSettings(), clientContext);
@@ -1414,7 +2577,23 @@ public class HttpJsonCloudBuildStub extends CloudBuildStub {
     methodDescriptors.add(deleteBuildTriggerMethodDescriptor);
     methodDescriptors.add(updateBuildTriggerMethodDescriptor);
     methodDescriptors.add(runBuildTriggerMethodDescriptor);
+    methodDescriptors.add(receiveGitHubDotComWebhookMethodDescriptor);
+    methodDescriptors.add(receiveRegionalWebhookMethodDescriptor);
+    methodDescriptors.add(receiveWebhookMethodDescriptor);
     methodDescriptors.add(receiveTriggerWebhookMethodDescriptor);
+    methodDescriptors.add(createBitbucketServerConfigMethodDescriptor);
+    methodDescriptors.add(updateBitbucketServerConfigMethodDescriptor);
+    methodDescriptors.add(getBitbucketServerConfigMethodDescriptor);
+    methodDescriptors.add(listBitbucketServerConfigsMethodDescriptor);
+    methodDescriptors.add(deleteBitbucketServerConfigMethodDescriptor);
+    methodDescriptors.add(listBitbucketServerRepositoriesMethodDescriptor);
+    methodDescriptors.add(removeBitbucketServerConnectedRepositoryMethodDescriptor);
+    methodDescriptors.add(batchCreateBitbucketServerConnectedRepositoriesMethodDescriptor);
+    methodDescriptors.add(createGitHubEnterpriseConfigMethodDescriptor);
+    methodDescriptors.add(updateGitHubEnterpriseConfigMethodDescriptor);
+    methodDescriptors.add(getGitHubEnterpriseConfigMethodDescriptor);
+    methodDescriptors.add(listGitHubEnterpriseConfigsMethodDescriptor);
+    methodDescriptors.add(deleteGitHubEnterpriseConfigMethodDescriptor);
     methodDescriptors.add(createWorkerPoolMethodDescriptor);
     methodDescriptors.add(getWorkerPoolMethodDescriptor);
     methodDescriptors.add(deleteWorkerPoolMethodDescriptor);
@@ -1525,9 +2704,175 @@ public class HttpJsonCloudBuildStub extends CloudBuildStub {
   }
 
   @Override
+  public UnaryCallable<WebhookRequest, Empty> receiveGitHubDotComWebhookCallable() {
+    return receiveGitHubDotComWebhookCallable;
+  }
+
+  @Override
+  public UnaryCallable<RegionalWebhookRequest, Empty> receiveRegionalWebhookCallable() {
+    return receiveRegionalWebhookCallable;
+  }
+
+  @Override
+  public UnaryCallable<WebhookRequest, Empty> receiveWebhookCallable() {
+    return receiveWebhookCallable;
+  }
+
+  @Override
   public UnaryCallable<ReceiveTriggerWebhookRequest, ReceiveTriggerWebhookResponse>
       receiveTriggerWebhookCallable() {
     return receiveTriggerWebhookCallable;
+  }
+
+  @Override
+  public UnaryCallable<CreateBitbucketServerConfigRequest, Operation>
+      createBitbucketServerConfigCallable() {
+    return createBitbucketServerConfigCallable;
+  }
+
+  @Override
+  public OperationCallable<
+          CreateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          CreateBitbucketServerConfigOperationMetadata>
+      createBitbucketServerConfigOperationCallable() {
+    return createBitbucketServerConfigOperationCallable;
+  }
+
+  @Override
+  public UnaryCallable<UpdateBitbucketServerConfigRequest, Operation>
+      updateBitbucketServerConfigCallable() {
+    return updateBitbucketServerConfigCallable;
+  }
+
+  @Override
+  public OperationCallable<
+          UpdateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          UpdateBitbucketServerConfigOperationMetadata>
+      updateBitbucketServerConfigOperationCallable() {
+    return updateBitbucketServerConfigOperationCallable;
+  }
+
+  @Override
+  public UnaryCallable<GetBitbucketServerConfigRequest, BitbucketServerConfig>
+      getBitbucketServerConfigCallable() {
+    return getBitbucketServerConfigCallable;
+  }
+
+  @Override
+  public UnaryCallable<ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsResponse>
+      listBitbucketServerConfigsCallable() {
+    return listBitbucketServerConfigsCallable;
+  }
+
+  @Override
+  public UnaryCallable<ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsPagedResponse>
+      listBitbucketServerConfigsPagedCallable() {
+    return listBitbucketServerConfigsPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<DeleteBitbucketServerConfigRequest, Operation>
+      deleteBitbucketServerConfigCallable() {
+    return deleteBitbucketServerConfigCallable;
+  }
+
+  @Override
+  public OperationCallable<
+          DeleteBitbucketServerConfigRequest, Empty, DeleteBitbucketServerConfigOperationMetadata>
+      deleteBitbucketServerConfigOperationCallable() {
+    return deleteBitbucketServerConfigOperationCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          ListBitbucketServerRepositoriesRequest, ListBitbucketServerRepositoriesResponse>
+      listBitbucketServerRepositoriesCallable() {
+    return listBitbucketServerRepositoriesCallable;
+  }
+
+  @Override
+  public UnaryCallable<
+          ListBitbucketServerRepositoriesRequest, ListBitbucketServerRepositoriesPagedResponse>
+      listBitbucketServerRepositoriesPagedCallable() {
+    return listBitbucketServerRepositoriesPagedCallable;
+  }
+
+  @Override
+  public UnaryCallable<RemoveBitbucketServerConnectedRepositoryRequest, Empty>
+      removeBitbucketServerConnectedRepositoryCallable() {
+    return removeBitbucketServerConnectedRepositoryCallable;
+  }
+
+  @Override
+  public UnaryCallable<BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>
+      batchCreateBitbucketServerConnectedRepositoriesCallable() {
+    return batchCreateBitbucketServerConnectedRepositoriesCallable;
+  }
+
+  @Override
+  public OperationCallable<
+          BatchCreateBitbucketServerConnectedRepositoriesRequest,
+          BatchCreateBitbucketServerConnectedRepositoriesResponse,
+          BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+      batchCreateBitbucketServerConnectedRepositoriesOperationCallable() {
+    return batchCreateBitbucketServerConnectedRepositoriesOperationCallable;
+  }
+
+  @Override
+  public UnaryCallable<CreateGitHubEnterpriseConfigRequest, Operation>
+      createGitHubEnterpriseConfigCallable() {
+    return createGitHubEnterpriseConfigCallable;
+  }
+
+  @Override
+  public OperationCallable<
+          CreateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          CreateGitHubEnterpriseConfigOperationMetadata>
+      createGitHubEnterpriseConfigOperationCallable() {
+    return createGitHubEnterpriseConfigOperationCallable;
+  }
+
+  @Override
+  public UnaryCallable<UpdateGitHubEnterpriseConfigRequest, Operation>
+      updateGitHubEnterpriseConfigCallable() {
+    return updateGitHubEnterpriseConfigCallable;
+  }
+
+  @Override
+  public OperationCallable<
+          UpdateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          UpdateGitHubEnterpriseConfigOperationMetadata>
+      updateGitHubEnterpriseConfigOperationCallable() {
+    return updateGitHubEnterpriseConfigOperationCallable;
+  }
+
+  @Override
+  public UnaryCallable<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>
+      getGitHubEnterpriseConfigCallable() {
+    return getGitHubEnterpriseConfigCallable;
+  }
+
+  @Override
+  public UnaryCallable<ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+      listGitHubEnterpriseConfigsCallable() {
+    return listGitHubEnterpriseConfigsCallable;
+  }
+
+  @Override
+  public UnaryCallable<DeleteGitHubEnterpriseConfigRequest, Operation>
+      deleteGitHubEnterpriseConfigCallable() {
+    return deleteGitHubEnterpriseConfigCallable;
+  }
+
+  @Override
+  public OperationCallable<
+          DeleteGitHubEnterpriseConfigRequest, Empty, DeleteGitHubEnterpriseConfigOperationMetadata>
+      deleteGitHubEnterpriseConfigOperationCallable() {
+    return deleteGitHubEnterpriseConfigOperationCallable;
   }
 
   @Override

@@ -109,6 +109,108 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
      *
      *
      * <pre>
+     * Optional. Ranked list (earlier items have higher priority) of Machine
+     * Series to consider when provisioning worker VMs. The pool's requirements
+     * will be matched to a [pre-sized machine
+     * type](/compute/docs/general-purpose-machines)
+     * which is available in the pool's region. If left blank, Cloud Build will
+     * use a sensible default.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return A list containing the rankedMachineSeries.
+     */
+    java.util.List<com.google.cloudbuild.v1.MachineSeries> getRankedMachineSeriesList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ranked list (earlier items have higher priority) of Machine
+     * Series to consider when provisioning worker VMs. The pool's requirements
+     * will be matched to a [pre-sized machine
+     * type](/compute/docs/general-purpose-machines)
+     * which is available in the pool's region. If left blank, Cloud Build will
+     * use a sensible default.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The count of rankedMachineSeries.
+     */
+    int getRankedMachineSeriesCount();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ranked list (earlier items have higher priority) of Machine
+     * Series to consider when provisioning worker VMs. The pool's requirements
+     * will be matched to a [pre-sized machine
+     * type](/compute/docs/general-purpose-machines)
+     * which is available in the pool's region. If left blank, Cloud Build will
+     * use a sensible default.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param index The index of the element to return.
+     * @return The rankedMachineSeries at the given index.
+     */
+    com.google.cloudbuild.v1.MachineSeries getRankedMachineSeries(int index);
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ranked list (earlier items have higher priority) of Machine
+     * Series to consider when provisioning worker VMs. The pool's requirements
+     * will be matched to a [pre-sized machine
+     * type](/compute/docs/general-purpose-machines)
+     * which is available in the pool's region. If left blank, Cloud Build will
+     * use a sensible default.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return A list containing the enum numeric values on the wire for rankedMachineSeries.
+     */
+    java.util.List<java.lang.Integer> getRankedMachineSeriesValueList();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ranked list (earlier items have higher priority) of Machine
+     * Series to consider when provisioning worker VMs. The pool's requirements
+     * will be matched to a [pre-sized machine
+     * type](/compute/docs/general-purpose-machines)
+     * which is available in the pool's region. If left blank, Cloud Build will
+     * use a sensible default.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param index The index of the value to return.
+     * @return The enum numeric value on the wire of rankedMachineSeries at the given index.
+     */
+    int getRankedMachineSeriesValue(int index);
+
+    /**
+     *
+     *
+     * <pre>
      * Size of the disk attached to the worker, in GB.
      * See [Worker pool config
      * file](https://cloud.google.com/build/docs/private-pools/worker-pool-config-file-schema).
@@ -216,6 +318,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
 
     private WorkerConfig() {
       machineType_ = "";
+      rankedMachineSeries_ = emptyIntList();
       workerRelease_ = "";
     }
 
@@ -293,6 +396,146 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
         return (com.google.protobuf.ByteString) ref;
       }
     }
+
+    public static final int RANKED_MACHINE_SERIES_FIELD_NUMBER = 6;
+
+    @SuppressWarnings("serial")
+    private com.google.protobuf.Internal.IntList rankedMachineSeries_ = emptyIntList();
+
+    private static final com.google.protobuf.Internal.IntListAdapter.IntConverter<
+            com.google.cloudbuild.v1.MachineSeries>
+        rankedMachineSeries_converter_ =
+            new com.google.protobuf.Internal.IntListAdapter.IntConverter<
+                com.google.cloudbuild.v1.MachineSeries>() {
+              public com.google.cloudbuild.v1.MachineSeries convert(int from) {
+                com.google.cloudbuild.v1.MachineSeries result =
+                    com.google.cloudbuild.v1.MachineSeries.forNumber(from);
+                return result == null
+                    ? com.google.cloudbuild.v1.MachineSeries.UNRECOGNIZED
+                    : result;
+              }
+            };
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ranked list (earlier items have higher priority) of Machine
+     * Series to consider when provisioning worker VMs. The pool's requirements
+     * will be matched to a [pre-sized machine
+     * type](/compute/docs/general-purpose-machines)
+     * which is available in the pool's region. If left blank, Cloud Build will
+     * use a sensible default.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return A list containing the rankedMachineSeries.
+     */
+    @java.lang.Override
+    public java.util.List<com.google.cloudbuild.v1.MachineSeries> getRankedMachineSeriesList() {
+      return new com.google.protobuf.Internal.IntListAdapter<
+          com.google.cloudbuild.v1.MachineSeries>(
+          rankedMachineSeries_, rankedMachineSeries_converter_);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ranked list (earlier items have higher priority) of Machine
+     * Series to consider when provisioning worker VMs. The pool's requirements
+     * will be matched to a [pre-sized machine
+     * type](/compute/docs/general-purpose-machines)
+     * which is available in the pool's region. If left blank, Cloud Build will
+     * use a sensible default.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The count of rankedMachineSeries.
+     */
+    @java.lang.Override
+    public int getRankedMachineSeriesCount() {
+      return rankedMachineSeries_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ranked list (earlier items have higher priority) of Machine
+     * Series to consider when provisioning worker VMs. The pool's requirements
+     * will be matched to a [pre-sized machine
+     * type](/compute/docs/general-purpose-machines)
+     * which is available in the pool's region. If left blank, Cloud Build will
+     * use a sensible default.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param index The index of the element to return.
+     * @return The rankedMachineSeries at the given index.
+     */
+    @java.lang.Override
+    public com.google.cloudbuild.v1.MachineSeries getRankedMachineSeries(int index) {
+      return rankedMachineSeries_converter_.convert(rankedMachineSeries_.getInt(index));
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ranked list (earlier items have higher priority) of Machine
+     * Series to consider when provisioning worker VMs. The pool's requirements
+     * will be matched to a [pre-sized machine
+     * type](/compute/docs/general-purpose-machines)
+     * which is available in the pool's region. If left blank, Cloud Build will
+     * use a sensible default.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return A list containing the enum numeric values on the wire for rankedMachineSeries.
+     */
+    @java.lang.Override
+    public java.util.List<java.lang.Integer> getRankedMachineSeriesValueList() {
+      return rankedMachineSeries_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Ranked list (earlier items have higher priority) of Machine
+     * Series to consider when provisioning worker VMs. The pool's requirements
+     * will be matched to a [pre-sized machine
+     * type](/compute/docs/general-purpose-machines)
+     * which is available in the pool's region. If left blank, Cloud Build will
+     * use a sensible default.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param index The index of the value to return.
+     * @return The enum numeric value on the wire of rankedMachineSeries at the given index.
+     */
+    @java.lang.Override
+    public int getRankedMachineSeriesValue(int index) {
+      return rankedMachineSeries_.getInt(index);
+    }
+
+    private int rankedMachineSeriesMemoizedSerializedSize;
 
     public static final int DISK_SIZE_GB_FIELD_NUMBER = 2;
     private long diskSizeGb_ = 0L;
@@ -427,6 +670,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
 
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      getSerializedSize();
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(machineType_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 1, machineType_);
       }
@@ -438,6 +682,13 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
       }
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workerRelease_)) {
         com.google.protobuf.GeneratedMessage.writeString(output, 4, workerRelease_);
+      }
+      if (getRankedMachineSeriesList().size() > 0) {
+        output.writeUInt32NoTag(50);
+        output.writeUInt32NoTag(rankedMachineSeriesMemoizedSerializedSize);
+      }
+      for (int i = 0; i < rankedMachineSeries_.size(); i++) {
+        output.writeEnumNoTag(rankedMachineSeries_.getInt(i));
       }
       getUnknownFields().writeTo(output);
     }
@@ -461,6 +712,20 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
       if (!com.google.protobuf.GeneratedMessage.isStringEmpty(workerRelease_)) {
         size += com.google.protobuf.GeneratedMessage.computeStringSize(4, workerRelease_);
       }
+      {
+        int dataSize = 0;
+        for (int i = 0; i < rankedMachineSeries_.size(); i++) {
+          dataSize +=
+              com.google.protobuf.CodedOutputStream.computeEnumSizeNoTag(
+                  rankedMachineSeries_.getInt(i));
+        }
+        size += dataSize;
+        if (!getRankedMachineSeriesList().isEmpty()) {
+          size += 1;
+          size += com.google.protobuf.CodedOutputStream.computeUInt32SizeNoTag(dataSize);
+        }
+        rankedMachineSeriesMemoizedSerializedSize = dataSize;
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -478,6 +743,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
           (com.google.cloudbuild.v1.PrivatePoolV1Config.WorkerConfig) obj;
 
       if (!getMachineType().equals(other.getMachineType())) return false;
+      if (!rankedMachineSeries_.equals(other.rankedMachineSeries_)) return false;
       if (getDiskSizeGb() != other.getDiskSizeGb()) return false;
       if (hasEnableNestedVirtualization() != other.hasEnableNestedVirtualization()) return false;
       if (hasEnableNestedVirtualization()) {
@@ -497,6 +763,10 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + MACHINE_TYPE_FIELD_NUMBER;
       hash = (53 * hash) + getMachineType().hashCode();
+      if (getRankedMachineSeriesCount() > 0) {
+        hash = (37 * hash) + RANKED_MACHINE_SERIES_FIELD_NUMBER;
+        hash = (53 * hash) + rankedMachineSeries_.hashCode();
+      }
       hash = (37 * hash) + DISK_SIZE_GB_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(getDiskSizeGb());
       if (hasEnableNestedVirtualization()) {
@@ -649,6 +919,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
         super.clear();
         bitField0_ = 0;
         machineType_ = "";
+        rankedMachineSeries_ = emptyIntList();
         diskSizeGb_ = 0L;
         enableNestedVirtualization_ = false;
         workerRelease_ = "";
@@ -692,14 +963,18 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
           result.machineType_ = machineType_;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
+          rankedMachineSeries_.makeImmutable();
+          result.rankedMachineSeries_ = rankedMachineSeries_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
           result.diskSizeGb_ = diskSizeGb_;
         }
         int to_bitField0_ = 0;
-        if (((from_bitField0_ & 0x00000004) != 0)) {
+        if (((from_bitField0_ & 0x00000008) != 0)) {
           result.enableNestedVirtualization_ = enableNestedVirtualization_;
           to_bitField0_ |= 0x00000001;
         }
-        if (((from_bitField0_ & 0x00000008) != 0)) {
+        if (((from_bitField0_ & 0x00000010) != 0)) {
           result.workerRelease_ = workerRelease_;
         }
         result.bitField0_ |= to_bitField0_;
@@ -723,6 +998,17 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
           bitField0_ |= 0x00000001;
           onChanged();
         }
+        if (!other.rankedMachineSeries_.isEmpty()) {
+          if (rankedMachineSeries_.isEmpty()) {
+            rankedMachineSeries_ = other.rankedMachineSeries_;
+            rankedMachineSeries_.makeImmutable();
+            bitField0_ |= 0x00000002;
+          } else {
+            ensureRankedMachineSeriesIsMutable();
+            rankedMachineSeries_.addAll(other.rankedMachineSeries_);
+          }
+          onChanged();
+        }
         if (other.getDiskSizeGb() != 0L) {
           setDiskSizeGb(other.getDiskSizeGb());
         }
@@ -731,7 +1017,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
         }
         if (!other.getWorkerRelease().isEmpty()) {
           workerRelease_ = other.workerRelease_;
-          bitField0_ |= 0x00000008;
+          bitField0_ |= 0x00000010;
           onChanged();
         }
         this.mergeUnknownFields(other.getUnknownFields());
@@ -769,21 +1055,39 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
               case 16:
                 {
                   diskSizeGb_ = input.readInt64();
-                  bitField0_ |= 0x00000002;
+                  bitField0_ |= 0x00000004;
                   break;
                 } // case 16
               case 24:
                 {
                   enableNestedVirtualization_ = input.readBool();
-                  bitField0_ |= 0x00000004;
+                  bitField0_ |= 0x00000008;
                   break;
                 } // case 24
               case 34:
                 {
                   workerRelease_ = input.readStringRequireUtf8();
-                  bitField0_ |= 0x00000008;
+                  bitField0_ |= 0x00000010;
                   break;
                 } // case 34
+              case 48:
+                {
+                  int tmpRaw = input.readEnum();
+                  ensureRankedMachineSeriesIsMutable();
+                  rankedMachineSeries_.addInt(tmpRaw);
+                  break;
+                } // case 48
+              case 50:
+                {
+                  int length = input.readRawVarint32();
+                  int limit = input.pushLimit(length);
+                  ensureRankedMachineSeriesIsMutable();
+                  while (input.getBytesUntilLimit() > 0) {
+                    rankedMachineSeries_.addInt(input.readEnum());
+                  }
+                  input.popLimit(limit);
+                  break;
+                } // case 50
               default:
                 {
                   if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -929,6 +1233,325 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
         return this;
       }
 
+      private com.google.protobuf.Internal.IntList rankedMachineSeries_ = emptyIntList();
+
+      private void ensureRankedMachineSeriesIsMutable() {
+        if (!rankedMachineSeries_.isModifiable()) {
+          rankedMachineSeries_ = makeMutableCopy(rankedMachineSeries_);
+        }
+        bitField0_ |= 0x00000002;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ranked list (earlier items have higher priority) of Machine
+       * Series to consider when provisioning worker VMs. The pool's requirements
+       * will be matched to a [pre-sized machine
+       * type](/compute/docs/general-purpose-machines)
+       * which is available in the pool's region. If left blank, Cloud Build will
+       * use a sensible default.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return A list containing the rankedMachineSeries.
+       */
+      public java.util.List<com.google.cloudbuild.v1.MachineSeries> getRankedMachineSeriesList() {
+        return new com.google.protobuf.Internal.IntListAdapter<
+            com.google.cloudbuild.v1.MachineSeries>(
+            rankedMachineSeries_, rankedMachineSeries_converter_);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ranked list (earlier items have higher priority) of Machine
+       * Series to consider when provisioning worker VMs. The pool's requirements
+       * will be matched to a [pre-sized machine
+       * type](/compute/docs/general-purpose-machines)
+       * which is available in the pool's region. If left blank, Cloud Build will
+       * use a sensible default.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The count of rankedMachineSeries.
+       */
+      public int getRankedMachineSeriesCount() {
+        return rankedMachineSeries_.size();
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ranked list (earlier items have higher priority) of Machine
+       * Series to consider when provisioning worker VMs. The pool's requirements
+       * will be matched to a [pre-sized machine
+       * type](/compute/docs/general-purpose-machines)
+       * which is available in the pool's region. If left blank, Cloud Build will
+       * use a sensible default.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param index The index of the element to return.
+       * @return The rankedMachineSeries at the given index.
+       */
+      public com.google.cloudbuild.v1.MachineSeries getRankedMachineSeries(int index) {
+        return rankedMachineSeries_converter_.convert(rankedMachineSeries_.getInt(index));
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ranked list (earlier items have higher priority) of Machine
+       * Series to consider when provisioning worker VMs. The pool's requirements
+       * will be matched to a [pre-sized machine
+       * type](/compute/docs/general-purpose-machines)
+       * which is available in the pool's region. If left blank, Cloud Build will
+       * use a sensible default.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param index The index to set the value at.
+       * @param value The rankedMachineSeries to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRankedMachineSeries(
+          int index, com.google.cloudbuild.v1.MachineSeries value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureRankedMachineSeriesIsMutable();
+        rankedMachineSeries_.setInt(index, value.getNumber());
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ranked list (earlier items have higher priority) of Machine
+       * Series to consider when provisioning worker VMs. The pool's requirements
+       * will be matched to a [pre-sized machine
+       * type](/compute/docs/general-purpose-machines)
+       * which is available in the pool's region. If left blank, Cloud Build will
+       * use a sensible default.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param value The rankedMachineSeries to add.
+       * @return This builder for chaining.
+       */
+      public Builder addRankedMachineSeries(com.google.cloudbuild.v1.MachineSeries value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureRankedMachineSeriesIsMutable();
+        rankedMachineSeries_.addInt(value.getNumber());
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ranked list (earlier items have higher priority) of Machine
+       * Series to consider when provisioning worker VMs. The pool's requirements
+       * will be matched to a [pre-sized machine
+       * type](/compute/docs/general-purpose-machines)
+       * which is available in the pool's region. If left blank, Cloud Build will
+       * use a sensible default.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param values The rankedMachineSeries to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllRankedMachineSeries(
+          java.lang.Iterable<? extends com.google.cloudbuild.v1.MachineSeries> values) {
+        ensureRankedMachineSeriesIsMutable();
+        for (com.google.cloudbuild.v1.MachineSeries value : values) {
+          rankedMachineSeries_.addInt(value.getNumber());
+        }
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ranked list (earlier items have higher priority) of Machine
+       * Series to consider when provisioning worker VMs. The pool's requirements
+       * will be matched to a [pre-sized machine
+       * type](/compute/docs/general-purpose-machines)
+       * which is available in the pool's region. If left blank, Cloud Build will
+       * use a sensible default.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearRankedMachineSeries() {
+        rankedMachineSeries_ = emptyIntList();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ranked list (earlier items have higher priority) of Machine
+       * Series to consider when provisioning worker VMs. The pool's requirements
+       * will be matched to a [pre-sized machine
+       * type](/compute/docs/general-purpose-machines)
+       * which is available in the pool's region. If left blank, Cloud Build will
+       * use a sensible default.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return A list containing the enum numeric values on the wire for rankedMachineSeries.
+       */
+      public java.util.List<java.lang.Integer> getRankedMachineSeriesValueList() {
+        rankedMachineSeries_.makeImmutable();
+        return rankedMachineSeries_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ranked list (earlier items have higher priority) of Machine
+       * Series to consider when provisioning worker VMs. The pool's requirements
+       * will be matched to a [pre-sized machine
+       * type](/compute/docs/general-purpose-machines)
+       * which is available in the pool's region. If left blank, Cloud Build will
+       * use a sensible default.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param index The index of the value to return.
+       * @return The enum numeric value on the wire of rankedMachineSeries at the given index.
+       */
+      public int getRankedMachineSeriesValue(int index) {
+        return rankedMachineSeries_.getInt(index);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ranked list (earlier items have higher priority) of Machine
+       * Series to consider when provisioning worker VMs. The pool's requirements
+       * will be matched to a [pre-sized machine
+       * type](/compute/docs/general-purpose-machines)
+       * which is available in the pool's region. If left blank, Cloud Build will
+       * use a sensible default.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param index The index to set the value at.
+       * @param value The enum numeric value on the wire for rankedMachineSeries to set.
+       * @return This builder for chaining.
+       */
+      public Builder setRankedMachineSeriesValue(int index, int value) {
+        ensureRankedMachineSeriesIsMutable();
+        rankedMachineSeries_.setInt(index, value);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ranked list (earlier items have higher priority) of Machine
+       * Series to consider when provisioning worker VMs. The pool's requirements
+       * will be matched to a [pre-sized machine
+       * type](/compute/docs/general-purpose-machines)
+       * which is available in the pool's region. If left blank, Cloud Build will
+       * use a sensible default.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param value The enum numeric value on the wire for rankedMachineSeries to add.
+       * @return This builder for chaining.
+       */
+      public Builder addRankedMachineSeriesValue(int value) {
+        ensureRankedMachineSeriesIsMutable();
+        rankedMachineSeries_.addInt(value);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. Ranked list (earlier items have higher priority) of Machine
+       * Series to consider when provisioning worker VMs. The pool's requirements
+       * will be matched to a [pre-sized machine
+       * type](/compute/docs/general-purpose-machines)
+       * which is available in the pool's region. If left blank, Cloud Build will
+       * use a sensible default.
+       * </pre>
+       *
+       * <code>
+       * repeated .google.devtools.cloudbuild.v1.MachineSeries ranked_machine_series = 6 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param values The enum numeric values on the wire for rankedMachineSeries to add.
+       * @return This builder for chaining.
+       */
+      public Builder addAllRankedMachineSeriesValue(java.lang.Iterable<java.lang.Integer> values) {
+        ensureRankedMachineSeriesIsMutable();
+        for (int value : values) {
+          rankedMachineSeries_.addInt(value);
+        }
+        onChanged();
+        return this;
+      }
+
       private long diskSizeGb_;
 
       /**
@@ -970,7 +1593,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
       public Builder setDiskSizeGb(long value) {
 
         diskSizeGb_ = value;
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -991,7 +1614,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
        * @return This builder for chaining.
        */
       public Builder clearDiskSizeGb() {
-        bitField0_ = (bitField0_ & ~0x00000002);
+        bitField0_ = (bitField0_ & ~0x00000004);
         diskSizeGb_ = 0L;
         onChanged();
         return this;
@@ -1015,7 +1638,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
        */
       @java.lang.Override
       public boolean hasEnableNestedVirtualization() {
-        return ((bitField0_ & 0x00000004) != 0);
+        return ((bitField0_ & 0x00000008) != 0);
       }
 
       /**
@@ -1055,7 +1678,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
       public Builder setEnableNestedVirtualization(boolean value) {
 
         enableNestedVirtualization_ = value;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -1075,7 +1698,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
        * @return This builder for chaining.
        */
       public Builder clearEnableNestedVirtualization() {
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000008);
         enableNestedVirtualization_ = false;
         onChanged();
         return this;
@@ -1149,7 +1772,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
           throw new NullPointerException();
         }
         workerRelease_ = value;
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
@@ -1168,7 +1791,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
        */
       public Builder clearWorkerRelease() {
         workerRelease_ = getDefaultInstance().getWorkerRelease();
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000010);
         onChanged();
         return this;
       }
@@ -1192,7 +1815,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
         }
         checkByteStringIsUtf8(value);
         workerRelease_ = value;
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000010;
         onChanged();
         return this;
       }
@@ -3719,7 +4342,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
    * </code>
    *
    * @deprecated google.devtools.cloudbuild.v1.PrivatePoolV1Config.private_service_connect is
-   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=2974
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=4207
    * @return Whether the privateServiceConnect field is set.
    */
   @java.lang.Override
@@ -3741,7 +4364,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
    * </code>
    *
    * @deprecated google.devtools.cloudbuild.v1.PrivatePoolV1Config.private_service_connect is
-   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=2974
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=4207
    * @return The privateServiceConnect.
    */
   @java.lang.Override
@@ -4617,7 +5240,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
      * </code>
      *
      * @deprecated google.devtools.cloudbuild.v1.PrivatePoolV1Config.private_service_connect is
-     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=2974
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=4207
      * @return Whether the privateServiceConnect field is set.
      */
     @java.lang.Deprecated
@@ -4638,7 +5261,7 @@ public final class PrivatePoolV1Config extends com.google.protobuf.GeneratedMess
      * </code>
      *
      * @deprecated google.devtools.cloudbuild.v1.PrivatePoolV1Config.private_service_connect is
-     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=2974
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=4207
      * @return The privateServiceConnect.
      */
     @java.lang.Deprecated

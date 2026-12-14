@@ -77,8 +77,9 @@ public interface Batcher<ElementT, ElementResultT> extends AutoCloseable {
   /**
    * Sends accumulated elements asynchronously for batching.
    *
-   * <p>Note: This method can be invoked concurrently unlike {@link #add} and {@link #close}, which
-   * can only be called from a single user thread. Please take caution to avoid race condition.
+   * <p>Note: This method can be invoked concurrently unlike {@link #add(Object)} and {@link
+   * #close()}, which can only be called from a single user thread. Please take caution to avoid
+   * race condition.
    */
   void sendOutstanding();
 

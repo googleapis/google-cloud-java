@@ -122,6 +122,26 @@ public final class RepositoryEventConfig extends com.google.protobuf.GeneratedMe
      * <code>GITLAB_ENTERPRISE = 3;</code>
      */
     GITLAB_ENTERPRISE(3),
+    /**
+     *
+     *
+     * <pre>
+     * The SCM repo is BITBUCKET Data Center.
+     * </pre>
+     *
+     * <code>BITBUCKET_DATA_CENTER = 4;</code>
+     */
+    BITBUCKET_DATA_CENTER(4),
+    /**
+     *
+     *
+     * <pre>
+     * The SCM repo is BITBUCKET Cloud.
+     * </pre>
+     *
+     * <code>BITBUCKET_CLOUD = 5;</code>
+     */
+    BITBUCKET_CLOUD(5),
     UNRECOGNIZED(-1),
     ;
 
@@ -179,6 +199,28 @@ public final class RepositoryEventConfig extends com.google.protobuf.GeneratedMe
      */
     public static final int GITLAB_ENTERPRISE_VALUE = 3;
 
+    /**
+     *
+     *
+     * <pre>
+     * The SCM repo is BITBUCKET Data Center.
+     * </pre>
+     *
+     * <code>BITBUCKET_DATA_CENTER = 4;</code>
+     */
+    public static final int BITBUCKET_DATA_CENTER_VALUE = 4;
+
+    /**
+     *
+     *
+     * <pre>
+     * The SCM repo is BITBUCKET Cloud.
+     * </pre>
+     *
+     * <code>BITBUCKET_CLOUD = 5;</code>
+     */
+    public static final int BITBUCKET_CLOUD_VALUE = 5;
+
     public final int getNumber() {
       if (this == UNRECOGNIZED) {
         throw new java.lang.IllegalArgumentException(
@@ -211,6 +253,10 @@ public final class RepositoryEventConfig extends com.google.protobuf.GeneratedMe
           return GITHUB_ENTERPRISE;
         case 3:
           return GITLAB_ENTERPRISE;
+        case 4:
+          return BITBUCKET_DATA_CENTER;
+        case 5:
+          return BITBUCKET_CLOUD;
         default:
           return null;
       }

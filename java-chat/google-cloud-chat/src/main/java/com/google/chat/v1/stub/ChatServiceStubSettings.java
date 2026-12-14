@@ -139,6 +139,7 @@ import com.google.chat.v1.UpdateSectionRequest;
 import com.google.chat.v1.UpdateSpaceNotificationSettingRequest;
 import com.google.chat.v1.UpdateSpaceReadStateRequest;
 import com.google.chat.v1.UpdateSpaceRequest;
+import com.google.chat.v1.UpdateThreadReadStateRequest;
 import com.google.chat.v1.UploadAttachmentRequest;
 import com.google.chat.v1.UploadAttachmentResponse;
 import com.google.common.collect.ImmutableList;
@@ -168,8 +169,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of createMessage:
  *
  * <pre>{@code
@@ -177,7 +178,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ChatServiceStubSettings.Builder chatServiceSettingsBuilder =
  *     ChatServiceStubSettings.newBuilder();
  * chatServiceSettingsBuilder
@@ -199,9 +200,8 @@ import org.jspecify.annotations.Nullable;
  * ChatServiceStubSettings chatServiceSettings = chatServiceSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  */
 @NullMarked
 @Generated("by gapic-generator-java")
@@ -309,6 +309,8 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       getSpaceReadStateSettings;
   private final UnaryCallSettings<UpdateSpaceReadStateRequest, SpaceReadState>
       updateSpaceReadStateSettings;
+  private final UnaryCallSettings<UpdateThreadReadStateRequest, ThreadReadState>
+      updateThreadReadStateSettings;
   private final UnaryCallSettings<GetThreadReadStateRequest, ThreadReadState>
       getThreadReadStateSettings;
   private final UnaryCallSettings<GetAvailabilityRequest, Availability> getAvailabilitySettings;
@@ -1172,6 +1174,12 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
     return updateSpaceReadStateSettings;
   }
 
+  /** Returns the object with the settings used for calls to updateThreadReadState. */
+  public UnaryCallSettings<UpdateThreadReadStateRequest, ThreadReadState>
+      updateThreadReadStateSettings() {
+    return updateThreadReadStateSettings;
+  }
+
   /** Returns the object with the settings used for calls to getThreadReadState. */
   public UnaryCallSettings<GetThreadReadStateRequest, ThreadReadState>
       getThreadReadStateSettings() {
@@ -1419,6 +1427,7 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
     deleteCustomEmojiSettings = settingsBuilder.deleteCustomEmojiSettings().build();
     getSpaceReadStateSettings = settingsBuilder.getSpaceReadStateSettings().build();
     updateSpaceReadStateSettings = settingsBuilder.updateSpaceReadStateSettings().build();
+    updateThreadReadStateSettings = settingsBuilder.updateThreadReadStateSettings().build();
     getThreadReadStateSettings = settingsBuilder.getThreadReadStateSettings().build();
     getAvailabilitySettings = settingsBuilder.getAvailabilitySettings().build();
     markAsActiveSettings = settingsBuilder.markAsActiveSettings().build();
@@ -1519,6 +1528,8 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
         getSpaceReadStateSettings;
     private final UnaryCallSettings.Builder<UpdateSpaceReadStateRequest, SpaceReadState>
         updateSpaceReadStateSettings;
+    private final UnaryCallSettings.Builder<UpdateThreadReadStateRequest, ThreadReadState>
+        updateThreadReadStateSettings;
     private final UnaryCallSettings.Builder<GetThreadReadStateRequest, ThreadReadState>
         getThreadReadStateSettings;
     private final UnaryCallSettings.Builder<GetAvailabilityRequest, Availability>
@@ -1630,6 +1641,7 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       deleteCustomEmojiSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getSpaceReadStateSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       updateSpaceReadStateSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
+      updateThreadReadStateSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getThreadReadStateSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       getAvailabilitySettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
       markAsActiveSettings = UnaryCallSettings.newUnaryCallSettingsBuilder();
@@ -1686,6 +1698,7 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
               deleteCustomEmojiSettings,
               getSpaceReadStateSettings,
               updateSpaceReadStateSettings,
+              updateThreadReadStateSettings,
               getThreadReadStateSettings,
               getAvailabilitySettings,
               markAsActiveSettings,
@@ -1745,6 +1758,7 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
       deleteCustomEmojiSettings = settings.deleteCustomEmojiSettings.toBuilder();
       getSpaceReadStateSettings = settings.getSpaceReadStateSettings.toBuilder();
       updateSpaceReadStateSettings = settings.updateSpaceReadStateSettings.toBuilder();
+      updateThreadReadStateSettings = settings.updateThreadReadStateSettings.toBuilder();
       getThreadReadStateSettings = settings.getThreadReadStateSettings.toBuilder();
       getAvailabilitySettings = settings.getAvailabilitySettings.toBuilder();
       markAsActiveSettings = settings.markAsActiveSettings.toBuilder();
@@ -1803,6 +1817,7 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
               deleteCustomEmojiSettings,
               getSpaceReadStateSettings,
               updateSpaceReadStateSettings,
+              updateThreadReadStateSettings,
               getThreadReadStateSettings,
               getAvailabilitySettings,
               markAsActiveSettings,
@@ -2020,6 +2035,11 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
 
       builder
           .updateSpaceReadStateSettings()
+          .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
+          .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
+
+      builder
+          .updateThreadReadStateSettings()
           .setRetryableCodes(RETRYABLE_CODE_DEFINITIONS.get("retry_policy_0_codes"))
           .setRetrySettings(RETRY_PARAM_DEFINITIONS.get("retry_policy_0_params"));
 
@@ -2330,6 +2350,12 @@ public class ChatServiceStubSettings extends StubSettings<ChatServiceStubSetting
     public UnaryCallSettings.Builder<UpdateSpaceReadStateRequest, SpaceReadState>
         updateSpaceReadStateSettings() {
       return updateSpaceReadStateSettings;
+    }
+
+    /** Returns the builder for the settings used for calls to updateThreadReadState. */
+    public UnaryCallSettings.Builder<UpdateThreadReadStateRequest, ThreadReadState>
+        updateThreadReadStateSettings() {
+      return updateThreadReadStateSettings;
     }
 
     /** Returns the builder for the settings used for calls to getThreadReadState. */

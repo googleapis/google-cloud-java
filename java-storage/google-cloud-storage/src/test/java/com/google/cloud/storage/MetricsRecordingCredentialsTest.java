@@ -28,6 +28,7 @@ import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_CANCELLED;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_OK;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_TIMEOUT;
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
 
 import com.google.api.client.http.GenericUrl;
@@ -94,17 +95,17 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
-import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 import org.junit.Before;
 import org.junit.Test;
+import org.junit.function.ThrowingRunnable;
 
 public final class MetricsRecordingCredentialsTest {
 
   private static final URI STORAGE_URI = URI.create("https://storage.googleapis.com");
 
   private InMemoryMetricReader reader;
-  private SdkMeterProvider provider;
   private StorageClientMetrics debugMetrics;
   private AtomicLong clockNanos;
   private ApiClock fakeClock;
@@ -112,15 +113,13 @@ public final class MetricsRecordingCredentialsTest {
   @Before
   public void setUp() {
     reader = InMemoryMetricReader.create();
-    provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
     clockNanos = new AtomicLong(1_000_000_000L);
     fakeClock = StorageMetricsContextTest.fakeClock(clockNanos);
-    debugMetrics = createMetrics(/* debug= */ true);
+    debugMetrics = createMetrics(reader, /* debug= */ true);
   }
 
   @Test
-  public void wrap_guardsDelegationAndDeserialization() throws Exception {
-    TestGoogleCredentials delegate = new TestGoogleCredentials();
+  public void wrap_returnsSameInstanceForUnsupportedTypes() throws Exception {
     Credentials nonGoogle = OAuth2Credentials.create(null);
     // Construct real instances instead of Mockito mocks because JSpecify @NullMarked on
     // google-auth-library classes triggers ArrayStoreException under ByteBuddy on JDK 8.
@@ -158,62 +157,73 @@ public final class MetricsRecordingCredentialsTest {
     assertThat(((ServiceAccountCredentials) scopedSa).createScopedRequired()).isFalse();
     assertThat(((ServiceAccountCredentials) scopedSa).getScopes()).isNotEmpty();
 
-    assertThat(MetricsRecordingCredentials.wrap(null, debugMetrics, fakeClock)).isNull();
-    assertThat(
-            MetricsRecordingCredentials.wrap(NoCredentials.getInstance(), debugMetrics, fakeClock))
+    assertThat(MetricsRecordingCredentials.wrap(null, debugMetrics)).isNull();
+    assertThat(MetricsRecordingCredentials.wrap(NoCredentials.getInstance(), debugMetrics))
         .isSameInstanceAs(NoCredentials.getInstance());
-    assertThat(MetricsRecordingCredentials.wrap(nonGoogle, debugMetrics, fakeClock))
+    assertThat(MetricsRecordingCredentials.wrap(nonGoogle, debugMetrics))
         .isSameInstanceAs(nonGoogle);
-    assertThat(MetricsRecordingCredentials.wrap(gdch, debugMetrics, fakeClock))
-        .isSameInstanceAs(gdch);
-    assertThat(MetricsRecordingCredentials.wrap(unscopedSa, debugMetrics, fakeClock))
+    assertThat(MetricsRecordingCredentials.wrap(gdch, debugMetrics)).isSameInstanceAs(gdch);
+    assertThat(MetricsRecordingCredentials.wrap(unscopedSa, debugMetrics))
         .isSameInstanceAs(unscopedSa);
-    assertThat(MetricsRecordingCredentials.wrap(defaultScopedOnlySa, debugMetrics, fakeClock))
+    assertThat(MetricsRecordingCredentials.wrap(defaultScopedOnlySa, debugMetrics))
         .isSameInstanceAs(defaultScopedOnlySa);
-    Credentials wrappedScopedSa =
-        MetricsRecordingCredentials.wrap(scopedSa, debugMetrics, fakeClock);
+
+    Credentials wrappedScopedSa = MetricsRecordingCredentials.wrap(scopedSa, debugMetrics);
     assertThat(wrappedScopedSa).isInstanceOf(MetricsRecordingCredentials.class);
     assertThat(((GoogleCredentials) wrappedScopedSa).toBuilder().build()).isEqualTo(scopedSa);
-    assertThat(MetricsRecordingCredentials.wrap(delegate, null, fakeClock))
+    assertThat(MetricsRecordingCredentials.wrap(wrappedScopedSa, debugMetrics))
+        .isSameInstanceAs(wrappedScopedSa);
+  }
+
+  @Test
+  public void wrap_returnsSameInstanceWhenDebugMetricsDisabled() {
+    TestGoogleCredentials delegate = new TestGoogleCredentials();
+    assertThat(MetricsRecordingCredentials.wrap(delegate, null)).isSameInstanceAs(delegate);
+    assertThat(MetricsRecordingCredentials.wrap(delegate, createMetrics(/* debug= */ false)))
         .isSameInstanceAs(delegate);
-    assertThat(
-            MetricsRecordingCredentials.wrap(
-                delegate, createMetrics(/* debug= */ false), fakeClock))
-        .isSameInstanceAs(delegate);
+  }
+
+  @Test
+  public void delegatesAccessors() throws Exception {
+    TestGoogleCredentials delegate = new TestGoogleCredentials();
+    delegate.authenticationType = "TestAuth";
+    delegate.hasRequestMetadata = false;
+    delegate.hasRequestMetadataOnly = false;
+    delegate.createScopedRequired = true;
 
     GoogleCredentials wrapped =
-        (GoogleCredentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics, fakeClock);
+        (GoogleCredentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics);
     assertThat(wrapped).isInstanceOf(MetricsRecordingCredentials.class);
     assertThat(wrapped).isInstanceOf(QuotaProjectIdProvider.class);
-    assertThat(MetricsRecordingCredentials.wrap(wrapped, debugMetrics, fakeClock))
-        .isSameInstanceAs(wrapped);
-    assertThat(wrapped.getAuthenticationType()).isEqualTo("OAuth2");
+    assertThat(wrapped.getAuthenticationType()).isEqualTo("TestAuth");
     assertThat(wrapped.getUniverseDomain()).isEqualTo("custom.universe.test");
     assertThat(wrapped.getMetricsCredentialType())
         .isEqualTo(CredentialTypeForMetrics.SERVICE_ACCOUNT_CREDENTIALS_AT);
     assertThat(wrapped.getQuotaProjectId()).isEqualTo("quota-proj");
     assertThat(wrapped.getProjectId()).isEqualTo("cred-proj");
-    assertThat(wrapped.hasRequestMetadata()).isTrue();
-    assertThat(wrapped.hasRequestMetadataOnly()).isTrue();
-    assertThat(wrapped.createScopedRequired()).isFalse();
+    assertThat(wrapped.hasRequestMetadata()).isFalse();
+    assertThat(wrapped.hasRequestMetadataOnly()).isFalse();
+    assertThat(wrapped.createScopedRequired()).isTrue();
     assertThat(wrapped.createScoped(Collections.singletonList("scope"))).isSameInstanceAs(wrapped);
     assertThat(
             wrapped.createScoped(
                 Collections.singletonList("scope"), Collections.singletonList("defaultScope")))
         .isSameInstanceAs(wrapped);
     assertThat(wrapped.getCredentialInfo()).containsEntry("Credential Source", "test-source");
+  }
 
-    // Copy/factory methods that return a new delegate rewrap the new instance; equals/hashCode
-    // delegate to the wrapped credentials.
+  @Test
+  public void equalsAndHashCode_delegate() {
+    TestGoogleCredentials delegate = new TestGoogleCredentials();
     TestGoogleCredentials equalDelegate = new TestGoogleCredentials();
-    Credentials sameWrappedAgain =
-        MetricsRecordingCredentials.wrap(delegate, debugMetrics, fakeClock);
-    Credentials equalWrapped =
-        MetricsRecordingCredentials.wrap(equalDelegate, debugMetrics, fakeClock);
     TestGoogleCredentials distinctDelegate = new TestGoogleCredentials();
     distinctDelegate.credentialSource = "other-source";
-    Credentials distinctWrapped =
-        MetricsRecordingCredentials.wrap(distinctDelegate, debugMetrics, fakeClock);
+
+    Credentials wrapped = MetricsRecordingCredentials.wrap(delegate, debugMetrics);
+    Credentials sameWrappedAgain = MetricsRecordingCredentials.wrap(delegate, debugMetrics);
+    Credentials equalWrapped = MetricsRecordingCredentials.wrap(equalDelegate, debugMetrics);
+    Credentials distinctWrapped = MetricsRecordingCredentials.wrap(distinctDelegate, debugMetrics);
+
     assertThat(wrapped).isEqualTo(sameWrappedAgain);
     assertThat(wrapped.hashCode()).isEqualTo(delegate.hashCode());
     assertThat(wrapped.hashCode()).isEqualTo(sameWrappedAgain.hashCode());
@@ -222,8 +232,15 @@ public final class MetricsRecordingCredentialsTest {
     assertThat(wrapped).isNotEqualTo(distinctWrapped);
     assertThat(wrapped).isNotEqualTo(delegate);
     assertThat(wrapped).isNotEqualTo(null);
+  }
 
+  @Test
+  public void factoryMethods_rewrapNewDelegate() {
+    TestGoogleCredentials delegate = new TestGoogleCredentials();
     delegate.returnNewCopyOnFactory = true;
+    GoogleCredentials wrapped =
+        (GoogleCredentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics);
+
     GoogleCredentials scopedSingle = wrapped.createScoped(Collections.singletonList("scope-a"));
     assertThat(scopedSingle).isInstanceOf(MetricsRecordingCredentials.class);
     assertThat(scopedSingle).isNotSameInstanceAs(wrapped);
@@ -234,7 +251,8 @@ public final class MetricsRecordingCredentialsTest {
             Collections.singletonList("scope-b"), Collections.singletonList("default-c"));
     assertThat(scopedDual).isInstanceOf(MetricsRecordingCredentials.class);
     assertThat(scopedDual).isNotSameInstanceAs(wrapped);
-    assertThat(scopedDual.getCredentialInfo()).containsEntry("Tag", "createScoped2:scope-b");
+    assertThat(scopedDual.getCredentialInfo())
+        .containsEntry("Tag", "createScoped2:scope-b|default-c");
 
     GoogleCredentials withQuota = wrapped.createWithQuotaProject("new-quota");
     assertThat(withQuota).isInstanceOf(MetricsRecordingCredentials.class);
@@ -251,8 +269,15 @@ public final class MetricsRecordingCredentialsTest {
     assertThat(customRetry).isInstanceOf(MetricsRecordingCredentials.class);
     assertThat(customRetry).isNotSameInstanceAs(wrapped);
     assertThat(customRetry.getCredentialInfo()).containsEntry("Tag", "retry:false");
+  }
 
-    // Deserialized wrapper has null transient metrics/clock and passes through without NPE.
+  @Test
+  public void deserialized_passesThroughWithoutRecording() throws Exception {
+    GoogleCredentials wrapped =
+        (GoogleCredentials)
+            MetricsRecordingCredentials.wrap(new TestGoogleCredentials(), debugMetrics);
+
+    // Deserialized wrapper has null transient metrics and passes through without NPE.
     ByteArrayOutputStream baos = new ByteArrayOutputStream();
     try (ObjectOutputStream oos = new ObjectOutputStream(baos)) {
       oos.writeObject(wrapped);
@@ -263,19 +288,7 @@ public final class MetricsRecordingCredentialsTest {
       assertThat(deserialized.getRequestMetadata(STORAGE_URI)).containsKey("Authorization");
       AtomicInteger asyncSuccess = new AtomicInteger();
       deserialized.getRequestMetadata(
-          STORAGE_URI,
-          MoreExecutors.directExecutor(),
-          new RequestMetadataCallback() {
-            @Override
-            public void onSuccess(Map<String, List<String>> metadata) {
-              asyncSuccess.incrementAndGet();
-            }
-
-            @Override
-            public void onFailure(Throwable exception) {
-              throw new AssertionError(exception);
-            }
-          });
+          STORAGE_URI, MoreExecutors.directExecutor(), countingCallback(asyncSuccess));
       assertThat(asyncSuccess.get()).isEqualTo(1);
       deserialized.refresh();
       deserialized.refreshIfExpired();
@@ -284,11 +297,11 @@ public final class MetricsRecordingCredentialsTest {
   }
 
   @Test
-  public void syncAndForcedRefresh_recordsOnlyActualRefreshesAndMapsErrors() throws Exception {
+  public void syncAndForcedRefresh_recordsOnlyActualRefreshes() throws Exception {
     TestGoogleCredentials delegate = new TestGoogleCredentials();
     delegate.onRefresh = () -> clockNanos.addAndGet(200_000_000L);
     GoogleCredentials wrapped =
-        (GoogleCredentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics, fakeClock);
+        (GoogleCredentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics);
 
     // Initial fetch refreshes (0.2s, OK); cached getRequestMetadata & refreshIfExpired skip.
     assertThat(wrapped.getRequestMetadata(STORAGE_URI)).containsKey("Authorization");
@@ -310,97 +323,95 @@ public final class MetricsRecordingCredentialsTest {
                 .put(KEY_GCP_CLIENT_ARTIFACT, ARTIFACT_STORAGE)
                 .put(KEY_ERROR_TYPE, STATUS_OK)
                 .build());
+  }
 
-    // Sync getRequestMetadata() and refresh() failures map TIMEOUT, CANCELLED, and AUTH_ERROR.
-    TestGoogleCredentials syncFail = new TestGoogleCredentials();
-    syncFail.failureToThrow = new SocketTimeoutException("token endpoint timed out");
-    assertThrows(
+  @Test
+  public void refreshFailure_mapsErrorType() {
+    assertFailureMapsErrorType(
+        "sync SocketTimeoutException",
         IOException.class,
-        () ->
-            MetricsRecordingCredentials.wrap(syncFail, debugMetrics, fakeClock)
-                .getRequestMetadata(STORAGE_URI));
-    assertThat(findPointByError(STATUS_TIMEOUT).getCount()).isEqualTo(1L);
-
-    delegate.failureToThrow = new InterruptedIOException("cancelled");
-    assertThrows(IOException.class, wrapped::refresh);
-    assertThat(findPointByError(STATUS_CANCELLED).getCount()).isEqualTo(1L);
-
-    delegate.failureToThrow = new IOException("invalid_grant");
-    assertThrows(IOException.class, wrapped::refresh);
-    assertThat(findPointByError(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
-
-    // RuntimeException handling: CancellationException is recorded; IllegalStateException (such as
-    // static GoogleCredentials.create(null) probes) is rethrown without recording an error.
-    TestGoogleCredentials runtimeCancelDelegate = new TestGoogleCredentials();
-    runtimeCancelDelegate.runtimeFailureToThrow = new CancellationException("cancelled sync");
-    GoogleCredentials runtimeCancelWrapped =
-        (GoogleCredentials)
-            MetricsRecordingCredentials.wrap(runtimeCancelDelegate, debugMetrics, fakeClock);
-    assertThrows(
-        CancellationException.class, () -> runtimeCancelWrapped.getRequestMetadata(STORAGE_URI));
-    assertThat(findPointByError(STATUS_CANCELLED).getCount()).isEqualTo(2L);
-
-    TestGoogleCredentials asyncCancelDelegate = new TestGoogleCredentials();
-    asyncCancelDelegate.throwRuntimeOnAsync = new CancellationException("cancelled async");
-    GoogleCredentials asyncCancelWrapped =
-        (GoogleCredentials)
-            MetricsRecordingCredentials.wrap(asyncCancelDelegate, debugMetrics, fakeClock);
-    assertThrows(
+        STATUS_TIMEOUT,
+        metrics -> {
+          TestGoogleCredentials d = new TestGoogleCredentials();
+          d.failureToThrow = new SocketTimeoutException("token endpoint timed out");
+          return () -> MetricsRecordingCredentials.wrap(d, metrics).getRequestMetadata(STORAGE_URI);
+        });
+    assertFailureMapsErrorType(
+        "refresh InterruptedIOException",
+        IOException.class,
+        STATUS_CANCELLED,
+        metrics -> {
+          TestGoogleCredentials d = new TestGoogleCredentials();
+          d.failureToThrow = new InterruptedIOException("cancelled");
+          GoogleCredentials w = (GoogleCredentials) MetricsRecordingCredentials.wrap(d, metrics);
+          return w::refresh;
+        });
+    assertFailureMapsErrorType(
+        "refresh IOException",
+        IOException.class,
+        STATUS_AUTHENTICATION_ERROR,
+        metrics -> {
+          TestGoogleCredentials d = new TestGoogleCredentials();
+          d.failureToThrow = new IOException("invalid_grant");
+          GoogleCredentials w = (GoogleCredentials) MetricsRecordingCredentials.wrap(d, metrics);
+          return w::refresh;
+        });
+    assertFailureMapsErrorType(
+        "sync CancellationException",
         CancellationException.class,
-        () ->
-            asyncCancelWrapped.getRequestMetadata(
-                STORAGE_URI,
-                MoreExecutors.directExecutor(),
-                new RequestMetadataCallback() {
-                  @Override
-                  public void onSuccess(Map<String, List<String>> metadata) {}
+        STATUS_CANCELLED,
+        metrics -> {
+          TestGoogleCredentials d = new TestGoogleCredentials();
+          d.runtimeFailureToThrow = new CancellationException("cancelled sync");
+          return () -> MetricsRecordingCredentials.wrap(d, metrics).getRequestMetadata(STORAGE_URI);
+        });
+    assertFailureMapsErrorType(
+        "async CancellationException",
+        CancellationException.class,
+        STATUS_CANCELLED,
+        metrics -> {
+          TestGoogleCredentials d = new TestGoogleCredentials();
+          d.throwRuntimeOnAsync = new CancellationException("cancelled async");
+          Credentials w = MetricsRecordingCredentials.wrap(d, metrics);
+          return () ->
+              w.getRequestMetadata(
+                  STORAGE_URI,
+                  MoreExecutors.directExecutor(),
+                  countingCallback(new AtomicInteger()));
+        });
+  }
 
-                  @Override
-                  public void onFailure(Throwable exception) {}
-                }));
-    assertThat(findPointByError(STATUS_CANCELLED).getCount()).isEqualTo(3L);
-
-    GoogleCredentials staticCreds = GoogleCredentials.create(null);
+  @Test
+  public void illegalStateException_notRecorded() throws Exception {
     GoogleCredentials staticWrapped =
-        (GoogleCredentials) MetricsRecordingCredentials.wrap(staticCreds, debugMetrics, fakeClock);
+        (GoogleCredentials)
+            MetricsRecordingCredentials.wrap(GoogleCredentials.create(null), debugMetrics);
     assertThrows(IllegalStateException.class, staticWrapped::refresh);
     assertThrows(IllegalStateException.class, () -> staticWrapped.getRequestMetadata(STORAGE_URI));
-    AtomicReference<Throwable> staticAsyncFailure = new AtomicReference<>();
+    List<Throwable> staticAsyncFailures = new ArrayList<>();
     staticWrapped.getRequestMetadata(
-        STORAGE_URI,
-        MoreExecutors.directExecutor(),
-        new RequestMetadataCallback() {
-          @Override
-          public void onSuccess(Map<String, List<String>> metadata) {
-            throw new AssertionError("Expected onFailure for GoogleCredentials.create(null)");
-          }
-
-          @Override
-          public void onFailure(Throwable exception) {
-            staticAsyncFailure.set(exception);
-          }
-        });
-    assertThat(staticAsyncFailure.get()).isInstanceOf(IllegalStateException.class);
+        STORAGE_URI, MoreExecutors.directExecutor(), failureRecordingCallback(staticAsyncFailures));
+    assertThat(staticAsyncFailures).hasSize(1);
+    assertThat(staticAsyncFailures.get(0)).isInstanceOf(IllegalStateException.class);
 
     TestGoogleCredentials asyncIllegalStateDelegate = new TestGoogleCredentials();
     asyncIllegalStateDelegate.throwRuntimeOnAsync = new IllegalStateException("non-refreshable");
-    GoogleCredentials asyncIllegalStateWrapped =
-        (GoogleCredentials)
-            MetricsRecordingCredentials.wrap(asyncIllegalStateDelegate, debugMetrics, fakeClock);
+    Credentials asyncIllegalStateWrapped =
+        MetricsRecordingCredentials.wrap(asyncIllegalStateDelegate, debugMetrics);
     assertThrows(
         IllegalStateException.class,
         () ->
             asyncIllegalStateWrapped.getRequestMetadata(
                 STORAGE_URI,
                 MoreExecutors.directExecutor(),
-                new RequestMetadataCallback() {
-                  @Override
-                  public void onSuccess(Map<String, List<String>> metadata) {}
+                countingCallback(new AtomicInteger())));
+    assertThat(findRefreshMetric()).isNull();
 
-                  @Override
-                  public void onFailure(Throwable exception) {}
-                }));
-    assertThat(findPointByError(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
+    // Positive control: a real refresh on a refreshable credential records OK.
+    ((GoogleCredentials)
+            MetricsRecordingCredentials.wrap(new TestGoogleCredentials(), debugMetrics))
+        .refresh();
+    assertThat(findPointByError(STATUS_OK).getCount()).isEqualTo(1L);
   }
 
   @Test
@@ -409,7 +420,7 @@ public final class MetricsRecordingCredentialsTest {
     TestGoogleCredentials delegate = new TestGoogleCredentials();
     delegate.onRefresh = () -> clockNanos.addAndGet(150_000_000L);
     GoogleCredentials wrapped =
-        (GoogleCredentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics, fakeClock);
+        (GoogleCredentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics);
 
     wrapped.refreshIfExpired();
 
@@ -419,26 +430,12 @@ public final class MetricsRecordingCredentialsTest {
   }
 
   @Test
-  public void asyncAndConcurrentRefresh_deduplicatesCoalescedRefreshesDeterministically()
-      throws Exception {
-    // 1) Deterministic capturing Executor: two async calls coalesce onto 1 RefreshTask.
+  public void asyncCoalescedRefresh_recordsOnce() {
     TestGoogleCredentials delegate = new TestGoogleCredentials();
-    Credentials wrapped = MetricsRecordingCredentials.wrap(delegate, debugMetrics, fakeClock);
+    Credentials wrapped = MetricsRecordingCredentials.wrap(delegate, debugMetrics);
     List<Runnable> pendingTasks = new ArrayList<>();
     AtomicInteger completions = new AtomicInteger();
-    AtomicReference<Throwable> callbackError = new AtomicReference<>();
-    RequestMetadataCallback cb =
-        new RequestMetadataCallback() {
-          @Override
-          public void onSuccess(Map<String, List<String>> metadata) {
-            completions.incrementAndGet();
-          }
-
-          @Override
-          public void onFailure(Throwable exception) {
-            callbackError.set(exception);
-          }
-        };
+    RequestMetadataCallback cb = countingCallback(completions);
 
     wrapped.getRequestMetadata(STORAGE_URI, pendingTasks::add, cb);
     wrapped.getRequestMetadata(STORAGE_URI, pendingTasks::add, cb);
@@ -446,7 +443,6 @@ public final class MetricsRecordingCredentialsTest {
     clockNanos.addAndGet(300_000_000L);
     pendingTasks.get(0).run();
     assertThat(completions.get()).isEqualTo(2);
-    assertThat(callbackError.get()).isNull();
 
     HistogramPointData okPoint = findPointByError(STATUS_OK);
     assertThat(okPoint.getCount()).isEqualTo(1L);
@@ -458,11 +454,45 @@ public final class MetricsRecordingCredentialsTest {
     assertThat(pendingTasks).isEmpty();
     assertThat(completions.get()).isEqualTo(3);
     assertThat(findPointByError(STATUS_OK).getCount()).isEqualTo(1L);
+  }
 
-    // 2) Concurrent refresh() + async getRequestMetadata() on fresh EXPIRED creds records once.
+  @Test
+  public void staleAsyncLookup_thenCachedCallAfterBackgroundRefresh_recordsNothing()
+      throws Exception {
+    // 200s left is inside the refresh margin (3m45s) but outside the expiration margin (3m), so the
+    // token is STALE.
+    TestGoogleCredentials delegate =
+        new TestGoogleCredentials(
+            new AccessToken(
+                "stale-token",
+                new Date(System.currentTimeMillis() + TimeUnit.SECONDS.toMillis(200))));
+    delegate.onRefresh = () -> clockNanos.addAndGet(300_000_000L);
+    GoogleCredentials wrapped =
+        (GoogleCredentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics);
+    List<Runnable> background = new ArrayList<>();
+    AtomicInteger completions = new AtomicInteger();
+
+    // STALE: returns the cached token right away and queues a background refresh.
+    wrapped.getRequestMetadata(STORAGE_URI, background::add, countingCallback(completions));
+    assertThat(completions.get()).isEqualTo(1);
+    assertThat(background).hasSize(1);
+    background.get(0).run();
+    assertThat(delegate.getAccessToken().getTokenValue()).isNotEqualTo("stale-token");
+
+    // FRESH cached call after the background refresh: before == after, so nothing is recorded.
+    assertThat(wrapped.getRequestMetadata(STORAGE_URI)).containsKey("Authorization");
+    assertThat(findRefreshMetric()).isNull();
+
+    // Positive control: a forced refresh on the same wrapper does record.
+    wrapped.refresh();
+    assertThat(findPointByError(STATUS_OK).getCount()).isEqualTo(1L);
+  }
+
+  @Test
+  public void concurrentRefreshAndAsync_recordsOnce() throws Exception {
     TestGoogleCredentials coalescedDelegate = new TestGoogleCredentials();
-    Credentials coalescedWrapped =
-        MetricsRecordingCredentials.wrap(coalescedDelegate, debugMetrics, fakeClock);
+    GoogleCredentials coalescedWrapped =
+        (GoogleCredentials) MetricsRecordingCredentials.wrap(coalescedDelegate, debugMetrics);
     CountDownLatch entered = new CountDownLatch(1);
     CountDownLatch release = new CountDownLatch(1);
     coalescedDelegate.onRefresh =
@@ -475,19 +505,8 @@ public final class MetricsRecordingCredentialsTest {
           }
           clockNanos.addAndGet(100_000_000L);
         };
+    List<Runnable> pendingTasks = new ArrayList<>();
     AtomicInteger coalescedCompletions = new AtomicInteger();
-    RequestMetadataCallback coalescedCb =
-        new RequestMetadataCallback() {
-          @Override
-          public void onSuccess(Map<String, List<String>> metadata) {
-            coalescedCompletions.incrementAndGet();
-          }
-
-          @Override
-          public void onFailure(Throwable exception) {
-            callbackError.set(exception);
-          }
-        };
     ExecutorService pool = Executors.newSingleThreadExecutor();
     try {
       Future<?> refreshFuture =
@@ -500,7 +519,8 @@ public final class MetricsRecordingCredentialsTest {
                 }
               });
       assertThat(entered.await(5, TimeUnit.SECONDS)).isTrue();
-      coalescedWrapped.getRequestMetadata(STORAGE_URI, pendingTasks::add, coalescedCb);
+      coalescedWrapped.getRequestMetadata(
+          STORAGE_URI, pendingTasks::add, countingCallback(coalescedCompletions));
       assertThat(pendingTasks).isEmpty();
       assertThat(coalescedCompletions.get()).isEqualTo(0);
       release.countDown();
@@ -509,24 +529,56 @@ public final class MetricsRecordingCredentialsTest {
       pool.shutdownNow();
     }
     assertThat(coalescedCompletions.get()).isEqualTo(1);
-    assertThat(callbackError.get()).isNull();
-    assertThat(findPointByError(STATUS_OK).getCount()).isEqualTo(2L);
+    assertThat(findPointByError(STATUS_OK).getCount()).isEqualTo(1L);
+  }
 
-    // 3) Async failure records AUTHENTICATION_ERROR.
+  @Test
+  public void asyncFailure_recordsAuthError() {
     TestGoogleCredentials failing = new TestGoogleCredentials();
     failing.failureToThrow = new IOException("async auth error");
-    MetricsRecordingCredentials.wrap(failing, debugMetrics, fakeClock)
-        .getRequestMetadata(STORAGE_URI, MoreExecutors.directExecutor(), cb);
-    assertThat(callbackError.get()).isInstanceOf(IOException.class);
+    List<Throwable> observedErrors = new ArrayList<>();
+    MetricsRecordingCredentials.wrap(failing, debugMetrics)
+        .getRequestMetadata(
+            STORAGE_URI, MoreExecutors.directExecutor(), failureRecordingCallback(observedErrors));
+    assertThat(observedErrors).hasSize(1);
+    assertThat(observedErrors.get(0)).isInstanceOf(IOException.class);
     assertThat(findPointByError(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
+  }
+
+  @Test
+  public void asyncCoalescedFailure_recordsOnce() {
+    TestGoogleCredentials failing = new TestGoogleCredentials();
+    IOException expectedFailure = new IOException("coalesced async auth error");
+    failing.failureToThrow = expectedFailure;
+    Credentials wrapped = MetricsRecordingCredentials.wrap(failing, debugMetrics);
+    List<Runnable> pendingTasks = new ArrayList<>();
+    List<Throwable> observedErrors = new ArrayList<>();
+    RequestMetadataCallback cb = failureRecordingCallback(observedErrors);
+
+    wrapped.getRequestMetadata(STORAGE_URI, pendingTasks::add, cb);
+    wrapped.getRequestMetadata(STORAGE_URI, pendingTasks::add, cb);
+    assertThat(pendingTasks).hasSize(1);
+    clockNanos.addAndGet(250_000_000L);
+    pendingTasks.get(0).run();
+
+    assertThat(observedErrors).containsExactly(expectedFailure, expectedFailure);
+    HistogramPointData point = findPointByError(STATUS_AUTHENTICATION_ERROR);
+    assertThat(point.getCount()).isEqualTo(1L);
+    assertThat(point.getSum()).isWithin(0.0001).of(0.25);
+    assertThat(findRefreshMetric().getHistogramData().getPoints()).hasSize(1);
+
+    // A later, separate refresh failure (new Throwable) is still recorded.
+    failing.failureToThrow = new IOException("second refresh failure");
+    wrapped.getRequestMetadata(STORAGE_URI, MoreExecutors.directExecutor(), cb);
+    assertThat(observedErrors).hasSize(3);
+    assertThat(findPointByError(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(2L);
   }
 
   @Test
   public void asyncCallbackOnSuccessThrows_doesNotRecordSpuriousError() {
     TestGoogleCredentials successDelegate = new TestGoogleCredentials();
     successDelegate.useBlockingGetToCallback = true;
-    Credentials successWrapped =
-        MetricsRecordingCredentials.wrap(successDelegate, debugMetrics, fakeClock);
+    Credentials successWrapped = MetricsRecordingCredentials.wrap(successDelegate, debugMetrics);
     RuntimeException successCallbackThrow =
         assertThrows(
             RuntimeException.class,
@@ -555,8 +607,7 @@ public final class MetricsRecordingCredentialsTest {
     TestGoogleCredentials failDelegate = new TestGoogleCredentials();
     failDelegate.useBlockingGetToCallback = true;
     failDelegate.failureToThrow = new SocketTimeoutException("token timeout");
-    Credentials failWrapped =
-        MetricsRecordingCredentials.wrap(failDelegate, debugMetrics, fakeClock);
+    Credentials failWrapped = MetricsRecordingCredentials.wrap(failDelegate, debugMetrics);
     RuntimeException failCallbackThrow =
         assertThrows(
             RuntimeException.class,
@@ -585,7 +636,7 @@ public final class MetricsRecordingCredentialsTest {
     TestGoogleCredentials delegate = new TestGoogleCredentials();
     delegate.onRefresh = () -> clockNanos.addAndGet(-500_000_000L);
     GoogleCredentials wrapped =
-        (GoogleCredentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics, fakeClock);
+        (GoogleCredentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics);
 
     wrapped.refresh();
 
@@ -1008,25 +1059,41 @@ public final class MetricsRecordingCredentialsTest {
   }
 
   private StorageClientMetrics createMetrics(boolean debug) {
+    return createMetrics(reader, debug);
+  }
+
+  private StorageClientMetrics createMetrics(InMemoryMetricReader metricReader, boolean debug) {
+    SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(metricReader).build();
     return StorageOptions.http()
         .setProjectId("test-project")
         .setCredentials(NoCredentials.getInstance())
+        .setClock(fakeClock)
         .setEnableOtelMetrics(true)
         .setEnableOtelDebugMetrics(debug)
-        .setMeterProvider(provider)
+        .setMeterProvider(meterProvider)
         .build()
         .getStorageClientMetrics();
   }
 
   private @Nullable MetricData findRefreshMetric() {
-    return reader.collectAllMetrics().stream()
+    return findRefreshMetric(reader);
+  }
+
+  private static @Nullable MetricData findRefreshMetric(InMemoryMetricReader metricReader) {
+    return metricReader.collectAllMetrics().stream()
         .filter(m -> m.getName().equals(METRIC_GCP_STORAGE_CLIENT_AUTH_CREDENTIAL_REFRESH_DURATION))
         .findFirst()
         .orElse(null);
   }
 
   private HistogramPointData findPointByError(String errorType) {
-    MetricData metric = findRefreshMetric();
+    return findPointByError(reader, errorType);
+  }
+
+  private static HistogramPointData findPointByError(
+      InMemoryMetricReader metricReader, String errorType) {
+    MetricData metric = findRefreshMetric(metricReader);
     assertThat(metric).isNotNull();
     assertThat(metric.getUnit()).isEqualTo("s");
     return metric.getHistogramData().getPoints().stream()
@@ -1035,12 +1102,59 @@ public final class MetricsRecordingCredentialsTest {
         .orElseThrow(() -> new AssertionError("Missing point for error.type=" + errorType));
   }
 
+  private void assertFailureMapsErrorType(
+      String name,
+      Class<? extends Throwable> expectedException,
+      String expectedErrorType,
+      Function<StorageClientMetrics, ThrowingRunnable> actionFactory) {
+    InMemoryMetricReader caseReader = InMemoryMetricReader.create();
+    StorageClientMetrics caseMetrics = createMetrics(caseReader, /* debug= */ true);
+    assertThrows(expectedException, actionFactory.apply(caseMetrics));
+    HistogramPointData point = findPointByError(caseReader, expectedErrorType);
+    assertWithMessage(name).that(point.getCount()).isEqualTo(1L);
+    assertWithMessage(name)
+        .that(findRefreshMetric(caseReader).getHistogramData().getPoints())
+        .hasSize(1);
+  }
+
+  private static RequestMetadataCallback countingCallback(AtomicInteger completions) {
+    return new RequestMetadataCallback() {
+      @Override
+      public void onSuccess(Map<String, List<String>> metadata) {
+        completions.incrementAndGet();
+      }
+
+      @Override
+      public void onFailure(Throwable exception) {
+        throw new AssertionError(exception);
+      }
+    };
+  }
+
+  private static RequestMetadataCallback failureRecordingCallback(List<Throwable> errors) {
+    return new RequestMetadataCallback() {
+      @Override
+      public void onSuccess(Map<String, List<String>> metadata) {
+        throw new AssertionError("Expected onFailure");
+      }
+
+      @Override
+      public void onFailure(Throwable exception) {
+        errors.add(exception);
+      }
+    };
+  }
+
   private static class TestGoogleCredentials extends GoogleCredentials {
     private static final long serialVersionUID = 1L;
     private final AtomicInteger counter = new AtomicInteger();
     String credentialSource = "test-source";
     String quotaProjectId = "quota-proj";
     @Nullable String tag;
+    String authenticationType = "OAuth2";
+    boolean hasRequestMetadata = true;
+    boolean hasRequestMetadataOnly = true;
+    boolean createScopedRequired = false;
     transient boolean returnNewCopyOnFactory;
     transient boolean useBlockingGetToCallback;
     transient @Nullable Runnable onRefresh;
@@ -1048,6 +1162,14 @@ public final class MetricsRecordingCredentialsTest {
     transient @Nullable Map<String, List<String>> extraHeaders;
     transient @Nullable RuntimeException runtimeFailureToThrow;
     transient @Nullable RuntimeException throwRuntimeOnAsync;
+
+    TestGoogleCredentials() {
+      super();
+    }
+
+    TestGoogleCredentials(@Nullable AccessToken initialToken) {
+      super(initialToken);
+    }
 
     @Override
     public AccessToken refreshAccessToken() throws IOException {
@@ -1084,6 +1206,26 @@ public final class MetricsRecordingCredentialsTest {
     }
 
     @Override
+    public String getAuthenticationType() {
+      return authenticationType;
+    }
+
+    @Override
+    public boolean hasRequestMetadata() {
+      return hasRequestMetadata;
+    }
+
+    @Override
+    public boolean hasRequestMetadataOnly() {
+      return hasRequestMetadataOnly;
+    }
+
+    @Override
+    public boolean createScopedRequired() {
+      return createScopedRequired;
+    }
+
+    @Override
     public String getUniverseDomain() {
       return "custom.universe.test";
     }
@@ -1117,7 +1259,8 @@ public final class MetricsRecordingCredentialsTest {
       if (!returnNewCopyOnFactory) {
         return this;
       }
-      return copyWithTag("createScoped2:" + String.join(",", scopes));
+      return copyWithTag(
+          "createScoped2:" + String.join(",", scopes) + "|" + String.join(",", defaultScopes));
     }
 
     @Override

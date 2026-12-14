@@ -62,6 +62,8 @@ import org.checkerframework.checker.nullness.qual.Nullable;
 @TransportCompatibility(Transport.HTTP)
 // non-final because of mocking frameworks
 public class HttpStorageOptions extends StorageOptions {
+  /** The {@code ServiceOptions} default host, which maps to the storage host. */
+  private static final String SERVICE_OPTIONS_DEFAULT_HOST = "https://www.googleapis.com";
 
   private static final long serialVersionUID = -5302637952911052045L;
   private static final String API_SHORT_NAME = "Storage";
@@ -145,6 +147,11 @@ public class HttpStorageOptions extends StorageOptions {
   }
 
   @Override
+  boolean usesDefaultHost() {
+    return getHost().equals("https://storage." + getResolvedUniverseDomain() + "/");
+  }
+
+  @Override
   public int hashCode() {
     return Objects.hash(
         retryAlgorithmManager,
@@ -210,7 +217,7 @@ public class HttpStorageOptions extends StorageOptions {
     if (metrics == null) {
       return initializer;
     }
-    return new StorageHttpMetricsInterceptor(initializer, metrics, getClock());
+    return new StorageHttpMetricsInterceptor(initializer, metrics, metrics.getClock());
   }
 
   @InternalApi
@@ -360,17 +367,18 @@ public class HttpStorageOptions extends StorageOptions {
 
     @Override
     public HttpStorageOptions build() {
-      HttpStorageOptions options = new HttpStorageOptions(this, defaults());
-
-      // todo: In the future, this step will be done automatically, and the getResolvedApiaryHost
-      // helper method will
-      // be removed. When that happens, delete the following block.
-      // https://github.com/googleapis/google-api-java-client-services/issues/19286
-      if (options.getHost() != null) { // user did not manually set a host
-        this.setHost(options.getResolvedApiaryHost("storage"));
-        return new HttpStorageOptions(this, defaults());
+      String universeDomain =
+          MoreObjects.firstNonNull(
+              resolveBuilderUniverseDomain(), Credentials.GOOGLE_DEFAULT_UNIVERSE);
+      if (isHostManuallySet()) {
+        HttpStorageOptions options = new HttpStorageOptions(this, defaults());
+        // The ServiceOptions default host maps to the storage host for the universe domain.
+        if (!SERVICE_OPTIONS_DEFAULT_HOST.equals(options.getHost())) {
+          return options;
+        }
       }
-      return options;
+      setResolvedHostInternal("https://storage." + universeDomain + "/");
+      return new HttpStorageOptions(this, defaults());
     }
 
     /**

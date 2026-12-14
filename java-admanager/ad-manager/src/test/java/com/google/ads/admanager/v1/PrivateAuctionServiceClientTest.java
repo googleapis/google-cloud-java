@@ -83,7 +83,6 @@ public class PrivateAuctionServiceClientTest {
     PrivateAuction expectedResponse =
         PrivateAuction.newBuilder()
             .setName(PrivateAuctionName.of("[NETWORK_CODE]", "[PRIVATE_AUCTION]").toString())
-            .setPrivateAuctionId(-20317997)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .addAllSellerContactUsers(new ArrayList<String>())
@@ -134,7 +133,6 @@ public class PrivateAuctionServiceClientTest {
     PrivateAuction expectedResponse =
         PrivateAuction.newBuilder()
             .setName(PrivateAuctionName.of("[NETWORK_CODE]", "[PRIVATE_AUCTION]").toString())
-            .setPrivateAuctionId(-20317997)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .addAllSellerContactUsers(new ArrayList<String>())
@@ -285,7 +283,6 @@ public class PrivateAuctionServiceClientTest {
     PrivateAuction expectedResponse =
         PrivateAuction.newBuilder()
             .setName(PrivateAuctionName.of("[NETWORK_CODE]", "[PRIVATE_AUCTION]").toString())
-            .setPrivateAuctionId(-20317997)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .addAllSellerContactUsers(new ArrayList<String>())
@@ -338,7 +335,6 @@ public class PrivateAuctionServiceClientTest {
     PrivateAuction expectedResponse =
         PrivateAuction.newBuilder()
             .setName(PrivateAuctionName.of("[NETWORK_CODE]", "[PRIVATE_AUCTION]").toString())
-            .setPrivateAuctionId(-20317997)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .addAllSellerContactUsers(new ArrayList<String>())
@@ -391,7 +387,6 @@ public class PrivateAuctionServiceClientTest {
     PrivateAuction expectedResponse =
         PrivateAuction.newBuilder()
             .setName(PrivateAuctionName.of("[NETWORK_CODE]", "[PRIVATE_AUCTION]").toString())
-            .setPrivateAuctionId(-20317997)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .addAllSellerContactUsers(new ArrayList<String>())
@@ -404,7 +399,6 @@ public class PrivateAuctionServiceClientTest {
     PrivateAuction privateAuction =
         PrivateAuction.newBuilder()
             .setName(PrivateAuctionName.of("[NETWORK_CODE]", "[PRIVATE_AUCTION]").toString())
-            .setPrivateAuctionId(-20317997)
             .setDisplayName("displayName1714148973")
             .setDescription("description-1724546052")
             .addAllSellerContactUsers(new ArrayList<String>())
@@ -443,7 +437,6 @@ public class PrivateAuctionServiceClientTest {
       PrivateAuction privateAuction =
           PrivateAuction.newBuilder()
               .setName(PrivateAuctionName.of("[NETWORK_CODE]", "[PRIVATE_AUCTION]").toString())
-              .setPrivateAuctionId(-20317997)
               .setDisplayName("displayName1714148973")
               .setDescription("description-1724546052")
               .addAllSellerContactUsers(new ArrayList<String>())
