@@ -31,6 +31,9 @@ import static org.junit.Assert.fail;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.auth.Credentials;
 import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.ComputeEngineCredentials;
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.auth.oauth2.OAuth2Credentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.spanner.MockSpannerServiceImpl.StatementResult;
@@ -1232,6 +1235,16 @@ public class BuiltInTracingTest {
     }
   }
 
+  private AtomicInteger countCreatedExporters() {
+    AtomicInteger exporters = new AtomicInteger();
+    BuiltInTracingProvider.INSTANCE.setSpanExporterFactory(
+        credentials -> {
+          exporters.incrementAndGet();
+          return new CollectingSpanExporter(exportedSpans, null);
+        });
+    return exporters;
+  }
+
   private static void executeSelect1(Spanner spanner) {
     DatabaseClient client =
         spanner.getDatabaseClient(DatabaseId.of("test-project", "test-instance", "test-db"));
@@ -1361,6 +1374,88 @@ public class BuiltInTracingTest {
             .build();
 
     assertBuiltInTracingIsNotUsed(options, "universe domain example.com");
+  }
+
+  @Test
+  public void builtInTracingIsNotUsedWithCredentialsOfAnotherUniverseDomain() {
+    AtomicInteger exporters = countCreatedExporters();
+    GoogleCredentials credentials =
+        GoogleCredentials.newBuilder()
+            .setAccessToken(new AccessToken("token", null))
+            .setUniverseDomain("example.com")
+            .build();
+    SpannerOptions options =
+        createOptionsBuilder().setCredentials(credentials).setEnableBuiltInTracing(true).build();
+
+    assertBuiltInTracingIsNotUsed(options, "credentials of another universe domain");
+    try (Spanner spanner = options.getService()) {
+      assertThrows(SpannerException.class, () -> executeSelect1(spanner));
+    }
+    assertEquals(0, exporters.get());
+    assertTrue(exportedSpans.isEmpty());
+  }
+
+  @Test
+  public void builtInTracingIsNotUsedWhenTheUniverseDomainOfTheCredentialsIsUnknown() {
+    AtomicInteger exporters = countCreatedExporters();
+    GoogleCredentials credentials =
+        new GoogleCredentials() {
+          @Override
+          public String getUniverseDomain() throws IOException {
+            throw new IOException("test");
+          }
+        };
+    SpannerOptions options =
+        createOptionsBuilder().setCredentials(credentials).setEnableBuiltInTracing(true).build();
+
+    assertBuiltInTracingIsNotUsed(options, "credentials of an unknown universe domain");
+    assertEquals(0, exporters.get());
+  }
+
+  @Test
+  public void builtInTracingIsNotUsedWhenReadingTheUniverseDomainOfTheCredentialsFails() {
+    AtomicInteger exporters = countCreatedExporters();
+    GoogleCredentials credentials =
+        new GoogleCredentials() {
+          @Override
+          public String getUniverseDomain() {
+            throw new IllegalStateException("test");
+          }
+        };
+    SpannerOptions options =
+        createOptionsBuilder().setCredentials(credentials).setEnableBuiltInTracing(true).build();
+
+    assertBuiltInTracingIsNotUsed(options, "credentials of an unknown universe domain");
+    assertEquals(0, exporters.get());
+  }
+
+  @Test
+  public void universeDomainOfComputeEngineCredentialsIsNotChecked() {
+    AtomicInteger exporters = countCreatedExporters();
+    GoogleCredentials credentials =
+        ComputeEngineCredentials.newBuilder().setUniverseDomain("example.com").build();
+    SpannerOptions options =
+        createOptionsBuilder().setCredentials(credentials).setEnableBuiltInTracing(true).build();
+
+    assertTrue(options.getTracingOpenTelemetry() instanceof OpenTelemetrySdk);
+    assertEquals(1, exporters.get());
+  }
+
+  @Test
+  public void universeDomainOfImpersonatedComputeEngineCredentialsIsNotChecked() {
+    AtomicInteger exporters = countCreatedExporters();
+    GoogleCredentials credentials =
+        ImpersonatedCredentials.create(
+            ComputeEngineCredentials.newBuilder().setUniverseDomain("example.com").build(),
+            "test@test-project.iam.gserviceaccount.com",
+            null,
+            Collections.emptyList(),
+            3600);
+    SpannerOptions options =
+        createOptionsBuilder().setCredentials(credentials).setEnableBuiltInTracing(true).build();
+
+    assertTrue(options.getTracingOpenTelemetry() instanceof OpenTelemetrySdk);
+    assertEquals(1, exporters.get());
   }
 
   @Test
