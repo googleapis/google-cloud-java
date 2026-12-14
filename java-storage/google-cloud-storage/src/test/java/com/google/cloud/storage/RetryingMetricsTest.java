@@ -817,6 +817,60 @@ public final class RetryingMetricsTest {
         METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
   }
 
+  @Test
+  public void httpRetrier_directRun_resetsHttpResponseReceivedAcrossAttempts() {
+    HttpStorageOptions httpOptions = createHttpOptionsBuilder().build();
+    StorageMetricsContext ctx = httpOptions.getStorageClientMetrics().createContext("GetObject");
+    AtomicInteger attempt = new AtomicInteger(0);
+
+    String result =
+        httpOptions
+            .createRetrier()
+            .run(
+                Retrying.alwaysRetry(),
+                () -> {
+                  int current = attempt.incrementAndGet();
+                  if (current == 1) {
+                    ctx.markHttpResponseReceived();
+                    throw new StorageException(503, "Unavailable");
+                  }
+                  if (current == 2) {
+                    throw StorageException.translate(new ConnectException("connection refused"));
+                  }
+                  return "ok";
+                },
+                Decoder.identity(),
+                ctx);
+
+    assertThat(result).isEqualTo("ok");
+    assertThat(attempt.get()).isEqualTo(3);
+    assertAttr(
+        METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
+  }
+
+  @Test
+  public void httpRetrier_httpStatusWrappingPreServerCause_doesNotRecordServerUnreached() {
+    HttpStorageOptions httpOptions = createHttpOptionsBuilder().build();
+    StorageMetricsContext ctx = httpOptions.getStorageClientMetrics().createContext("GetObject");
+
+    assertThrows(
+        StorageException.class,
+        () ->
+            httpOptions
+                .createRetrier()
+                .run(
+                    Retrying.neverRetry(),
+                    () -> {
+                      throw new StorageException(
+                          503, "Service Unavailable", new ConnectException("connection refused"));
+                    },
+                    Decoder.identity(),
+                    ctx));
+
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_ERRORS, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
+    assertThat(findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED)).isNull();
+  }
+
   private HttpStorageOptions.Builder createHttpOptionsBuilder() {
     return StorageOptions.http()
         .setProjectId("test-project")

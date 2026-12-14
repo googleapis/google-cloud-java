@@ -67,6 +67,10 @@ import org.jspecify.annotations.Nullable;
  * <p>When debug metrics are enabled, {@code gcp.storage.client.request.active} tracks HTTP request
  * execution up to response headers (or {@code IOException}); streaming body transfer is not
  * counted.
+ *
+ * <p>{@code gcp.storage.client.server.unreached} is recorded when an HTTP response arrives without
+ * GFE reachability headers (pre-server connection failures are recorded by {@link
+ * StorageMetricsContext}).
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {

@@ -83,7 +83,6 @@ import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicLong;
 import javax.net.ssl.SSLException;
 import javax.security.sasl.AuthenticationException;
 import org.jspecify.annotations.Nullable;
@@ -1589,54 +1588,55 @@ public final class StorageGrpcMetricsInterceptorTest {
       @Nullable String expectedNetworkPath,
       @Nullable String expectedErrorType) {
     InMemoryMetricReader caseReader = InMemoryMetricReader.create();
-    SdkMeterProvider caseProvider =
-        SdkMeterProvider.builder().registerMetricReader(caseReader).build();
-    StorageClientMetrics caseMetrics =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setEnableGrpcClientMetrics(false)
-            .setEnableOtelMetrics(true)
-            .setMeterProvider(caseProvider)
-            .build()
-            .getStorageClientMetrics();
-    TestClientCall<Void, Void> testCall = new TestClientCall<>(attrs);
-    new StorageGrpcMetricsInterceptor(caseMetrics, clock)
-        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(testCall))
-        .start(new TestListener<>(), new Metadata());
-    if (headers != null) {
-      testCall.receiveHeaders(headers);
-    }
-    testCall.close(status, trailers);
+    try (SdkMeterProvider caseProvider =
+        SdkMeterProvider.builder().registerMetricReader(caseReader).build()) {
+      StorageClientMetrics caseMetrics =
+          StorageOptions.grpc()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEnableGrpcClientMetrics(false)
+              .setEnableOtelMetrics(true)
+              .setMeterProvider(caseProvider)
+              .build()
+              .getStorageClientMetrics();
+      TestClientCall<Void, Void> testCall = new TestClientCall<>(attrs);
+      new StorageGrpcMetricsInterceptor(caseMetrics, clock)
+          .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(testCall))
+          .start(new TestListener<>(), new Metadata());
+      if (headers != null) {
+        testCall.receiveHeaders(headers);
+      }
+      testCall.close(status, trailers);
 
-    MetricData unreached =
-        findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
-    if (expectedErrorType == null) {
-      assertWithMessage(label).that(unreached).isNull();
-      return;
+      MetricData unreached =
+          findMetric(caseReader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
+      if (expectedErrorType == null) {
+        assertWithMessage(label).that(unreached).isNull();
+        return;
+      }
+      assertWithMessage(label).that(unreached).isNotNull();
+      assertWithMessage(label).that(unreached.getUnit()).isEqualTo("{request}");
+      assertWithMessage(label).that(unreached.getLongSumData().getPoints()).hasSize(1);
+      LongPointData point = unreached.getLongSumData().getPoints().iterator().next();
+      assertWithMessage(label).that(point.getValue()).isEqualTo(1L);
+      assertWithMessage(label)
+          .that(point.getAttributes())
+          .isEqualTo(
+              io.opentelemetry.api.common.Attributes.builder()
+                  .put(
+                      StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
+                      StorageClientMetrics.SERVICE_STORAGE)
+                  .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
+                  .put(
+                      StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
+                      StorageClientMetrics.ARTIFACT_STORAGE)
+                  .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc")
+                  .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
+                  .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, "ReadObject")
+                  .put(StorageClientMetrics.KEY_NETWORK_PATH, expectedNetworkPath)
+                  .put(StorageClientMetrics.KEY_ERROR_TYPE, expectedErrorType)
+                  .build());
     }
-    assertWithMessage(label).that(unreached).isNotNull();
-    assertWithMessage(label).that(unreached.getUnit()).isEqualTo("{request}");
-    assertWithMessage(label).that(unreached.getLongSumData().getPoints()).hasSize(1);
-    LongPointData point = unreached.getLongSumData().getPoints().iterator().next();
-    assertWithMessage(label).that(point.getValue()).isEqualTo(1L);
-    assertWithMessage(label)
-        .that(point.getAttributes())
-        .isEqualTo(
-            io.opentelemetry.api.common.Attributes.builder()
-                .put(
-                    StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
-                    StorageClientMetrics.SERVICE_STORAGE)
-                .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
-                .put(
-                    StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
-                    StorageClientMetrics.ARTIFACT_STORAGE)
-                .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc")
-                .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
-                .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, "ReadObject")
-                .put(StorageClientMetrics.KEY_NETWORK_PATH, expectedNetworkPath)
-                .put(StorageClientMetrics.KEY_ERROR_TYPE, expectedErrorType)
-                .build());
   }
 
   private StorageGrpcMetricsInterceptor createDebugInterceptor() {
