@@ -32,8 +32,6 @@ import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.function.BiConsumer;
-import java.util.function.UnaryOperator;
 import javax.annotation.Nullable;
 
 /**
@@ -51,50 +49,91 @@ public final class MetricAttributes {
       ClusterInformation.newBuilder().setClusterId("<unspecified>").setZoneId("global").build();
 
   public static final Label<ClientInfo> CLIENT =
-      Label.of((b, client) -> b.putAll(ClientSchema.INSTANCE.createResourceAttrs(client).build()));
+      new Label<ClientInfo>() {
+        @Override
+        void addAttributes(AttributesBuilder builder, ClientInfo client) {
+          builder.putAll(ClientSchema.INSTANCE.createResourceAttrs(client).build());
+        }
+      };
 
   public static final Label<SessionPoolInfo> SESSION_POOL =
-      Label.of(
-          (b, pool) ->
-              b.putAll(ClientSchema.INSTANCE.createResourceAttrs(pool.getClientInfo()).build())
-                  .put(MetricLabels.SESSION_TYPE_KEY, pool.getTypeLabel())
-                  .put(MetricLabels.SESSION_NAME, pool.getName()));
+      new Label<SessionPoolInfo>() {
+        @Override
+        void addAttributes(AttributesBuilder builder, SessionPoolInfo pool) {
+          builder.putAll(ClientSchema.INSTANCE.createResourceAttrs(pool.getClientInfo()).build());
+          builder.put(MetricLabels.SESSION_TYPE_KEY, pool.getTypeLabel());
+          builder.put(MetricLabels.SESSION_NAME, pool.getName());
+        }
+      };
 
   public static final Label<MethodInfo> METHOD =
-      Label.of((b, method) -> b.put(MetricLabels.METHOD_KEY, method.getName()));
+      new Label<MethodInfo>() {
+        @Override
+        void addAttributes(AttributesBuilder builder, MethodInfo method) {
+          builder.put(MetricLabels.METHOD_KEY, method.getName());
+        }
+      };
 
   public static final Label<String> TABLE =
-      Label.of((b, tableId) -> b.put(TableSchema.TABLE_ID_KEY, tableId));
+      new Label<String>() {
+        @Override
+        void addAttributes(AttributesBuilder builder, String tableId) {
+          builder.put(TableSchema.TABLE_ID_KEY, tableId);
+        }
+      };
 
   /** Accepts null or partially populated cluster info and fills in the defaults. */
   public static final Label<ClusterInformation> CLUSTER =
-      Label.of(
-          MetricAttributes::normalizeClusterInfo,
-          (b, cluster) ->
-              b.put(TableSchema.CLUSTER_ID_KEY, cluster.getClusterId())
-                  .put(TableSchema.ZONE_ID_KEY, cluster.getZoneId()));
+      new Label<ClusterInformation>() {
+        @Override
+        ClusterInformation normalize(@Nullable ClusterInformation cluster) {
+          return normalizeClusterInfo(cluster);
+        }
+
+        @Override
+        void addAttributes(AttributesBuilder builder, ClusterInformation cluster) {
+          builder.put(TableSchema.CLUSTER_ID_KEY, cluster.getClusterId());
+          builder.put(TableSchema.ZONE_ID_KEY, cluster.getZoneId());
+        }
+      };
 
   public static final Label<Status.Code> STATUS =
-      Label.of((b, code) -> b.put(MetricLabels.STATUS_KEY, code.name()));
+      new Label<Status.Code>() {
+        @Override
+        void addAttributes(AttributesBuilder builder, Status.Code code) {
+          builder.put(MetricLabels.STATUS_KEY, code.name());
+        }
+      };
 
   public static final Label<Boolean> STREAMING =
-      Label.of((b, streaming) -> b.put(MetricLabels.STREAMING_KEY, streaming));
+      new Label<Boolean>() {
+        @Override
+        void addAttributes(AttributesBuilder builder, Boolean streaming) {
+          builder.put(MetricLabels.STREAMING_KEY, streaming);
+        }
+      };
 
   /** Transport labels used by table metrics. */
   public static final Label<TransportInfo> TRANSPORT =
-      Label.of(
-          (b, transport) ->
-              b.put(MetricLabels.TRANSPORT_TYPE, transport.getType())
-                  .put(MetricLabels.TRANSPORT_REGION, transport.getRegion())
-                  .put(MetricLabels.TRANSPORT_ZONE, transport.getZone())
-                  .put(MetricLabels.TRANSPORT_SUBZONE, transport.getSubzone()));
+      new Label<TransportInfo>() {
+        @Override
+        void addAttributes(AttributesBuilder builder, TransportInfo transport) {
+          builder.put(MetricLabels.TRANSPORT_TYPE, transport.getType());
+          builder.put(MetricLabels.TRANSPORT_REGION, transport.getRegion());
+          builder.put(MetricLabels.TRANSPORT_ZONE, transport.getZone());
+          builder.put(MetricLabels.TRANSPORT_SUBZONE, transport.getSubzone());
+        }
+      };
 
   /** Transport labels used by session pool metrics. */
   public static final Label<TransportInfo> SESSION_TRANSPORT =
-      Label.of(
-          (b, transport) ->
-              b.put(MetricLabels.TRANSPORT_TYPE, transport.getType())
-                  .put(MetricLabels.AFE_LOCATION_KEY, transport.getSubzone()));
+      new Label<TransportInfo>() {
+        @Override
+        void addAttributes(AttributesBuilder builder, TransportInfo transport) {
+          builder.put(MetricLabels.TRANSPORT_TYPE, transport.getType());
+          builder.put(MetricLabels.AFE_LOCATION_KEY, transport.getSubzone());
+        }
+      };
 
   @Nullable private final Label<?> label;
   private final Attributes attributes;
@@ -130,7 +169,7 @@ public final class MetricAttributes {
       return cached;
     }
     AttributesBuilder builder = attributes.toBuilder();
-    label.labeler.accept(builder, normalized);
+    label.addAttributes(builder, normalized);
     MetricAttributes built = new MetricAttributes(label, builder.build(), budget);
     // A different label already owns this key, or the budget is used up: don't cache.
     if (cached != null || !budget.tryAcquire()) {
@@ -145,26 +184,15 @@ public final class MetricAttributes {
   }
 
   /** One layer of the tree: which attributes to add for a key. */
-  public static final class Label<K> {
-    @Nullable private final UnaryOperator<K> normalizer;
-    private final BiConsumer<AttributesBuilder, K> labeler;
+  public abstract static class Label<K> {
+    private Label() {}
 
-    private Label(@Nullable UnaryOperator<K> normalizer, BiConsumer<AttributesBuilder, K> labeler) {
-      this.normalizer = normalizer;
-      this.labeler = labeler;
-    }
+    /** Adds this layer's attributes for {@code key} to {@code builder}. */
+    abstract void addAttributes(AttributesBuilder builder, K key);
 
-    private static <K> Label<K> of(BiConsumer<AttributesBuilder, K> labeler) {
-      return new Label<>(null, labeler);
-    }
-
-    private static <K> Label<K> of(
-        UnaryOperator<K> normalizer, BiConsumer<AttributesBuilder, K> labeler) {
-      return new Label<>(normalizer, labeler);
-    }
-
-    private K normalize(K key) {
-      return normalizer == null ? key : normalizer.apply(key);
+    /** Cleans up the key before it is looked up. Returns it unchanged unless overridden. */
+    K normalize(K key) {
+      return key;
     }
   }
 
