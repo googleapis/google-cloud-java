@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SessionTemplateControllerClient sessionTemplateControllerClient =
  *     SessionTemplateControllerClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -217,8 +217,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * SessionTemplateControllerSettings to create(). For example:
@@ -230,13 +231,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SessionTemplateControllerSettings sessionTemplateControllerSettings =
  *     SessionTemplateControllerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SessionTemplateControllerClient sessionTemplateControllerClient =
  *     SessionTemplateControllerClient.create(sessionTemplateControllerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sessionTemplateControllerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -246,11 +250,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SessionTemplateControllerSettings sessionTemplateControllerSettings =
  *     SessionTemplateControllerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SessionTemplateControllerClient sessionTemplateControllerClient =
  *     SessionTemplateControllerClient.create(sessionTemplateControllerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sessionTemplateControllerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -261,11 +268,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SessionTemplateControllerSettings sessionTemplateControllerSettings =
  *     SessionTemplateControllerSettings.newHttpJsonBuilder().build();
  * SessionTemplateControllerClient sessionTemplateControllerClient =
  *     SessionTemplateControllerClient.create(sessionTemplateControllerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sessionTemplateControllerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -334,7 +343,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -369,7 +378,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -404,7 +413,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   CreateSessionTemplateRequest request =
@@ -434,7 +443,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   CreateSessionTemplateRequest request =
@@ -465,7 +474,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   SessionTemplate sessionTemplate = SessionTemplate.newBuilder().build();
@@ -494,7 +503,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   UpdateSessionTemplateRequest request =
@@ -523,7 +532,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   UpdateSessionTemplateRequest request =
@@ -553,7 +562,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   SessionTemplateName name = SessionTemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]");
@@ -583,7 +592,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   String name = SessionTemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]").toString();
@@ -611,7 +620,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   GetSessionTemplateRequest request =
@@ -640,7 +649,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   GetSessionTemplateRequest request =
@@ -670,7 +679,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -704,7 +713,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -735,7 +744,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   ListSessionTemplatesRequest request =
@@ -771,7 +780,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   ListSessionTemplatesRequest request =
@@ -806,7 +815,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   ListSessionTemplatesRequest request =
@@ -848,7 +857,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   SessionTemplateName name = SessionTemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]");
@@ -878,7 +887,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   String name = SessionTemplateName.of("[PROJECT]", "[LOCATION]", "[TEMPLATE]").toString();
@@ -906,7 +915,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   DeleteSessionTemplateRequest request =
@@ -935,7 +944,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   DeleteSessionTemplateRequest request =
@@ -966,7 +975,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1002,7 +1011,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1037,7 +1046,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1071,7 +1080,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1109,7 +1118,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1148,7 +1157,7 @@ public class SessionTemplateControllerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SessionTemplateControllerClient sessionTemplateControllerClient =
    *     SessionTemplateControllerClient.create()) {
    *   TestIamPermissionsRequest request =

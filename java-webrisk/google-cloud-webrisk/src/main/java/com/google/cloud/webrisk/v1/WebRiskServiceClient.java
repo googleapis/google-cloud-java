@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
  *   ThreatType threatType = ThreatType.forNumber(0);
  *   ByteString versionToken = ByteString.EMPTY;
@@ -160,7 +160,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> submitUriAsync(SubmitUriRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> submitUriAsync(ProjectName parent, Submission submission)
  *           <li><p> submitUriAsync(String parent, Submission submission)
@@ -177,8 +177,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of WebRiskServiceSettings to
  * create(). For example:
@@ -190,12 +191,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * WebRiskServiceSettings webRiskServiceSettings =
  *     WebRiskServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create(webRiskServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * webRiskServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -205,10 +209,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * WebRiskServiceSettings webRiskServiceSettings =
  *     WebRiskServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create(webRiskServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * webRiskServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -219,10 +226,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * WebRiskServiceSettings webRiskServiceSettings =
  *     WebRiskServiceSettings.newHttpJsonBuilder().build();
  * WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create(webRiskServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * webRiskServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -318,7 +327,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   ThreatType threatType = ThreatType.forNumber(0);
    *   ByteString versionToken = ByteString.EMPTY;
@@ -367,7 +376,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   ComputeThreatListDiffRequest request =
    *       ComputeThreatListDiffRequest.newBuilder()
@@ -402,7 +411,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   ComputeThreatListDiffRequest request =
    *       ComputeThreatListDiffRequest.newBuilder()
@@ -436,7 +445,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   String uri = "uri116076";
    *   List<ThreatType> threatTypes = new ArrayList<>();
@@ -469,7 +478,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SearchUrisRequest request =
    *       SearchUrisRequest.newBuilder()
@@ -501,7 +510,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SearchUrisRequest request =
    *       SearchUrisRequest.newBuilder()
@@ -533,7 +542,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   ByteString hashPrefix = ByteString.EMPTY;
    *   List<ThreatType> threatTypes = new ArrayList<>();
@@ -572,7 +581,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SearchHashesRequest request =
    *       SearchHashesRequest.newBuilder()
@@ -604,7 +613,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SearchHashesRequest request =
    *       SearchHashesRequest.newBuilder()
@@ -638,7 +647,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Submission submission = Submission.newBuilder().build();
@@ -676,7 +685,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Submission submission = Submission.newBuilder().build();
@@ -711,7 +720,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   CreateSubmissionRequest request =
    *       CreateSubmissionRequest.newBuilder()
@@ -745,7 +754,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   CreateSubmissionRequest request =
    *       CreateSubmissionRequest.newBuilder()
@@ -781,7 +790,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Submission submission = Submission.newBuilder().build();
@@ -822,7 +831,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Submission submission = Submission.newBuilder().build();
@@ -860,7 +869,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SubmitUriRequest request =
    *       SubmitUriRequest.newBuilder()
@@ -899,7 +908,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SubmitUriRequest request =
    *       SubmitUriRequest.newBuilder()
@@ -938,7 +947,7 @@ public class WebRiskServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WebRiskServiceClient webRiskServiceClient = WebRiskServiceClient.create()) {
    *   SubmitUriRequest request =
    *       SubmitUriRequest.newBuilder()

@@ -20,7 +20,7 @@ package com.google.appengine.v1.samples;
 import com.google.api.gax.core.FixedCredentialsProvider;
 import com.google.appengine.v1.VersionsClient;
 import com.google.appengine.v1.VersionsSettings;
-import com.google.appengine.v1.myCredentials;
+import com.google.auth.oauth2.GoogleCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     VersionsSettings versionsSettings =
         VersionsSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     VersionsClient versionsClient = VersionsClient.create(versionsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    versionsClient.close();
   }
 }
 // [END appengine_v1_generated_Versions_Create_SetCredentialsProvider_sync]

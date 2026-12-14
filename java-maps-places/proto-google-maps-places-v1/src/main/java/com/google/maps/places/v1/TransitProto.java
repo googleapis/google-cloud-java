@@ -71,8 +71,7 @@ public final class TransitProto extends com.google.protobuf.GeneratedFile {
     java.lang.String[] descriptorData = {
       "\n"
           + "#google/maps/places/v1/transit.proto\022\025g"
-          + "oogle.maps.places.v1\032\036google/protobuf/du"
-          + "ration.proto\032\037google/protobuf/timestamp.proto\032\030google/type/latlng.proto\032"
+          + "oogle.maps.places.v1\032\030google/type/latlng.proto\032"
           + " google/type/localized_text.proto\"\255\001\n"
           + "\016TransitStation\0220\n"
           + "\014display_name\030\001 \001(\0132\032.google.type.LocalizedText\0226\n"
@@ -115,8 +114,7 @@ public final class TransitProto extends com.google.protobuf.GeneratedFile {
           + "\005COACH\020\016\022\t\n"
           + "\005FERRY\020\017\022\r\n"
           + "\tCABLE_CAR\020\020\022\020\n"
-          + "\014GONDOLA_LIFT\020\021\022\r"
-          + "\n"
+          + "\014GONDOLA_LIFT\020\021\022\r\n"
           + "\tFUNICULAR\020\022\022\013\n"
           + "\007SPECIAL\020\023\022\022\n"
           + "\016HORSE_CARRIAGE\020\024\022\014\n"
@@ -133,17 +131,15 @@ public final class TransitProto extends com.google.protobuf.GeneratedFile {
           + "\013TransitIcon\022\013\n"
           + "\003url\030\001 \001(\t\022\025\n\r"
           + "name_included\030\002 \001(\010B\235\001\n"
-          + "\031com.google.maps.places.v1B\014TransitProtoP\001Z7cloud.google.com"
-          + "/go/maps/places/apiv1/placespb;placespb\242"
-          + "\002\006GMPSV1\252\002\025Google.Maps.Places.V1\312\002\025Googl"
-          + "e\\Maps\\Places\\V1b\006proto3"
+          + "\031com.google.maps.places.v1B\014TransitProtoP\001Z7c"
+          + "loud.google.com/go/maps/places/apiv1/pla"
+          + "cespb;placespb\242\002\006GMPSV1\252\002\025Google.Maps.Pl"
+          + "aces.V1\312\002\025Google\\Maps\\Places\\V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
             descriptorData,
             new com.google.protobuf.Descriptors.FileDescriptor[] {
-              com.google.protobuf.DurationProto.getDescriptor(),
-              com.google.protobuf.TimestampProto.getDescriptor(),
               com.google.type.LatLngProto.getDescriptor(),
               com.google.type.LocalizedTextProto.getDescriptor(),
             });
@@ -202,8 +198,6 @@ public final class TransitProto extends com.google.protobuf.GeneratedFile {
               "Url", "NameIncluded",
             });
     descriptor.resolveAllFeaturesImmutable();
-    com.google.protobuf.DurationProto.getDescriptor();
-    com.google.protobuf.TimestampProto.getDescriptor();
     com.google.type.LatLngProto.getDescriptor();
     com.google.type.LocalizedTextProto.getDescriptor();
   }

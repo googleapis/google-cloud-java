@@ -63,7 +63,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
  *   DataProductName name = DataProductName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]");
  *   DataProduct response = dataProductServiceClient.getDataProduct(name);
@@ -89,7 +89,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDataProductAsync(CreateDataProductRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDataProductAsync(LocationName parent, DataProduct dataProduct, String dataProductId)
  *           <li><p> createDataProductAsync(String parent, DataProduct dataProduct, String dataProductId)
@@ -109,7 +109,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDataProductAsync(DeleteDataProductRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDataProductAsync(DataProductName name)
  *           <li><p> deleteDataProductAsync(String name)
@@ -168,7 +168,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDataProductAsync(UpdateDataProductRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDataProductAsync(DataProduct dataProduct, FieldMask updateMask)
  *      </ul>
@@ -200,7 +200,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDataAssetAsync(CreateDataAssetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDataAssetAsync(DataProductName parent, DataAsset dataAsset, String dataAssetId)
  *           <li><p> createDataAssetAsync(String parent, DataAsset dataAsset, String dataAssetId)
@@ -220,7 +220,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDataAssetAsync(UpdateDataAssetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDataAssetAsync(DataAsset dataAsset, FieldMask updateMask)
  *      </ul>
@@ -239,7 +239,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDataAssetAsync(DeleteDataAssetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDataAssetAsync(DataAssetName name)
  *           <li><p> deleteDataAssetAsync(String name)
@@ -370,8 +370,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataProductServiceSettings to
  * create(). For example:
@@ -383,13 +384,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataProductServiceSettings dataProductServiceSettings =
  *     DataProductServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataProductServiceClient dataProductServiceClient =
  *     DataProductServiceClient.create(dataProductServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataProductServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -399,11 +403,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataProductServiceSettings dataProductServiceSettings =
  *     DataProductServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataProductServiceClient dataProductServiceClient =
  *     DataProductServiceClient.create(dataProductServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataProductServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -414,11 +421,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataProductServiceSettings dataProductServiceSettings =
  *     DataProductServiceSettings.newHttpJsonBuilder().build();
  * DataProductServiceClient dataProductServiceClient =
  *     DataProductServiceClient.create(dataProductServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataProductServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -510,7 +519,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DataProduct dataProduct = DataProduct.newBuilder().build();
@@ -552,7 +561,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DataProduct dataProduct = DataProduct.newBuilder().build();
@@ -594,7 +603,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   CreateDataProductRequest request =
    *       CreateDataProductRequest.newBuilder()
@@ -626,7 +635,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   CreateDataProductRequest request =
    *       CreateDataProductRequest.newBuilder()
@@ -658,7 +667,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   CreateDataProductRequest request =
    *       CreateDataProductRequest.newBuilder()
@@ -690,7 +699,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DataProductName name = DataProductName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]");
    *   dataProductServiceClient.deleteDataProductAsync(name).get();
@@ -722,7 +731,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   String name = DataProductName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]").toString();
    *   dataProductServiceClient.deleteDataProductAsync(name).get();
@@ -750,7 +759,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DeleteDataProductRequest request =
    *       DeleteDataProductRequest.newBuilder()
@@ -782,7 +791,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DeleteDataProductRequest request =
    *       DeleteDataProductRequest.newBuilder()
@@ -814,7 +823,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DeleteDataProductRequest request =
    *       DeleteDataProductRequest.newBuilder()
@@ -844,7 +853,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DataProductName name = DataProductName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]");
    *   DataProduct response = dataProductServiceClient.getDataProduct(name);
@@ -872,7 +881,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   String name = DataProductName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]").toString();
    *   DataProduct response = dataProductServiceClient.getDataProduct(name);
@@ -899,7 +908,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   GetDataProductRequest request =
    *       GetDataProductRequest.newBuilder()
@@ -927,7 +936,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   GetDataProductRequest request =
    *       GetDataProductRequest.newBuilder()
@@ -955,7 +964,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DataProduct element : dataProductServiceClient.listDataProducts(parent).iterateAll()) {
@@ -989,7 +998,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DataProduct element : dataProductServiceClient.listDataProducts(parent).iterateAll()) {
@@ -1021,7 +1030,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   ListDataProductsRequest request =
    *       ListDataProductsRequest.newBuilder()
@@ -1055,7 +1064,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   ListDataProductsRequest request =
    *       ListDataProductsRequest.newBuilder()
@@ -1090,7 +1099,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   ListDataProductsRequest request =
    *       ListDataProductsRequest.newBuilder()
@@ -1132,7 +1141,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DataProduct dataProduct = DataProduct.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1168,7 +1177,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   UpdateDataProductRequest request =
    *       UpdateDataProductRequest.newBuilder()
@@ -1199,7 +1208,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   UpdateDataProductRequest request =
    *       UpdateDataProductRequest.newBuilder()
@@ -1230,7 +1239,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   UpdateDataProductRequest request =
    *       UpdateDataProductRequest.newBuilder()
@@ -1262,7 +1271,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DataProductName parent = DataProductName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]");
    *   ChangeRequest changeRequest = ChangeRequest.newBuilder().build();
@@ -1299,7 +1308,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   String parent = DataProductName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]").toString();
    *   ChangeRequest changeRequest = ChangeRequest.newBuilder().build();
@@ -1336,7 +1345,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   RequestDataProductAccessRequest request =
    *       RequestDataProductAccessRequest.newBuilder()
@@ -1370,7 +1379,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   RequestDataProductAccessRequest request =
    *       RequestDataProductAccessRequest.newBuilder()
@@ -1401,7 +1410,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DataProductName parent = DataProductName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]");
    *   DataAsset dataAsset = DataAsset.newBuilder().build();
@@ -1443,7 +1452,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   String parent = DataProductName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]").toString();
    *   DataAsset dataAsset = DataAsset.newBuilder().build();
@@ -1485,7 +1494,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   CreateDataAssetRequest request =
    *       CreateDataAssetRequest.newBuilder()
@@ -1517,7 +1526,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   CreateDataAssetRequest request =
    *       CreateDataAssetRequest.newBuilder()
@@ -1549,7 +1558,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   CreateDataAssetRequest request =
    *       CreateDataAssetRequest.newBuilder()
@@ -1580,7 +1589,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DataAsset dataAsset = DataAsset.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1616,7 +1625,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   UpdateDataAssetRequest request =
    *       UpdateDataAssetRequest.newBuilder()
@@ -1647,7 +1656,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   UpdateDataAssetRequest request =
    *       UpdateDataAssetRequest.newBuilder()
@@ -1678,7 +1687,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   UpdateDataAssetRequest request =
    *       UpdateDataAssetRequest.newBuilder()
@@ -1708,7 +1717,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DataAssetName name =
    *       DataAssetName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]", "[DATA_ASSET]");
@@ -1738,7 +1747,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   String name =
    *       DataAssetName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]", "[DATA_ASSET]").toString();
@@ -1766,7 +1775,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DeleteDataAssetRequest request =
    *       DeleteDataAssetRequest.newBuilder()
@@ -1799,7 +1808,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DeleteDataAssetRequest request =
    *       DeleteDataAssetRequest.newBuilder()
@@ -1832,7 +1841,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DeleteDataAssetRequest request =
    *       DeleteDataAssetRequest.newBuilder()
@@ -1864,7 +1873,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DataAssetName name =
    *       DataAssetName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]", "[DATA_ASSET]");
@@ -1893,7 +1902,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   String name =
    *       DataAssetName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]", "[DATA_ASSET]").toString();
@@ -1921,7 +1930,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   GetDataAssetRequest request =
    *       GetDataAssetRequest.newBuilder()
@@ -1951,7 +1960,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   GetDataAssetRequest request =
    *       GetDataAssetRequest.newBuilder()
@@ -1981,7 +1990,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   DataProductName parent = DataProductName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]");
    *   for (DataAsset element : dataProductServiceClient.listDataAssets(parent).iterateAll()) {
@@ -2013,7 +2022,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   String parent = DataProductName.of("[PROJECT]", "[LOCATION]", "[DATA_PRODUCT]").toString();
    *   for (DataAsset element : dataProductServiceClient.listDataAssets(parent).iterateAll()) {
@@ -2042,7 +2051,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   ListDataAssetsRequest request =
    *       ListDataAssetsRequest.newBuilder()
@@ -2076,7 +2085,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   ListDataAssetsRequest request =
    *       ListDataAssetsRequest.newBuilder()
@@ -2111,7 +2120,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   ListDataAssetsRequest request =
    *       ListDataAssetsRequest.newBuilder()
@@ -2165,7 +2174,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2210,7 +2219,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2256,7 +2265,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2296,7 +2305,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = dataProductServiceClient.getLocation(request);
@@ -2321,7 +2330,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -2348,7 +2357,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2380,7 +2389,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -2411,7 +2420,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2441,7 +2450,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -2475,7 +2484,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2509,7 +2518,7 @@ public class DataProductServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataProductServiceClient dataProductServiceClient = DataProductServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

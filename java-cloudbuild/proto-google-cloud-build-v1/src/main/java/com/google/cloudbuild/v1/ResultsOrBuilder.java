@@ -243,6 +243,85 @@ public interface ResultsOrBuilder
    *
    *
    * <pre>
+   * Results for build steps.
+   * step_id -&gt; &lt;key, value&gt;
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+   * </code>
+   */
+  int getBuildStepResultsCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Results for build steps.
+   * step_id -&gt; &lt;key, value&gt;
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+   * </code>
+   */
+  boolean containsBuildStepResults(java.lang.String key);
+
+  /** Use {@link #getBuildStepResultsMap()} instead. */
+  @java.lang.Deprecated
+  java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResults> getBuildStepResults();
+
+  /**
+   *
+   *
+   * <pre>
+   * Results for build steps.
+   * step_id -&gt; &lt;key, value&gt;
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+   * </code>
+   */
+  java.util.Map<java.lang.String, com.google.cloudbuild.v1.BuildStepResults>
+      getBuildStepResultsMap();
+
+  /**
+   *
+   *
+   * <pre>
+   * Results for build steps.
+   * step_id -&gt; &lt;key, value&gt;
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+   * </code>
+   */
+  /* nullable */
+  com.google.cloudbuild.v1.BuildStepResults getBuildStepResultsOrDefault(
+      java.lang.String key,
+      /* nullable */
+      com.google.cloudbuild.v1.BuildStepResults defaultValue);
+
+  /**
+   *
+   *
+   * <pre>
+   * Results for build steps.
+   * step_id -&gt; &lt;key, value&gt;
+   * </pre>
+   *
+   * <code>
+   * map&lt;string, .google.devtools.cloudbuild.v1.BuildStepResults&gt; build_step_results = 15;
+   * </code>
+   */
+  com.google.cloudbuild.v1.BuildStepResults getBuildStepResultsOrThrow(java.lang.String key);
+
+  /**
+   *
+   *
+   * <pre>
    * Time to push all non-container artifacts to Cloud Storage.
    * </pre>
    *
@@ -514,4 +593,118 @@ public interface ResultsOrBuilder
    * <code>repeated .google.devtools.cloudbuild.v1.UploadedNpmPackage npm_packages = 12;</code>
    */
   com.google.cloudbuild.v1.UploadedNpmPackageOrBuilder getNpmPackagesOrBuilder(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+   * the build.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  java.util.List<com.google.cloudbuild.v1.UploadedGenericArtifact> getGenericArtifactsList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+   * the build.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.cloudbuild.v1.UploadedGenericArtifact getGenericArtifacts(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+   * the build.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  int getGenericArtifactsCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+   * the build.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  java.util.List<? extends com.google.cloudbuild.v1.UploadedGenericArtifactOrBuilder>
+      getGenericArtifactsOrBuilderList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Generic artifacts uploaded to Artifact Registry at the end of
+   * the build.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.UploadedGenericArtifact generic_artifacts = 17 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.cloudbuild.v1.UploadedGenericArtifactOrBuilder getGenericArtifactsOrBuilder(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Aggregated metrics for the build.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the resourceUsage field is set.
+   */
+  boolean hasResourceUsage();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Aggregated metrics for the build.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The resourceUsage.
+   */
+  com.google.cloudbuild.v1.BuildResourceUsage getResourceUsage();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Aggregated metrics for the build.
+   * </pre>
+   *
+   * <code>
+   * .google.devtools.cloudbuild.v1.BuildResourceUsage resource_usage = 18 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.cloudbuild.v1.BuildResourceUsageOrBuilder getResourceUsageOrBuilder();
 }

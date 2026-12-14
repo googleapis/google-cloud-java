@@ -86,12 +86,12 @@ public final class GitHubEnterpriseConfig extends com.google.protobuf.GeneratedM
    *
    *
    * <pre>
-   * The full resource name for the GitHubEnterpriseConfig
+   * Identifier. The full resource name for the GitHubEnterpriseConfig
    * For example:
    * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
    * </pre>
    *
-   * <code>string name = 7;</code>
+   * <code>string name = 7 [(.google.api.field_behavior) = IDENTIFIER];</code>
    *
    * @return The name.
    */
@@ -112,12 +112,12 @@ public final class GitHubEnterpriseConfig extends com.google.protobuf.GeneratedM
    *
    *
    * <pre>
-   * The full resource name for the GitHubEnterpriseConfig
+   * Identifier. The full resource name for the GitHubEnterpriseConfig
    * For example:
    * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
    * </pre>
    *
-   * <code>string name = 7;</code>
+   * <code>string name = 7 [(.google.api.field_behavior) = IDENTIFIER];</code>
    *
    * @return The bytes for name.
    */
@@ -1090,12 +1090,12 @@ public final class GitHubEnterpriseConfig extends com.google.protobuf.GeneratedM
      *
      *
      * <pre>
-     * The full resource name for the GitHubEnterpriseConfig
+     * Identifier. The full resource name for the GitHubEnterpriseConfig
      * For example:
      * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
      * </pre>
      *
-     * <code>string name = 7;</code>
+     * <code>string name = 7 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @return The name.
      */
@@ -1115,12 +1115,12 @@ public final class GitHubEnterpriseConfig extends com.google.protobuf.GeneratedM
      *
      *
      * <pre>
-     * The full resource name for the GitHubEnterpriseConfig
+     * Identifier. The full resource name for the GitHubEnterpriseConfig
      * For example:
      * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
      * </pre>
      *
-     * <code>string name = 7;</code>
+     * <code>string name = 7 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @return The bytes for name.
      */
@@ -1140,12 +1140,12 @@ public final class GitHubEnterpriseConfig extends com.google.protobuf.GeneratedM
      *
      *
      * <pre>
-     * The full resource name for the GitHubEnterpriseConfig
+     * Identifier. The full resource name for the GitHubEnterpriseConfig
      * For example:
      * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
      * </pre>
      *
-     * <code>string name = 7;</code>
+     * <code>string name = 7 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @param value The name to set.
      * @return This builder for chaining.
@@ -1164,12 +1164,12 @@ public final class GitHubEnterpriseConfig extends com.google.protobuf.GeneratedM
      *
      *
      * <pre>
-     * The full resource name for the GitHubEnterpriseConfig
+     * Identifier. The full resource name for the GitHubEnterpriseConfig
      * For example:
      * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
      * </pre>
      *
-     * <code>string name = 7;</code>
+     * <code>string name = 7 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @return This builder for chaining.
      */
@@ -1184,12 +1184,12 @@ public final class GitHubEnterpriseConfig extends com.google.protobuf.GeneratedM
      *
      *
      * <pre>
-     * The full resource name for the GitHubEnterpriseConfig
+     * Identifier. The full resource name for the GitHubEnterpriseConfig
      * For example:
      * "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
      * </pre>
      *
-     * <code>string name = 7;</code>
+     * <code>string name = 7 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @param value The bytes for name to set.
      * @return This builder for chaining.

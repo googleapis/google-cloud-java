@@ -22,8 +22,10 @@ import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpRequest;
 import com.google.api.client.http.HttpRequestInitializer;
+import com.google.api.client.http.HttpResponseException;
 import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.http.LowLevelHttpResponse;
@@ -33,6 +35,7 @@ import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.api.gax.rpc.UnauthenticatedException;
+import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.cloud.BaseService;
@@ -45,13 +48,24 @@ import com.google.cloud.ServiceRpc;
 import com.google.cloud.TransportOptions;
 import com.google.cloud.http.HttpTransportOptions.DefaultHttpTransportFactory;
 import com.google.cloud.spi.ServiceRpcFactory;
+import java.io.ByteArrayInputStream;
+import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.io.ObjectInputStream;
+import java.io.ObjectOutputStream;
+import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import org.easymock.EasyMock;
 import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestFactory;
 
 class HttpTransportOptionsTest {
   private static final HttpTransport MOCK_HTTP_TRANSPORT =
@@ -166,7 +180,9 @@ class HttpTransportOptionsTest {
             UnauthenticatedException.class,
             () -> httpRequestInitializer.initialize(defaultHttpRequest));
     assertEquals(
-        "The configured universe domain (googleapis.com) does not match the universe domain found in the credentials (random.com). If you haven't configured the universe domain explicitly, `googleapis.com` is the default.",
+        "The configured universe domain (googleapis.com) does not match the universe domain found"
+            + " in the credentials (random.com). If you haven't configured the universe domain"
+            + " explicitly, `googleapis.com` is the default.",
         exception.getCause().getMessage());
   }
 
@@ -181,7 +197,9 @@ class HttpTransportOptionsTest {
             UnauthenticatedException.class,
             () -> httpRequestInitializer.initialize(defaultHttpRequest));
     assertEquals(
-        "The configured universe domain (random.com) does not match the universe domain found in the credentials (googleapis.com). If you haven't configured the universe domain explicitly, `googleapis.com` is the default.",
+        "The configured universe domain (random.com) does not match the universe domain found in"
+            + " the credentials (googleapis.com). If you haven't configured the universe domain"
+            + " explicitly, `googleapis.com` is the default.",
         exception.getCause().getMessage());
   }
 
@@ -219,8 +237,25 @@ class HttpTransportOptionsTest {
             UnauthenticatedException.class,
             () -> httpRequestInitializer.initialize(defaultHttpRequest));
     assertEquals(
-        "The configured universe domain (random.com) does not match the universe domain found in the credentials (googleapis.com). If you haven't configured the universe domain explicitly, `googleapis.com` is the default.",
+        "The configured universe domain (random.com) does not match the universe domain found in"
+            + " the credentials (googleapis.com). If you haven't configured the universe domain"
+            + " explicitly, `googleapis.com` is the default.",
         exception.getCause().getMessage());
+  }
+
+  @Test
+  void testHttpRequestInitializer_customUniverseDomainSettings_apiKeyCredentials()
+      throws IOException {
+    ApiKeyCredentials apiKeyCredentials = ApiKeyCredentials.create("test-api-key");
+    TestServiceOptions testServiceOptions =
+        generateTestServiceOptions(CUSTOM_UNIVERSE_DOMAIN, apiKeyCredentials);
+    HttpRequestInitializer httpRequestInitializer =
+        DEFAULT_OPTIONS.getHttpRequestInitializer(testServiceOptions);
+    // Does not throw a validation exception
+    httpRequestInitializer.initialize(defaultHttpRequest);
+    assertEquals(
+        "test-api-key",
+        defaultHttpRequest.getHeaders().getFirstHeaderStringValue("x-goog-api-key"));
   }
 
   private TestServiceOptions generateTestServiceOptions(
@@ -341,5 +376,65 @@ class HttpTransportOptionsTest {
     public int hashCode() {
       return baseHashCode();
     }
+  }
+
+  @Test
+  void testSerializationRoundTrip() throws Exception {
+    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+    try (ObjectOutputStream oos = new ObjectOutputStream(baos)) {
+      oos.writeObject(DEFAULT_OPTIONS);
+    }
+    HttpTransportOptions deserialized;
+    try (ObjectInputStream ois =
+        new ObjectInputStream(new ByteArrayInputStream(baos.toByteArray()))) {
+      deserialized = (HttpTransportOptions) ois.readObject();
+    }
+    assertEquals(DEFAULT_OPTIONS, deserialized);
+    assertTrue(deserialized.getHttpTransportFactory() instanceof DefaultHttpTransportFactory);
+  }
+
+  @TestFactory
+  Stream<DynamicTest> testHttpRequestInitializer_disablesRedirects() {
+    TestServiceOptions testServiceOptions =
+        generateTestServiceOptions(
+            Credentials.GOOGLE_DEFAULT_UNIVERSE, NoCredentials.getInstance());
+    HttpRequestInitializer initializer =
+        DEFAULT_OPTIONS.getHttpRequestInitializer(testServiceOptions);
+    String originUrl = "https://origin.example/v1/resource";
+    return IntStream.of(301, 302, 303, 307, 308)
+        .mapToObj(
+            statusCode ->
+                DynamicTest.dynamicTest(
+                    "status " + statusCode,
+                    () -> {
+                      List<String> requestedUrls = new ArrayList<>();
+                      HttpTransport transport =
+                          new MockHttpTransport() {
+                            @Override
+                            public LowLevelHttpRequest buildRequest(String method, String url) {
+                              requestedUrls.add(url);
+                              return new MockLowLevelHttpRequest(url) {
+                                @Override
+                                public LowLevelHttpResponse execute() {
+                                  MockLowLevelHttpResponse response =
+                                      new MockLowLevelHttpResponse();
+                                  response.setStatusCode(statusCode);
+                                  response.addHeader(
+                                      "Location", "https://target.example/redirected");
+                                  return response;
+                                }
+                              };
+                            }
+                          };
+
+                      HttpRequest request =
+                          transport
+                              .createRequestFactory(initializer)
+                              .buildGetRequest(new GenericUrl(originUrl));
+                      HttpResponseException thrown =
+                          assertThrows(HttpResponseException.class, request::execute);
+                      assertEquals(statusCode, thrown.getStatusCode());
+                      assertEquals(Collections.singletonList(originUrl), requestedUrls);
+                    }));
   }
 }

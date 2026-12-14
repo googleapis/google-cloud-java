@@ -26,13 +26,16 @@ import com.google.cloud.spanner.connection.ClientSideStatementImpl.CompileExcept
 import com.google.common.base.Preconditions;
 import java.util.Collections;
 import java.util.HashSet;
+import java.util.Locale;
 import java.util.Set;
 import java.util.regex.Pattern;
 
 @InternalApi
 public class PostgreSQLStatementParser extends AbstractStatementParser {
-  private static final Pattern RETURNING_PATTERN = Pattern.compile("returning[ '(\"*]");
-  private static final Pattern AS_RETURNING_PATTERN = Pattern.compile("[ ')\"]as returning[ '(\"]");
+  private static final Pattern RETURNING_PATTERN =
+      Pattern.compile("returning[ '(\"*]", Pattern.CASE_INSENSITIVE);
+  private static final Pattern AS_RETURNING_PATTERN =
+      Pattern.compile("[ ')\"]as returning[ '(\"]", Pattern.CASE_INSENSITIVE);
   private static final String RETURNING_STRING = "returning";
 
   PostgreSQLStatementParser() throws CompileException {
@@ -77,6 +80,11 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
   }
 
   @Override
+  boolean supportsEscapeStringConstants() {
+    return true;
+  }
+
+  @Override
   boolean supportsHashSingleLineComments() {
     return false;
   }
@@ -84,6 +92,16 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
   @Override
   boolean supportsLineFeedInQuotedString() {
     return true;
+  }
+
+  @Override
+  boolean supportsCommentStyleHints() {
+    return true;
+  }
+
+  @Override
+  boolean startsWithStatementHint(String sql) {
+    return sql.startsWith(SimpleParser.COMMENT_STYLE_START_HINT);
   }
 
   @Override
@@ -101,7 +119,11 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
    *       comments, including the nested comments, must be terminated.
    * </ul>
    *
-   * Reference: https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-COMMENTS
+   * <p>Spanner PostgreSQL statement hints ({@code /&#42;@ ... &#42;/}) outside of regular block
+   * comments and string literals are preserved rather than stripped as block comments.
+   *
+   * <p>Reference:
+   * https://www.postgresql.org/docs/current/sql-syntax-lexical.html#SQL-SYNTAX-COMMENTS
    *
    * @param sql The sql statement to remove comments from and to trim.
    * @return the sql statement without the comments and leading and trailing spaces.
@@ -120,9 +142,9 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
     while (index < length) {
       char c = sql.charAt(index);
       if (isInSingleLineComment) {
-        if (c == '\n') {
+        if (c == '\n' || c == '\r') {
           isInSingleLineComment = false;
-          // Include the line feed in the result.
+          // Include the line break in the result.
           res.append(c);
         }
       } else if (multiLineCommentLevel > 0) {
@@ -154,6 +176,13 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
           index += 2;
           continue;
         } else if (length > index + 1 && c == SLASH && sql.charAt(index + 1) == ASTERISK) {
+          if (sql.startsWith(SimpleParser.COMMENT_STYLE_START_HINT, index)) {
+            // Spanner PostgreSQL lexes '/*@' as a hint-start token outside block comments rather
+            // than entering comment state, so preserve it for skip() / skipQuoted().
+            res.append(SimpleParser.COMMENT_STYLE_START_HINT);
+            index += SimpleParser.COMMENT_STYLE_START_HINT.length();
+            continue;
+          }
           multiLineCommentLevel++;
           if (index >= 1) {
             whitespaceBeforeOrAfterMultiLineComment = Character.isWhitespace(sql.charAt(index - 1));
@@ -177,12 +206,6 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
       res.deleteCharAt(res.length() - 1);
     }
     return res.toString().trim();
-  }
-
-  /** PostgreSQL does not support statement hints. */
-  @Override
-  String removeStatementHint(String sql) {
-    return sql;
   }
 
   /**
@@ -241,7 +264,7 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
         || (ch == COMMA);
   }
 
-  private boolean isReturning(String sql, int index) {
+  private boolean isReturning(String sql, int index, boolean precededByHint) {
     // RETURNING is a reserved keyword in PG, but requires a
     // leading AS to be used as column label, to avoid ambiguity.
     // We thus check for cases which do not have a leading AS.
@@ -251,7 +274,7 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
           && RETURNING_PATTERN.matcher(sql.substring(index, index + 10)).matches()
           && !((index >= 4)
               && AS_RETURNING_PATTERN.matcher(sql.substring(index - 4, index + 10)).matches()))) {
-        if (checkCharPrecedingReturning(sql.charAt(index - 1))) {
+        if (precededByHint || checkCharPrecedingReturning(sql.charAt(index - 1))) {
           return true;
         }
         // Check for cases where returning clause is part of a substring which starts with an
@@ -272,21 +295,52 @@ public class PostgreSQLStatementParser extends AbstractStatementParser {
   @Override
   protected boolean checkReturningClauseInternal(String rawSql) {
     Preconditions.checkNotNull(rawSql);
-    String sql = rawSql.toLowerCase();
     // Do a pre-check to check if the SQL string definitely does not have a returning clause.
     // If this check fails, do a more involved check to check for a returning clause.
-    if (!sql.contains(RETURNING_STRING)) {
+    if (!rawSql.toLowerCase(Locale.ROOT).contains(RETURNING_STRING)) {
       return false;
     }
-    sql = sql.replaceAll("\\s+", " ");
+    // Preserve original casing so dollar-quoted tags remain case-sensitive (e.g. $Tag$ != $tag$).
+    String sql = rawSql.replaceAll("\\s+", " ");
     int index = 0;
+    boolean precededByHint = false;
     while (index < sql.length()) {
-      if (isReturning(sql, index)) {
+      if (sql.startsWith(SimpleParser.COMMENT_STYLE_START_HINT, index)) {
+        // PostgreSQL hint blocks cannot contain a SQL RETURNING clause; skip the entire hint
+        // block so unquoted 'returning' identifiers inside hints are ignored.
+        SimpleParser hintParser = new SimpleParser(Dialect.POSTGRESQL, sql, index);
+        hintParser.skipHint();
+        index = hintParser.getPos();
+        precededByHint = true;
+      } else if (isReturning(sql, index, precededByHint)) {
         return true;
       } else {
+        precededByHint = false;
         index = skip(sql, index, null);
       }
     }
     return false;
+  }
+
+  @Override
+  String quoteIdentifierInternal(String identifier) {
+    int length = identifier.length();
+    int firstQuoteIndex = identifier.indexOf(DOUBLE_QUOTE);
+    if (firstQuoteIndex == -1) {
+      return "\"" + identifier + "\"";
+    }
+    StringBuilder quoted = new StringBuilder(length + 4);
+    quoted.append(DOUBLE_QUOTE);
+    quoted.append(identifier, 0, firstQuoteIndex);
+    for (int index = firstQuoteIndex; index < length; index++) {
+      char character = identifier.charAt(index);
+      if (character == DOUBLE_QUOTE) {
+        quoted.append("\"\"");
+      } else {
+        quoted.append(character);
+      }
+    }
+    quoted.append(DOUBLE_QUOTE);
+    return quoted.toString();
   }
 }

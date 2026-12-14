@@ -143,7 +143,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
  *   IndexName name = IndexName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[INDEX]");
  *   Index response = firestoreAdminClient.getIndex(name);
@@ -168,7 +168,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createIndexAsync(CreateIndexRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createIndexAsync(CollectionGroupName parent, Index index)
  *           <li><p> createIndexAsync(String parent, Index index)
@@ -267,7 +267,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateFieldAsync(UpdateFieldRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFieldAsync(Field field)
  *      </ul>
@@ -308,7 +308,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportDocumentsAsync(ExportDocumentsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportDocumentsAsync(DatabaseName name)
  *           <li><p> exportDocumentsAsync(String name)
@@ -328,7 +328,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> importDocumentsAsync(ImportDocumentsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> importDocumentsAsync(DatabaseName name)
  *           <li><p> importDocumentsAsync(String name)
@@ -349,7 +349,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> bulkDeleteDocumentsAsync(BulkDeleteDocumentsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkDeleteDocumentsAsync(DatabaseName name)
  *           <li><p> bulkDeleteDocumentsAsync(String name)
@@ -369,7 +369,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDatabaseAsync(CreateDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDatabaseAsync(ProjectName parent, Database database, String databaseId)
  *           <li><p> createDatabaseAsync(String parent, Database database, String databaseId)
@@ -427,7 +427,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDatabaseAsync(UpdateDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDatabaseAsync(Database database, FieldMask updateMask)
  *      </ul>
@@ -446,7 +446,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDatabaseAsync(DeleteDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDatabaseAsync(DatabaseName name)
  *           <li><p> deleteDatabaseAsync(String name)
@@ -781,8 +781,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of FirestoreAdminSettings to
  * create(). For example:
@@ -794,12 +795,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * FirestoreAdminSettings firestoreAdminSettings =
  *     FirestoreAdminSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create(firestoreAdminSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firestoreAdminClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -809,10 +813,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * FirestoreAdminSettings firestoreAdminSettings =
  *     FirestoreAdminSettings.newBuilder().setEndpoint(myEndpoint).build();
  * FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create(firestoreAdminSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firestoreAdminClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -823,10 +830,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * FirestoreAdminSettings firestoreAdminSettings =
  *     FirestoreAdminSettings.newHttpJsonBuilder().build();
  * FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create(firestoreAdminSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * firestoreAdminClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -921,7 +930,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CollectionGroupName parent =
    *       CollectionGroupName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]");
@@ -959,7 +968,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = CollectionGroupName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]").toString();
    *   Index index = Index.newBuilder().build();
@@ -993,7 +1002,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateIndexRequest request =
    *       CreateIndexRequest.newBuilder()
@@ -1027,7 +1036,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateIndexRequest request =
    *       CreateIndexRequest.newBuilder()
@@ -1061,7 +1070,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateIndexRequest request =
    *       CreateIndexRequest.newBuilder()
@@ -1090,7 +1099,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CollectionGroupName parent =
    *       CollectionGroupName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]");
@@ -1123,7 +1132,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = CollectionGroupName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]").toString();
    *   for (Index element : firestoreAdminClient.listIndexes(parent).iterateAll()) {
@@ -1152,7 +1161,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListIndexesRequest request =
    *       ListIndexesRequest.newBuilder()
@@ -1186,7 +1195,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListIndexesRequest request =
    *       ListIndexesRequest.newBuilder()
@@ -1220,7 +1229,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListIndexesRequest request =
    *       ListIndexesRequest.newBuilder()
@@ -1260,7 +1269,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   IndexName name = IndexName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[INDEX]");
    *   Index response = firestoreAdminClient.getIndex(name);
@@ -1288,7 +1297,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = IndexName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[INDEX]").toString();
    *   Index response = firestoreAdminClient.getIndex(name);
@@ -1315,7 +1324,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetIndexRequest request =
    *       GetIndexRequest.newBuilder()
@@ -1344,7 +1353,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetIndexRequest request =
    *       GetIndexRequest.newBuilder()
@@ -1372,7 +1381,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   IndexName name = IndexName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[INDEX]");
    *   firestoreAdminClient.deleteIndex(name);
@@ -1400,7 +1409,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = IndexName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[INDEX]").toString();
    *   firestoreAdminClient.deleteIndex(name);
@@ -1427,7 +1436,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteIndexRequest request =
    *       DeleteIndexRequest.newBuilder()
@@ -1456,7 +1465,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteIndexRequest request =
    *       DeleteIndexRequest.newBuilder()
@@ -1484,7 +1493,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   FieldName name = FieldName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[FIELD]");
    *   Field response = firestoreAdminClient.getField(name);
@@ -1512,7 +1521,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = FieldName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]", "[FIELD]").toString();
    *   Field response = firestoreAdminClient.getField(name);
@@ -1539,7 +1548,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetFieldRequest request =
    *       GetFieldRequest.newBuilder()
@@ -1568,7 +1577,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetFieldRequest request =
    *       GetFieldRequest.newBuilder()
@@ -1608,7 +1617,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   Field field = Field.newBuilder().build();
    *   Field response = firestoreAdminClient.updateFieldAsync(field).get();
@@ -1646,7 +1655,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateFieldRequest request =
    *       UpdateFieldRequest.newBuilder()
@@ -1688,7 +1697,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateFieldRequest request =
    *       UpdateFieldRequest.newBuilder()
@@ -1730,7 +1739,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateFieldRequest request =
    *       UpdateFieldRequest.newBuilder()
@@ -1763,7 +1772,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CollectionGroupName parent =
    *       CollectionGroupName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]");
@@ -1799,7 +1808,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = CollectionGroupName.of("[PROJECT]", "[DATABASE]", "[COLLECTION]").toString();
    *   for (Field element : firestoreAdminClient.listFields(parent).iterateAll()) {
@@ -1833,7 +1842,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListFieldsRequest request =
    *       ListFieldsRequest.newBuilder()
@@ -1872,7 +1881,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListFieldsRequest request =
    *       ListFieldsRequest.newBuilder()
@@ -1910,7 +1919,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListFieldsRequest request =
    *       ListFieldsRequest.newBuilder()
@@ -1958,7 +1967,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   ExportDocumentsResponse response = firestoreAdminClient.exportDocumentsAsync(name).get();
@@ -1995,7 +2004,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   ExportDocumentsResponse response = firestoreAdminClient.exportDocumentsAsync(name).get();
@@ -2031,7 +2040,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ExportDocumentsRequest request =
    *       ExportDocumentsRequest.newBuilder()
@@ -2072,7 +2081,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ExportDocumentsRequest request =
    *       ExportDocumentsRequest.newBuilder()
@@ -2114,7 +2123,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ExportDocumentsRequest request =
    *       ExportDocumentsRequest.newBuilder()
@@ -2149,7 +2158,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   firestoreAdminClient.importDocumentsAsync(name).get();
@@ -2181,7 +2190,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   firestoreAdminClient.importDocumentsAsync(name).get();
@@ -2211,7 +2220,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ImportDocumentsRequest request =
    *       ImportDocumentsRequest.newBuilder()
@@ -2246,7 +2255,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ImportDocumentsRequest request =
    *       ImportDocumentsRequest.newBuilder()
@@ -2281,7 +2290,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ImportDocumentsRequest request =
    *       ImportDocumentsRequest.newBuilder()
@@ -2318,7 +2327,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   BulkDeleteDocumentsResponse response =
@@ -2356,7 +2365,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   BulkDeleteDocumentsResponse response =
@@ -2392,7 +2401,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BulkDeleteDocumentsRequest request =
    *       BulkDeleteDocumentsRequest.newBuilder()
@@ -2430,7 +2439,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BulkDeleteDocumentsRequest request =
    *       BulkDeleteDocumentsRequest.newBuilder()
@@ -2468,7 +2477,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BulkDeleteDocumentsRequest request =
    *       BulkDeleteDocumentsRequest.newBuilder()
@@ -2498,7 +2507,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Database database = Database.newBuilder().build();
@@ -2540,7 +2549,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Database database = Database.newBuilder().build();
@@ -2582,7 +2591,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateDatabaseRequest request =
    *       CreateDatabaseRequest.newBuilder()
@@ -2613,7 +2622,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateDatabaseRequest request =
    *       CreateDatabaseRequest.newBuilder()
@@ -2644,7 +2653,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateDatabaseRequest request =
    *       CreateDatabaseRequest.newBuilder()
@@ -2674,7 +2683,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   Database response = firestoreAdminClient.getDatabase(name);
@@ -2701,7 +2710,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   Database response = firestoreAdminClient.getDatabase(name);
@@ -2727,7 +2736,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetDatabaseRequest request =
    *       GetDatabaseRequest.newBuilder()
@@ -2755,7 +2764,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetDatabaseRequest request =
    *       GetDatabaseRequest.newBuilder()
@@ -2782,7 +2791,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   ListDatabasesResponse response = firestoreAdminClient.listDatabases(parent);
@@ -2811,7 +2820,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   ListDatabasesResponse response = firestoreAdminClient.listDatabases(parent);
@@ -2837,7 +2846,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -2866,7 +2875,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -2895,7 +2904,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   Database database = Database.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2925,7 +2934,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateDatabaseRequest request =
    *       UpdateDatabaseRequest.newBuilder()
@@ -2955,7 +2964,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateDatabaseRequest request =
    *       UpdateDatabaseRequest.newBuilder()
@@ -2985,7 +2994,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateDatabaseRequest request =
    *       UpdateDatabaseRequest.newBuilder()
@@ -3014,7 +3023,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   Database response = firestoreAdminClient.deleteDatabaseAsync(name).get();
@@ -3042,7 +3051,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   Database response = firestoreAdminClient.deleteDatabaseAsync(name).get();
@@ -3068,7 +3077,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteDatabaseRequest request =
    *       DeleteDatabaseRequest.newBuilder()
@@ -3098,7 +3107,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteDatabaseRequest request =
    *       DeleteDatabaseRequest.newBuilder()
@@ -3128,7 +3137,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteDatabaseRequest request =
    *       DeleteDatabaseRequest.newBuilder()
@@ -3157,7 +3166,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName parent = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   UserCreds userCreds = UserCreds.newBuilder().build();
@@ -3198,7 +3207,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   UserCreds userCreds = UserCreds.newBuilder().build();
@@ -3238,7 +3247,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateUserCredsRequest request =
    *       CreateUserCredsRequest.newBuilder()
@@ -3268,7 +3277,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateUserCredsRequest request =
    *       CreateUserCredsRequest.newBuilder()
@@ -3299,7 +3308,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UserCredsName name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]");
    *   UserCreds response = firestoreAdminClient.getUserCreds(name);
@@ -3328,7 +3337,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]").toString();
    *   UserCreds response = firestoreAdminClient.getUserCreds(name);
@@ -3356,7 +3365,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetUserCredsRequest request =
    *       GetUserCredsRequest.newBuilder()
@@ -3385,7 +3394,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetUserCredsRequest request =
    *       GetUserCredsRequest.newBuilder()
@@ -3413,7 +3422,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName parent = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   ListUserCredsResponse response = firestoreAdminClient.listUserCreds(parent);
@@ -3444,7 +3453,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   ListUserCredsResponse response = firestoreAdminClient.listUserCreds(parent);
@@ -3472,7 +3481,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListUserCredsRequest request =
    *       ListUserCredsRequest.newBuilder()
@@ -3501,7 +3510,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListUserCredsRequest request =
    *       ListUserCredsRequest.newBuilder()
@@ -3529,7 +3538,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UserCredsName name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]");
    *   UserCreds response = firestoreAdminClient.enableUserCreds(name);
@@ -3557,7 +3566,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]").toString();
    *   UserCreds response = firestoreAdminClient.enableUserCreds(name);
@@ -3584,7 +3593,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   EnableUserCredsRequest request =
    *       EnableUserCredsRequest.newBuilder()
@@ -3612,7 +3621,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   EnableUserCredsRequest request =
    *       EnableUserCredsRequest.newBuilder()
@@ -3640,7 +3649,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UserCredsName name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]");
    *   UserCreds response = firestoreAdminClient.disableUserCreds(name);
@@ -3668,7 +3677,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]").toString();
    *   UserCreds response = firestoreAdminClient.disableUserCreds(name);
@@ -3695,7 +3704,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DisableUserCredsRequest request =
    *       DisableUserCredsRequest.newBuilder()
@@ -3723,7 +3732,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DisableUserCredsRequest request =
    *       DisableUserCredsRequest.newBuilder()
@@ -3751,7 +3760,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UserCredsName name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]");
    *   UserCreds response = firestoreAdminClient.resetUserPassword(name);
@@ -3781,7 +3790,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]").toString();
    *   UserCreds response = firestoreAdminClient.resetUserPassword(name);
@@ -3808,7 +3817,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ResetUserPasswordRequest request =
    *       ResetUserPasswordRequest.newBuilder()
@@ -3836,7 +3845,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ResetUserPasswordRequest request =
    *       ResetUserPasswordRequest.newBuilder()
@@ -3864,7 +3873,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UserCredsName name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]");
    *   firestoreAdminClient.deleteUserCreds(name);
@@ -3892,7 +3901,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = UserCredsName.of("[PROJECT]", "[DATABASE]", "[USER_CREDS]").toString();
    *   firestoreAdminClient.deleteUserCreds(name);
@@ -3919,7 +3928,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteUserCredsRequest request =
    *       DeleteUserCredsRequest.newBuilder()
@@ -3947,7 +3956,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteUserCredsRequest request =
    *       DeleteUserCredsRequest.newBuilder()
@@ -3974,7 +3983,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP]");
    *   Backup response = firestoreAdminClient.getBackup(name);
@@ -4002,7 +4011,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP]").toString();
    *   Backup response = firestoreAdminClient.getBackup(name);
@@ -4029,7 +4038,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -4057,7 +4066,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -4084,7 +4093,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ListBackupsResponse response = firestoreAdminClient.listBackups(parent);
@@ -4116,7 +4125,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ListBackupsResponse response = firestoreAdminClient.listBackups(parent);
@@ -4145,7 +4154,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -4174,7 +4183,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -4203,7 +4212,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BackupName name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP]");
    *   firestoreAdminClient.deleteBackup(name);
@@ -4231,7 +4240,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name = BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUP]").toString();
    *   firestoreAdminClient.deleteBackup(name);
@@ -4258,7 +4267,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -4286,7 +4295,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -4326,7 +4335,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   RestoreDatabaseRequest request =
    *       RestoreDatabaseRequest.newBuilder()
@@ -4372,7 +4381,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   RestoreDatabaseRequest request =
    *       RestoreDatabaseRequest.newBuilder()
@@ -4418,7 +4427,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   RestoreDatabaseRequest request =
    *       RestoreDatabaseRequest.newBuilder()
@@ -4451,7 +4460,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName parent = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   BackupSchedule backupSchedule = BackupSchedule.newBuilder().build();
@@ -4486,7 +4495,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   BackupSchedule backupSchedule = BackupSchedule.newBuilder().build();
@@ -4520,7 +4529,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateBackupScheduleRequest request =
    *       CreateBackupScheduleRequest.newBuilder()
@@ -4550,7 +4559,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CreateBackupScheduleRequest request =
    *       CreateBackupScheduleRequest.newBuilder()
@@ -4580,7 +4589,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BackupScheduleName name =
    *       BackupScheduleName.of("[PROJECT]", "[DATABASE]", "[BACKUP_SCHEDULE]");
@@ -4611,7 +4620,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name =
    *       BackupScheduleName.of("[PROJECT]", "[DATABASE]", "[BACKUP_SCHEDULE]").toString();
@@ -4639,7 +4648,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetBackupScheduleRequest request =
    *       GetBackupScheduleRequest.newBuilder()
@@ -4668,7 +4677,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   GetBackupScheduleRequest request =
    *       GetBackupScheduleRequest.newBuilder()
@@ -4697,7 +4706,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DatabaseName parent = DatabaseName.of("[PROJECT]", "[DATABASE]");
    *   ListBackupSchedulesResponse response = firestoreAdminClient.listBackupSchedules(parent);
@@ -4727,7 +4736,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String parent = DatabaseName.of("[PROJECT]", "[DATABASE]").toString();
    *   ListBackupSchedulesResponse response = firestoreAdminClient.listBackupSchedules(parent);
@@ -4755,7 +4764,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListBackupSchedulesRequest request =
    *       ListBackupSchedulesRequest.newBuilder()
@@ -4783,7 +4792,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   ListBackupSchedulesRequest request =
    *       ListBackupSchedulesRequest.newBuilder()
@@ -4812,7 +4821,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BackupSchedule backupSchedule = BackupSchedule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4846,7 +4855,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateBackupScheduleRequest request =
    *       UpdateBackupScheduleRequest.newBuilder()
@@ -4875,7 +4884,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   UpdateBackupScheduleRequest request =
    *       UpdateBackupScheduleRequest.newBuilder()
@@ -4905,7 +4914,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   BackupScheduleName name =
    *       BackupScheduleName.of("[PROJECT]", "[DATABASE]", "[BACKUP_SCHEDULE]");
@@ -4936,7 +4945,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   String name =
    *       BackupScheduleName.of("[PROJECT]", "[DATABASE]", "[BACKUP_SCHEDULE]").toString();
@@ -4965,7 +4974,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteBackupScheduleRequest request =
    *       DeleteBackupScheduleRequest.newBuilder()
@@ -4994,7 +5003,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   DeleteBackupScheduleRequest request =
    *       DeleteBackupScheduleRequest.newBuilder()
@@ -5036,7 +5045,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CloneDatabaseRequest request =
    *       CloneDatabaseRequest.newBuilder()
@@ -5082,7 +5091,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CloneDatabaseRequest request =
    *       CloneDatabaseRequest.newBuilder()
@@ -5128,7 +5137,7 @@ public class FirestoreAdminClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FirestoreAdminClient firestoreAdminClient = FirestoreAdminClient.create()) {
    *   CloneDatabaseRequest request =
    *       CloneDatabaseRequest.newBuilder()

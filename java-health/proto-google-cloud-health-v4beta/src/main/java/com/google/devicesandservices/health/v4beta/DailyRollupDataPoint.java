@@ -104,6 +104,11 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
     CORE_BODY_TEMPERATURE(26),
     ACTIVE_ENERGY_BURNED(27),
     BLOOD_GLUCOSE(28),
+    MINDFULNESS_SESSION(30),
+    SPEED(31),
+    STEP_CADENCE(32),
+    STRIDE_LENGTH(33),
+    RUNNING_VERTICAL_OSCILLATION(34),
     VALUE_NOT_SET(0);
     private final int value;
 
@@ -169,6 +174,16 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
           return ACTIVE_ENERGY_BURNED;
         case 28:
           return BLOOD_GLUCOSE;
+        case 30:
+          return MINDFULNESS_SESSION;
+        case 31:
+          return SPEED;
+        case 32:
+          return STEP_CADENCE;
+        case 33:
+          return STRIDE_LENGTH;
+        case 34:
+          return RUNNING_VERTICAL_OSCILLATION;
         case 0:
           return VALUE_NOT_SET;
         default:
@@ -1702,6 +1717,318 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
     return com.google.devicesandservices.health.v4beta.BloodGlucoseRollupValue.getDefaultInstance();
   }
 
+  public static final int MINDFULNESS_SESSION_FIELD_NUMBER = 30;
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the
+   * `mindfulness-session` data type.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+   * </code>
+   *
+   * @return Whether the mindfulnessSession field is set.
+   */
+  @java.lang.Override
+  public boolean hasMindfulnessSession() {
+    return valueCase_ == 30;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the
+   * `mindfulness-session` data type.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+   * </code>
+   *
+   * @return The mindfulnessSession.
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue
+      getMindfulnessSession() {
+    if (valueCase_ == 30) {
+      return (com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue) value_;
+    }
+    return com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue
+        .getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the
+   * `mindfulness-session` data type.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValueOrBuilder
+      getMindfulnessSessionOrBuilder() {
+    if (valueCase_ == 30) {
+      return (com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue) value_;
+    }
+    return com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue
+        .getDefaultInstance();
+  }
+
+  public static final int SPEED_FIELD_NUMBER = 31;
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `speed` data
+   * type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+   *
+   * @return Whether the speed field is set.
+   */
+  @java.lang.Override
+  public boolean hasSpeed() {
+    return valueCase_ == 31;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `speed` data
+   * type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+   *
+   * @return The speed.
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.SpeedRollupValue getSpeed() {
+    if (valueCase_ == 31) {
+      return (com.google.devicesandservices.health.v4beta.SpeedRollupValue) value_;
+    }
+    return com.google.devicesandservices.health.v4beta.SpeedRollupValue.getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `speed` data
+   * type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.SpeedRollupValueOrBuilder getSpeedOrBuilder() {
+    if (valueCase_ == 31) {
+      return (com.google.devicesandservices.health.v4beta.SpeedRollupValue) value_;
+    }
+    return com.google.devicesandservices.health.v4beta.SpeedRollupValue.getDefaultInstance();
+  }
+
+  public static final int STEP_CADENCE_FIELD_NUMBER = 32;
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `step-cadence`
+   * data type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;</code>
+   *
+   * @return Whether the stepCadence field is set.
+   */
+  @java.lang.Override
+  public boolean hasStepCadence() {
+    return valueCase_ == 32;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `step-cadence`
+   * data type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;</code>
+   *
+   * @return The stepCadence.
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.StepCadenceRollupValue getStepCadence() {
+    if (valueCase_ == 32) {
+      return (com.google.devicesandservices.health.v4beta.StepCadenceRollupValue) value_;
+    }
+    return com.google.devicesandservices.health.v4beta.StepCadenceRollupValue.getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `step-cadence`
+   * data type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;</code>
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.StepCadenceRollupValueOrBuilder
+      getStepCadenceOrBuilder() {
+    if (valueCase_ == 32) {
+      return (com.google.devicesandservices.health.v4beta.StepCadenceRollupValue) value_;
+    }
+    return com.google.devicesandservices.health.v4beta.StepCadenceRollupValue.getDefaultInstance();
+  }
+
+  public static final int STRIDE_LENGTH_FIELD_NUMBER = 33;
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `stride-length`
+   * data type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+   * </code>
+   *
+   * @return Whether the strideLength field is set.
+   */
+  @java.lang.Override
+  public boolean hasStrideLength() {
+    return valueCase_ == 33;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `stride-length`
+   * data type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+   * </code>
+   *
+   * @return The strideLength.
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.StrideLengthRollupValue getStrideLength() {
+    if (valueCase_ == 33) {
+      return (com.google.devicesandservices.health.v4beta.StrideLengthRollupValue) value_;
+    }
+    return com.google.devicesandservices.health.v4beta.StrideLengthRollupValue.getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the `stride-length`
+   * data type.
+   * </pre>
+   *
+   * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.StrideLengthRollupValueOrBuilder
+      getStrideLengthOrBuilder() {
+    if (valueCase_ == 33) {
+      return (com.google.devicesandservices.health.v4beta.StrideLengthRollupValue) value_;
+    }
+    return com.google.devicesandservices.health.v4beta.StrideLengthRollupValue.getDefaultInstance();
+  }
+
+  public static final int RUNNING_VERTICAL_OSCILLATION_FIELD_NUMBER = 34;
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the
+   * `running-vertical-oscillation` data type.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+   * </code>
+   *
+   * @return Whether the runningVerticalOscillation field is set.
+   */
+  @java.lang.Override
+  public boolean hasRunningVerticalOscillation() {
+    return valueCase_ == 34;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the
+   * `running-vertical-oscillation` data type.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+   * </code>
+   *
+   * @return The runningVerticalOscillation.
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+      getRunningVerticalOscillation() {
+    if (valueCase_ == 34) {
+      return (com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue)
+          value_;
+    }
+    return com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+        .getDefaultInstance();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Returned by default when rolling up data points from the
+   * `running-vertical-oscillation` data type.
+   * </pre>
+   *
+   * <code>
+   * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValueOrBuilder
+      getRunningVerticalOscillationOrBuilder() {
+    if (valueCase_ == 34) {
+      return (com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue)
+          value_;
+    }
+    return com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+        .getDefaultInstance();
+  }
+
   public static final int CIVIL_START_TIME_FIELD_NUMBER = 1;
   private com.google.devicesandservices.health.v4beta.CivilDateTime civilStartTime_;
 
@@ -1926,6 +2253,28 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
       output.writeMessage(
           28, (com.google.devicesandservices.health.v4beta.BloodGlucoseRollupValue) value_);
     }
+    if (valueCase_ == 30) {
+      output.writeMessage(
+          30, (com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue) value_);
+    }
+    if (valueCase_ == 31) {
+      output.writeMessage(
+          31, (com.google.devicesandservices.health.v4beta.SpeedRollupValue) value_);
+    }
+    if (valueCase_ == 32) {
+      output.writeMessage(
+          32, (com.google.devicesandservices.health.v4beta.StepCadenceRollupValue) value_);
+    }
+    if (valueCase_ == 33) {
+      output.writeMessage(
+          33, (com.google.devicesandservices.health.v4beta.StrideLengthRollupValue) value_);
+    }
+    if (valueCase_ == 34) {
+      output.writeMessage(
+          34,
+          (com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue)
+              value_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -2067,6 +2416,34 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
           com.google.protobuf.CodedOutputStream.computeMessageSize(
               28, (com.google.devicesandservices.health.v4beta.BloodGlucoseRollupValue) value_);
     }
+    if (valueCase_ == 30) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              30,
+              (com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue) value_);
+    }
+    if (valueCase_ == 31) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              31, (com.google.devicesandservices.health.v4beta.SpeedRollupValue) value_);
+    }
+    if (valueCase_ == 32) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              32, (com.google.devicesandservices.health.v4beta.StepCadenceRollupValue) value_);
+    }
+    if (valueCase_ == 33) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              33, (com.google.devicesandservices.health.v4beta.StrideLengthRollupValue) value_);
+    }
+    if (valueCase_ == 34) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(
+              34,
+              (com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue)
+                  value_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -2163,6 +2540,22 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
         break;
       case 28:
         if (!getBloodGlucose().equals(other.getBloodGlucose())) return false;
+        break;
+      case 30:
+        if (!getMindfulnessSession().equals(other.getMindfulnessSession())) return false;
+        break;
+      case 31:
+        if (!getSpeed().equals(other.getSpeed())) return false;
+        break;
+      case 32:
+        if (!getStepCadence().equals(other.getStepCadence())) return false;
+        break;
+      case 33:
+        if (!getStrideLength().equals(other.getStrideLength())) return false;
+        break;
+      case 34:
+        if (!getRunningVerticalOscillation().equals(other.getRunningVerticalOscillation()))
+          return false;
         break;
       case 0:
       default:
@@ -2278,6 +2671,26 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
       case 28:
         hash = (37 * hash) + BLOOD_GLUCOSE_FIELD_NUMBER;
         hash = (53 * hash) + getBloodGlucose().hashCode();
+        break;
+      case 30:
+        hash = (37 * hash) + MINDFULNESS_SESSION_FIELD_NUMBER;
+        hash = (53 * hash) + getMindfulnessSession().hashCode();
+        break;
+      case 31:
+        hash = (37 * hash) + SPEED_FIELD_NUMBER;
+        hash = (53 * hash) + getSpeed().hashCode();
+        break;
+      case 32:
+        hash = (37 * hash) + STEP_CADENCE_FIELD_NUMBER;
+        hash = (53 * hash) + getStepCadence().hashCode();
+        break;
+      case 33:
+        hash = (37 * hash) + STRIDE_LENGTH_FIELD_NUMBER;
+        hash = (53 * hash) + getStrideLength().hashCode();
+        break;
+      case 34:
+        hash = (37 * hash) + RUNNING_VERTICAL_OSCILLATION_FIELD_NUMBER;
+        hash = (53 * hash) + getRunningVerticalOscillation().hashCode();
         break;
       case 0:
       default:
@@ -2505,6 +2918,21 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
       if (bloodGlucoseBuilder_ != null) {
         bloodGlucoseBuilder_.clear();
       }
+      if (mindfulnessSessionBuilder_ != null) {
+        mindfulnessSessionBuilder_.clear();
+      }
+      if (speedBuilder_ != null) {
+        speedBuilder_.clear();
+      }
+      if (stepCadenceBuilder_ != null) {
+        stepCadenceBuilder_.clear();
+      }
+      if (strideLengthBuilder_ != null) {
+        strideLengthBuilder_.clear();
+      }
+      if (runningVerticalOscillationBuilder_ != null) {
+        runningVerticalOscillationBuilder_.clear();
+      }
       civilStartTime_ = null;
       if (civilStartTimeBuilder_ != null) {
         civilStartTimeBuilder_.dispose();
@@ -2557,12 +2985,12 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
         com.google.devicesandservices.health.v4beta.DailyRollupDataPoint result) {
       int from_bitField0_ = bitField0_;
       int to_bitField0_ = 0;
-      if (((from_bitField0_ & 0x00800000) != 0)) {
+      if (((from_bitField0_ & 0x10000000) != 0)) {
         result.civilStartTime_ =
             civilStartTimeBuilder_ == null ? civilStartTime_ : civilStartTimeBuilder_.build();
         to_bitField0_ |= 0x00000001;
       }
-      if (((from_bitField0_ & 0x01000000) != 0)) {
+      if (((from_bitField0_ & 0x20000000) != 0)) {
         result.civilEndTime_ =
             civilEndTimeBuilder_ == null ? civilEndTime_ : civilEndTimeBuilder_.build();
         to_bitField0_ |= 0x00000002;
@@ -2642,6 +3070,21 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
       }
       if (valueCase_ == 28 && bloodGlucoseBuilder_ != null) {
         result.value_ = bloodGlucoseBuilder_.build();
+      }
+      if (valueCase_ == 30 && mindfulnessSessionBuilder_ != null) {
+        result.value_ = mindfulnessSessionBuilder_.build();
+      }
+      if (valueCase_ == 31 && speedBuilder_ != null) {
+        result.value_ = speedBuilder_.build();
+      }
+      if (valueCase_ == 32 && stepCadenceBuilder_ != null) {
+        result.value_ = stepCadenceBuilder_.build();
+      }
+      if (valueCase_ == 33 && strideLengthBuilder_ != null) {
+        result.value_ = strideLengthBuilder_.build();
+      }
+      if (valueCase_ == 34 && runningVerticalOscillationBuilder_ != null) {
+        result.value_ = runningVerticalOscillationBuilder_.build();
       }
     }
 
@@ -2782,6 +3225,31 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
             mergeBloodGlucose(other.getBloodGlucose());
             break;
           }
+        case MINDFULNESS_SESSION:
+          {
+            mergeMindfulnessSession(other.getMindfulnessSession());
+            break;
+          }
+        case SPEED:
+          {
+            mergeSpeed(other.getSpeed());
+            break;
+          }
+        case STEP_CADENCE:
+          {
+            mergeStepCadence(other.getStepCadence());
+            break;
+          }
+        case STRIDE_LENGTH:
+          {
+            mergeStrideLength(other.getStrideLength());
+            break;
+          }
+        case RUNNING_VERTICAL_OSCILLATION:
+          {
+            mergeRunningVerticalOscillation(other.getRunningVerticalOscillation());
+            break;
+          }
         case VALUE_NOT_SET:
           {
             break;
@@ -2817,14 +3285,14 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
               {
                 input.readMessage(
                     internalGetCivilStartTimeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x00800000;
+                bitField0_ |= 0x10000000;
                 break;
               } // case 10
             case 18:
               {
                 input.readMessage(
                     internalGetCivilEndTimeFieldBuilder().getBuilder(), extensionRegistry);
-                bitField0_ |= 0x01000000;
+                bitField0_ |= 0x20000000;
                 break;
               } // case 18
             case 42:
@@ -2987,6 +3455,41 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
                 valueCase_ = 28;
                 break;
               } // case 226
+            case 242:
+              {
+                input.readMessage(
+                    internalGetMindfulnessSessionFieldBuilder().getBuilder(), extensionRegistry);
+                valueCase_ = 30;
+                break;
+              } // case 242
+            case 250:
+              {
+                input.readMessage(internalGetSpeedFieldBuilder().getBuilder(), extensionRegistry);
+                valueCase_ = 31;
+                break;
+              } // case 250
+            case 258:
+              {
+                input.readMessage(
+                    internalGetStepCadenceFieldBuilder().getBuilder(), extensionRegistry);
+                valueCase_ = 32;
+                break;
+              } // case 258
+            case 266:
+              {
+                input.readMessage(
+                    internalGetStrideLengthFieldBuilder().getBuilder(), extensionRegistry);
+                valueCase_ = 33;
+                break;
+              } // case 266
+            case 274:
+              {
+                input.readMessage(
+                    internalGetRunningVerticalOscillationFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                valueCase_ = 34;
+                break;
+              } // case 274
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -8973,6 +9476,1263 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
       return bloodGlucoseBuilder_;
     }
 
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue,
+            com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue.Builder,
+            com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValueOrBuilder>
+        mindfulnessSessionBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `mindfulness-session` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+     * </code>
+     *
+     * @return Whether the mindfulnessSession field is set.
+     */
+    @java.lang.Override
+    public boolean hasMindfulnessSession() {
+      return valueCase_ == 30;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `mindfulness-session` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+     * </code>
+     *
+     * @return The mindfulnessSession.
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue
+        getMindfulnessSession() {
+      if (mindfulnessSessionBuilder_ == null) {
+        if (valueCase_ == 30) {
+          return (com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue) value_;
+        }
+        return com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue
+            .getDefaultInstance();
+      } else {
+        if (valueCase_ == 30) {
+          return mindfulnessSessionBuilder_.getMessage();
+        }
+        return com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `mindfulness-session` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+     * </code>
+     */
+    public Builder setMindfulnessSession(
+        com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue value) {
+      if (mindfulnessSessionBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        value_ = value;
+        onChanged();
+      } else {
+        mindfulnessSessionBuilder_.setMessage(value);
+      }
+      valueCase_ = 30;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `mindfulness-session` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+     * </code>
+     */
+    public Builder setMindfulnessSession(
+        com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue.Builder
+            builderForValue) {
+      if (mindfulnessSessionBuilder_ == null) {
+        value_ = builderForValue.build();
+        onChanged();
+      } else {
+        mindfulnessSessionBuilder_.setMessage(builderForValue.build());
+      }
+      valueCase_ = 30;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `mindfulness-session` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+     * </code>
+     */
+    public Builder mergeMindfulnessSession(
+        com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue value) {
+      if (mindfulnessSessionBuilder_ == null) {
+        if (valueCase_ == 30
+            && value_
+                != com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue
+                    .getDefaultInstance()) {
+          value_ =
+              com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue.newBuilder(
+                      (com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue)
+                          value_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          value_ = value;
+        }
+        onChanged();
+      } else {
+        if (valueCase_ == 30) {
+          mindfulnessSessionBuilder_.mergeFrom(value);
+        } else {
+          mindfulnessSessionBuilder_.setMessage(value);
+        }
+      }
+      valueCase_ = 30;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `mindfulness-session` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+     * </code>
+     */
+    public Builder clearMindfulnessSession() {
+      if (mindfulnessSessionBuilder_ == null) {
+        if (valueCase_ == 30) {
+          valueCase_ = 0;
+          value_ = null;
+          onChanged();
+        }
+      } else {
+        if (valueCase_ == 30) {
+          valueCase_ = 0;
+          value_ = null;
+        }
+        mindfulnessSessionBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `mindfulness-session` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+     * </code>
+     */
+    public com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue.Builder
+        getMindfulnessSessionBuilder() {
+      return internalGetMindfulnessSessionFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `mindfulness-session` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValueOrBuilder
+        getMindfulnessSessionOrBuilder() {
+      if ((valueCase_ == 30) && (mindfulnessSessionBuilder_ != null)) {
+        return mindfulnessSessionBuilder_.getMessageOrBuilder();
+      } else {
+        if (valueCase_ == 30) {
+          return (com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue) value_;
+        }
+        return com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `mindfulness-session` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue mindfulness_session = 30;
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue,
+            com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue.Builder,
+            com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValueOrBuilder>
+        internalGetMindfulnessSessionFieldBuilder() {
+      if (mindfulnessSessionBuilder_ == null) {
+        if (!(valueCase_ == 30)) {
+          value_ =
+              com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue
+                  .getDefaultInstance();
+        }
+        mindfulnessSessionBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue,
+                com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue.Builder,
+                com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValueOrBuilder>(
+                (com.google.devicesandservices.health.v4beta.MindfulnessSessionRollupValue) value_,
+                getParentForChildren(),
+                isClean());
+        value_ = null;
+      }
+      valueCase_ = 30;
+      onChanged();
+      return mindfulnessSessionBuilder_;
+    }
+
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.SpeedRollupValue,
+            com.google.devicesandservices.health.v4beta.SpeedRollupValue.Builder,
+            com.google.devicesandservices.health.v4beta.SpeedRollupValueOrBuilder>
+        speedBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `speed` data
+     * type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+     *
+     * @return Whether the speed field is set.
+     */
+    @java.lang.Override
+    public boolean hasSpeed() {
+      return valueCase_ == 31;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `speed` data
+     * type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+     *
+     * @return The speed.
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.SpeedRollupValue getSpeed() {
+      if (speedBuilder_ == null) {
+        if (valueCase_ == 31) {
+          return (com.google.devicesandservices.health.v4beta.SpeedRollupValue) value_;
+        }
+        return com.google.devicesandservices.health.v4beta.SpeedRollupValue.getDefaultInstance();
+      } else {
+        if (valueCase_ == 31) {
+          return speedBuilder_.getMessage();
+        }
+        return com.google.devicesandservices.health.v4beta.SpeedRollupValue.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `speed` data
+     * type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+     */
+    public Builder setSpeed(com.google.devicesandservices.health.v4beta.SpeedRollupValue value) {
+      if (speedBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        value_ = value;
+        onChanged();
+      } else {
+        speedBuilder_.setMessage(value);
+      }
+      valueCase_ = 31;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `speed` data
+     * type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+     */
+    public Builder setSpeed(
+        com.google.devicesandservices.health.v4beta.SpeedRollupValue.Builder builderForValue) {
+      if (speedBuilder_ == null) {
+        value_ = builderForValue.build();
+        onChanged();
+      } else {
+        speedBuilder_.setMessage(builderForValue.build());
+      }
+      valueCase_ = 31;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `speed` data
+     * type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+     */
+    public Builder mergeSpeed(com.google.devicesandservices.health.v4beta.SpeedRollupValue value) {
+      if (speedBuilder_ == null) {
+        if (valueCase_ == 31
+            && value_
+                != com.google.devicesandservices.health.v4beta.SpeedRollupValue
+                    .getDefaultInstance()) {
+          value_ =
+              com.google.devicesandservices.health.v4beta.SpeedRollupValue.newBuilder(
+                      (com.google.devicesandservices.health.v4beta.SpeedRollupValue) value_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          value_ = value;
+        }
+        onChanged();
+      } else {
+        if (valueCase_ == 31) {
+          speedBuilder_.mergeFrom(value);
+        } else {
+          speedBuilder_.setMessage(value);
+        }
+      }
+      valueCase_ = 31;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `speed` data
+     * type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+     */
+    public Builder clearSpeed() {
+      if (speedBuilder_ == null) {
+        if (valueCase_ == 31) {
+          valueCase_ = 0;
+          value_ = null;
+          onChanged();
+        }
+      } else {
+        if (valueCase_ == 31) {
+          valueCase_ = 0;
+          value_ = null;
+        }
+        speedBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `speed` data
+     * type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+     */
+    public com.google.devicesandservices.health.v4beta.SpeedRollupValue.Builder getSpeedBuilder() {
+      return internalGetSpeedFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `speed` data
+     * type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.SpeedRollupValueOrBuilder
+        getSpeedOrBuilder() {
+      if ((valueCase_ == 31) && (speedBuilder_ != null)) {
+        return speedBuilder_.getMessageOrBuilder();
+      } else {
+        if (valueCase_ == 31) {
+          return (com.google.devicesandservices.health.v4beta.SpeedRollupValue) value_;
+        }
+        return com.google.devicesandservices.health.v4beta.SpeedRollupValue.getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `speed` data
+     * type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.SpeedRollupValue speed = 31;</code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.SpeedRollupValue,
+            com.google.devicesandservices.health.v4beta.SpeedRollupValue.Builder,
+            com.google.devicesandservices.health.v4beta.SpeedRollupValueOrBuilder>
+        internalGetSpeedFieldBuilder() {
+      if (speedBuilder_ == null) {
+        if (!(valueCase_ == 31)) {
+          value_ =
+              com.google.devicesandservices.health.v4beta.SpeedRollupValue.getDefaultInstance();
+        }
+        speedBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.devicesandservices.health.v4beta.SpeedRollupValue,
+                com.google.devicesandservices.health.v4beta.SpeedRollupValue.Builder,
+                com.google.devicesandservices.health.v4beta.SpeedRollupValueOrBuilder>(
+                (com.google.devicesandservices.health.v4beta.SpeedRollupValue) value_,
+                getParentForChildren(),
+                isClean());
+        value_ = null;
+      }
+      valueCase_ = 31;
+      onChanged();
+      return speedBuilder_;
+    }
+
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.StepCadenceRollupValue,
+            com.google.devicesandservices.health.v4beta.StepCadenceRollupValue.Builder,
+            com.google.devicesandservices.health.v4beta.StepCadenceRollupValueOrBuilder>
+        stepCadenceBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `step-cadence`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;
+     * </code>
+     *
+     * @return Whether the stepCadence field is set.
+     */
+    @java.lang.Override
+    public boolean hasStepCadence() {
+      return valueCase_ == 32;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `step-cadence`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;
+     * </code>
+     *
+     * @return The stepCadence.
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.StepCadenceRollupValue getStepCadence() {
+      if (stepCadenceBuilder_ == null) {
+        if (valueCase_ == 32) {
+          return (com.google.devicesandservices.health.v4beta.StepCadenceRollupValue) value_;
+        }
+        return com.google.devicesandservices.health.v4beta.StepCadenceRollupValue
+            .getDefaultInstance();
+      } else {
+        if (valueCase_ == 32) {
+          return stepCadenceBuilder_.getMessage();
+        }
+        return com.google.devicesandservices.health.v4beta.StepCadenceRollupValue
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `step-cadence`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;
+     * </code>
+     */
+    public Builder setStepCadence(
+        com.google.devicesandservices.health.v4beta.StepCadenceRollupValue value) {
+      if (stepCadenceBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        value_ = value;
+        onChanged();
+      } else {
+        stepCadenceBuilder_.setMessage(value);
+      }
+      valueCase_ = 32;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `step-cadence`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;
+     * </code>
+     */
+    public Builder setStepCadence(
+        com.google.devicesandservices.health.v4beta.StepCadenceRollupValue.Builder
+            builderForValue) {
+      if (stepCadenceBuilder_ == null) {
+        value_ = builderForValue.build();
+        onChanged();
+      } else {
+        stepCadenceBuilder_.setMessage(builderForValue.build());
+      }
+      valueCase_ = 32;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `step-cadence`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;
+     * </code>
+     */
+    public Builder mergeStepCadence(
+        com.google.devicesandservices.health.v4beta.StepCadenceRollupValue value) {
+      if (stepCadenceBuilder_ == null) {
+        if (valueCase_ == 32
+            && value_
+                != com.google.devicesandservices.health.v4beta.StepCadenceRollupValue
+                    .getDefaultInstance()) {
+          value_ =
+              com.google.devicesandservices.health.v4beta.StepCadenceRollupValue.newBuilder(
+                      (com.google.devicesandservices.health.v4beta.StepCadenceRollupValue) value_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          value_ = value;
+        }
+        onChanged();
+      } else {
+        if (valueCase_ == 32) {
+          stepCadenceBuilder_.mergeFrom(value);
+        } else {
+          stepCadenceBuilder_.setMessage(value);
+        }
+      }
+      valueCase_ = 32;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `step-cadence`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;
+     * </code>
+     */
+    public Builder clearStepCadence() {
+      if (stepCadenceBuilder_ == null) {
+        if (valueCase_ == 32) {
+          valueCase_ = 0;
+          value_ = null;
+          onChanged();
+        }
+      } else {
+        if (valueCase_ == 32) {
+          valueCase_ = 0;
+          value_ = null;
+        }
+        stepCadenceBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `step-cadence`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;
+     * </code>
+     */
+    public com.google.devicesandservices.health.v4beta.StepCadenceRollupValue.Builder
+        getStepCadenceBuilder() {
+      return internalGetStepCadenceFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `step-cadence`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.StepCadenceRollupValueOrBuilder
+        getStepCadenceOrBuilder() {
+      if ((valueCase_ == 32) && (stepCadenceBuilder_ != null)) {
+        return stepCadenceBuilder_.getMessageOrBuilder();
+      } else {
+        if (valueCase_ == 32) {
+          return (com.google.devicesandservices.health.v4beta.StepCadenceRollupValue) value_;
+        }
+        return com.google.devicesandservices.health.v4beta.StepCadenceRollupValue
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `step-cadence`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StepCadenceRollupValue step_cadence = 32;
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.StepCadenceRollupValue,
+            com.google.devicesandservices.health.v4beta.StepCadenceRollupValue.Builder,
+            com.google.devicesandservices.health.v4beta.StepCadenceRollupValueOrBuilder>
+        internalGetStepCadenceFieldBuilder() {
+      if (stepCadenceBuilder_ == null) {
+        if (!(valueCase_ == 32)) {
+          value_ =
+              com.google.devicesandservices.health.v4beta.StepCadenceRollupValue
+                  .getDefaultInstance();
+        }
+        stepCadenceBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.devicesandservices.health.v4beta.StepCadenceRollupValue,
+                com.google.devicesandservices.health.v4beta.StepCadenceRollupValue.Builder,
+                com.google.devicesandservices.health.v4beta.StepCadenceRollupValueOrBuilder>(
+                (com.google.devicesandservices.health.v4beta.StepCadenceRollupValue) value_,
+                getParentForChildren(),
+                isClean());
+        value_ = null;
+      }
+      valueCase_ = 32;
+      onChanged();
+      return stepCadenceBuilder_;
+    }
+
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.StrideLengthRollupValue,
+            com.google.devicesandservices.health.v4beta.StrideLengthRollupValue.Builder,
+            com.google.devicesandservices.health.v4beta.StrideLengthRollupValueOrBuilder>
+        strideLengthBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `stride-length`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+     * </code>
+     *
+     * @return Whether the strideLength field is set.
+     */
+    @java.lang.Override
+    public boolean hasStrideLength() {
+      return valueCase_ == 33;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `stride-length`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+     * </code>
+     *
+     * @return The strideLength.
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.StrideLengthRollupValue getStrideLength() {
+      if (strideLengthBuilder_ == null) {
+        if (valueCase_ == 33) {
+          return (com.google.devicesandservices.health.v4beta.StrideLengthRollupValue) value_;
+        }
+        return com.google.devicesandservices.health.v4beta.StrideLengthRollupValue
+            .getDefaultInstance();
+      } else {
+        if (valueCase_ == 33) {
+          return strideLengthBuilder_.getMessage();
+        }
+        return com.google.devicesandservices.health.v4beta.StrideLengthRollupValue
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `stride-length`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+     * </code>
+     */
+    public Builder setStrideLength(
+        com.google.devicesandservices.health.v4beta.StrideLengthRollupValue value) {
+      if (strideLengthBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        value_ = value;
+        onChanged();
+      } else {
+        strideLengthBuilder_.setMessage(value);
+      }
+      valueCase_ = 33;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `stride-length`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+     * </code>
+     */
+    public Builder setStrideLength(
+        com.google.devicesandservices.health.v4beta.StrideLengthRollupValue.Builder
+            builderForValue) {
+      if (strideLengthBuilder_ == null) {
+        value_ = builderForValue.build();
+        onChanged();
+      } else {
+        strideLengthBuilder_.setMessage(builderForValue.build());
+      }
+      valueCase_ = 33;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `stride-length`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+     * </code>
+     */
+    public Builder mergeStrideLength(
+        com.google.devicesandservices.health.v4beta.StrideLengthRollupValue value) {
+      if (strideLengthBuilder_ == null) {
+        if (valueCase_ == 33
+            && value_
+                != com.google.devicesandservices.health.v4beta.StrideLengthRollupValue
+                    .getDefaultInstance()) {
+          value_ =
+              com.google.devicesandservices.health.v4beta.StrideLengthRollupValue.newBuilder(
+                      (com.google.devicesandservices.health.v4beta.StrideLengthRollupValue) value_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          value_ = value;
+        }
+        onChanged();
+      } else {
+        if (valueCase_ == 33) {
+          strideLengthBuilder_.mergeFrom(value);
+        } else {
+          strideLengthBuilder_.setMessage(value);
+        }
+      }
+      valueCase_ = 33;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `stride-length`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+     * </code>
+     */
+    public Builder clearStrideLength() {
+      if (strideLengthBuilder_ == null) {
+        if (valueCase_ == 33) {
+          valueCase_ = 0;
+          value_ = null;
+          onChanged();
+        }
+      } else {
+        if (valueCase_ == 33) {
+          valueCase_ = 0;
+          value_ = null;
+        }
+        strideLengthBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `stride-length`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+     * </code>
+     */
+    public com.google.devicesandservices.health.v4beta.StrideLengthRollupValue.Builder
+        getStrideLengthBuilder() {
+      return internalGetStrideLengthFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `stride-length`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.StrideLengthRollupValueOrBuilder
+        getStrideLengthOrBuilder() {
+      if ((valueCase_ == 33) && (strideLengthBuilder_ != null)) {
+        return strideLengthBuilder_.getMessageOrBuilder();
+      } else {
+        if (valueCase_ == 33) {
+          return (com.google.devicesandservices.health.v4beta.StrideLengthRollupValue) value_;
+        }
+        return com.google.devicesandservices.health.v4beta.StrideLengthRollupValue
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the `stride-length`
+     * data type.
+     * </pre>
+     *
+     * <code>.google.devicesandservices.health.v4beta.StrideLengthRollupValue stride_length = 33;
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.StrideLengthRollupValue,
+            com.google.devicesandservices.health.v4beta.StrideLengthRollupValue.Builder,
+            com.google.devicesandservices.health.v4beta.StrideLengthRollupValueOrBuilder>
+        internalGetStrideLengthFieldBuilder() {
+      if (strideLengthBuilder_ == null) {
+        if (!(valueCase_ == 33)) {
+          value_ =
+              com.google.devicesandservices.health.v4beta.StrideLengthRollupValue
+                  .getDefaultInstance();
+        }
+        strideLengthBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.devicesandservices.health.v4beta.StrideLengthRollupValue,
+                com.google.devicesandservices.health.v4beta.StrideLengthRollupValue.Builder,
+                com.google.devicesandservices.health.v4beta.StrideLengthRollupValueOrBuilder>(
+                (com.google.devicesandservices.health.v4beta.StrideLengthRollupValue) value_,
+                getParentForChildren(),
+                isClean());
+        value_ = null;
+      }
+      valueCase_ = 33;
+      onChanged();
+      return strideLengthBuilder_;
+    }
+
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue,
+            com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+                .Builder,
+            com.google.devicesandservices.health.v4beta
+                .RunningVerticalOscillationRollupValueOrBuilder>
+        runningVerticalOscillationBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `running-vertical-oscillation` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+     * </code>
+     *
+     * @return Whether the runningVerticalOscillation field is set.
+     */
+    @java.lang.Override
+    public boolean hasRunningVerticalOscillation() {
+      return valueCase_ == 34;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `running-vertical-oscillation` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+     * </code>
+     *
+     * @return The runningVerticalOscillation.
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+        getRunningVerticalOscillation() {
+      if (runningVerticalOscillationBuilder_ == null) {
+        if (valueCase_ == 34) {
+          return (com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue)
+              value_;
+        }
+        return com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+            .getDefaultInstance();
+      } else {
+        if (valueCase_ == 34) {
+          return runningVerticalOscillationBuilder_.getMessage();
+        }
+        return com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `running-vertical-oscillation` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+     * </code>
+     */
+    public Builder setRunningVerticalOscillation(
+        com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue value) {
+      if (runningVerticalOscillationBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        value_ = value;
+        onChanged();
+      } else {
+        runningVerticalOscillationBuilder_.setMessage(value);
+      }
+      valueCase_ = 34;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `running-vertical-oscillation` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+     * </code>
+     */
+    public Builder setRunningVerticalOscillation(
+        com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue.Builder
+            builderForValue) {
+      if (runningVerticalOscillationBuilder_ == null) {
+        value_ = builderForValue.build();
+        onChanged();
+      } else {
+        runningVerticalOscillationBuilder_.setMessage(builderForValue.build());
+      }
+      valueCase_ = 34;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `running-vertical-oscillation` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+     * </code>
+     */
+    public Builder mergeRunningVerticalOscillation(
+        com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue value) {
+      if (runningVerticalOscillationBuilder_ == null) {
+        if (valueCase_ == 34
+            && value_
+                != com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+                    .getDefaultInstance()) {
+          value_ =
+              com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+                  .newBuilder(
+                      (com.google.devicesandservices.health.v4beta
+                              .RunningVerticalOscillationRollupValue)
+                          value_)
+                  .mergeFrom(value)
+                  .buildPartial();
+        } else {
+          value_ = value;
+        }
+        onChanged();
+      } else {
+        if (valueCase_ == 34) {
+          runningVerticalOscillationBuilder_.mergeFrom(value);
+        } else {
+          runningVerticalOscillationBuilder_.setMessage(value);
+        }
+      }
+      valueCase_ = 34;
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `running-vertical-oscillation` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+     * </code>
+     */
+    public Builder clearRunningVerticalOscillation() {
+      if (runningVerticalOscillationBuilder_ == null) {
+        if (valueCase_ == 34) {
+          valueCase_ = 0;
+          value_ = null;
+          onChanged();
+        }
+      } else {
+        if (valueCase_ == 34) {
+          valueCase_ = 0;
+          value_ = null;
+        }
+        runningVerticalOscillationBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `running-vertical-oscillation` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+     * </code>
+     */
+    public com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue.Builder
+        getRunningVerticalOscillationBuilder() {
+      return internalGetRunningVerticalOscillationFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `running-vertical-oscillation` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+     * </code>
+     */
+    @java.lang.Override
+    public com.google.devicesandservices.health.v4beta
+            .RunningVerticalOscillationRollupValueOrBuilder
+        getRunningVerticalOscillationOrBuilder() {
+      if ((valueCase_ == 34) && (runningVerticalOscillationBuilder_ != null)) {
+        return runningVerticalOscillationBuilder_.getMessageOrBuilder();
+      } else {
+        if (valueCase_ == 34) {
+          return (com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue)
+              value_;
+        }
+        return com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+            .getDefaultInstance();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Returned by default when rolling up data points from the
+     * `running-vertical-oscillation` data type.
+     * </pre>
+     *
+     * <code>
+     * .google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue running_vertical_oscillation = 34;
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue,
+            com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+                .Builder,
+            com.google.devicesandservices.health.v4beta
+                .RunningVerticalOscillationRollupValueOrBuilder>
+        internalGetRunningVerticalOscillationFieldBuilder() {
+      if (runningVerticalOscillationBuilder_ == null) {
+        if (!(valueCase_ == 34)) {
+          value_ =
+              com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+                  .getDefaultInstance();
+        }
+        runningVerticalOscillationBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue,
+                com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue
+                    .Builder,
+                com.google.devicesandservices.health.v4beta
+                    .RunningVerticalOscillationRollupValueOrBuilder>(
+                (com.google.devicesandservices.health.v4beta.RunningVerticalOscillationRollupValue)
+                    value_,
+                getParentForChildren(),
+                isClean());
+        value_ = null;
+      }
+      valueCase_ = 34;
+      onChanged();
+      return runningVerticalOscillationBuilder_;
+    }
+
     private com.google.devicesandservices.health.v4beta.CivilDateTime civilStartTime_;
     private com.google.protobuf.SingleFieldBuilder<
             com.google.devicesandservices.health.v4beta.CivilDateTime,
@@ -8992,7 +10752,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
      * @return Whether the civilStartTime field is set.
      */
     public boolean hasCivilStartTime() {
-      return ((bitField0_ & 0x00800000) != 0);
+      return ((bitField0_ & 0x10000000) != 0);
     }
 
     /**
@@ -9035,7 +10795,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
       } else {
         civilStartTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x00800000;
+      bitField0_ |= 0x10000000;
       onChanged();
       return this;
     }
@@ -9056,7 +10816,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
       } else {
         civilStartTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x00800000;
+      bitField0_ |= 0x10000000;
       onChanged();
       return this;
     }
@@ -9073,7 +10833,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
     public Builder mergeCivilStartTime(
         com.google.devicesandservices.health.v4beta.CivilDateTime value) {
       if (civilStartTimeBuilder_ == null) {
-        if (((bitField0_ & 0x00800000) != 0)
+        if (((bitField0_ & 0x10000000) != 0)
             && civilStartTime_ != null
             && civilStartTime_
                 != com.google.devicesandservices.health.v4beta.CivilDateTime.getDefaultInstance()) {
@@ -9085,7 +10845,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
         civilStartTimeBuilder_.mergeFrom(value);
       }
       if (civilStartTime_ != null) {
-        bitField0_ |= 0x00800000;
+        bitField0_ |= 0x10000000;
         onChanged();
       }
       return this;
@@ -9101,7 +10861,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
      * <code>.google.devicesandservices.health.v4beta.CivilDateTime civil_start_time = 1;</code>
      */
     public Builder clearCivilStartTime() {
-      bitField0_ = (bitField0_ & ~0x00800000);
+      bitField0_ = (bitField0_ & ~0x10000000);
       civilStartTime_ = null;
       if (civilStartTimeBuilder_ != null) {
         civilStartTimeBuilder_.dispose();
@@ -9122,7 +10882,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
      */
     public com.google.devicesandservices.health.v4beta.CivilDateTime.Builder
         getCivilStartTimeBuilder() {
-      bitField0_ |= 0x00800000;
+      bitField0_ |= 0x10000000;
       onChanged();
       return internalGetCivilStartTimeFieldBuilder().getBuilder();
     }
@@ -9192,7 +10952,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
      * @return Whether the civilEndTime field is set.
      */
     public boolean hasCivilEndTime() {
-      return ((bitField0_ & 0x01000000) != 0);
+      return ((bitField0_ & 0x20000000) != 0);
     }
 
     /**
@@ -9235,7 +10995,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
       } else {
         civilEndTimeBuilder_.setMessage(value);
       }
-      bitField0_ |= 0x01000000;
+      bitField0_ |= 0x20000000;
       onChanged();
       return this;
     }
@@ -9256,7 +11016,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
       } else {
         civilEndTimeBuilder_.setMessage(builderForValue.build());
       }
-      bitField0_ |= 0x01000000;
+      bitField0_ |= 0x20000000;
       onChanged();
       return this;
     }
@@ -9273,7 +11033,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
     public Builder mergeCivilEndTime(
         com.google.devicesandservices.health.v4beta.CivilDateTime value) {
       if (civilEndTimeBuilder_ == null) {
-        if (((bitField0_ & 0x01000000) != 0)
+        if (((bitField0_ & 0x20000000) != 0)
             && civilEndTime_ != null
             && civilEndTime_
                 != com.google.devicesandservices.health.v4beta.CivilDateTime.getDefaultInstance()) {
@@ -9285,7 +11045,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
         civilEndTimeBuilder_.mergeFrom(value);
       }
       if (civilEndTime_ != null) {
-        bitField0_ |= 0x01000000;
+        bitField0_ |= 0x20000000;
         onChanged();
       }
       return this;
@@ -9301,7 +11061,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
      * <code>.google.devicesandservices.health.v4beta.CivilDateTime civil_end_time = 2;</code>
      */
     public Builder clearCivilEndTime() {
-      bitField0_ = (bitField0_ & ~0x01000000);
+      bitField0_ = (bitField0_ & ~0x20000000);
       civilEndTime_ = null;
       if (civilEndTimeBuilder_ != null) {
         civilEndTimeBuilder_.dispose();
@@ -9322,7 +11082,7 @@ public final class DailyRollupDataPoint extends com.google.protobuf.GeneratedMes
      */
     public com.google.devicesandservices.health.v4beta.CivilDateTime.Builder
         getCivilEndTimeBuilder() {
-      bitField0_ |= 0x01000000;
+      bitField0_ |= 0x20000000;
       onChanged();
       return internalGetCivilEndTimeFieldBuilder().getBuilder();
     }

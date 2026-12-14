@@ -131,7 +131,6 @@ public interface ListPrivateAuctionDealsRequestOrBuilder
    * **Filterable fields:**
    *
    * * `archived`
-   * * `auctionPriorityEnabled`
    * * `blockOverrideEnabled`
    * * `buyerAccountId`
    * * `buyerPermissionType`
@@ -139,9 +138,10 @@ public interface ListPrivateAuctionDealsRequestOrBuilder
    * * `externalDealId`
    * * `floorPrice`
    * * `name`
-   * * `privateAuctionDealId`
+   * * `privateAuction`
    * * `privateAuctionDisplayName`
    * * `privateAuctionId`
+   * * `programmaticBuyer`
    * * `publisherFloorExempt`
    * * `status`
    * * `updateTime`
@@ -172,7 +172,6 @@ public interface ListPrivateAuctionDealsRequestOrBuilder
    * **Filterable fields:**
    *
    * * `archived`
-   * * `auctionPriorityEnabled`
    * * `blockOverrideEnabled`
    * * `buyerAccountId`
    * * `buyerPermissionType`
@@ -180,9 +179,10 @@ public interface ListPrivateAuctionDealsRequestOrBuilder
    * * `externalDealId`
    * * `floorPrice`
    * * `name`
-   * * `privateAuctionDealId`
+   * * `privateAuction`
    * * `privateAuctionDisplayName`
    * * `privateAuctionId`
+   * * `programmaticBuyer`
    * * `publisherFloorExempt`
    * * `status`
    * * `updateTime`

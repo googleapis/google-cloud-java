@@ -37,7 +37,7 @@ public interface DatastoreBatchWriter extends DatastoreWriter {
 
   /**
    * Datastore add operation. This method will also allocate id for any entity with an incomplete
-   * key. As opposed to {@link #add(FullEntity)} and {@link #add(FullEntity...)}, this method will
+   * key. As opposed to {@link #add(FullEntity)} and {@link #add(FullEntity[])}, this method will
    * defer any necessary id allocation to submit time.
    *
    * @throws IllegalArgumentException if any of the given entities is missing a key
@@ -48,7 +48,7 @@ public interface DatastoreBatchWriter extends DatastoreWriter {
 
   /**
    * {@inheritDoc} If {@code entity} has a complete key and was already marked for deletion in this
-   * writer, the operation will be changed to {@link #put}.
+   * writer, the operation will be changed to {@link DatastoreBatchWriter#put}.
    *
    * @throws DatastoreException if a given entity with the same complete key was already added to
    *     this writer, if writer is not active or if id allocation for an entity with an incomplete
@@ -59,7 +59,7 @@ public interface DatastoreBatchWriter extends DatastoreWriter {
 
   /**
    * {@inheritDoc} For entities with complete keys that were marked for deletion in this writer the
-   * operation will be changed to {@link #put}.
+   * operation will be changed to {@link DatastoreBatchWriter#put}.
    *
    * @throws DatastoreException if a given entity with the same complete key was already added to
    *     this writer, if writer is not active or if id allocation for an entity with an incomplete
@@ -88,7 +88,7 @@ public interface DatastoreBatchWriter extends DatastoreWriter {
 
   /**
    * Datastore put operation. This method will also allocate id for any entity with an incomplete
-   * key. As opposed to {@link #put(FullEntity)} and {@link #put(FullEntity...)}, this method will
+   * key. As opposed to {@link #put(FullEntity)} and {@link #put(FullEntity[])}, this method will
    * defer any necessary id allocation to submit time.
    *
    * @throws IllegalArgumentException if any of the given entities is missing a key

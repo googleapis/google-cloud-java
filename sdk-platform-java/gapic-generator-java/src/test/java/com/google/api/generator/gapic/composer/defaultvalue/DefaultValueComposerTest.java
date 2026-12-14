@@ -441,7 +441,8 @@ class DefaultValueComposerTest {
     expr.accept(writerVisitor);
     // Matches with the default pattern in the HttpBindings and uses the variables in the pattern
     assertEquals(
-        "Blurb.newBuilder().setName(BlurbName.ofRoomBlurbName(\"[ROOM]\", \"[BLURB]\").toString()).build()",
+        "Blurb.newBuilder().setName(BlurbName.ofRoomBlurbName(\"[ROOM]\","
+            + " \"[BLURB]\").toString()).build()",
         writerVisitor.write());
   }
 
@@ -476,7 +477,8 @@ class DefaultValueComposerTest {
     // Because the default pattern does not match, it will attempt to match with patterns in the
     // additional bindings and use variables for any pattern that matches
     assertEquals(
-        "Blurb.newBuilder().setName(BlurbName.ofUserBlurbName(\"[USER]\", \"[BLURB]\").toString()).build()",
+        "Blurb.newBuilder().setName(BlurbName.ofUserBlurbName(\"[USER]\","
+            + " \"[BLURB]\").toString()).build()",
         writerVisitor.write());
   }
 
@@ -511,7 +513,8 @@ class DefaultValueComposerTest {
     // If no pattern matches (default and additional bindings), it will simply pick the first
     // resource pattern in the resource definition.
     assertEquals(
-        "Blurb.newBuilder().setName(BlurbName.ofUserLegacyUserBlurbName(\"[USER]\", \"[LEGACY_USER]\", \"[BLURB]\").toString()).build()",
+        "Blurb.newBuilder().setName(BlurbName.ofUserLegacyUserBlurbName(\"[USER]\","
+            + " \"[LEGACY_USER]\", \"[BLURB]\").toString()).build()",
         writerVisitor.write());
   }
 
@@ -530,7 +533,8 @@ class DefaultValueComposerTest {
     // If no pattern matches (default and additional bindings), it will simply pick the first
     // resource pattern in the resource definition.
     assertEquals(
-        "Blurb.newBuilder().setName(BlurbName.ofUserLegacyUserBlurbName(\"[USER]\", \"[LEGACY_USER]\", \"[BLURB]\").toString()).build()",
+        "Blurb.newBuilder().setName(BlurbName.ofUserLegacyUserBlurbName(\"[USER]\","
+            + " \"[LEGACY_USER]\", \"[BLURB]\").toString()).build()",
         writerVisitor.write());
   }
 

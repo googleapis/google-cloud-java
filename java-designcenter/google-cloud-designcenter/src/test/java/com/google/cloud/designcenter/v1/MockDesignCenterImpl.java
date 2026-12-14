@@ -1116,6 +1116,29 @@ public class MockDesignCenterImpl extends DesignCenterImplBase {
   }
 
   @Override
+  public void fetchSharedTemplateRevisionAssessmentReport(
+      FetchSharedTemplateRevisionAssessmentReportRequest request,
+      StreamObserver<FetchSharedTemplateRevisionAssessmentReportResponse> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof FetchSharedTemplateRevisionAssessmentReportResponse) {
+      requests.add(request);
+      responseObserver.onNext(((FetchSharedTemplateRevisionAssessmentReportResponse) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method"
+                      + " FetchSharedTemplateRevisionAssessmentReport, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  FetchSharedTemplateRevisionAssessmentReportResponse.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
   public void createCatalogTemplateRevision(
       CreateCatalogTemplateRevisionRequest request, StreamObserver<Operation> responseObserver) {
     Object response = responses.poll();
@@ -1179,6 +1202,29 @@ public class MockDesignCenterImpl extends DesignCenterImplBase {
                       + " %s or %s",
                   response == null ? "null" : response.getClass().getName(),
                   ListCatalogTemplateRevisionsResponse.class.getName(),
+                  Exception.class.getName())));
+    }
+  }
+
+  @Override
+  public void fetchCatalogTemplateRevisionAssessmentReport(
+      FetchCatalogTemplateRevisionAssessmentReportRequest request,
+      StreamObserver<FetchCatalogTemplateRevisionAssessmentReportResponse> responseObserver) {
+    Object response = responses.poll();
+    if (response instanceof FetchCatalogTemplateRevisionAssessmentReportResponse) {
+      requests.add(request);
+      responseObserver.onNext(((FetchCatalogTemplateRevisionAssessmentReportResponse) response));
+      responseObserver.onCompleted();
+    } else if (response instanceof Exception) {
+      responseObserver.onError(((Exception) response));
+    } else {
+      responseObserver.onError(
+          new IllegalArgumentException(
+              String.format(
+                  "Unrecognized response type %s for method"
+                      + " FetchCatalogTemplateRevisionAssessmentReport, expected %s or %s",
+                  response == null ? "null" : response.getClass().getName(),
+                  FetchCatalogTemplateRevisionAssessmentReportResponse.class.getName(),
                   Exception.class.getName())));
     }
   }

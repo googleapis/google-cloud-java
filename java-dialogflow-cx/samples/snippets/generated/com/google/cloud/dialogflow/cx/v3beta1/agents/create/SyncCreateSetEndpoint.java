@@ -19,7 +19,6 @@ package com.google.cloud.dialogflow.cx.v3beta1.samples;
 // [START dialogflow_v3beta1_generated_Agents_Create_SetEndpoint_sync]
 import com.google.cloud.dialogflow.cx.v3beta1.AgentsClient;
 import com.google.cloud.dialogflow.cx.v3beta1.AgentsSettings;
-import com.google.cloud.dialogflow.cx.v3beta1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,9 +31,12 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     AgentsSettings agentsSettings = AgentsSettings.newBuilder().setEndpoint(myEndpoint).build();
     AgentsClient agentsClient = AgentsClient.create(agentsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    agentsClient.close();
   }
 }
 // [END dialogflow_v3beta1_generated_Agents_Create_SetEndpoint_sync]
