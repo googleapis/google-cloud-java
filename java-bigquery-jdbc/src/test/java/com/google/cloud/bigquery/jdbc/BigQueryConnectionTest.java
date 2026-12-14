@@ -78,6 +78,7 @@ import com.google.cloud.bigquery.storage.v1.BigQueryWriteSettings;
 import com.google.cloud.logging.Logging;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.Tracer;
@@ -87,6 +88,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.PreparedStatement;
@@ -715,10 +718,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
                       eq(enableTrace),
                       eq(enableLog),
                       hasCustom ? eq(mockCustomOtel) : isNull(),
-                      any(),
-                      any(),
-                      any(),
-                      any()))
+                      any(TelemetryTransportConfig.class)))
           .thenAnswer(
               invocation -> {
                 if (hasCustom) return mockCustomOtel;
@@ -2168,5 +2168,97 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     assertEquals(
         "*****",
         maskedProperties.get(BigQueryJdbcUrlUtility.BYOID_CREDENTIAL_SOURCE_PROPERTY_NAME));
+  }
+
+  @Test
+  public void testCreateTelemetryTransportConfig_propagatesConnectionTransportSettings()
+      throws Exception {
+    String url =
+        getUriOAuthToken()
+            .append("ProjectId", "test-project")
+            .append("EndpointOverrides", "OAUTH2=https://oauth.custom.test/token")
+            .append("ProxyHost", "127.0.0.1")
+            .append("ProxyPort", "8080")
+            .append("ProxyUid", "puser")
+            .append("ProxyPwd", "ppass")
+            .toString();
+
+    try (BigQueryConnection conn = new BigQueryConnection(url)) {
+      TelemetryTransportConfig config = conn.createTelemetryTransportConfig();
+      assertEquals("test-project", config.projectId);
+      assertNotNull(config.fallbackCredentials);
+      assertEquals("https://oauth.custom.test/token", config.overrideProperties.get("OAUTH2"));
+      assertEquals(
+          BigQueryJdbcOAuthUtility.AuthType.PRE_GENERATED_TOKEN.name(),
+          config.authProperties.get(BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME));
+      assertEquals("127.0.0.1", config.proxyProperties.get("ProxyHost"));
+      assertEquals("8080", config.proxyProperties.get("ProxyPort"));
+      assertEquals("puser", config.proxyProperties.get("ProxyUid"));
+      assertEquals("ppass", config.proxyProperties.get("ProxyPwd"));
+      assertNotNull(config.httpTransportFactory);
+    }
+  }
+
+  @Test
+  public void testConnect_unsupportedAuthTypeWithTraceExporterThrowsCheckedSqlException()
+      throws Exception {
+    DataSource ds = DataSource.fromUrl(getUriOAuthToken().append("ProjectId", "p").toString());
+    ds.setEnableGcpTraceExporter(true);
+
+    BigQueryJdbcException ex =
+        assertThrows(BigQueryJdbcException.class, () -> new BigQueryConnection(BASE_URL, ds));
+    assertTrue(ex.getMessage().contains("Application Default Credentials"));
+  }
+
+  @Test
+  public void testConnect_externalOtelSkipsBuiltInTraceAuthValidation() throws Exception {
+    DataSource customDs =
+        DataSource.fromUrl(getUriOAuthToken().append("ProjectId", "p").toString());
+    customDs.setEnableGcpTraceExporter(true);
+    customDs.setCustomOpenTelemetry(otelTesting.getOpenTelemetry());
+
+    try (BigQueryConnection conn = new BigQueryConnection(BASE_URL, customDs)) {
+      assertSame(
+          otelTesting.getOpenTelemetry(),
+          BigQueryJdbcOpenTelemetry.getConnectionConfig(conn.getConnectionId()).openTelemetry);
+    }
+
+    DataSource globalDs =
+        DataSource.fromUrl(getUriOAuthToken().append("ProjectId", "p").toString());
+    globalDs.setEnableGcpTraceExporter(true);
+    globalDs.setUseGlobalOpenTelemetry(true);
+
+    try (BigQueryConnection conn = new BigQueryConnection(BASE_URL, globalDs)) {
+      assertSame(
+          GlobalOpenTelemetry.get(),
+          BigQueryJdbcOpenTelemetry.getConnectionConfig(conn.getConnectionId()).openTelemetry);
+    }
+  }
+
+  @Test
+  public void testConnect_externalAccountAuthAllowsBuiltInTraceExporter() throws Exception {
+    Path tokenFile = Files.createTempFile("jdbc-wif-token", ".txt");
+    try {
+      Files.write(tokenFile, "dummy-subject-token".getBytes(StandardCharsets.UTF_8));
+      String wifJson =
+          "{\"type\":\"external_account\","
+              + "\"audience\":\"//iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/p/providers/pr\","
+              + "\"subject_token_type\":\"urn:ietf:params:oauth:token-type:jwt\","
+              + "\"token_url\":\"https://sts.googleapis.com/v1/token\","
+              + "\"credential_source\":{\"file\":\""
+              + tokenFile.toAbsolutePath().toString().replace("\\", "\\\\")
+              + "\"}}";
+      DataSource ds = DataSource.fromUrl(getUriOAuthExternal().append("ProjectId", "p").toString());
+      ds.setOAuthPvtKey(wifJson);
+      ds.setEnableGcpTraceExporter(true);
+
+      BigQueryJdbcOpenTelemetry.shutdownAllSdks();
+      try (BigQueryConnection conn = new BigQueryConnection(BASE_URL, ds)) {
+        assertEquals(1, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+      }
+      assertEquals(0, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+    } finally {
+      Files.deleteIfExists(tokenFile);
+    }
   }
 }

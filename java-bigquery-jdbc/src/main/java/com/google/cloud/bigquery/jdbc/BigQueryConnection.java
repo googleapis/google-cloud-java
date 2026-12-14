@@ -1584,17 +1584,34 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     this.openStatements.remove(statement);
   }
 
-  private OpenTelemetry getOpenTelemetryInstance() {
-    BigQueryJdbcOpenTelemetry.ensureGlobalHandlerAttached();
-
+  @VisibleForTesting
+  TelemetryTransportConfig createTelemetryTransportConfig() {
     String effectiveProjectId =
         (this.gcpTelemetryProjectId != null) ? this.gcpTelemetryProjectId : this.catalog;
+    return TelemetryTransportConfig.builder()
+        .setProjectId(effectiveProjectId)
+        .setTelemetryCredentials(this.gcpTelemetryCredentials)
+        .setFallbackCredentials(this.credentials)
+        .setAuthProperties(this.authProperties)
+        .setOverrideProperties(this.overrideProperties)
+        .setProxyProperties(this.proxyProperties)
+        .setHttpTransportFactory(this.httpTransportOptions.getHttpTransportFactory())
+        .build();
+  }
 
-    validateTraceConfiguration(
-        this.enableGcpTraceExporter,
-        this.gcpTelemetryCredentials != null
-            ? this.gcpTelemetryCredentials
-            : resolveEffectiveCredentials());
+  private OpenTelemetry getOpenTelemetryInstance() throws SQLException {
+    BigQueryJdbcOpenTelemetry.ensureGlobalHandlerAttached();
+
+    boolean hasExternalOtel = this.customOpenTelemetry != null || this.useGlobalOpenTelemetry;
+    if (!hasExternalOtel) {
+      validateTraceConfiguration(
+          this.enableGcpTraceExporter,
+          this.gcpTelemetryCredentials != null
+              ? this.gcpTelemetryCredentials
+              : resolveEffectiveCredentials());
+    }
+
+    TelemetryTransportConfig transportConfig = createTelemetryTransportConfig();
 
     OpenTelemetry openTelemetry =
         BigQueryJdbcOpenTelemetry.getOpenTelemetry(
@@ -1602,13 +1619,9 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
             this.enableGcpTraceExporter,
             this.enableGcpLogExporter,
             this.customOpenTelemetry,
-            this.gcpTelemetryCredentials,
-            effectiveProjectId,
-            this.credentials,
-            this.proxyProperties);
+            transportConfig);
     this.openTelemetry = openTelemetry;
 
-    boolean hasExternalOtel = this.customOpenTelemetry != null || this.useGlobalOpenTelemetry;
     Logging localLoggingClient = null;
     if (this.enableGcpLogExporter && !hasExternalOtel) {
       localLoggingClient =
@@ -1616,7 +1629,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               true,
               null,
               this.gcpTelemetryCredentials,
-              effectiveProjectId,
+              transportConfig.projectId,
               this.credentials,
               this.headerProvider,
               this.universeDomain);
@@ -1651,16 +1664,18 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     return this.authProperties.get(BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PATH_PROPERTY_NAME);
   }
 
-  private void validateTraceConfiguration(boolean isTraceEnabled, String effectiveCredentials) {
+  private void validateTraceConfiguration(boolean isTraceEnabled, String effectiveCredentials)
+      throws BigQueryJdbcException {
     if (isTraceEnabled && effectiveCredentials == null) {
       String authTypeStr = this.authProperties.get(BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME);
       if (!BigQueryJdbcOAuthUtility.AuthType.GOOGLE_SERVICE_ACCOUNT.name().equals(authTypeStr)
           && !BigQueryJdbcOAuthUtility.AuthType.APPLICATION_DEFAULT_CREDENTIALS
               .name()
-              .equals(authTypeStr)) {
-        throw new BigQueryJdbcRuntimeException(
+              .equals(authTypeStr)
+          && !BigQueryJdbcOAuthUtility.AuthType.EXTERNAL_ACCOUNT_AUTH.name().equals(authTypeStr)) {
+        throw new BigQueryJdbcException(
             "Exporting traces to Google Cloud is only supported when using Application Default"
-                + " Credentials (ADC) or Service Account authentication.");
+                + " Credentials (ADC), Service Account, or External Account authentication.");
       }
     }
   }
