@@ -534,7 +534,7 @@ final class StorageClientMetrics implements AutoCloseable {
   }
 
   void recordServerDuration(
-      Context otelContext, double durationSeconds, String operationName, String networkPath) {
+      Context otelContext, String operationName, double durationSeconds, String networkPath) {
     if (serverDuration == null) {
       return;
     }

@@ -58,7 +58,10 @@ import org.jspecify.annotations.Nullable;
  * HTTP {@code 4xx}/{@code 5xx}) record no TTFB sample.
  *
  * <p>When debug metrics are enabled, {@code gcp.storage.client.request.active} is incremented when
- * a call starts and decremented once on {@code onClose} (or if {@code start} throws).
+ * a call starts and decremented once on {@code onClose} (or if {@code start} throws). It also
+ * records {@code gcp.storage.client.server.duration}, decoded from the {@code
+ * grpc-server-stats-bin} trailer on every close regardless of status; calls without a well-formed
+ * trailer record nothing.
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -166,7 +169,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                     double serverDurationSeconds = decodeServerDurationSeconds(trailers);
                     if (serverDurationSeconds >= 0.0) {
                       metrics.recordServerDuration(
-                          otelContext, serverDurationSeconds, operationName, networkPath);
+                          otelContext, operationName, serverDurationSeconds, networkPath);
                     }
                   }
                 } finally {
@@ -206,10 +209,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     };
   }
 
+  /** Returns {@code grpc-server-stats-bin} seconds, or {@code -1.0} if absent or invalid. */
   @VisibleForTesting
   static double decodeServerDurationSeconds(Metadata trailers) {
     byte[] bytes = trailers.get(GRPC_SERVER_STATS_BIN_KEY);
-    // Census ServerStats binary encoding: version (0x00), field ID (0x00), 8-byte LE uint64 nanos.
+    // Census ServerStats binary encoding: version (0x00), field ID (0x00), 8-byte LE int64 nanos.
     // Any additional trailing fields are ignored.
     if (bytes == null || bytes.length < 10 || bytes[0] != 0 || bytes[1] != 0) {
       return -1.0;

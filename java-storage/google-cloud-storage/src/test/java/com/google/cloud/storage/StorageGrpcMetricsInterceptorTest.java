@@ -669,13 +669,7 @@ public final class StorageGrpcMetricsInterceptorTest {
     closeCallWithServerStats(
         createDebugInterceptor(), Status.OK, encodeServerStats(0, 0, 250_000_000L));
 
-    MetricData serverDuration =
-        findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_DURATION);
-    assertThat(serverDuration).isNotNull();
-    assertThat(serverDuration.getUnit()).isEqualTo("s");
-    assertThat(serverDuration.getHistogramData().getPoints()).hasSize(1);
-    HistogramPointData point = serverDuration.getHistogramData().getPoints().iterator().next();
-    assertThat(point.getCount()).isEqualTo(1L);
+    HistogramPointData point = serverDurationPoint();
     assertThat(point.getSum()).isWithin(1e-6).of(0.25);
     assertThat(point.getAttributes().asMap())
         .containsExactly(
@@ -700,12 +694,7 @@ public final class StorageGrpcMetricsInterceptorTest {
     closeCallWithServerStats(
         createDebugInterceptor(), Status.UNAVAILABLE, encodeServerStats(0, 0, 250_000_000L));
 
-    MetricData serverDuration =
-        findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_DURATION);
-    assertThat(serverDuration).isNotNull();
-    assertThat(serverDuration.getHistogramData().getPoints()).hasSize(1);
-    HistogramPointData point = serverDuration.getHistogramData().getPoints().iterator().next();
-    assertThat(point.getCount()).isEqualTo(1L);
+    HistogramPointData point = serverDurationPoint();
     assertThat(point.getSum()).isWithin(1e-6).of(0.25);
   }
 
@@ -713,12 +702,7 @@ public final class StorageGrpcMetricsInterceptorTest {
   public void interceptCall_serverDuration_recordsZeroNanosTrailer() throws Exception {
     closeCallWithServerStats(createDebugInterceptor(), Status.OK, encodeServerStats(0, 0, 0L));
 
-    MetricData serverDuration =
-        findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_DURATION);
-    assertThat(serverDuration).isNotNull();
-    assertThat(serverDuration.getHistogramData().getPoints()).hasSize(1);
-    HistogramPointData point = serverDuration.getHistogramData().getPoints().iterator().next();
-    assertThat(point.getCount()).isEqualTo(1L);
+    HistogramPointData point = serverDurationPoint();
     assertThat(point.getSum()).isEqualTo(0.0);
   }
 
@@ -1418,6 +1402,16 @@ public final class StorageGrpcMetricsInterceptorTest {
     assertThat(metric).isNotNull();
     assertThat(metric.getLongSumData().getPoints()).hasSize(1);
     return metric.getLongSumData().getPoints().iterator().next();
+  }
+
+  private HistogramPointData serverDurationPoint() {
+    MetricData metric = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_DURATION);
+    assertThat(metric).isNotNull();
+    assertThat(metric.getUnit()).isEqualTo("s");
+    assertThat(metric.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData point = metric.getHistogramData().getPoints().iterator().next();
+    assertThat(point.getCount()).isEqualTo(1L);
+    return point;
   }
 
   private static byte[] encodeServerStats(int version, int fieldId, long nanos) {
