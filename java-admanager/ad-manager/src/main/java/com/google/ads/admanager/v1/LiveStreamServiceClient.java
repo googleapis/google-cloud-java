@@ -454,7 +454,13 @@ public class LiveStreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `LiveStream` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLiveStream(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LiveStreamServiceSettings}.
+   *
+   * <p>Retrieves a `LiveStream` object.
    *
    * <p>Sample code:
    *
@@ -614,7 +620,14 @@ public class LiveStreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `LiveStream` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLiveStreams(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveStreamServiceSettings}.
+   *
+   * <p>Lists `LiveStream` objects.
    *
    * <p>Sample code:
    *
@@ -749,7 +762,14 @@ public class LiveStreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `LiveStream` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createLiveStream(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveStreamServiceSettings}.
+   *
+   * <p>Creates a `LiveStream` object.
    *
    * <p>Sample code:
    *
@@ -883,7 +903,14 @@ public class LiveStreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch creates `LiveStream` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateLiveStreams(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveStreamServiceSettings}.
+   *
+   * <p>Batch creates `LiveStream` objects.
    *
    * <p>Sample code:
    *
@@ -975,7 +1002,14 @@ public class LiveStreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `LiveStream` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateLiveStream(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveStreamServiceSettings}.
+   *
+   * <p>Updates a `LiveStream` object.
    *
    * <p>Sample code:
    *
@@ -1109,7 +1143,14 @@ public class LiveStreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `LiveStream` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateLiveStreams(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveStreamServiceSettings}.
+   *
+   * <p>Batch updates `LiveStream` objects.
    *
    * <p>Sample code:
    *
@@ -1237,7 +1278,14 @@ public class LiveStreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch activates `LiveStream` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateLiveStreams(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveStreamServiceSettings}.
+   *
+   * <p>Batch activates `LiveStream` objects.
    *
    * <p>Sample code:
    *
@@ -1365,7 +1413,14 @@ public class LiveStreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch pauses `LiveStream` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchPauseLiveStreams(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveStreamServiceSettings}.
+   *
+   * <p>Batch pauses `LiveStream` objects.
    *
    * <p>Sample code:
    *
@@ -1493,7 +1548,14 @@ public class LiveStreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch archives `LiveStream` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchArchiveLiveStreams(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveStreamServiceSettings}.
+   *
+   * <p>Batch archives `LiveStream` objects.
    *
    * <p>Sample code:
    *
@@ -1621,7 +1683,14 @@ public class LiveStreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch pauses ads on `LiveStream` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchPauseAdsLiveStreams(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveStreamServiceSettings}.
+   *
+   * <p>Batch pauses ads on `LiveStream` objects.
    *
    * <p>Sample code:
    *
@@ -1752,7 +1821,14 @@ public class LiveStreamServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch refreshes master playlists on `LiveStream` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchRefreshMasterPlaylists(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LiveStreamServiceSettings}.
+   *
+   * <p>Batch refreshes master playlists on `LiveStream` objects.
    *
    * <p>Sample code:
    *

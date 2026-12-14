@@ -1594,7 +1594,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a message in a Google Chat space. For an example, see [Send a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMessage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Creates a message in a Google Chat space. For an example, see [Send a
    * message](https://developers.google.com/workspace/chat/create-messages).
    *
    * <p>Supports the following types of
@@ -1880,7 +1886,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists messages in a space that the caller is a member of, including messages from blocked
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMessages(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists messages in a space that the caller is a member of, including messages from blocked
    * members and spaces. System messages, like those announcing new space members, aren't included.
    * If you list messages from a space with no messages, the response is an empty object. When using
    * a REST/HTTP interface, the response contains an empty JSON object, `{}`. For an example, see
@@ -2185,7 +2198,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists memberships in a space. For an example, see [List users and Google Chat apps in a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMemberships(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists memberships in a space. For an example, see [List users and Google Chat apps in a
    * space](https://developers.google.com/workspace/chat/list-members). Listing memberships with
    * [app
    * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-app)
@@ -2412,8 +2432,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details about a membership. For an example, see [Get details about a user's or Google
-   * Chat app's membership](https://developers.google.com/workspace/chat/get-members).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMembership(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Returns details about a membership. For an example, see [Get details about a user's or
+   * Google Chat app's membership](https://developers.google.com/workspace/chat/get-members).
    *
    * <p>Supports the following types of
    * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
@@ -2616,7 +2642,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details about a message. For an example, see [Get details about a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMessage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Returns details about a message. For an example, see [Get details about a
    * message](https://developers.google.com/workspace/chat/get-messages).
    *
    * <p>Supports the following types of
@@ -2772,9 +2804,15 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a message. There's a difference between the `patch` and `update` methods. The `patch`
-   * method uses a `patch` request while the `update` method uses a `put` request. We recommend
-   * using the `patch` method. For an example, see [Update a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateMessage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Updates a message. There's a difference between the `patch` and `update` methods. The
+   * `patch` method uses a `patch` request while the `update` method uses a `put` request. We
+   * recommend using the `patch` method. For an example, see [Update a
    * message](https://developers.google.com/workspace/chat/update-messages).
    *
    * <p>Supports the following types of
@@ -2961,7 +2999,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a message. For an example, see [Delete a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMessage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a message. For an example, see [Delete a
    * message](https://developers.google.com/workspace/chat/delete-messages).
    *
    * <p>Supports the following types of
@@ -3397,7 +3441,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches for messages in Google Chat that the calling user has access to. Returns a list of
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchMessages(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Searches for messages in Google Chat that the calling user has access to. Returns a list of
    * messages matching the search criteria.
    *
    * <p>To search across all spaces the user has access to, set `parent` to `spaces/-`. Using any
@@ -3574,7 +3625,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the metadata of a message attachment. The attachment data is fetched using the [media
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAttachment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Gets the metadata of a message attachment. The attachment data is fetched using the [media
    * API](https://developers.google.com/workspace/chat/api/reference/rest/v1/media/download). For an
    * example, see [Get metadata about a message
    * attachment](https://developers.google.com/workspace/chat/get-media-attachments).
@@ -3654,7 +3711,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uploads an attachment. For an example, see [Upload media as a file
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code uploadAttachment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Uploads an attachment. For an example, see [Upload media as a file
    * attachment](https://developers.google.com/workspace/chat/upload-media-attachments).
    *
    * <p>Requires user
@@ -3845,7 +3909,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists spaces the caller is a member of. Group chats and DMs aren't listed until the first
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSpaces(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists spaces the caller is a member of. Group chats and DMs aren't listed until the first
    * message is sent. For an example, see [List
    * spaces](https://developers.google.com/workspace/chat/list-spaces).
    *
@@ -4060,7 +4131,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of spaces in a Google Workspace organization. For an example, see [Search for
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchSpaces(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Returns a list of spaces in a Google Workspace organization. For an example, see [Search for
    * and manage spaces](https://developers.google.com/workspace/chat/search-manage-admin).
    *
    * <p>When `use_admin_access` is set to `false`, the results are limited to spaces where the
@@ -4283,7 +4361,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details about a space. For an example, see [Get details about a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSpace(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Returns details about a space. For an example, see [Get details about a
    * space](https://developers.google.com/workspace/chat/get-spaces).
    *
    * <p>Supports the following types of
@@ -4473,8 +4557,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a space. Can be used to create a named space, or a group chat in `Import mode`. For an
-   * example, see [Create a space](https://developers.google.com/workspace/chat/create-spaces).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Creates a space. Can be used to create a named space, or a group chat in `Import mode`. For
+   * an example, see [Create a space](https://developers.google.com/workspace/chat/create-spaces).
    *
    * <p>Supports the following types of
    * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
@@ -4616,9 +4706,15 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a space and adds specified users to it. The calling user is automatically added to the
-   * space, and shouldn't be specified as a membership in the request. For an example, see [Set up a
-   * space with initial members](https://developers.google.com/workspace/chat/set-up-spaces).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setUpSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Creates a space and adds specified users to it. The calling user is automatically added to
+   * the space, and shouldn't be specified as a membership in the request. For an example, see [Set
+   * up a space with initial members](https://developers.google.com/workspace/chat/set-up-spaces).
    *
    * <p>To specify the human members to add, add memberships with the appropriate
    * `membership.member.name`. To add a human user, use `users/{user}`, where `{user}` can be the
@@ -4862,7 +4958,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a space. For an example, see [Update a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Updates a space. For an example, see [Update a
    * space](https://developers.google.com/workspace/chat/update-spaces).
    *
    * <p>If you're updating the `displayName` field and receive the error message `ALREADY_EXISTS`,
@@ -5059,9 +5161,16 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a named space. Always performs a cascading delete, which means that the space's child
-   * resources—like messages posted in the space and memberships in the space—are also deleted. For
-   * an example, see [Delete a space](https://developers.google.com/workspace/chat/delete-spaces).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSpace(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a named space. Always performs a cascading delete, which means that the space's
+   * child resources—like messages posted in the space and memberships in the space—are also
+   * deleted. For an example, see [Delete a
+   * space](https://developers.google.com/workspace/chat/delete-spaces).
    *
    * <p>Supports the following types of
    * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
@@ -5145,7 +5254,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Completes the [import process](https://developers.google.com/workspace/chat/import-data) for
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code completeImportSpace(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Completes the [import process](https://developers.google.com/workspace/chat/import-data) for
    * the specified space and makes it visible to users.
    *
    * <p>Requires [user
@@ -5234,7 +5350,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the existing direct message with the specified user. If no direct message space is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code findDirectMessage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Returns the existing direct message with the specified user. If no direct message space is
    * found, returns a `404 NOT_FOUND` error. For an example, see [Find a direct
    * message](/chat/api/guides/v1/spaces/find-direct-message).
    *
@@ -5384,9 +5507,16 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all spaces with `spaceType == GROUP_CHAT`, whose human memberships contain exactly the
-   * calling user, and the users specified in `FindGroupChatsRequest.users`. Only members that have
-   * joined the conversation are supported. For an example, see [Find group
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code findGroupChats(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Returns all spaces with `spaceType == GROUP_CHAT`, whose human memberships contain exactly
+   * the calling user, and the users specified in `FindGroupChatsRequest.users`. Only members that
+   * have joined the conversation are supported. For an example, see [Find group
    * chats](https://developers.google.com/workspace/chat/find-group-chats).
    *
    * <p>If the calling user blocks, or is blocked by, some users, and no spaces with the entire
@@ -5691,11 +5821,18 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a membership for the calling Chat app, a user, or a Google Group. Creating memberships
-   * for other Chat apps isn't supported. When creating a membership, if the specified member has
-   * their auto-accept policy turned off, then they're invited, and must accept the space invitation
-   * before joining. Otherwise, creating a membership adds the member directly to the specified
-   * space.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMembership(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Creates a membership for the calling Chat app, a user, or a Google Group. Creating
+   * memberships for other Chat apps isn't supported. When creating a membership, if the specified
+   * member has their auto-accept policy turned off, then they're invited, and must accept the space
+   * invitation before joining. Otherwise, creating a membership adds the member directly to the
+   * specified space.
    *
    * <p>Supports the following types of
    * [authentication](https://developers.google.com/workspace/chat/authenticate-authorize):
@@ -5861,7 +5998,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a membership. For an example, see [Update a user's membership in a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateMembership(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Updates a membership. For an example, see [Update a user's membership in a
    * space](https://developers.google.com/workspace/chat/update-members).
    *
    * <p>Supports the following types of
@@ -6098,7 +6242,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a membership. For an example, see [Remove a user or a Google Chat app from a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMembership(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a membership. For an example, see [Remove a user or a Google Chat app from a
    * space](https://developers.google.com/workspace/chat/delete-members).
    *
    * <p>Supports the following types of
@@ -6280,7 +6431,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a reaction and adds it to a message. For an example, see [Add a reaction to a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createReaction(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Creates a reaction and adds it to a message. For an example, see [Add a reaction to a
    * message](https://developers.google.com/workspace/chat/create-reactions).
    *
    * <p>Requires [user
@@ -6491,7 +6648,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists reactions to a message. For an example, see [List reactions for a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReactions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists reactions to a message. For an example, see [List reactions for a
    * message](https://developers.google.com/workspace/chat/list-reactions).
    *
    * <p>Requires [user
@@ -6654,7 +6818,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a reaction to a message. For an example, see [Delete a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteReaction(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a reaction to a message. For an example, see [Delete a
    * reaction](https://developers.google.com/workspace/chat/delete-reactions).
    *
    * <p>Requires [user
@@ -6865,8 +7035,15 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists message pins in a space. Users can pin important messages in spaces for easy access. For
-   * more information, see [Pin or unpin a conversation in Google
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMessagePins(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists message pins in a space. Users can pin important messages in spaces for easy access.
+   * For more information, see [Pin or unpin a conversation in Google
    * Chat](https://support.google.com/chat/answer/15622437).
    *
    * <p>Requires [user
@@ -7033,7 +7210,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a message pin.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createMessagePin(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Creates a message pin.
    *
    * <p>Requires [user
    * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
@@ -7177,7 +7361,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a message pin.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteMessagePin(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a message pin.
    *
    * <p>Requires [user
    * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
@@ -7291,7 +7482,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a custom emoji.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCustomEmoji(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Creates a custom emoji.
    *
    * <p>Custom emojis are only available for Google Workspace accounts, and the administrator must
    * turn custom emojis on for the organization. For more information, see [Learn about custom
@@ -7459,7 +7657,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details about a custom emoji.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomEmoji(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Returns details about a custom emoji.
    *
    * <p>Custom emojis are only available for Google Workspace accounts, and the administrator must
    * turn custom emojis on for the organization. For more information, see [Learn about custom
@@ -7631,7 +7835,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists custom emojis visible to the authenticated user.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomEmojis(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists custom emojis visible to the authenticated user.
    *
    * <p>Custom emojis are only available for Google Workspace accounts, and the administrator must
    * turn custom emojis on for the organization. For more information, see [Learn about custom
@@ -7820,7 +8031,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a custom emoji. By default, users can only delete custom emoji they created. [Emoji
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCustomEmoji(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a custom emoji. By default, users can only delete custom emoji they created. [Emoji
    * managers](https://support.google.com/a/answer/12850085) assigned by the administrator can
    * delete any custom emoji in the organization. See [Learn about custom emojis in Google
    * Chat](https://support.google.com/chat/answer/12800149).
@@ -7989,7 +8207,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details about a user's read state within a space, used to identify read and unread
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSpaceReadState(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Returns details about a user's read state within a space, used to identify read and unread
    * messages. For an example, see [Get details about a user's space read
    * state](https://developers.google.com/workspace/chat/get-space-read-state).
    *
@@ -8122,8 +8347,15 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a user's read state within a space, used to identify read and unread messages. For an
-   * example, see [Update a user's space read
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSpaceReadState(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Updates a user's read state within a space, used to identify read and unread messages. For
+   * an example, see [Update a user's space read
    * state](https://developers.google.com/workspace/chat/update-space-read-state).
    *
    * <p>Requires [user
@@ -8258,8 +8490,15 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a user's read state within a thread, used to identify read and unread messages. For an
-   * example, see [Update a user's thread read
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateThreadReadState(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Updates a user's read state within a thread, used to identify read and unread messages. For
+   * an example, see [Update a user's thread read
    * state](https://developers.google.com/workspace/chat/update-thread-read-state).
    *
    * <p>Requires [user
@@ -8429,7 +8668,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details about a user's read state within a thread, used to identify read and unread
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getThreadReadState(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Returns details about a user's read state within a thread, used to identify read and unread
    * messages. For an example, see [Get details about a user's thread read
    * state](https://developers.google.com/workspace/chat/get-thread-read-state).
    *
@@ -8592,8 +8838,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns availability information for a human user in Google Chat. For example, this can be used
-   * to check if a user is online or away, or to retrieve their custom status message.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAvailability(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Returns availability information for a human user in Google Chat. For example, this can be
+   * used to check if a user is online or away, or to retrieve their custom status message.
    *
    * <p>This method only retrieves the authenticated user's availability.
    *
@@ -8672,7 +8924,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks user as `ACTIVE` in Google Chat.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code markAsActive(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Marks user as `ACTIVE` in Google Chat.
    *
    * <p>Sets the user's availability state to `ACTIVE`. The `ACTIVE` state lasts until the specified
    * expiration, at which point the user's state becomes `AWAY`. Note that if the user is actively
@@ -8749,7 +9007,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks user as `AWAY` in Google Chat.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code markAsAway(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Marks user as `AWAY` in Google Chat.
    *
    * <p>Sets the user's state to away and is not affected by the user's activity.
    *
@@ -8825,7 +9089,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks user as `DO_NOT_DISTURB` in Google Chat.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code markAsDoNotDisturb(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Marks user as `DO_NOT_DISTURB` in Google Chat.
    *
    * <p>Sets a user's availability state to `DO_NOT_DISTURB` until a specified expiration time. When
    * in `DO_NOT_DISTURB`, users typically won't receive notifications.
@@ -8947,7 +9218,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates availability information for a human user. Only the `custom_status` field can be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAvailability(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Updates availability information for a human user. Only the `custom_status` field can be
    * updated through this method.
    *
    * <p>This method only updates the authenticated user's availability.
@@ -9186,7 +9464,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns an event from a Google Chat space. The [event
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSpaceEvent(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Returns an event from a Google Chat space. The [event
    * payload](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.spaceEvents#SpaceEvent.FIELDS.oneof_payload)
    * contains the most recent version of the resource that changed. For example, if you request an
    * event about a new message but the message was later updated, the server returns the updated
@@ -9595,7 +9879,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists events from a Google Chat space. For each event, the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSpaceEvents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists events from a Google Chat space. For each event, the
    * [payload](https://developers.google.com/workspace/chat/api/reference/rest/v1/spaces.spaceEvents#SpaceEvent.FIELDS.oneof_payload)
    * contains the most recent version of the Chat resource. For example, if you list events about
    * new space members, the server returns `Membership` resources that contain the latest membership
@@ -9791,7 +10082,15 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the space notification setting. For an example, see [Get the caller's space notification
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getSpaceNotificationSetting(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Gets the space notification setting. For an example, see [Get the caller's space
+   * notification
    * setting](https://developers.google.com/workspace/chat/get-space-notification-setting).
    *
    * <p>Requires [user
@@ -9915,7 +10214,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the space notification setting. For an example, see [Update the caller's space
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateSpaceNotificationSetting(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Updates the space notification setting. For an example, see [Update the caller's space
    * notification
    * setting](https://developers.google.com/workspace/chat/update-space-notification-setting).
    *
@@ -10076,7 +10382,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a section in Google Chat. Sections help users group conversations and customize the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Creates a section in Google Chat. Sections help users group conversations and customize the
    * list of spaces displayed in Chat navigation panel. Only sections of type `CUSTOM_SECTION` can
    * be created. For details, see [Create and organize sections in Google
    * Chat](https://support.google.com/chat/answer/16059854).
@@ -10236,7 +10548,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a section of type `CUSTOM_SECTION`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Deletes a section of type `CUSTOM_SECTION`.
    *
    * <p>If the section contains items, such as spaces, the items are moved to Google Chat's default
    * sections and are not deleted.
@@ -10352,7 +10670,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a section. Only sections of type `CUSTOM_SECTION` can be updated. For details, see
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Updates a section. Only sections of type `CUSTOM_SECTION` can be updated. For details, see
    * [Create and organize sections in Google Chat](https://support.google.com/chat/answer/16059854).
    *
    * <p>Requires [user
@@ -10563,7 +10887,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists sections available to the Chat user. Sections help users group their conversations and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists sections available to the Chat user. Sections help users group their conversations and
    * customize the list of spaces displayed in Chat navigation panel. For details, see [Create and
    * organize sections in Google Chat](https://support.google.com/chat/answer/16059854).
    *
@@ -10647,8 +10978,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Changes the sort order of a section. For details, see [Create and organize sections in Google
-   * Chat](https://support.google.com/chat/answer/16059854).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code positionSection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Changes the sort order of a section. For details, see [Create and organize sections in
+   * Google Chat](https://support.google.com/chat/answer/16059854).
    *
    * <p>Requires [user
    * authentication](https://developers.google.com/workspace/chat/authenticate-authorize-chat-user)
@@ -10863,7 +11200,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists items in a section.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSectionItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Lists items in a section.
    *
    * <p>Only spaces can be section items. For details, see [Create and organize sections in Google
    * Chat](https://support.google.com/chat/answer/16059854).
@@ -11125,7 +11469,13 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves an item from one section to another. For example, if a section contains spaces, this
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code moveSectionItem(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ChatServiceSettings}.
+   *
+   * <p>Moves an item from one section to another. For example, if a section contains spaces, this
    * method can be used to move a space to a different section. For details, see [Create and
    * organize sections in Google Chat](https://support.google.com/chat/answer/16059854).
    *
@@ -11205,7 +11555,14 @@ public class ChatServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Replaces the cards included in a message.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code replaceMessageCards(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChatServiceSettings}.
+   *
+   * <p>Replaces the cards included in a message.
    *
    * <p>A Chat app can only replace cards on a human-created message if the message already contains
    * cards, and the cards were created by the app.

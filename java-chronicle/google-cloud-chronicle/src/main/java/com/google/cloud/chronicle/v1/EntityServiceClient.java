@@ -365,7 +365,13 @@ public class EntityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets watchlist details for the given watchlist ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWatchlist(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EntityServiceSettings}.
+   *
+   * <p>Gets watchlist details for the given watchlist ID.
    *
    * <p>Sample code:
    *
@@ -522,7 +528,14 @@ public class EntityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all watchlists for the given instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWatchlists(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EntityServiceSettings}.
+   *
+   * <p>Lists all watchlists for the given instance.
    *
    * <p>Sample code:
    *
@@ -673,8 +686,14 @@ public class EntityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a watchlist for the given instance. Note that there can be at most 200 watchlists per
-   * instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createWatchlist(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EntityServiceSettings}.
+   *
+   * <p>Creates a watchlist for the given instance. Note that there can be at most 200 watchlists
+   * per instance.
    *
    * <p>Sample code:
    *
@@ -767,7 +786,13 @@ public class EntityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the watchlist for the given instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateWatchlist(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EntityServiceSettings}.
+   *
+   * <p>Updates the watchlist for the given instance.
    *
    * <p>Sample code:
    *
@@ -893,7 +918,13 @@ public class EntityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the watchlist for the given instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteWatchlist(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EntityServiceSettings}.
+   *
+   * <p>Deletes the watchlist for the given instance.
    *
    * <p>Sample code:
    *

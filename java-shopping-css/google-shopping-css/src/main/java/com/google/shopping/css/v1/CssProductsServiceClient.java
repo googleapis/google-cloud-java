@@ -314,9 +314,15 @@ public class CssProductsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the processed CSS Product from your CSS Center account. After inserting, updating, or
-   * deleting a product input, it may take several minutes before the updated final product can be
-   * retrieved.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCssProduct(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CssProductsServiceSettings}.
+   *
+   * <p>Retrieves the processed CSS Product from your CSS Center account. After inserting, updating,
+   * or deleting a product input, it may take several minutes before the updated final product can
+   * be retrieved.
    *
    * <p>Sample code:
    *
@@ -490,9 +496,16 @@ public class CssProductsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the processed CSS Products in your CSS Center account. The response might contain fewer
-   * items than specified by pageSize. Rely on pageToken to determine if there are more items to be
-   * requested.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCssProducts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CssProductsServiceSettings}.
+   *
+   * <p>Lists the processed CSS Products in your CSS Center account. The response might contain
+   * fewer items than specified by pageSize. Rely on pageToken to determine if there are more items
+   * to be requested.
    *
    * <p>After inserting, updating, or deleting a CSS product input, it may take several minutes
    * before the updated processed CSS product can be retrieved.

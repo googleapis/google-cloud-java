@@ -481,7 +481,13 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds a new contact for a resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createContact(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Adds a new contact for a resource.
    *
    * <p>Sample code:
    *
@@ -574,7 +580,13 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a contact. Note: A contact's email address cannot be changed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateContact(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Updates a contact. Note: A contact's email address cannot be changed.
    *
    * <p>Sample code:
    *
@@ -800,7 +812,14 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the contacts that have been set on a resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listContacts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Lists the contacts that have been set on a resource.
    *
    * <p>Sample code:
    *
@@ -928,7 +947,13 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single contact.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getContact(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Gets a single contact.
    *
    * <p>Sample code:
    *
@@ -1045,7 +1070,13 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a contact.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteContact(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Deletes a contact.
    *
    * <p>Sample code:
    *
@@ -1145,7 +1176,14 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all contacts for the resource that are subscribed to the specified notification
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code computeContacts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Lists all contacts for the resource that are subscribed to the specified notification
    * categories, including contacts inherited from any parent resources.
    *
    * <p>Sample code:
@@ -1220,8 +1258,14 @@ public class EssentialContactsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows a contact admin to send a test message to contact to verify that it has been configured
-   * correctly.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code sendTestMessage(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link EssentialContactsServiceSettings}.
+   *
+   * <p>Allows a contact admin to send a test message to contact to verify that it has been
+   * configured correctly.
    *
    * <p>Sample code:
    *

@@ -287,7 +287,13 @@ public class SourceUploadClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uploads a source archive to a Google Cloud Storage bucket through Cloud Run. The uploaded
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code uploadSource(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SourceUploadSettings}.
+   *
+   * <p>Uploads a source archive to a Google Cloud Storage bucket through Cloud Run. The uploaded
    * source object should be used for Cloud Run resource deployments. User is responsible for
    * managing the lifecycle of the uploaded object. If uploading through the Cloud Run API to Cloud
    * Storage is not desired, you can use the IAM Deny Policy to deny the

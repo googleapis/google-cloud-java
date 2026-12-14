@@ -310,7 +310,14 @@ public class MobileDeviceSubmodelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `MobileDeviceSubmodel` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMobileDeviceSubmodel(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MobileDeviceSubmodelServiceSettings}.
+   *
+   * <p>Retrieves a `MobileDeviceSubmodel` object.
    *
    * <p>Sample code:
    *
@@ -487,7 +494,14 @@ public class MobileDeviceSubmodelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `MobileDeviceSubmodel` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMobileDeviceSubmodels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MobileDeviceSubmodelServiceSettings}.
+   *
+   * <p>Lists `MobileDeviceSubmodel` objects.
    *
    * <p>Sample code:
    *

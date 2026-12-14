@@ -368,7 +368,14 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Register an API key for use with predict method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createPredictionApiKeyRegistration(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PredictionApiKeyRegistrySettings}.
+   *
+   * <p>Register an API key for use with predict method.
    *
    * <p>Sample code:
    *
@@ -550,7 +557,14 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List the registered apiKeys for use with predict method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPredictionApiKeyRegistrations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PredictionApiKeyRegistrySettings}.
+   *
+   * <p>List the registered apiKeys for use with predict method.
    *
    * <p>Sample code:
    *
@@ -708,7 +722,14 @@ public class PredictionApiKeyRegistryClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Unregister an apiKey from using for predict method.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deletePredictionApiKeyRegistration(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PredictionApiKeyRegistrySettings}.
+   *
+   * <p>Unregister an apiKey from using for predict method.
    *
    * <p>Sample code:
    *

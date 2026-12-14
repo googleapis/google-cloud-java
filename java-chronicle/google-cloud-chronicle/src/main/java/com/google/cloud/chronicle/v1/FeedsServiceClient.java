@@ -537,7 +537,14 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch Chronicle's service account used for ingesting data from Cloud Storage buckets.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchServiceAccountForCustomer(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeedsServiceSettings}.
+   *
+   * <p>Fetch Chronicle's service account used for ingesting data from Cloud Storage buckets.
    *
    * <p>Sample code:
    *
@@ -658,7 +665,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a feed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createFeed(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Creates a feed.
    *
    * <p>Sample code:
    *
@@ -769,7 +782,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a feed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFeed(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Gets a feed.
    *
    * <p>Sample code:
    *
@@ -880,7 +899,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a feed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteFeed(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Deletes a feed.
    *
    * <p>Sample code:
    *
@@ -991,7 +1016,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable feed for ingestion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code enableFeed(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Enable feed for ingestion.
    *
    * <p>Sample code:
    *
@@ -1101,7 +1132,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable feed for ingestion. Make FeedState ARCHIVED.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code disableFeed(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Disable feed for ingestion. Make FeedState ARCHIVED.
    *
    * <p>Sample code:
    *
@@ -1250,7 +1287,14 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all feeds for the customer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeeds(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeedsServiceSettings}.
+   *
+   * <p>Lists all feeds for the customer.
    *
    * <p>Sample code:
    *
@@ -1414,7 +1458,14 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Packs for which feeds can be configured.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeedPacks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeedsServiceSettings}.
+   *
+   * <p>Lists Packs for which feeds can be configured.
    *
    * <p>Sample code:
    *
@@ -1538,7 +1589,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a feed pack.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFeedPack(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Gets a feed pack.
    *
    * <p>Sample code:
    *
@@ -1628,7 +1685,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the full feed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateFeed(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Updates the full feed.
    *
    * <p>Sample code:
    *
@@ -1789,7 +1852,14 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all FeedSourceTypeSchemas.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeedSourceTypeSchemas(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeedsServiceSettings}.
+   *
+   * <p>List all FeedSourceTypeSchemas.
    *
    * <p>Sample code:
    *
@@ -1970,7 +2040,14 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all LogTypeSchemas compatible with a given FeedSourceType.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLogTypeSchemas(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeedsServiceSettings}.
+   *
+   * <p>List all LogTypeSchemas compatible with a given FeedSourceType.
    *
    * <p>Sample code:
    *
@@ -2103,8 +2180,14 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Import logs coming from https push feeds. All log entries must be valid UTF-8. A single invalid
-   * event will cause the entire request to be rejected.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code importPushLogs(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Import logs coming from https push feeds. All log entries must be valid UTF-8. A single
+   * invalid event will cause the entire request to be rejected.
    *
    * <p>Sample code:
    *
@@ -2225,7 +2308,13 @@ public class FeedsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates a new secret for https push feeds which do not support jwt tokens. Secrets once
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateSecret(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeedsServiceSettings}.
+   *
+   * <p>Generates a new secret for https push feeds which do not support jwt tokens. Secrets once
    * generated should be copied and stored in safe place to be used while configuring https push
    * feeds.Please note that you can always generate a new secret again for a feed using this API but
    * it will invalidate the previously generated secret for the feed.

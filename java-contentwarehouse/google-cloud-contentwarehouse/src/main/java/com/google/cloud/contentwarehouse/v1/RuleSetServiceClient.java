@@ -370,7 +370,13 @@ public class RuleSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a ruleset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRuleSet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RuleSetServiceSettings}.
+   *
+   * <p>Creates a ruleset.
    *
    * <p>Sample code:
    *
@@ -481,7 +487,13 @@ public class RuleSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a ruleset. Returns NOT_FOUND if the ruleset does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRuleSet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RuleSetServiceSettings}.
+   *
+   * <p>Gets a ruleset. Returns NOT_FOUND if the ruleset does not exist.
    *
    * <p>Sample code:
    *
@@ -603,7 +615,13 @@ public class RuleSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a ruleset. Returns INVALID_ARGUMENT if the name of the ruleset is non-empty and does
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRuleSet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RuleSetServiceSettings}.
+   *
+   * <p>Updates a ruleset. Returns INVALID_ARGUMENT if the name of the ruleset is non-empty and does
    * not equal the existing name.
    *
    * <p>Sample code:
@@ -715,7 +733,13 @@ public class RuleSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ruleset. Returns NOT_FOUND if the document does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRuleSet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RuleSetServiceSettings}.
+   *
+   * <p>Deletes a ruleset. Returns NOT_FOUND if the document does not exist.
    *
    * <p>Sample code:
    *
@@ -868,7 +892,14 @@ public class RuleSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists rulesets.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRuleSets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RuleSetServiceSettings}.
+   *
+   * <p>Lists rulesets.
    *
    * <p>Sample code:
    *

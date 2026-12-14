@@ -371,8 +371,16 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink]s
-   * under the specified parent [Catalog][google.cloud.retail.v2alpha.Catalog].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * listMerchantCenterAccountLinks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MerchantCenterAccountLinkServiceSettings}.
+   *
+   * <p>Lists all
+   * [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink]s under the
+   * specified parent [Catalog][google.cloud.retail.v2alpha.Catalog].
    *
    * <p>Sample code:
    *
@@ -407,6 +415,16 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
   /**
    * Creates a [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -435,7 +453,6 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    *     <p>If the caller does not have permission to create the
    *     [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink],
    *     regardless of whether or not it exists, a PERMISSION_DENIED error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MerchantCenterAccountLink, CreateMerchantCenterAccountLinkMetadata>
       createMerchantCenterAccountLinkAsync(
@@ -451,6 +468,16 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -480,7 +507,6 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    *     <p>If the caller does not have permission to create the
    *     [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink],
    *     regardless of whether or not it exists, a PERMISSION_DENIED error is returned.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MerchantCenterAccountLink, CreateMerchantCenterAccountLinkMetadata>
       createMerchantCenterAccountLinkAsync(
@@ -496,6 +522,16 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -520,7 +556,6 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MerchantCenterAccountLink, CreateMerchantCenterAccountLinkMetadata>
       createMerchantCenterAccountLinkAsync(CreateMerchantCenterAccountLinkRequest request) {
@@ -529,7 +564,18 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createMerchantCenterAccountLinkAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MerchantCenterAccountLinkServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Creates a
+   * [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
    *
    * <p>Sample code:
    *
@@ -565,7 +611,17 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createMerchantCenterAccountLinkAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * MerchantCenterAccountLinkServiceSettings}.
+   *
+   * <p>Creates a
+   * [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
    *
    * <p>Sample code:
    *
@@ -702,9 +758,17 @@ public class MerchantCenterAccountLinkServiceClient implements BackgroundResourc
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink].
-   * If the [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink] to
-   * delete does not exist, a NOT_FOUND error is returned.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteMerchantCenterAccountLink(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link MerchantCenterAccountLinkServiceSettings}.
+   *
+   * <p>Deletes a
+   * [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink]. If the
+   * [MerchantCenterAccountLink][google.cloud.retail.v2alpha.MerchantCenterAccountLink] to delete
+   * does not exist, a NOT_FOUND error is returned.
    *
    * <p>Sample code:
    *

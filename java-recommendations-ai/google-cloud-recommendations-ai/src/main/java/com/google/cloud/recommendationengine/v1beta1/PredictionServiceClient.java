@@ -436,8 +436,15 @@ public class PredictionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Makes a recommendation prediction. If using API Key based authentication, the API Key must be
-   * registered using the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code predict(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PredictionServiceSettings}.
+   *
+   * <p>Makes a recommendation prediction. If using API Key based authentication, the API Key must
+   * be registered using the
    * [PredictionApiKeyRegistry][google.cloud.recommendationengine.v1beta1.PredictionApiKeyRegistry]
    * service. [Learn more](/recommendations-ai/docs/setting-up#register-key).
    *

@@ -333,7 +333,13 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Dataflow job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobsV1Beta3Settings}.
+   *
+   * <p>Creates a Dataflow job.
    *
    * <p>To create a job, we recommend using `projects.locations.jobs.create` with a [regional
    * endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using
@@ -406,7 +412,13 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the state of the specified Cloud Dataflow job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getJob(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link JobsV1Beta3Settings}.
+   *
+   * <p>Gets the state of the specified Cloud Dataflow job.
    *
    * <p>To get the state of a job, we recommend using `projects.locations.jobs.get` with a [regional
    * endpoint] (https://cloud.google.com/dataflow/docs/concepts/regional-endpoints). Using
@@ -479,7 +491,13 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the state of an existing Cloud Dataflow job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobsV1Beta3Settings}.
+   *
+   * <p>Updates the state of an existing Cloud Dataflow job.
    *
    * <p>To update the state of an existing job, we recommend using `projects.locations.jobs.update`
    * with a [regional endpoint]
@@ -603,7 +621,14 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List the jobs of a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobsV1Beta3Settings}.
+   *
+   * <p>List the jobs of a project.
    *
    * <p>To list the jobs of a project in a region, we recommend using `projects.locations.jobs.list`
    * with a [regional endpoint]
@@ -728,7 +753,14 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List the jobs of a project across all regions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregatedListJobs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link JobsV1Beta3Settings}.
+   *
+   * <p>List the jobs of a project across all regions.
    *
    * <p>&#42;&#42;Note:&#42;&#42; This method doesn't support filtering the list of jobs by name.
    *
@@ -797,7 +829,13 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Check for existence of active jobs in the given project across all regions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code checkActiveJobs(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobsV1Beta3Settings}.
+   *
+   * <p>Check for existence of active jobs in the given project across all regions.
    *
    * <p>Sample code:
    *
@@ -857,7 +895,13 @@ public class JobsV1Beta3Client implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Snapshot the state of a streaming job.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code snapshotJob(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link JobsV1Beta3Settings}.
+   *
+   * <p>Snapshot the state of a streaming job.
    *
    * <p>Sample code:
    *

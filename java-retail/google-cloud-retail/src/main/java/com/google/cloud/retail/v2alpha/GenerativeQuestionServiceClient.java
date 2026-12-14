@@ -349,7 +349,14 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Manages overal generative question feature state -- enables toggling feature on and off.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateGenerativeQuestionsFeatureConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GenerativeQuestionServiceSettings}.
+   *
+   * <p>Manages overal generative question feature state -- enables toggling feature on and off.
    *
    * <p>Sample code:
    *
@@ -479,7 +486,14 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Manages overal generative question feature state -- enables toggling feature on and off.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getGenerativeQuestionsFeatureConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GenerativeQuestionServiceSettings}.
+   *
+   * <p>Manages overal generative question feature state -- enables toggling feature on and off.
    *
    * <p>Sample code:
    *
@@ -606,7 +620,14 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all questions for a given catalog.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * listGenerativeQuestionConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GenerativeQuestionServiceSettings}.
+   *
+   * <p>Returns all questions for a given catalog.
    *
    * <p>Sample code:
    *
@@ -714,7 +735,14 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows management of individual questions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateGenerativeQuestionConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GenerativeQuestionServiceSettings}.
+   *
+   * <p>Allows management of individual questions.
    *
    * <p>Sample code:
    *
@@ -851,7 +879,14 @@ public class GenerativeQuestionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Allows management of multiple questions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateGenerativeQuestionConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GenerativeQuestionServiceSettings}.
+   *
+   * <p>Allows management of multiple questions.
    *
    * <p>Sample code:
    *

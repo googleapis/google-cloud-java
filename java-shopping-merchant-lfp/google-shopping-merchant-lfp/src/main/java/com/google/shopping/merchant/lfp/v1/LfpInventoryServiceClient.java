@@ -226,7 +226,14 @@ public class LfpInventoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inserts a `LfpInventory` resource for the given target merchant account. If the resource
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertLfpInventory(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LfpInventoryServiceSettings}.
+   *
+   * <p>Inserts a `LfpInventory` resource for the given target merchant account. If the resource
    * already exists, it will be replaced. The inventory automatically expires after 30 days.
    *
    * <p>Sample code:

@@ -623,7 +623,13 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new session. A session can be used to perform transactions that read and/or modify
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSession(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpannerSettings}.
+   *
+   * <p>Creates a new session. A session can be used to perform transactions that read and/or modify
    * data in a Cloud Spanner database. Sessions are meant to be reused for many consecutive
    * transactions.
    *
@@ -779,7 +785,14 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates multiple new sessions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateSessions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SpannerSettings}.
+   *
+   * <p>Creates multiple new sessions.
    *
    * <p>This API can be used to initialize a session cache on the clients. See https://goo.gl/TgSFN2
    * for best practices on session cache management.
@@ -898,7 +911,13 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a session. Returns `NOT_FOUND` if the session doesn't exist. This is mainly useful for
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSession(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpannerSettings}.
+   *
+   * <p>Gets a session. Returns `NOT_FOUND` if the session doesn't exist. This is mainly useful for
    * determining whether a session is still alive.
    *
    * <p>Sample code:
@@ -1052,7 +1071,14 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all sessions in a given database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSessions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SpannerSettings}.
+   *
+   * <p>Lists all sessions in a given database.
    *
    * <p>Sample code:
    *
@@ -1176,8 +1202,14 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Ends a session, releasing server resources associated with it. This asynchronously triggers the
-   * cancellation of any operations that are running with this session.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSession(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpannerSettings}.
+   *
+   * <p>Ends a session, releasing server resources associated with it. This asynchronously triggers
+   * the cancellation of any operations that are running with this session.
    *
    * <p>Sample code:
    *
@@ -1259,9 +1291,15 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Executes an SQL statement, returning all results in a single reply. This method can't be used
-   * to return a result set larger than 10 MiB; if the query yields more data than that, the query
-   * fails with a `FAILED_PRECONDITION` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code executeSql(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpannerSettings}.
+   *
+   * <p>Executes an SQL statement, returning all results in a single reply. This method can't be
+   * used to return a result set larger than 10 MiB; if the query yields more data than that, the
+   * query fails with a `FAILED_PRECONDITION` error.
    *
    * <p>Operations inside read-write transactions might return `ABORTED`. If this occurs, the
    * application should restart the transaction from the beginning. See
@@ -1405,8 +1443,14 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Executes a batch of SQL DML statements. This method allows many statements to be run with lower
-   * latency than submitting them sequentially with
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code executeBatchDml(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpannerSettings}.
+   *
+   * <p>Executes a batch of SQL DML statements. This method allows many statements to be run with
+   * lower latency than submitting them sequentially with
    * [ExecuteSql][google.spanner.v1.Spanner.ExecuteSql].
    *
    * <p>Statements are executed in sequential order. A request can succeed even if a statement
@@ -1500,7 +1544,13 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reads rows from the database using key lookups and scans, as a simple key/value style
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code read(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link SpannerSettings}.
+   *
+   * <p>Reads rows from the database using key lookups and scans, as a simple key/value style
    * alternative to [ExecuteSql][google.spanner.v1.Spanner.ExecuteSql]. This method can't be used to
    * return a result set larger than 10 MiB; if the read matches more data than that, the read fails
    * with a `FAILED_PRECONDITION` error.
@@ -1696,7 +1746,14 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Begins a new transaction. This step can often be skipped:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code beginTransaction(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SpannerSettings}.
+   *
+   * <p>Begins a new transaction. This step can often be skipped:
    * [Read][google.spanner.v1.Spanner.Read], [ExecuteSql][google.spanner.v1.Spanner.ExecuteSql] and
    * [Commit][google.spanner.v1.Spanner.Commit] can begin a new transaction as a side-effect.
    *
@@ -1984,7 +2041,13 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Commits a transaction. The request includes the mutations to be applied to rows in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code commit(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link SpannerSettings}.
+   *
+   * <p>Commits a transaction. The request includes the mutations to be applied to rows in the
    * database.
    *
    * <p>`Commit` might return an `ABORTED` error. This can occur at any time; commonly, the cause is
@@ -2139,8 +2202,14 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Rolls back a transaction, releasing any locks it holds. It's a good idea to call this for any
-   * transaction that includes one or more [Read][google.spanner.v1.Spanner.Read] or
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code rollback(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link SpannerSettings}.
+   *
+   * <p>Rolls back a transaction, releasing any locks it holds. It's a good idea to call this for
+   * any transaction that includes one or more [Read][google.spanner.v1.Spanner.Read] or
    * [ExecuteSql][google.spanner.v1.Spanner.ExecuteSql] requests and ultimately decides not to
    * commit.
    *
@@ -2217,7 +2286,13 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a set of partition tokens that can be used to execute a query operation in parallel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code partitionQuery(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpannerSettings}.
+   *
+   * <p>Creates a set of partition tokens that can be used to execute a query operation in parallel.
    * Each of the returned partition tokens can be used by
    * [ExecuteStreamingSql][google.spanner.v1.Spanner.ExecuteStreamingSql] to specify a subset of the
    * query result to read. The same session and read-only transaction must be used by the
@@ -2305,7 +2380,13 @@ public class SpannerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a set of partition tokens that can be used to execute a read operation in parallel.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code partitionRead(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link SpannerSettings}.
+   *
+   * <p>Creates a set of partition tokens that can be used to execute a read operation in parallel.
    * Each of the returned partition tokens can be used by
    * [StreamingRead][google.spanner.v1.Spanner.StreamingRead] to specify a subset of the read result
    * to read. The same session and read-only transaction must be used by the `PartitionReadRequest`
