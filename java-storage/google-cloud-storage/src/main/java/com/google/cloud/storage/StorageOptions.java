@@ -304,6 +304,7 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
   @Nullable private transient StorageClientMetrics storageClientMetrics;
   private transient boolean storageClientMetricsInitialized;
   private transient boolean storageClientMetricsClosed;
+  private transient int storageClientMetricsUsers;
 
   StorageOptions(Builder builder, StorageDefaults serviceDefaults) {
     super(StorageFactory.class, StorageRpcFactory.class, builder, serviceDefaults);
@@ -471,6 +472,18 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
 
   @Nullable
   synchronized StorageClientMetrics getStorageClientMetrics() {
+    // Lazy creation takes a lease that is never released, so a failing acquirer can't close it.
+    return storageClientMetricsInitialized ? storageClientMetrics : acquireStorageClientMetrics();
+  }
+
+  /**
+   * Acquires {@link #storageClientMetrics} for client initialization, creating it if needed.
+   * Callers that fail before returning a live client must pass the returned instance to {@link
+   * #releaseStorageClientMetrics(StorageClientMetrics)} so metrics are only closed and cleared when
+   * no concurrent caller or live client is still using them.
+   */
+  @Nullable
+  synchronized StorageClientMetrics acquireStorageClientMetrics() {
     if (!isEnableOtelMetrics() || storageClientMetricsClosed) {
       return null;
     }
@@ -478,14 +491,35 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
       storageClientMetrics = StorageClientMetrics.fromOptions(this);
       storageClientMetricsInitialized = true;
     }
+    if (storageClientMetrics != null) {
+      storageClientMetricsUsers++;
+    }
     return storageClientMetrics;
   }
 
+  @VisibleForTesting
   synchronized boolean hasInitializedStorageClientMetrics() {
     return storageClientMetrics != null;
   }
 
-  synchronized void resetStorageClientMetrics() {
+  synchronized void releaseStorageClientMetrics(@Nullable StorageClientMetrics expected) {
+    if (expected == null || storageClientMetrics != expected) {
+      return;
+    }
+    storageClientMetricsUsers--;
+    if (storageClientMetricsUsers > 0) {
+      return;
+    }
+    try {
+      expected.close();
+    } finally {
+      storageClientMetrics = null;
+      storageClientMetricsInitialized = false;
+    }
+  }
+
+  synchronized void closeStorageClientMetrics() {
+    storageClientMetricsClosed = true;
     if (storageClientMetrics != null) {
       try {
         storageClientMetrics.close();
@@ -493,11 +527,6 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
         storageClientMetrics = null;
       }
     }
-  }
-
-  synchronized void closeStorageClientMetrics() {
-    storageClientMetricsClosed = true;
-    resetStorageClientMetrics();
   }
 
   /**

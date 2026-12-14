@@ -573,8 +573,7 @@ public final class StorageOptionsTest {
   }
 
   @Test
-  @Test
-  public void resetStorageClientMetrics_closesOwnedProviderAndAllowsReinitialization()
+  public void releaseStorageClientMetrics_closesOwnedProviderAndAllowsReinitialization()
       throws Exception {
     Field metricsField = StorageOptions.class.getDeclaredField("storageClientMetrics");
     metricsField.setAccessible(true);
@@ -590,13 +589,14 @@ public final class StorageOptionsTest {
           StorageClientMetrics metrics =
               StorageClientMetrics.create(mockOwnedProvider, mockOwnedProvider, true, true);
           metricsField.set(options, metrics);
+          assertThat(options.acquireStorageClientMetrics()).isSameInstanceAs(metrics);
           assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
 
-          options.resetStorageClientMetrics();
+          options.releaseStorageClientMetrics(metrics);
 
           assertThat(reader.shutdownCalled.get()).isTrue();
           assertThat(options.hasInitializedStorageClientMetrics()).isFalse();
-          // Unlike closeStorageClientMetrics(), reset allows subsequent re-initialization.
+          // Unlike closeStorageClientMetrics(), release allows subsequent re-initialization.
           assertThat(options.getStorageClientMetrics()).isNotNull();
           assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
         });

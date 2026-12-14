@@ -189,7 +189,13 @@ public final class GrpcStorageOptions extends StorageOptions
 
   @InternalApi
   StorageSettings getStorageSettings() throws IOException {
-    return resolveSettingsAndOpts().x();
+    StorageClientMetrics acquiredMetrics = acquireStorageClientMetrics();
+    try {
+      return resolveSettingsAndOpts().x();
+    } catch (IOException | RuntimeException | Error t) {
+      releaseStorageClientMetrics(acquiredMetrics);
+      throw t;
+    }
   }
 
   @InternalApi
@@ -234,19 +240,6 @@ public final class GrpcStorageOptions extends StorageOptions
    * </ol>
    */
   private Tuple<StorageSettings, Opts<UserProject>> resolveSettingsAndOpts() throws IOException {
-    boolean hadClientMetrics = hasInitializedStorageClientMetrics();
-    try {
-      return resolveSettingsAndOptsInternal();
-    } catch (IOException | RuntimeException | Error t) {
-      if (!hadClientMetrics) {
-        resetStorageClientMetrics();
-      }
-      throw t;
-    }
-  }
-
-  private Tuple<StorageSettings, Opts<UserProject>> resolveSettingsAndOptsInternal()
-      throws IOException {
     String endpoint = getHost();
     URI uri = URI.create(endpoint);
     String scheme = uri.getScheme();
@@ -274,10 +267,7 @@ public final class GrpcStorageOptions extends StorageOptions
       Credentials effectiveCredentials =
           !isEnableOtelDebugMetrics() || credentials instanceof ComputeEngineCredentials
               ? credentials
-              : MetricsRecordingCredentials.wrap(
-                  credentials,
-                  getStorageClientMetrics(),
-                  StorageClientMetrics.monotonicClock(getClock()));
+              : MetricsRecordingCredentials.wrap(credentials, getStorageClientMetrics());
       boolean foundQuotaProject = false;
       if (effectiveCredentials.hasRequestMetadata()) {
         try {
@@ -1047,7 +1037,7 @@ public final class GrpcStorageOptions extends StorageOptions
     public Storage create(StorageOptions options) {
       if (options instanceof GrpcStorageOptions) {
         GrpcStorageOptions grpcStorageOptions = (GrpcStorageOptions) options;
-        boolean hadClientMetrics = grpcStorageOptions.hasInitializedStorageClientMetrics();
+        StorageClientMetrics acquiredMetrics = grpcStorageOptions.acquireStorageClientMetrics();
         try {
           Tuple<StorageSettings, Opts<UserProject>> t = grpcStorageOptions.resolveSettingsAndOpts();
           StorageSettings storageSettings = t.x();
@@ -1123,18 +1113,13 @@ public final class GrpcStorageOptions extends StorageOptions
                     defaultOpts);
             return OtelStorageDecorator.decorate(grpcStorage, otel, Transport.GRPC);
           }
-        } catch (IOException | RuntimeException | Error t) {
-          if (!hadClientMetrics) {
-            grpcStorageOptions.resetStorageClientMetrics();
-          }
-          if (t instanceof IOException) {
-            throw new IllegalStateException(
-                "Unable to instantiate gRPC com.google.cloud.storage.Storage client.", t);
-          }
-          if (t instanceof RuntimeException) {
-            throw (RuntimeException) t;
-          }
-          throw (Error) t;
+        } catch (IOException e) {
+          grpcStorageOptions.releaseStorageClientMetrics(acquiredMetrics);
+          throw new IllegalStateException(
+              "Unable to instantiate gRPC com.google.cloud.storage.Storage client.", e);
+        } catch (RuntimeException | Error t) {
+          grpcStorageOptions.releaseStorageClientMetrics(acquiredMetrics);
+          throw t;
         }
       } else {
         throw new IllegalArgumentException("Only GrpcStorageOptions supported");

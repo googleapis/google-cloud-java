@@ -93,8 +93,9 @@ public class HttpStorageOptions extends StorageOptions {
 
   /**
    * Returns the request initializer used by {@link HttpStorageRpc}. When debug metrics are enabled,
-   * the scoped credentials are wrapped to record {@code credential_refresh.duration}; public {@link
-   * #getScopedCredentials()} stays unwrapped.
+   * the scoped credentials are wrapped to record {@code
+   * gcp.storage.client.auth.credential_refresh.duration}; public {@link #getScopedCredentials()}
+   * stays unwrapped.
    */
   @InternalApi
   public HttpRequestInitializer getHttpRequestInitializer(HttpTransportOptions transportOptions) {
@@ -103,10 +104,7 @@ public class HttpStorageOptions extends StorageOptions {
     }
     Credentials scopedCredentials = getScopedCredentials();
     Credentials wrappedCredentials =
-        MetricsRecordingCredentials.wrap(
-            scopedCredentials,
-            getStorageClientMetrics(),
-            StorageClientMetrics.monotonicClock(getClock()));
+        MetricsRecordingCredentials.wrap(scopedCredentials, getStorageClientMetrics());
     if (wrappedCredentials == scopedCredentials) {
       return transportOptions.getHttpRequestInitializer(this);
     }
@@ -116,8 +114,7 @@ public class HttpStorageOptions extends StorageOptions {
         toBuilder()
             .setHeaderProvider(getMergedHeaderProvider(new NoHeaderProvider()))
             .setCredentials(wrappedCredentials)
-            .setQuotaProjectId(getQuotaProjectId())
-            .setHost(getHost());
+            .setQuotaProjectId(getQuotaProjectId());
     return transportOptions.getHttpRequestInitializer(
         new HttpStorageOptions(copyBuilder, defaults()));
   }
