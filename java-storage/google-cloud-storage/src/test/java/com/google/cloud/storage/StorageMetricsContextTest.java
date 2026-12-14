@@ -18,20 +18,9 @@ package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertThrows;
-import static org.mockito.ArgumentMatchers.any;
-import static org.mockito.ArgumentMatchers.same;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.verify;
-import static org.mockito.Mockito.when;
 
 import com.google.api.client.http.HttpHeaders;
 import com.google.api.client.http.HttpResponseException;
-import com.google.api.client.http.LowLevelHttpRequest;
-import com.google.api.client.http.LowLevelHttpResponse;
-import com.google.api.client.json.gson.GsonFactory;
-import com.google.api.client.testing.http.MockHttpTransport;
-import com.google.api.client.testing.http.MockLowLevelHttpRequest;
-import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.core.ApiClock;
 import com.google.api.core.ApiFuture;
 import com.google.api.core.ApiFutures;
@@ -39,17 +28,10 @@ import com.google.api.gax.grpc.GrpcCallContext;
 import com.google.api.gax.grpc.GrpcStatusCode;
 import com.google.api.gax.rpc.ApiException;
 import com.google.api.gax.rpc.StatusCode;
-import com.google.api.services.storage.model.StorageObject;
-import com.google.cloud.NoCredentials;
 import com.google.cloud.RestorableState;
-import com.google.cloud.ServiceOptions;
 import com.google.cloud.WriteChannel;
 import com.google.cloud.storage.BufferedWritableByteChannelSession.BufferedWritableByteChannel;
 import com.google.cloud.storage.Conversions.Decoder;
-import com.google.cloud.storage.UnifiedOpts.Opts;
-import com.google.cloud.storage.spi.StorageRpcFactory;
-import com.google.cloud.storage.spi.v1.StorageRpc;
-import com.google.common.io.ByteStreams;
 import io.grpc.CallOptions;
 import io.grpc.Status;
 import io.grpc.StatusException;
@@ -63,27 +45,17 @@ import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
-import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.InputStream;
-import java.io.SequenceInputStream;
 import java.lang.reflect.Field;
 import java.nio.ByteBuffer;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.Collection;
-import java.util.Locale;
 import java.util.concurrent.atomic.AtomicLong;
 import org.jspecify.annotations.Nullable;
 import org.junit.After;
 import org.junit.Before;
-import org.junit.Rule;
 import org.junit.Test;
-import org.junit.rules.TemporaryFolder;
 
 public final class StorageMetricsContextTest {
-
-  @Rule public final TemporaryFolder tempFolder = new TemporaryFolder();
 
   private InMemoryMetricReader reader;
   private SdkMeterProvider provider;
@@ -96,9 +68,7 @@ public final class StorageMetricsContextTest {
 
   @After
   public void tearDown() {
-    if (provider != null) {
-      provider.close();
-    }
+    provider.close();
   }
 
   private void resetMetrics() {
@@ -1018,241 +988,6 @@ public final class StorageMetricsContextTest {
         getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
     assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
-  }
-
-  @Test
-  public void storageImpl_createBytes_recordsRequestBodySize() {
-    StorageImpl storage = createMockHttpStorage(null, true);
-    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
-
-    storage.create(blobInfo, new byte[100]);
-
-    assertHttpRequestBodySize(100L);
-  }
-
-  @Test
-  @SuppressWarnings("deprecation")
-  public void storageImpl_createInputStream_recordsRequestBodySize() {
-    StorageImpl storage = createMockHttpStorage(null, true);
-    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
-
-    storage.create(blobInfo, new ByteArrayInputStream(new byte[200]));
-
-    assertHttpRequestBodySize(200L);
-  }
-
-  @Test
-  @SuppressWarnings("deprecation")
-  public void
-      storageImpl_createInputStream_whenStreamThrowsMidCopy_recordsPartialRequestBodySize() {
-    StorageImpl storage = createMockHttpStorage(null, true);
-    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
-    // Cross ByteStreams.copy's 8 KiB buffer before failing.
-    int bytesBeforeFailure = 3 * 8192 + 17;
-    InputStream failingStream =
-        new SequenceInputStream(
-            new ByteArrayInputStream(new byte[bytesBeforeFailure]),
-            new InputStream() {
-              @Override
-              public int read() throws IOException {
-                throw new IOException("simulated stream failure");
-              }
-            });
-
-    assertThrows(StorageException.class, () -> storage.create(blobInfo, failingStream));
-
-    assertHttpRequestBodySize(bytesBeforeFailure);
-    LongPointData opPoint =
-        getSinglePoint(
-            reader.collectAllMetrics(), StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
-    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("WriteObject");
-    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-        .isNotEqualTo(StorageErrorTypeMapper.STATUS_OK);
-  }
-
-  @Test
-  @SuppressWarnings("deprecation")
-  public void storageImpl_createInputStream_whenMetricsDisabled_doesNotWrapStream() {
-    StorageRpc storageRpcMock = mock(StorageRpc.class);
-    StorageImpl storage = createMockHttpStorage(storageRpcMock, false);
-    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
-    ByteArrayInputStream rawStream = new ByteArrayInputStream(new byte[64]);
-
-    storage.create(blobInfo, rawStream);
-
-    verify(storageRpcMock).create(any(StorageObject.class), same(rawStream), any());
-    assertThat(reader.collectAllMetrics()).isEmpty();
-  }
-
-  @Test
-  public void storageImpl_createFromInputStream_recordsRequestBodySize() throws IOException {
-    StorageImpl storage = createMockHttpStorage(null, true);
-    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
-
-    storage.createFrom(blobInfo, new ByteArrayInputStream(new byte[250]));
-
-    assertHttpRequestBodySize(250L);
-  }
-
-  @Test
-  public void storageImpl_createFromPath_recordsRequestBodySize() throws IOException {
-    StorageImpl storage = createMockHttpStorage(null, true);
-    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
-    Path file1 = tempFolder.newFile("f1.bin").toPath();
-    Files.write(file1, new byte[300]);
-
-    storage.createFrom(blobInfo, file1);
-
-    assertHttpRequestBodySize(300L);
-  }
-
-  @Test
-  public void storageImpl_createEmptyBlob_recordsZeroRequestBodySize() {
-    StorageImpl storage = createMockHttpStorage(null, true);
-    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
-
-    storage.create(blobInfo);
-
-    assertHttpRequestBodySize(0L);
-  }
-
-  @Test
-  public void storageImpl_writer_recordsRequestBodySize() throws IOException {
-    StorageImpl storage = createMockHttpStorage(null, true);
-    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
-
-    try (WriteChannel writer = storage.writer(blobInfo)) {
-      writer.write(ByteBuffer.wrap(new byte[350]));
-    }
-
-    assertHttpRequestBodySize(350L);
-  }
-
-  @Test
-  public void blobWriteChannelV2_restore_recordsRestoredAndSubsequentRequestBodySize()
-      throws IOException {
-    StorageImpl storage = createMockHttpStorage(null, true);
-    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
-    int chunkSize = 256 * 1024;
-    WriteChannel initial = storage.writer(blobInfo);
-    initial.setChunkSize(chunkSize);
-    initial.write(ByteBuffer.wrap(new byte[chunkSize + 500]));
-    assertThat(((BaseStorageWriteChannel<?>) initial).getCommittedPosition()).isEqualTo(chunkSize);
-    RestorableState<WriteChannel> capturedState = initial.capture();
-
-    try (WriteChannel restored = capturedState.restore()) {
-      restored.write(ByteBuffer.wrap(new byte[200]));
-    }
-
-    assertHttpRequestBodySize(chunkSize + 500L + 200L);
-  }
-
-  @Test
-  public void storageImpl_internalDirectUpload_doesNotRecordRequestBodySize() {
-    StorageRpc storageRpcMock = mock(StorageRpc.class);
-    StorageImpl storage = createMockHttpStorage(storageRpcMock, true);
-    BlobInfo blobInfo = BlobInfo.newBuilder("b", "n").build();
-
-    // 3-arg internalDirectUpload is the PCU part upload hook and must not emit operation metrics.
-    storage.internalDirectUpload(blobInfo, Opts.empty(), ByteBuffer.wrap(new byte[999]));
-
-    verify(storageRpcMock).create(any(StorageObject.class), any(InputStream.class), any());
-    Collection<MetricData> collected = reader.collectAllMetrics();
-    assertThat(
-            findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE))
-        .isNull();
-    assertThat(findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS))
-        .isNull();
-  }
-
-  private StorageImpl createMockHttpStorage(
-      @Nullable StorageRpc customRpcMock, boolean enableOtelMetrics) {
-    StorageRpcFactory rpcFactoryMock = mock(StorageRpcFactory.class);
-    StorageRpc storageRpcMock = customRpcMock != null ? customRpcMock : mock(StorageRpc.class);
-    when(rpcFactoryMock.create(any(StorageOptions.class))).thenReturn(storageRpcMock);
-    when(storageRpcMock.create(any(StorageObject.class), any(InputStream.class), any()))
-        .thenAnswer(
-            inv -> {
-              InputStream in = inv.getArgument(1);
-              ByteStreams.exhaust(in);
-              return new StorageObject().setBucket("b").setName("n");
-            });
-    when(storageRpcMock.open(any(StorageObject.class), any()))
-        .thenReturn("http://localhost/upload-session-1");
-
-    MockHttpTransport mockTransport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest(url) {
-              @Override
-              public LowLevelHttpResponse execute() {
-                String contentRange = getFirstHeaderValue("content-range");
-                if (contentRange != null && contentRange.endsWith("/*")) {
-                  String[] rangeParts = contentRange.substring("bytes ".length()).split("/");
-                  return new MockLowLevelHttpResponse()
-                      .setStatusCode(308)
-                      .addHeader("Range", "bytes=" + rangeParts[0]);
-                }
-                long totalSize = getContentLength();
-                if (contentRange != null && contentRange.contains("/")) {
-                  totalSize = Long.parseLong(contentRange.substring(contentRange.indexOf('/') + 1));
-                }
-                String json =
-                    String.format(
-                        Locale.US, "{\"bucket\":\"b\",\"name\":\"n\",\"size\":\"%d\"}", totalSize);
-                return new MockLowLevelHttpResponse()
-                    .setStatusCode(200)
-                    .setContentType("application/json; charset=UTF-8")
-                    .addHeader("content-type", "application/json; charset=UTF-8")
-                    .setContent(json);
-              }
-            };
-          }
-        };
-    com.google.api.services.storage.Storage apiary =
-        new com.google.api.services.storage.Storage(
-            mockTransport, GsonFactory.getDefaultInstance(), null);
-    when(storageRpcMock.getStorage()).thenReturn(apiary);
-
-    HttpStorageOptions options =
-        HttpStorageOptions.newBuilder()
-            .setProjectId("test-proj")
-            .setCredentials(NoCredentials.getInstance())
-            .setServiceRpcFactory(rpcFactoryMock)
-            .setRetrySettings(ServiceOptions.getNoRetrySettings())
-            .setEnableOtelMetrics(enableOtelMetrics)
-            .setMeterProvider(provider)
-            .build();
-    return (StorageImpl) options.getService();
-  }
-
-  private void assertHttpRequestBodySize(long expectedBytes) {
-    HistogramPointData point =
-        getSingleHistogramPoint(
-            reader.collectAllMetrics(),
-            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isEqualTo((double) expectedBytes);
-    assertHttpRequestBodySizeAttributes(point.getAttributes());
-  }
-
-  private static void assertHttpRequestBodySizeAttributes(Attributes attrs) {
-    assertThat(attrs.asMap().keySet())
-        .containsExactly(
-            StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
-            StorageClientMetrics.KEY_GCP_CLIENT_VERSION,
-            StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
-            StorageClientMetrics.KEY_RPC_SYSTEM_NAME,
-            StorageClientMetrics.KEY_SERVER_ADDRESS,
-            StorageClientMetrics.KEY_GCP_STORAGE_OPERATION,
-            StorageClientMetrics.KEY_GCP_CLIENT_METHOD);
-    assertThat(attrs.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME)).isEqualTo("http");
-    assertThat(attrs.get(StorageClientMetrics.KEY_SERVER_ADDRESS))
-        .isEqualTo("storage.googleapis.com");
-    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION)).isEqualTo("WriteObject");
-    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_METHOD)).isEqualTo("WriteObject");
   }
 
   @Test

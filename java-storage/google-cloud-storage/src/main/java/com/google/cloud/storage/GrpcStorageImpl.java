@@ -345,7 +345,6 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     if (Files.isDirectory(path)) {
       throw new StorageException(0, path + " is a directory");
     }
-    long size = Files.size(path);
 
     GrpcCallContext grpcCallContext =
         opts.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
@@ -357,9 +356,6 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     StorageMetricsContext multiContext = startMultiStep("WriteObject");
     Throwable error = null;
     try {
-      if (multiContext != null) {
-        multiContext.setRequestBytes(size);
-      }
       ApiFuture<ResumableWrite> start =
           startResumableWrite(grpcCallContext, req, opts, multiContext);
       ApiFuture<GrpcResumableSession> session2 =
@@ -374,7 +370,11 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
                       opts.getHasher()),
               MoreExecutors.directExecutor());
       GrpcResumableSession got = session2.get();
-      ResumableOperationResult<@Nullable Object> put = got.put(RewindableContent.of(path));
+      RewindableContent content = RewindableContent.of(path);
+      if (multiContext != null) {
+        multiContext.setRequestBytes(content.getLength());
+      }
+      ResumableOperationResult<@Nullable Object> put = got.put(content);
       Object object = put.getObject();
       if (object == null) {
         // if by some odd chance the put didn't get the Object, query for it
