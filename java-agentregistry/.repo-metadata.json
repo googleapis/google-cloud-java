@@ -11,5 +11,6 @@
   "repo_short": "java-agentregistry",
   "distribution_name": "com.google.cloud:google-cloud-agentregistry",
   "api_id": "agentregistry.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1992739"
 }

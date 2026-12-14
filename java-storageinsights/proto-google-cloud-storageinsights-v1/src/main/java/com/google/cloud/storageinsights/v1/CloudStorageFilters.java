@@ -24,8 +24,7 @@ package com.google.cloud.storageinsights.v1;
  *
  *
  * <pre>
- * Options to filter data on storage systems.
- * Next ID: 2
+ * Filters buckets to generate inventory reports for Cloud Storage.
  * </pre>
  *
  * Protobuf type {@code google.cloud.storageinsights.v1.CloudStorageFilters}
@@ -80,10 +79,10 @@ public final class CloudStorageFilters extends com.google.protobuf.GeneratedMess
    *
    *
    * <pre>
-   * Bucket for which the report will be generated.
+   * Optional. Bucket for which the inventory report is generated.
    * </pre>
    *
-   * <code>string bucket = 1;</code>
+   * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bucket.
    */
@@ -104,10 +103,10 @@ public final class CloudStorageFilters extends com.google.protobuf.GeneratedMess
    *
    *
    * <pre>
-   * Bucket for which the report will be generated.
+   * Optional. Bucket for which the inventory report is generated.
    * </pre>
    *
-   * <code>string bucket = 1;</code>
+   * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bytes for bucket.
    */
@@ -289,8 +288,7 @@ public final class CloudStorageFilters extends com.google.protobuf.GeneratedMess
    *
    *
    * <pre>
-   * Options to filter data on storage systems.
-   * Next ID: 2
+   * Filters buckets to generate inventory reports for Cloud Storage.
    * </pre>
    *
    * Protobuf type {@code google.cloud.storageinsights.v1.CloudStorageFilters}
@@ -442,10 +440,10 @@ public final class CloudStorageFilters extends com.google.protobuf.GeneratedMess
      *
      *
      * <pre>
-     * Bucket for which the report will be generated.
+     * Optional. Bucket for which the inventory report is generated.
      * </pre>
      *
-     * <code>string bucket = 1;</code>
+     * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The bucket.
      */
@@ -465,10 +463,10 @@ public final class CloudStorageFilters extends com.google.protobuf.GeneratedMess
      *
      *
      * <pre>
-     * Bucket for which the report will be generated.
+     * Optional. Bucket for which the inventory report is generated.
      * </pre>
      *
-     * <code>string bucket = 1;</code>
+     * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The bytes for bucket.
      */
@@ -488,10 +486,10 @@ public final class CloudStorageFilters extends com.google.protobuf.GeneratedMess
      *
      *
      * <pre>
-     * Bucket for which the report will be generated.
+     * Optional. Bucket for which the inventory report is generated.
      * </pre>
      *
-     * <code>string bucket = 1;</code>
+     * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The bucket to set.
      * @return This builder for chaining.
@@ -510,10 +508,10 @@ public final class CloudStorageFilters extends com.google.protobuf.GeneratedMess
      *
      *
      * <pre>
-     * Bucket for which the report will be generated.
+     * Optional. Bucket for which the inventory report is generated.
      * </pre>
      *
-     * <code>string bucket = 1;</code>
+     * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return This builder for chaining.
      */
@@ -528,10 +526,10 @@ public final class CloudStorageFilters extends com.google.protobuf.GeneratedMess
      *
      *
      * <pre>
-     * Bucket for which the report will be generated.
+     * Optional. Bucket for which the inventory report is generated.
      * </pre>
      *
-     * <code>string bucket = 1;</code>
+     * <code>string bucket = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The bytes for bucket to set.
      * @return This builder for chaining.

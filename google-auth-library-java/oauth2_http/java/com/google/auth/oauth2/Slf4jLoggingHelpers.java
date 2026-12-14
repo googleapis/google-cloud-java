@@ -38,6 +38,7 @@ import com.google.api.client.http.UrlEncodedContent;
 import com.google.api.client.http.json.JsonHttpContent;
 import com.google.api.client.util.Data;
 import com.google.api.client.util.GenericData;
+import com.google.common.annotations.VisibleForTesting;
 import com.google.gson.Gson;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -72,7 +73,9 @@ class Slf4jLoggingHelpers {
             "authorization",
             "subject_token",
             "actor_token",
-            "id_token"));
+            "access_boundary_session_key",
+            "id_token",
+            "location"));
   }
 
   static void logRequest(HttpRequest request, LoggerProvider loggerProvider, String message) {
@@ -189,8 +192,9 @@ class Slf4jLoggingHelpers {
    * @param data the payload data to parse
    * @return a map containing the safely parsed and optionally masked context
    */
+  @VisibleForTesting
   @SuppressWarnings("unchecked")
-  private static Map<String, Object> parseGenericData(Map<String, Object> data) {
+  static Map<String, Object> parseGenericData(Map<String, Object> data) {
     Map<String, Object> contextMap = new HashMap<>();
     data.forEach(
         (key, val) -> {

@@ -173,18 +173,20 @@ public class ErrorTypeUtil {
       }
     }
 
-    // 2. Extract server status code (swapped order)
+    // 2. Attempt client side error before server status code so client-side exceptions that carry
+    // a synthetic transport status code (such as DeadlineExceededException) classify as client
+    // errors (e.g., CLIENT_TIMEOUT).
+    String clientError = getClientSideError(error);
+    if (clientError != null) {
+      return clientError;
+    }
+
+    // 3. Extract server status code
     if (error instanceof ApiException) {
       String errorCode = extractServerErrorCode((ApiException) error);
       if (errorCode != null) {
         return errorCode;
       }
-    }
-
-    // 3. Attempt client side error
-    String clientError = getClientSideError(error);
-    if (clientError != null) {
-      return clientError;
     }
 
     return null;
@@ -232,13 +234,13 @@ public class ErrorTypeUtil {
 
   /**
    * Checks if the given Throwable represents a client-side timeout error. This includes socket
-   * timeouts and GAX-specific watchdog timeouts.
+   * timeouts, GAX-specific watchdog timeouts, and deadline exceeded exceptions.
    *
    * @param e The Throwable to check.
    * @return true if the error is a client timeout, false otherwise.
    */
-  private static boolean isClientTimeout(Throwable e) {
-    return hasErrorClass(e, CLIENT_TIMEOUT_EXCEPTION_CLASSES);
+  static boolean isClientTimeout(Throwable e) {
+    return hasErrorClass(getRealCause(e), CLIENT_TIMEOUT_EXCEPTION_CLASSES);
   }
 
   /**

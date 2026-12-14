@@ -17,6 +17,7 @@
 package com.google.cloud.spanner.connection;
 
 import static com.google.cloud.spanner.connection.SimpleParser.isValidIdentifierChar;
+import static com.google.cloud.spanner.connection.SimpleParser.isValidIdentifierFirstChar;
 import static com.google.cloud.spanner.connection.StatementHintParser.convertHintsToOptions;
 
 import com.google.api.core.InternalApi;
@@ -570,8 +571,8 @@ public abstract class AbstractStatementParser {
   }
 
   ParsedStatement internalParse(Statement statement, QueryOptions defaultQueryOptions) {
-    String sql = statement.getSql();
-    StatementHintParser statementHintParser = new StatementHintParser(getDialect(), sql);
+    StatementHintParser statementHintParser =
+        new StatementHintParser(getDialect(), statement.getSql());
     ReadQueryUpdateTransactionOption[] optionsFromHints = EMPTY_OPTIONS;
     if (statementHintParser.hasStatementHints()
         && !statementHintParser.getClientSideStatementHints().isEmpty()) {
@@ -579,12 +580,14 @@ public abstract class AbstractStatementParser {
           statement.toBuilder().replace(statementHintParser.getSqlWithoutClientSideHints()).build();
       optionsFromHints = convertHintsToOptions(statementHintParser.getClientSideStatementHints());
     }
-    // Create a supplier that will actually remove all comments and hints from the SQL string to be
-    // backwards compatible with anything that really needs the SQL string without comments.
+    String sql = statement.getSql();
+    // Create a supplier that removes comments from the SQL string while preserving statement hints
+    // to be backwards compatible with anything that really needs the SQL string without comments.
     Supplier<String> sqlWithoutCommentsSupplier =
         Suppliers.memoize(() -> removeCommentsAndTrim(sql));
 
-    // Get rid of any spaces/comments at the start of the string.
+    // Skip leading spaces and comments while preserving comment-style statement hints so
+    // skipHint() can scan them as SQL tokens.
     SimpleParser simpleParser = new SimpleParser(getDialect(), sql);
     simpleParser.skipWhitespaces();
     // Create a wrapper around the SQL string from the point after the first whitespace.
@@ -678,7 +681,7 @@ public abstract class AbstractStatementParser {
     // Skip any query hints at the beginning of the query.
     // We only do this if we actually know that it starts with a hint to prevent unnecessary
     // re-assigning the exact same sql string.
-    if (sql.startsWith("@")) {
+    if (startsWithStatementHint(sql)) {
       sql = removeStatementHint(sql);
     }
     if (sql.startsWith("(")) {
@@ -702,11 +705,17 @@ public abstract class AbstractStatementParser {
   @Deprecated
   public boolean isUpdateStatement(String sql) {
     // Skip any query hints at the beginning of the query.
-    if (sql.startsWith("@")) {
+    if (startsWithStatementHint(sql)) {
       sql = removeStatementHint(sql);
     }
     return statementStartsWith(sql, dmlStatements);
   }
+
+  /**
+   * Returns true if {@code sql} (already stripped of leading comments and whitespace) starts with
+   * this dialect's statement-hint prefix.
+   */
+  abstract boolean startsWithStatementHint(String sql);
 
   private boolean statementStartsWith(String sql, Iterable<String> checkStatements) {
     Preconditions.checkNotNull(sql);
@@ -758,7 +767,13 @@ public abstract class AbstractStatementParser {
   }
 
   /** Removes any statement hints at the beginning of the statement. */
-  abstract String removeStatementHint(String sql);
+  String removeStatementHint(String sql) {
+    SimpleParser parser = new SimpleParser(getDialect(), sql);
+    while (parser.peekStartHint()) {
+      parser.skipHint();
+    }
+    return removeCommentsAndTrim(sql.substring(parser.getPos()));
+  }
 
   private String removeOpeningBrackets(String sql) {
     int index = 0;
@@ -876,6 +891,37 @@ public abstract class AbstractStatementParser {
     return checkReturningClauseInternal(sql);
   }
 
+  /**
+   * Quotes and escapes the given SQL identifier using the lexical rules of this parser's dialect.
+   *
+   * @param identifier The unquoted identifier to quote and escape. Must not be null, empty, or
+   *     contain a NUL character.
+   * @return The quoted and escaped identifier.
+   * @throws SpannerException if the identifier is null, empty, or contains a NUL character.
+   */
+  @InternalApi
+  public String quoteIdentifier(String identifier) {
+    validateIdentifier(identifier);
+    return quoteIdentifierInternal(identifier);
+  }
+
+  /**
+   * Quotes and escapes a validated (non-null, non-empty, NUL-free) SQL identifier using the lexical
+   * rules of this parser's dialect.
+   */
+  abstract String quoteIdentifierInternal(String identifier);
+
+  private static void validateIdentifier(String identifier) {
+    if (identifier == null || identifier.isEmpty()) {
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INVALID_ARGUMENT, "Identifier cannot be null or empty");
+    }
+    if (identifier.indexOf('\0') >= 0) {
+      throw SpannerExceptionFactory.newSpannerException(
+          ErrorCode.INVALID_ARGUMENT, "Identifier cannot contain a NUL character");
+    }
+  }
+
   abstract Dialect getDialect();
 
   /**
@@ -921,6 +967,12 @@ public abstract class AbstractStatementParser {
   abstract boolean supportsBackslashEscape();
 
   /**
+   * Returns true if the dialect supports escape string constants prefixed with {@code E} or {@code
+   * e} (e.g. {@code E'foo\'bar'}).
+   */
+  abstract boolean supportsEscapeStringConstants();
+
+  /**
    * Returns true if the dialect supports single-line comments that start with a dash.
    *
    * <p>Example: # This is a comment
@@ -934,22 +986,38 @@ public abstract class AbstractStatementParser {
    */
   abstract boolean supportsLineFeedInQuotedString();
 
+  /**
+   * Returns true for dialects that use comment-style statement hints ({@code /&#42;@ ... &#42;/})
+   * outside of regular block comments and string literals.
+   */
+  abstract boolean supportsCommentStyleHints();
+
   /** Returns the query parameter prefix that should be used for this dialect. */
   abstract String getQueryParameterPrefix();
 
-  /** Reads a dollar-quoted string literal from position index in the given sql string. */
+  /**
+   * Parses a dollar-quote tag starting at {@code index} (the character immediately following an
+   * opening or closing {@code '$'}) up to the matching {@code '$'}.
+   *
+   * <p>Returns {@code ""} for an empty {@code $$} delimiter, the tag name when the tag starts with
+   * {@link SimpleParser#isValidIdentifierFirstChar(char)} (which excludes ASCII and non-letter
+   * Unicode digits such as {@code '١'}) and continues with {@link
+   * SimpleParser#isValidIdentifierChar(char)}, or {@code null} if no valid dollar-quote tag starts
+   * at {@code index}.
+   */
   String parseDollarQuotedString(String sql, int index) {
-    // Look ahead to the next dollar sign (if any). Everything in between is the quote tag.
-    StringBuilder tag = new StringBuilder();
+    // Look ahead to the next dollar sign (if any). An empty tag ($$) is valid, while any non-empty
+    // tag must start with a valid identifier-start character so positional parameters ($1) are not
+    // mistaken for dollar-quote tags.
+    int startIndex = index;
     while (index < sql.length()) {
       char c = sql.charAt(index);
       if (c == DOLLAR) {
-        return tag.toString();
+        return index == startIndex ? "" : sql.substring(startIndex, index);
       }
-      if (!isValidIdentifierChar(c)) {
+      if (index == startIndex ? !isValidIdentifierFirstChar(c) : !isValidIdentifierChar(c)) {
         break;
       }
-      tag.append(c);
       index++;
     }
     return null;
@@ -970,6 +1038,17 @@ public abstract class AbstractStatementParser {
         || (supportsBacktickQuote() && currentChar == BACKTICK_QUOTE)) {
       appendIfNotNull(result, currentChar);
       return skipQuoted(sql, currentIndex, currentChar, result);
+    } else if (supportsEscapeStringConstants()
+        && (currentChar == 'E' || currentChar == 'e')
+        && sql.length() > (currentIndex + 1)
+        && sql.charAt(currentIndex + 1) == SINGLE_QUOTE
+        && (currentIndex == 0 || !isValidIdentifierChar(sql.charAt(currentIndex - 1)))) {
+      // PostgreSQL escape string constants (E'...' / e'...') interpret backslash escapes even
+      // though standard PostgreSQL string literals do not, and can only start at a token boundary.
+      appendIfNotNull(result, currentChar);
+      appendIfNotNull(result, SINGLE_QUOTE);
+      return skipQuoted(
+          sql, currentIndex + 1, SINGLE_QUOTE, null, result, /* allowBackslashEscape= */ true);
     } else if (supportsDollarQuotedStrings() && currentChar == DOLLAR) {
       String dollarTag = parseDollarQuotedString(sql, currentIndex + 1);
       if (dollarTag != null) {
@@ -977,6 +1056,20 @@ public abstract class AbstractStatementParser {
         return skipQuoted(
             sql, currentIndex + dollarTag.length() + 1, currentChar, dollarTag, result);
       }
+    } else if (supportsDollarQuotedStrings()
+        && isValidIdentifierFirstChar(currentChar)
+        // Dialects with dollar-quoted strings treat '$' as an identifier character, so consume
+        // the whole identifier to avoid opening a literal mid-identifier (while keeping 1-char
+        // steps in GoogleSQL and skipping exponent suffixes like 10e2returning*).
+        && (currentIndex == 0 || !Character.isDigit(sql.charAt(currentIndex - 1)))) {
+      int endIndex = currentIndex + 1;
+      while (endIndex < sql.length() && isValidIdentifierChar(sql.charAt(endIndex))) {
+        endIndex++;
+      }
+      if (result != null) {
+        result.append(sql, currentIndex, endIndex);
+      }
+      return endIndex;
     } else if (currentChar == HYPHEN
         && sql.length() > (currentIndex + 1)
         && sql.charAt(currentIndex + 1) == HYPHEN) {
@@ -986,6 +1079,13 @@ public abstract class AbstractStatementParser {
     } else if (currentChar == SLASH
         && sql.length() > (currentIndex + 1)
         && sql.charAt(currentIndex + 1) == ASTERISK) {
+      if (supportsCommentStyleHints()
+          && sql.startsWith(SimpleParser.COMMENT_STYLE_START_HINT, currentIndex)) {
+        // Treat '/*@' as a hint-start token rather than a block comment so quoted literals inside
+        // hints are scanned by skipQuoted().
+        appendIfNotNull(result, SimpleParser.COMMENT_STYLE_START_HINT);
+        return currentIndex + SimpleParser.COMMENT_STYLE_START_HINT.length();
+      }
       return skipMultiLineComment(sql, currentIndex, result);
     }
 
@@ -1005,7 +1105,7 @@ public abstract class AbstractStatementParser {
       int prefixLength,
       int startIndex,
       @Nullable StringBuilder result) {
-    SimpleParser simpleParser = new SimpleParser(dialect, sql, startIndex, false);
+    SimpleParser simpleParser = new SimpleParser(dialect, sql, startIndex);
     if (simpleParser.skipSingleLineComment(prefixLength)) {
       appendIfNotNull(result, sql.substring(startIndex, simpleParser.getPos()));
     }
@@ -1014,17 +1114,18 @@ public abstract class AbstractStatementParser {
 
   /** Skips a multi-line comment from startIndex and adds it to result if result is not null. */
   int skipMultiLineComment(String sql, int startIndex, @Nullable StringBuilder result) {
-    SimpleParser simpleParser = new SimpleParser(getDialect(), sql, startIndex, false);
-    if (simpleParser.skipMultiLineComment()) {
-      appendIfNotNull(result, sql.substring(startIndex, simpleParser.getPos()));
-    }
+    SimpleParser simpleParser = new SimpleParser(getDialect(), sql, startIndex);
+    simpleParser.skipMultiLineComment();
+    // Always preserve the comment text even when unterminated so malformed SQL is not truncated
+    // before reaching the server.
+    appendIfNotNull(result, sql.substring(startIndex, simpleParser.getPos()));
     return simpleParser.getPos();
   }
 
   /** Skips a quoted string from startIndex. */
   private int skipQuoted(
       String sql, int startIndex, char startQuote, @Nullable StringBuilder result) {
-    return skipQuoted(sql, startIndex, startQuote, null, result);
+    return skipQuoted(sql, startIndex, startQuote, null, result, supportsBackslashEscape());
   }
 
   /**
@@ -1037,6 +1138,16 @@ public abstract class AbstractStatementParser {
       char startQuote,
       @Nullable String dollarTag,
       @Nullable StringBuilder result) {
+    return skipQuoted(sql, startIndex, startQuote, dollarTag, result, supportsBackslashEscape());
+  }
+
+  int skipQuoted(
+      String sql,
+      int startIndex,
+      char startQuote,
+      @Nullable String dollarTag,
+      @Nullable StringBuilder result,
+      boolean allowBackslashEscape) {
     boolean isTripleQuoted =
         supportsTripleQuotedStrings()
             && sql.length() > startIndex + 2
@@ -1080,7 +1191,7 @@ public abstract class AbstractStatementParser {
           appendIfNotNull(result, currentChar);
           return currentIndex + 1;
         }
-      } else if (supportsBackslashEscape()
+      } else if (allowBackslashEscape
           && currentChar == BACKSLASH
           && length > currentIndex + 1
           && (sql.charAt(currentIndex + 1) == startQuote
@@ -1092,7 +1203,9 @@ public abstract class AbstractStatementParser {
         appendIfNotNull(result, sql.charAt(currentIndex + 1));
         currentIndex += 2;
         continue;
-      } else if (currentChar == '\n' && !isTripleQuoted && !supportsLineFeedInQuotedString()) {
+      } else if ((currentChar == '\n' || currentChar == '\r')
+          && !isTripleQuoted
+          && !supportsLineFeedInQuotedString()) {
         break;
       }
       currentIndex++;

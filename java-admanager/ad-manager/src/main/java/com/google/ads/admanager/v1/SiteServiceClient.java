@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
  *   SiteName name = SiteName.of("[NETWORK_CODE]", "[SITE]");
  *   Site response = siteServiceClient.getSite(name);
@@ -215,8 +215,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SiteServiceSettings to
  * create(). For example:
@@ -228,12 +229,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SiteServiceSettings siteServiceSettings =
  *     SiteServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SiteServiceClient siteServiceClient = SiteServiceClient.create(siteServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * siteServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -243,10 +247,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SiteServiceSettings siteServiceSettings =
  *     SiteServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SiteServiceClient siteServiceClient = SiteServiceClient.create(siteServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * siteServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -312,7 +319,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   SiteName name = SiteName.of("[NETWORK_CODE]", "[SITE]");
    *   Site response = siteServiceClient.getSite(name);
@@ -340,7 +347,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String name = SiteName.of("[NETWORK_CODE]", "[SITE]").toString();
    *   Site response = siteServiceClient.getSite(name);
@@ -367,7 +374,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   GetSiteRequest request =
    *       GetSiteRequest.newBuilder()
@@ -395,7 +402,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   GetSiteRequest request =
    *       GetSiteRequest.newBuilder()
@@ -422,7 +429,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Site element : siteServiceClient.listSites(parent).iterateAll()) {
@@ -452,7 +459,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Site element : siteServiceClient.listSites(parent).iterateAll()) {
@@ -481,7 +488,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   ListSitesRequest request =
    *       ListSitesRequest.newBuilder()
@@ -516,7 +523,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   ListSitesRequest request =
    *       ListSitesRequest.newBuilder()
@@ -550,7 +557,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   ListSitesRequest request =
    *       ListSitesRequest.newBuilder()
@@ -591,7 +598,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   Site site = Site.newBuilder().build();
@@ -624,7 +631,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   Site site = Site.newBuilder().build();
@@ -654,7 +661,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   CreateSiteRequest request =
    *       CreateSiteRequest.newBuilder()
@@ -683,7 +690,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   CreateSiteRequest request =
    *       CreateSiteRequest.newBuilder()
@@ -711,7 +718,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateSiteRequest> requests = new ArrayList<>();
@@ -746,7 +753,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateSiteRequest> requests = new ArrayList<>();
@@ -778,7 +785,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchCreateSitesRequest request =
    *       BatchCreateSitesRequest.newBuilder()
@@ -807,7 +814,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchCreateSitesRequest request =
    *       BatchCreateSitesRequest.newBuilder()
@@ -837,7 +844,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   Site site = Site.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -867,7 +874,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   UpdateSiteRequest request =
    *       UpdateSiteRequest.newBuilder()
@@ -896,7 +903,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   UpdateSiteRequest request =
    *       UpdateSiteRequest.newBuilder()
@@ -924,7 +931,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateSiteRequest> requests = new ArrayList<>();
@@ -959,7 +966,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateSiteRequest> requests = new ArrayList<>();
@@ -991,7 +998,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchUpdateSitesRequest request =
    *       BatchUpdateSitesRequest.newBuilder()
@@ -1020,7 +1027,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchUpdateSitesRequest request =
    *       BatchUpdateSitesRequest.newBuilder()
@@ -1050,7 +1057,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1059,7 +1066,8 @@ public class SiteServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `Site` objects to deactivate.
+   * @param names Required. The resource names of the `Site` objects to deactivate. Format:
+   *     `networks/{network_code}/sites/{site_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateSitesResponse batchDeactivateSites(
@@ -1083,7 +1091,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1092,7 +1100,8 @@ public class SiteServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `Site` objects to deactivate.
+   * @param names Required. The resource names of the `Site` objects to deactivate. Format:
+   *     `networks/{network_code}/sites/{site_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchDeactivateSitesResponse batchDeactivateSites(
@@ -1113,7 +1122,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchDeactivateSitesRequest request =
    *       BatchDeactivateSitesRequest.newBuilder()
@@ -1143,7 +1152,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchDeactivateSitesRequest request =
    *       BatchDeactivateSitesRequest.newBuilder()
@@ -1173,7 +1182,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1183,7 +1192,8 @@ public class SiteServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `Site` objects to submit for approval.
+   * @param names Required. The resource names of the `Site` objects to submit for approval. Format:
+   *     `networks/{network_code}/sites/{site_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchSubmitSitesForApprovalResponse batchSubmitSitesForApproval(
@@ -1207,7 +1217,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1217,7 +1227,8 @@ public class SiteServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Format: `networks/{network_code}`
-   * @param names Required. The resource names of the `Site` objects to submit for approval.
+   * @param names Required. The resource names of the `Site` objects to submit for approval. Format:
+   *     `networks/{network_code}/sites/{site_id}`
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final BatchSubmitSitesForApprovalResponse batchSubmitSitesForApproval(
@@ -1241,7 +1252,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchSubmitSitesForApprovalRequest request =
    *       BatchSubmitSitesForApprovalRequest.newBuilder()
@@ -1272,7 +1283,7 @@ public class SiteServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
    *   BatchSubmitSitesForApprovalRequest request =
    *       BatchSubmitSitesForApprovalRequest.newBuilder()

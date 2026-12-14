@@ -130,10 +130,10 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
           .build();
 
   /**
-   * Default jwt audience is always the service name unless it's override to test / staging for
-   * testing.
+   * Default JWT audience template using the service name and resolved universe domain unless
+   * overridden for testing.
    */
-  private static final String DEFAULT_DATA_JWT_AUDIENCE = "https://bigtable.googleapis.com/";
+  private static final String DEFAULT_DATA_JWT_AUDIENCE_TEMPLATE = "https://%s.%s/";
 
   private final String projectId;
   private final String instanceId;
@@ -147,7 +147,7 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
   private final MetricsProvider metricsProvider;
   @Nullable private final String metricsEndpoint;
   private final boolean areInternalMetricsEnabled;
-  private final String jwtAudience;
+  @Nullable private final String jwtAudience;
 
   @InternalApi
   public enum DirectPathConfig {
@@ -233,6 +233,21 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
     return ImmutableMap.of();
   }
 
+  /**
+   * Returns the JWT audience for data plane requests, defaulting to {@code
+   * https://bigtable.<universeDomain>/} when not explicitly overridden.
+   */
+  String getJwtAudience() {
+    if (jwtAudience != null) {
+      return jwtAudience;
+    }
+    return String.format(DEFAULT_DATA_JWT_AUDIENCE_TEMPLATE, getServiceName(), getUniverseDomain());
+  }
+
+  /**
+   * Gets the {@link MetricsProvider} used to configure caller-owned OpenTelemetry client-side
+   * metrics export.
+   */
   public MetricsProvider getMetricsProvider() {
     return metricsProvider;
   }
@@ -262,6 +277,14 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
     return metricsEndpoint;
   }
 
+  /**
+   * Returns whether built-in Cloud Monitoring client-side metrics export ({@code
+   * bigtable.googleapis.com/internal/client/*}) is enabled.
+   *
+   * <p>Built-in Cloud Monitoring export is enabled by default and can be disabled with {@link
+   * Builder#disableInternalMetrics()}. This setting is independent of caller-owned OpenTelemetry
+   * export configured via {@link Builder#setMetricsProvider(MetricsProvider)}.
+   */
   public boolean areInternalMetricsEnabled() {
     return areInternalMetricsEnabled;
   }
@@ -609,7 +632,7 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
     private String instanceId;
     private String appProfileId;
     private boolean isRefreshingChannel;
-    private String jwtAudience;
+    @Nullable private String jwtAudience;
     private boolean sessionsEnabled = true;
 
     private final ClientOperationSettings.Builder perOpSettings;
@@ -637,7 +660,6 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
       setCredentialsProvider(defaultCredentialsProviderBuilder().build());
       metricsProvider = DefaultMetricsProvider.INSTANCE;
       this.areInternalMetricsEnabled = true;
-      this.jwtAudience = DEFAULT_DATA_JWT_AUDIENCE;
       this.sessionsEnabled = !SESSIONS_DISABLE_ENV_VAR;
 
       // Defaults provider
@@ -807,7 +829,7 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
 
     /** Set the jwt audience override. */
     @InternalApi("Used for internal testing")
-    public Builder setJwtAudience(String audience) {
+    public Builder setJwtAudience(@Nullable String audience) {
       this.jwtAudience = audience;
       return this;
     }
@@ -819,25 +841,35 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
     }
 
     /**
-     * Sets the {@link MetricsProvider}.
+     * Sets the {@link MetricsProvider} that controls client-side metrics export to a caller-owned
+     * OpenTelemetry destination.
      *
-     * <p>By default, this is set to {@link
-     * com.google.cloud.bigtable.data.v2.stub.metrics.DefaultMetricsProvider#INSTANCE} which will
-     * collect and export client side metrics.
+     * <p>By default, this is set to {@link DefaultMetricsProvider#INSTANCE}, which does not
+     * configure a caller-owned OpenTelemetry destination. Use {@link
+     * com.google.cloud.bigtable.data.v2.stub.metrics.CustomOpenTelemetryMetricsProvider#create(io.opentelemetry.api.OpenTelemetry)}
+     * to record client-side metrics on a caller-owned OpenTelemetry instance, or {@link
+     * com.google.cloud.bigtable.data.v2.stub.metrics.NoopMetricsProvider#INSTANCE} to explicitly
+     * disable caller-owned metrics export (for example, to override a previously configured {@code
+     * CustomOpenTelemetryMetricsProvider} via {@link EnhancedBigtableStubSettings#toBuilder()}).
      *
-     * <p>To disable client side metrics, set it to {@link
-     * com.google.cloud.bigtable.data.v2.stub.metrics.NoopMetricsProvider#INSTANCE}.
-     *
-     * <p>To use a custom OpenTelemetry instance, refer to {@link
-     * com.google.cloud.bigtable.data.v2.stub.metrics.CustomOpenTelemetryMetricsProvider} on how to
-     * set it up.
+     * <p>This setting is independent of built-in Cloud Monitoring export ({@code
+     * bigtable.googleapis.com/internal/client/*}), which is enabled by default and controlled
+     * separately by {@link #disableInternalMetrics()}. Neither {@link
+     * DefaultMetricsProvider#INSTANCE} nor {@link
+     * com.google.cloud.bigtable.data.v2.stub.metrics.NoopMetricsProvider#INSTANCE} disables
+     * built-in Cloud Monitoring export, and a {@link
+     * com.google.cloud.bigtable.data.v2.stub.metrics.CustomOpenTelemetryMetricsProvider} continues
+     * recording even when {@link #disableInternalMetrics()} is called.
      */
     public Builder setMetricsProvider(MetricsProvider metricsProvider) {
       this.metricsProvider = Preconditions.checkNotNull(metricsProvider);
       return this;
     }
 
-    /** Gets the {@link MetricsProvider}. */
+    /**
+     * Gets the {@link MetricsProvider} used to configure caller-owned OpenTelemetry client-side
+     * metrics export.
+     */
     public MetricsProvider getMetricsProvider() {
       return this.metricsProvider;
     }
@@ -860,13 +892,28 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
       return metricsEndpoint;
     }
 
-    /** Disable collection of internal metrics that help google detect issues accessing Bigtable. */
+    /**
+     * Disables built-in Cloud Monitoring client-side metrics export ({@code
+     * bigtable.googleapis.com/internal/client/*}).
+     *
+     * <p>Built-in Cloud Monitoring export is enabled by default to publish client-side telemetry to
+     * Cloud Monitoring. This setting is independent of caller-owned OpenTelemetry export configured
+     * via {@link #setMetricsProvider(MetricsProvider)}; calling this method does not disable a
+     * {@link com.google.cloud.bigtable.data.v2.stub.metrics.CustomOpenTelemetryMetricsProvider}.
+     */
     public Builder disableInternalMetrics() {
       this.areInternalMetricsEnabled = false;
       return this;
     }
 
-    /** Checks if internal metrics are disabled */
+    /**
+     * Returns whether built-in Cloud Monitoring client-side metrics export ({@code
+     * bigtable.googleapis.com/internal/client/*}) is enabled on this builder.
+     *
+     * <p>Built-in Cloud Monitoring export is enabled by default and disabled by {@link
+     * #disableInternalMetrics()}. This setting is independent of caller-owned OpenTelemetry export
+     * configured via {@link #setMetricsProvider(MetricsProvider)}.
+     */
     public boolean areInternalMetricsEnabled() {
       return areInternalMetricsEnabled;
     }
@@ -882,7 +929,8 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
       return ImmutableMap.of();
     }
 
-    /** Return the jwt audience override. */
+    /** Return the jwt audience override, or null to derive from the universe domain. */
+    @Nullable
     String getJwtAudience() {
       return this.jwtAudience;
     }
@@ -1054,7 +1102,7 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
         .add("metricsProvider", metricsProvider)
         .add("metricsEndpoint", metricsEndpoint)
         .add("areInternalMetricsEnabled", areInternalMetricsEnabled)
-        .add("jwtAudience", jwtAudience)
+        .add("jwtAudience", getJwtAudience())
         .add("directPathConfig", getDirectPathConfig().toString())
         .add("sessionsEnabled", sessionsEnabled)
         .add("parent", super.toString())

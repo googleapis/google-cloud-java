@@ -2377,6 +2377,67 @@ public final class DesignCenterGrpc {
   }
 
   private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest,
+          com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportResponse>
+      getFetchSharedTemplateRevisionAssessmentReportMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "FetchSharedTemplateRevisionAssessmentReport",
+      requestType =
+          com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest.class,
+      responseType =
+          com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportResponse
+              .class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest,
+          com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportResponse>
+      getFetchSharedTemplateRevisionAssessmentReportMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest,
+            com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportResponse>
+        getFetchSharedTemplateRevisionAssessmentReportMethod;
+    if ((getFetchSharedTemplateRevisionAssessmentReportMethod =
+            DesignCenterGrpc.getFetchSharedTemplateRevisionAssessmentReportMethod)
+        == null) {
+      synchronized (DesignCenterGrpc.class) {
+        if ((getFetchSharedTemplateRevisionAssessmentReportMethod =
+                DesignCenterGrpc.getFetchSharedTemplateRevisionAssessmentReportMethod)
+            == null) {
+          DesignCenterGrpc.getFetchSharedTemplateRevisionAssessmentReportMethod =
+              getFetchSharedTemplateRevisionAssessmentReportMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.designcenter.v1
+                              .FetchSharedTemplateRevisionAssessmentReportRequest,
+                          com.google.cloud.designcenter.v1
+                              .FetchSharedTemplateRevisionAssessmentReportResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(
+                              SERVICE_NAME, "FetchSharedTemplateRevisionAssessmentReport"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.designcenter.v1
+                                  .FetchSharedTemplateRevisionAssessmentReportRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.designcenter.v1
+                                  .FetchSharedTemplateRevisionAssessmentReportResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new DesignCenterMethodDescriptorSupplier(
+                              "FetchSharedTemplateRevisionAssessmentReport"))
+                      .build();
+        }
+      }
+    }
+    return getFetchSharedTemplateRevisionAssessmentReportMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
           com.google.cloud.designcenter.v1.CreateCatalogTemplateRevisionRequest,
           com.google.longrunning.Operation>
       getCreateCatalogTemplateRevisionMethod;
@@ -2528,6 +2589,68 @@ public final class DesignCenterGrpc {
       }
     }
     return getListCatalogTemplateRevisionsMethod;
+  }
+
+  private static volatile io.grpc.MethodDescriptor<
+          com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest,
+          com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportResponse>
+      getFetchCatalogTemplateRevisionAssessmentReportMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "FetchCatalogTemplateRevisionAssessmentReport",
+      requestType =
+          com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest
+              .class,
+      responseType =
+          com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportResponse
+              .class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<
+          com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest,
+          com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportResponse>
+      getFetchCatalogTemplateRevisionAssessmentReportMethod() {
+    io.grpc.MethodDescriptor<
+            com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest,
+            com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportResponse>
+        getFetchCatalogTemplateRevisionAssessmentReportMethod;
+    if ((getFetchCatalogTemplateRevisionAssessmentReportMethod =
+            DesignCenterGrpc.getFetchCatalogTemplateRevisionAssessmentReportMethod)
+        == null) {
+      synchronized (DesignCenterGrpc.class) {
+        if ((getFetchCatalogTemplateRevisionAssessmentReportMethod =
+                DesignCenterGrpc.getFetchCatalogTemplateRevisionAssessmentReportMethod)
+            == null) {
+          DesignCenterGrpc.getFetchCatalogTemplateRevisionAssessmentReportMethod =
+              getFetchCatalogTemplateRevisionAssessmentReportMethod =
+                  io.grpc.MethodDescriptor
+                      .<com.google.cloud.designcenter.v1
+                              .FetchCatalogTemplateRevisionAssessmentReportRequest,
+                          com.google.cloud.designcenter.v1
+                              .FetchCatalogTemplateRevisionAssessmentReportResponse>
+                          newBuilder()
+                      .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+                      .setFullMethodName(
+                          generateFullMethodName(
+                              SERVICE_NAME, "FetchCatalogTemplateRevisionAssessmentReport"))
+                      .setSampledToLocalTracing(true)
+                      .setRequestMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.designcenter.v1
+                                  .FetchCatalogTemplateRevisionAssessmentReportRequest
+                                  .getDefaultInstance()))
+                      .setResponseMarshaller(
+                          io.grpc.protobuf.ProtoUtils.marshaller(
+                              com.google.cloud.designcenter.v1
+                                  .FetchCatalogTemplateRevisionAssessmentReportResponse
+                                  .getDefaultInstance()))
+                      .setSchemaDescriptor(
+                          new DesignCenterMethodDescriptorSupplier(
+                              "FetchCatalogTemplateRevisionAssessmentReport"))
+                      .build();
+        }
+      }
+    }
+    return getFetchCatalogTemplateRevisionAssessmentReportMethod;
   }
 
   private static volatile io.grpc.MethodDescriptor<
@@ -4696,6 +4819,23 @@ public final class DesignCenterGrpc {
      *
      *
      * <pre>
+     * Fetches the assessment report of a shared template revision if present.
+     * </pre>
+     */
+    default void fetchSharedTemplateRevisionAssessmentReport(
+        com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest request,
+        io.grpc.stub.StreamObserver<
+                com.google.cloud.designcenter.v1
+                    .FetchSharedTemplateRevisionAssessmentReportResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getFetchSharedTemplateRevisionAssessmentReportMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Creates a template revision.
      * </pre>
      */
@@ -4735,6 +4875,24 @@ public final class DesignCenterGrpc {
             responseObserver) {
       io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
           getListCatalogTemplateRevisionsMethod(), responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches the assessment report of a catalog template revision if present.
+     * </pre>
+     */
+    default void fetchCatalogTemplateRevisionAssessmentReport(
+        com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest
+            request,
+        io.grpc.stub.StreamObserver<
+                com.google.cloud.designcenter.v1
+                    .FetchCatalogTemplateRevisionAssessmentReportResponse>
+            responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(
+          getFetchCatalogTemplateRevisionAssessmentReportMethod(), responseObserver);
     }
 
     /**
@@ -6007,6 +6165,26 @@ public final class DesignCenterGrpc {
      *
      *
      * <pre>
+     * Fetches the assessment report of a shared template revision if present.
+     * </pre>
+     */
+    public void fetchSharedTemplateRevisionAssessmentReport(
+        com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest request,
+        io.grpc.stub.StreamObserver<
+                com.google.cloud.designcenter.v1
+                    .FetchSharedTemplateRevisionAssessmentReportResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel()
+              .newCall(getFetchSharedTemplateRevisionAssessmentReportMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Creates a template revision.
      * </pre>
      */
@@ -6050,6 +6228,27 @@ public final class DesignCenterGrpc {
             responseObserver) {
       io.grpc.stub.ClientCalls.asyncUnaryCall(
           getChannel().newCall(getListCatalogTemplateRevisionsMethod(), getCallOptions()),
+          request,
+          responseObserver);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches the assessment report of a catalog template revision if present.
+     * </pre>
+     */
+    public void fetchCatalogTemplateRevisionAssessmentReport(
+        com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest
+            request,
+        io.grpc.stub.StreamObserver<
+                com.google.cloud.designcenter.v1
+                    .FetchCatalogTemplateRevisionAssessmentReportResponse>
+            responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel()
+              .newCall(getFetchCatalogTemplateRevisionAssessmentReportMethod(), getCallOptions()),
           request,
           responseObserver);
     }
@@ -7254,6 +7453,25 @@ public final class DesignCenterGrpc {
      *
      *
      * <pre>
+     * Fetches the assessment report of a shared template revision if present.
+     * </pre>
+     */
+    public com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportResponse
+        fetchSharedTemplateRevisionAssessmentReport(
+            com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest
+                request)
+            throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(),
+          getFetchSharedTemplateRevisionAssessmentReportMethod(),
+          getCallOptions(),
+          request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Creates a template revision.
      * </pre>
      */
@@ -7291,6 +7509,25 @@ public final class DesignCenterGrpc {
             throws io.grpc.StatusException {
       return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
           getChannel(), getListCatalogTemplateRevisionsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches the assessment report of a catalog template revision if present.
+     * </pre>
+     */
+    public com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportResponse
+        fetchCatalogTemplateRevisionAssessmentReport(
+            com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest
+                request)
+            throws io.grpc.StatusException {
+      return io.grpc.stub.ClientCalls.blockingV2UnaryCall(
+          getChannel(),
+          getFetchCatalogTemplateRevisionAssessmentReportMethod(),
+          getCallOptions(),
+          request);
     }
 
     /**
@@ -8392,6 +8629,24 @@ public final class DesignCenterGrpc {
      *
      *
      * <pre>
+     * Fetches the assessment report of a shared template revision if present.
+     * </pre>
+     */
+    public com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportResponse
+        fetchSharedTemplateRevisionAssessmentReport(
+            com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest
+                request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(),
+          getFetchSharedTemplateRevisionAssessmentReportMethod(),
+          getCallOptions(),
+          request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Creates a template revision.
      * </pre>
      */
@@ -8426,6 +8681,24 @@ public final class DesignCenterGrpc {
             com.google.cloud.designcenter.v1.ListCatalogTemplateRevisionsRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
           getChannel(), getListCatalogTemplateRevisionsMethod(), getCallOptions(), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches the assessment report of a catalog template revision if present.
+     * </pre>
+     */
+    public com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportResponse
+        fetchCatalogTemplateRevisionAssessmentReport(
+            com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest
+                request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(),
+          getFetchCatalogTemplateRevisionAssessmentReportMethod(),
+          getCallOptions(),
+          request);
     }
 
     /**
@@ -9555,6 +9828,24 @@ public final class DesignCenterGrpc {
      *
      *
      * <pre>
+     * Fetches the assessment report of a shared template revision if present.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportResponse>
+        fetchSharedTemplateRevisionAssessmentReport(
+            com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest
+                request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel()
+              .newCall(getFetchSharedTemplateRevisionAssessmentReportMethod(), getCallOptions()),
+          request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
      * Creates a template revision.
      * </pre>
      */
@@ -9594,6 +9885,24 @@ public final class DesignCenterGrpc {
             com.google.cloud.designcenter.v1.ListCatalogTemplateRevisionsRequest request) {
       return io.grpc.stub.ClientCalls.futureUnaryCall(
           getChannel().newCall(getListCatalogTemplateRevisionsMethod(), getCallOptions()), request);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Fetches the assessment report of a catalog template revision if present.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<
+            com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportResponse>
+        fetchCatalogTemplateRevisionAssessmentReport(
+            com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest
+                request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel()
+              .newCall(getFetchCatalogTemplateRevisionAssessmentReportMethod(), getCallOptions()),
+          request);
     }
 
     /**
@@ -10061,37 +10370,39 @@ public final class DesignCenterGrpc {
   private static final int METHODID_LIST_SHARED_TEMPLATES = 46;
   private static final int METHODID_GET_SHARED_TEMPLATE_REVISION = 47;
   private static final int METHODID_LIST_SHARED_TEMPLATE_REVISIONS = 48;
-  private static final int METHODID_CREATE_CATALOG_TEMPLATE_REVISION = 49;
-  private static final int METHODID_GET_CATALOG_TEMPLATE_REVISION = 50;
-  private static final int METHODID_LIST_CATALOG_TEMPLATE_REVISIONS = 51;
-  private static final int METHODID_DELETE_CATALOG_TEMPLATE_REVISION = 52;
-  private static final int METHODID_CREATE_APPLICATION = 53;
-  private static final int METHODID_GET_APPLICATION = 54;
-  private static final int METHODID_LIST_APPLICATIONS = 55;
-  private static final int METHODID_UPDATE_APPLICATION = 56;
-  private static final int METHODID_DELETE_APPLICATION = 57;
-  private static final int METHODID_DEPLOY_APPLICATION = 58;
-  private static final int METHODID_PREVIEW_APPLICATION = 59;
-  private static final int METHODID_FETCH_APPLICATION_ASSESSMENT_REPORT = 60;
-  private static final int METHODID_GENERATE_APPLICATION_ASSESSMENT_REPORT = 61;
-  private static final int METHODID_GENERATE_APPLICATION_TEMPLATE_ASSESSMENT_REPORT = 62;
-  private static final int METHODID_GENERATE_ASSESSMENT_REPORT = 63;
-  private static final int METHODID_GENERATE_TERRAFORM_PLAN_ASSESSMENT_REPORT = 64;
-  private static final int METHODID_GET_POLICY = 65;
-  private static final int METHODID_LIST_POLICIES = 66;
-  private static final int METHODID_CREATE_POLICY = 67;
-  private static final int METHODID_UPDATE_POLICY = 68;
-  private static final int METHODID_DELETE_POLICY = 69;
-  private static final int METHODID_FETCH_FRAMEWORKS = 70;
-  private static final int METHODID_GENERATE_APPLICATION_IA_C = 71;
-  private static final int METHODID_EXPORT_APPLICATION_IA_C = 72;
-  private static final int METHODID_IMPORT_APPLICATION_TEMPLATE_IA_C = 73;
-  private static final int METHODID_INGEST_APPLICATION_TEMPLATE_IA_C = 74;
-  private static final int METHODID_IMPORT_APPLICATION_IA_C = 75;
-  private static final int METHODID_REGISTER_APP_HUB_APPLICATION_RESOURCES = 76;
-  private static final int METHODID_LIST_APPLICATION_TEMPLATE_SYSTEM_REVISIONS = 77;
-  private static final int METHODID_GET_APPLICATION_TEMPLATE_SYSTEM_REVISION = 78;
-  private static final int METHODID_RECOMMEND_IAMROLES = 79;
+  private static final int METHODID_FETCH_SHARED_TEMPLATE_REVISION_ASSESSMENT_REPORT = 49;
+  private static final int METHODID_CREATE_CATALOG_TEMPLATE_REVISION = 50;
+  private static final int METHODID_GET_CATALOG_TEMPLATE_REVISION = 51;
+  private static final int METHODID_LIST_CATALOG_TEMPLATE_REVISIONS = 52;
+  private static final int METHODID_FETCH_CATALOG_TEMPLATE_REVISION_ASSESSMENT_REPORT = 53;
+  private static final int METHODID_DELETE_CATALOG_TEMPLATE_REVISION = 54;
+  private static final int METHODID_CREATE_APPLICATION = 55;
+  private static final int METHODID_GET_APPLICATION = 56;
+  private static final int METHODID_LIST_APPLICATIONS = 57;
+  private static final int METHODID_UPDATE_APPLICATION = 58;
+  private static final int METHODID_DELETE_APPLICATION = 59;
+  private static final int METHODID_DEPLOY_APPLICATION = 60;
+  private static final int METHODID_PREVIEW_APPLICATION = 61;
+  private static final int METHODID_FETCH_APPLICATION_ASSESSMENT_REPORT = 62;
+  private static final int METHODID_GENERATE_APPLICATION_ASSESSMENT_REPORT = 63;
+  private static final int METHODID_GENERATE_APPLICATION_TEMPLATE_ASSESSMENT_REPORT = 64;
+  private static final int METHODID_GENERATE_ASSESSMENT_REPORT = 65;
+  private static final int METHODID_GENERATE_TERRAFORM_PLAN_ASSESSMENT_REPORT = 66;
+  private static final int METHODID_GET_POLICY = 67;
+  private static final int METHODID_LIST_POLICIES = 68;
+  private static final int METHODID_CREATE_POLICY = 69;
+  private static final int METHODID_UPDATE_POLICY = 70;
+  private static final int METHODID_DELETE_POLICY = 71;
+  private static final int METHODID_FETCH_FRAMEWORKS = 72;
+  private static final int METHODID_GENERATE_APPLICATION_IA_C = 73;
+  private static final int METHODID_EXPORT_APPLICATION_IA_C = 74;
+  private static final int METHODID_IMPORT_APPLICATION_TEMPLATE_IA_C = 75;
+  private static final int METHODID_INGEST_APPLICATION_TEMPLATE_IA_C = 76;
+  private static final int METHODID_IMPORT_APPLICATION_IA_C = 77;
+  private static final int METHODID_REGISTER_APP_HUB_APPLICATION_RESOURCES = 78;
+  private static final int METHODID_LIST_APPLICATION_TEMPLATE_SYSTEM_REVISIONS = 79;
+  private static final int METHODID_GET_APPLICATION_TEMPLATE_SYSTEM_REVISION = 80;
+  private static final int METHODID_RECOMMEND_IAMROLES = 81;
 
   private static final class MethodHandlers<Req, Resp>
       implements io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -10404,6 +10715,15 @@ public final class DesignCenterGrpc {
                       com.google.cloud.designcenter.v1.ListSharedTemplateRevisionsResponse>)
                   responseObserver);
           break;
+        case METHODID_FETCH_SHARED_TEMPLATE_REVISION_ASSESSMENT_REPORT:
+          serviceImpl.fetchSharedTemplateRevisionAssessmentReport(
+              (com.google.cloud.designcenter.v1.FetchSharedTemplateRevisionAssessmentReportRequest)
+                  request,
+              (io.grpc.stub.StreamObserver<
+                      com.google.cloud.designcenter.v1
+                          .FetchSharedTemplateRevisionAssessmentReportResponse>)
+                  responseObserver);
+          break;
         case METHODID_CREATE_CATALOG_TEMPLATE_REVISION:
           serviceImpl.createCatalogTemplateRevision(
               (com.google.cloud.designcenter.v1.CreateCatalogTemplateRevisionRequest) request,
@@ -10421,6 +10741,15 @@ public final class DesignCenterGrpc {
               (com.google.cloud.designcenter.v1.ListCatalogTemplateRevisionsRequest) request,
               (io.grpc.stub.StreamObserver<
                       com.google.cloud.designcenter.v1.ListCatalogTemplateRevisionsResponse>)
+                  responseObserver);
+          break;
+        case METHODID_FETCH_CATALOG_TEMPLATE_REVISION_ASSESSMENT_REPORT:
+          serviceImpl.fetchCatalogTemplateRevisionAssessmentReport(
+              (com.google.cloud.designcenter.v1.FetchCatalogTemplateRevisionAssessmentReportRequest)
+                  request,
+              (io.grpc.stub.StreamObserver<
+                      com.google.cloud.designcenter.v1
+                          .FetchCatalogTemplateRevisionAssessmentReportResponse>)
                   responseObserver);
           break;
         case METHODID_DELETE_CATALOG_TEMPLATE_REVISION:
@@ -10936,6 +11265,15 @@ public final class DesignCenterGrpc {
                     com.google.cloud.designcenter.v1.ListSharedTemplateRevisionsResponse>(
                     service, METHODID_LIST_SHARED_TEMPLATE_REVISIONS)))
         .addMethod(
+            getFetchSharedTemplateRevisionAssessmentReportMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.designcenter.v1
+                        .FetchSharedTemplateRevisionAssessmentReportRequest,
+                    com.google.cloud.designcenter.v1
+                        .FetchSharedTemplateRevisionAssessmentReportResponse>(
+                    service, METHODID_FETCH_SHARED_TEMPLATE_REVISION_ASSESSMENT_REPORT)))
+        .addMethod(
             getCreateCatalogTemplateRevisionMethod(),
             io.grpc.stub.ServerCalls.asyncUnaryCall(
                 new MethodHandlers<
@@ -10956,6 +11294,15 @@ public final class DesignCenterGrpc {
                     com.google.cloud.designcenter.v1.ListCatalogTemplateRevisionsRequest,
                     com.google.cloud.designcenter.v1.ListCatalogTemplateRevisionsResponse>(
                     service, METHODID_LIST_CATALOG_TEMPLATE_REVISIONS)))
+        .addMethod(
+            getFetchCatalogTemplateRevisionAssessmentReportMethod(),
+            io.grpc.stub.ServerCalls.asyncUnaryCall(
+                new MethodHandlers<
+                    com.google.cloud.designcenter.v1
+                        .FetchCatalogTemplateRevisionAssessmentReportRequest,
+                    com.google.cloud.designcenter.v1
+                        .FetchCatalogTemplateRevisionAssessmentReportResponse>(
+                    service, METHODID_FETCH_CATALOG_TEMPLATE_REVISION_ASSESSMENT_REPORT)))
         .addMethod(
             getDeleteCatalogTemplateRevisionMethod(),
             io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -11245,9 +11592,11 @@ public final class DesignCenterGrpc {
                       .addMethod(getListSharedTemplatesMethod())
                       .addMethod(getGetSharedTemplateRevisionMethod())
                       .addMethod(getListSharedTemplateRevisionsMethod())
+                      .addMethod(getFetchSharedTemplateRevisionAssessmentReportMethod())
                       .addMethod(getCreateCatalogTemplateRevisionMethod())
                       .addMethod(getGetCatalogTemplateRevisionMethod())
                       .addMethod(getListCatalogTemplateRevisionsMethod())
+                      .addMethod(getFetchCatalogTemplateRevisionAssessmentReportMethod())
                       .addMethod(getDeleteCatalogTemplateRevisionMethod())
                       .addMethod(getCreateApplicationMethod())
                       .addMethod(getGetApplicationMethod())

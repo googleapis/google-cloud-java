@@ -19,7 +19,6 @@ package com.google.cloud.deploy.v1.samples;
 // [START clouddeploy_v1_generated_CloudDeploy_Create_SetEndpoint_sync]
 import com.google.cloud.deploy.v1.CloudDeployClient;
 import com.google.cloud.deploy.v1.CloudDeploySettings;
-import com.google.cloud.deploy.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     CloudDeploySettings cloudDeploySettings =
         CloudDeploySettings.newBuilder().setEndpoint(myEndpoint).build();
     CloudDeployClient cloudDeployClient = CloudDeployClient.create(cloudDeploySettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    cloudDeployClient.close();
   }
 }
 // [END clouddeploy_v1_generated_CloudDeploy_Create_SetEndpoint_sync]

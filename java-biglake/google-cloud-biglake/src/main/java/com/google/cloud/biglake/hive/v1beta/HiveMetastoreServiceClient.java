@@ -63,7 +63,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
  *     HiveMetastoreServiceClient.create()) {
  *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -460,8 +460,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of HiveMetastoreServiceSettings
  * to create(). For example:
@@ -473,13 +474,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * HiveMetastoreServiceSettings hiveMetastoreServiceSettings =
  *     HiveMetastoreServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * HiveMetastoreServiceClient hiveMetastoreServiceClient =
  *     HiveMetastoreServiceClient.create(hiveMetastoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * hiveMetastoreServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -489,11 +493,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * HiveMetastoreServiceSettings hiveMetastoreServiceSettings =
  *     HiveMetastoreServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * HiveMetastoreServiceClient hiveMetastoreServiceClient =
  *     HiveMetastoreServiceClient.create(hiveMetastoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * hiveMetastoreServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -504,11 +511,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * HiveMetastoreServiceSettings hiveMetastoreServiceSettings =
  *     HiveMetastoreServiceSettings.newHttpJsonBuilder().build();
  * HiveMetastoreServiceClient hiveMetastoreServiceClient =
  *     HiveMetastoreServiceClient.create(hiveMetastoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * hiveMetastoreServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -576,7 +585,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -617,7 +626,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -658,7 +667,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   CreateHiveCatalogRequest request =
@@ -690,7 +699,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   CreateHiveCatalogRequest request =
@@ -722,7 +731,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   CatalogName name = CatalogName.of("[PROJECT]", "[CATALOG]");
@@ -751,7 +760,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String name = CatalogName.of("[PROJECT]", "[CATALOG]").toString();
@@ -779,7 +788,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   GetHiveCatalogRequest request =
@@ -808,7 +817,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   GetHiveCatalogRequest request =
@@ -837,7 +846,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -870,7 +879,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -901,7 +910,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   ListHiveCatalogsRequest request =
@@ -935,7 +944,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   ListHiveCatalogsRequest request =
@@ -969,7 +978,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   ListHiveCatalogsRequest request =
@@ -1010,7 +1019,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   HiveCatalog hiveCatalog = HiveCatalog.newBuilder().build();
@@ -1047,7 +1056,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   UpdateHiveCatalogRequest request =
@@ -1077,7 +1086,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   UpdateHiveCatalogRequest request =
@@ -1108,7 +1117,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   CatalogName name = CatalogName.of("[PROJECT]", "[CATALOG]");
@@ -1140,7 +1149,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String name = CatalogName.of("[PROJECT]", "[CATALOG]").toString();
@@ -1169,7 +1178,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   DeleteHiveCatalogRequest request =
@@ -1199,7 +1208,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   DeleteHiveCatalogRequest request =
@@ -1228,7 +1237,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[CATALOG]");
@@ -1269,7 +1278,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[CATALOG]").toString();
@@ -1310,7 +1319,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   CreateHiveDatabaseRequest request =
@@ -1341,7 +1350,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   CreateHiveDatabaseRequest request =
@@ -1372,7 +1381,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   NamespaceName name = NamespaceName.of("[PROJECT]", "[CATALOG]", "[DATABASE]");
@@ -1401,7 +1410,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String name = NamespaceName.of("[PROJECT]", "[CATALOG]", "[DATABASE]").toString();
@@ -1429,7 +1438,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   GetHiveDatabaseRequest request =
@@ -1458,7 +1467,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   GetHiveDatabaseRequest request =
@@ -1487,7 +1496,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[CATALOG]");
@@ -1521,7 +1530,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[CATALOG]").toString();
@@ -1553,7 +1562,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   ListHiveDatabasesRequest request =
@@ -1587,7 +1596,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   ListHiveDatabasesRequest request =
@@ -1621,7 +1630,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   ListHiveDatabasesRequest request =
@@ -1662,7 +1671,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   HiveDatabase hiveDatabase = HiveDatabase.newBuilder().build();
@@ -1698,7 +1707,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   UpdateHiveDatabaseRequest request =
@@ -1728,7 +1737,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   UpdateHiveDatabaseRequest request =
@@ -1758,7 +1767,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   NamespaceName name = NamespaceName.of("[PROJECT]", "[CATALOG]", "[DATABASE]");
@@ -1789,7 +1798,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String name = NamespaceName.of("[PROJECT]", "[CATALOG]", "[DATABASE]").toString();
@@ -1818,7 +1827,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   DeleteHiveDatabaseRequest request =
@@ -1847,7 +1856,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   DeleteHiveDatabaseRequest request =
@@ -1876,7 +1885,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   NamespaceName parent = NamespaceName.of("[PROJECT]", "[CATALOG]", "[DATABASE]");
@@ -1917,7 +1926,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String parent = NamespaceName.of("[PROJECT]", "[CATALOG]", "[DATABASE]").toString();
@@ -1957,7 +1966,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   CreateHiveTableRequest request =
@@ -1988,7 +1997,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   CreateHiveTableRequest request =
@@ -2019,7 +2028,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   TableName name = TableName.of("[PROJECT]", "[CATALOG]", "[DATABASE]", "[TABLE]");
@@ -2048,7 +2057,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String name = TableName.of("[PROJECT]", "[CATALOG]", "[DATABASE]", "[TABLE]").toString();
@@ -2076,7 +2085,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   GetHiveTableRequest request =
@@ -2105,7 +2114,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   GetHiveTableRequest request =
@@ -2134,7 +2143,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   NamespaceName parent = NamespaceName.of("[PROJECT]", "[CATALOG]", "[DATABASE]");
@@ -2167,7 +2176,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String parent = NamespaceName.of("[PROJECT]", "[CATALOG]", "[DATABASE]").toString();
@@ -2197,7 +2206,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   ListHiveTablesRequest request =
@@ -2230,7 +2239,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   ListHiveTablesRequest request =
@@ -2264,7 +2273,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   ListHiveTablesRequest request =
@@ -2305,7 +2314,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   HiveTable hiveTable = HiveTable.newBuilder().build();
@@ -2340,7 +2349,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   UpdateHiveTableRequest request =
@@ -2370,7 +2379,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   UpdateHiveTableRequest request =
@@ -2400,7 +2409,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   TableName name = TableName.of("[PROJECT]", "[CATALOG]", "[DATABASE]", "[TABLE]");
@@ -2429,7 +2438,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String name = TableName.of("[PROJECT]", "[CATALOG]", "[DATABASE]", "[TABLE]").toString();
@@ -2457,7 +2466,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   DeleteHiveTableRequest request =
@@ -2486,7 +2495,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   DeleteHiveTableRequest request =
@@ -2515,7 +2524,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   TableName parent = TableName.of("[PROJECT]", "[CATALOG]", "[DATABASE]", "[TABLE]");
@@ -2547,7 +2556,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String parent = TableName.of("[PROJECT]", "[CATALOG]", "[DATABASE]", "[TABLE]").toString();
@@ -2577,7 +2586,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   BatchCreatePartitionsRequest request =
@@ -2610,7 +2619,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   BatchCreatePartitionsRequest request =
@@ -2642,7 +2651,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   TableName parent = TableName.of("[PROJECT]", "[CATALOG]", "[DATABASE]", "[TABLE]");
@@ -2673,7 +2682,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String parent = TableName.of("[PROJECT]", "[CATALOG]", "[DATABASE]", "[TABLE]").toString();
@@ -2702,7 +2711,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   BatchDeletePartitionsRequest request =
@@ -2732,7 +2741,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   BatchDeletePartitionsRequest request =
@@ -2762,7 +2771,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   TableName parent = TableName.of("[PROJECT]", "[CATALOG]", "[DATABASE]", "[TABLE]");
@@ -2794,7 +2803,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String parent = TableName.of("[PROJECT]", "[CATALOG]", "[DATABASE]", "[TABLE]").toString();
@@ -2824,7 +2833,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   BatchUpdatePartitionsRequest request =
@@ -2856,7 +2865,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   BatchUpdatePartitionsRequest request =
@@ -2887,7 +2896,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   ListPartitionsRequest request =
@@ -2919,7 +2928,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   String name = "name3373707";
@@ -2956,7 +2965,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   FailoverHiveCatalogRequest request =
@@ -2989,7 +2998,7 @@ public class HiveMetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HiveMetastoreServiceClient hiveMetastoreServiceClient =
    *     HiveMetastoreServiceClient.create()) {
    *   FailoverHiveCatalogRequest request =

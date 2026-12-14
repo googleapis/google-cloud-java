@@ -248,26 +248,35 @@ public class EndpointLifecycleManagerTest {
     KeyRangeCacheTest.FakeEndpointCache cache = new KeyRangeCacheTest.FakeEndpointCache();
     manager =
         new EndpointLifecycleManager(
-            cache, /* probeIntervalSeconds= */ 1, Duration.ofMinutes(30), Clock.systemUTC());
+            cache,
+            /* probeIntervalSeconds= */ 60,
+            Duration.ofMinutes(30),
+            Clock.systemUTC(),
+            /* enableBackgroundProbing= */ false);
 
     registerAddresses(manager, "server1");
     awaitCondition(
         "endpoint should be created in background", () -> cache.getIfPresent("server1") != null);
 
     cache.setState("server1", KeyRangeCacheTest.EndpointHealthState.TRANSIENT_FAILURE);
-    awaitCondition(
-        "endpoint should be evicted after repeated transient failures",
-        () ->
-            !manager.isManaged("server1")
-                && manager.wasRecentlyEvictedTransientFailure("server1")
-                && cache.getIfPresent("server1") == null);
+    for (int attempt = 0; attempt < 3; attempt++) {
+      manager.probe("server1");
+    }
+    assertFalse(manager.isManaged("server1"));
+    assertTrue(manager.wasRecentlyEvictedTransientFailure("server1"));
+    assertNull(cache.getIfPresent("server1"));
 
     manager.requestEndpointRecreation("server1");
     awaitCondition(
         "endpoint should be recreated in background", () -> cache.getIfPresent("server1") != null);
-    awaitCondition(
-        "recent transient failure marker should clear once endpoint is READY again",
-        () -> !manager.wasRecentlyEvictedTransientFailure("server1"));
+
+    cache.setState("server1", KeyRangeCacheTest.EndpointHealthState.CONNECTING);
+    manager.probe("server1");
+    assertTrue(manager.wasRecentlyEvictedTransientFailure("server1"));
+
+    cache.setState("server1", KeyRangeCacheTest.EndpointHealthState.READY);
+    manager.probe("server1");
+    assertFalse(manager.wasRecentlyEvictedTransientFailure("server1"));
   }
 
   @Test
@@ -275,7 +284,11 @@ public class EndpointLifecycleManagerTest {
     KeyRangeCacheTest.FakeEndpointCache cache = new KeyRangeCacheTest.FakeEndpointCache();
     manager =
         new EndpointLifecycleManager(
-            cache, /* probeIntervalSeconds= */ 60, Duration.ofMinutes(30), Clock.systemUTC());
+            cache,
+            /* probeIntervalSeconds= */ 60,
+            Duration.ofMinutes(30),
+            Clock.systemUTC(),
+            /* enableBackgroundProbing= */ false);
 
     registerAddresses(manager, "server1");
     awaitCondition(
@@ -310,7 +323,11 @@ public class EndpointLifecycleManagerTest {
     KeyRangeCacheTest.FakeEndpointCache cache = new KeyRangeCacheTest.FakeEndpointCache();
     manager =
         new EndpointLifecycleManager(
-            cache, /* probeIntervalSeconds= */ 60, Duration.ofMinutes(30), Clock.systemUTC());
+            cache,
+            /* probeIntervalSeconds= */ 60,
+            Duration.ofMinutes(30),
+            Clock.systemUTC(),
+            /* enableBackgroundProbing= */ false);
 
     registerAddresses(manager, "server1");
     awaitCondition(
@@ -342,17 +359,22 @@ public class EndpointLifecycleManagerTest {
     KeyRangeCacheTest.FakeEndpointCache cache = new KeyRangeCacheTest.FakeEndpointCache();
     manager =
         new EndpointLifecycleManager(
-            cache, /* probeIntervalSeconds= */ 1, Duration.ofMinutes(30), Clock.systemUTC());
+            cache,
+            /* probeIntervalSeconds= */ 60,
+            Duration.ofMinutes(30),
+            Clock.systemUTC(),
+            /* enableBackgroundProbing= */ false);
 
     String finder = registerAddresses(manager, "server1");
     awaitCondition(
         "endpoint should be created in background", () -> cache.getIfPresent("server1") != null);
 
     cache.setState("server1", KeyRangeCacheTest.EndpointHealthState.TRANSIENT_FAILURE);
-    awaitCondition(
-        "endpoint should be evicted after repeated transient failures",
-        () ->
-            !manager.isManaged("server1") && manager.wasRecentlyEvictedTransientFailure("server1"));
+    for (int attempt = 0; attempt < 3; attempt++) {
+      manager.probe("server1");
+    }
+    assertFalse(manager.isManaged("server1"));
+    assertTrue(manager.wasRecentlyEvictedTransientFailure("server1"));
 
     manager.updateActiveAddresses(finder, Collections.emptySet());
 

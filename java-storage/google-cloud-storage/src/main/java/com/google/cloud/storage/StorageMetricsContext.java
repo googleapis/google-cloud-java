@@ -27,6 +27,7 @@ import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
 import io.opentelemetry.api.metrics.LongHistogram;
 import io.opentelemetry.context.Context;
+import io.opentelemetry.context.ContextKey;
 import io.opentelemetry.context.Scope;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -43,6 +44,8 @@ final class StorageMetricsContext {
 
   static final CallOptions.Key<StorageMetricsContext> GRPC_CALL_OPTIONS_KEY =
       CallOptions.Key.create("storage-metrics-context");
+  private static final ContextKey<StorageMetricsContext> CONTEXT_KEY =
+      ContextKey.named("gcp-storage-metrics-context");
 
   private static final long HTTP_STATUS_OK = 200L;
   private static final long HTTP_STATUS_UNSET = 0L;
@@ -73,7 +76,8 @@ final class StorageMetricsContext {
     this.baseAttributes = requireNonNull(baseAttributes, "baseAttributes cannot be null");
     this.clock = requireNonNull(clock, "clock cannot be null");
     this.startTimeNanos = startTimeNanos;
-    this.otelContext = requireNonNull(otelContext, "otelContext cannot be null");
+    this.otelContext =
+        requireNonNull(otelContext, "otelContext cannot be null").with(CONTEXT_KEY, this);
     this.recordOperationOnRetrierExit = recordOperationOnRetrierExit;
   }
 
@@ -371,6 +375,10 @@ final class StorageMetricsContext {
 
   static @Nullable StorageMetricsContext from(@Nullable GrpcCallContext context) {
     return context != null ? from(context.getCallOptions()) : null;
+  }
+
+  static @Nullable StorageMetricsContext fromContext(Context context) {
+    return context.get(CONTEXT_KEY);
   }
 
   CallOptions attach(@Nullable CallOptions callOptions) {

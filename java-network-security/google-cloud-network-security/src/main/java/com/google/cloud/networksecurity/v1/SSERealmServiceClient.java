@@ -60,7 +60,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
  *   SACRealmName name = SACRealmName.of("[PROJECT]", "[LOCATION]", "[SAC_REALM]");
  *   SACRealm response = sSERealmServiceClient.getSACRealm(name);
@@ -125,7 +125,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSACRealmAsync(CreateSACRealmRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSACRealmAsync(LocationName parent, SACRealm sacRealm, String sacRealmId)
  *           <li><p> createSACRealmAsync(String parent, SACRealm sacRealm, String sacRealmId)
@@ -145,7 +145,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSACRealmAsync(DeleteSACRealmRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSACRealmAsync(SACRealmName name)
  *           <li><p> deleteSACRealmAsync(String name)
@@ -204,7 +204,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSACAttachmentAsync(CreateSACAttachmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSACAttachmentAsync(LocationName parent, SACAttachment sacAttachment, String sacAttachmentId)
  *           <li><p> createSACAttachmentAsync(String parent, SACAttachment sacAttachment, String sacAttachmentId)
@@ -224,7 +224,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSACAttachmentAsync(DeleteSACAttachmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSACAttachmentAsync(SACAttachmentName name)
  *           <li><p> deleteSACAttachmentAsync(String name)
@@ -316,8 +316,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SSERealmServiceSettings to
  * create(). For example:
@@ -329,13 +330,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SSERealmServiceSettings sSERealmServiceSettings =
  *     SSERealmServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SSERealmServiceClient sSERealmServiceClient =
  *     SSERealmServiceClient.create(sSERealmServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sSERealmServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -345,11 +349,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SSERealmServiceSettings sSERealmServiceSettings =
  *     SSERealmServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SSERealmServiceClient sSERealmServiceClient =
  *     SSERealmServiceClient.create(sSERealmServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sSERealmServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -427,7 +434,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (SACRealm element : sSERealmServiceClient.listSACRealms(parent).iterateAll()) {
@@ -458,7 +465,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (SACRealm element : sSERealmServiceClient.listSACRealms(parent).iterateAll()) {
@@ -486,7 +493,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   ListSACRealmsRequest request =
    *       ListSACRealmsRequest.newBuilder()
@@ -520,7 +527,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   ListSACRealmsRequest request =
    *       ListSACRealmsRequest.newBuilder()
@@ -555,7 +562,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   ListSACRealmsRequest request =
    *       ListSACRealmsRequest.newBuilder()
@@ -596,7 +603,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   SACRealmName name = SACRealmName.of("[PROJECT]", "[LOCATION]", "[SAC_REALM]");
    *   SACRealm response = sSERealmServiceClient.getSACRealm(name);
@@ -624,7 +631,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   String name = SACRealmName.of("[PROJECT]", "[LOCATION]", "[SAC_REALM]").toString();
    *   SACRealm response = sSERealmServiceClient.getSACRealm(name);
@@ -651,7 +658,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   GetSACRealmRequest request =
    *       GetSACRealmRequest.newBuilder()
@@ -679,7 +686,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   GetSACRealmRequest request =
    *       GetSACRealmRequest.newBuilder()
@@ -706,7 +713,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   SACRealm sacRealm = SACRealm.newBuilder().build();
@@ -748,7 +755,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   SACRealm sacRealm = SACRealm.newBuilder().build();
@@ -790,7 +797,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   CreateSACRealmRequest request =
    *       CreateSACRealmRequest.newBuilder()
@@ -822,7 +829,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   CreateSACRealmRequest request =
    *       CreateSACRealmRequest.newBuilder()
@@ -854,7 +861,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   CreateSACRealmRequest request =
    *       CreateSACRealmRequest.newBuilder()
@@ -885,7 +892,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   SACRealmName name = SACRealmName.of("[PROJECT]", "[LOCATION]", "[SAC_REALM]");
    *   sSERealmServiceClient.deleteSACRealmAsync(name).get();
@@ -914,7 +921,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   String name = SACRealmName.of("[PROJECT]", "[LOCATION]", "[SAC_REALM]").toString();
    *   sSERealmServiceClient.deleteSACRealmAsync(name).get();
@@ -941,7 +948,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   DeleteSACRealmRequest request =
    *       DeleteSACRealmRequest.newBuilder()
@@ -971,7 +978,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   DeleteSACRealmRequest request =
    *       DeleteSACRealmRequest.newBuilder()
@@ -1001,7 +1008,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   DeleteSACRealmRequest request =
    *       DeleteSACRealmRequest.newBuilder()
@@ -1030,7 +1037,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (SACAttachment element : sSERealmServiceClient.listSACAttachments(parent).iterateAll()) {
@@ -1061,7 +1068,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (SACAttachment element : sSERealmServiceClient.listSACAttachments(parent).iterateAll()) {
@@ -1090,7 +1097,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   ListSACAttachmentsRequest request =
    *       ListSACAttachmentsRequest.newBuilder()
@@ -1125,7 +1132,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   ListSACAttachmentsRequest request =
    *       ListSACAttachmentsRequest.newBuilder()
@@ -1160,7 +1167,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   ListSACAttachmentsRequest request =
    *       ListSACAttachmentsRequest.newBuilder()
@@ -1202,7 +1209,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   SACAttachmentName name = SACAttachmentName.of("[PROJECT]", "[LOCATION]", "[SAC_ATTACHMENT]");
    *   SACAttachment response = sSERealmServiceClient.getSACAttachment(name);
@@ -1230,7 +1237,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   String name = SACAttachmentName.of("[PROJECT]", "[LOCATION]", "[SAC_ATTACHMENT]").toString();
    *   SACAttachment response = sSERealmServiceClient.getSACAttachment(name);
@@ -1257,7 +1264,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   GetSACAttachmentRequest request =
    *       GetSACAttachmentRequest.newBuilder()
@@ -1286,7 +1293,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   GetSACAttachmentRequest request =
    *       GetSACAttachmentRequest.newBuilder()
@@ -1315,7 +1322,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   SACAttachment sacAttachment = SACAttachment.newBuilder().build();
@@ -1359,7 +1366,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   SACAttachment sacAttachment = SACAttachment.newBuilder().build();
@@ -1403,7 +1410,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   CreateSACAttachmentRequest request =
    *       CreateSACAttachmentRequest.newBuilder()
@@ -1435,7 +1442,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   CreateSACAttachmentRequest request =
    *       CreateSACAttachmentRequest.newBuilder()
@@ -1467,7 +1474,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   CreateSACAttachmentRequest request =
    *       CreateSACAttachmentRequest.newBuilder()
@@ -1498,7 +1505,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   SACAttachmentName name = SACAttachmentName.of("[PROJECT]", "[LOCATION]", "[SAC_ATTACHMENT]");
    *   sSERealmServiceClient.deleteSACAttachmentAsync(name).get();
@@ -1529,7 +1536,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   String name = SACAttachmentName.of("[PROJECT]", "[LOCATION]", "[SAC_ATTACHMENT]").toString();
    *   sSERealmServiceClient.deleteSACAttachmentAsync(name).get();
@@ -1557,7 +1564,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   DeleteSACAttachmentRequest request =
    *       DeleteSACAttachmentRequest.newBuilder()
@@ -1588,7 +1595,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   DeleteSACAttachmentRequest request =
    *       DeleteSACAttachmentRequest.newBuilder()
@@ -1619,7 +1626,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   DeleteSACAttachmentRequest request =
    *       DeleteSACAttachmentRequest.newBuilder()
@@ -1661,7 +1668,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1706,7 +1713,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1752,7 +1759,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1792,7 +1799,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = sSERealmServiceClient.getLocation(request);
@@ -1817,7 +1824,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = sSERealmServiceClient.getLocationCallable().futureCall(request);
@@ -1843,7 +1850,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1878,7 +1885,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1911,7 +1918,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1944,7 +1951,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1980,7 +1987,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -2017,7 +2024,7 @@ public class SSERealmServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SSERealmServiceClient sSERealmServiceClient = SSERealmServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

@@ -41,7 +41,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PlacesClient placesClient = PlacesClient.create()) {
  *   SearchNearbyRequest request =
  *       SearchNearbyRequest.newBuilder()
@@ -155,8 +155,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PlacesSettings to create().
  * For example:
@@ -168,12 +169,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PlacesSettings placesSettings =
  *     PlacesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PlacesClient placesClient = PlacesClient.create(placesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * placesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -183,9 +187,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PlacesSettings placesSettings = PlacesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PlacesClient placesClient = PlacesClient.create(placesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * placesClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -196,9 +203,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PlacesSettings placesSettings = PlacesSettings.newHttpJsonBuilder().build();
  * PlacesClient placesClient = PlacesClient.create(placesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * placesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -263,7 +272,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   SearchNearbyRequest request =
    *       SearchNearbyRequest.newBuilder()
@@ -300,7 +309,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   SearchNearbyRequest request =
    *       SearchNearbyRequest.newBuilder()
@@ -337,7 +346,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   SearchTextRequest request =
    *       SearchTextRequest.newBuilder()
@@ -381,7 +390,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   SearchTextRequest request =
    *       SearchTextRequest.newBuilder()
@@ -424,7 +433,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   PhotoMediaName name = PhotoMediaName.of("[PLACE_ID]", "[PHOTO_REFERENCE]");
    *   PhotoMedia response = placesClient.getPhotoMedia(name);
@@ -455,7 +464,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   String name = PhotoMediaName.of("[PLACE_ID]", "[PHOTO_REFERENCE]").toString();
    *   PhotoMedia response = placesClient.getPhotoMedia(name);
@@ -485,7 +494,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   GetPhotoMediaRequest request =
    *       GetPhotoMediaRequest.newBuilder()
@@ -516,7 +525,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   GetPhotoMediaRequest request =
    *       GetPhotoMediaRequest.newBuilder()
@@ -547,7 +556,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   PlaceName name = PlaceName.of("[PLACE_ID]");
    *   Place response = placesClient.getPlace(name);
@@ -575,7 +584,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   String name = PlaceName.of("[PLACE_ID]").toString();
    *   Place response = placesClient.getPlace(name);
@@ -602,7 +611,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   GetPlaceRequest request =
    *       GetPlaceRequest.newBuilder()
@@ -634,7 +643,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   GetPlaceRequest request =
    *       GetPlaceRequest.newBuilder()
@@ -664,7 +673,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   AutocompletePlacesRequest request =
    *       AutocompletePlacesRequest.newBuilder()
@@ -705,7 +714,7 @@ public class PlacesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PlacesClient placesClient = PlacesClient.create()) {
    *   AutocompletePlacesRequest request =
    *       AutocompletePlacesRequest.newBuilder()

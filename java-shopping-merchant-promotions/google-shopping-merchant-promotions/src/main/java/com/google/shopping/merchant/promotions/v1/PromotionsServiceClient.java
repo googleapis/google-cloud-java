@@ -46,7 +46,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PromotionsServiceClient promotionsServiceClient = PromotionsServiceClient.create()) {
  *   InsertPromotionRequest request =
  *       InsertPromotionRequest.newBuilder()
@@ -128,8 +128,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PromotionsServiceSettings to
  * create(). For example:
@@ -141,13 +142,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PromotionsServiceSettings promotionsServiceSettings =
  *     PromotionsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PromotionsServiceClient promotionsServiceClient =
  *     PromotionsServiceClient.create(promotionsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * promotionsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -157,11 +161,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PromotionsServiceSettings promotionsServiceSettings =
  *     PromotionsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PromotionsServiceClient promotionsServiceClient =
  *     PromotionsServiceClient.create(promotionsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * promotionsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -172,11 +179,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PromotionsServiceSettings promotionsServiceSettings =
  *     PromotionsServiceSettings.newHttpJsonBuilder().build();
  * PromotionsServiceClient promotionsServiceClient =
  *     PromotionsServiceClient.create(promotionsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * promotionsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -244,7 +253,7 @@ public class PromotionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PromotionsServiceClient promotionsServiceClient = PromotionsServiceClient.create()) {
    *   InsertPromotionRequest request =
    *       InsertPromotionRequest.newBuilder()
@@ -275,7 +284,7 @@ public class PromotionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PromotionsServiceClient promotionsServiceClient = PromotionsServiceClient.create()) {
    *   InsertPromotionRequest request =
    *       InsertPromotionRequest.newBuilder()
@@ -308,7 +317,7 @@ public class PromotionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PromotionsServiceClient promotionsServiceClient = PromotionsServiceClient.create()) {
    *   PromotionName name = PromotionName.of("[ACCOUNT]", "[PROMOTION]");
    *   Promotion response = promotionsServiceClient.getPromotion(name);
@@ -339,7 +348,7 @@ public class PromotionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PromotionsServiceClient promotionsServiceClient = PromotionsServiceClient.create()) {
    *   String name = PromotionName.of("[ACCOUNT]", "[PROMOTION]").toString();
    *   Promotion response = promotionsServiceClient.getPromotion(name);
@@ -369,7 +378,7 @@ public class PromotionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PromotionsServiceClient promotionsServiceClient = PromotionsServiceClient.create()) {
    *   GetPromotionRequest request =
    *       GetPromotionRequest.newBuilder()
@@ -400,7 +409,7 @@ public class PromotionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PromotionsServiceClient promotionsServiceClient = PromotionsServiceClient.create()) {
    *   GetPromotionRequest request =
    *       GetPromotionRequest.newBuilder()
@@ -433,7 +442,7 @@ public class PromotionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PromotionsServiceClient promotionsServiceClient = PromotionsServiceClient.create()) {
    *   String parent = "parent-995424086";
    *   for (Promotion element : promotionsServiceClient.listPromotions(parent).iterateAll()) {
@@ -467,7 +476,7 @@ public class PromotionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PromotionsServiceClient promotionsServiceClient = PromotionsServiceClient.create()) {
    *   ListPromotionsRequest request =
    *       ListPromotionsRequest.newBuilder()
@@ -504,7 +513,7 @@ public class PromotionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PromotionsServiceClient promotionsServiceClient = PromotionsServiceClient.create()) {
    *   ListPromotionsRequest request =
    *       ListPromotionsRequest.newBuilder()
@@ -542,7 +551,7 @@ public class PromotionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PromotionsServiceClient promotionsServiceClient = PromotionsServiceClient.create()) {
    *   ListPromotionsRequest request =
    *       ListPromotionsRequest.newBuilder()

@@ -19,7 +19,6 @@ package com.google.cloud.oracledatabase.v1.samples;
 // [START oracledatabase_v1_generated_OracleDatabase_Create_SetEndpoint_sync]
 import com.google.cloud.oracledatabase.v1.OracleDatabaseClient;
 import com.google.cloud.oracledatabase.v1.OracleDatabaseSettings;
-import com.google.cloud.oracledatabase.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     OracleDatabaseSettings oracleDatabaseSettings =
         OracleDatabaseSettings.newBuilder().setEndpoint(myEndpoint).build();
     OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create(oracleDatabaseSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    oracleDatabaseClient.close();
   }
 }
 // [END oracledatabase_v1_generated_OracleDatabase_Create_SetEndpoint_sync]

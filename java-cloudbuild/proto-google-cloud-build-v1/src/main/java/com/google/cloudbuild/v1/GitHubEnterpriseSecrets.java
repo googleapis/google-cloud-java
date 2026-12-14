@@ -54,6 +54,10 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
   }
 
   private GitHubEnterpriseSecrets() {
+    privateKeyName_ = "";
+    webhookSecretName_ = "";
+    oauthSecretName_ = "";
+    oauthClientIdName_ = "";
     privateKeyVersionName_ = "";
     webhookSecretVersionName_ = "";
     oauthSecretVersionName_ = "";
@@ -73,6 +77,258 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
         .ensureFieldAccessorsInitialized(
             com.google.cloudbuild.v1.GitHubEnterpriseSecrets.class,
             com.google.cloudbuild.v1.GitHubEnterpriseSecrets.Builder.class);
+  }
+
+  public static final int PRIVATE_KEY_NAME_FIELD_NUMBER = 1;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object privateKeyName_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the private key secret.
+   * </pre>
+   *
+   * <code>
+   * string private_key_name = 1 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.private_key_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3848
+   * @return The privateKeyName.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public java.lang.String getPrivateKeyName() {
+    java.lang.Object ref = privateKeyName_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      privateKeyName_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the private key secret.
+   * </pre>
+   *
+   * <code>
+   * string private_key_name = 1 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.private_key_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3848
+   * @return The bytes for privateKeyName.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public com.google.protobuf.ByteString getPrivateKeyNameBytes() {
+    java.lang.Object ref = privateKeyName_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      privateKeyName_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int WEBHOOK_SECRET_NAME_FIELD_NUMBER = 2;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object webhookSecretName_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the webhook secret in Secret Manager.
+   * </pre>
+   *
+   * <code>
+   * string webhook_secret_name = 2 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.webhook_secret_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3856
+   * @return The webhookSecretName.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public java.lang.String getWebhookSecretName() {
+    java.lang.Object ref = webhookSecretName_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      webhookSecretName_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the webhook secret in Secret Manager.
+   * </pre>
+   *
+   * <code>
+   * string webhook_secret_name = 2 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.webhook_secret_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3856
+   * @return The bytes for webhookSecretName.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public com.google.protobuf.ByteString getWebhookSecretNameBytes() {
+    java.lang.Object ref = webhookSecretName_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      webhookSecretName_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int OAUTH_SECRET_NAME_FIELD_NUMBER = 3;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object oauthSecretName_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the OAuth secret in Secret Manager.
+   * </pre>
+   *
+   * <code>
+   * string oauth_secret_name = 3 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_secret_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3864
+   * @return The oauthSecretName.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public java.lang.String getOauthSecretName() {
+    java.lang.Object ref = oauthSecretName_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      oauthSecretName_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the OAuth secret in Secret Manager.
+   * </pre>
+   *
+   * <code>
+   * string oauth_secret_name = 3 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_secret_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3864
+   * @return The bytes for oauthSecretName.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public com.google.protobuf.ByteString getOauthSecretNameBytes() {
+    java.lang.Object ref = oauthSecretName_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      oauthSecretName_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int OAUTH_CLIENT_ID_NAME_FIELD_NUMBER = 4;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object oauthClientIdName_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the OAuth client ID secret in Secret Manager.
+   * </pre>
+   *
+   * <code>
+   * string oauth_client_id_name = 4 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_client_id_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3872
+   * @return The oauthClientIdName.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public java.lang.String getOauthClientIdName() {
+    java.lang.Object ref = oauthClientIdName_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      oauthClientIdName_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * The resource name for the OAuth client ID secret in Secret Manager.
+   * </pre>
+   *
+   * <code>
+   * string oauth_client_id_name = 4 [deprecated = true, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_client_id_name is
+   *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3872
+   * @return The bytes for oauthClientIdName.
+   */
+  @java.lang.Override
+  @java.lang.Deprecated
+  public com.google.protobuf.ByteString getOauthClientIdNameBytes() {
+    java.lang.Object ref = oauthClientIdName_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      oauthClientIdName_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
   }
 
   public static final int PRIVATE_KEY_VERSION_NAME_FIELD_NUMBER = 5;
@@ -303,6 +559,18 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
 
   @java.lang.Override
   public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(privateKeyName_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 1, privateKeyName_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(webhookSecretName_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 2, webhookSecretName_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(oauthSecretName_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 3, oauthSecretName_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(oauthClientIdName_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 4, oauthClientIdName_);
+    }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(privateKeyVersionName_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 5, privateKeyVersionName_);
     }
@@ -324,6 +592,18 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
     if (size != -1) return size;
 
     size = 0;
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(privateKeyName_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(1, privateKeyName_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(webhookSecretName_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(2, webhookSecretName_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(oauthSecretName_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(3, oauthSecretName_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(oauthClientIdName_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(4, oauthClientIdName_);
+    }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(privateKeyVersionName_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(5, privateKeyVersionName_);
     }
@@ -352,6 +632,10 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
     com.google.cloudbuild.v1.GitHubEnterpriseSecrets other =
         (com.google.cloudbuild.v1.GitHubEnterpriseSecrets) obj;
 
+    if (!getPrivateKeyName().equals(other.getPrivateKeyName())) return false;
+    if (!getWebhookSecretName().equals(other.getWebhookSecretName())) return false;
+    if (!getOauthSecretName().equals(other.getOauthSecretName())) return false;
+    if (!getOauthClientIdName().equals(other.getOauthClientIdName())) return false;
     if (!getPrivateKeyVersionName().equals(other.getPrivateKeyVersionName())) return false;
     if (!getWebhookSecretVersionName().equals(other.getWebhookSecretVersionName())) return false;
     if (!getOauthSecretVersionName().equals(other.getOauthSecretVersionName())) return false;
@@ -367,6 +651,14 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
     }
     int hash = 41;
     hash = (19 * hash) + getDescriptor().hashCode();
+    hash = (37 * hash) + PRIVATE_KEY_NAME_FIELD_NUMBER;
+    hash = (53 * hash) + getPrivateKeyName().hashCode();
+    hash = (37 * hash) + WEBHOOK_SECRET_NAME_FIELD_NUMBER;
+    hash = (53 * hash) + getWebhookSecretName().hashCode();
+    hash = (37 * hash) + OAUTH_SECRET_NAME_FIELD_NUMBER;
+    hash = (53 * hash) + getOauthSecretName().hashCode();
+    hash = (37 * hash) + OAUTH_CLIENT_ID_NAME_FIELD_NUMBER;
+    hash = (53 * hash) + getOauthClientIdName().hashCode();
     hash = (37 * hash) + PRIVATE_KEY_VERSION_NAME_FIELD_NUMBER;
     hash = (53 * hash) + getPrivateKeyVersionName().hashCode();
     hash = (37 * hash) + WEBHOOK_SECRET_VERSION_NAME_FIELD_NUMBER;
@@ -517,6 +809,10 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
     public Builder clear() {
       super.clear();
       bitField0_ = 0;
+      privateKeyName_ = "";
+      webhookSecretName_ = "";
+      oauthSecretName_ = "";
+      oauthClientIdName_ = "";
       privateKeyVersionName_ = "";
       webhookSecretVersionName_ = "";
       oauthSecretVersionName_ = "";
@@ -558,15 +854,27 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
     private void buildPartial0(com.google.cloudbuild.v1.GitHubEnterpriseSecrets result) {
       int from_bitField0_ = bitField0_;
       if (((from_bitField0_ & 0x00000001) != 0)) {
-        result.privateKeyVersionName_ = privateKeyVersionName_;
+        result.privateKeyName_ = privateKeyName_;
       }
       if (((from_bitField0_ & 0x00000002) != 0)) {
-        result.webhookSecretVersionName_ = webhookSecretVersionName_;
+        result.webhookSecretName_ = webhookSecretName_;
       }
       if (((from_bitField0_ & 0x00000004) != 0)) {
-        result.oauthSecretVersionName_ = oauthSecretVersionName_;
+        result.oauthSecretName_ = oauthSecretName_;
       }
       if (((from_bitField0_ & 0x00000008) != 0)) {
+        result.oauthClientIdName_ = oauthClientIdName_;
+      }
+      if (((from_bitField0_ & 0x00000010) != 0)) {
+        result.privateKeyVersionName_ = privateKeyVersionName_;
+      }
+      if (((from_bitField0_ & 0x00000020) != 0)) {
+        result.webhookSecretVersionName_ = webhookSecretVersionName_;
+      }
+      if (((from_bitField0_ & 0x00000040) != 0)) {
+        result.oauthSecretVersionName_ = oauthSecretVersionName_;
+      }
+      if (((from_bitField0_ & 0x00000080) != 0)) {
         result.oauthClientIdVersionName_ = oauthClientIdVersionName_;
       }
     }
@@ -584,24 +892,44 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
     public Builder mergeFrom(com.google.cloudbuild.v1.GitHubEnterpriseSecrets other) {
       if (other == com.google.cloudbuild.v1.GitHubEnterpriseSecrets.getDefaultInstance())
         return this;
+      if (!other.getPrivateKeyName().isEmpty()) {
+        privateKeyName_ = other.privateKeyName_;
+        bitField0_ |= 0x00000001;
+        onChanged();
+      }
+      if (!other.getWebhookSecretName().isEmpty()) {
+        webhookSecretName_ = other.webhookSecretName_;
+        bitField0_ |= 0x00000002;
+        onChanged();
+      }
+      if (!other.getOauthSecretName().isEmpty()) {
+        oauthSecretName_ = other.oauthSecretName_;
+        bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      if (!other.getOauthClientIdName().isEmpty()) {
+        oauthClientIdName_ = other.oauthClientIdName_;
+        bitField0_ |= 0x00000008;
+        onChanged();
+      }
       if (!other.getPrivateKeyVersionName().isEmpty()) {
         privateKeyVersionName_ = other.privateKeyVersionName_;
-        bitField0_ |= 0x00000001;
+        bitField0_ |= 0x00000010;
         onChanged();
       }
       if (!other.getWebhookSecretVersionName().isEmpty()) {
         webhookSecretVersionName_ = other.webhookSecretVersionName_;
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000020;
         onChanged();
       }
       if (!other.getOauthSecretVersionName().isEmpty()) {
         oauthSecretVersionName_ = other.oauthSecretVersionName_;
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000040;
         onChanged();
       }
       if (!other.getOauthClientIdVersionName().isEmpty()) {
         oauthClientIdVersionName_ = other.oauthClientIdVersionName_;
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000080;
         onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
@@ -630,28 +958,52 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
             case 0:
               done = true;
               break;
+            case 10:
+              {
+                privateKeyName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+            case 18:
+              {
+                webhookSecretName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+            case 26:
+              {
+                oauthSecretName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+            case 34:
+              {
+                oauthClientIdName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 34
             case 42:
               {
                 privateKeyVersionName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000001;
+                bitField0_ |= 0x00000010;
                 break;
               } // case 42
             case 50:
               {
                 webhookSecretVersionName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000020;
                 break;
               } // case 50
             case 58:
               {
                 oauthSecretVersionName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000040;
                 break;
               } // case 58
             case 66:
               {
                 oauthClientIdVersionName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000080;
                 break;
               } // case 66
             default:
@@ -672,6 +1024,550 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
     }
 
     private int bitField0_;
+
+    private java.lang.Object privateKeyName_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the private key secret.
+     * </pre>
+     *
+     * <code>
+     * string private_key_name = 1 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.private_key_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3848
+     * @return The privateKeyName.
+     */
+    @java.lang.Deprecated
+    public java.lang.String getPrivateKeyName() {
+      java.lang.Object ref = privateKeyName_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        privateKeyName_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the private key secret.
+     * </pre>
+     *
+     * <code>
+     * string private_key_name = 1 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.private_key_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3848
+     * @return The bytes for privateKeyName.
+     */
+    @java.lang.Deprecated
+    public com.google.protobuf.ByteString getPrivateKeyNameBytes() {
+      java.lang.Object ref = privateKeyName_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        privateKeyName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the private key secret.
+     * </pre>
+     *
+     * <code>
+     * string private_key_name = 1 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.private_key_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3848
+     * @param value The privateKeyName to set.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder setPrivateKeyName(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      privateKeyName_ = value;
+      bitField0_ |= 0x00000001;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the private key secret.
+     * </pre>
+     *
+     * <code>
+     * string private_key_name = 1 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.private_key_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3848
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder clearPrivateKeyName() {
+      privateKeyName_ = getDefaultInstance().getPrivateKeyName();
+      bitField0_ = (bitField0_ & ~0x00000001);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the private key secret.
+     * </pre>
+     *
+     * <code>
+     * string private_key_name = 1 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.private_key_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3848
+     * @param value The bytes for privateKeyName to set.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder setPrivateKeyNameBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      privateKeyName_ = value;
+      bitField0_ |= 0x00000001;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object webhookSecretName_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the webhook secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string webhook_secret_name = 2 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.webhook_secret_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3856
+     * @return The webhookSecretName.
+     */
+    @java.lang.Deprecated
+    public java.lang.String getWebhookSecretName() {
+      java.lang.Object ref = webhookSecretName_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        webhookSecretName_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the webhook secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string webhook_secret_name = 2 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.webhook_secret_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3856
+     * @return The bytes for webhookSecretName.
+     */
+    @java.lang.Deprecated
+    public com.google.protobuf.ByteString getWebhookSecretNameBytes() {
+      java.lang.Object ref = webhookSecretName_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        webhookSecretName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the webhook secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string webhook_secret_name = 2 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.webhook_secret_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3856
+     * @param value The webhookSecretName to set.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder setWebhookSecretName(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      webhookSecretName_ = value;
+      bitField0_ |= 0x00000002;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the webhook secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string webhook_secret_name = 2 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.webhook_secret_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3856
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder clearWebhookSecretName() {
+      webhookSecretName_ = getDefaultInstance().getWebhookSecretName();
+      bitField0_ = (bitField0_ & ~0x00000002);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the webhook secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string webhook_secret_name = 2 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.webhook_secret_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3856
+     * @param value The bytes for webhookSecretName to set.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder setWebhookSecretNameBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      webhookSecretName_ = value;
+      bitField0_ |= 0x00000002;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object oauthSecretName_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the OAuth secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string oauth_secret_name = 3 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_secret_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3864
+     * @return The oauthSecretName.
+     */
+    @java.lang.Deprecated
+    public java.lang.String getOauthSecretName() {
+      java.lang.Object ref = oauthSecretName_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        oauthSecretName_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the OAuth secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string oauth_secret_name = 3 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_secret_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3864
+     * @return The bytes for oauthSecretName.
+     */
+    @java.lang.Deprecated
+    public com.google.protobuf.ByteString getOauthSecretNameBytes() {
+      java.lang.Object ref = oauthSecretName_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        oauthSecretName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the OAuth secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string oauth_secret_name = 3 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_secret_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3864
+     * @param value The oauthSecretName to set.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder setOauthSecretName(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      oauthSecretName_ = value;
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the OAuth secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string oauth_secret_name = 3 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_secret_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3864
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder clearOauthSecretName() {
+      oauthSecretName_ = getDefaultInstance().getOauthSecretName();
+      bitField0_ = (bitField0_ & ~0x00000004);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the OAuth secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string oauth_secret_name = 3 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_secret_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3864
+     * @param value The bytes for oauthSecretName to set.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder setOauthSecretNameBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      oauthSecretName_ = value;
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object oauthClientIdName_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the OAuth client ID secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string oauth_client_id_name = 4 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_client_id_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3872
+     * @return The oauthClientIdName.
+     */
+    @java.lang.Deprecated
+    public java.lang.String getOauthClientIdName() {
+      java.lang.Object ref = oauthClientIdName_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        oauthClientIdName_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the OAuth client ID secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string oauth_client_id_name = 4 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_client_id_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3872
+     * @return The bytes for oauthClientIdName.
+     */
+    @java.lang.Deprecated
+    public com.google.protobuf.ByteString getOauthClientIdNameBytes() {
+      java.lang.Object ref = oauthClientIdName_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        oauthClientIdName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the OAuth client ID secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string oauth_client_id_name = 4 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_client_id_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3872
+     * @param value The oauthClientIdName to set.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder setOauthClientIdName(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      oauthClientIdName_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the OAuth client ID secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string oauth_client_id_name = 4 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_client_id_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3872
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder clearOauthClientIdName() {
+      oauthClientIdName_ = getDefaultInstance().getOauthClientIdName();
+      bitField0_ = (bitField0_ & ~0x00000008);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * The resource name for the OAuth client ID secret in Secret Manager.
+     * </pre>
+     *
+     * <code>
+     * string oauth_client_id_name = 4 [deprecated = true, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @deprecated google.devtools.cloudbuild.v1.GitHubEnterpriseSecrets.oauth_client_id_name is
+     *     deprecated. See google/devtools/cloudbuild/v1/cloudbuild.proto;l=3872
+     * @param value The bytes for oauthClientIdName to set.
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder setOauthClientIdNameBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      oauthClientIdName_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
 
     private java.lang.Object privateKeyVersionName_ = "";
 
@@ -738,7 +1634,7 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
         throw new NullPointerException();
       }
       privateKeyVersionName_ = value;
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -756,7 +1652,7 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
      */
     public Builder clearPrivateKeyVersionName() {
       privateKeyVersionName_ = getDefaultInstance().getPrivateKeyVersionName();
-      bitField0_ = (bitField0_ & ~0x00000001);
+      bitField0_ = (bitField0_ & ~0x00000010);
       onChanged();
       return this;
     }
@@ -779,7 +1675,7 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
       }
       checkByteStringIsUtf8(value);
       privateKeyVersionName_ = value;
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000010;
       onChanged();
       return this;
     }
@@ -852,7 +1748,7 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
         throw new NullPointerException();
       }
       webhookSecretVersionName_ = value;
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -871,7 +1767,7 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
      */
     public Builder clearWebhookSecretVersionName() {
       webhookSecretVersionName_ = getDefaultInstance().getWebhookSecretVersionName();
-      bitField0_ = (bitField0_ & ~0x00000002);
+      bitField0_ = (bitField0_ & ~0x00000020);
       onChanged();
       return this;
     }
@@ -895,7 +1791,7 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
       }
       checkByteStringIsUtf8(value);
       webhookSecretVersionName_ = value;
-      bitField0_ |= 0x00000002;
+      bitField0_ |= 0x00000020;
       onChanged();
       return this;
     }
@@ -965,7 +1861,7 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
         throw new NullPointerException();
       }
       oauthSecretVersionName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -983,7 +1879,7 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
      */
     public Builder clearOauthSecretVersionName() {
       oauthSecretVersionName_ = getDefaultInstance().getOauthSecretVersionName();
-      bitField0_ = (bitField0_ & ~0x00000004);
+      bitField0_ = (bitField0_ & ~0x00000040);
       onChanged();
       return this;
     }
@@ -1006,7 +1902,7 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
       }
       checkByteStringIsUtf8(value);
       oauthSecretVersionName_ = value;
-      bitField0_ |= 0x00000004;
+      bitField0_ |= 0x00000040;
       onChanged();
       return this;
     }
@@ -1079,7 +1975,7 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
         throw new NullPointerException();
       }
       oauthClientIdVersionName_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }
@@ -1098,7 +1994,7 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
      */
     public Builder clearOauthClientIdVersionName() {
       oauthClientIdVersionName_ = getDefaultInstance().getOauthClientIdVersionName();
-      bitField0_ = (bitField0_ & ~0x00000008);
+      bitField0_ = (bitField0_ & ~0x00000080);
       onChanged();
       return this;
     }
@@ -1122,7 +2018,7 @@ public final class GitHubEnterpriseSecrets extends com.google.protobuf.Generated
       }
       checkByteStringIsUtf8(value);
       oauthClientIdVersionName_ = value;
-      bitField0_ |= 0x00000008;
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }

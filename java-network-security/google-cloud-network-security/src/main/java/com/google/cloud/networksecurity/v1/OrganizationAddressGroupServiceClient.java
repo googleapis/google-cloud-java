@@ -63,7 +63,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
  *     OrganizationAddressGroupServiceClient.create()) {
  *   AddressGroupName name =
@@ -131,7 +131,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAddressGroupAsync(CreateAddressGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAddressGroupAsync(LocationName parent, AddressGroup addressGroup, String addressGroupId)
  *           <li><p> createAddressGroupAsync(OrganizationLocationName parent, AddressGroup addressGroup, String addressGroupId)
@@ -152,7 +152,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAddressGroupAsync(UpdateAddressGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAddressGroupAsync(AddressGroup addressGroup, FieldMask updateMask)
  *      </ul>
@@ -171,7 +171,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addAddressGroupItemsAsync(AddAddressGroupItemsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addAddressGroupItemsAsync(AddressGroupName addressGroup, List&lt;String&gt; items)
  *           <li><p> addAddressGroupItemsAsync(String addressGroup, List&lt;String&gt; items)
@@ -191,7 +191,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeAddressGroupItemsAsync(RemoveAddressGroupItemsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeAddressGroupItemsAsync(AddressGroupName addressGroup, List&lt;String&gt; items)
  *           <li><p> removeAddressGroupItemsAsync(String addressGroup, List&lt;String&gt; items)
@@ -211,7 +211,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> cloneAddressGroupItemsAsync(CloneAddressGroupItemsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cloneAddressGroupItemsAsync(AddressGroupName addressGroup, AddressGroupName sourceAddressGroup)
  *           <li><p> cloneAddressGroupItemsAsync(AddressGroupName addressGroup, String sourceAddressGroup)
@@ -233,7 +233,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAddressGroupAsync(DeleteAddressGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAddressGroupAsync(AddressGroupName name)
  *           <li><p> deleteAddressGroupAsync(String name)
@@ -345,8 +345,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * OrganizationAddressGroupServiceSettings to create(). For example:
@@ -358,13 +359,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OrganizationAddressGroupServiceSettings organizationAddressGroupServiceSettings =
  *     OrganizationAddressGroupServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
  *     OrganizationAddressGroupServiceClient.create(organizationAddressGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationAddressGroupServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -374,11 +378,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OrganizationAddressGroupServiceSettings organizationAddressGroupServiceSettings =
  *     OrganizationAddressGroupServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
  *     OrganizationAddressGroupServiceClient.create(organizationAddressGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationAddressGroupServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -461,7 +468,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -495,7 +502,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -527,7 +534,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListAddressGroupsRequest request =
@@ -562,7 +569,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListAddressGroupsRequest request =
@@ -599,7 +606,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListAddressGroupsRequest request =
@@ -641,7 +648,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName name =
@@ -672,7 +679,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String name =
@@ -703,7 +710,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   GetAddressGroupRequest request =
@@ -735,7 +742,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   GetAddressGroupRequest request =
@@ -767,7 +774,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -810,7 +817,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -853,7 +860,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -896,7 +903,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   CreateAddressGroupRequest request =
@@ -930,7 +937,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   CreateAddressGroupRequest request =
@@ -965,7 +972,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   CreateAddressGroupRequest request =
@@ -997,7 +1004,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroup addressGroup = AddressGroup.newBuilder().build();
@@ -1037,7 +1044,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   UpdateAddressGroupRequest request =
@@ -1070,7 +1077,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   UpdateAddressGroupRequest request =
@@ -1104,7 +1111,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   UpdateAddressGroupRequest request =
@@ -1135,7 +1142,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
@@ -1175,7 +1182,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String addressGroup =
@@ -1216,7 +1223,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddAddressGroupItemsRequest request =
@@ -1252,7 +1259,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddAddressGroupItemsRequest request =
@@ -1289,7 +1296,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddAddressGroupItemsRequest request =
@@ -1324,7 +1331,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
@@ -1364,7 +1371,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String addressGroup =
@@ -1405,7 +1412,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   RemoveAddressGroupItemsRequest request =
@@ -1441,7 +1448,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   RemoveAddressGroupItemsRequest request =
@@ -1478,7 +1485,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   RemoveAddressGroupItemsRequest request =
@@ -1515,7 +1522,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
@@ -1558,7 +1565,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
@@ -1601,7 +1608,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String addressGroup =
@@ -1645,7 +1652,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String addressGroup =
@@ -1689,7 +1696,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   CloneAddressGroupItemsRequest request =
@@ -1728,7 +1735,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   CloneAddressGroupItemsRequest request =
@@ -1768,7 +1775,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   CloneAddressGroupItemsRequest request =
@@ -1808,7 +1815,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName name =
@@ -1842,7 +1849,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String name =
@@ -1874,7 +1881,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   DeleteAddressGroupRequest request =
@@ -1908,7 +1915,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   DeleteAddressGroupRequest request =
@@ -1944,7 +1951,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   DeleteAddressGroupRequest request =
@@ -1977,7 +1984,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
@@ -2016,7 +2023,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String addressGroup =
@@ -2054,7 +2061,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListAddressGroupReferencesRequest request =
@@ -2092,7 +2099,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListAddressGroupReferencesRequest request =
@@ -2133,7 +2140,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListAddressGroupReferencesRequest request =
@@ -2192,7 +2199,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2239,7 +2246,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2286,7 +2293,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2327,7 +2334,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2353,7 +2360,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2381,7 +2388,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -2417,7 +2424,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -2452,7 +2459,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -2486,7 +2493,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -2524,7 +2531,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -2563,7 +2570,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   TestIamPermissionsRequest request =
