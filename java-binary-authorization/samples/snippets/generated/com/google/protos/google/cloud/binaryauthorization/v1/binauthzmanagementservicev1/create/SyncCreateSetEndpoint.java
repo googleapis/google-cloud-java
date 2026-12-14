@@ -19,7 +19,6 @@ package com.google.protos.google.cloud.binaryauthorization.v1.samples;
 // [START binaryauthorization_v1_generated_BinauthzManagementServiceV1_Create_SetEndpoint_sync]
 import com.google.protos.google.cloud.binaryauthorization.v1.BinauthzManagementServiceV1Client;
 import com.google.protos.google.cloud.binaryauthorization.v1.BinauthzManagementServiceV1Settings;
-import com.google.protos.google.cloud.binaryauthorization.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     BinauthzManagementServiceV1Settings binauthzManagementServiceV1Settings =
         BinauthzManagementServiceV1Settings.newBuilder().setEndpoint(myEndpoint).build();
     BinauthzManagementServiceV1Client binauthzManagementServiceV1Client =
         BinauthzManagementServiceV1Client.create(binauthzManagementServiceV1Settings);
+    // Reuse the client across requests, and close it on application shutdown.
+    binauthzManagementServiceV1Client.close();
   }
 }
 // [END binaryauthorization_v1_generated_BinauthzManagementServiceV1_Create_SetEndpoint_sync]

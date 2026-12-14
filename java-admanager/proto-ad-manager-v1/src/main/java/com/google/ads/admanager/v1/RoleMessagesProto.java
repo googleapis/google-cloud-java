@@ -57,26 +57,25 @@ public final class RoleMessagesProto extends com.google.protobuf.GeneratedFile {
           + "+google/ads/admanager/v1/role_messages."
           + "proto\022\027google.ads.admanager.v1\032(google/a"
           + "ds/admanager/v1/role_enums.proto\032\037google"
-          + "/api/field_behavior.proto\032\031google/api/resource.proto\"\201\003\n"
+          + "/api/field_behavior.proto\032\031google/api/resource.proto\"\327\002\n"
           + "\004Role\022\022\n"
-          + "\004name\030\001 \001(\tB\004\342A\001\010\022\034\n"
-          + "\007role_id\030\002 \001(\003B\006\030\001\342A\001\003H\000\210\001\001\022\037\n"
-          + "\014display_name\030\003 \001(\tB\004\342A\001\002H\001\210\001\001\022\036\n"
-          + "\013description\030\004 \001(\tB\004\342A\001\001H\002\210\001\001\022\033\n"
-          + "\010built_in\030\005 \001(\010B\004\342A\001\003H\003\210\001\001\022M\n"
-          + "\006status\030\006 \001(\01622.google.ads.adman"
-          + "ager.v1.RoleStatusEnum.RoleStatusB\004\342A\001\003H\004\210\001\001:U\352AR\n"
-          + "\035admanager.googleapis.com/Role"
-          + "\022$networks/{network_code}/roles/{role}*\005roles2\004roleB\n\n"
-          + "\010_role_idB\017\n\r"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\037\n"
+          + "\014display_name\030\003 \001(\tB\004\342A\001\002H\000\210\001\001\022\036\n"
+          + "\013description\030\004 \001(\tB\004\342A\001\001H\001\210\001\001\022\033\n"
+          + "\010built_in\030\005 \001(\010B\004\342A\001\003H\002\210\001\001\022M\n"
+          + "\006status\030\006 \001(\01622.google"
+          + ".ads.admanager.v1.RoleStatusEnum.RoleStatusB\004\342A\001\003H\003\210\001\001:U\352AR\n"
+          + "\035admanager.googleapi"
+          + "s.com/Role\022$networks/{network_code}/roles/{role}*\005roles2\004roleB\017\n\r"
           + "_display_nameB\016\n"
           + "\014_descriptionB\013\n"
           + "\t_built_inB\t\n"
           + "\007_statusB\305\001\n"
-          + "\033com.google.ads.admanager.v1B\021RoleMessagesProtoP\001Z@google.golang.org/genprot"
-          + "o/googleapis/ads/admanager/v1;admanager\252"
-          + "\002\027Google.Ads.AdManager.V1\312\002\027Google\\Ads\\A"
-          + "dManager\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
+          + "\033com.google.ads.admanager.v1B\021RoleMess"
+          + "agesProtoP\001Z@google.golang.org/genproto/"
+          + "googleapis/ads/admanager/v1;admanager\252\002\027"
+          + "Google.Ads.AdManager.V1\312\002\027Google\\Ads\\AdM"
+          + "anager\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -91,7 +90,7 @@ public final class RoleMessagesProto extends com.google.protobuf.GeneratedFile {
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_Role_descriptor,
             new java.lang.String[] {
-              "Name", "RoleId", "DisplayName", "Description", "BuiltIn", "Status",
+              "Name", "DisplayName", "Description", "BuiltIn", "Status",
             });
     descriptor.resolveAllFeaturesImmutable();
     com.google.ads.admanager.v1.RoleEnumsProto.getDescriptor();

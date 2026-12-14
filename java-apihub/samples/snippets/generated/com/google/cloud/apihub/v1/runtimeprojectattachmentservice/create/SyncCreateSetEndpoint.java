@@ -19,7 +19,6 @@ package com.google.cloud.apihub.v1.samples;
 // [START apihub_v1_generated_RuntimeProjectAttachmentService_Create_SetEndpoint_sync]
 import com.google.cloud.apihub.v1.RuntimeProjectAttachmentServiceClient;
 import com.google.cloud.apihub.v1.RuntimeProjectAttachmentServiceSettings;
-import com.google.cloud.apihub.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     RuntimeProjectAttachmentServiceSettings runtimeProjectAttachmentServiceSettings =
         RuntimeProjectAttachmentServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     RuntimeProjectAttachmentServiceClient runtimeProjectAttachmentServiceClient =
         RuntimeProjectAttachmentServiceClient.create(runtimeProjectAttachmentServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    runtimeProjectAttachmentServiceClient.close();
   }
 }
 // [END apihub_v1_generated_RuntimeProjectAttachmentService_Create_SetEndpoint_sync]

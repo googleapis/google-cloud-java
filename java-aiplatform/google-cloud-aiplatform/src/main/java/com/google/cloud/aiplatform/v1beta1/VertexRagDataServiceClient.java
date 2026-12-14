@@ -61,7 +61,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (VertexRagDataServiceClient vertexRagDataServiceClient =
  *     VertexRagDataServiceClient.create()) {
  *   RagCorpusName name = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -88,7 +88,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createRagCorpusAsync(CreateRagCorpusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRagCorpusAsync(LocationName parent, RagCorpus ragCorpus)
  *           <li><p> createRagCorpusAsync(String parent, RagCorpus ragCorpus)
@@ -108,7 +108,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateRagCorpusAsync(UpdateRagCorpusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRagCorpusAsync(RagCorpus ragCorpus)
  *      </ul>
@@ -166,7 +166,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRagCorpusAsync(DeleteRagCorpusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRagCorpusAsync(RagCorpusName name)
  *           <li><p> deleteRagCorpusAsync(String name)
@@ -205,7 +205,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> importRagFilesAsync(ImportRagFilesRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> importRagFilesAsync(RagCorpusName parent, ImportRagFilesConfig importRagFilesConfig)
  *           <li><p> importRagFilesAsync(String parent, ImportRagFilesConfig importRagFilesConfig)
@@ -264,7 +264,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRagFileAsync(DeleteRagFileRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRagFileAsync(RagFileName name)
  *           <li><p> deleteRagFileAsync(String name)
@@ -284,7 +284,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateRagEngineConfigAsync(UpdateRagEngineConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRagEngineConfigAsync(RagEngineConfig ragEngineConfig)
  *      </ul>
@@ -624,8 +624,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of VertexRagDataServiceSettings
  * to create(). For example:
@@ -637,13 +638,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * VertexRagDataServiceSettings vertexRagDataServiceSettings =
  *     VertexRagDataServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * VertexRagDataServiceClient vertexRagDataServiceClient =
  *     VertexRagDataServiceClient.create(vertexRagDataServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vertexRagDataServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -653,11 +657,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * VertexRagDataServiceSettings vertexRagDataServiceSettings =
  *     VertexRagDataServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * VertexRagDataServiceClient vertexRagDataServiceClient =
  *     VertexRagDataServiceClient.create(vertexRagDataServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * vertexRagDataServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -736,7 +743,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -771,7 +778,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -803,7 +810,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagCorpusRequest request =
@@ -834,7 +841,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagCorpusRequest request =
@@ -866,7 +873,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagCorpusRequest request =
@@ -896,7 +903,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpus ragCorpus = RagCorpus.newBuilder().build();
@@ -925,7 +932,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagCorpusRequest request =
@@ -953,7 +960,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagCorpusRequest request =
@@ -982,7 +989,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagCorpusRequest request =
@@ -1009,7 +1016,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName name = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -1038,7 +1045,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -1066,7 +1073,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagCorpusRequest request =
@@ -1095,7 +1102,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagCorpusRequest request =
@@ -1124,7 +1131,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1157,7 +1164,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1187,7 +1194,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagCorporaRequest request =
@@ -1220,7 +1227,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagCorporaRequest request =
@@ -1254,7 +1261,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagCorporaRequest request =
@@ -1295,7 +1302,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName name = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -1325,7 +1332,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -1353,7 +1360,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagCorpusRequest request =
@@ -1385,7 +1392,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagCorpusRequest request =
@@ -1417,7 +1424,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagCorpusRequest request =
@@ -1448,7 +1455,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -1489,7 +1496,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -1530,7 +1537,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UploadRagFileRequest request =
@@ -1561,7 +1568,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UploadRagFileRequest request =
@@ -1592,7 +1599,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -1631,7 +1638,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -1669,7 +1676,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ImportRagFilesRequest request =
@@ -1701,7 +1708,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ImportRagFilesRequest request =
@@ -1733,7 +1740,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ImportRagFilesRequest request =
@@ -1763,7 +1770,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagFileName name = RagFileName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]", "[RAG_FILE]");
@@ -1792,7 +1799,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name =
@@ -1821,7 +1828,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagFileRequest request =
@@ -1852,7 +1859,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagFileRequest request =
@@ -1883,7 +1890,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -1916,7 +1923,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -1946,7 +1953,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagFilesRequest request =
@@ -1979,7 +1986,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagFilesRequest request =
@@ -2013,7 +2020,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagFilesRequest request =
@@ -2053,7 +2060,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagFileName name = RagFileName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]", "[RAG_FILE]");
@@ -2083,7 +2090,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name =
@@ -2112,7 +2119,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagFileRequest request =
@@ -2145,7 +2152,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagFileRequest request =
@@ -2178,7 +2185,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagFileRequest request =
@@ -2210,7 +2217,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagEngineConfig ragEngineConfig = RagEngineConfig.newBuilder().build();
@@ -2242,7 +2249,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagEngineConfigRequest request =
@@ -2273,7 +2280,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagEngineConfigRequest request =
@@ -2304,7 +2311,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagEngineConfigRequest request =
@@ -2334,7 +2341,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagEngineConfigName name = RagEngineConfigName.of("[PROJECT]", "[LOCATION]");
@@ -2365,7 +2372,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name = RagEngineConfigName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2394,7 +2401,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagEngineConfigRequest request =
@@ -2423,7 +2430,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagEngineConfigRequest request =
@@ -2453,7 +2460,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -2496,7 +2503,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -2539,7 +2546,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagDataSchemaRequest request =
@@ -2570,7 +2577,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagDataSchemaRequest request =
@@ -2602,7 +2609,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchCreateRagDataSchemasRequest request =
@@ -2635,7 +2642,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchCreateRagDataSchemasRequest request =
@@ -2672,7 +2679,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchCreateRagDataSchemasRequest request =
@@ -2703,7 +2710,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagDataSchemaName name =
@@ -2733,7 +2740,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name =
@@ -2763,7 +2770,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagDataSchemaRequest request =
@@ -2795,7 +2802,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagDataSchemaRequest request =
@@ -2827,7 +2834,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagCorpusName parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]");
@@ -2861,7 +2868,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent = RagCorpusName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]").toString();
@@ -2893,7 +2900,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagDataSchemasRequest request =
@@ -2928,7 +2935,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagDataSchemasRequest request =
@@ -2962,7 +2969,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagDataSchemasRequest request =
@@ -3003,7 +3010,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagDataSchemaName name =
@@ -3035,7 +3042,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name =
@@ -3066,7 +3073,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagDataSchemaRequest request =
@@ -3098,7 +3105,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagDataSchemaRequest request =
@@ -3130,7 +3137,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchDeleteRagDataSchemasRequest request =
@@ -3161,7 +3168,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchDeleteRagDataSchemasRequest request =
@@ -3194,7 +3201,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchDeleteRagDataSchemasRequest request =
@@ -3225,7 +3232,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagFileName parent = RagFileName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]", "[RAG_FILE]");
@@ -3268,7 +3275,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent =
@@ -3312,7 +3319,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagMetadataRequest request =
@@ -3345,7 +3352,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   CreateRagMetadataRequest request =
@@ -3378,7 +3385,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchCreateRagMetadataRequest request =
@@ -3413,7 +3420,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchCreateRagMetadataRequest request =
@@ -3452,7 +3459,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchCreateRagMetadataRequest request =
@@ -3485,7 +3492,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagMetadata ragMetadata = RagMetadata.newBuilder().build();
@@ -3513,7 +3520,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagMetadataRequest request =
@@ -3542,7 +3549,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   UpdateRagMetadataRequest request =
@@ -3571,7 +3578,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagMetadataName name =
@@ -3602,7 +3609,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name =
@@ -3633,7 +3640,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagMetadataRequest request =
@@ -3665,7 +3672,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetRagMetadataRequest request =
@@ -3697,7 +3704,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagFileName parent = RagFileName.of("[PROJECT]", "[LOCATION]", "[RAG_CORPUS]", "[RAG_FILE]");
@@ -3731,7 +3738,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String parent =
@@ -3763,7 +3770,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagMetadataRequest request =
@@ -3798,7 +3805,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagMetadataRequest request =
@@ -3834,7 +3841,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListRagMetadataRequest request =
@@ -3877,7 +3884,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   RagMetadataName name =
@@ -3910,7 +3917,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   String name =
@@ -3941,7 +3948,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagMetadataRequest request =
@@ -3973,7 +3980,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   DeleteRagMetadataRequest request =
@@ -4005,7 +4012,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchDeleteRagMetadataRequest request =
@@ -4038,7 +4045,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchDeleteRagMetadataRequest request =
@@ -4071,7 +4078,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   BatchDeleteRagMetadataRequest request =
@@ -4104,7 +4111,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -4138,7 +4145,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -4173,7 +4180,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -4214,7 +4221,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -4240,7 +4247,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -4268,7 +4275,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -4304,7 +4311,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -4339,7 +4346,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -4373,7 +4380,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -4411,7 +4418,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -4449,7 +4456,7 @@ public class VertexRagDataServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (VertexRagDataServiceClient vertexRagDataServiceClient =
    *     VertexRagDataServiceClient.create()) {
    *   TestIamPermissionsRequest request =

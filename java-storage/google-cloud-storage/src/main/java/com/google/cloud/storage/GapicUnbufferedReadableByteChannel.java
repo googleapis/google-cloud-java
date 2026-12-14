@@ -163,11 +163,11 @@ final class GapicUnbufferedReadableByteChannel
       if (take instanceof IOException) {
         IOException ioe = (IOException) take;
         if (alg.shouldRetry(ioe, null)) {
-          recordMidStreamRetry(StorageException.coalesce(ioe));
+          recordMidStreamFailure(ioe, true);
           cancelAndDrainCurrentObserver();
           continue;
         } else {
-          recordMidStreamError(StorageException.coalesce(ioe));
+          recordMidStreamFailure(ioe, false);
           ioe.addSuppressed(new AsyncStorageTaskException());
           throw ioe;
         }
@@ -176,11 +176,11 @@ final class GapicUnbufferedReadableByteChannel
         Throwable throwable = (Throwable) take;
         BaseServiceException coalesce = StorageException.coalesce(throwable);
         if (alg.shouldRetry(coalesce, null)) {
-          recordMidStreamRetry(coalesce);
+          recordMidStreamFailure(coalesce, true);
           cancelAndDrainCurrentObserver();
           continue;
         } else {
-          recordMidStreamError(coalesce);
+          recordMidStreamFailure(coalesce, false);
           close();
           throw new IOException(coalesce);
         }
@@ -302,18 +302,10 @@ final class GapicUnbufferedReadableByteChannel
     }
   }
 
-  private void recordMidStreamRetry(Throwable error) {
+  private void recordMidStreamFailure(Throwable error, boolean retried) {
     StorageMetricsContext metricsContext = retrier.getMetricsContext();
     if (metricsContext != null) {
-      metricsContext.recordError(error);
-      metricsContext.recordRetry(error);
-    }
-  }
-
-  private void recordMidStreamError(Throwable error) {
-    StorageMetricsContext metricsContext = retrier.getMetricsContext();
-    if (metricsContext != null) {
-      metricsContext.recordError(error);
+      metricsContext.recordMidStreamFailure(error, retried);
     }
   }
 
@@ -375,7 +367,7 @@ final class GapicUnbufferedReadableByteChannel
         cumulativeHasher.validateCumulativeChecksum(metadata);
       } catch (UncheckedCumulativeChecksumMismatchException exception) {
         BaseServiceException coalesce = StorageException.coalesce(exception);
-        recordMidStreamError(coalesce);
+        recordMidStreamFailure(coalesce, false);
         throw new IOException(coalesce);
       }
     }

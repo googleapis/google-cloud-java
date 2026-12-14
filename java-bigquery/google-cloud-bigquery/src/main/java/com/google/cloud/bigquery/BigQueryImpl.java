@@ -408,7 +408,8 @@ final class BigQueryImpl extends BaseService<BigQueryOptions> implements BigQuer
               // BigQueryReadClient across page fetches. Custom BigQuery implementations that do
               // not extend BigQueryImpl cannot provide the managed gRPC storage read client.
               throw new IllegalStateException(
-                  "Arrow query result pagination requires an instance of BigQueryImpl to manage BigQueryReadClient lifecycle");
+                  "Arrow query result pagination requires an instance of BigQueryImpl to manage"
+                      + " BigQueryReadClient lifecycle");
             }
             bqReadClient = ((BigQueryImpl) service).getBigQueryReadClient(location);
           }

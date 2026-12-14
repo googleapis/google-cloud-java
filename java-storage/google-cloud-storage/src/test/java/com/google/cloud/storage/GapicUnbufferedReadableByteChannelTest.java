@@ -582,7 +582,8 @@ public final class GapicUnbufferedReadableByteChannelTest {
         readWithMidStreamError(
             Status.PERMISSION_DENIED.asRuntimeException(), Retrying.neverRetry(), false);
     LongPointData errorPoint =
-        findSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
+        StorageMetricsContextTest.getSinglePoint(
+            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
     assertThat(errorPoint.getValue()).isEqualTo(1L);
     assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo("PERMISSION_DENIED");
@@ -591,21 +592,61 @@ public final class GapicUnbufferedReadableByteChannelTest {
   }
 
   @Test
+  public void midStreamGenerationMismatch_notRetryable_recordsFailedPreconditionError()
+      throws IOException {
+    InMemoryMetricReader reader = InMemoryMetricReader.create();
+    byte[] part = DataGenerator.base64Characters().genBytes(5);
+    ChecksummedTestContent content = ChecksummedTestContent.of(part);
+    try (SdkMeterProvider provider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build()) {
+      GrpcStorageOptions options = createMetricsOptions(provider);
+      StorageMetricsContext ctx =
+          options.getStorageClientMetrics().createMultiStepContext("ReadObject");
+      try (GapicUnbufferedReadableByteChannel c =
+          new GapicUnbufferedReadableByteChannel(
+              SettableApiFuture.create(),
+              new ZeroCopyServerStreamingCallable<>(
+                  new ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse>() {
+                    @Override
+                    public void call(
+                        ReadObjectRequest request,
+                        ResponseObserver<ReadObjectResponse> respond,
+                        ApiCallContext context) {
+                      respond.onStart(TestUtils.nullStreamController());
+                      respond.onResponse(
+                          ReadObjectResponse.newBuilder()
+                              .setMetadata(Object.newBuilder().setGeneration(1L).build())
+                              .setChecksummedData(content.asChecksummedData())
+                              .build());
+                      respond.onResponse(
+                          ReadObjectResponse.newBuilder()
+                              .setMetadata(Object.newBuilder().setGeneration(2L).build())
+                              .setChecksummedData(content.asChecksummedData())
+                              .build());
+                    }
+                  },
+                  ResponseContentLifecycleManager.noop()),
+              ReadObjectRequest.getDefaultInstance(),
+              Hasher.noop(),
+              options.createRetrier().withMetricsContext(ctx),
+              Retrying.neverRetry())) {
+        assertThrows(IOException.class, () -> c.read(ByteBuffer.allocate(10)));
+      }
+      Collection<MetricData> collected = reader.collectAllMetrics();
+      LongPointData errorPoint =
+          StorageMetricsContextTest.getSinglePoint(
+              collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
+      assertThat(errorPoint.getValue()).isEqualTo(1L);
+      assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+          .isEqualTo("FAILED_PRECONDITION");
+      assertThat(collected.stream().map(MetricData::getName))
+          .doesNotContain(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
+    }
+  }
+
+  @Test
   public void validateCumulativeChecksum_eofMismatch_recordsErrorWithoutRetry() throws IOException {
     InMemoryMetricReader reader = InMemoryMetricReader.create();
-    SdkMeterProvider provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
-    GrpcStorageOptions options =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setEnableOtelMetrics(true)
-            .setEnableGrpcClientMetrics(false)
-            .setMeterProvider(provider)
-            .build();
-    StorageMetricsContext ctx =
-        options.getStorageClientMetrics().createMultiStepContext("ReadObject");
-    ctx.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
-
     byte[] data = DataGenerator.base64Characters().genBytes(10);
     ChecksummedTestContent content = ChecksummedTestContent.of(data);
     Object metadata =
@@ -613,118 +654,121 @@ public final class GapicUnbufferedReadableByteChannelTest {
             .setSize(content.length())
             .setChecksums(ObjectChecksums.newBuilder().setCrc32C(content.getCrc32c() + 1).build())
             .build();
+    try (SdkMeterProvider provider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build()) {
+      GrpcStorageOptions options = createMetricsOptions(provider);
+      StorageMetricsContext ctx =
+          options.getStorageClientMetrics().createMultiStepContext("ReadObject");
+      ctx.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
 
-    try (GapicUnbufferedReadableByteChannel c =
-        new GapicUnbufferedReadableByteChannel(
-            SettableApiFuture.create(),
-            new ZeroCopyServerStreamingCallable<>(
-                new ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse>() {
-                  @Override
-                  public void call(
-                      ReadObjectRequest request,
-                      ResponseObserver<ReadObjectResponse> respond,
-                      ApiCallContext context) {
-                    respond.onStart(TestUtils.nullStreamController());
-                    respond.onResponse(
-                        ReadObjectResponse.newBuilder()
-                            .setChecksummedData(content.asChecksummedData())
-                            .setMetadata(metadata)
-                            .build());
-                    respond.onComplete();
-                  }
-                },
-                ResponseContentLifecycleManager.noop()),
-            ReadObjectRequest.getDefaultInstance(),
-            Hasher.defaultHasher(),
-            options.createRetrier().withMetricsContext(ctx),
-            Retrying.neverRetry())) {
-      ByteBuffer buffer = ByteBuffer.allocate(20);
-      IOException exception = assertThrows(IOException.class, () -> c.read(buffer));
-      assertThat(exception.getCause()).isInstanceOf(StorageException.class);
-      assertThat(exception.getCause().getCause())
-          .isInstanceOf(UncheckedCumulativeChecksumMismatchException.class);
+      try (GapicUnbufferedReadableByteChannel c =
+          new GapicUnbufferedReadableByteChannel(
+              SettableApiFuture.create(),
+              new ZeroCopyServerStreamingCallable<>(
+                  new ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse>() {
+                    @Override
+                    public void call(
+                        ReadObjectRequest request,
+                        ResponseObserver<ReadObjectResponse> respond,
+                        ApiCallContext context) {
+                      respond.onStart(TestUtils.nullStreamController());
+                      respond.onResponse(
+                          ReadObjectResponse.newBuilder()
+                              .setChecksummedData(content.asChecksummedData())
+                              .setMetadata(metadata)
+                              .build());
+                      respond.onComplete();
+                    }
+                  },
+                  ResponseContentLifecycleManager.noop()),
+              ReadObjectRequest.getDefaultInstance(),
+              Hasher.defaultHasher(),
+              options.createRetrier().withMetricsContext(ctx),
+              Retrying.neverRetry())) {
+        ByteBuffer buffer = ByteBuffer.allocate(20);
+        IOException exception = assertThrows(IOException.class, () -> c.read(buffer));
+        assertThat(exception.getCause()).isInstanceOf(StorageException.class);
+        assertThat(exception.getCause().getCause())
+            .isInstanceOf(UncheckedCumulativeChecksumMismatchException.class);
+      }
+      Collection<MetricData> collected = reader.collectAllMetrics();
+      LongPointData errorPoint =
+          StorageMetricsContextTest.getSinglePoint(
+              collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
+      assertThat(errorPoint.getValue()).isEqualTo(1L);
+      assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+          .isEqualTo(StorageErrorTypeMapper.STATUS_CHECKSUM_MISMATCH);
+      assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+          .isEqualTo("ReadObject");
+      assertThat(collected.stream().map(MetricData::getName))
+          .doesNotContain(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
     }
-
-    Collection<MetricData> collected = reader.collectAllMetrics();
-    LongPointData errorPoint =
-        findSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
-    assertThat(errorPoint.getValue()).isEqualTo(1L);
-    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-        .isEqualTo(StorageErrorTypeMapper.STATUS_CHECKSUM_MISMATCH);
-    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("ReadObject");
-    assertThat(collected.stream().map(MetricData::getName))
-        .doesNotContain(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
   }
 
   private static Collection<MetricData> readWithMidStreamError(
       Throwable firstError, ResultRetryAlgorithm<?> alg, boolean expectSuccess) throws IOException {
     InMemoryMetricReader reader = InMemoryMetricReader.create();
-    SdkMeterProvider provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
-    GrpcStorageOptions options =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setEnableOtelMetrics(true)
-            .setEnableGrpcClientMetrics(false)
-            .setMeterProvider(provider)
-            .build();
-    StorageMetricsContext ctx =
-        options.getStorageClientMetrics().createMultiStepContext("ReadObject");
-    ctx.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
-
-    byte[] firstPart = DataGenerator.base64Characters().genBytes(5);
-    byte[] secondPart = DataGenerator.base64Characters().genBytes(5);
-    ChecksummedTestContent firstContent = ChecksummedTestContent.of(firstPart);
-    ChecksummedTestContent secondContent = ChecksummedTestContent.of(secondPart);
     AtomicInteger calls = new AtomicInteger(0);
+    try (SdkMeterProvider provider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build()) {
+      GrpcStorageOptions options = createMetricsOptions(provider);
+      StorageMetricsContext ctx =
+          options.getStorageClientMetrics().createMultiStepContext("ReadObject");
+      ctx.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
 
-    try (GapicUnbufferedReadableByteChannel c =
-        new GapicUnbufferedReadableByteChannel(
-            SettableApiFuture.create(),
-            new ZeroCopyServerStreamingCallable<>(
-                new ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse>() {
-                  @Override
-                  public void call(
-                      ReadObjectRequest request,
-                      ResponseObserver<ReadObjectResponse> respond,
-                      ApiCallContext context) {
-                    respond.onStart(TestUtils.nullStreamController());
-                    if (calls.incrementAndGet() == 1) {
-                      respond.onResponse(
-                          ReadObjectResponse.newBuilder()
-                              .setChecksummedData(firstContent.asChecksummedData())
-                              .build());
-                      respond.onError(firstError);
-                    } else {
-                      respond.onResponse(
-                          ReadObjectResponse.newBuilder()
-                              .setChecksummedData(secondContent.asChecksummedData())
-                              .build());
-                      respond.onComplete();
+      byte[] firstPart = DataGenerator.base64Characters().genBytes(5);
+      byte[] secondPart = DataGenerator.base64Characters().genBytes(5);
+      ChecksummedTestContent firstContent = ChecksummedTestContent.of(firstPart);
+      ChecksummedTestContent secondContent = ChecksummedTestContent.of(secondPart);
+
+      try (GapicUnbufferedReadableByteChannel c =
+          new GapicUnbufferedReadableByteChannel(
+              SettableApiFuture.create(),
+              new ZeroCopyServerStreamingCallable<>(
+                  new ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse>() {
+                    @Override
+                    public void call(
+                        ReadObjectRequest request,
+                        ResponseObserver<ReadObjectResponse> respond,
+                        ApiCallContext context) {
+                      respond.onStart(TestUtils.nullStreamController());
+                      if (calls.incrementAndGet() == 1) {
+                        respond.onResponse(
+                            ReadObjectResponse.newBuilder()
+                                .setChecksummedData(firstContent.asChecksummedData())
+                                .build());
+                        respond.onError(firstError);
+                      } else {
+                        respond.onResponse(
+                            ReadObjectResponse.newBuilder()
+                                .setChecksummedData(secondContent.asChecksummedData())
+                                .build());
+                        respond.onComplete();
+                      }
                     }
-                  }
-                },
-                ResponseContentLifecycleManager.noop()),
-            ReadObjectRequest.getDefaultInstance(),
-            Hasher.noop(),
-            options.createRetrier().withMetricsContext(ctx),
-            alg)) {
-      ByteBuffer buffer = ByteBuffer.allocate(10);
-      if (expectSuccess) {
-        assertThat(c.read(buffer)).isEqualTo(10);
-      } else {
-        assertThrows(IOException.class, () -> c.read(buffer));
+                  },
+                  ResponseContentLifecycleManager.noop()),
+              ReadObjectRequest.getDefaultInstance(),
+              Hasher.noop(),
+              options.createRetrier().withMetricsContext(ctx),
+              alg)) {
+        ByteBuffer buffer = ByteBuffer.allocate(10);
+        if (expectSuccess) {
+          assertThat(c.read(buffer)).isEqualTo(10);
+        } else {
+          assertThrows(IOException.class, () -> c.read(buffer));
+        }
       }
+      assertThat(calls.get()).isEqualTo(expectSuccess ? 2 : 1);
+      return reader.collectAllMetrics();
     }
-    assertThat(calls.get()).isEqualTo(expectSuccess ? 2 : 1);
-    return reader.collectAllMetrics();
   }
 
   private static void assertMidStreamRetryRecorded(
       Collection<MetricData> collected, String errorType) {
     LongPointData retryPoint =
-        findSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
+        StorageMetricsContextTest.getSinglePoint(
+            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
     assertThat(retryPoint.getValue()).isEqualTo(1L);
     assertThat(retryPoint.getAttributes())
         .isEqualTo(
@@ -746,7 +790,8 @@ public final class GapicUnbufferedReadableByteChannelTest {
                 .build());
 
     LongPointData errorPoint =
-        findSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
+        StorageMetricsContextTest.getSinglePoint(
+            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
     assertThat(errorPoint.getValue()).isEqualTo(1L);
     assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(errorType);
@@ -862,13 +907,13 @@ public final class GapicUnbufferedReadableByteChannelTest {
     }
   }
 
-  private static LongPointData findSinglePoint(Collection<MetricData> collected, String name) {
-    MetricData metric =
-        collected.stream()
-            .filter(m -> m.getName().equals(name))
-            .findFirst()
-            .orElseThrow(() -> new AssertionError("Missing metric " + name));
-    assertThat(metric.getLongSumData().getPoints()).hasSize(1);
-    return metric.getLongSumData().getPoints().iterator().next();
+  private static GrpcStorageOptions createMetricsOptions(SdkMeterProvider provider) {
+    return StorageOptions.grpc()
+        .setProjectId("test-project")
+        .setCredentials(NoCredentials.getInstance())
+        .setEnableOtelMetrics(true)
+        .setEnableGrpcClientMetrics(false)
+        .setMeterProvider(provider)
+        .build();
   }
 }

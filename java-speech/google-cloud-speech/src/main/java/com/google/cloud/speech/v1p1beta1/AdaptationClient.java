@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
@@ -263,8 +263,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AdaptationSettings to
  * create(). For example:
@@ -276,12 +277,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AdaptationSettings adaptationSettings =
  *     AdaptationSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AdaptationClient adaptationClient = AdaptationClient.create(adaptationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adaptationClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -291,10 +295,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AdaptationSettings adaptationSettings =
  *     AdaptationSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AdaptationClient adaptationClient = AdaptationClient.create(adaptationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adaptationClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -305,9 +312,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AdaptationSettings adaptationSettings = AdaptationSettings.newHttpJsonBuilder().build();
  * AdaptationClient adaptationClient = AdaptationClient.create(adaptationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adaptationClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -375,7 +384,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
@@ -422,7 +431,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
@@ -468,7 +477,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CreatePhraseSetRequest request =
    *       CreatePhraseSetRequest.newBuilder()
@@ -500,7 +509,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CreatePhraseSetRequest request =
    *       CreatePhraseSetRequest.newBuilder()
@@ -529,7 +538,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   PhraseSetName name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]");
    *   PhraseSet response = adaptationClient.getPhraseSet(name);
@@ -562,7 +571,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]").toString();
    *   PhraseSet response = adaptationClient.getPhraseSet(name);
@@ -594,7 +603,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   GetPhraseSetRequest request =
    *       GetPhraseSetRequest.newBuilder()
@@ -622,7 +631,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   GetPhraseSetRequest request =
    *       GetPhraseSetRequest.newBuilder()
@@ -649,7 +658,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PhraseSet element : adaptationClient.listPhraseSet(parent).iterateAll()) {
@@ -686,7 +695,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PhraseSet element : adaptationClient.listPhraseSet(parent).iterateAll()) {
@@ -720,7 +729,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   ListPhraseSetRequest request =
    *       ListPhraseSetRequest.newBuilder()
@@ -752,7 +761,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   ListPhraseSetRequest request =
    *       ListPhraseSetRequest.newBuilder()
@@ -785,7 +794,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   ListPhraseSetRequest request =
    *       ListPhraseSetRequest.newBuilder()
@@ -823,7 +832,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   PhraseSet phraseSet = PhraseSet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -862,7 +871,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   UpdatePhraseSetRequest request =
    *       UpdatePhraseSetRequest.newBuilder()
@@ -891,7 +900,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   UpdatePhraseSetRequest request =
    *       UpdatePhraseSetRequest.newBuilder()
@@ -919,7 +928,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   PhraseSetName name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]");
    *   adaptationClient.deletePhraseSet(name);
@@ -947,7 +956,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String name = PhraseSetName.of("[PROJECT]", "[LOCATION]", "[PHRASE_SET]").toString();
    *   adaptationClient.deletePhraseSet(name);
@@ -974,7 +983,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   DeletePhraseSetRequest request =
    *       DeletePhraseSetRequest.newBuilder()
@@ -1002,7 +1011,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   DeletePhraseSetRequest request =
    *       DeletePhraseSetRequest.newBuilder()
@@ -1029,7 +1038,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CustomClass customClass = CustomClass.newBuilder().build();
@@ -1074,7 +1083,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CustomClass customClass = CustomClass.newBuilder().build();
@@ -1119,7 +1128,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CreateCustomClassRequest request =
    *       CreateCustomClassRequest.newBuilder()
@@ -1149,7 +1158,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CreateCustomClassRequest request =
    *       CreateCustomClassRequest.newBuilder()
@@ -1179,7 +1188,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CustomClassName name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]");
    *   CustomClass response = adaptationClient.getCustomClass(name);
@@ -1207,7 +1216,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]").toString();
    *   CustomClass response = adaptationClient.getCustomClass(name);
@@ -1234,7 +1243,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   GetCustomClassRequest request =
    *       GetCustomClassRequest.newBuilder()
@@ -1262,7 +1271,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   GetCustomClassRequest request =
    *       GetCustomClassRequest.newBuilder()
@@ -1289,7 +1298,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CustomClass element : adaptationClient.listCustomClasses(parent).iterateAll()) {
@@ -1326,7 +1335,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CustomClass element : adaptationClient.listCustomClasses(parent).iterateAll()) {
@@ -1361,7 +1370,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   ListCustomClassesRequest request =
    *       ListCustomClassesRequest.newBuilder()
@@ -1393,7 +1402,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   ListCustomClassesRequest request =
    *       ListCustomClassesRequest.newBuilder()
@@ -1426,7 +1435,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   ListCustomClassesRequest request =
    *       ListCustomClassesRequest.newBuilder()
@@ -1466,7 +1475,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CustomClass customClass = CustomClass.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1506,7 +1515,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   UpdateCustomClassRequest request =
    *       UpdateCustomClassRequest.newBuilder()
@@ -1535,7 +1544,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   UpdateCustomClassRequest request =
    *       UpdateCustomClassRequest.newBuilder()
@@ -1564,7 +1573,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   CustomClassName name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]");
    *   adaptationClient.deleteCustomClass(name);
@@ -1599,7 +1608,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   String name = CustomClassName.of("[PROJECT]", "[LOCATION]", "[CUSTOM_CLASS]").toString();
    *   adaptationClient.deleteCustomClass(name);
@@ -1631,7 +1640,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   DeleteCustomClassRequest request =
    *       DeleteCustomClassRequest.newBuilder()
@@ -1659,7 +1668,7 @@ public class AdaptationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdaptationClient adaptationClient = AdaptationClient.create()) {
    *   DeleteCustomClassRequest request =
    *       DeleteCustomClassRequest.newBuilder()

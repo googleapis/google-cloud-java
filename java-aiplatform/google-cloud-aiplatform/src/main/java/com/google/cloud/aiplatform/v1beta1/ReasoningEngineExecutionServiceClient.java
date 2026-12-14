@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
  *     ReasoningEngineExecutionServiceClient.create()) {
  *   QueryReasoningEngineRequest request =
@@ -220,8 +220,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ReasoningEngineExecutionServiceSettings to create(). For example:
@@ -233,13 +234,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ReasoningEngineExecutionServiceSettings reasoningEngineExecutionServiceSettings =
  *     ReasoningEngineExecutionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
  *     ReasoningEngineExecutionServiceClient.create(reasoningEngineExecutionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reasoningEngineExecutionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -249,11 +253,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ReasoningEngineExecutionServiceSettings reasoningEngineExecutionServiceSettings =
  *     ReasoningEngineExecutionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
  *     ReasoningEngineExecutionServiceClient.create(reasoningEngineExecutionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * reasoningEngineExecutionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -337,7 +344,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   QueryReasoningEngineRequest request =
@@ -372,7 +379,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   QueryReasoningEngineRequest request =
@@ -406,7 +413,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   StreamQueryReasoningEngineRequest request =
@@ -441,7 +448,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   AsyncQueryReasoningEngineRequest request =
@@ -477,7 +484,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   AsyncQueryReasoningEngineRequest request =
@@ -517,7 +524,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   AsyncQueryReasoningEngineRequest request =
@@ -553,7 +560,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   CancelAsyncQueryReasoningEngineRequest request =
@@ -587,7 +594,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   CancelAsyncQueryReasoningEngineRequest request =
@@ -623,7 +630,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -658,7 +665,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -693,7 +700,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -734,7 +741,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -760,7 +767,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -788,7 +795,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -824,7 +831,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -859,7 +866,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -893,7 +900,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -931,7 +938,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -970,7 +977,7 @@ public class ReasoningEngineExecutionServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReasoningEngineExecutionServiceClient reasoningEngineExecutionServiceClient =
    *     ReasoningEngineExecutionServiceClient.create()) {
    *   TestIamPermissionsRequest request =

@@ -91,8 +91,14 @@
             "FetchApplicationAssessmentReport": {
               "methods": ["fetchApplicationAssessmentReport", "fetchApplicationAssessmentReport", "fetchApplicationAssessmentReport", "fetchApplicationAssessmentReportCallable"]
             },
+            "FetchCatalogTemplateRevisionAssessmentReport": {
+              "methods": ["fetchCatalogTemplateRevisionAssessmentReport", "fetchCatalogTemplateRevisionAssessmentReport", "fetchCatalogTemplateRevisionAssessmentReport", "fetchCatalogTemplateRevisionAssessmentReportCallable"]
+            },
             "FetchFrameworks": {
               "methods": ["fetchFrameworks", "fetchFrameworks", "fetchFrameworksPagedCallable", "fetchFrameworksCallable"]
+            },
+            "FetchSharedTemplateRevisionAssessmentReport": {
+              "methods": ["fetchSharedTemplateRevisionAssessmentReport", "fetchSharedTemplateRevisionAssessmentReport", "fetchSharedTemplateRevisionAssessmentReport", "fetchSharedTemplateRevisionAssessmentReportCallable"]
             },
             "GenerateApplicationAssessmentReport": {
               "methods": ["generateApplicationAssessmentReportAsync", "generateApplicationAssessmentReportAsync", "generateApplicationAssessmentReportAsync", "generateApplicationAssessmentReportOperationCallable", "generateApplicationAssessmentReportCallable"]

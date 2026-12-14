@@ -29,7 +29,7 @@ import org.threeten.bp.Duration;
 
 /**
  * Utility to create a remote translate configuration for testing. Translate options can be obtained
- * via the {@link #getOptions()} ()} method. Returned options have custom {@link
+ * via the {@link #getOptions()} method. Returned options have custom {@link
  * TranslateOptions#getRetrySettings()}: {@link RetrySettings#getMaxAttempts()} is {@code 10},
  * {@link RetrySettings#getMaxRetryDelay()} is {@code 30000}, {@link
  * RetrySettings#getTotalTimeout()} is {@code 120000} and {@link
@@ -52,8 +52,8 @@ public class RemoteTranslateHelper {
   }
 
   /**
-   * This method is obsolete because of a potential security risk. Use the {@link #create(String,
-   * GoogleCredentials)} method instead.
+   * Obsolete due to a potential security risk. Use {@link #create(String, GoogleCredentials)}
+   * instead.
    *
    * <p>If you know that you will be loading credential configurations of a specific type, it is
    * recommended to use a credential-type-specific `fromStream()` method. This will ensure that an
@@ -68,8 +68,8 @@ public class RemoteTranslateHelper {
    * <p>Regardless of the method used, it is always your responsibility to validate configurations
    * received from external sources.
    *
-   * <p>See the {@link <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}
+   * <p>See the <a
+   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>
    * for more details.
    *
    * <p>Creates a {@code RemoteTranslateHelper} object for the given project id and JSON key input

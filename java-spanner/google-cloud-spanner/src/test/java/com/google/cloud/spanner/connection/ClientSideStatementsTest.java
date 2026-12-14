@@ -19,7 +19,9 @@ package com.google.cloud.spanner.connection;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
@@ -36,6 +38,7 @@ import java.io.PrintWriter;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
 import java.time.temporal.ChronoUnit;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
@@ -207,6 +210,50 @@ public class ClientSideStatementsTest extends AbstractSqlScriptTest {
           ClientSideStatementType.SET_MAX_COMMIT_DELAY, statement.getClientSideStatementType());
       statement.getClientSideStatement().execute(executor, statement);
       verify(executor).statementSetMaxCommitDelay(data.expected);
+    }
+  }
+
+  @Test
+  public void testSetExcludeTxnFromChangeStreams() {
+    AbstractStatementParser parser = AbstractStatementParser.getInstance(dialect);
+
+    String prefix = dialect == Dialect.POSTGRESQL ? "spanner." : "";
+    List<String> trueStatements = new ArrayList<>();
+    trueStatements.add("set " + prefix + "exclude_txn_from_change_streams=true");
+    trueStatements.add("set " + prefix + "exclude_txn_from_change_streams = true");
+    trueStatements.add("SET " + prefix.toUpperCase() + "EXCLUDE_TXN_FROM_CHANGE_STREAMS = TRUE ");
+    List<String> falseStatements = new ArrayList<>();
+    falseStatements.add("set " + prefix + "exclude_txn_from_change_streams=false");
+    falseStatements.add("set " + prefix + "exclude_txn_from_change_streams = false");
+    falseStatements.add("SET " + prefix.toUpperCase() + "EXCLUDE_TXN_FROM_CHANGE_STREAMS = FALSE ");
+    if (dialect == Dialect.POSTGRESQL) {
+      trueStatements.add("set spanner.exclude_txn_from_change_streams to true");
+      trueStatements.add("SET SPANNER.EXCLUDE_TXN_FROM_CHANGE_STREAMS TO TRUE ");
+      falseStatements.add("set spanner.exclude_txn_from_change_streams to false");
+      falseStatements.add("SET SPANNER.EXCLUDE_TXN_FROM_CHANGE_STREAMS TO FALSE ");
+    }
+
+    for (String sql : trueStatements) {
+      ConnectionStatementExecutor executor = mock(ConnectionStatementExecutor.class);
+      when(executor.getDialect()).thenReturn(dialect);
+      ParsedStatement statement = parser.parse(Statement.of(sql));
+      assertEquals(
+          ClientSideStatementType.SET_EXCLUDE_TXN_FROM_CHANGE_STREAMS,
+          statement.getClientSideStatementType());
+      statement.getClientSideStatement().execute(executor, statement);
+      verify(executor).statementSetExcludeTxnFromChangeStreams(Boolean.TRUE);
+      verify(executor, never()).statementSetReturnCommitStats(any());
+    }
+    for (String sql : falseStatements) {
+      ConnectionStatementExecutor executor = mock(ConnectionStatementExecutor.class);
+      when(executor.getDialect()).thenReturn(dialect);
+      ParsedStatement statement = parser.parse(Statement.of(sql));
+      assertEquals(
+          ClientSideStatementType.SET_EXCLUDE_TXN_FROM_CHANGE_STREAMS,
+          statement.getClientSideStatementType());
+      statement.getClientSideStatement().execute(executor, statement);
+      verify(executor).statementSetExcludeTxnFromChangeStreams(Boolean.FALSE);
+      verify(executor, never()).statementSetReturnCommitStats(any());
     }
   }
 

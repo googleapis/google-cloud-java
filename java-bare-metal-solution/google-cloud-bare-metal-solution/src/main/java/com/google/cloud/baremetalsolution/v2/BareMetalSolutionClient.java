@@ -63,7 +63,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
  *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
  *   Instance response = bareMetalSolutionClient.getInstance(name);
@@ -128,7 +128,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateInstanceAsync(UpdateInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateInstanceAsync(Instance instance, FieldMask updateMask)
  *      </ul>
@@ -166,7 +166,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resetInstanceAsync(ResetInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resetInstanceAsync(InstanceName name)
  *           <li><p> resetInstanceAsync(String name)
@@ -186,7 +186,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startInstanceAsync(StartInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startInstanceAsync(InstanceName name)
  *           <li><p> startInstanceAsync(String name)
@@ -206,7 +206,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> stopInstanceAsync(StopInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopInstanceAsync(InstanceName name)
  *           <li><p> stopInstanceAsync(String name)
@@ -226,7 +226,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> enableInteractiveSerialConsoleAsync(EnableInteractiveSerialConsoleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enableInteractiveSerialConsoleAsync(InstanceName name)
  *           <li><p> enableInteractiveSerialConsoleAsync(String name)
@@ -246,7 +246,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> disableInteractiveSerialConsoleAsync(DisableInteractiveSerialConsoleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableInteractiveSerialConsoleAsync(InstanceName name)
  *           <li><p> disableInteractiveSerialConsoleAsync(String name)
@@ -266,7 +266,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> detachLunAsync(DetachLunRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> detachLunAsync(InstanceName instance, LunName lun)
  *           <li><p> detachLunAsync(InstanceName instance, String lun)
@@ -385,7 +385,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateVolumeAsync(UpdateVolumeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateVolumeAsync(Volume volume, FieldMask updateMask)
  *      </ul>
@@ -423,7 +423,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> evictVolumeAsync(EvictVolumeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> evictVolumeAsync(VolumeName name)
  *           <li><p> evictVolumeAsync(String name)
@@ -443,7 +443,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resizeVolumeAsync(ResizeVolumeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resizeVolumeAsync(VolumeName volume, long sizeGib)
  *           <li><p> resizeVolumeAsync(String volume, long sizeGib)
@@ -521,7 +521,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateNetworkAsync(UpdateNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateNetworkAsync(Network network, FieldMask updateMask)
  *      </ul>
@@ -559,7 +559,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> restoreVolumeSnapshotAsync(RestoreVolumeSnapshotRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> restoreVolumeSnapshotAsync(VolumeSnapshotName volumeSnapshot)
  *           <li><p> restoreVolumeSnapshotAsync(String volumeSnapshot)
@@ -676,7 +676,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> evictLunAsync(EvictLunRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> evictLunAsync(LunName name)
  *           <li><p> evictLunAsync(String name)
@@ -735,7 +735,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateNfsShareAsync(UpdateNfsShareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateNfsShareAsync(NfsShare nfsShare, FieldMask updateMask)
  *      </ul>
@@ -754,7 +754,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createNfsShareAsync(CreateNfsShareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createNfsShareAsync(LocationName parent, NfsShare nfsShare)
  *           <li><p> createNfsShareAsync(String parent, NfsShare nfsShare)
@@ -793,7 +793,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteNfsShareAsync(DeleteNfsShareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteNfsShareAsync(NFSShareName name)
  *           <li><p> deleteNfsShareAsync(String name)
@@ -973,8 +973,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BareMetalSolutionSettings to
  * create(). For example:
@@ -986,13 +987,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BareMetalSolutionSettings bareMetalSolutionSettings =
  *     BareMetalSolutionSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BareMetalSolutionClient bareMetalSolutionClient =
  *     BareMetalSolutionClient.create(bareMetalSolutionSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * bareMetalSolutionClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1002,11 +1006,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BareMetalSolutionSettings bareMetalSolutionSettings =
  *     BareMetalSolutionSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BareMetalSolutionClient bareMetalSolutionClient =
  *     BareMetalSolutionClient.create(bareMetalSolutionSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * bareMetalSolutionClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1017,11 +1024,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BareMetalSolutionSettings bareMetalSolutionSettings =
  *     BareMetalSolutionSettings.newHttpJsonBuilder().build();
  * BareMetalSolutionClient bareMetalSolutionClient =
  *     BareMetalSolutionClient.create(bareMetalSolutionSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * bareMetalSolutionClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1113,7 +1122,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Instance element : bareMetalSolutionClient.listInstances(parent).iterateAll()) {
@@ -1144,7 +1153,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Instance element : bareMetalSolutionClient.listInstances(parent).iterateAll()) {
@@ -1172,7 +1181,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -1205,7 +1214,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -1239,7 +1248,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -1279,7 +1288,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   Instance response = bareMetalSolutionClient.getInstance(name);
@@ -1306,7 +1315,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   Instance response = bareMetalSolutionClient.getInstance(name);
@@ -1332,7 +1341,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetInstanceRequest request =
    *       GetInstanceRequest.newBuilder()
@@ -1360,7 +1369,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetInstanceRequest request =
    *       GetInstanceRequest.newBuilder()
@@ -1388,7 +1397,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   Instance instance = Instance.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1421,7 +1430,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateInstanceRequest request =
    *       UpdateInstanceRequest.newBuilder()
@@ -1451,7 +1460,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateInstanceRequest request =
    *       UpdateInstanceRequest.newBuilder()
@@ -1481,7 +1490,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateInstanceRequest request =
    *       UpdateInstanceRequest.newBuilder()
@@ -1511,7 +1520,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   String newInstanceId = "newInstanceId1749535312";
@@ -1545,7 +1554,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   String newInstanceId = "newInstanceId1749535312";
@@ -1576,7 +1585,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   RenameInstanceRequest request =
    *       RenameInstanceRequest.newBuilder()
@@ -1606,7 +1615,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   RenameInstanceRequest request =
    *       RenameInstanceRequest.newBuilder()
@@ -1636,7 +1645,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   ResetInstanceResponse response = bareMetalSolutionClient.resetInstanceAsync(name).get();
@@ -1665,7 +1674,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   ResetInstanceResponse response = bareMetalSolutionClient.resetInstanceAsync(name).get();
@@ -1693,7 +1702,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ResetInstanceRequest request =
    *       ResetInstanceRequest.newBuilder()
@@ -1723,7 +1732,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ResetInstanceRequest request =
    *       ResetInstanceRequest.newBuilder()
@@ -1753,7 +1762,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ResetInstanceRequest request =
    *       ResetInstanceRequest.newBuilder()
@@ -1781,7 +1790,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   StartInstanceResponse response = bareMetalSolutionClient.startInstanceAsync(name).get();
@@ -1809,7 +1818,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   StartInstanceResponse response = bareMetalSolutionClient.startInstanceAsync(name).get();
@@ -1836,7 +1845,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   StartInstanceRequest request =
    *       StartInstanceRequest.newBuilder()
@@ -1865,7 +1874,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   StartInstanceRequest request =
    *       StartInstanceRequest.newBuilder()
@@ -1894,7 +1903,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   StartInstanceRequest request =
    *       StartInstanceRequest.newBuilder()
@@ -1922,7 +1931,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   StopInstanceResponse response = bareMetalSolutionClient.stopInstanceAsync(name).get();
@@ -1950,7 +1959,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   StopInstanceResponse response = bareMetalSolutionClient.stopInstanceAsync(name).get();
@@ -1977,7 +1986,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   StopInstanceRequest request =
    *       StopInstanceRequest.newBuilder()
@@ -2006,7 +2015,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   StopInstanceRequest request =
    *       StopInstanceRequest.newBuilder()
@@ -2035,7 +2044,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   StopInstanceRequest request =
    *       StopInstanceRequest.newBuilder()
@@ -2063,7 +2072,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   EnableInteractiveSerialConsoleResponse response =
@@ -2094,7 +2103,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   EnableInteractiveSerialConsoleResponse response =
@@ -2123,7 +2132,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   EnableInteractiveSerialConsoleRequest request =
    *       EnableInteractiveSerialConsoleRequest.newBuilder()
@@ -2153,7 +2162,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   EnableInteractiveSerialConsoleRequest request =
    *       EnableInteractiveSerialConsoleRequest.newBuilder()
@@ -2187,7 +2196,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   EnableInteractiveSerialConsoleRequest request =
    *       EnableInteractiveSerialConsoleRequest.newBuilder()
@@ -2216,7 +2225,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   DisableInteractiveSerialConsoleResponse response =
@@ -2247,7 +2256,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   DisableInteractiveSerialConsoleResponse response =
@@ -2276,7 +2285,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DisableInteractiveSerialConsoleRequest request =
    *       DisableInteractiveSerialConsoleRequest.newBuilder()
@@ -2306,7 +2315,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DisableInteractiveSerialConsoleRequest request =
    *       DisableInteractiveSerialConsoleRequest.newBuilder()
@@ -2340,7 +2349,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DisableInteractiveSerialConsoleRequest request =
    *       DisableInteractiveSerialConsoleRequest.newBuilder()
@@ -2369,7 +2378,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   InstanceName instance = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   LunName lun = LunName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[LUN]");
@@ -2402,7 +2411,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   InstanceName instance = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   String lun = LunName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[LUN]").toString();
@@ -2435,7 +2444,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String instance = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   LunName lun = LunName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[LUN]");
@@ -2468,7 +2477,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String instance = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   String lun = LunName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[LUN]").toString();
@@ -2498,7 +2507,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DetachLunRequest request =
    *       DetachLunRequest.newBuilder()
@@ -2529,7 +2538,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DetachLunRequest request =
    *       DetachLunRequest.newBuilder()
@@ -2560,7 +2569,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DetachLunRequest request =
    *       DetachLunRequest.newBuilder()
@@ -2590,7 +2599,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (SSHKey element : bareMetalSolutionClient.listSSHKeys(parent).iterateAll()) {
@@ -2623,7 +2632,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (SSHKey element : bareMetalSolutionClient.listSSHKeys(parent).iterateAll()) {
@@ -2653,7 +2662,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListSSHKeysRequest request =
    *       ListSSHKeysRequest.newBuilder()
@@ -2686,7 +2695,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListSSHKeysRequest request =
    *       ListSSHKeysRequest.newBuilder()
@@ -2720,7 +2729,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListSSHKeysRequest request =
    *       ListSSHKeysRequest.newBuilder()
@@ -2759,7 +2768,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   SSHKey sshKey = SSHKey.newBuilder().build();
@@ -2797,7 +2806,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   SSHKey sshKey = SSHKey.newBuilder().build();
@@ -2835,7 +2844,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   CreateSSHKeyRequest request =
    *       CreateSSHKeyRequest.newBuilder()
@@ -2866,7 +2875,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   CreateSSHKeyRequest request =
    *       CreateSSHKeyRequest.newBuilder()
@@ -2895,7 +2904,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   SshKeyName name = SshKeyName.of("[PROJECT]", "[LOCATION]", "[SSH_KEY]");
    *   bareMetalSolutionClient.deleteSSHKey(name);
@@ -2923,7 +2932,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = SshKeyName.of("[PROJECT]", "[LOCATION]", "[SSH_KEY]").toString();
    *   bareMetalSolutionClient.deleteSSHKey(name);
@@ -2950,7 +2959,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DeleteSSHKeyRequest request =
    *       DeleteSSHKeyRequest.newBuilder()
@@ -2978,7 +2987,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DeleteSSHKeyRequest request =
    *       DeleteSSHKeyRequest.newBuilder()
@@ -3005,7 +3014,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Volume element : bareMetalSolutionClient.listVolumes(parent).iterateAll()) {
@@ -3036,7 +3045,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Volume element : bareMetalSolutionClient.listVolumes(parent).iterateAll()) {
@@ -3064,7 +3073,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListVolumesRequest request =
    *       ListVolumesRequest.newBuilder()
@@ -3097,7 +3106,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListVolumesRequest request =
    *       ListVolumesRequest.newBuilder()
@@ -3131,7 +3140,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListVolumesRequest request =
    *       ListVolumesRequest.newBuilder()
@@ -3170,7 +3179,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   VolumeName name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   Volume response = bareMetalSolutionClient.getVolume(name);
@@ -3197,7 +3206,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   Volume response = bareMetalSolutionClient.getVolume(name);
@@ -3223,7 +3232,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetVolumeRequest request =
    *       GetVolumeRequest.newBuilder()
@@ -3251,7 +3260,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetVolumeRequest request =
    *       GetVolumeRequest.newBuilder()
@@ -3278,7 +3287,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   Volume volume = Volume.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3311,7 +3320,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateVolumeRequest request =
    *       UpdateVolumeRequest.newBuilder()
@@ -3341,7 +3350,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateVolumeRequest request =
    *       UpdateVolumeRequest.newBuilder()
@@ -3371,7 +3380,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateVolumeRequest request =
    *       UpdateVolumeRequest.newBuilder()
@@ -3401,7 +3410,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   VolumeName name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   String newVolumeId = "newVolumeId-613023851";
@@ -3435,7 +3444,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   String newVolumeId = "newVolumeId-613023851";
@@ -3466,7 +3475,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   RenameVolumeRequest request =
    *       RenameVolumeRequest.newBuilder()
@@ -3496,7 +3505,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   RenameVolumeRequest request =
    *       RenameVolumeRequest.newBuilder()
@@ -3524,7 +3533,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   VolumeName name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   bareMetalSolutionClient.evictVolumeAsync(name).get();
@@ -3552,7 +3561,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   bareMetalSolutionClient.evictVolumeAsync(name).get();
@@ -3578,7 +3587,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   EvictVolumeRequest request =
    *       EvictVolumeRequest.newBuilder()
@@ -3607,7 +3616,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   EvictVolumeRequest request =
    *       EvictVolumeRequest.newBuilder()
@@ -3636,7 +3645,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   EvictVolumeRequest request =
    *       EvictVolumeRequest.newBuilder()
@@ -3664,7 +3673,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   VolumeName volume = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   long sizeGib = 847296130;
@@ -3697,7 +3706,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String volume = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   long sizeGib = 847296130;
@@ -3727,7 +3736,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ResizeVolumeRequest request =
    *       ResizeVolumeRequest.newBuilder()
@@ -3757,7 +3766,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ResizeVolumeRequest request =
    *       ResizeVolumeRequest.newBuilder()
@@ -3787,7 +3796,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ResizeVolumeRequest request =
    *       ResizeVolumeRequest.newBuilder()
@@ -3816,7 +3825,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Network element : bareMetalSolutionClient.listNetworks(parent).iterateAll()) {
@@ -3847,7 +3856,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Network element : bareMetalSolutionClient.listNetworks(parent).iterateAll()) {
@@ -3875,7 +3884,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListNetworksRequest request =
    *       ListNetworksRequest.newBuilder()
@@ -3908,7 +3917,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListNetworksRequest request =
    *       ListNetworksRequest.newBuilder()
@@ -3942,7 +3951,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListNetworksRequest request =
    *       ListNetworksRequest.newBuilder()
@@ -3983,7 +3992,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LocationName location = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ListNetworkUsageResponse response = bareMetalSolutionClient.listNetworkUsage(location);
@@ -4013,7 +4022,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String location = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ListNetworkUsageResponse response = bareMetalSolutionClient.listNetworkUsage(location);
@@ -4041,7 +4050,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListNetworkUsageRequest request =
    *       ListNetworkUsageRequest.newBuilder()
@@ -4070,7 +4079,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListNetworkUsageRequest request =
    *       ListNetworkUsageRequest.newBuilder()
@@ -4099,7 +4108,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   NetworkName name = NetworkName.of("[PROJECT]", "[LOCATION]", "[NETWORK]");
    *   Network response = bareMetalSolutionClient.getNetwork(name);
@@ -4126,7 +4135,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = NetworkName.of("[PROJECT]", "[LOCATION]", "[NETWORK]").toString();
    *   Network response = bareMetalSolutionClient.getNetwork(name);
@@ -4152,7 +4161,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetNetworkRequest request =
    *       GetNetworkRequest.newBuilder()
@@ -4180,7 +4189,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetNetworkRequest request =
    *       GetNetworkRequest.newBuilder()
@@ -4207,7 +4216,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   Network network = Network.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4240,7 +4249,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateNetworkRequest request =
    *       UpdateNetworkRequest.newBuilder()
@@ -4270,7 +4279,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateNetworkRequest request =
    *       UpdateNetworkRequest.newBuilder()
@@ -4300,7 +4309,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateNetworkRequest request =
    *       UpdateNetworkRequest.newBuilder()
@@ -4329,7 +4338,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   VolumeSnapshot volumeSnapshot = VolumeSnapshot.newBuilder().build();
@@ -4363,7 +4372,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   VolumeSnapshot volumeSnapshot = VolumeSnapshot.newBuilder().build();
@@ -4396,7 +4405,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   CreateVolumeSnapshotRequest request =
    *       CreateVolumeSnapshotRequest.newBuilder()
@@ -4425,7 +4434,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   CreateVolumeSnapshotRequest request =
    *       CreateVolumeSnapshotRequest.newBuilder()
@@ -4456,7 +4465,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   VolumeSnapshotName volumeSnapshot =
    *       VolumeSnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]");
@@ -4490,7 +4499,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String volumeSnapshot =
    *       VolumeSnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]").toString();
@@ -4522,7 +4531,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   RestoreVolumeSnapshotRequest request =
    *       RestoreVolumeSnapshotRequest.newBuilder()
@@ -4554,7 +4563,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   RestoreVolumeSnapshotRequest request =
    *       RestoreVolumeSnapshotRequest.newBuilder()
@@ -4586,7 +4595,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   RestoreVolumeSnapshotRequest request =
    *       RestoreVolumeSnapshotRequest.newBuilder()
@@ -4617,7 +4626,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   VolumeSnapshotName name =
    *       VolumeSnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]");
@@ -4647,7 +4656,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name =
    *       VolumeSnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]").toString();
@@ -4675,7 +4684,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DeleteVolumeSnapshotRequest request =
    *       DeleteVolumeSnapshotRequest.newBuilder()
@@ -4705,7 +4714,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DeleteVolumeSnapshotRequest request =
    *       DeleteVolumeSnapshotRequest.newBuilder()
@@ -4736,7 +4745,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   VolumeSnapshotName name =
    *       VolumeSnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]");
@@ -4767,7 +4776,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name =
    *       VolumeSnapshotName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[SNAPSHOT]").toString();
@@ -4795,7 +4804,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetVolumeSnapshotRequest request =
    *       GetVolumeSnapshotRequest.newBuilder()
@@ -4826,7 +4835,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetVolumeSnapshotRequest request =
    *       GetVolumeSnapshotRequest.newBuilder()
@@ -4857,7 +4866,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   for (VolumeSnapshot element :
@@ -4890,7 +4899,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   for (VolumeSnapshot element :
@@ -4921,7 +4930,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListVolumeSnapshotsRequest request =
    *       ListVolumeSnapshotsRequest.newBuilder()
@@ -4956,7 +4965,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListVolumeSnapshotsRequest request =
    *       ListVolumeSnapshotsRequest.newBuilder()
@@ -4990,7 +4999,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListVolumeSnapshotsRequest request =
    *       ListVolumeSnapshotsRequest.newBuilder()
@@ -5030,7 +5039,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LunName name = LunName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[LUN]");
    *   Lun response = bareMetalSolutionClient.getLun(name);
@@ -5057,7 +5066,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = LunName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[LUN]").toString();
    *   Lun response = bareMetalSolutionClient.getLun(name);
@@ -5083,7 +5092,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetLunRequest request =
    *       GetLunRequest.newBuilder()
@@ -5111,7 +5120,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetLunRequest request =
    *       GetLunRequest.newBuilder()
@@ -5138,7 +5147,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   VolumeName parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]");
    *   for (Lun element : bareMetalSolutionClient.listLuns(parent).iterateAll()) {
@@ -5167,7 +5176,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = VolumeName.of("[PROJECT]", "[LOCATION]", "[VOLUME]").toString();
    *   for (Lun element : bareMetalSolutionClient.listLuns(parent).iterateAll()) {
@@ -5195,7 +5204,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListLunsRequest request =
    *       ListLunsRequest.newBuilder()
@@ -5227,7 +5236,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListLunsRequest request =
    *       ListLunsRequest.newBuilder()
@@ -5258,7 +5267,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListLunsRequest request =
    *       ListLunsRequest.newBuilder()
@@ -5296,7 +5305,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LunName name = LunName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[LUN]");
    *   bareMetalSolutionClient.evictLunAsync(name).get();
@@ -5323,7 +5332,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = LunName.of("[PROJECT]", "[LOCATION]", "[VOLUME]", "[LUN]").toString();
    *   bareMetalSolutionClient.evictLunAsync(name).get();
@@ -5349,7 +5358,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   EvictLunRequest request =
    *       EvictLunRequest.newBuilder()
@@ -5377,7 +5386,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   EvictLunRequest request =
    *       EvictLunRequest.newBuilder()
@@ -5406,7 +5415,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   EvictLunRequest request =
    *       EvictLunRequest.newBuilder()
@@ -5433,7 +5442,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   NFSShareName name = NFSShareName.of("[PROJECT]", "[LOCATION]", "[NFS_SHARE]");
    *   NfsShare response = bareMetalSolutionClient.getNfsShare(name);
@@ -5460,7 +5469,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = NFSShareName.of("[PROJECT]", "[LOCATION]", "[NFS_SHARE]").toString();
    *   NfsShare response = bareMetalSolutionClient.getNfsShare(name);
@@ -5486,7 +5495,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetNfsShareRequest request =
    *       GetNfsShareRequest.newBuilder()
@@ -5514,7 +5523,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetNfsShareRequest request =
    *       GetNfsShareRequest.newBuilder()
@@ -5542,7 +5551,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (NfsShare element : bareMetalSolutionClient.listNfsShares(parent).iterateAll()) {
@@ -5573,7 +5582,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (NfsShare element : bareMetalSolutionClient.listNfsShares(parent).iterateAll()) {
@@ -5601,7 +5610,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListNfsSharesRequest request =
    *       ListNfsSharesRequest.newBuilder()
@@ -5634,7 +5643,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListNfsSharesRequest request =
    *       ListNfsSharesRequest.newBuilder()
@@ -5668,7 +5677,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListNfsSharesRequest request =
    *       ListNfsSharesRequest.newBuilder()
@@ -5708,7 +5717,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   NfsShare nfsShare = NfsShare.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5741,7 +5750,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateNfsShareRequest request =
    *       UpdateNfsShareRequest.newBuilder()
@@ -5771,7 +5780,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateNfsShareRequest request =
    *       UpdateNfsShareRequest.newBuilder()
@@ -5801,7 +5810,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateNfsShareRequest request =
    *       UpdateNfsShareRequest.newBuilder()
@@ -5830,7 +5839,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   NfsShare nfsShare = NfsShare.newBuilder().build();
@@ -5863,7 +5872,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   NfsShare nfsShare = NfsShare.newBuilder().build();
@@ -5893,7 +5902,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   CreateNfsShareRequest request =
    *       CreateNfsShareRequest.newBuilder()
@@ -5923,7 +5932,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   CreateNfsShareRequest request =
    *       CreateNfsShareRequest.newBuilder()
@@ -5953,7 +5962,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   CreateNfsShareRequest request =
    *       CreateNfsShareRequest.newBuilder()
@@ -5983,7 +5992,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   NFSShareName name = NFSShareName.of("[PROJECT]", "[LOCATION]", "[NFS_SHARE]");
    *   String newNfsshareId = "newNfsshareId1643043071";
@@ -6017,7 +6026,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = NFSShareName.of("[PROJECT]", "[LOCATION]", "[NFS_SHARE]").toString();
    *   String newNfsshareId = "newNfsshareId1643043071";
@@ -6048,7 +6057,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   RenameNfsShareRequest request =
    *       RenameNfsShareRequest.newBuilder()
@@ -6078,7 +6087,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   RenameNfsShareRequest request =
    *       RenameNfsShareRequest.newBuilder()
@@ -6107,7 +6116,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   NFSShareName name = NFSShareName.of("[PROJECT]", "[LOCATION]", "[NFS_SHARE]");
    *   bareMetalSolutionClient.deleteNfsShareAsync(name).get();
@@ -6135,7 +6144,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = NFSShareName.of("[PROJECT]", "[LOCATION]", "[NFS_SHARE]").toString();
    *   bareMetalSolutionClient.deleteNfsShareAsync(name).get();
@@ -6161,7 +6170,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DeleteNfsShareRequest request =
    *       DeleteNfsShareRequest.newBuilder()
@@ -6190,7 +6199,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DeleteNfsShareRequest request =
    *       DeleteNfsShareRequest.newBuilder()
@@ -6219,7 +6228,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   DeleteNfsShareRequest request =
    *       DeleteNfsShareRequest.newBuilder()
@@ -6247,7 +6256,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ProvisioningQuota element :
@@ -6280,7 +6289,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ProvisioningQuota element :
@@ -6310,7 +6319,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListProvisioningQuotasRequest request =
    *       ListProvisioningQuotasRequest.newBuilder()
@@ -6344,7 +6353,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListProvisioningQuotasRequest request =
    *       ListProvisioningQuotasRequest.newBuilder()
@@ -6377,7 +6386,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListProvisioningQuotasRequest request =
    *       ListProvisioningQuotasRequest.newBuilder()
@@ -6417,7 +6426,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ProvisioningConfig provisioningConfig = ProvisioningConfig.newBuilder().build();
@@ -6451,7 +6460,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ProvisioningConfig provisioningConfig = ProvisioningConfig.newBuilder().build();
@@ -6485,7 +6494,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   SubmitProvisioningConfigRequest request =
    *       SubmitProvisioningConfigRequest.newBuilder()
@@ -6517,7 +6526,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   SubmitProvisioningConfigRequest request =
    *       SubmitProvisioningConfigRequest.newBuilder()
@@ -6548,7 +6557,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ProvisioningConfigName name =
    *       ProvisioningConfigName.of("[PROJECT]", "[LOCATION]", "[PROVISIONING_CONFIG]");
@@ -6578,7 +6587,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name =
    *       ProvisioningConfigName.of("[PROJECT]", "[LOCATION]", "[PROVISIONING_CONFIG]").toString();
@@ -6606,7 +6615,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetProvisioningConfigRequest request =
    *       GetProvisioningConfigRequest.newBuilder()
@@ -6636,7 +6645,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetProvisioningConfigRequest request =
    *       GetProvisioningConfigRequest.newBuilder()
@@ -6667,7 +6676,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ProvisioningConfig provisioningConfig = ProvisioningConfig.newBuilder().build();
@@ -6701,7 +6710,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ProvisioningConfig provisioningConfig = ProvisioningConfig.newBuilder().build();
@@ -6735,7 +6744,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   CreateProvisioningConfigRequest request =
    *       CreateProvisioningConfigRequest.newBuilder()
@@ -6766,7 +6775,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   CreateProvisioningConfigRequest request =
    *       CreateProvisioningConfigRequest.newBuilder()
@@ -6797,7 +6806,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ProvisioningConfig provisioningConfig = ProvisioningConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6831,7 +6840,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateProvisioningConfigRequest request =
    *       UpdateProvisioningConfigRequest.newBuilder()
@@ -6862,7 +6871,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   UpdateProvisioningConfigRequest request =
    *       UpdateProvisioningConfigRequest.newBuilder()
@@ -6894,7 +6903,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   NetworkName name = NetworkName.of("[PROJECT]", "[LOCATION]", "[NETWORK]");
    *   String newNetworkId = "newNetworkId-1927751127";
@@ -6928,7 +6937,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String name = NetworkName.of("[PROJECT]", "[LOCATION]", "[NETWORK]").toString();
    *   String newNetworkId = "newNetworkId-1927751127";
@@ -6959,7 +6968,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   RenameNetworkRequest request =
    *       RenameNetworkRequest.newBuilder()
@@ -6989,7 +6998,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   RenameNetworkRequest request =
    *       RenameNetworkRequest.newBuilder()
@@ -7018,7 +7027,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (OSImage element : bareMetalSolutionClient.listOSImages(parent).iterateAll()) {
@@ -7049,7 +7058,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (OSImage element : bareMetalSolutionClient.listOSImages(parent).iterateAll()) {
@@ -7077,7 +7086,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListOSImagesRequest request =
    *       ListOSImagesRequest.newBuilder()
@@ -7109,7 +7118,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListOSImagesRequest request =
    *       ListOSImagesRequest.newBuilder()
@@ -7142,7 +7151,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListOSImagesRequest request =
    *       ListOSImagesRequest.newBuilder()
@@ -7181,7 +7190,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7214,7 +7223,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7248,7 +7257,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -7288,7 +7297,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = bareMetalSolutionClient.getLocation(request);
@@ -7313,7 +7322,7 @@ public class BareMetalSolutionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BareMetalSolutionClient bareMetalSolutionClient = BareMetalSolutionClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =

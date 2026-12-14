@@ -58,42 +58,6 @@ public interface CustomFieldOrBuilder
    *
    *
    * <pre>
-   * Output only. Deprecated: Unique ID of the CustomField.
-   * </pre>
-   *
-   * <code>
-   * optional int64 custom_field_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.CustomField.custom_field_id is deprecated. See
-   *     google/ads/admanager/v1/custom_field_messages.proto;l=44
-   * @return Whether the customFieldId field is set.
-   */
-  @java.lang.Deprecated
-  boolean hasCustomFieldId();
-
-  /**
-   *
-   *
-   * <pre>
-   * Output only. Deprecated: Unique ID of the CustomField.
-   * </pre>
-   *
-   * <code>
-   * optional int64 custom_field_id = 2 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.CustomField.custom_field_id is deprecated. See
-   *     google/ads/admanager/v1/custom_field_messages.proto;l=44
-   * @return The customFieldId.
-   */
-  @java.lang.Deprecated
-  long getCustomFieldId();
-
-  /**
-   *
-   *
-   * <pre>
    * Required. Name of the CustomField. The max length is 127 characters.
    * </pre>
    *

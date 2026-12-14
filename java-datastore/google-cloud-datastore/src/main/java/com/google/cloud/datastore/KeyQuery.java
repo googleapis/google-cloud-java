@@ -20,14 +20,17 @@ package com.google.cloud.datastore;
  * An implementation of a Google Cloud Datastore key-only query that can be constructed by providing
  * all the specific query elements.
  *
- * @see <a href="https://cloud.google.com/appengine/docs/java/datastore/queries">Datastore
+ * @see <a href="https://docs.cloud.google.com/datastore/docs/concepts/queries">Datastore
  *     queries</a>
  */
 public final class KeyQuery extends StructuredQuery<Key> {
 
   private static final long serialVersionUID = 1187064062245269457L;
 
-  /** A {@code KeyQuery} builder for queries that return {@link Key} results. */
+  /**
+   * A {@code KeyQuery} builder for queries that return {@link com.google.cloud.datastore.Key Key}
+   * results.
+   */
   public static final class Builder extends StructuredQuery.BuilderImpl<Key, Builder> {
 
     Builder(KeyQuery query) {

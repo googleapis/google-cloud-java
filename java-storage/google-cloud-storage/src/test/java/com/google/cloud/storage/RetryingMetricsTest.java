@@ -198,27 +198,23 @@ public final class RetryingMetricsTest {
 
   @Test
   public void metricsDisabled_recordsNoMetrics() {
-    StorageClientMetrics disabledMetrics = StorageClientMetrics.create(provider, false, false);
-    RetrierWithAlg retrier =
-        new DefaultRetrier(UnaryOperator.identity(), deps, disabledMetrics)
-            .withAlg(Retrying.alwaysRetry());
-
-    assertThat(retrier.run(() -> "no-op metrics", Decoder.identity())).isEqualTo("no-op metrics");
-    assertThat(collect()).isEmpty();
+    assertRetriedCallRecordsNoMetrics(
+        new DefaultRetrier(
+                UnaryOperator.identity(), deps, StorageClientMetrics.create(provider, false, false))
+            .withAlg(Retrying.alwaysRetry()),
+        "no-op metrics");
   }
 
   @Test
   public void nullMetrics_executesWithoutRecording() {
-    RetrierWithAlg retrier =
-        new DefaultRetrier(UnaryOperator.identity(), deps, null).withAlg(Retrying.alwaysRetry());
-
-    assertThat(retrier.run(() -> "null-metrics", Decoder.identity())).isEqualTo("null-metrics");
+    assertRetriedCallRecordsNoMetrics(
+        new DefaultRetrier(UnaryOperator.identity(), deps, null).withAlg(Retrying.alwaysRetry()),
+        "null-metrics");
   }
 
   @Test
   public void callingRunWithoutMetricsContext_whenMetricsEnabled_recordsNoMetrics() {
-    assertThat(alwaysRetrier.run(() -> "no-context", Decoder.identity())).isEqualTo("no-context");
-    assertThat(collect()).isEmpty();
+    assertRetriedCallRecordsNoMetrics(alwaysRetrier, "no-context");
   }
 
   @Test
@@ -821,6 +817,60 @@ public final class RetryingMetricsTest {
         METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
   }
 
+  @Test
+  public void httpRetrier_directRun_resetsHttpResponseReceivedAcrossAttempts() {
+    HttpStorageOptions httpOptions = createHttpOptionsBuilder().build();
+    StorageMetricsContext ctx = httpOptions.getStorageClientMetrics().createContext("GetObject");
+    AtomicInteger attempt = new AtomicInteger(0);
+
+    String result =
+        httpOptions
+            .createRetrier()
+            .run(
+                Retrying.alwaysRetry(),
+                () -> {
+                  int current = attempt.incrementAndGet();
+                  if (current == 1) {
+                    ctx.markHttpResponseReceived();
+                    throw new StorageException(503, "Unavailable");
+                  }
+                  if (current == 2) {
+                    throw StorageException.translate(new ConnectException("connection refused"));
+                  }
+                  return "ok";
+                },
+                Decoder.identity(),
+                ctx);
+
+    assertThat(result).isEqualTo("ok");
+    assertThat(attempt.get()).isEqualTo(3);
+    assertAttr(
+        METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
+  }
+
+  @Test
+  public void httpRetrier_httpStatusWrappingPreServerCause_doesNotRecordServerUnreached() {
+    HttpStorageOptions httpOptions = createHttpOptionsBuilder().build();
+    StorageMetricsContext ctx = httpOptions.getStorageClientMetrics().createContext("GetObject");
+
+    assertThrows(
+        StorageException.class,
+        () ->
+            httpOptions
+                .createRetrier()
+                .run(
+                    Retrying.neverRetry(),
+                    () -> {
+                      throw new StorageException(
+                          503, "Service Unavailable", new ConnectException("connection refused"));
+                    },
+                    Decoder.identity(),
+                    ctx));
+
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_ERRORS, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
+    assertThat(findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED)).isNull();
+  }
+
   private HttpStorageOptions.Builder createHttpOptionsBuilder() {
     return StorageOptions.http()
         .setProjectId("test-project")
@@ -846,6 +896,22 @@ public final class RetryingMetricsTest {
     Retrier retrier = options.createRetrier();
     assertThat(retrier.run(Retrying.neverRetry(), () -> "options-disabled", Decoder.identity()))
         .isEqualTo("options-disabled");
+    assertThat(collect()).isEmpty();
+  }
+
+  private void assertRetriedCallRecordsNoMetrics(RetrierWithAlg retrier, String expectedResult) {
+    AtomicInteger attempts = new AtomicInteger(0);
+    String result =
+        retrier.run(
+            () -> {
+              if (attempts.incrementAndGet() == 1) {
+                throw new StorageException(503, "Unavailable");
+              }
+              return expectedResult;
+            },
+            Decoder.identity());
+    assertThat(result).isEqualTo(expectedResult);
+    assertThat(attempts.get()).isEqualTo(2);
     assertThat(collect()).isEmpty();
   }
 

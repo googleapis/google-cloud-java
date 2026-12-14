@@ -52,8 +52,26 @@ import org.jspecify.annotations.Nullable;
  * gcp.storage.client.ttfb} for gRPC calls, and publishes the peer-detected {@code network.path} to
  * the call's {@link StorageMetricsContext}.
  *
+ * <p>Resolves {@link StorageMetricsContext} from {@link CallOptions} first (which survives thread
+ * hops) and falls back to {@link StorageMetricsContext#fromContext(Context)} from {@code
+ * Context.current()} when {@link CallOptions} does not carry one (e.g., GAX paged calls).
+ *
  * <p>gRPC {@code gcp.storage.client.ttfb} is recorded on the first response message; calls that
- * close with a trailers-only status and no message (such as error responses) record no TTFB sample.
+ * close with a trailers-only status and no message (such as trailers-only server errors, unlike
+ * HTTP {@code 4xx}/{@code 5xx}) record no TTFB sample.
+ *
+ * <p>When debug metrics are enabled, {@code gcp.storage.client.request.active} is incremented when
+ * a call starts and decremented once on {@code onClose} (or if {@code start} throws). It also
+ * records {@code gcp.storage.client.server.duration}, decoded from the {@code
+ * grpc-server-stats-bin} trailer on every close regardless of status; calls without a well-formed
+ * trailer record nothing.
+ *
+ * <p>{@code gcp.storage.client.server.unreached} is recorded when a call closes without
+ * server-reachability markers (DirectPath: pre-server failures only; client aborts excluded).
+ *
+ * <p>{@code gcp.storage.client.network.io} (debug-only) records per-stream compressed gRPC message
+ * payload bytes once on {@code streamClosed}, so long-lived streams report bytes on close rather
+ * than incrementally.
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -76,16 +94,15 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     this.clock = StorageClientMetrics.monotonicClock(requireNonNull(clock, "clock cannot be null"));
   }
 
-  @VisibleForTesting
-  ApiClock getClock() {
-    return clock;
-  }
-
   @Override
   public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
       MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
     String rpcMethod = method.getFullMethodName();
-    StorageMetricsContext metricsCtx = StorageMetricsContext.from(callOptions);
+    StorageMetricsContext fromCallOptions = StorageMetricsContext.from(callOptions);
+    StorageMetricsContext metricsCtx =
+        fromCallOptions != null
+            ? fromCallOptions
+            : StorageMetricsContext.fromContext(Context.current());
     Context otelContext = metricsCtx != null ? metricsCtx.getOtelContext() : Context.current();
     String operationName =
         metricsCtx != null
@@ -132,18 +149,15 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
         super.start(
             new SimpleForwardingClientCallListener<RespT>(responseListener) {
               private boolean receivedServerHeaders;
-              private boolean headerHasUploadId;
-              private boolean headerHasGfeServiceTime;
+              private boolean headerHasGfeMarker;
               private long lastActivityNanos = startTimeNanos;
 
               @Override
               public void onHeaders(Metadata headers) {
                 receivedServerHeaders = true;
-                if (hasNonEmptyMetadata(headers, UPLOADER_UPLOAD_ID_KEY)) {
-                  headerHasUploadId = true;
-                }
-                if (hasNonEmptyMetadata(headers, GFE_SERVICE_TIME_KEY)) {
-                  headerHasGfeServiceTime = true;
+                if (hasNonEmptyMetadata(headers, UPLOADER_UPLOAD_ID_KEY)
+                    || hasNonEmptyMetadata(headers, GFE_SERVICE_TIME_KEY)) {
+                  headerHasGfeMarker = true;
                 }
                 if (metricsCtx != null) {
                   metricsCtx.setNetworkPath(detectNetworkPath(getAttributes()));
@@ -256,7 +270,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                 double serverDurationSeconds = decodeServerDurationSeconds(trailers);
                 if (serverDurationSeconds >= 0.0) {
                   metrics.recordServerDuration(
-                      otelContext, serverDurationSeconds, operationName, networkPath);
+                      otelContext, operationName, serverDurationSeconds, networkPath);
                 }
                 if (isServerUnreached(
                     networkPath,
@@ -264,8 +278,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                     errorType,
                     serverDurationSeconds >= 0.0,
                     receivedServerHeaders,
-                    headerHasUploadId,
-                    headerHasGfeServiceTime,
+                    headerHasGfeMarker,
                     trailers)) {
                   metrics.recordServerUnreached(otelContext, operationName, networkPath, errorType);
                 }
@@ -282,9 +295,9 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
       @Override
       public void sendMessage(ReqT message) {
-        // Re-anchor write TTFB once at the first flush/finish_write (or halfClose below).
+        // Re-anchor write TTFB once on a response-requesting write message (or halfClose below).
         if (!ttfbRecorded.get()
-            && isWriteFlush(message)
+            && requestsWriteResponse(message)
             && ttfbReanchored.compareAndSet(false, true)) {
           ttfbStartNanos.set(clock.nanoTime());
         }
@@ -305,10 +318,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     };
   }
 
+  /** Returns {@code grpc-server-stats-bin} seconds, or {@code -1.0} if absent or invalid. */
   @VisibleForTesting
   static double decodeServerDurationSeconds(Metadata trailers) {
     byte[] bytes = trailers.get(GRPC_SERVER_STATS_BIN_KEY);
-    // Census ServerStats binary encoding: version (0x00), field ID (0x00), 8-byte LE uint64 nanos.
+    // Census ServerStats binary encoding: version (0x00), field ID (0x00), 8-byte LE int64 nanos.
     // Any additional trailing fields are ignored.
     if (bytes == null || bytes.length < 10 || bytes[0] != 0 || bytes[1] != 0) {
       return -1.0;
@@ -332,10 +346,10 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   }
 
   @VisibleForTesting
-  static boolean isWriteFlush(Object message) {
+  static boolean requestsWriteResponse(Object message) {
     if (message instanceof BidiWriteObjectRequest) {
       BidiWriteObjectRequest req = (BidiWriteObjectRequest) message;
-      return req.getFlush() || req.getFinishWrite();
+      return req.getStateLookup() || req.getFinishWrite();
     }
     if (message instanceof WriteObjectRequest) {
       return ((WriteObjectRequest) message).getFinishWrite();
@@ -380,20 +394,19 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
       String errorType,
       boolean hasServerDuration,
       boolean receivedServerHeaders,
-      boolean headerHasUploadId,
-      boolean headerHasGfeServiceTime,
+      boolean headerHasGfeMarker,
       Metadata trailers) {
     if (StorageClientMetrics.NETWORK_PATH_DIRECTPATH.equals(networkPath)) {
-      boolean reached =
-          hasServerDuration || receivedServerHeaders || !trailers.keys().isEmpty() || status.isOk();
-      return !reached && StorageErrorTypeMapper.isPreServerErrorType(errorType);
+      return StorageErrorTypeMapper.isPreServerErrorType(errorType)
+          && !receivedServerHeaders
+          && trailers.keys().isEmpty()
+          && !status.isOk();
     }
-    boolean hasUploadId =
-        headerHasUploadId || hasNonEmptyMetadata(trailers, UPLOADER_UPLOAD_ID_KEY);
-    boolean hasGfeServiceTime =
-        headerHasGfeServiceTime || hasNonEmptyMetadata(trailers, GFE_SERVICE_TIME_KEY);
-    boolean reached = hasServerDuration || hasGfeServiceTime || hasUploadId;
-    return !reached && !isAmbiguousClientAbort(errorType);
+    return !isAmbiguousClientAbort(errorType)
+        && !hasServerDuration
+        && !headerHasGfeMarker
+        && !hasNonEmptyMetadata(trailers, UPLOADER_UPLOAD_ID_KEY)
+        && !hasNonEmptyMetadata(trailers, GFE_SERVICE_TIME_KEY);
   }
 
   private static boolean isAmbiguousClientAbort(String errorType) {
@@ -453,8 +466,12 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
         @Override
         public void streamClosed(Status status) {
-          metrics.recordNetworkIo(
-              otelContext, streamNetworkPath, outboundBytes.get(), inboundBytes.get());
+          try {
+            metrics.recordNetworkIo(
+                otelContext, streamNetworkPath, outboundBytes.get(), inboundBytes.get());
+          } catch (RuntimeException ignored) {
+            // Do not abort gRPC's StatsTraceContext.streamClosed before listener.onClose runs.
+          }
         }
       };
     }

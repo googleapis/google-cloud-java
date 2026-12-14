@@ -27,6 +27,7 @@ import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
 import io.opentelemetry.api.metrics.LongHistogram;
 import io.opentelemetry.context.Context;
+import io.opentelemetry.context.ContextKey;
 import io.opentelemetry.context.Scope;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -44,6 +45,8 @@ final class StorageMetricsContext {
 
   static final CallOptions.Key<StorageMetricsContext> GRPC_CALL_OPTIONS_KEY =
       CallOptions.Key.create("storage-metrics-context");
+  private static final ContextKey<StorageMetricsContext> CONTEXT_KEY =
+      ContextKey.named("gcp-storage-metrics-context");
 
   private static final ThreadLocal<StorageMetricsContext> CURRENT = new ThreadLocal<>();
   private static final ThreadLocal<Consumer<Boolean>> WATCHDOG_RESULT_CALLBACK =
@@ -78,7 +81,8 @@ final class StorageMetricsContext {
     this.baseAttributes = requireNonNull(baseAttributes, "baseAttributes cannot be null");
     this.clock = requireNonNull(clock, "clock cannot be null");
     this.startTimeNanos = startTimeNanos;
-    this.otelContext = requireNonNull(otelContext, "otelContext cannot be null");
+    this.otelContext =
+        requireNonNull(otelContext, "otelContext cannot be null").with(CONTEXT_KEY, this);
     this.recordOperationOnRetrierExit = recordOperationOnRetrierExit;
   }
 
@@ -341,19 +345,17 @@ final class StorageMetricsContext {
     }
   }
 
-  void recordError(Throwable e) {
-    if (metrics == null || metrics.getErrors() == null) {
+  /** Records a mid-stream read failure ({@code errors}, plus {@code retries} when retried). */
+  void recordMidStreamFailure(Throwable error, boolean retried) {
+    if (metrics == null) {
       return;
     }
-    recordErrorCounter(
-        metrics,
-        buildAttemptBaseAttributes(metrics),
-        StorageErrorTypeMapper.mapThrowable(e),
-        resolveNetworkPath());
-  }
-
-  void recordRetry(Throwable priorError) {
-    recordRetry(this.metrics, priorError);
+    String errorType = StorageErrorTypeMapper.mapThrowable(StorageException.coalesce(error));
+    String networkPath = resolveNetworkPath();
+    recordErrorCounter(metrics, buildAttemptBaseAttributes(metrics), errorType, networkPath);
+    if (retried) {
+      metrics.recordRetry(otelContext, operationName, networkPath, errorType);
+    }
   }
 
   void recordRetry(@Nullable StorageClientMetrics metrics, Throwable priorError) {
@@ -482,6 +484,10 @@ final class StorageMetricsContext {
 
   static @Nullable StorageMetricsContext from(@Nullable GrpcCallContext context) {
     return context != null ? from(context.getCallOptions()) : null;
+  }
+
+  static @Nullable StorageMetricsContext fromContext(Context context) {
+    return context.get(CONTEXT_KEY);
   }
 
   CallOptions attach(@Nullable CallOptions callOptions) {

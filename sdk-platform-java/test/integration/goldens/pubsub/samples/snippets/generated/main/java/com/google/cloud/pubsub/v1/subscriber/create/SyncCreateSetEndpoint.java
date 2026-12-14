@@ -19,7 +19,6 @@ package com.google.cloud.pubsub.v1.samples;
 // [START pubsub_v1_generated_Subscriber_Create_SetEndpoint_sync]
 import com.google.cloud.pubsub.v1.SubscriptionAdminClient;
 import com.google.cloud.pubsub.v1.SubscriptionAdminSettings;
-import com.google.cloud.pubsub.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     SubscriptionAdminSettings subscriptionAdminSettings =
         SubscriptionAdminSettings.newBuilder().setEndpoint(myEndpoint).build();
     SubscriptionAdminClient subscriptionAdminClient =
         SubscriptionAdminClient.create(subscriptionAdminSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    subscriptionAdminClient.close();
   }
 }
 // [END pubsub_v1_generated_Subscriber_Create_SetEndpoint_sync]
