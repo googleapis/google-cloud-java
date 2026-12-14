@@ -24,8 +24,6 @@ import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.PublicRecor
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * {@link ApiTracerFactory} that will generate OpenTelemetry metrics by using the {@link ApiTracer}
@@ -34,15 +32,9 @@ import java.util.concurrent.atomic.AtomicInteger;
 @InternalApi("For internal use only")
 public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
 
-  private static final int MAX_METHOD_INFO_CACHE_ENTRIES = 128;
-
   private final PublicRecorderRegistry recorder;
   private final ClientInfo clientInfo;
   private final MetricAttributes metricAttributes = new MetricAttributes();
-  private final ConcurrentHashMap<SpanName, MethodInfo> unaryMethods = new ConcurrentHashMap<>();
-  private final ConcurrentHashMap<SpanName, MethodInfo> streamingMethods =
-      new ConcurrentHashMap<>();
-  private final AtomicInteger methodCacheSize = new AtomicInteger();
 
   public static BuiltinMetricsTracerFactory create(
       PublicRecorderRegistry recorder, ClientInfo clientInfo) {
@@ -56,32 +48,11 @@ public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
 
   @Override
   public ApiTracer newTracer(ApiTracer parent, SpanName spanName, OperationType operationType) {
-    boolean streaming = operationType == OperationType.ServerStreaming;
-    MethodInfo methodInfo = resolveMethodInfo(spanName, streaming);
+    MethodInfo methodInfo =
+        MethodInfo.builder()
+            .setName(spanName.toString())
+            .setStreaming(operationType == OperationType.ServerStreaming)
+            .build();
     return new BuiltinMetricsTracer(recorder, clientInfo, methodInfo, metricAttributes);
-  }
-
-  private MethodInfo resolveMethodInfo(SpanName spanName, boolean streaming) {
-    ConcurrentHashMap<SpanName, MethodInfo> cache = streaming ? streamingMethods : unaryMethods;
-    MethodInfo cached = cache.get(spanName);
-    if (cached != null) {
-      return cached;
-    }
-    MethodInfo built = MethodInfo.of(spanName.toString(), streaming);
-    while (true) {
-      int current = methodCacheSize.get();
-      if (current >= MAX_METHOD_INFO_CACHE_ENTRIES) {
-        return built;
-      }
-      if (methodCacheSize.compareAndSet(current, current + 1)) {
-        break;
-      }
-    }
-    MethodInfo existing = cache.putIfAbsent(spanName, built);
-    if (existing != null) {
-      methodCacheSize.decrementAndGet();
-      return existing;
-    }
-    return built;
   }
 }

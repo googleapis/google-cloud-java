@@ -35,9 +35,8 @@ import com.google.bigtable.v2.TableName;
 import com.google.common.annotations.VisibleForTesting;
 import io.grpc.Status;
 import java.util.Locale;
+import java.util.Optional;
 import java.util.concurrent.CancellationException;
-import java.util.concurrent.ConcurrentHashMap;
-import java.util.concurrent.atomic.AtomicInteger;
 import javax.annotation.Nullable;
 
 public class Util {
@@ -58,35 +57,30 @@ public class Util {
   }
 
   static final String TRANSPORT_TYPE_PREFIX = "TRANSPORT_TYPE_";
-  private static final int MAX_RESOURCE_NAME_CACHE_ENTRIES = 4096;
-
-  // Table, authorized view, and materialized view resource paths have disjoint formats, so one
-  // shared cache covers all three.
-  private static final ConcurrentHashMap<String, String> RESOURCE_NAME_CACHE =
-      new ConcurrentHashMap<>();
-  private static final AtomicInteger RESOURCE_NAME_CACHE_SIZE = new AtomicInteger();
 
   public static String formatTransportRegion(@Nullable PeerInfo peerInfo) {
-    return peerInfo != null ? peerInfo.getApplicationFrontendRegion() : "";
+    return Optional.ofNullable(peerInfo).map(PeerInfo::getApplicationFrontendRegion).orElse("");
   }
 
   @SuppressWarnings("deprecation")
   // TODO: server is still sending back zone instead of region. Update this after server is updated
   public static String formatTransportZone(@Nullable PeerInfo peerInfo) {
-    return peerInfo != null ? peerInfo.getApplicationFrontendZone() : "";
+    return Optional.ofNullable(peerInfo).map(PeerInfo::getApplicationFrontendZone).orElse("");
   }
 
   public static String formatTransportSubzone(@Nullable PeerInfo peerInfo) {
-    return peerInfo != null ? peerInfo.getApplicationFrontendSubzone() : "";
+    return Optional.ofNullable(peerInfo).map(PeerInfo::getApplicationFrontendSubzone).orElse("");
   }
 
   public static String formatTransportType(@Nullable PeerInfo peerInfo) {
     return transportTypeToString(
-        peerInfo != null ? peerInfo.getTransportType() : TransportType.TRANSPORT_TYPE_UNKNOWN);
+        Optional.ofNullable(peerInfo)
+            .map(PeerInfo::getTransportType)
+            .orElse(TransportType.TRANSPORT_TYPE_UNKNOWN));
   }
 
   public static long formatAfeId(@Nullable PeerInfo peerInfo) {
-    return peerInfo != null ? peerInfo.getApplicationFrontendId() : 0L;
+    return Optional.ofNullable(peerInfo).map(PeerInfo::getApplicationFrontendId).orElse(0L);
   }
 
   public static String transportTypeToString(TransportType transportType) {
@@ -135,23 +129,17 @@ public class Util {
   }
 
   public static String formatClusterIdMetricLabel(@Nullable ClusterInformation clusterInfo) {
-    if (clusterInfo != null) {
-      String clusterId = clusterInfo.getClusterId();
-      if (!clusterId.isEmpty()) {
-        return clusterId;
-      }
-    }
-    return "<unspecified>";
+    return Optional.ofNullable(clusterInfo)
+        .map(ClusterInformation::getClusterId)
+        .filter(s -> !s.isEmpty())
+        .orElse("<unspecified>");
   }
 
   public static String formatZoneIdMetricLabel(@Nullable ClusterInformation clusterInfo) {
-    if (clusterInfo != null) {
-      String zoneId = clusterInfo.getZoneId();
-      if (!zoneId.isEmpty()) {
-        return zoneId;
-      }
-    }
-    return "global";
+    return Optional.ofNullable(clusterInfo)
+        .map(ClusterInformation::getZoneId)
+        .filter(s -> !s.isEmpty())
+        .orElse("global");
   }
 
   public static Status.Code extractStatus(@Nullable Throwable error) {
@@ -206,47 +194,14 @@ public class Util {
       tableName = ((ReadChangeStreamRequest) request).getTableName();
     }
     if (tableName != null && !tableName.isEmpty()) {
-      String cached = RESOURCE_NAME_CACHE.get(tableName);
-      if (cached != null) {
-        return cached;
-      }
-      return cacheResourceName(tableName, TableName.parse(tableName).getTable());
+      return TableName.parse(tableName).getTable();
     }
     if (authorizedViewName != null && !authorizedViewName.isEmpty()) {
-      String cached = RESOURCE_NAME_CACHE.get(authorizedViewName);
-      if (cached != null) {
-        return cached;
-      }
-      return cacheResourceName(
-          authorizedViewName, AuthorizedViewName.parse(authorizedViewName).getTable());
+      return AuthorizedViewName.parse(authorizedViewName).getTable();
     }
     if (materializedViewName != null && !materializedViewName.isEmpty()) {
-      String cached = RESOURCE_NAME_CACHE.get(materializedViewName);
-      if (cached != null) {
-        return cached;
-      }
-      return cacheResourceName(
-          materializedViewName,
-          MaterializedViewName.parse(materializedViewName).getMaterializedView());
+      return MaterializedViewName.parse(materializedViewName).getMaterializedView();
     }
     return "<unspecified>";
-  }
-
-  private static String cacheResourceName(String raw, String parsed) {
-    while (true) {
-      int current = RESOURCE_NAME_CACHE_SIZE.get();
-      if (current >= MAX_RESOURCE_NAME_CACHE_ENTRIES) {
-        return parsed;
-      }
-      if (RESOURCE_NAME_CACHE_SIZE.compareAndSet(current, current + 1)) {
-        break;
-      }
-    }
-    String existing = RESOURCE_NAME_CACHE.putIfAbsent(raw, parsed);
-    if (existing != null) {
-      RESOURCE_NAME_CACHE_SIZE.decrementAndGet();
-      return existing;
-    }
-    return parsed;
   }
 }
