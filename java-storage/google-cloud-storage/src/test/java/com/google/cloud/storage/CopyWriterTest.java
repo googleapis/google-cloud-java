@@ -35,11 +35,17 @@ import static org.mockito.Mockito.when;
 import com.google.cloud.RestorableState;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.storage.Retrying.Retrier;
+import com.google.cloud.storage.Storage.CopyRequest;
 import com.google.cloud.storage.spi.StorageRpcFactory;
 import com.google.cloud.storage.spi.v1.StorageRpc;
 import com.google.cloud.storage.spi.v1.StorageRpc.RewriteRequest;
 import com.google.cloud.storage.spi.v1.StorageRpc.RewriteResponse;
 import com.google.common.collect.ImmutableMap;
+import com.google.storage.v2.Object;
+import com.google.storage.v2.RewriteObjectRequest;
+import com.google.storage.v2.StorageGrpc.StorageImplBase;
+import io.grpc.Status;
+import io.grpc.stub.StreamObserver;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
@@ -47,6 +53,7 @@ import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.util.Collection;
 import java.util.Map;
+import org.junit.After;
 import org.junit.Before;
 import org.junit.Test;
 import org.mockito.ArgumentCaptor;
@@ -102,12 +109,36 @@ public class CopyWriterTest {
           true,
           "token",
           42L);
+  private static final String GRPC_BUCKET = "test-bucket";
+  private static final String GRPC_OBJECT = "test-object";
+  private static final Object GRPC_RESOURCE =
+      Object.newBuilder()
+          .setBucket("projects/_/buckets/" + GRPC_BUCKET)
+          .setName("test-dest")
+          .setGeneration(1L)
+          .build();
+  private static final com.google.storage.v2.RewriteResponse GRPC_NOT_DONE_RESPONSE =
+      com.google.storage.v2.RewriteResponse.newBuilder()
+          .setDone(false)
+          .setObjectSize(100L)
+          .setTotalBytesRewritten(50L)
+          .setRewriteToken("token-1")
+          .build();
+  private static final com.google.storage.v2.RewriteResponse GRPC_DONE_RESPONSE =
+      com.google.storage.v2.RewriteResponse.newBuilder()
+          .setDone(true)
+          .setObjectSize(100L)
+          .setTotalBytesRewritten(100L)
+          .setResource(GRPC_RESOURCE)
+          .build();
 
   private HttpStorageOptions options;
   private StorageRpcFactory rpcFactoryMock;
   private StorageRpc storageRpcMock;
   private CopyWriter copyWriter;
   private Blob result;
+  private InMemoryMetricReader grpcMetricReader;
+  private SdkMeterProvider grpcMeterProvider;
 
   @Before
   public void setUp() {
@@ -122,6 +153,13 @@ public class CopyWriterTest {
             .build();
     result = new Blob(options.getService(), new BlobInfo.BuilderImpl(RESULT_INFO));
     verify(rpcFactoryMock).create(any(StorageOptions.class));
+    grpcMetricReader = InMemoryMetricReader.create();
+    grpcMeterProvider = SdkMeterProvider.builder().registerMetricReader(grpcMetricReader).build();
+  }
+
+  @After
+  public void tearDown() {
+    grpcMeterProvider.close();
   }
 
   @Test
@@ -341,6 +379,120 @@ public class CopyWriterTest {
         .isEqualTo(1L);
   }
 
+  // --- gRPC veneer metrics tests (FakeServer) ---
+
+  @Test
+  public void grpc_getResult_whenInitialResponseIsAlreadyDone_recordsSingleOperation()
+      throws Exception {
+    StorageImplBase service =
+        new StorageImplBase() {
+          @Override
+          public void rewriteObject(
+              RewriteObjectRequest request,
+              StreamObserver<com.google.storage.v2.RewriteResponse> responseObserver) {
+            responseObserver.onNext(GRPC_DONE_RESPONSE);
+            responseObserver.onCompleted();
+          }
+        };
+
+    try (FakeServer server = FakeServer.of(service);
+        Storage storage = newGrpcStorage(server)) {
+      CopyWriter writer = storage.copy(newGrpcCopyRequest());
+
+      assertThat(writer.isDone()).isTrue();
+      assertThat(writer.getResult()).isNotNull();
+      assertGrpcOperationCount(STATUS_OK, 1L);
+    }
+  }
+
+  @Test
+  public void grpc_copyChunk_whenRewriteCompletes_recordsSingleOperation() throws Exception {
+    StorageImplBase service =
+        new StorageImplBase() {
+          @Override
+          public void rewriteObject(
+              RewriteObjectRequest request,
+              StreamObserver<com.google.storage.v2.RewriteResponse> responseObserver) {
+            if (request.getRewriteToken().isEmpty()) {
+              responseObserver.onNext(GRPC_NOT_DONE_RESPONSE);
+            } else {
+              responseObserver.onNext(GRPC_DONE_RESPONSE);
+            }
+            responseObserver.onCompleted();
+          }
+        };
+
+    try (FakeServer server = FakeServer.of(service);
+        Storage storage = newGrpcStorage(server)) {
+      CopyWriter writer = storage.copy(newGrpcCopyRequest());
+
+      // Initial step returned done=false, so top-level operation is not recorded yet.
+      assertThat(writer.isDone()).isFalse();
+      assertGrpcOperationCount(STATUS_OK, 0L);
+
+      // Copying the remaining chunk completes the rewrite and records the operation once.
+      writer.copyChunk();
+      assertThat(writer.isDone()).isTrue();
+      assertGrpcOperationCount(STATUS_OK, 1L);
+
+      // Calling getResult returns the blob without double-recording.
+      assertThat(writer.getResult()).isNotNull();
+      assertGrpcOperationCount(STATUS_OK, 1L);
+      assertGrpcAttemptCount(2L);
+    }
+  }
+
+  @Test
+  public void grpc_errorsInCopyChunk_recordFailureOnMetricsContext() throws Exception {
+    StorageImplBase service =
+        new StorageImplBase() {
+          @Override
+          public void rewriteObject(
+              RewriteObjectRequest request,
+              StreamObserver<com.google.storage.v2.RewriteResponse> responseObserver) {
+            if (request.getRewriteToken().isEmpty()) {
+              responseObserver.onNext(GRPC_NOT_DONE_RESPONSE);
+              responseObserver.onCompleted();
+            } else {
+              responseObserver.onError(
+                  Status.UNAVAILABLE.withDescription("Service Unavailable").asRuntimeException());
+            }
+          }
+        };
+
+    try (FakeServer server = FakeServer.of(service);
+        Storage storage = newGrpcStorage(server)) {
+      CopyWriter writer = storage.copy(newGrpcCopyRequest());
+      assertThat(writer.isDone()).isFalse();
+
+      assertThrows(StorageException.class, writer::copyChunk);
+      assertGrpcOperationCount(STATUS_UNAVAILABLE, 1L);
+      assertGrpcOperationCount(STATUS_OK, 0L);
+    }
+  }
+
+  @Test
+  public void grpc_copy_initialRewriteFailure_recordsFailedOperation() throws Exception {
+    StorageImplBase service =
+        new StorageImplBase() {
+          @Override
+          public void rewriteObject(
+              RewriteObjectRequest request,
+              StreamObserver<com.google.storage.v2.RewriteResponse> responseObserver) {
+            responseObserver.onError(
+                Status.UNAVAILABLE.withDescription("Service Unavailable").asRuntimeException());
+          }
+        };
+
+    try (FakeServer server = FakeServer.of(service);
+        Storage storage = newGrpcStorage(server)) {
+      assertThrows(StorageException.class, () -> storage.copy(newGrpcCopyRequest()));
+      assertGrpcOperationCount(STATUS_UNAVAILABLE, 1L);
+      assertGrpcOperationCount(STATUS_OK, 0L);
+      assertGrpcAttemptCount(1L);
+    }
+  }
+
   private static long getCounterValueWithAttr(
       Collection<MetricData> metrics,
       String metricName,
@@ -355,5 +507,44 @@ public class CopyWriterTest {
       }
     }
     return 0L;
+  }
+
+  // --- gRPC FakeServer test helpers ---
+
+  private Storage newGrpcStorage(FakeServer server) {
+    return server.getGrpcStorageOptions().toBuilder()
+        .setMeterProvider(grpcMeterProvider)
+        .setEnableOtelMetrics(true)
+        .setEnableGrpcClientMetrics(false)
+        .setRetrySettings(
+            server.getGrpcStorageOptions().getRetrySettings().toBuilder().setMaxAttempts(1).build())
+        .build()
+        .getService();
+  }
+
+  private static CopyRequest newGrpcCopyRequest() {
+    return CopyRequest.newBuilder()
+        .setSource(GRPC_BUCKET, GRPC_OBJECT)
+        .setTarget(BlobId.of(GRPC_BUCKET, "test-dest"))
+        .build();
+  }
+
+  private void assertGrpcOperationCount(String errorType, long expectedCount) {
+    StorageImplMetricsTest.assertMetricErrorType(
+        grpcMetricReader.collectAllMetrics(),
+        METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
+        "RewriteObject",
+        errorType,
+        expectedCount);
+  }
+
+  private void assertGrpcAttemptCount(long expectedCount) {
+    assertThat(
+            getCounterValueWithAttr(
+                grpcMetricReader.collectAllMetrics(),
+                METRIC_GCP_STORAGE_CLIENT_ATTEMPTS,
+                KEY_GCP_STORAGE_OPERATION,
+                "RewriteObject"))
+        .isEqualTo(expectedCount);
   }
 }

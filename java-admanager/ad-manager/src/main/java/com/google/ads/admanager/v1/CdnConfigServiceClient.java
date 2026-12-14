@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
  *   CdnConfigName name = CdnConfigName.of("[NETWORK_CODE]", "[CDN_CONFIG]");
  *   CdnConfig response = cdnConfigServiceClient.getCdnConfig(name);
@@ -216,8 +216,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CdnConfigServiceSettings to
  * create(). For example:
@@ -229,13 +230,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CdnConfigServiceSettings cdnConfigServiceSettings =
  *     CdnConfigServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CdnConfigServiceClient cdnConfigServiceClient =
  *     CdnConfigServiceClient.create(cdnConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cdnConfigServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -245,11 +249,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CdnConfigServiceSettings cdnConfigServiceSettings =
  *     CdnConfigServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CdnConfigServiceClient cdnConfigServiceClient =
  *     CdnConfigServiceClient.create(cdnConfigServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cdnConfigServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -316,7 +323,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   CdnConfigName name = CdnConfigName.of("[NETWORK_CODE]", "[CDN_CONFIG]");
    *   CdnConfig response = cdnConfigServiceClient.getCdnConfig(name);
@@ -344,7 +351,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   String name = CdnConfigName.of("[NETWORK_CODE]", "[CDN_CONFIG]").toString();
    *   CdnConfig response = cdnConfigServiceClient.getCdnConfig(name);
@@ -371,7 +378,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   GetCdnConfigRequest request =
    *       GetCdnConfigRequest.newBuilder()
@@ -399,7 +406,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   GetCdnConfigRequest request =
    *       GetCdnConfigRequest.newBuilder()
@@ -427,7 +434,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (CdnConfig element : cdnConfigServiceClient.listCdnConfigs(parent).iterateAll()) {
@@ -459,7 +466,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (CdnConfig element : cdnConfigServiceClient.listCdnConfigs(parent).iterateAll()) {
@@ -488,7 +495,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   ListCdnConfigsRequest request =
    *       ListCdnConfigsRequest.newBuilder()
@@ -523,7 +530,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   ListCdnConfigsRequest request =
    *       ListCdnConfigsRequest.newBuilder()
@@ -559,7 +566,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   ListCdnConfigsRequest request =
    *       ListCdnConfigsRequest.newBuilder()
@@ -602,7 +609,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   CdnConfig cdnConfig = CdnConfig.newBuilder().build();
@@ -635,7 +642,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   CdnConfig cdnConfig = CdnConfig.newBuilder().build();
@@ -665,7 +672,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   CreateCdnConfigRequest request =
    *       CreateCdnConfigRequest.newBuilder()
@@ -694,7 +701,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   CreateCdnConfigRequest request =
    *       CreateCdnConfigRequest.newBuilder()
@@ -723,7 +730,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateCdnConfigRequest> requests = new ArrayList<>();
@@ -760,7 +767,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateCdnConfigRequest> requests = new ArrayList<>();
@@ -797,7 +804,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   BatchCreateCdnConfigsRequest request =
    *       BatchCreateCdnConfigsRequest.newBuilder()
@@ -828,7 +835,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   BatchCreateCdnConfigsRequest request =
    *       BatchCreateCdnConfigsRequest.newBuilder()
@@ -858,7 +865,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   CdnConfig cdnConfig = CdnConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -891,7 +898,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   UpdateCdnConfigRequest request =
    *       UpdateCdnConfigRequest.newBuilder()
@@ -920,7 +927,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   UpdateCdnConfigRequest request =
    *       UpdateCdnConfigRequest.newBuilder()
@@ -949,7 +956,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateCdnConfigRequest> requests = new ArrayList<>();
@@ -986,7 +993,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateCdnConfigRequest> requests = new ArrayList<>();
@@ -1023,7 +1030,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   BatchUpdateCdnConfigsRequest request =
    *       BatchUpdateCdnConfigsRequest.newBuilder()
@@ -1054,7 +1061,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   BatchUpdateCdnConfigsRequest request =
    *       BatchUpdateCdnConfigsRequest.newBuilder()
@@ -1084,7 +1091,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1119,7 +1126,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1151,7 +1158,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   BatchActivateCdnConfigsRequest request =
    *       BatchActivateCdnConfigsRequest.newBuilder()
@@ -1182,7 +1189,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   BatchActivateCdnConfigsRequest request =
    *       BatchActivateCdnConfigsRequest.newBuilder()
@@ -1212,7 +1219,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1247,7 +1254,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1279,7 +1286,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   BatchArchiveCdnConfigsRequest request =
    *       BatchArchiveCdnConfigsRequest.newBuilder()
@@ -1310,7 +1317,7 @@ public class CdnConfigServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
    *   BatchArchiveCdnConfigsRequest request =
    *       BatchArchiveCdnConfigsRequest.newBuilder()

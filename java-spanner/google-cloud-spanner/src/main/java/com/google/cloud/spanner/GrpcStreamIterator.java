@@ -400,12 +400,10 @@ class GrpcStreamIterator extends AbstractIterator<PartialResultSet>
     @Override
     public void onError(SpannerException exception) {
       if (statement != null) {
+        exception.setStatement(statement.getSql());
         if (logger.isLoggable(Level.FINEST)) {
-          // Include parameter values if logging level is set to FINEST or higher.
-          exception.setStatement(statement.toString());
-          logger.log(Level.FINEST, "Error executing statement", exception);
-        } else {
-          exception.setStatement(statement.getSql());
+          // Log parameter values only in the FINEST log record, never on the thrown exception.
+          logger.log(Level.FINEST, "Error executing statement: '" + statement + "'", exception);
         }
       }
       error = exception;

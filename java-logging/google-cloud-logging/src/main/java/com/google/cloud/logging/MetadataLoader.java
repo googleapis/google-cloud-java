@@ -64,7 +64,7 @@ public final class MetadataLoader {
   /**
    * Loads metadata value for the {@code label} argument.
    *
-   * @param label A resource metadata label of type {@see MonitoredResourceUtil.Label}
+   * @param label A resource metadata label of type {@link MonitoredResourceUtil.Label}
    * @return A string with metadata value or {@code null} if the label is not supported.
    */
   public String getValue(MonitoredResourceUtil.Label label) {

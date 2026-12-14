@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
  *   FrameworkDeploymentName name =
  *       FrameworkDeploymentName.ofOrganizationLocationFrameworkDeploymentName(
@@ -84,7 +84,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createFrameworkDeploymentAsync(CreateFrameworkDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFrameworkDeploymentAsync(LocationName parent, FrameworkDeployment frameworkDeployment, String frameworkDeploymentId)
  *           <li><p> createFrameworkDeploymentAsync(OrganizationLocationName parent, FrameworkDeployment frameworkDeployment, String frameworkDeploymentId)
@@ -105,7 +105,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteFrameworkDeploymentAsync(DeleteFrameworkDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFrameworkDeploymentAsync(FrameworkDeploymentName name)
  *           <li><p> deleteFrameworkDeploymentAsync(String name)
@@ -233,8 +233,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DeploymentSettings to
  * create(). For example:
@@ -246,12 +247,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DeploymentSettings deploymentSettings =
  *     DeploymentSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DeploymentClient deploymentClient = DeploymentClient.create(deploymentSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deploymentClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -261,10 +265,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DeploymentSettings deploymentSettings =
  *     DeploymentSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DeploymentClient deploymentClient = DeploymentClient.create(deploymentSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deploymentClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -275,9 +282,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DeploymentSettings deploymentSettings = DeploymentSettings.newHttpJsonBuilder().build();
  * DeploymentClient deploymentClient = DeploymentClient.create(deploymentSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * deploymentClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -369,7 +378,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   FrameworkDeployment frameworkDeployment = FrameworkDeployment.newBuilder().build();
@@ -416,7 +425,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   FrameworkDeployment frameworkDeployment = FrameworkDeployment.newBuilder().build();
@@ -463,7 +472,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   FrameworkDeployment frameworkDeployment = FrameworkDeployment.newBuilder().build();
@@ -508,7 +517,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   CreateFrameworkDeploymentRequest request =
    *       CreateFrameworkDeploymentRequest.newBuilder()
@@ -541,7 +550,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   CreateFrameworkDeploymentRequest request =
    *       CreateFrameworkDeploymentRequest.newBuilder()
@@ -575,7 +584,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   CreateFrameworkDeploymentRequest request =
    *       CreateFrameworkDeploymentRequest.newBuilder()
@@ -606,7 +615,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   FrameworkDeploymentName name =
    *       FrameworkDeploymentName.ofOrganizationLocationFrameworkDeploymentName(
@@ -642,7 +651,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   String name =
    *       FrameworkDeploymentName.ofOrganizationLocationFrameworkDeploymentName(
@@ -677,7 +686,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   DeleteFrameworkDeploymentRequest request =
    *       DeleteFrameworkDeploymentRequest.newBuilder()
@@ -710,7 +719,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   DeleteFrameworkDeploymentRequest request =
    *       DeleteFrameworkDeploymentRequest.newBuilder()
@@ -743,7 +752,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   DeleteFrameworkDeploymentRequest request =
    *       DeleteFrameworkDeploymentRequest.newBuilder()
@@ -776,7 +785,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   FrameworkDeploymentName name =
    *       FrameworkDeploymentName.ofOrganizationLocationFrameworkDeploymentName(
@@ -810,7 +819,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   String name =
    *       FrameworkDeploymentName.ofOrganizationLocationFrameworkDeploymentName(
@@ -843,7 +852,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   GetFrameworkDeploymentRequest request =
    *       GetFrameworkDeploymentRequest.newBuilder()
@@ -874,7 +883,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   GetFrameworkDeploymentRequest request =
    *       GetFrameworkDeploymentRequest.newBuilder()
@@ -906,7 +915,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FrameworkDeployment element :
@@ -941,7 +950,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (FrameworkDeployment element :
@@ -976,7 +985,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (FrameworkDeployment element :
@@ -1008,7 +1017,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   ListFrameworkDeploymentsRequest request =
    *       ListFrameworkDeploymentsRequest.newBuilder()
@@ -1044,7 +1053,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   ListFrameworkDeploymentsRequest request =
    *       ListFrameworkDeploymentsRequest.newBuilder()
@@ -1079,7 +1088,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   ListFrameworkDeploymentsRequest request =
    *       ListFrameworkDeploymentsRequest.newBuilder()
@@ -1121,7 +1130,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   CloudControlDeploymentName name =
    *       CloudControlDeploymentName.ofOrganizationLocationCloudControlDeploymentName(
@@ -1157,7 +1166,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   String name =
    *       CloudControlDeploymentName.ofOrganizationLocationCloudControlDeploymentName(
@@ -1191,7 +1200,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   GetCloudControlDeploymentRequest request =
    *       GetCloudControlDeploymentRequest.newBuilder()
@@ -1223,7 +1232,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   GetCloudControlDeploymentRequest request =
    *       GetCloudControlDeploymentRequest.newBuilder()
@@ -1255,7 +1264,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CloudControlDeployment element :
@@ -1290,7 +1299,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (CloudControlDeployment element :
@@ -1325,7 +1334,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (CloudControlDeployment element :
@@ -1357,7 +1366,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   ListCloudControlDeploymentsRequest request =
    *       ListCloudControlDeploymentsRequest.newBuilder()
@@ -1393,7 +1402,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   ListCloudControlDeploymentsRequest request =
    *       ListCloudControlDeploymentsRequest.newBuilder()
@@ -1429,7 +1438,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   ListCloudControlDeploymentsRequest request =
    *       ListCloudControlDeploymentsRequest.newBuilder()
@@ -1484,7 +1493,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1529,7 +1538,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1575,7 +1584,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1614,7 +1623,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = deploymentClient.getLocation(request);
@@ -1639,7 +1648,7 @@ public class DeploymentClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DeploymentClient deploymentClient = DeploymentClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = deploymentClient.getLocationCallable().futureCall(request);

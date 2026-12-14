@@ -56,7 +56,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
  *     ExtensionExecutionServiceClient.create()) {
  *   ExtensionName name = ExtensionName.of("[PROJECT]", "[LOCATION]", "[EXTENSION]");
@@ -193,8 +193,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ExtensionExecutionServiceSettings to create(). For example:
@@ -206,13 +207,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ExtensionExecutionServiceSettings extensionExecutionServiceSettings =
  *     ExtensionExecutionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ExtensionExecutionServiceClient extensionExecutionServiceClient =
  *     ExtensionExecutionServiceClient.create(extensionExecutionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * extensionExecutionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -222,11 +226,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ExtensionExecutionServiceSettings extensionExecutionServiceSettings =
  *     ExtensionExecutionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ExtensionExecutionServiceClient extensionExecutionServiceClient =
  *     ExtensionExecutionServiceClient.create(extensionExecutionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * extensionExecutionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -296,7 +303,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   ExtensionName name = ExtensionName.of("[PROJECT]", "[LOCATION]", "[EXTENSION]");
@@ -334,7 +341,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   String name = ExtensionName.of("[PROJECT]", "[LOCATION]", "[EXTENSION]").toString();
@@ -368,7 +375,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   ExecuteExtensionRequest request =
@@ -400,7 +407,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   ExecuteExtensionRequest request =
@@ -433,7 +440,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   ExtensionName name = ExtensionName.of("[PROJECT]", "[LOCATION]", "[EXTENSION]");
@@ -471,7 +478,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   String name = ExtensionName.of("[PROJECT]", "[LOCATION]", "[EXTENSION]").toString();
@@ -505,7 +512,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   QueryExtensionRequest request =
@@ -535,7 +542,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   QueryExtensionRequest request =
@@ -566,7 +573,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -600,7 +607,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -635,7 +642,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -676,7 +683,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -702,7 +709,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -730,7 +737,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -766,7 +773,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -801,7 +808,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -835,7 +842,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -873,7 +880,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -912,7 +919,7 @@ public class ExtensionExecutionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ExtensionExecutionServiceClient extensionExecutionServiceClient =
    *     ExtensionExecutionServiceClient.create()) {
    *   TestIamPermissionsRequest request =

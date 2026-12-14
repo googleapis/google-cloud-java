@@ -241,7 +241,8 @@ public class FallbackToPartitionedDMLMockServerTest extends AbstractMockServerTe
             .createStatement()
             .execute(
                 String.format(
-                    "set %sautocommit_dml_mode = 'transactional_with_fallback_to_partitioned_non_atomic'",
+                    "set %sautocommit_dml_mode ="
+                        + " 'transactional_with_fallback_to_partitioned_non_atomic'",
                     prefix));
         try (ResultSet resultSet =
             connection

@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionBackendServicesClient regionBackendServicesClient =
  *     RegionBackendServicesClient.create()) {
  *   String project = "project-309310695";
@@ -79,7 +79,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionBackendServiceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String backendService)
  *      </ul>
@@ -152,7 +152,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionBackendServiceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, BackendService backendServiceResource)
  *      </ul>
@@ -209,7 +209,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> patchAsync(PatchRegionBackendServiceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> patchAsync(String project, String region, String backendService, BackendService backendServiceResource)
  *      </ul>
@@ -246,7 +246,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setSecurityPolicyAsync(SetSecurityPolicyRegionBackendServiceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setSecurityPolicyAsync(String project, String region, String backendService, SecurityPolicyReference securityPolicyReferenceResource)
  *      </ul>
@@ -283,7 +283,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAsync(UpdateRegionBackendServiceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAsync(String project, String region, String backendService, BackendService backendServiceResource)
  *      </ul>
@@ -299,8 +299,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RegionBackendServicesSettings
  * to create(). For example:
@@ -312,13 +313,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionBackendServicesSettings regionBackendServicesSettings =
  *     RegionBackendServicesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionBackendServicesClient regionBackendServicesClient =
  *     RegionBackendServicesClient.create(regionBackendServicesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionBackendServicesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -328,11 +332,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionBackendServicesSettings regionBackendServicesSettings =
  *     RegionBackendServicesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionBackendServicesClient regionBackendServicesClient =
  *     RegionBackendServicesClient.create(regionBackendServicesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionBackendServicesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -399,7 +406,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   String project = "project-309310695";
@@ -437,7 +444,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   DeleteRegionBackendServiceRequest request =
@@ -470,7 +477,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   DeleteRegionBackendServiceRequest request =
@@ -503,7 +510,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   DeleteRegionBackendServiceRequest request =
@@ -535,7 +542,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   String project = "project-309310695";
@@ -571,7 +578,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   GetRegionBackendServiceRequest request =
@@ -602,7 +609,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   GetRegionBackendServiceRequest request =
@@ -633,7 +640,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   String project = "project-309310695";
@@ -679,7 +686,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   GetHealthRegionBackendServiceRequest request =
@@ -711,7 +718,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   GetHealthRegionBackendServiceRequest request =
@@ -745,7 +752,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   String project = "project-309310695";
@@ -782,7 +789,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   GetIamPolicyRegionBackendServiceRequest request =
@@ -815,7 +822,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   GetIamPolicyRegionBackendServiceRequest request =
@@ -849,7 +856,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   String project = "project-309310695";
@@ -888,7 +895,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   InsertRegionBackendServiceRequest request =
@@ -922,7 +929,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   InsertRegionBackendServiceRequest request =
@@ -956,7 +963,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   InsertRegionBackendServiceRequest request =
@@ -989,7 +996,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   String project = "project-309310695";
@@ -1023,7 +1030,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   ListRegionBackendServicesRequest request =
@@ -1060,7 +1067,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   ListRegionBackendServicesRequest request =
@@ -1098,7 +1105,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   ListRegionBackendServicesRequest request =
@@ -1142,7 +1149,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   String project = "project-309310695";
@@ -1181,7 +1188,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   ListUsableRegionBackendServicesRequest request =
@@ -1219,7 +1226,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   ListUsableRegionBackendServicesRequest request =
@@ -1258,7 +1265,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   ListUsableRegionBackendServicesRequest request =
@@ -1304,7 +1311,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   String project = "project-309310695";
@@ -1349,7 +1356,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   PatchRegionBackendServiceRequest request =
@@ -1385,7 +1392,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   PatchRegionBackendServiceRequest request =
@@ -1421,7 +1428,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   PatchRegionBackendServiceRequest request =
@@ -1453,7 +1460,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   String project = "project-309310695";
@@ -1499,7 +1506,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   SetIamPolicyRegionBackendServiceRequest request =
@@ -1531,7 +1538,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   SetIamPolicyRegionBackendServiceRequest request =
@@ -1565,7 +1572,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   String project = "project-309310695";
@@ -1615,7 +1622,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   SetSecurityPolicyRegionBackendServiceRequest request =
@@ -1650,7 +1657,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   SetSecurityPolicyRegionBackendServiceRequest request =
@@ -1685,7 +1692,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   SetSecurityPolicyRegionBackendServiceRequest request =
@@ -1719,7 +1726,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   String project = "project-309310695";
@@ -1765,7 +1772,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   TestIamPermissionsRegionBackendServiceRequest request =
@@ -1798,7 +1805,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   TestIamPermissionsRegionBackendServiceRequest request =
@@ -1832,7 +1839,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   String project = "project-309310695";
@@ -1876,7 +1883,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   UpdateRegionBackendServiceRequest request =
@@ -1911,7 +1918,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   UpdateRegionBackendServiceRequest request =
@@ -1946,7 +1953,7 @@ public class RegionBackendServicesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionBackendServicesClient regionBackendServicesClient =
    *     RegionBackendServicesClient.create()) {
    *   UpdateRegionBackendServiceRequest request =

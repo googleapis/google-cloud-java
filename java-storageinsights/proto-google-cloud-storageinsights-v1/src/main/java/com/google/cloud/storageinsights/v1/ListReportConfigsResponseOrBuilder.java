@@ -30,7 +30,7 @@ public interface ListReportConfigsResponseOrBuilder
    *
    *
    * <pre>
-   * The list of ReportConfig
+   * The list of `ReportConfig`
    * </pre>
    *
    * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -41,7 +41,7 @@ public interface ListReportConfigsResponseOrBuilder
    *
    *
    * <pre>
-   * The list of ReportConfig
+   * The list of `ReportConfig`
    * </pre>
    *
    * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -52,7 +52,7 @@ public interface ListReportConfigsResponseOrBuilder
    *
    *
    * <pre>
-   * The list of ReportConfig
+   * The list of `ReportConfig`
    * </pre>
    *
    * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -63,7 +63,7 @@ public interface ListReportConfigsResponseOrBuilder
    *
    *
    * <pre>
-   * The list of ReportConfig
+   * The list of `ReportConfig`
    * </pre>
    *
    * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>
@@ -75,7 +75,7 @@ public interface ListReportConfigsResponseOrBuilder
    *
    *
    * <pre>
-   * The list of ReportConfig
+   * The list of `ReportConfig`
    * </pre>
    *
    * <code>repeated .google.cloud.storageinsights.v1.ReportConfig report_configs = 1;</code>

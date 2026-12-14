@@ -19,7 +19,6 @@ package com.google.cloud.edgenetwork.v1.samples;
 // [START edgenetwork_v1_generated_EdgeNetwork_Create_SetEndpoint_sync]
 import com.google.cloud.edgenetwork.v1.EdgeNetworkClient;
 import com.google.cloud.edgenetwork.v1.EdgeNetworkSettings;
-import com.google.cloud.edgenetwork.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     EdgeNetworkSettings edgeNetworkSettings =
         EdgeNetworkSettings.newBuilder().setEndpoint(myEndpoint).build();
     EdgeNetworkClient edgeNetworkClient = EdgeNetworkClient.create(edgeNetworkSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    edgeNetworkClient.close();
   }
 }
 // [END edgenetwork_v1_generated_EdgeNetwork_Create_SetEndpoint_sync]

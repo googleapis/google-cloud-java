@@ -22,6 +22,9 @@ import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.http.LowLevelHttpResponse;
 import com.google.api.client.http.protobuf.ProtoHttpContent;
+import com.google.api.client.testing.http.MockHttpTransport;
+import com.google.api.client.testing.http.MockLowLevelHttpRequest;
+import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.client.util.Charsets;
 import com.google.datastore.v1.BeginTransactionResponse;
 import com.google.datastore.v1.RollbackRequest;
@@ -33,6 +36,9 @@ import java.io.ByteArrayInputStream;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.zip.GZIPOutputStream;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -135,6 +141,45 @@ public class RemoteRpcTest {
     assertEquals(
         "Non-protobuf error: Text Error. HTTP status code was 401.", exception.getMessage());
     assertEquals(METHOD_NAME, exception.getMethodName());
+  }
+
+  @Test
+  public void testMakeException_nullContentAndContentType() {
+    DatastoreException exception =
+        RemoteRpc.makeException("url", METHOD_NAME, null, null, Charsets.UTF_8, null, 302);
+    assertEquals(Code.INTERNAL, exception.getCode());
+    assertEquals("Non-protobuf error: . HTTP status code was 302.", exception.getMessage());
+  }
+
+  @Test
+  public void testCall_doesNotFollowRedirects() {
+    List<String> requestedUrls = new ArrayList<>();
+    HttpTransport transport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestedUrls.add(url);
+            return new MockLowLevelHttpRequest(url) {
+              @Override
+              public LowLevelHttpResponse execute() {
+                MockLowLevelHttpResponse response = new MockLowLevelHttpResponse();
+                response.setStatusCode(302);
+                response.addHeader("Location", "https://target.example/redirected");
+                return response;
+              }
+            };
+          }
+        };
+    String baseUrl = "https://origin.example/v1/projects/p";
+    RemoteRpc rpc = new RemoteRpc(transport.createRequestFactory(), null, baseUrl);
+
+    DatastoreException exception =
+        assertThrows(
+            DatastoreException.class,
+            () -> rpc.call("rollback", RollbackRequest.getDefaultInstance(), "p", ""));
+    assertEquals(Code.INTERNAL, exception.getCode());
+    assertTrue(exception.getMessage().contains("302"));
+    assertEquals(Collections.singletonList(baseUrl + ":rollback"), requestedUrls);
   }
 
   @Test

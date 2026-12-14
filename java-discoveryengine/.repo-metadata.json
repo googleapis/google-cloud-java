@@ -11,5 +11,6 @@
   "repo_short": "java-discoveryengine",
   "distribution_name": "com.google.cloud:google-cloud-discoveryengine",
   "api_id": "discoveryengine.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=911831\u0026template=1480251"
 }

@@ -311,6 +311,47 @@ public interface CompilationResultActionOrBuilder
    *
    *
    * <pre>
+   * The property graph created by this action.
+   * </pre>
+   *
+   * <code>.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+   * </code>
+   *
+   * @return Whether the propertyGraph field is set.
+   */
+  boolean hasPropertyGraph();
+
+  /**
+   *
+   *
+   * <pre>
+   * The property graph created by this action.
+   * </pre>
+   *
+   * <code>.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+   * </code>
+   *
+   * @return The propertyGraph.
+   */
+  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph getPropertyGraph();
+
+  /**
+   *
+   *
+   * <pre>
+   * The property graph created by this action.
+   * </pre>
+   *
+   * <code>.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraph property_graph = 12;
+   * </code>
+   */
+  com.google.cloud.dataform.v1beta1.CompilationResultAction.PropertyGraphOrBuilder
+      getPropertyGraphOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
    * This action's identifier. Unique within the compilation result.
    * </pre>
    *

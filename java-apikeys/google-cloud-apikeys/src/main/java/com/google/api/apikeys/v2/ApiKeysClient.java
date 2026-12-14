@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
  *   KeyName name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]");
  *   Key response = apiKeysClient.getKey(name);
@@ -79,7 +79,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createKeyAsync(CreateKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createKeyAsync(LocationName parent, Key key, String keyId)
  *           <li><p> createKeyAsync(String parent, Key key, String keyId)
@@ -161,7 +161,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateKeyAsync(UpdateKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateKeyAsync(Key key, FieldMask updateMask)
  *      </ul>
@@ -181,7 +181,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteKeyAsync(DeleteKeyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteKeyAsync(KeyName name)
  *           <li><p> deleteKeyAsync(String name)
@@ -228,8 +228,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ApiKeysSettings to create().
  * For example:
@@ -241,12 +242,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ApiKeysSettings apiKeysSettings =
  *     ApiKeysSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ApiKeysClient apiKeysClient = ApiKeysClient.create(apiKeysSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiKeysClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -256,9 +260,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ApiKeysSettings apiKeysSettings = ApiKeysSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ApiKeysClient apiKeysClient = ApiKeysClient.create(apiKeysSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiKeysClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -269,9 +276,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ApiKeysSettings apiKeysSettings = ApiKeysSettings.newHttpJsonBuilder().build();
  * ApiKeysClient apiKeysClient = ApiKeysClient.create(apiKeysSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiKeysClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -363,7 +372,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Key key = Key.newBuilder().build();
@@ -407,7 +416,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Key key = Key.newBuilder().build();
@@ -446,7 +455,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   CreateKeyRequest request =
    *       CreateKeyRequest.newBuilder()
@@ -478,7 +487,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   CreateKeyRequest request =
    *       CreateKeyRequest.newBuilder()
@@ -510,7 +519,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   CreateKeyRequest request =
    *       CreateKeyRequest.newBuilder()
@@ -542,7 +551,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Key element : apiKeysClient.listKeys(parent).iterateAll()) {
@@ -574,7 +583,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Key element : apiKeysClient.listKeys(parent).iterateAll()) {
@@ -605,7 +614,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   ListKeysRequest request =
    *       ListKeysRequest.newBuilder()
@@ -641,7 +650,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   ListKeysRequest request =
    *       ListKeysRequest.newBuilder()
@@ -676,7 +685,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   ListKeysRequest request =
    *       ListKeysRequest.newBuilder()
@@ -717,7 +726,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]");
    *   Key response = apiKeysClient.getKey(name);
@@ -746,7 +755,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]").toString();
    *   Key response = apiKeysClient.getKey(name);
@@ -774,7 +783,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   GetKeyRequest request =
    *       GetKeyRequest.newBuilder()
@@ -804,7 +813,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   GetKeyRequest request =
    *       GetKeyRequest.newBuilder()
@@ -833,7 +842,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]");
    *   GetKeyStringResponse response = apiKeysClient.getKeyString(name);
@@ -862,7 +871,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]").toString();
    *   GetKeyStringResponse response = apiKeysClient.getKeyString(name);
@@ -890,7 +899,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   GetKeyStringRequest request =
    *       GetKeyStringRequest.newBuilder()
@@ -920,7 +929,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   GetKeyStringRequest request =
    *       GetKeyStringRequest.newBuilder()
@@ -951,7 +960,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   Key key = Key.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -988,7 +997,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   UpdateKeyRequest request =
    *       UpdateKeyRequest.newBuilder()
@@ -1020,7 +1029,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   UpdateKeyRequest request =
    *       UpdateKeyRequest.newBuilder()
@@ -1052,7 +1061,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   UpdateKeyRequest request =
    *       UpdateKeyRequest.newBuilder()
@@ -1083,7 +1092,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   KeyName name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]");
    *   Key response = apiKeysClient.deleteKeyAsync(name).get();
@@ -1113,7 +1122,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   String name = KeyName.of("[PROJECT]", "[LOCATION]", "[KEY]").toString();
    *   Key response = apiKeysClient.deleteKeyAsync(name).get();
@@ -1142,7 +1151,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   DeleteKeyRequest request =
    *       DeleteKeyRequest.newBuilder()
@@ -1174,7 +1183,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   DeleteKeyRequest request =
    *       DeleteKeyRequest.newBuilder()
@@ -1206,7 +1215,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   DeleteKeyRequest request =
    *       DeleteKeyRequest.newBuilder()
@@ -1236,7 +1245,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   UndeleteKeyRequest request =
    *       UndeleteKeyRequest.newBuilder()
@@ -1266,7 +1275,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   UndeleteKeyRequest request =
    *       UndeleteKeyRequest.newBuilder()
@@ -1296,7 +1305,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   UndeleteKeyRequest request =
    *       UndeleteKeyRequest.newBuilder()
@@ -1325,7 +1334,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   LookupKeyRequest request =
    *       LookupKeyRequest.newBuilder().setKeyString("keyString-1988270256").build();
@@ -1353,7 +1362,7 @@ public class ApiKeysClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiKeysClient apiKeysClient = ApiKeysClient.create()) {
    *   LookupKeyRequest request =
    *       LookupKeyRequest.newBuilder().setKeyString("keyString-1988270256").build();

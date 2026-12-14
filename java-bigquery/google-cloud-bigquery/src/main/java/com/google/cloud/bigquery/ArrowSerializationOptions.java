@@ -88,7 +88,7 @@ public final class ArrowSerializationOptions implements Serializable {
 
   /**
    * <b>[Beta]</b> Returns the buffer compression algorithm (e.g., LZ4_FRAME, ZSTD, UNCOMPRESSED).
-   * Defaults to {@link CompressionCodec#UNCOMPRESSED}.
+   * Defaults to {@link ArrowSerializationOptions.CompressionCodec#UNCOMPRESSED}.
    */
   @BetaApi
   public CompressionCodec getBufferCompression() {
@@ -97,7 +97,7 @@ public final class ArrowSerializationOptions implements Serializable {
 
   /**
    * <b>[Beta]</b> Returns the timestamp precision for Arrow timestamp types. Defaults to {@link
-   * TimestampPrecision#PRECISION_MICROS}.
+   * ArrowSerializationOptions.TimestampPrecision#MICROS}.
    *
    * <p>Note: Only applies when {@link QueryResultsFormat#ARROW} is enabled. For Arrow result
    * streams, this precision setting governs binary Arrow timestamp column types and takes

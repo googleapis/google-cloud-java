@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
  *   ContactName name = ContactName.of("[NETWORK_CODE]", "[CONTACT]");
  *   Contact response = contactServiceClient.getContact(name);
@@ -177,8 +177,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ContactServiceSettings to
  * create(). For example:
@@ -190,12 +191,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ContactServiceSettings contactServiceSettings =
  *     ContactServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ContactServiceClient contactServiceClient = ContactServiceClient.create(contactServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contactServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -205,10 +209,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ContactServiceSettings contactServiceSettings =
  *     ContactServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ContactServiceClient contactServiceClient = ContactServiceClient.create(contactServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contactServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -275,7 +282,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   ContactName name = ContactName.of("[NETWORK_CODE]", "[CONTACT]");
    *   Contact response = contactServiceClient.getContact(name);
@@ -303,7 +310,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   String name = ContactName.of("[NETWORK_CODE]", "[CONTACT]").toString();
    *   Contact response = contactServiceClient.getContact(name);
@@ -330,7 +337,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   GetContactRequest request =
    *       GetContactRequest.newBuilder()
@@ -358,7 +365,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   GetContactRequest request =
    *       GetContactRequest.newBuilder()
@@ -385,7 +392,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (Contact element : contactServiceClient.listContacts(parent).iterateAll()) {
@@ -417,7 +424,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (Contact element : contactServiceClient.listContacts(parent).iterateAll()) {
@@ -446,7 +453,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   ListContactsRequest request =
    *       ListContactsRequest.newBuilder()
@@ -481,7 +488,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   ListContactsRequest request =
    *       ListContactsRequest.newBuilder()
@@ -517,7 +524,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   ListContactsRequest request =
    *       ListContactsRequest.newBuilder()
@@ -558,7 +565,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   Contact contact = Contact.newBuilder().build();
@@ -591,7 +598,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   Contact contact = Contact.newBuilder().build();
@@ -621,7 +628,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   CreateContactRequest request =
    *       CreateContactRequest.newBuilder()
@@ -650,7 +657,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   CreateContactRequest request =
    *       CreateContactRequest.newBuilder()
@@ -678,7 +685,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateContactRequest> requests = new ArrayList<>();
@@ -715,7 +722,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateContactRequest> requests = new ArrayList<>();
@@ -749,7 +756,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   BatchCreateContactsRequest request =
    *       BatchCreateContactsRequest.newBuilder()
@@ -778,7 +785,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   BatchCreateContactsRequest request =
    *       BatchCreateContactsRequest.newBuilder()
@@ -808,7 +815,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   Contact contact = Contact.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -838,7 +845,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   UpdateContactRequest request =
    *       UpdateContactRequest.newBuilder()
@@ -867,7 +874,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   UpdateContactRequest request =
    *       UpdateContactRequest.newBuilder()
@@ -895,7 +902,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateContactRequest> requests = new ArrayList<>();
@@ -932,7 +939,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateContactRequest> requests = new ArrayList<>();
@@ -966,7 +973,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   BatchUpdateContactsRequest request =
    *       BatchUpdateContactsRequest.newBuilder()
@@ -995,7 +1002,7 @@ public class ContactServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
    *   BatchUpdateContactsRequest request =
    *       BatchUpdateContactsRequest.newBuilder()

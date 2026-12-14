@@ -53,38 +53,29 @@ public final class EntitySignalsMappingMessagesProto extends com.google.protobuf
 
   static {
     java.lang.String[] descriptorData = {
-      "\n"
-          + "=google/ads/admanager/v1/entity_signals_mapping_messages.proto\022\027google.ads.adma"
-          + "nager.v1\032\037google/api/field_behavior.proto\032\031google/api/resource.proto\"\211\006\n"
-          + "\024EntitySignalsMapping\022!\n"
-          + "\023audience_segment_id\030\003 \001(\003B\002\030\001H\000\022\037\n"
-          + "\021content_bundle_id\030\004 \001(\003B\002\030\001H\000\022\'\n"
-          + "\031custom_targeting_value_id\030\005 \001(\003B\002\030\001H\000\022I\n"
-          + "\020audience_segment\030\n"
-          + " \001(\tB-\372A*\n"
-          + "(admanager.googleapis.com/AudienceSegmentH\001\022E\n"
-          + "\016content_bundle\030\013 \001(\tB+\372A(\n"
-          + "&admanager.googleapis.com/ContentBundleH\001\022T\n"
-          + "\026custom_targeting_value\030\014 \001(\tB2\372A/\n"
-          + "-admanager.googleapis.com/CustomTargetingValueH\001\022\022\n"
-          + "\004name\030\001 \001(\tB\004\342A\001\010\022.\n"
-          + "\031entity_signals_mapping_id\030\002"
-          + " \001(\003B\006\030\001\342A\001\003H\002\210\001\001\022%\n"
-          + "\025taxonomy_category_ids\030\006 \003(\003B\006\030\001\342A\001\001\022O\n"
-          + "\023taxonomy_categories\030\r"
-          + " \003(\tB2\342A\001\001\372A+\n"
-          + ")admanager.googleapis.com/TaxonomyCategory:\250\001\352A\244\001\n"
-          + "-admanager.googleapis.com/EntitySignalsMapping\022Fne"
-          + "tworks/{network_code}/entitySignalsMappi"
-          + "ngs/{entity_signals_mapping}*\025entitySignalsMappings2\024entitySignalsMappingB\010\n"
-          + "\006entityB\r\n"
-          + "\013entity_nameB\034\n"
-          + "\032_entity_signals_mapping_idB\325\001\n"
-          + "\033com.google.ads.admanager.v1B!EntitySignalsMappingMessagesProtoP\001Z@g"
-          + "oogle.golang.org/genproto/googleapis/ads"
-          + "/admanager/v1;admanager\252\002\027Google.Ads.AdM"
-          + "anager.V1\312\002\027Google\\Ads\\AdManager\\V1\352\002\032Go"
-          + "ogle::Ads::AdManager::V1b\006proto3"
+      "\n=google/ads/admanager/v1/entity_signals"
+          + "_mapping_messages.proto\022\027google.ads.adma"
+          + "nager.v1\032\037google/api/field_behavior.prot"
+          + "o\032\031google/api/resource.proto\"\235\004\n\024EntityS"
+          + "ignalsMapping\022I\n\020audience_segment\030\n \001(\tB"
+          + "-\372A*\n(admanager.googleapis.com/AudienceS"
+          + "egmentH\000\022E\n\016content_bundle\030\013 \001(\tB+\372A(\n&a"
+          + "dmanager.googleapis.com/ContentBundleH\000\022"
+          + "T\n\026custom_targeting_value\030\014 \001(\tB2\372A/\n-ad"
+          + "manager.googleapis.com/CustomTargetingVa"
+          + "lueH\000\022\022\n\004name\030\001 \001(\tB\004\342A\001\010\022O\n\023taxonomy_ca"
+          + "tegories\030\r \003(\tB2\342A\001\001\372A+\n)admanager.googl"
+          + "eapis.com/TaxonomyCategory:\250\001\352A\244\001\n-adman"
+          + "ager.googleapis.com/EntitySignalsMapping"
+          + "\022Fnetworks/{network_code}/entitySignalsM"
+          + "appings/{entity_signals_mapping}*\025entity"
+          + "SignalsMappings2\024entitySignalsMappingB\r\n"
+          + "\013entity_nameB\325\001\n\033com.google.ads.admanage"
+          + "r.v1B!EntitySignalsMappingMessagesProtoP"
+          + "\001Z@google.golang.org/genproto/googleapis"
+          + "/ads/admanager/v1;admanager\252\002\027Google.Ads"
+          + ".AdManager.V1\312\002\027Google\\Ads\\AdManager\\V1\352"
+          + "\002\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -99,17 +90,11 @@ public final class EntitySignalsMappingMessagesProto extends com.google.protobuf
         new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
             internal_static_google_ads_admanager_v1_EntitySignalsMapping_descriptor,
             new java.lang.String[] {
-              "AudienceSegmentId",
-              "ContentBundleId",
-              "CustomTargetingValueId",
               "AudienceSegment",
               "ContentBundle",
               "CustomTargetingValue",
               "Name",
-              "EntitySignalsMappingId",
-              "TaxonomyCategoryIds",
               "TaxonomyCategories",
-              "Entity",
               "EntityName",
             });
     descriptor.resolveAllFeaturesImmutable();

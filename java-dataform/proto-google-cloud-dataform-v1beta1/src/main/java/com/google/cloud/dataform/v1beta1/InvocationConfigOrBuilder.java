@@ -347,6 +347,89 @@ public interface InvocationConfigOrBuilder
    *
    *
    * <pre>
+   * Optional. Override for OpenLineage emission (set on an invocation or a
+   * WorkflowConfig).
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the lineageEmissionMode field is set.
+   */
+  boolean hasLineageEmissionMode();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Override for OpenLineage emission (set on an invocation or a
+   * WorkflowConfig).
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for lineageEmissionMode.
+   */
+  int getLineageEmissionModeValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Override for OpenLineage emission (set on an invocation or a
+   * WorkflowConfig).
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode lineage_emission_mode = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The lineageEmissionMode.
+   */
+  com.google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode getLineageEmissionMode();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Indicates whether OpenLineage events are emitted for actions
+   * in this workflow invocation. Reflects the resolved emission state (from
+   * `workflow_settings.yaml` and `lineage_emission_mode`).
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode effective_lineage_emission_mode = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for effectiveLineageEmissionMode.
+   */
+  int getEffectiveLineageEmissionModeValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Indicates whether OpenLineage events are emitted for actions
+   * in this workflow invocation. Reflects the resolved emission state (from
+   * `workflow_settings.yaml` and `lineage_emission_mode`).
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode effective_lineage_emission_mode = 12 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The effectiveLineageEmissionMode.
+   */
+  com.google.cloud.dataform.v1beta1.InvocationConfig.LineageEmissionMode
+      getEffectiveLineageEmissionMode();
+
+  /**
+   *
+   *
+   * <pre>
    * Optional. Specifies the execution mode for the workflow invocation.
    * </pre>
    *
