@@ -56,7 +56,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
  *   EnrollmentStatusScopeName parent =
  *       EnrollmentStatusScopeName.ofFolderLocationName("[FOLDER]", "[LOCATION]");
@@ -79,7 +79,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> CreateAuditSchedule</td>
- *      <td><p> Creates a new audit schedule in a given project and location.</td>
+ *      <td><p> Creates a new audit schedule in a given location for an organization, folder, or project.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -136,7 +136,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> ListAuditSchedules</td>
- *      <td><p> Lists audit schedules in a given project and location.</td>
+ *      <td><p> Lists audit schedules in a given location for an organization, folder, or project.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -204,7 +204,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> generateAuditReportAsync(GenerateAuditReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> generateAuditReportAsync(String scope, String gcsUri, String complianceStandard, GenerateAuditReportRequest.AuditReportFormat reportFormat)
  *      </ul>
@@ -350,8 +350,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AuditManagerSettings to
  * create(). For example:
@@ -363,12 +364,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AuditManagerSettings auditManagerSettings =
  *     AuditManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AuditManagerClient auditManagerClient = AuditManagerClient.create(auditManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * auditManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -378,10 +382,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AuditManagerSettings auditManagerSettings =
  *     AuditManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AuditManagerClient auditManagerClient = AuditManagerClient.create(auditManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * auditManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -392,9 +399,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AuditManagerSettings auditManagerSettings = AuditManagerSettings.newHttpJsonBuilder().build();
  * AuditManagerClient auditManagerClient = AuditManagerClient.create(auditManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * auditManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -476,7 +485,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new audit schedule in a given project and location.
+   * Creates a new audit schedule in a given location for an organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -485,7 +494,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   EnrollmentStatusScopeName parent =
    *       EnrollmentStatusScopeName.ofFolderLocationName("[FOLDER]", "[LOCATION]");
@@ -496,11 +505,12 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Project or folder that this audit schedule is for, in one of the
-   *     following formats:
+   * @param parent Required. Project, folder, or organization that this audit schedule is for, in
+   *     one of the following formats:
    *     <ul>
    *       <li>`projects/{project}/locations/{location}`
    *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
    *     </ul>
    *
    * @param auditSchedule Required. Audit schedule to create.
@@ -523,7 +533,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new audit schedule in a given project and location.
+   * Creates a new audit schedule in a given location for an organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -532,7 +542,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AuditSchedule auditSchedule = AuditSchedule.newBuilder().build();
@@ -542,11 +552,12 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Project or folder that this audit schedule is for, in one of the
-   *     following formats:
+   * @param parent Required. Project, folder, or organization that this audit schedule is for, in
+   *     one of the following formats:
    *     <ul>
    *       <li>`projects/{project}/locations/{location}`
    *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
    *     </ul>
    *
    * @param auditSchedule Required. Audit schedule to create.
@@ -567,7 +578,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new audit schedule in a given project and location.
+   * Creates a new audit schedule in a given location for an organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -576,7 +587,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AuditSchedule auditSchedule = AuditSchedule.newBuilder().build();
@@ -586,11 +597,12 @@ public class AuditManagerClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. Project or folder that this audit schedule is for, in one of the
-   *     following formats:
+   * @param parent Required. Project, folder, or organization that this audit schedule is for, in
+   *     one of the following formats:
    *     <ul>
    *       <li>`projects/{project}/locations/{location}`
    *       <li>`folders/{folder}/locations/{location}`
+   *       <li>`organizations/{organization}/locations/{location}`
    *     </ul>
    *
    * @param auditSchedule Required. Audit schedule to create.
@@ -611,7 +623,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new audit schedule in a given project and location.
+   * Creates a new audit schedule in a given location for an organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -620,7 +632,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   CreateAuditScheduleRequest request =
    *       CreateAuditScheduleRequest.newBuilder()
@@ -642,7 +654,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new audit schedule in a given project and location.
+   * Creates a new audit schedule in a given location for an organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -651,7 +663,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   CreateAuditScheduleRequest request =
    *       CreateAuditScheduleRequest.newBuilder()
@@ -683,7 +695,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   AuditSchedule auditSchedule = AuditSchedule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -716,7 +728,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   UpdateAuditScheduleRequest request =
    *       UpdateAuditScheduleRequest.newBuilder()
@@ -746,7 +758,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   UpdateAuditScheduleRequest request =
    *       UpdateAuditScheduleRequest.newBuilder()
@@ -777,7 +789,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   AuditScheduleName name =
    *       AuditScheduleName.ofProjectLocationAuditScheduleName(
@@ -812,7 +824,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String name =
    *       AuditScheduleName.ofProjectLocationAuditScheduleName(
@@ -847,7 +859,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetAuditScheduleRequest request =
    *       GetAuditScheduleRequest.newBuilder()
@@ -878,7 +890,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetAuditScheduleRequest request =
    *       GetAuditScheduleRequest.newBuilder()
@@ -900,7 +912,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists audit schedules in a given project and location.
+   * Lists audit schedules in a given location for an organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -909,7 +921,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   EnrollmentStatusScopeName parent =
    *       EnrollmentStatusScopeName.ofFolderLocationName("[FOLDER]", "[LOCATION]");
@@ -939,7 +951,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists audit schedules in a given project and location.
+   * Lists audit schedules in a given location for an organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -948,7 +960,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AuditSchedule element : auditManagerClient.listAuditSchedules(parent).iterateAll()) {
@@ -976,7 +988,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists audit schedules in a given project and location.
+   * Lists audit schedules in a given location for an organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -985,7 +997,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AuditSchedule element : auditManagerClient.listAuditSchedules(parent).iterateAll()) {
@@ -1011,7 +1023,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists audit schedules in a given project and location.
+   * Lists audit schedules in a given location for an organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -1020,7 +1032,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListAuditSchedulesRequest request =
    *       ListAuditSchedulesRequest.newBuilder()
@@ -1044,7 +1056,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists audit schedules in a given project and location.
+   * Lists audit schedules in a given location for an organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -1053,7 +1065,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListAuditSchedulesRequest request =
    *       ListAuditSchedulesRequest.newBuilder()
@@ -1077,7 +1089,7 @@ public class AuditManagerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists audit schedules in a given project and location.
+   * Lists audit schedules in a given location for an organization, folder, or project.
    *
    * <p>Sample code:
    *
@@ -1086,7 +1098,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListAuditSchedulesRequest request =
    *       ListAuditSchedulesRequest.newBuilder()
@@ -1129,7 +1141,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String scope = "scope109264468";
    *   List<EnrollResourceRequest.EligibleDestination> destinations = new ArrayList<>();
@@ -1174,7 +1186,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   EnrollResourceRequest request =
    *       EnrollResourceRequest.newBuilder()
@@ -1207,7 +1219,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   EnrollResourceRequest request =
    *       EnrollResourceRequest.newBuilder()
@@ -1245,7 +1257,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String scope = "scope109264468";
    *   String complianceStandard = "complianceStandard-1534269448";
@@ -1302,7 +1314,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GenerateAuditScopeReportRequest request =
    *       GenerateAuditScopeReportRequest.newBuilder()
@@ -1342,7 +1354,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GenerateAuditScopeReportRequest request =
    *       GenerateAuditScopeReportRequest.newBuilder()
@@ -1376,7 +1388,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String scope = "scope109264468";
    *   String gcsUri = "gcsUri-1251224875";
@@ -1432,7 +1444,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GenerateAuditReportRequest request =
    *       GenerateAuditReportRequest.newBuilder()
@@ -1441,6 +1453,7 @@ public class AuditManagerClient implements BackgroundResource {
    *           .setComplianceFramework("complianceFramework-1808314333")
    *           .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
    *           .setValidateOnly(true)
+   *           .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
    *           .build();
    *   AuditReport response = auditManagerClient.generateAuditReportAsync(request).get();
    * }
@@ -1466,7 +1479,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GenerateAuditReportRequest request =
    *       GenerateAuditReportRequest.newBuilder()
@@ -1475,6 +1488,7 @@ public class AuditManagerClient implements BackgroundResource {
    *           .setComplianceFramework("complianceFramework-1808314333")
    *           .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
    *           .setValidateOnly(true)
+   *           .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
    *           .build();
    *   OperationFuture<AuditReport, OperationMetadata> future =
    *       auditManagerClient.generateAuditReportOperationCallable().futureCall(request);
@@ -1500,7 +1514,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GenerateAuditReportRequest request =
    *       GenerateAuditReportRequest.newBuilder()
@@ -1509,6 +1523,7 @@ public class AuditManagerClient implements BackgroundResource {
    *           .setComplianceFramework("complianceFramework-1808314333")
    *           .putAllParameterOverrides(new HashMap<String, ParameterOverrides>())
    *           .setValidateOnly(true)
+   *           .addAllReportExportFormats(new ArrayList<ReportExportFormat>())
    *           .build();
    *   ApiFuture<Operation> future =
    *       auditManagerClient.generateAuditReportCallable().futureCall(request);
@@ -1533,7 +1548,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   EnrollmentStatusScopeName parent =
    *       EnrollmentStatusScopeName.ofOrganizationLocationName("[ORGANIZATION]", "[LOCATION]");
@@ -1574,7 +1589,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AuditReport element : auditManagerClient.listAuditReports(parent).iterateAll()) {
@@ -1613,7 +1628,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AuditReport element : auditManagerClient.listAuditReports(parent).iterateAll()) {
@@ -1650,7 +1665,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListAuditReportsRequest request =
    *       ListAuditReportsRequest.newBuilder()
@@ -1683,7 +1698,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListAuditReportsRequest request =
    *       ListAuditReportsRequest.newBuilder()
@@ -1717,7 +1732,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListAuditReportsRequest request =
    *       ListAuditReportsRequest.newBuilder()
@@ -1757,7 +1772,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   AuditReportName name =
    *       AuditReportName.ofFolderLocationAuditReportName(
@@ -1792,7 +1807,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String name =
    *       AuditReportName.ofProjectLocationAuditReportName(
@@ -1827,7 +1842,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetAuditReportRequest request =
    *       GetAuditReportRequest.newBuilder()
@@ -1858,7 +1873,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetAuditReportRequest request =
    *       GetAuditReportRequest.newBuilder()
@@ -1889,7 +1904,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ResourceEnrollmentStatusName name =
    *       ResourceEnrollmentStatusName.ofProjectLocationResourceEnrollmentStatusName(
@@ -1927,7 +1942,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String name =
    *       ResourceEnrollmentStatusName.ofFolderLocationResourceEnrollmentStatusName(
@@ -1963,7 +1978,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetResourceEnrollmentStatusRequest request =
    *       GetResourceEnrollmentStatusRequest.newBuilder()
@@ -1995,7 +2010,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetResourceEnrollmentStatusRequest request =
    *       GetResourceEnrollmentStatusRequest.newBuilder()
@@ -2027,7 +2042,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   EnrollmentStatusScopeName parent =
    *       EnrollmentStatusScopeName.ofOrganizationLocationName("[ORGANIZATION]", "[LOCATION]");
@@ -2067,7 +2082,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String parent =
    *       EnrollmentStatusScopeName.ofFolderLocationName("[FOLDER]", "[LOCATION]").toString();
@@ -2105,7 +2120,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListResourceEnrollmentStatusesRequest request =
    *       ListResourceEnrollmentStatusesRequest.newBuilder()
@@ -2142,7 +2157,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListResourceEnrollmentStatusesRequest request =
    *       ListResourceEnrollmentStatusesRequest.newBuilder()
@@ -2179,7 +2194,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListResourceEnrollmentStatusesRequest request =
    *       ListResourceEnrollmentStatusesRequest.newBuilder()
@@ -2223,7 +2238,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   StandardName parent =
    *       StandardName.ofOrganizationLocationStandardName(
@@ -2262,7 +2277,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   String parent =
    *       StandardName.ofProjectLocationStandardName("[PROJECT]", "[LOCATION]", "[STANDARD]")
@@ -2298,7 +2313,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListControlsRequest request =
    *       ListControlsRequest.newBuilder()
@@ -2333,7 +2348,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListControlsRequest request =
    *       ListControlsRequest.newBuilder()
@@ -2369,7 +2384,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListControlsRequest request =
    *       ListControlsRequest.newBuilder()
@@ -2422,7 +2437,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2467,7 +2482,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2513,7 +2528,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2552,7 +2567,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = auditManagerClient.getLocation(request);
@@ -2577,7 +2592,7 @@ public class AuditManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AuditManagerClient auditManagerClient = AuditManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = auditManagerClient.getLocationCallable().futureCall(request);

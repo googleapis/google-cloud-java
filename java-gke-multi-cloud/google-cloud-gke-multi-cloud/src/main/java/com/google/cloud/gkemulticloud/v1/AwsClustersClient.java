@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
  *   AwsClusterName name = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]");
  *   AwsCluster response = awsClustersClient.getAwsCluster(name);
@@ -80,7 +80,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAwsClusterAsync(CreateAwsClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAwsClusterAsync(LocationName parent, AwsCluster awsCluster, String awsClusterId)
  *           <li><p> createAwsClusterAsync(String parent, AwsCluster awsCluster, String awsClusterId)
@@ -100,7 +100,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAwsClusterAsync(UpdateAwsClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAwsClusterAsync(AwsCluster awsCluster, FieldMask updateMask)
  *      </ul>
@@ -160,7 +160,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAwsClusterAsync(DeleteAwsClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAwsClusterAsync(AwsClusterName name)
  *           <li><p> deleteAwsClusterAsync(String name)
@@ -209,7 +209,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAwsNodePoolAsync(CreateAwsNodePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAwsNodePoolAsync(AwsClusterName parent, AwsNodePool awsNodePool, String awsNodePoolId)
  *           <li><p> createAwsNodePoolAsync(String parent, AwsNodePool awsNodePool, String awsNodePoolId)
@@ -229,7 +229,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAwsNodePoolAsync(UpdateAwsNodePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAwsNodePoolAsync(AwsNodePool awsNodePool, FieldMask updateMask)
  *      </ul>
@@ -248,7 +248,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> rollbackAwsNodePoolUpdateAsync(RollbackAwsNodePoolUpdateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> rollbackAwsNodePoolUpdateAsync(AwsNodePoolName name)
  *           <li><p> rollbackAwsNodePoolUpdateAsync(String name)
@@ -308,7 +308,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAwsNodePoolAsync(DeleteAwsNodePoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAwsNodePoolAsync(AwsNodePoolName name)
  *           <li><p> deleteAwsNodePoolAsync(String name)
@@ -372,8 +372,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AwsClustersSettings to
  * create(). For example:
@@ -385,12 +386,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AwsClustersSettings awsClustersSettings =
  *     AwsClustersSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AwsClustersClient awsClustersClient = AwsClustersClient.create(awsClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * awsClustersClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -400,10 +404,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AwsClustersSettings awsClustersSettings =
  *     AwsClustersSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AwsClustersClient awsClustersClient = AwsClustersClient.create(awsClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * awsClustersClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -414,9 +421,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AwsClustersSettings awsClustersSettings = AwsClustersSettings.newHttpJsonBuilder().build();
  * AwsClustersClient awsClustersClient = AwsClustersClient.create(awsClustersSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * awsClustersClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -515,7 +524,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AwsCluster awsCluster = AwsCluster.newBuilder().build();
@@ -569,7 +578,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AwsCluster awsCluster = AwsCluster.newBuilder().build();
@@ -623,7 +632,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   CreateAwsClusterRequest request =
    *       CreateAwsClusterRequest.newBuilder()
@@ -662,7 +671,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   CreateAwsClusterRequest request =
    *       CreateAwsClusterRequest.newBuilder()
@@ -702,7 +711,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   CreateAwsClusterRequest request =
    *       CreateAwsClusterRequest.newBuilder()
@@ -736,7 +745,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsCluster awsCluster = AwsCluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -790,7 +799,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   UpdateAwsClusterRequest request =
    *       UpdateAwsClusterRequest.newBuilder()
@@ -823,7 +832,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   UpdateAwsClusterRequest request =
    *       UpdateAwsClusterRequest.newBuilder()
@@ -857,7 +866,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   UpdateAwsClusterRequest request =
    *       UpdateAwsClusterRequest.newBuilder()
@@ -890,7 +899,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsClusterName name = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]");
    *   AwsCluster response = awsClustersClient.getAwsCluster(name);
@@ -924,7 +933,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String name = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]").toString();
    *   AwsCluster response = awsClustersClient.getAwsCluster(name);
@@ -957,7 +966,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsClusterRequest request =
    *       GetAwsClusterRequest.newBuilder()
@@ -987,7 +996,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsClusterRequest request =
    *       GetAwsClusterRequest.newBuilder()
@@ -1018,7 +1027,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AwsCluster element : awsClustersClient.listAwsClusters(parent).iterateAll()) {
@@ -1056,7 +1065,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AwsCluster element : awsClustersClient.listAwsClusters(parent).iterateAll()) {
@@ -1091,7 +1100,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   ListAwsClustersRequest request =
    *       ListAwsClustersRequest.newBuilder()
@@ -1126,7 +1135,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   ListAwsClustersRequest request =
    *       ListAwsClustersRequest.newBuilder()
@@ -1163,7 +1172,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   ListAwsClustersRequest request =
    *       ListAwsClustersRequest.newBuilder()
@@ -1213,7 +1222,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsClusterName name = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]");
    *   awsClustersClient.deleteAwsClusterAsync(name).get();
@@ -1255,7 +1264,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String name = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]").toString();
    *   awsClustersClient.deleteAwsClusterAsync(name).get();
@@ -1295,7 +1304,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   DeleteAwsClusterRequest request =
    *       DeleteAwsClusterRequest.newBuilder()
@@ -1337,7 +1346,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   DeleteAwsClusterRequest request =
    *       DeleteAwsClusterRequest.newBuilder()
@@ -1380,7 +1389,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   DeleteAwsClusterRequest request =
    *       DeleteAwsClusterRequest.newBuilder()
@@ -1415,7 +1424,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GenerateAwsClusterAgentTokenRequest request =
    *       GenerateAwsClusterAgentTokenRequest.newBuilder()
@@ -1457,7 +1466,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GenerateAwsClusterAgentTokenRequest request =
    *       GenerateAwsClusterAgentTokenRequest.newBuilder()
@@ -1501,7 +1510,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GenerateAwsAccessTokenRequest request =
    *       GenerateAwsAccessTokenRequest.newBuilder()
@@ -1534,7 +1543,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GenerateAwsAccessTokenRequest request =
    *       GenerateAwsAccessTokenRequest.newBuilder()
@@ -1572,7 +1581,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsClusterName parent = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]");
    *   AwsNodePool awsNodePool = AwsNodePool.newBuilder().build();
@@ -1627,7 +1636,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String parent = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]").toString();
    *   AwsNodePool awsNodePool = AwsNodePool.newBuilder().build();
@@ -1682,7 +1691,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   CreateAwsNodePoolRequest request =
    *       CreateAwsNodePoolRequest.newBuilder()
@@ -1721,7 +1730,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   CreateAwsNodePoolRequest request =
    *       CreateAwsNodePoolRequest.newBuilder()
@@ -1761,7 +1770,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   CreateAwsNodePoolRequest request =
    *       CreateAwsNodePoolRequest.newBuilder()
@@ -1795,7 +1804,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsNodePool awsNodePool = AwsNodePool.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1849,7 +1858,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   UpdateAwsNodePoolRequest request =
    *       UpdateAwsNodePoolRequest.newBuilder()
@@ -1882,7 +1891,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   UpdateAwsNodePoolRequest request =
    *       UpdateAwsNodePoolRequest.newBuilder()
@@ -1916,7 +1925,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   UpdateAwsNodePoolRequest request =
    *       UpdateAwsNodePoolRequest.newBuilder()
@@ -1953,7 +1962,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsNodePoolName name =
    *       AwsNodePoolName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]", "[AWS_NODE_POOL]");
@@ -1995,7 +2004,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String name =
    *       AwsNodePoolName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]", "[AWS_NODE_POOL]")
@@ -2036,7 +2045,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   RollbackAwsNodePoolUpdateRequest request =
    *       RollbackAwsNodePoolUpdateRequest.newBuilder()
@@ -2074,7 +2083,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   RollbackAwsNodePoolUpdateRequest request =
    *       RollbackAwsNodePoolUpdateRequest.newBuilder()
@@ -2113,7 +2122,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   RollbackAwsNodePoolUpdateRequest request =
    *       RollbackAwsNodePoolUpdateRequest.newBuilder()
@@ -2148,7 +2157,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsNodePoolName name =
    *       AwsNodePoolName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]", "[AWS_NODE_POOL]");
@@ -2183,7 +2192,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String name =
    *       AwsNodePoolName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]", "[AWS_NODE_POOL]")
@@ -2218,7 +2227,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsNodePoolRequest request =
    *       GetAwsNodePoolRequest.newBuilder()
@@ -2250,7 +2259,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsNodePoolRequest request =
    *       GetAwsNodePoolRequest.newBuilder()
@@ -2284,7 +2293,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsClusterName parent = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]");
    *   for (AwsNodePool element : awsClustersClient.listAwsNodePools(parent).iterateAll()) {
@@ -2323,7 +2332,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String parent = AwsClusterName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]").toString();
    *   for (AwsNodePool element : awsClustersClient.listAwsNodePools(parent).iterateAll()) {
@@ -2360,7 +2369,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   ListAwsNodePoolsRequest request =
    *       ListAwsNodePoolsRequest.newBuilder()
@@ -2395,7 +2404,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   ListAwsNodePoolsRequest request =
    *       ListAwsNodePoolsRequest.newBuilder()
@@ -2432,7 +2441,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   ListAwsNodePoolsRequest request =
    *       ListAwsNodePoolsRequest.newBuilder()
@@ -2479,7 +2488,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsNodePoolName name =
    *       AwsNodePoolName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]", "[AWS_NODE_POOL]");
@@ -2521,7 +2530,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String name =
    *       AwsNodePoolName.of("[PROJECT]", "[LOCATION]", "[AWS_CLUSTER]", "[AWS_NODE_POOL]")
@@ -2560,7 +2569,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   DeleteAwsNodePoolRequest request =
    *       DeleteAwsNodePoolRequest.newBuilder()
@@ -2601,7 +2610,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   DeleteAwsNodePoolRequest request =
    *       DeleteAwsNodePoolRequest.newBuilder()
@@ -2643,7 +2652,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   DeleteAwsNodePoolRequest request =
    *       DeleteAwsNodePoolRequest.newBuilder()
@@ -2681,7 +2690,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsOpenIdConfigRequest request =
    *       GetAwsOpenIdConfigRequest.newBuilder()
@@ -2713,7 +2722,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsOpenIdConfigRequest request =
    *       GetAwsOpenIdConfigRequest.newBuilder()
@@ -2746,7 +2755,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsJsonWebKeysRequest request =
    *       GetAwsJsonWebKeysRequest.newBuilder()
@@ -2777,7 +2786,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsJsonWebKeysRequest request =
    *       GetAwsJsonWebKeysRequest.newBuilder()
@@ -2810,7 +2819,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   AwsServerConfigName name = AwsServerConfigName.of("[PROJECT]", "[LOCATION]");
    *   AwsServerConfig response = awsClustersClient.getAwsServerConfig(name);
@@ -2847,7 +2856,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   String name = AwsServerConfigName.of("[PROJECT]", "[LOCATION]").toString();
    *   AwsServerConfig response = awsClustersClient.getAwsServerConfig(name);
@@ -2882,7 +2891,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsServerConfigRequest request =
    *       GetAwsServerConfigRequest.newBuilder()
@@ -2913,7 +2922,7 @@ public class AwsClustersClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AwsClustersClient awsClustersClient = AwsClustersClient.create()) {
    *   GetAwsServerConfigRequest request =
    *       GetAwsServerConfigRequest.newBuilder()

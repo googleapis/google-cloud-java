@@ -46,7 +46,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
  *     ProgrammaticBuyerServiceClient.create()) {
  *   ProgrammaticBuyerName name =
@@ -110,8 +110,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ProgrammaticBuyerServiceSettings to create(). For example:
@@ -123,13 +124,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ProgrammaticBuyerServiceSettings programmaticBuyerServiceSettings =
  *     ProgrammaticBuyerServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
  *     ProgrammaticBuyerServiceClient.create(programmaticBuyerServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * programmaticBuyerServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -139,11 +143,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ProgrammaticBuyerServiceSettings programmaticBuyerServiceSettings =
  *     ProgrammaticBuyerServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
  *     ProgrammaticBuyerServiceClient.create(programmaticBuyerServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * programmaticBuyerServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -212,7 +219,7 @@ public class ProgrammaticBuyerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
    *     ProgrammaticBuyerServiceClient.create()) {
    *   ProgrammaticBuyerName name =
@@ -244,7 +251,7 @@ public class ProgrammaticBuyerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
    *     ProgrammaticBuyerServiceClient.create()) {
    *   String name = ProgrammaticBuyerName.of("[NETWORK_CODE]", "[PROGRAMMATIC_BUYER]").toString();
@@ -273,7 +280,7 @@ public class ProgrammaticBuyerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
    *     ProgrammaticBuyerServiceClient.create()) {
    *   GetProgrammaticBuyerRequest request =
@@ -303,7 +310,7 @@ public class ProgrammaticBuyerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
    *     ProgrammaticBuyerServiceClient.create()) {
    *   GetProgrammaticBuyerRequest request =
@@ -334,7 +341,7 @@ public class ProgrammaticBuyerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
    *     ProgrammaticBuyerServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -369,7 +376,7 @@ public class ProgrammaticBuyerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
    *     ProgrammaticBuyerServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -401,7 +408,7 @@ public class ProgrammaticBuyerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
    *     ProgrammaticBuyerServiceClient.create()) {
    *   ListProgrammaticBuyersRequest request =
@@ -439,7 +446,7 @@ public class ProgrammaticBuyerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
    *     ProgrammaticBuyerServiceClient.create()) {
    *   ListProgrammaticBuyersRequest request =
@@ -476,7 +483,7 @@ public class ProgrammaticBuyerServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
    *     ProgrammaticBuyerServiceClient.create()) {
    *   ListProgrammaticBuyersRequest request =

@@ -60,7 +60,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
  *   Catalog catalog = Catalog.newBuilder().build();
@@ -450,8 +450,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of MetastoreServiceSettings to
  * create(). For example:
@@ -463,13 +464,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * MetastoreServiceSettings metastoreServiceSettings =
  *     MetastoreServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * MetastoreServiceClient metastoreServiceClient =
  *     MetastoreServiceClient.create(metastoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * metastoreServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -479,11 +483,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * MetastoreServiceSettings metastoreServiceSettings =
  *     MetastoreServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * MetastoreServiceClient metastoreServiceClient =
  *     MetastoreServiceClient.create(metastoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * metastoreServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -494,11 +501,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * MetastoreServiceSettings metastoreServiceSettings =
  *     MetastoreServiceSettings.newHttpJsonBuilder().build();
  * MetastoreServiceClient metastoreServiceClient =
  *     MetastoreServiceClient.create(metastoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * metastoreServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -566,7 +575,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Catalog catalog = Catalog.newBuilder().build();
@@ -604,7 +613,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Catalog catalog = Catalog.newBuilder().build();
@@ -641,7 +650,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CreateCatalogRequest request =
    *       CreateCatalogRequest.newBuilder()
@@ -671,7 +680,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CreateCatalogRequest request =
    *       CreateCatalogRequest.newBuilder()
@@ -701,7 +710,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CatalogName name = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
    *   Catalog response = metastoreServiceClient.deleteCatalog(name);
@@ -729,7 +738,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String name = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]").toString();
    *   Catalog response = metastoreServiceClient.deleteCatalog(name);
@@ -756,7 +765,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DeleteCatalogRequest request =
    *       DeleteCatalogRequest.newBuilder()
@@ -784,7 +793,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DeleteCatalogRequest request =
    *       DeleteCatalogRequest.newBuilder()
@@ -812,7 +821,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CatalogName name = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
    *   Catalog response = metastoreServiceClient.getCatalog(name);
@@ -840,7 +849,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String name = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]").toString();
    *   Catalog response = metastoreServiceClient.getCatalog(name);
@@ -867,7 +876,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   GetCatalogRequest request =
    *       GetCatalogRequest.newBuilder()
@@ -895,7 +904,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   GetCatalogRequest request =
    *       GetCatalogRequest.newBuilder()
@@ -922,7 +931,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Catalog element : metastoreServiceClient.listCatalogs(parent).iterateAll()) {
@@ -954,7 +963,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Catalog element : metastoreServiceClient.listCatalogs(parent).iterateAll()) {
@@ -983,7 +992,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   ListCatalogsRequest request =
    *       ListCatalogsRequest.newBuilder()
@@ -1015,7 +1024,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   ListCatalogsRequest request =
    *       ListCatalogsRequest.newBuilder()
@@ -1048,7 +1057,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   ListCatalogsRequest request =
    *       ListCatalogsRequest.newBuilder()
@@ -1086,7 +1095,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
    *   Database database = Database.newBuilder().build();
@@ -1125,7 +1134,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]").toString();
    *   Database database = Database.newBuilder().build();
@@ -1163,7 +1172,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CreateDatabaseRequest request =
    *       CreateDatabaseRequest.newBuilder()
@@ -1193,7 +1202,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CreateDatabaseRequest request =
    *       CreateDatabaseRequest.newBuilder()
@@ -1223,7 +1232,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]");
    *   Database response = metastoreServiceClient.deleteDatabase(name);
@@ -1251,7 +1260,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String name =
    *       DatabaseName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]").toString();
@@ -1279,7 +1288,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DeleteDatabaseRequest request =
    *       DeleteDatabaseRequest.newBuilder()
@@ -1308,7 +1317,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DeleteDatabaseRequest request =
    *       DeleteDatabaseRequest.newBuilder()
@@ -1337,7 +1346,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   Database database = Database.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1371,7 +1380,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   UpdateDatabaseRequest request =
    *       UpdateDatabaseRequest.newBuilder()
@@ -1400,7 +1409,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   UpdateDatabaseRequest request =
    *       UpdateDatabaseRequest.newBuilder()
@@ -1429,7 +1438,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]");
    *   Database response = metastoreServiceClient.getDatabase(name);
@@ -1457,7 +1466,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String name =
    *       DatabaseName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]").toString();
@@ -1485,7 +1494,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   GetDatabaseRequest request =
    *       GetDatabaseRequest.newBuilder()
@@ -1514,7 +1523,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   GetDatabaseRequest request =
    *       GetDatabaseRequest.newBuilder()
@@ -1542,7 +1551,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]");
    *   for (Database element : metastoreServiceClient.listDatabases(parent).iterateAll()) {
@@ -1574,7 +1583,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[CATALOG]").toString();
    *   for (Database element : metastoreServiceClient.listDatabases(parent).iterateAll()) {
@@ -1603,7 +1612,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -1635,7 +1644,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -1668,7 +1677,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -1707,7 +1716,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DatabaseName parent = DatabaseName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]");
    *   Table table = Table.newBuilder().build();
@@ -1745,7 +1754,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String parent =
    *       DatabaseName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]").toString();
@@ -1784,7 +1793,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CreateTableRequest request =
    *       CreateTableRequest.newBuilder()
@@ -1815,7 +1824,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CreateTableRequest request =
    *       CreateTableRequest.newBuilder()
@@ -1845,7 +1854,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   TableName name =
    *       TableName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]", "[TABLE]");
@@ -1874,7 +1883,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String name =
    *       TableName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]", "[TABLE]").toString();
@@ -1902,7 +1911,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DeleteTableRequest request =
    *       DeleteTableRequest.newBuilder()
@@ -1932,7 +1941,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DeleteTableRequest request =
    *       DeleteTableRequest.newBuilder()
@@ -1961,7 +1970,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   Table table = Table.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1995,7 +2004,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   UpdateTableRequest request =
    *       UpdateTableRequest.newBuilder()
@@ -2024,7 +2033,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   UpdateTableRequest request =
    *       UpdateTableRequest.newBuilder()
@@ -2052,7 +2061,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   TableName name =
    *       TableName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]", "[TABLE]");
@@ -2089,7 +2098,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   TableName name =
    *       TableName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]", "[TABLE]");
@@ -2126,7 +2135,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String name =
    *       TableName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]", "[TABLE]").toString();
@@ -2163,7 +2172,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String name =
    *       TableName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]", "[TABLE]").toString();
@@ -2197,7 +2206,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   RenameTableRequest request =
    *       RenameTableRequest.newBuilder()
@@ -2230,7 +2239,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   RenameTableRequest request =
    *       RenameTableRequest.newBuilder()
@@ -2262,7 +2271,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   TableName name =
    *       TableName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]", "[TABLE]");
@@ -2291,7 +2300,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String name =
    *       TableName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]", "[TABLE]").toString();
@@ -2319,7 +2328,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   GetTableRequest request =
    *       GetTableRequest.newBuilder()
@@ -2349,7 +2358,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   GetTableRequest request =
    *       GetTableRequest.newBuilder()
@@ -2378,7 +2387,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DatabaseName parent = DatabaseName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]");
    *   for (Table element : metastoreServiceClient.listTables(parent).iterateAll()) {
@@ -2408,7 +2417,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String parent =
    *       DatabaseName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]").toString();
@@ -2438,7 +2447,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   ListTablesRequest request =
    *       ListTablesRequest.newBuilder()
@@ -2472,7 +2481,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   ListTablesRequest request =
    *       ListTablesRequest.newBuilder()
@@ -2506,7 +2515,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   ListTablesRequest request =
    *       ListTablesRequest.newBuilder()
@@ -2546,7 +2555,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DatabaseName parent = DatabaseName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]");
    *   Lock lock = Lock.newBuilder().build();
@@ -2580,7 +2589,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String parent =
    *       DatabaseName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]").toString();
@@ -2612,7 +2621,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CreateLockRequest request =
    *       CreateLockRequest.newBuilder()
@@ -2642,7 +2651,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CreateLockRequest request =
    *       CreateLockRequest.newBuilder()
@@ -2671,7 +2680,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   LockName name = LockName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]", "[LOCK]");
    *   metastoreServiceClient.deleteLock(name);
@@ -2699,7 +2708,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String name =
    *       LockName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]", "[LOCK]").toString();
@@ -2727,7 +2736,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DeleteLockRequest request =
    *       DeleteLockRequest.newBuilder()
@@ -2757,7 +2766,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DeleteLockRequest request =
    *       DeleteLockRequest.newBuilder()
@@ -2786,7 +2795,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   LockName name = LockName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]", "[LOCK]");
    *   Lock response = metastoreServiceClient.checkLock(name);
@@ -2814,7 +2823,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String name =
    *       LockName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]", "[LOCK]").toString();
@@ -2842,7 +2851,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CheckLockRequest request =
    *       CheckLockRequest.newBuilder()
@@ -2872,7 +2881,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   CheckLockRequest request =
    *       CheckLockRequest.newBuilder()
@@ -2901,7 +2910,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   DatabaseName parent = DatabaseName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]");
    *   for (Lock element : metastoreServiceClient.listLocks(parent).iterateAll()) {
@@ -2931,7 +2940,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   String parent =
    *       DatabaseName.of("[PROJECT]", "[LOCATION]", "[CATALOG]", "[DATABASE]").toString();
@@ -2961,7 +2970,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   ListLocksRequest request =
    *       ListLocksRequest.newBuilder()
@@ -2994,7 +3003,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   ListLocksRequest request =
    *       ListLocksRequest.newBuilder()
@@ -3026,7 +3035,7 @@ public class MetastoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (MetastoreServiceClient metastoreServiceClient = MetastoreServiceClient.create()) {
    *   ListLocksRequest request =
    *       ListLocksRequest.newBuilder()

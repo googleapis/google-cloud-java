@@ -19,7 +19,6 @@ package com.google.cloud.servicedirectory.v1beta1.samples;
 // [START servicedirectory_v1beta1_generated_RegistrationService_Create_SetEndpoint_sync]
 import com.google.cloud.servicedirectory.v1beta1.RegistrationServiceClient;
 import com.google.cloud.servicedirectory.v1beta1.RegistrationServiceSettings;
-import com.google.cloud.servicedirectory.v1beta1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     RegistrationServiceSettings registrationServiceSettings =
         RegistrationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     RegistrationServiceClient registrationServiceClient =
         RegistrationServiceClient.create(registrationServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    registrationServiceClient.close();
   }
 }
 // [END servicedirectory_v1beta1_generated_RegistrationService_Create_SetEndpoint_sync]

@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
  *   ConversationName parent =
  *       ConversationName.ofProjectConversationName("[PROJECT]", "[CONVERSATION]");
@@ -310,8 +310,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ParticipantsSettings to
  * create(). For example:
@@ -323,12 +324,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ParticipantsSettings participantsSettings =
  *     ParticipantsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ParticipantsClient participantsClient = ParticipantsClient.create(participantsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * participantsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -338,10 +342,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ParticipantsSettings participantsSettings =
  *     ParticipantsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ParticipantsClient participantsClient = ParticipantsClient.create(participantsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * participantsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -352,9 +359,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ParticipantsSettings participantsSettings = ParticipantsSettings.newHttpJsonBuilder().build();
  * ParticipantsClient participantsClient = ParticipantsClient.create(participantsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * participantsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -420,7 +429,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ConversationName parent =
    *       ConversationName.ofProjectConversationName("[PROJECT]", "[CONVERSATION]");
@@ -456,7 +465,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String parent =
    *       ConversationName.ofProjectConversationName("[PROJECT]", "[CONVERSATION]").toString();
@@ -488,7 +497,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   CreateParticipantRequest request =
    *       CreateParticipantRequest.newBuilder()
@@ -519,7 +528,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   CreateParticipantRequest request =
    *       CreateParticipantRequest.newBuilder()
@@ -550,7 +559,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName name =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -581,7 +590,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String name =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -612,7 +621,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   GetParticipantRequest request =
    *       GetParticipantRequest.newBuilder()
@@ -643,7 +652,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   GetParticipantRequest request =
    *       GetParticipantRequest.newBuilder()
@@ -674,7 +683,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ConversationName parent =
    *       ConversationName.ofProjectConversationName("[PROJECT]", "[CONVERSATION]");
@@ -708,7 +717,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String parent =
    *       ConversationName.ofProjectConversationName("[PROJECT]", "[CONVERSATION]").toString();
@@ -740,7 +749,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListParticipantsRequest request =
    *       ListParticipantsRequest.newBuilder()
@@ -774,7 +783,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListParticipantsRequest request =
    *       ListParticipantsRequest.newBuilder()
@@ -809,7 +818,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListParticipantsRequest request =
    *       ListParticipantsRequest.newBuilder()
@@ -851,7 +860,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   Participant participant = Participant.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -883,7 +892,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   UpdateParticipantRequest request =
    *       UpdateParticipantRequest.newBuilder()
@@ -912,7 +921,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   UpdateParticipantRequest request =
    *       UpdateParticipantRequest.newBuilder()
@@ -945,7 +954,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName participant =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -986,7 +995,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName participant =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1027,7 +1036,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName participant =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1068,7 +1077,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String participant =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1109,7 +1118,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String participant =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1150,7 +1159,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String participant =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1191,7 +1200,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   AnalyzeContentRequest request =
    *       AnalyzeContentRequest.newBuilder()
@@ -1231,7 +1240,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   AnalyzeContentRequest request =
    *       AnalyzeContentRequest.newBuilder()
@@ -1279,7 +1288,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   BidiStream<StreamingAnalyzeContentRequest, StreamingAnalyzeContentResponse> bidiStream =
    *       participantsClient.streamingAnalyzeContentCallable().call();
@@ -1323,7 +1332,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   BidiStream<BidiStreamingAnalyzeContentRequest, BidiStreamingAnalyzeContentResponse>
    *       bidiStream = participantsClient.bidiStreamingAnalyzeContentCallable().call();
@@ -1353,7 +1362,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   BidiStream<
    *           StreamingReactiveCompanionSuggestionsRequest,
@@ -1391,7 +1400,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName parent =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1424,7 +1433,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String parent =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1455,7 +1464,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestArticlesRequest request =
    *       SuggestArticlesRequest.newBuilder()
@@ -1492,7 +1501,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestArticlesRequest request =
    *       SuggestArticlesRequest.newBuilder()
@@ -1530,7 +1539,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName parent =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1563,7 +1572,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String parent =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1595,7 +1604,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestFaqAnswersRequest request =
    *       SuggestFaqAnswersRequest.newBuilder()
@@ -1632,7 +1641,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestFaqAnswersRequest request =
    *       SuggestFaqAnswersRequest.newBuilder()
@@ -1670,7 +1679,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ParticipantName parent =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1703,7 +1712,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   String parent =
    *       ParticipantName.ofProjectConversationParticipantName(
@@ -1735,7 +1744,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestSmartRepliesRequest request =
    *       SuggestSmartRepliesRequest.newBuilder()
@@ -1772,7 +1781,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestSmartRepliesRequest request =
    *       SuggestSmartRepliesRequest.newBuilder()
@@ -1810,7 +1819,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestKnowledgeAssistRequest request =
    *       SuggestKnowledgeAssistRequest.newBuilder()
@@ -1848,7 +1857,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   SuggestKnowledgeAssistRequest request =
    *       SuggestKnowledgeAssistRequest.newBuilder()
@@ -1898,7 +1907,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1943,7 +1952,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1989,7 +1998,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -2028,7 +2037,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = participantsClient.getLocation(request);
@@ -2053,7 +2062,7 @@ public class ParticipantsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ParticipantsClient participantsClient = ParticipantsClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = participantsClient.getLocationCallable().futureCall(request);

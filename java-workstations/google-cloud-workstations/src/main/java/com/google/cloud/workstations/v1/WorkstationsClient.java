@@ -57,7 +57,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
  *   WorkstationClusterName name =
  *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]");
@@ -122,7 +122,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createWorkstationClusterAsync(CreateWorkstationClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWorkstationClusterAsync(LocationName parent, WorkstationCluster workstationCluster, String workstationClusterId)
  *           <li><p> createWorkstationClusterAsync(String parent, WorkstationCluster workstationCluster, String workstationClusterId)
@@ -142,7 +142,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateWorkstationClusterAsync(UpdateWorkstationClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateWorkstationClusterAsync(WorkstationCluster workstationCluster, FieldMask updateMask)
  *      </ul>
@@ -161,7 +161,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteWorkstationClusterAsync(DeleteWorkstationClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteWorkstationClusterAsync(WorkstationClusterName name)
  *           <li><p> deleteWorkstationClusterAsync(String name)
@@ -240,7 +240,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createWorkstationConfigAsync(CreateWorkstationConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWorkstationConfigAsync(WorkstationClusterName parent, WorkstationConfig workstationConfig, String workstationConfigId)
  *           <li><p> createWorkstationConfigAsync(String parent, WorkstationConfig workstationConfig, String workstationConfigId)
@@ -260,7 +260,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateWorkstationConfigAsync(UpdateWorkstationConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateWorkstationConfigAsync(WorkstationConfig workstationConfig, FieldMask updateMask)
  *      </ul>
@@ -279,7 +279,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteWorkstationConfigAsync(DeleteWorkstationConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteWorkstationConfigAsync(WorkstationConfigName name)
  *           <li><p> deleteWorkstationConfigAsync(String name)
@@ -358,7 +358,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createWorkstationAsync(CreateWorkstationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWorkstationAsync(WorkstationConfigName parent, Workstation workstation, String workstationId)
  *           <li><p> createWorkstationAsync(String parent, Workstation workstation, String workstationId)
@@ -378,7 +378,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateWorkstationAsync(UpdateWorkstationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateWorkstationAsync(Workstation workstation, FieldMask updateMask)
  *      </ul>
@@ -397,7 +397,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteWorkstationAsync(DeleteWorkstationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteWorkstationAsync(WorkstationName name)
  *           <li><p> deleteWorkstationAsync(String name)
@@ -417,7 +417,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startWorkstationAsync(StartWorkstationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startWorkstationAsync(WorkstationName name)
  *           <li><p> startWorkstationAsync(String name)
@@ -437,7 +437,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> stopWorkstationAsync(StopWorkstationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopWorkstationAsync(WorkstationName name)
  *           <li><p> stopWorkstationAsync(String name)
@@ -517,8 +517,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of WorkstationsSettings to
  * create(). For example:
@@ -530,12 +531,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * WorkstationsSettings workstationsSettings =
  *     WorkstationsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * WorkstationsClient workstationsClient = WorkstationsClient.create(workstationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * workstationsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -545,10 +549,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * WorkstationsSettings workstationsSettings =
  *     WorkstationsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * WorkstationsClient workstationsClient = WorkstationsClient.create(workstationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * workstationsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -559,9 +566,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * WorkstationsSettings workstationsSettings = WorkstationsSettings.newHttpJsonBuilder().build();
  * WorkstationsClient workstationsClient = WorkstationsClient.create(workstationsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * workstationsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -652,7 +661,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationClusterName name =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]");
@@ -682,7 +691,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]").toString();
@@ -710,7 +719,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetWorkstationClusterRequest request =
    *       GetWorkstationClusterRequest.newBuilder()
@@ -740,7 +749,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetWorkstationClusterRequest request =
    *       GetWorkstationClusterRequest.newBuilder()
@@ -771,7 +780,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (WorkstationCluster element :
@@ -804,7 +813,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (WorkstationCluster element :
@@ -834,7 +843,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationClustersRequest request =
    *       ListWorkstationClustersRequest.newBuilder()
@@ -869,7 +878,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationClustersRequest request =
    *       ListWorkstationClustersRequest.newBuilder()
@@ -903,7 +912,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationClustersRequest request =
    *       ListWorkstationClustersRequest.newBuilder()
@@ -944,7 +953,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   WorkstationCluster workstationCluster = WorkstationCluster.newBuilder().build();
@@ -985,7 +994,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   WorkstationCluster workstationCluster = WorkstationCluster.newBuilder().build();
@@ -1024,7 +1033,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationClusterRequest request =
    *       CreateWorkstationClusterRequest.newBuilder()
@@ -1056,7 +1065,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationClusterRequest request =
    *       CreateWorkstationClusterRequest.newBuilder()
@@ -1089,7 +1098,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationClusterRequest request =
    *       CreateWorkstationClusterRequest.newBuilder()
@@ -1121,7 +1130,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationCluster workstationCluster = WorkstationCluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1156,7 +1165,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationClusterRequest request =
    *       UpdateWorkstationClusterRequest.newBuilder()
@@ -1188,7 +1197,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationClusterRequest request =
    *       UpdateWorkstationClusterRequest.newBuilder()
@@ -1221,7 +1230,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationClusterRequest request =
    *       UpdateWorkstationClusterRequest.newBuilder()
@@ -1253,7 +1262,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationClusterName name =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]");
@@ -1284,7 +1293,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]").toString();
@@ -1313,7 +1322,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationClusterRequest request =
    *       DeleteWorkstationClusterRequest.newBuilder()
@@ -1347,7 +1356,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationClusterRequest request =
    *       DeleteWorkstationClusterRequest.newBuilder()
@@ -1382,7 +1391,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationClusterRequest request =
    *       DeleteWorkstationClusterRequest.newBuilder()
@@ -1416,7 +1425,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationConfigName name =
    *       WorkstationConfigName.of(
@@ -1447,7 +1456,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationConfigName.of(
@@ -1477,7 +1486,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetWorkstationConfigRequest request =
    *       GetWorkstationConfigRequest.newBuilder()
@@ -1511,7 +1520,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetWorkstationConfigRequest request =
    *       GetWorkstationConfigRequest.newBuilder()
@@ -1546,7 +1555,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationClusterName parent =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]");
@@ -1580,7 +1589,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]").toString();
@@ -1611,7 +1620,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationConfigsRequest request =
    *       ListWorkstationConfigsRequest.newBuilder()
@@ -1648,7 +1657,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationConfigsRequest request =
    *       ListWorkstationConfigsRequest.newBuilder()
@@ -1684,7 +1693,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationConfigsRequest request =
    *       ListWorkstationConfigsRequest.newBuilder()
@@ -1728,7 +1737,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationClusterName parent =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]");
@@ -1763,7 +1772,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]").toString();
@@ -1796,7 +1805,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListUsableWorkstationConfigsRequest request =
    *       ListUsableWorkstationConfigsRequest.newBuilder()
@@ -1833,7 +1842,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListUsableWorkstationConfigsRequest request =
    *       ListUsableWorkstationConfigsRequest.newBuilder()
@@ -1870,7 +1879,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListUsableWorkstationConfigsRequest request =
    *       ListUsableWorkstationConfigsRequest.newBuilder()
@@ -1913,7 +1922,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationClusterName parent =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]");
@@ -1955,7 +1964,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent =
    *       WorkstationClusterName.of("[PROJECT]", "[LOCATION]", "[WORKSTATION_CLUSTER]").toString();
@@ -1995,7 +2004,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationConfigRequest request =
    *       CreateWorkstationConfigRequest.newBuilder()
@@ -2029,7 +2038,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationConfigRequest request =
    *       CreateWorkstationConfigRequest.newBuilder()
@@ -2064,7 +2073,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationConfigRequest request =
    *       CreateWorkstationConfigRequest.newBuilder()
@@ -2098,7 +2107,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationConfig workstationConfig = WorkstationConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2133,7 +2142,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationConfigRequest request =
    *       UpdateWorkstationConfigRequest.newBuilder()
@@ -2165,7 +2174,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationConfigRequest request =
    *       UpdateWorkstationConfigRequest.newBuilder()
@@ -2198,7 +2207,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationConfigRequest request =
    *       UpdateWorkstationConfigRequest.newBuilder()
@@ -2230,7 +2239,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationConfigName name =
    *       WorkstationConfigName.of(
@@ -2262,7 +2271,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationConfigName.of(
@@ -2293,7 +2302,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationConfigRequest request =
    *       DeleteWorkstationConfigRequest.newBuilder()
@@ -2331,7 +2340,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationConfigRequest request =
    *       DeleteWorkstationConfigRequest.newBuilder()
@@ -2370,7 +2379,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationConfigRequest request =
    *       DeleteWorkstationConfigRequest.newBuilder()
@@ -2408,7 +2417,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationName name =
    *       WorkstationName.of(
@@ -2441,7 +2450,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationName.of(
@@ -2474,7 +2483,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetWorkstationRequest request =
    *       GetWorkstationRequest.newBuilder()
@@ -2509,7 +2518,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetWorkstationRequest request =
    *       GetWorkstationRequest.newBuilder()
@@ -2544,7 +2553,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationConfigName parent =
    *       WorkstationConfigName.of(
@@ -2578,7 +2587,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent =
    *       WorkstationConfigName.of(
@@ -2610,7 +2619,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationsRequest request =
    *       ListWorkstationsRequest.newBuilder()
@@ -2649,7 +2658,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationsRequest request =
    *       ListWorkstationsRequest.newBuilder()
@@ -2689,7 +2698,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListWorkstationsRequest request =
    *       ListWorkstationsRequest.newBuilder()
@@ -2737,7 +2746,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationConfigName parent =
    *       WorkstationConfigName.of(
@@ -2772,7 +2781,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent =
    *       WorkstationConfigName.of(
@@ -2805,7 +2814,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListUsableWorkstationsRequest request =
    *       ListUsableWorkstationsRequest.newBuilder()
@@ -2845,7 +2854,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListUsableWorkstationsRequest request =
    *       ListUsableWorkstationsRequest.newBuilder()
@@ -2885,7 +2894,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   ListUsableWorkstationsRequest request =
    *       ListUsableWorkstationsRequest.newBuilder()
@@ -2931,7 +2940,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationConfigName parent =
    *       WorkstationConfigName.of(
@@ -2974,7 +2983,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String parent =
    *       WorkstationConfigName.of(
@@ -3018,7 +3027,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationRequest request =
    *       CreateWorkstationRequest.newBuilder()
@@ -3056,7 +3065,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationRequest request =
    *       CreateWorkstationRequest.newBuilder()
@@ -3094,7 +3103,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   CreateWorkstationRequest request =
    *       CreateWorkstationRequest.newBuilder()
@@ -3131,7 +3140,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   Workstation workstation = Workstation.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3165,7 +3174,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationRequest request =
    *       UpdateWorkstationRequest.newBuilder()
@@ -3197,7 +3206,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationRequest request =
    *       UpdateWorkstationRequest.newBuilder()
@@ -3229,7 +3238,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   UpdateWorkstationRequest request =
    *       UpdateWorkstationRequest.newBuilder()
@@ -3260,7 +3269,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationName name =
    *       WorkstationName.of(
@@ -3296,7 +3305,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationName.of(
@@ -3329,7 +3338,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationRequest request =
    *       DeleteWorkstationRequest.newBuilder()
@@ -3367,7 +3376,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationRequest request =
    *       DeleteWorkstationRequest.newBuilder()
@@ -3405,7 +3414,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   DeleteWorkstationRequest request =
    *       DeleteWorkstationRequest.newBuilder()
@@ -3442,7 +3451,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationName name =
    *       WorkstationName.of(
@@ -3476,7 +3485,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationName.of(
@@ -3509,7 +3518,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   StartWorkstationRequest request =
    *       StartWorkstationRequest.newBuilder()
@@ -3548,7 +3557,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   StartWorkstationRequest request =
    *       StartWorkstationRequest.newBuilder()
@@ -3587,7 +3596,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   StartWorkstationRequest request =
    *       StartWorkstationRequest.newBuilder()
@@ -3625,7 +3634,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationName name =
    *       WorkstationName.of(
@@ -3659,7 +3668,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String name =
    *       WorkstationName.of(
@@ -3692,7 +3701,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   StopWorkstationRequest request =
    *       StopWorkstationRequest.newBuilder()
@@ -3730,7 +3739,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   StopWorkstationRequest request =
    *       StopWorkstationRequest.newBuilder()
@@ -3768,7 +3777,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   StopWorkstationRequest request =
    *       StopWorkstationRequest.newBuilder()
@@ -3807,7 +3816,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   WorkstationName workstation =
    *       WorkstationName.of(
@@ -3846,7 +3855,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   String workstation =
    *       WorkstationName.of(
@@ -3883,7 +3892,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GenerateAccessTokenRequest request =
    *       GenerateAccessTokenRequest.newBuilder()
@@ -3921,7 +3930,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GenerateAccessTokenRequest request =
    *       GenerateAccessTokenRequest.newBuilder()
@@ -3960,7 +3969,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3999,7 +4008,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -4036,7 +4045,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -4073,7 +4082,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -4113,7 +4122,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -4154,7 +4163,7 @@ public class WorkstationsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WorkstationsClient workstationsClient = WorkstationsClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

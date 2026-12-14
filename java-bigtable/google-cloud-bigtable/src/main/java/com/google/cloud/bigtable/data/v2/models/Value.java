@@ -33,7 +33,8 @@ public abstract class Value implements Serializable {
   public enum ValueType {
     Int64,
     RawTimestamp,
-    RawValue
+    RawValue,
+    Bytes
   }
 
   /** Creates a "raw" value that simply passes through "value" as raw byres. */
@@ -49,6 +50,11 @@ public abstract class Value implements Serializable {
   /** Creates an int64 value. */
   public static Value intValue(long value) {
     return IntValue.create(value);
+  }
+
+  /** Creates a typed bytes value. */
+  public static Value bytesValue(@Nonnull ByteString value) {
+    return BytesValue.create(value);
   }
 
   @AutoValue
@@ -109,6 +115,26 @@ public abstract class Value implements Serializable {
     }
   }
 
+  @AutoValue
+  public abstract static class BytesValue extends Value {
+    public static BytesValue create(@Nonnull ByteString value) {
+      return new AutoValue_Value_BytesValue(value);
+    }
+
+    @Nonnull
+    public abstract ByteString getValue();
+
+    @Override
+    public ValueType getValueType() {
+      return ValueType.Bytes;
+    }
+
+    @Override
+    void buildTo(com.google.bigtable.v2.Value.Builder builder) {
+      builder.setBytesValue(getValue());
+    }
+  }
+
   com.google.bigtable.v2.Value toProto() {
     com.google.bigtable.v2.Value.Builder builder = com.google.bigtable.v2.Value.newBuilder();
     buildTo(builder);
@@ -127,6 +153,8 @@ public abstract class Value implements Serializable {
         return RawValue.create(source.getRawValue());
       case RAW_TIMESTAMP_MICROS:
         return RawTimestamp.create(source.getRawTimestampMicros());
+      case BYTES_VALUE:
+        return BytesValue.create(source.getBytesValue());
       default:
         throw new UnsupportedOperationException();
     }

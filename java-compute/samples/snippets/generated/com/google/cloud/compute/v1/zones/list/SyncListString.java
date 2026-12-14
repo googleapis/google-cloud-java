@@ -31,7 +31,7 @@ public class SyncListString {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (ZonesClient zonesClient = ZonesClient.create()) {
       String project = "project-309310695";
       for (Zone element : zonesClient.list(project).iterateAll()) {

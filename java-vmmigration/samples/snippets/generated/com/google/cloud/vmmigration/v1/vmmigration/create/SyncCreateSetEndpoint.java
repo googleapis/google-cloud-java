@@ -19,7 +19,6 @@ package com.google.cloud.vmmigration.v1.samples;
 // [START vmmigration_v1_generated_VmMigration_Create_SetEndpoint_sync]
 import com.google.cloud.vmmigration.v1.VmMigrationClient;
 import com.google.cloud.vmmigration.v1.VmMigrationSettings;
-import com.google.cloud.vmmigration.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     VmMigrationSettings vmMigrationSettings =
         VmMigrationSettings.newBuilder().setEndpoint(myEndpoint).build();
     VmMigrationClient vmMigrationClient = VmMigrationClient.create(vmMigrationSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    vmMigrationClient.close();
   }
 }
 // [END vmmigration_v1_generated_VmMigration_Create_SetEndpoint_sync]

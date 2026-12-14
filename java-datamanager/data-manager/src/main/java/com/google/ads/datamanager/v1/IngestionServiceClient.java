@@ -38,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
  *   IngestAudienceMembersRequest request =
  *       IngestAudienceMembersRequest.newBuilder()
@@ -191,8 +191,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of IngestionServiceSettings to
  * create(). For example:
@@ -204,13 +205,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * IngestionServiceSettings ingestionServiceSettings =
  *     IngestionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * IngestionServiceClient ingestionServiceClient =
  *     IngestionServiceClient.create(ingestionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * ingestionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -220,11 +224,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * IngestionServiceSettings ingestionServiceSettings =
  *     IngestionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * IngestionServiceClient ingestionServiceClient =
  *     IngestionServiceClient.create(ingestionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * ingestionServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -235,11 +242,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * IngestionServiceSettings ingestionServiceSettings =
  *     IngestionServiceSettings.newHttpJsonBuilder().build();
  * IngestionServiceClient ingestionServiceClient =
  *     IngestionServiceClient.create(ingestionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * ingestionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -307,7 +316,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   IngestAudienceMembersRequest request =
    *       IngestAudienceMembersRequest.newBuilder()
@@ -344,7 +353,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   IngestAudienceMembersRequest request =
    *       IngestAudienceMembersRequest.newBuilder()
@@ -380,7 +389,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   RemoveAudienceMembersRequest request =
    *       RemoveAudienceMembersRequest.newBuilder()
@@ -415,7 +424,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   RemoveAudienceMembersRequest request =
    *       RemoveAudienceMembersRequest.newBuilder()
@@ -448,7 +457,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   RemoveAllAudienceMembersRequest request =
    *       RemoveAllAudienceMembersRequest.newBuilder()
@@ -480,7 +489,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   RemoveAllAudienceMembersRequest request =
    *       RemoveAllAudienceMembersRequest.newBuilder()
@@ -512,7 +521,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   IngestEventsRequest request =
    *       IngestEventsRequest.newBuilder()
@@ -546,7 +555,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   IngestEventsRequest request =
    *       IngestEventsRequest.newBuilder()
@@ -585,7 +594,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   IngestUsersRequest request =
    *       IngestUsersRequest.newBuilder()
@@ -623,7 +632,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   IngestUsersRequest request =
    *       IngestUsersRequest.newBuilder()
@@ -657,7 +666,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   RemoveUsersRequest request =
    *       RemoveUsersRequest.newBuilder()
@@ -691,7 +700,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   RemoveUsersRequest request =
    *       RemoveUsersRequest.newBuilder()
@@ -736,7 +745,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   IngestAdEventsRequest request =
    *       IngestAdEventsRequest.newBuilder()
@@ -779,7 +788,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   IngestAdEventsRequest request =
    *       IngestAdEventsRequest.newBuilder()
@@ -810,7 +819,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   RetrieveRequestStatusRequest request =
    *       RetrieveRequestStatusRequest.newBuilder().setRequestId("requestId693933066").build();
@@ -838,7 +847,7 @@ public class IngestionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (IngestionServiceClient ingestionServiceClient = IngestionServiceClient.create()) {
    *   RetrieveRequestStatusRequest request =
    *       RetrieveRequestStatusRequest.newBuilder().setRequestId("requestId693933066").build();

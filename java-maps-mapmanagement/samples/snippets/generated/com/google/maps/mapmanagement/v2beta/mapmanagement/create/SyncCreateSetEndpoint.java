@@ -19,7 +19,6 @@ package com.google.maps.mapmanagement.v2beta.samples;
 // [START mapmanagement_v2beta_generated_MapManagement_Create_SetEndpoint_sync]
 import com.google.maps.mapmanagement.v2beta.MapManagementClient;
 import com.google.maps.mapmanagement.v2beta.MapManagementSettings;
-import com.google.maps.mapmanagement.v2beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     MapManagementSettings mapManagementSettings =
         MapManagementSettings.newBuilder().setEndpoint(myEndpoint).build();
     MapManagementClient mapManagementClient = MapManagementClient.create(mapManagementSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    mapManagementClient.close();
   }
 }
 // [END mapmanagement_v2beta_generated_MapManagement_Create_SetEndpoint_sync]

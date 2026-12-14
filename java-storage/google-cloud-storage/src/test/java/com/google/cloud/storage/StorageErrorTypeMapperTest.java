@@ -290,6 +290,19 @@ public final class StorageErrorTypeMapperTest {
   }
 
   @Test
+  public void mapThrowable_socketConnectTimeoutMapsToConnectionError() {
+    assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("connect timed out")))
+        .isEqualTo("CONNECTION_ERROR");
+    assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("Connect timed out")))
+        .isEqualTo("CONNECTION_ERROR");
+    assertThat(
+            StorageErrorTypeMapper.mapThrowable(
+                new StorageException(
+                    0, "Connect timeout", new SocketTimeoutException("connect timed out"))))
+        .isEqualTo("CONNECTION_ERROR");
+  }
+
+  @Test
   public void mapThrowable_authExceptions() {
     Throwable signingEx = new SigningException("Signing error", new RuntimeException());
     assertThat(StorageErrorTypeMapper.mapThrowable(signingEx)).isEqualTo("AUTHENTICATION_ERROR");

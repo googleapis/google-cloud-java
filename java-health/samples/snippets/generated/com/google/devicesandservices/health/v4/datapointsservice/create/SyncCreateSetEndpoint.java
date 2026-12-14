@@ -19,7 +19,6 @@ package com.google.devicesandservices.health.v4.samples;
 // [START health_v4_generated_DataPointsService_Create_SetEndpoint_sync]
 import com.google.devicesandservices.health.v4.DataPointsServiceClient;
 import com.google.devicesandservices.health.v4.DataPointsServiceSettings;
-import com.google.devicesandservices.health.v4.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     DataPointsServiceSettings dataPointsServiceSettings =
         DataPointsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     DataPointsServiceClient dataPointsServiceClient =
         DataPointsServiceClient.create(dataPointsServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    dataPointsServiceClient.close();
   }
 }
 // [END health_v4_generated_DataPointsService_Create_SetEndpoint_sync]

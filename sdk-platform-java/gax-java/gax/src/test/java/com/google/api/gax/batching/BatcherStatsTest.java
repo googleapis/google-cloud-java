@@ -68,7 +68,8 @@ class BatcherStatsTest {
     assertThat(exception)
         .hasMessageThat()
         .contains(
-            "com.google.api.gax.rpc.InvalidArgumentException: fake api error, java.lang.RuntimeException: Request failed.");
+            "com.google.api.gax.rpc.InvalidArgumentException: fake api error,"
+                + " java.lang.RuntimeException: Request failed.");
   }
 
   @Test
@@ -99,7 +100,8 @@ class BatcherStatsTest {
     assertThat(ex)
         .hasMessageThat()
         .contains(
-            "Sample of entry errors: java.lang.IllegalStateException: local element failure, com.google.api.gax.rpc.UnavailableException: fake entry error.");
+            "Sample of entry errors: java.lang.IllegalStateException: local element failure,"
+                + " com.google.api.gax.rpc.UnavailableException: fake entry error.");
   }
 
   @Test
@@ -119,10 +121,10 @@ class BatcherStatsTest {
     assertThat(ex)
         .hasMessageThat()
         .contains(
-            "Batching finished with 1 batches failed to apply due to: 1 RuntimeException and 1 "
-                + "partial failures. The 1 partial failures contained 1 entries that failed with:"
-                + " 1 ApiException(1 ALREADY_EXISTS)."
-                + " Sample of RPC errors: java.lang.RuntimeException: Batch failure."
-                + " Sample of entry errors: com.google.api.gax.rpc.AlreadyExistsException: java.lang.RuntimeException.");
+            "Batching finished with 1 batches failed to apply due to: 1 RuntimeException and 1"
+                + " partial failures. The 1 partial failures contained 1 entries that failed with:"
+                + " 1 ApiException(1 ALREADY_EXISTS). Sample of RPC errors:"
+                + " java.lang.RuntimeException: Batch failure. Sample of entry errors:"
+                + " com.google.api.gax.rpc.AlreadyExistsException: java.lang.RuntimeException.");
   }
 }
