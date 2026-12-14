@@ -443,7 +443,7 @@ public class DataSourceTest {
   }
 
   @Test
-  public void testDestinationDatasetExpirationTimeAllowsZeroForCompatibility() {
+  public void testDestinationDatasetExpirationTimeAllowsZeroForUnlimited() {
     DataSource ds = new DataSource();
     ds.setDestinationDatasetExpirationTime(0L);
     assertEquals(0L, ds.getDestinationDatasetExpirationTime());

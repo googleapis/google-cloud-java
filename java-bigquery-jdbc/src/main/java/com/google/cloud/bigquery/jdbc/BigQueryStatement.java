@@ -264,10 +264,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     if (this.connection.getDestinationDataset() != null) {
       querySettings.setDestinationDataset(this.connection.getDestinationDataset());
     }
-    if (this.connection.getDestinationDatasetExpirationTime() > 0) {
-      querySettings.setDestinationDatasetExpirationTime(
-          this.connection.getDestinationDatasetExpirationTime());
-    }
+    querySettings.setDestinationDatasetExpirationTime(
+        this.connection.getDestinationDatasetExpirationTime());
     // only create session if enable session and session info is null
     if (this.connection.isSessionEnabled()) {
       querySettings.setEnableSession(this.connection.isSessionEnabled());

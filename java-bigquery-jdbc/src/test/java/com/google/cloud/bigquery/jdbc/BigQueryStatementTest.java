@@ -2108,7 +2108,16 @@ public class BigQueryStatementTest {
     long defaultMs = BigQueryJdbcUrlUtility.DEFAULT_DESTINATION_DATASET_EXPIRATION_TIME_VALUE;
     return Stream.of(
         Arguments.of(
-            "zero_falls_back_to_default_1h",
+            "omitted_uses_default_1h",
+            BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
+                .append("ProjectId", PROJECT)
+                .append("LargeResultDataset", "auto_default_dataset")
+                .toString(),
+            "auto_default_dataset",
+            null,
+            defaultMs),
+        Arguments.of(
+            "zero_propagated_as_unlimited",
             BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
                 .append("ProjectId", PROJECT)
                 .append("LargeResultDataset", "auto_zero_dataset")
@@ -2116,7 +2125,7 @@ public class BigQueryStatementTest {
                 .toString(),
             "auto_zero_dataset",
             null,
-            defaultMs),
+            0L),
         Arguments.of(
             "sub_hour_clamped_to_1h",
             BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
@@ -2139,7 +2148,7 @@ public class BigQueryStatementTest {
             "EU",
             7_200_000L),
         Arguments.of(
-            "legacy_sql_default_dataset_propagates_positive_expiration",
+            "legacy_sql_default_dataset_propagates_expiration",
             BigQueryJdbcBaseTest.getUriOAuthServiceAccount()
                 .append("ProjectId", PROJECT)
                 .append("QueryDialect", "BIG_QUERY")
