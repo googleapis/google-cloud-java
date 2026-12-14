@@ -116,4 +116,10 @@ public class ForwardingResultSet extends ForwardingStructReader
   public boolean isDataAvailable() {
     return StreamingUtil.isDataAvailable(delegate.get());
   }
+
+  @Override
+  @InternalApi
+  public boolean isAwaitingInlinedBeginTransaction() {
+    return StreamingUtil.isAwaitingInlinedBeginTransaction(delegate.get());
+  }
 }

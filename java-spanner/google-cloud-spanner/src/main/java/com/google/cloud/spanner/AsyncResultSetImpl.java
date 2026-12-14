@@ -570,7 +570,7 @@ class AsyncResultSetImpl extends ForwardingStructReader
         }
         ResultSet delegate = getOrInitializeDelegate();
         while (true) {
-          if (!isDataAvailable(delegate)) {
+          if (!isAwaitingInlinedBeginTransaction(delegate) && !isDataAvailable(delegate)) {
             synchronized (monitor) {
               if (producerWakeupRequested && !shouldStopProducer()) {
                 producerWakeupRequested = false;
@@ -646,6 +646,14 @@ class AsyncResultSetImpl extends ForwardingStructReader
       // not swallowed. The producer will proceed to invoke next(), where the exception is caught,
       // recorded in executionException, and propagated to the caller.
       return true;
+    }
+  }
+
+  private static boolean isAwaitingInlinedBeginTransaction(ResultSet delegate) {
+    try {
+      return StreamingUtil.isAwaitingInlinedBeginTransaction(delegate);
+    } catch (Throwable throwable) {
+      return false;
     }
   }
 
@@ -824,6 +832,7 @@ class AsyncResultSetImpl extends ForwardingStructReader
 
     @Override
     public void run() {
+      boolean produceInline = false;
       try {
         boolean shouldStop;
         synchronized (monitor) {
@@ -845,9 +854,16 @@ class AsyncResultSetImpl extends ForwardingStructReader
         if (!startImmediately) {
           boolean alreadyInitiated;
           synchronized (monitor) {
-            alreadyInitiated = produceRowsInitiated || state.shouldStop;
+            shouldStop = state.shouldStop;
+            alreadyInitiated = produceRowsInitiated || shouldStop;
           }
-          startImmediately = !alreadyInitiated && isDataAvailable(delegateResultSet.get());
+          if (!shouldStop) {
+            ResultSet delegate = delegateResultSet.get();
+            // Keep the inlined-begin claimant on this thread until the transaction ID is published
+            // or failed so sibling queries waiting on it cannot starve the bounded executor.
+            produceInline = isAwaitingInlinedBeginTransaction(delegate);
+            startImmediately = !alreadyInitiated && (produceInline || isDataAvailable(delegate));
+          }
         }
         synchronized (monitor) {
           streamingSupported = isStreaming;
@@ -877,7 +893,11 @@ class AsyncResultSetImpl extends ForwardingStructReader
           shouldExecuteProducer = prepareScheduleProducerLocked();
         }
         if (shouldExecuteProducer) {
-          executeProducer();
+          if (produceInline) {
+            produceRowsRunnable.run();
+          } else {
+            executeProducer();
+          }
         }
         scheduleCallbackIfNecessary();
         checkCompletion();

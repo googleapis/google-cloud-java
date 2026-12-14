@@ -20,6 +20,7 @@ import static com.google.cloud.spanner.AsyncResultSetImplTestUtil.NO_OP_RESULT_S
 import static com.google.cloud.spanner.AsyncResultSetImplTestUtil.drainLongIdsCallback;
 import static com.google.cloud.spanner.AsyncResultSetImplTestUtil.singleInt64MetadataChunk;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertSame;
@@ -1364,6 +1365,47 @@ public class AsyncResultSetImplStreamingTest {
       assertEquals(Arrays.asList(1L, 2L, 3L, 4L), receivedIds);
     } finally {
       callbackExecutor.shutdownNow();
+    }
+  }
+
+  @Test(timeout = 10_000)
+  public void testInlinedBeginProducesInlineWhenMessageArrivesDuringInitiation() throws Exception {
+    QueuedExecutorProvider queued = new QueuedExecutorProvider(false);
+    StreamingResultSet delegate = mock(StreamingResultSet.class);
+    AtomicBoolean awaiting = new AtomicBoolean(true);
+    AtomicInteger rows = new AtomicInteger();
+    when(delegate.initiateStreaming(any()))
+        .thenAnswer(
+            inv -> {
+              ((AsyncResultSet.StreamMessageListener) inv.getArgument(0))
+                  .onStreamMessage(PartialResultSet.getDefaultInstance(), false);
+              return true;
+            });
+    when(delegate.isAwaitingInlinedBeginTransaction()).thenAnswer(i -> awaiting.get());
+    when(delegate.isDataAvailable()).thenAnswer(i -> rows.get() < 1);
+    when(delegate.next())
+        .thenAnswer(
+            i -> {
+              awaiting.set(false);
+              return rows.incrementAndGet() <= 1;
+            });
+    when(delegate.getCurrentRowAsStruct())
+        .thenAnswer(i -> Struct.newBuilder().set("id").to((long) rows.get()).build());
+    List<Long> received = new ArrayList<>();
+    try (AsyncResultSetImpl rs = new AsyncResultSetImpl(queued, delegate, 4)) {
+      ApiFuture<Void> f =
+          rs.setCallback(MoreExecutors.directExecutor(), drainLongIdsCallback(received));
+      assertEquals(1, queued.tasks.size());
+      queued.runNext();
+      assertTrue(queued.tasks.isEmpty());
+      assertEquals(Collections.singletonList(1L), received);
+      assertFalse(awaiting.get());
+      assertFalse(f.isDone());
+      when(delegate.isDataAvailable()).thenReturn(true);
+      rs.onStreamMessage(GrpcStreamIterator.END_OF_STREAM, false);
+      assertEquals(1, queued.tasks.size());
+      queued.runNext();
+      assertNull(f.get(5, TimeUnit.SECONDS));
     }
   }
 }

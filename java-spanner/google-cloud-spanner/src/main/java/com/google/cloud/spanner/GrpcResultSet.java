@@ -36,7 +36,7 @@ class GrpcResultSet extends AbstractResultSet<List<Object>>
   private final GrpcValueIterator iterator;
   private final Listener listener;
   private final DecodeMode decodeMode;
-  private ResultSetMetadata metadata;
+  private volatile ResultSetMetadata metadata;
   private GrpcStruct currRow;
   private List<Object> rowData;
   private volatile SpannerException error;
@@ -140,6 +140,12 @@ class GrpcResultSet extends AbstractResultSet<List<Object>>
     // consumers or event loops) do not block or wait indefinitely expecting future data,
     // and instead proceed immediately to observe EOF or fast-fail.
     return closed || iterator.isDataAvailable();
+  }
+
+  @Override
+  @InternalApi
+  public boolean isAwaitingInlinedBeginTransaction() {
+    return !closed && metadata == null && iterator.isWithBeginTransaction();
   }
 
   @Override

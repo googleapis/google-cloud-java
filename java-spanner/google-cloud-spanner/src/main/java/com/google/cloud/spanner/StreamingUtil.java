@@ -37,4 +37,10 @@ final class StreamingUtil {
     }
     return true;
   }
+
+  static boolean isAwaitingInlinedBeginTransaction(ResultSet resultSet) {
+    Preconditions.checkNotNull(resultSet);
+    return resultSet instanceof StreamingResultSet
+        && ((StreamingResultSet) resultSet).isAwaitingInlinedBeginTransaction();
+  }
 }
