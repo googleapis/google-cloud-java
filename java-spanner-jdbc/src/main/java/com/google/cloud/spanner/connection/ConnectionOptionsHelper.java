@@ -21,11 +21,12 @@ import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.SpannerException;
 import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.connection.StatementExecutor.StatementExecutorType;
+import com.google.common.base.Ascii;
 import io.opentelemetry.api.OpenTelemetry;
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.Comparator;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Properties;
 import java.util.TreeMap;
@@ -36,6 +37,21 @@ public class ConnectionOptionsHelper {
 
   private static final String OPEN_TELEMETRY_PROPERTY_KEY = "openTelemetry";
   private static final String USER_PROPERTY_NAME = "user";
+
+  private static final Comparator<String> ASCII_CASE_INSENSITIVE_ORDER =
+      (left, right) -> {
+        int leftLength = left.length();
+        int rightLength = right.length();
+        int minLength = Math.min(leftLength, rightLength);
+        for (int index = 0; index < minLength; index++) {
+          char leftChar = Ascii.toLowerCase(left.charAt(index));
+          char rightChar = Ascii.toLowerCase(right.charAt(index));
+          if (leftChar != rightChar) {
+            return leftChar - rightChar;
+          }
+        }
+        return leftLength - rightLength;
+      };
 
   @InternalApi
   public static ConnectionOptions.Builder useDirectExecutorIfNotUseVirtualThreads(
@@ -125,12 +141,11 @@ public class ConnectionOptionsHelper {
     for (Map.Entry<String, Object> entry : allProperties.entrySet()) {
       String propertyName = entry.getKey();
       Object rawValue = entry.getValue();
-      if (OPEN_TELEMETRY_PROPERTY_KEY.equalsIgnoreCase(propertyName)) {
+      if (Ascii.equalsIgnoreCase(OPEN_TELEMETRY_PROPERTY_KEY, propertyName)) {
         continue;
       }
       boolean isKnown =
-          ConnectionProperties.CONNECTION_PROPERTIES.containsKey(
-              propertyName.toLowerCase(Locale.ENGLISH));
+          ConnectionProperties.CONNECTION_PROPERTIES.containsKey(Ascii.toLowerCase(propertyName));
       if (!isKnown) {
         // Unknown property:
         // If the value is not a String (e.g. an internal connection pool config object)
@@ -152,11 +167,11 @@ public class ConnectionOptionsHelper {
         continue;
       }
       String propertyName = entry.getKey();
-      if (OPEN_TELEMETRY_PROPERTY_KEY.equalsIgnoreCase(propertyName)) {
+      if (Ascii.equalsIgnoreCase(OPEN_TELEMETRY_PROPERTY_KEY, propertyName)) {
         continue;
       }
       ConnectionProperty<?> property =
-          ConnectionProperties.CONNECTION_PROPERTIES.get(propertyName.toLowerCase(Locale.ENGLISH));
+          ConnectionProperties.CONNECTION_PROPERTIES.get(Ascii.toLowerCase(propertyName));
       if (property != null) {
         applyPropertyIfAbsentInUri(builder, connectionUri, property, entry.getValue());
       }
@@ -169,7 +184,7 @@ public class ConnectionOptionsHelper {
       ConnectionProperty<?> property,
       Object value) {
     String uriValue = parseUriProperty(connectionUri, property.getKey());
-    if (uriValue == null && !property.getKey().equalsIgnoreCase(property.getName())) {
+    if (uriValue == null && !Ascii.equalsIgnoreCase(property.getKey(), property.getName())) {
       uriValue = parseUriProperty(connectionUri, property.getName());
     }
     if (uriValue == null) {
@@ -182,7 +197,7 @@ public class ConnectionOptionsHelper {
     if (info == null || (info.isEmpty() && info.stringPropertyNames().isEmpty())) {
       return Collections.emptyMap();
     }
-    Map<String, Object> allProperties = new TreeMap<>(String.CASE_INSENSITIVE_ORDER);
+    Map<String, Object> allProperties = new TreeMap<>(ASCII_CASE_INSENSITIVE_ORDER);
     for (Map.Entry<Object, Object> entry : info.entrySet()) {
       if (entry.getKey() instanceof String) {
         allProperties.put((String) entry.getKey(), entry.getValue());
@@ -193,8 +208,8 @@ public class ConnectionOptionsHelper {
     normalizeUserProperty(allProperties);
     applyDefaultUserProperty(allProperties, info);
     for (String stringName : info.stringPropertyNames()) {
-      if (!USER_PROPERTY_NAME.equalsIgnoreCase(stringName)
-          && !ConnectionOptions.USERNAME_PROPERTY_NAME.equalsIgnoreCase(stringName)
+      if (!Ascii.equalsIgnoreCase(USER_PROPERTY_NAME, stringName)
+          && !Ascii.equalsIgnoreCase(ConnectionOptions.USERNAME_PROPERTY_NAME, stringName)
           && !allProperties.containsKey(stringName)) {
         allProperties.put(stringName, info.getProperty(stringName));
       }
@@ -227,7 +242,7 @@ public class ConnectionOptionsHelper {
 
   private static @Nullable String findStringKeyIgnoreCase(Properties info, String key) {
     for (String stringName : info.stringPropertyNames()) {
-      if (stringName.equalsIgnoreCase(key)) {
+      if (Ascii.equalsIgnoreCase(stringName, key)) {
         return stringName;
       }
     }
@@ -265,7 +280,7 @@ public class ConnectionOptionsHelper {
     }
     Object value = properties.get(connectionProperty.getKey());
     if (value == null
-        && !connectionProperty.getKey().equalsIgnoreCase(connectionProperty.getName())) {
+        && !Ascii.equalsIgnoreCase(connectionProperty.getKey(), connectionProperty.getName())) {
       value = properties.get(connectionProperty.getName());
     }
     return value == null ? null : String.valueOf(value);
@@ -280,11 +295,12 @@ public class ConnectionOptionsHelper {
     }
     String key = findStringKeyIgnoreCase(info, connectionProperty.getKey());
     if (key == null
-        && !connectionProperty.getKey().equalsIgnoreCase(connectionProperty.getName())) {
+        && !Ascii.equalsIgnoreCase(connectionProperty.getKey(), connectionProperty.getName())) {
       key = findStringKeyIgnoreCase(info, connectionProperty.getName());
     }
     if (key == null
-        && connectionProperty.getKey().equalsIgnoreCase(ConnectionOptions.USERNAME_PROPERTY_NAME)) {
+        && Ascii.equalsIgnoreCase(
+            connectionProperty.getKey(), ConnectionOptions.USERNAME_PROPERTY_NAME)) {
       key = findStringKeyIgnoreCase(info, USER_PROPERTY_NAME);
     }
     return key == null ? null : info.getProperty(key);
@@ -294,7 +310,8 @@ public class ConnectionOptionsHelper {
   @InternalApi
   public static String parseUriProperty(String uri, String property) {
     String value = ConnectionOptions.parseUriProperty(uri, property);
-    if (value == null && ConnectionOptions.USERNAME_PROPERTY_NAME.equalsIgnoreCase(property)) {
+    if (value == null
+        && Ascii.equalsIgnoreCase(ConnectionOptions.USERNAME_PROPERTY_NAME, property)) {
       return ConnectionOptions.parseUriProperty(uri, USER_PROPERTY_NAME);
     }
     return value;
@@ -335,7 +352,7 @@ public class ConnectionOptionsHelper {
   public static @Nullable Object getInitialPropertyValue(
       ConnectionOptions options, String propertyName) {
     ConnectionPropertyValue<?> value =
-        options.getInitialConnectionPropertyValues().get(propertyName.toLowerCase(Locale.ENGLISH));
+        options.getInitialConnectionPropertyValues().get(Ascii.toLowerCase(propertyName));
     return value == null ? null : value.getValue();
   }
 
