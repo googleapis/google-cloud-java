@@ -153,7 +153,6 @@ import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.stream.Collectors;
 import org.junit.Before;
@@ -168,14 +167,7 @@ public class ITPipelineTest extends ITBaseTest {
 
   public CollectionReference testCollectionWithDocs(Map<String, Map<String, Object>> docs)
       throws ExecutionException, InterruptedException, TimeoutException {
-    CollectionReference collection = firestore.collection(LocalFirestoreHelper.autoId());
-    for (Map.Entry<String, Map<String, Object>> doc : docs.entrySet()) {
-      collection
-          .document(doc.getKey())
-          .set(doc.getValue())
-          .get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
-    }
-    return collection;
+    return createCollectionWithDocs(docs);
   }
 
   List<Map<String, Object>> data(List<PipelineResult> results) {
@@ -187,10 +179,6 @@ public class ITPipelineTest extends ITBaseTest {
     assumeFalse(
         "This test suite only runs against the Enterprise edition.",
         !getFirestoreEdition().equals(FirestoreEdition.ENTERPRISE));
-    if (collection != null) {
-      return;
-    }
-
     collection = testCollectionWithDocs(bookDocs);
   }
 

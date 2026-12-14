@@ -29,7 +29,6 @@ import static org.junit.Assert.assertThrows;
 import static org.junit.Assume.assumeFalse;
 
 import com.google.cloud.firestore.CollectionReference;
-import com.google.cloud.firestore.LocalFirestoreHelper;
 import com.google.cloud.firestore.Pipeline;
 import com.google.cloud.firestore.PipelineResult;
 import com.google.cloud.firestore.PipelineSource;
@@ -54,14 +53,7 @@ public class ITPipelineSubqueryTest extends ITBaseTest {
 
   public CollectionReference testCollectionWithDocs(Map<String, Map<String, Object>> docs)
       throws ExecutionException, InterruptedException, TimeoutException {
-    CollectionReference collection = firestore.collection(LocalFirestoreHelper.autoId());
-    for (Map.Entry<String, Map<String, Object>> doc : docs.entrySet()) {
-      collection
-          .document(doc.getKey())
-          .set(doc.getValue())
-          .get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
-    }
-    return collection;
+    return createCollectionWithDocs(docs);
   }
 
   List<Map<String, Object>> data(List<PipelineResult> results) {
@@ -73,10 +65,6 @@ public class ITPipelineSubqueryTest extends ITBaseTest {
     assumeFalse(
         "This test suite only runs against the Enterprise edition.",
         !getFirestoreEdition().equals(FirestoreEdition.ENTERPRISE));
-    if (collection != null) {
-      return;
-    }
-
     collection = testCollectionWithDocs(ITPipelineTest.bookDocs);
   }
 

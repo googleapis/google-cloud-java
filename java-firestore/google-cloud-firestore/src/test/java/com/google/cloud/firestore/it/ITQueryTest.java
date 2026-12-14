@@ -35,7 +35,6 @@ import java.util.Objects;
 import java.util.Set;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
-import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.stream.Collectors;
 import org.junit.Rule;
@@ -65,14 +64,7 @@ public class ITQueryTest extends ITBaseTest {
 
   public CollectionReference testCollectionWithDocs(Map<String, Map<String, Object>> docs)
       throws ExecutionException, InterruptedException, TimeoutException {
-    CollectionReference collection = firestore.collection(LocalFirestoreHelper.autoId());
-    for (Map.Entry<String, Map<String, Object>> doc : docs.entrySet()) {
-      collection
-          .document(doc.getKey())
-          .set(doc.getValue())
-          .get(WRITE_TIMEOUT_SECONDS, TimeUnit.SECONDS);
-    }
-    return collection;
+    return createCollectionWithDocs(docs);
   }
 
   public static void checkResultContainsDocumentsInOrder(Query query, String... docs)
