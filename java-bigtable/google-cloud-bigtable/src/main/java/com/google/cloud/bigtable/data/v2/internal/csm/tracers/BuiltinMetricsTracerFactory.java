@@ -25,6 +25,7 @@ import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 
 /**
  * {@link ApiTracerFactory} that will generate OpenTelemetry metrics by using the {@link ApiTracer}
@@ -41,8 +42,7 @@ public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
   private final ConcurrentHashMap<SpanName, MethodInfo> unaryMethods = new ConcurrentHashMap<>();
   private final ConcurrentHashMap<SpanName, MethodInfo> streamingMethods =
       new ConcurrentHashMap<>();
-  private volatile boolean unaryCacheFull;
-  private volatile boolean streamingCacheFull;
+  private final AtomicInteger methodCacheSize = new AtomicInteger();
 
   public static BuiltinMetricsTracerFactory create(
       PublicRecorderRegistry recorder, ClientInfo clientInfo) {
@@ -68,34 +68,20 @@ public class BuiltinMetricsTracerFactory extends BaseApiTracerFactory {
       return cached;
     }
     MethodInfo built = MethodInfo.of(spanName.toString(), streaming);
-    if (streaming ? streamingCacheFull : unaryCacheFull) {
-      return built;
-    }
-    synchronized (cache) {
-      if (streaming ? streamingCacheFull : unaryCacheFull) {
+    while (true) {
+      int current = methodCacheSize.get();
+      if (current >= MAX_METHOD_INFO_CACHE_ENTRIES) {
         return built;
       }
-      MethodInfo existing = cache.get(spanName);
-      if (existing != null) {
-        return existing;
+      if (methodCacheSize.compareAndSet(current, current + 1)) {
+        break;
       }
-      if (cache.size() >= MAX_METHOD_INFO_CACHE_ENTRIES) {
-        if (streaming) {
-          streamingCacheFull = true;
-        } else {
-          unaryCacheFull = true;
-        }
-        return built;
-      }
-      cache.put(spanName, built);
-      if (cache.size() >= MAX_METHOD_INFO_CACHE_ENTRIES) {
-        if (streaming) {
-          streamingCacheFull = true;
-        } else {
-          unaryCacheFull = true;
-        }
-      }
-      return built;
     }
+    MethodInfo existing = cache.putIfAbsent(spanName, built);
+    if (existing != null) {
+      methodCacheSize.decrementAndGet();
+      return existing;
+    }
+    return built;
   }
 }

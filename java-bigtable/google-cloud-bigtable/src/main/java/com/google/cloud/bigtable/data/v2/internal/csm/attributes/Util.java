@@ -37,6 +37,7 @@ import io.grpc.Status;
 import java.util.Locale;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.atomic.AtomicInteger;
 import javax.annotation.Nullable;
 
 public class Util {
@@ -59,12 +60,11 @@ public class Util {
   static final String TRANSPORT_TYPE_PREFIX = "TRANSPORT_TYPE_";
   private static final int MAX_RESOURCE_NAME_CACHE_ENTRIES = 4096;
 
-  private static final BoundedNameCache TABLE_NAME_CACHE =
-      new BoundedNameCache(MAX_RESOURCE_NAME_CACHE_ENTRIES);
-  private static final BoundedNameCache AUTHORIZED_VIEW_NAME_CACHE =
-      new BoundedNameCache(MAX_RESOURCE_NAME_CACHE_ENTRIES);
-  private static final BoundedNameCache MATERIALIZED_VIEW_NAME_CACHE =
-      new BoundedNameCache(MAX_RESOURCE_NAME_CACHE_ENTRIES);
+  // Table, authorized view, and materialized view resource paths have disjoint formats, so one
+  // shared cache covers all three.
+  private static final ConcurrentHashMap<String, String> RESOURCE_NAME_CACHE =
+      new ConcurrentHashMap<>();
+  private static final AtomicInteger RESOURCE_NAME_CACHE_SIZE = new AtomicInteger();
 
   public static String formatTransportRegion(@Nullable PeerInfo peerInfo) {
     return peerInfo != null ? peerInfo.getApplicationFrontendRegion() : "";
@@ -206,68 +206,47 @@ public class Util {
       tableName = ((ReadChangeStreamRequest) request).getTableName();
     }
     if (tableName != null && !tableName.isEmpty()) {
-      String cached = TABLE_NAME_CACHE.get(tableName);
+      String cached = RESOURCE_NAME_CACHE.get(tableName);
       if (cached != null) {
         return cached;
       }
-      return TABLE_NAME_CACHE.putIfNotFull(tableName, TableName.parse(tableName).getTable());
+      return cacheResourceName(tableName, TableName.parse(tableName).getTable());
     }
     if (authorizedViewName != null && !authorizedViewName.isEmpty()) {
-      String cached = AUTHORIZED_VIEW_NAME_CACHE.get(authorizedViewName);
+      String cached = RESOURCE_NAME_CACHE.get(authorizedViewName);
       if (cached != null) {
         return cached;
       }
-      return AUTHORIZED_VIEW_NAME_CACHE.putIfNotFull(
+      return cacheResourceName(
           authorizedViewName, AuthorizedViewName.parse(authorizedViewName).getTable());
     }
     if (materializedViewName != null && !materializedViewName.isEmpty()) {
-      String cached = MATERIALIZED_VIEW_NAME_CACHE.get(materializedViewName);
+      String cached = RESOURCE_NAME_CACHE.get(materializedViewName);
       if (cached != null) {
         return cached;
       }
-      return MATERIALIZED_VIEW_NAME_CACHE.putIfNotFull(
+      return cacheResourceName(
           materializedViewName,
           MaterializedViewName.parse(materializedViewName).getMaterializedView());
     }
     return "<unspecified>";
   }
 
-  private static final class BoundedNameCache {
-    private final int maxEntries;
-    private final ConcurrentHashMap<String, String> map = new ConcurrentHashMap<>();
-    private volatile boolean full;
-
-    BoundedNameCache(int maxEntries) {
-      this.maxEntries = maxEntries;
-    }
-
-    @Nullable
-    String get(String key) {
-      return map.get(key);
-    }
-
-    String putIfNotFull(String key, String value) {
-      if (full) {
-        return value;
+  private static String cacheResourceName(String raw, String parsed) {
+    while (true) {
+      int current = RESOURCE_NAME_CACHE_SIZE.get();
+      if (current >= MAX_RESOURCE_NAME_CACHE_ENTRIES) {
+        return parsed;
       }
-      synchronized (this) {
-        if (full) {
-          return value;
-        }
-        String existing = map.get(key);
-        if (existing != null) {
-          return existing;
-        }
-        if (map.size() >= maxEntries) {
-          full = true;
-          return value;
-        }
-        map.put(key, value);
-        if (map.size() >= maxEntries) {
-          full = true;
-        }
-        return value;
+      if (RESOURCE_NAME_CACHE_SIZE.compareAndSet(current, current + 1)) {
+        break;
       }
     }
+    String existing = RESOURCE_NAME_CACHE.putIfAbsent(raw, parsed);
+    if (existing != null) {
+      RESOURCE_NAME_CACHE_SIZE.decrementAndGet();
+      return existing;
+    }
+    return parsed;
   }
 }
