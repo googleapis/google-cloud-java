@@ -18,9 +18,14 @@ package com.google.cloud.spanner.jdbc;
 
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotSame;
+import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
+import com.google.cloud.spanner.ErrorCode;
+import com.google.cloud.spanner.SpannerExceptionFactory;
 import com.google.cloud.spanner.connection.AbstractMockServerTest;
 import com.google.cloud.spanner.connection.ConnectionOptions;
 import com.google.cloud.spanner.connection.ConnectionOptionsTest;
@@ -32,7 +37,15 @@ import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.sql.Connection;
 import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.Objects;
+import java.util.Properties;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
@@ -233,5 +246,369 @@ public class JdbcDataSourceTest extends AbstractMockServerTest {
         assertEquals(testKeyPath, reconnectedJdbc.getConnectionOptions().getCredentialsUrl());
       }
     }
+  }
+
+  @Test
+  public void testAllSettersInvalidateCachedConnectionOptions() throws SQLException {
+    String testKeyPath =
+        Objects.requireNonNull(JdbcDriverTest.class.getResource("test-key.json")).getFile();
+    JdbcDataSource dataSource = new JdbcDataSource();
+
+    // Missing URL fails before building options.
+    SQLException initialMissingUrl = assertThrows(SQLException.class, dataSource::getConnection);
+    assertEquals(Code.FAILED_PRECONDITION_VALUE, initialMissingUrl.getErrorCode());
+
+    dataSource.setUrl(getBaseUrl());
+    assertEquals(getBaseUrl(), dataSource.getUrl());
+    ConnectionOptions initialOptions;
+    try (Connection firstConnection = dataSource.getConnection();
+        Connection secondConnection = dataSource.getConnection()) {
+      initialOptions = firstConnection.unwrap(JdbcConnection.class).getConnectionOptions();
+      assertSame(
+          initialOptions, secondConnection.unwrap(JdbcConnection.class).getConnectionOptions());
+      assertTrue(firstConnection.getAutoCommit());
+      assertFalse(firstConnection.isReadOnly());
+      assertTrue(
+          firstConnection.unwrap(CloudSpannerJdbcConnection.class).isRetryAbortsInternally());
+      assertNull(initialOptions.getCredentialsUrl());
+    }
+
+    // Set all optional properties cumulatively so each setter also verifies sibling fields are
+    // preserved.
+    dataSource.setAutocommit(false);
+    assertEquals(Boolean.FALSE, dataSource.getAutocommit());
+    try (Connection connection = dataSource.getConnection()) {
+      assertNotSame(initialOptions, connection.unwrap(JdbcConnection.class).getConnectionOptions());
+      assertFalse(connection.getAutoCommit());
+    }
+
+    dataSource.setReadonly(true);
+    assertEquals(Boolean.TRUE, dataSource.getReadonly());
+    try (Connection connection = dataSource.getConnection()) {
+      assertFalse(connection.getAutoCommit());
+      assertTrue(connection.isReadOnly());
+    }
+
+    dataSource.setRetryAbortsInternally(false);
+    assertEquals(Boolean.FALSE, dataSource.getRetryAbortsInternally());
+    try (Connection connection = dataSource.getConnection()) {
+      assertFalse(connection.getAutoCommit());
+      assertTrue(connection.isReadOnly());
+      assertFalse(connection.unwrap(CloudSpannerJdbcConnection.class).isRetryAbortsInternally());
+    }
+
+    dataSource.setCredentials(testKeyPath);
+    assertEquals(testKeyPath, dataSource.getCredentials());
+    try (Connection connection = dataSource.getConnection()) {
+      assertFalse(connection.getAutoCommit());
+      assertTrue(connection.isReadOnly());
+      assertFalse(connection.unwrap(CloudSpannerJdbcConnection.class).isRetryAbortsInternally());
+      assertEquals(
+          testKeyPath,
+          connection.unwrap(JdbcConnection.class).getConnectionOptions().getCredentialsUrl());
+    }
+
+    String updatedUrl = getBaseUrl() + ";autocommit=true";
+    dataSource.setUrl(updatedUrl);
+    assertEquals(updatedUrl, dataSource.getUrl());
+    try (Connection connection = dataSource.getConnection()) {
+      assertTrue(connection.getAutoCommit());
+      assertTrue(connection.isReadOnly());
+      assertFalse(connection.unwrap(CloudSpannerJdbcConnection.class).isRetryAbortsInternally());
+      assertEquals(
+          testKeyPath,
+          connection.unwrap(JdbcConnection.class).getConnectionOptions().getCredentialsUrl());
+      assertEquals(
+          updatedUrl, connection.unwrap(CloudSpannerJdbcConnection.class).getConnectionUrl());
+    }
+
+    // Resetting optional properties back to null reverts them to defaults.
+    dataSource.setUrl(getBaseUrl());
+    dataSource.setAutocommit(null);
+    dataSource.setReadonly(null);
+    dataSource.setRetryAbortsInternally(null);
+    dataSource.setCredentials(null);
+    assertNull(dataSource.getAutocommit());
+    assertNull(dataSource.getReadonly());
+    assertNull(dataSource.getRetryAbortsInternally());
+    assertNull(dataSource.getCredentials());
+    try (Connection connection = dataSource.getConnection()) {
+      assertTrue(connection.getAutoCommit());
+      assertFalse(connection.isReadOnly());
+      assertTrue(connection.unwrap(CloudSpannerJdbcConnection.class).isRetryAbortsInternally());
+      assertNull(
+          connection.unwrap(JdbcConnection.class).getConnectionOptions().getCredentialsUrl());
+    }
+
+    // Clearing the URL after caching invalidates cachedConnectionOptions.
+    dataSource.setUrl(null);
+    assertNull(dataSource.getUrl());
+    SQLException clearedUrlException = assertThrows(SQLException.class, dataSource::getConnection);
+    assertEquals(Code.FAILED_PRECONDITION_VALUE, clearedUrlException.getErrorCode());
+  }
+
+  @Test
+  public void testLateStaleBuildDoesNotPoisonEmptyCache() throws Exception {
+    CountDownLatch enteredFirstBuildLatch = new CountDownLatch(1);
+    CountDownLatch releaseFirstBuildLatch = new CountDownLatch(1);
+    AtomicBoolean pauseNextBuild = new AtomicBoolean(true);
+
+    JdbcDataSource dataSource =
+        new JdbcDataSource() {
+          @Override
+          ConnectionOptions createConnectionOptions(String connectionUri, Properties properties) {
+            if (pauseNextBuild.compareAndSet(true, false)) {
+              enteredFirstBuildLatch.countDown();
+              try {
+                assertTrue(releaseFirstBuildLatch.await(10, TimeUnit.SECONDS));
+              } catch (InterruptedException interruptedException) {
+                Thread.currentThread().interrupt();
+                throw new AssertionError(interruptedException);
+              }
+            }
+            return super.createConnectionOptions(connectionUri, properties);
+          }
+        };
+    dataSource.setUrl(getBaseUrl());
+    dataSource.setAutocommit(true);
+
+    AtomicReference<Boolean> firstConnectionAutocommit = new AtomicReference<>();
+    AtomicReference<ConnectionOptions> firstConnectionOptions = new AtomicReference<>();
+    AtomicReference<Throwable> firstThreadError = new AtomicReference<>();
+    Thread firstReaderThread =
+        new Thread(
+            () -> {
+              try (Connection connection = dataSource.getConnection()) {
+                firstConnectionAutocommit.set(connection.getAutoCommit());
+                firstConnectionOptions.set(
+                    connection.unwrap(JdbcConnection.class).getConnectionOptions());
+              } catch (Throwable throwable) {
+                firstThreadError.set(throwable);
+              }
+            });
+    firstReaderThread.start();
+    try {
+      assertTrue(enteredFirstBuildLatch.await(10, TimeUnit.SECONDS));
+      // Update the property while the first build is still in flight, then let the stale build
+      // finish BEFORE any getConnection() call runs against the updated configuration.
+      dataSource.setAutocommit(false);
+    } finally {
+      releaseFirstBuildLatch.countDown();
+      firstReaderThread.join(10_000);
+    }
+
+    assertFalse(firstReaderThread.isAlive());
+    assertNull(firstThreadError.get());
+    assertEquals(Boolean.TRUE, firstConnectionAutocommit.get());
+
+    // The first getConnection() after the stale build completed must observe the updated setting
+    // rather than stale options cached by the late-finishing build.
+    try (Connection connection = dataSource.getConnection()) {
+      assertFalse(connection.getAutoCommit());
+      assertNotSame(
+          firstConnectionOptions.get(),
+          connection.unwrap(JdbcConnection.class).getConnectionOptions());
+    }
+  }
+
+  @Test
+  public void testConcurrentSetterDoesNotBlockOrPoisonInFlightBuild() throws Exception {
+    CountDownLatch enteredFirstBuildLatch = new CountDownLatch(1);
+    CountDownLatch releaseFirstBuildLatch = new CountDownLatch(1);
+    AtomicBoolean pauseNextBuild = new AtomicBoolean(true);
+
+    JdbcDataSource dataSource =
+        new JdbcDataSource() {
+          @Override
+          ConnectionOptions createConnectionOptions(String connectionUri, Properties properties) {
+            if (pauseNextBuild.compareAndSet(true, false)) {
+              enteredFirstBuildLatch.countDown();
+              try {
+                assertTrue(releaseFirstBuildLatch.await(10, TimeUnit.SECONDS));
+              } catch (InterruptedException interruptedException) {
+                Thread.currentThread().interrupt();
+                throw new AssertionError(interruptedException);
+              }
+            }
+            return super.createConnectionOptions(connectionUri, properties);
+          }
+        };
+    dataSource.setUrl(getBaseUrl());
+    dataSource.setAutocommit(true);
+
+    AtomicReference<Boolean> firstConnectionAutocommit = new AtomicReference<>();
+    AtomicReference<ConnectionOptions> firstConnectionOptions = new AtomicReference<>();
+    AtomicReference<Throwable> firstThreadError = new AtomicReference<>();
+    Thread firstReaderThread =
+        new Thread(
+            () -> {
+              try (Connection connection = dataSource.getConnection()) {
+                firstConnectionAutocommit.set(connection.getAutoCommit());
+                firstConnectionOptions.set(
+                    connection.unwrap(JdbcConnection.class).getConnectionOptions());
+              } catch (Throwable throwable) {
+                firstThreadError.set(throwable);
+              }
+            });
+    firstReaderThread.start();
+    ConnectionOptions updatedOptions;
+    try {
+      assertTrue(enteredFirstBuildLatch.await(10, TimeUnit.SECONDS));
+
+      // Setters and getters are lock-free and complete immediately even while an older
+      // ConnectionOptions build is still in flight.
+      dataSource.setAutocommit(false);
+      assertEquals(Boolean.FALSE, dataSource.getAutocommit());
+
+      // A getConnection() call against the updated configuration also proceeds immediately
+      // without waiting on the stale in-flight build.
+      try (Connection connection = dataSource.getConnection()) {
+        assertFalse(connection.getAutoCommit());
+        updatedOptions = connection.unwrap(JdbcConnection.class).getConnectionOptions();
+      }
+    } finally {
+      releaseFirstBuildLatch.countDown();
+      firstReaderThread.join(10_000);
+    }
+
+    assertFalse(firstReaderThread.isAlive());
+    assertNull(firstThreadError.get());
+    assertEquals(Boolean.TRUE, firstConnectionAutocommit.get());
+    assertNotSame(updatedOptions, firstConnectionOptions.get());
+
+    // The late-finishing stale build must not overwrite or poison the new configuration's cache.
+    try (Connection connection = dataSource.getConnection()) {
+      assertFalse(connection.getAutoCommit());
+      assertSame(updatedOptions, connection.unwrap(JdbcConnection.class).getConnectionOptions());
+    }
+  }
+
+  @Test
+  public void testConcurrentGetConnectionBuildsOptionsOncePerConfiguration() throws Exception {
+    CountDownLatch enteredBuildLatch = new CountDownLatch(1);
+    CountDownLatch releaseBuildLatch = new CountDownLatch(1);
+    AtomicInteger buildCount = new AtomicInteger();
+
+    JdbcDataSource dataSource =
+        new JdbcDataSource() {
+          @Override
+          ConnectionOptions createConnectionOptions(String connectionUri, Properties properties) {
+            if (buildCount.incrementAndGet() == 1) {
+              enteredBuildLatch.countDown();
+              try {
+                assertTrue(releaseBuildLatch.await(10, TimeUnit.SECONDS));
+              } catch (InterruptedException interruptedException) {
+                Thread.currentThread().interrupt();
+                throw new AssertionError(interruptedException);
+              }
+            }
+            return super.createConnectionOptions(connectionUri, properties);
+          }
+        };
+    dataSource.setUrl(getBaseUrl());
+
+    int followerCount = 3;
+    int totalThreads = 1 + followerCount;
+    CountDownLatch followersStartedLatch = new CountDownLatch(followerCount);
+    List<Thread> threads = new ArrayList<>(totalThreads);
+    List<AtomicReference<ConnectionOptions>> results = new ArrayList<>(totalThreads);
+    List<AtomicReference<Throwable>> errors = new ArrayList<>(totalThreads);
+    for (int index = 0; index < totalThreads; index++) {
+      results.add(new AtomicReference<>());
+      errors.add(new AtomicReference<>());
+    }
+
+    Thread leaderThread =
+        new Thread(
+            () -> {
+              try (Connection connection = dataSource.getConnection()) {
+                results.get(0).set(connection.unwrap(JdbcConnection.class).getConnectionOptions());
+              } catch (Throwable throwable) {
+                errors.get(0).set(throwable);
+              }
+            });
+    threads.add(leaderThread);
+
+    for (int index = 1; index < totalThreads; index++) {
+      final int threadIndex = index;
+      threads.add(
+          new Thread(
+              () -> {
+                followersStartedLatch.countDown();
+                try (Connection connection = dataSource.getConnection()) {
+                  results
+                      .get(threadIndex)
+                      .set(connection.unwrap(JdbcConnection.class).getConnectionOptions());
+                } catch (Throwable throwable) {
+                  errors.get(threadIndex).set(throwable);
+                }
+              }));
+    }
+
+    try {
+      leaderThread.start();
+      assertTrue(enteredBuildLatch.await(10, TimeUnit.SECONDS));
+
+      for (int index = 1; index < totalThreads; index++) {
+        threads.get(index).start();
+      }
+      assertTrue(followersStartedLatch.await(10, TimeUnit.SECONDS));
+
+      // Wait until each follower has progressed past startup into the lock wait (or completed if
+      // locking were broken) before releasing the leader, without asserting a specific
+      // Thread.State.
+      long deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(10);
+      for (int index = 1; index < totalThreads; index++) {
+        Thread followerThread = threads.get(index);
+        while (followerThread.getState() == Thread.State.RUNNABLE
+            && System.nanoTime() < deadlineNanos) {
+          Thread.yield();
+        }
+      }
+      releaseBuildLatch.countDown();
+    } finally {
+      releaseBuildLatch.countDown();
+      for (Thread thread : threads) {
+        thread.join(10_000);
+      }
+    }
+
+    for (int index = 0; index < totalThreads; index++) {
+      assertFalse(threads.get(index).isAlive());
+      assertNull(errors.get(index).get());
+    }
+    ConnectionOptions firstOptions = results.get(0).get();
+    for (int index = 1; index < totalThreads; index++) {
+      assertSame(firstOptions, results.get(index).get());
+    }
+    assertEquals(1, buildCount.get());
+  }
+
+  @Test
+  public void testFailedBuildDoesNotCacheFailure() throws SQLException {
+    AtomicInteger buildCount = new AtomicInteger();
+    JdbcDataSource dataSource =
+        new JdbcDataSource() {
+          @Override
+          ConnectionOptions createConnectionOptions(String connectionUri, Properties properties) {
+            if (buildCount.incrementAndGet() == 1) {
+              throw SpannerExceptionFactory.newSpannerException(
+                  ErrorCode.UNAVAILABLE, "transient failure");
+            }
+            return super.createConnectionOptions(connectionUri, properties);
+          }
+        };
+    dataSource.setUrl(getBaseUrl());
+
+    SQLException failure = assertThrows(SQLException.class, dataSource::getConnection);
+    assertEquals(Code.UNAVAILABLE_VALUE, failure.getErrorCode());
+
+    try (Connection firstSuccess = dataSource.getConnection();
+        Connection secondSuccess = dataSource.getConnection()) {
+      assertSame(
+          firstSuccess.unwrap(JdbcConnection.class).getConnectionOptions(),
+          secondSuccess.unwrap(JdbcConnection.class).getConnectionOptions());
+    }
+    assertEquals(2, buildCount.get());
   }
 }
