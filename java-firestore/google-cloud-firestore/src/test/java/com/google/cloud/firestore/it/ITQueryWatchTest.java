@@ -79,7 +79,6 @@ import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 import javax.annotation.Nullable;
 import org.junit.Before;
-import org.junit.Ignore;
 import org.junit.Rule;
 import org.junit.Test;
 import org.junit.rules.TestName;
@@ -634,9 +633,26 @@ public final class ITQueryWatchTest extends ITBaseTest {
     assertThat(actualDocIds).containsExactlyElementsIn(docIds).inOrder();
   }
 
-  @Ignore("b/580634330")
   @Test
   public void shutdownNowTerminatesActiveListener() throws Exception {
+    Query query = randomColl.whereEqualTo("foo", "bar");
+    QuerySnapshotEventListener listener =
+        QuerySnapshotEventListener.builder().setInitialEventCount(1).setExpectError().build();
+
+    query.addSnapshotListener(listener);
+    listener.eventsCountDownLatch.awaitInitialEvents();
+    listener.assertions().noError().eventCountIsAnyOf(Range.singleton(1));
+
+    firestore.shutdownNow();
+
+    listener.eventsCountDownLatch.awaitError();
+
+    ListenerAssertions listenerAssertions = listener.assertions();
+    listenerAssertions.hasError();
+  }
+
+  @Test
+  public void shutdownNowTerminatesPendingListener() throws Exception {
     Query query = randomColl.whereEqualTo("foo", "bar");
     QuerySnapshotEventListener listener =
         QuerySnapshotEventListener.builder().setExpectError().build();

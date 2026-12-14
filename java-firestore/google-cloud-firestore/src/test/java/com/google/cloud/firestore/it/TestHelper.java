@@ -18,11 +18,13 @@ package com.google.cloud.firestore.it;
 
 import com.google.api.core.ApiFuture;
 import com.google.cloud.firestore.Firestore;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.atomic.AtomicBoolean;
+import com.google.common.util.concurrent.MoreExecutors;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.TimeUnit;
 
 public final class TestHelper {
+  private static final long AWAIT_TIMEOUT_SECONDS = 60;
+
   /** Make constructor private to prevent creating instances. */
   private TestHelper() {}
 
@@ -32,27 +34,18 @@ public final class TestHelper {
   }
 
   /**
-   * Blocks the calling thread until the given future completes. Note that this method does not
-   * check the success or failure of the future; it returns regardless of its success or failure.
+   * Blocks the calling thread until the given future completes (up to 60 seconds). Note that this
+   * method does not check the success or failure of the future; it returns regardless of its
+   * success or failure.
    */
   public static void await(ApiFuture<?> future) throws InterruptedException {
-    AtomicBoolean done = new AtomicBoolean(false);
-    ExecutorService executor = Executors.newSingleThreadExecutor();
-    future.addListener(
-        () -> {
-          synchronized (done) {
-            done.set(true);
-            done.notifyAll();
-          }
-        },
-        executor);
-
-    synchronized (done) {
-      while (!done.get()) {
-        done.wait();
-      }
+    CountDownLatch done = new CountDownLatch(1);
+    future.addListener(done::countDown, MoreExecutors.directExecutor());
+    if (!done.await(AWAIT_TIMEOUT_SECONDS, TimeUnit.SECONDS)) {
+      throw new AssertionError(
+          "Timed out after "
+              + AWAIT_TIMEOUT_SECONDS
+              + " seconds waiting for ApiFuture to complete");
     }
-
-    executor.shutdown();
   }
 }
