@@ -52,7 +52,8 @@ import org.jspecify.annotations.Nullable;
  * Context.current()} when {@link CallOptions} does not carry one (e.g., GAX paged calls).
  *
  * <p>gRPC {@code gcp.storage.client.ttfb} is recorded on the first response message; calls that
- * close with a trailers-only status and no message (such as error responses) record no TTFB sample.
+ * close with a trailers-only status and no message (such as trailers-only server errors, unlike
+ * HTTP {@code 4xx}/{@code 5xx}) record no TTFB sample.
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -143,7 +144,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
       public void sendMessage(ReqT message) {
         // Re-anchor write TTFB once on a response-requesting write message (or halfClose below).
         if (!ttfbRecorded.get()
-            && isWriteFlush(message)
+            && requestsWriteResponse(message)
             && ttfbReanchored.compareAndSet(false, true)) {
           ttfbStartNanos.set(clock.nanoTime());
         }
@@ -179,10 +180,10 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   }
 
   @VisibleForTesting
-  static boolean isWriteFlush(Object message) {
+  static boolean requestsWriteResponse(Object message) {
     if (message instanceof BidiWriteObjectRequest) {
       BidiWriteObjectRequest req = (BidiWriteObjectRequest) message;
-      return req.getFlush() || req.getFinishWrite();
+      return req.getStateLookup() || req.getFinishWrite();
     }
     if (message instanceof WriteObjectRequest) {
       return ((WriteObjectRequest) message).getFinishWrite();

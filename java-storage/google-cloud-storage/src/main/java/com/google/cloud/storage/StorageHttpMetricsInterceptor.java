@@ -168,7 +168,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       metrics.recordTtfb(
           Context.current(),
           "ReadObject",
-          Math.max(0L, endNanos - startNanos) / 1_000_000_000.0,
+          (endNanos - startNanos) / 1_000_000_000.0,
           StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
     }
   }
@@ -184,6 +184,17 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         errorType);
   }
 
+  private static @Nullable String normalizedRawPath(GenericUrl url) {
+    String path = url.getRawPath();
+    if (path == null) {
+      return null;
+    }
+    while (path.startsWith("//")) {
+      path = path.substring(1);
+    }
+    return path;
+  }
+
   @VisibleForTesting
   static boolean isMediaDownloadRequest(HttpRequest request) {
     String method = request.getRequestMethod();
@@ -197,15 +208,15 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       return false;
     }
     GenericUrl url = request.getUrl();
-    String path = url.getRawPath();
+    String path = normalizedRawPath(url);
     return (path != null && path.startsWith("/download/storage/v1/"))
         || "media".equals(url.getFirst("alt"));
   }
 
   @VisibleForTesting
   static String extractUrlTemplate(GenericUrl url) {
-    String path = url.getRawPath();
-    if (path == null || path.isEmpty()) {
+    String rawPath = url.getRawPath();
+    if (rawPath == null || rawPath.isEmpty()) {
       return "/";
     }
     String host = url.getHost();
@@ -213,11 +224,9 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         && host.endsWith(".storage.googleapis.com")
         && !host.equals("storage.googleapis.com")) {
       // Retained for cross-SDK parity with Go's computeURLTemplate.
-      return "/".equals(path) ? "/" : "/{object}";
+      return "/".equals(rawPath) ? "/" : "/{object}";
     }
-    while (path.startsWith("//")) {
-      path = path.substring(1);
-    }
+    String path = requireNonNull(normalizedRawPath(url));
     if (path.length() > 1 && path.endsWith("/")) {
       path = path.substring(0, path.length() - 1);
     }

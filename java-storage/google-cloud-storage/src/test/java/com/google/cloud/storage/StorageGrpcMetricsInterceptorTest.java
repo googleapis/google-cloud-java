@@ -214,29 +214,38 @@ public final class StorageGrpcMetricsInterceptorTest {
   }
 
   @Test
-  public void isWriteFlush_cases() {
+  public void requestsWriteResponse_cases() {
     assertThat(
-            StorageGrpcMetricsInterceptor.isWriteFlush(
+            StorageGrpcMetricsInterceptor.requestsWriteResponse(
                 BidiWriteObjectRequest.newBuilder().setFlush(true).build()))
-        .isTrue();
-    assertThat(
-            StorageGrpcMetricsInterceptor.isWriteFlush(
-                BidiWriteObjectRequest.newBuilder().setStateLookup(true).build()))
         .isFalse();
     assertThat(
-            StorageGrpcMetricsInterceptor.isWriteFlush(
+            StorageGrpcMetricsInterceptor.requestsWriteResponse(
+                BidiWriteObjectRequest.newBuilder().setStateLookup(true).build()))
+        .isTrue();
+    assertThat(
+            StorageGrpcMetricsInterceptor.requestsWriteResponse(
+                BidiWriteObjectRequest.newBuilder().setFlush(true).setStateLookup(true).build()))
+        .isTrue();
+    assertThat(
+            StorageGrpcMetricsInterceptor.requestsWriteResponse(
                 BidiWriteObjectRequest.newBuilder().setFinishWrite(true).build()))
         .isTrue();
     assertThat(
-            StorageGrpcMetricsInterceptor.isWriteFlush(BidiWriteObjectRequest.getDefaultInstance()))
+            StorageGrpcMetricsInterceptor.requestsWriteResponse(
+                BidiWriteObjectRequest.getDefaultInstance()))
         .isFalse();
     assertThat(
-            StorageGrpcMetricsInterceptor.isWriteFlush(
+            StorageGrpcMetricsInterceptor.requestsWriteResponse(
                 WriteObjectRequest.newBuilder().setFinishWrite(true).build()))
         .isTrue();
-    assertThat(StorageGrpcMetricsInterceptor.isWriteFlush(WriteObjectRequest.getDefaultInstance()))
+    assertThat(
+            StorageGrpcMetricsInterceptor.requestsWriteResponse(
+                WriteObjectRequest.getDefaultInstance()))
         .isFalse();
-    assertThat(StorageGrpcMetricsInterceptor.isWriteFlush(ReadObjectRequest.getDefaultInstance()))
+    assertThat(
+            StorageGrpcMetricsInterceptor.requestsWriteResponse(
+                ReadObjectRequest.getDefaultInstance()))
         .isFalse();
   }
 
@@ -361,11 +370,13 @@ public final class StorageGrpcMetricsInterceptorTest {
             StorageGrpc.getBidiWriteObjectMethod(), CallOptions.DEFAULT, writeChannel);
     call.start(new TestListener<>(), new Metadata());
 
-    clock.advance(100_000_000L); // t = 0.10s: first flush re-anchors ttfbStartNanos.
-    call.sendMessage(BidiWriteObjectRequest.newBuilder().setFlush(true).build());
+    clock.advance(100_000_000L); // t = 0.10s: first flush+state_lookup re-anchors ttfbStartNanos.
+    call.sendMessage(
+        BidiWriteObjectRequest.newBuilder().setFlush(true).setStateLookup(true).build());
 
     clock.advance(100_000_000L); // t = 0.20s: second request before ack must not re-anchor.
-    call.sendMessage(BidiWriteObjectRequest.newBuilder().setFlush(true).build());
+    call.sendMessage(
+        BidiWriteObjectRequest.newBuilder().setFlush(true).setStateLookup(true).build());
 
     clock.advance(TestApiClock.addExact(150_000_000L)); // t = 0.35s: first ack -> TTFB = 0.25s.
     writeCall.deliverMessage(BidiWriteObjectResponse.getDefaultInstance());
@@ -390,8 +401,9 @@ public final class StorageGrpcMetricsInterceptorTest {
             StorageGrpc.getBidiWriteObjectMethod(), CallOptions.DEFAULT, writeChannel);
     call.start(new TestListener<>(), new Metadata());
 
-    clock.advance(100_000_000L); // t = 0.10s: flush re-anchors ttfbStartNanos.
-    call.sendMessage(BidiWriteObjectRequest.newBuilder().setFlush(true).build());
+    clock.advance(100_000_000L); // t = 0.10s: flush+state_lookup re-anchors ttfbStartNanos.
+    call.sendMessage(
+        BidiWriteObjectRequest.newBuilder().setFlush(true).setStateLookup(true).build());
 
     clock.advance(100_000_000L); // t = 0.20s: trailing non-flush chunk must not re-anchor.
     call.sendMessage(BidiWriteObjectRequest.getDefaultInstance());
@@ -664,7 +676,30 @@ public final class StorageGrpcMetricsInterceptorTest {
         .when(mockHistogram)
         .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
 
-    StorageClientMetrics mockClientMetrics = metricsWithHistogram(mockHistogram);
+    DoubleHistogramBuilder mockHistBuilder =
+        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(mockHistBuilder.build()).thenReturn(mockHistogram);
+    Mockito.when(mockHistBuilder.ofLongs())
+        .thenReturn(Mockito.mock(LongHistogramBuilder.class, Mockito.RETURNS_DEEP_STUBS));
+
+    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
+    Mockito.when(mockMeter.histogramBuilder(Mockito.anyString())).thenReturn(mockHistBuilder);
+
+    MeterBuilder mockMeterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(mockMeterBuilder.build()).thenReturn(mockMeter);
+
+    MeterProvider mockMeterProvider = Mockito.mock(MeterProvider.class);
+    Mockito.when(mockMeterProvider.meterBuilder(Mockito.anyString())).thenReturn(mockMeterBuilder);
+
+    StorageClientMetrics mockClientMetrics =
+        StorageOptions.grpc()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setEnableGrpcClientMetrics(false)
+            .setEnableOtelMetrics(true)
+            .setMeterProvider(mockMeterProvider)
+            .build()
+            .getStorageClientMetrics();
     StorageGrpcMetricsInterceptor mockInterceptor =
         new StorageGrpcMetricsInterceptor(mockClientMetrics, clock);
 
@@ -1155,28 +1190,6 @@ public final class StorageGrpcMetricsInterceptorTest {
         .filter(m -> m.getName().equals(name))
         .findFirst()
         .orElse(null);
-  }
-
-  private static StorageClientMetrics metricsWithHistogram(DoubleHistogram histogram) {
-    DoubleHistogramBuilder mockHistBuilder =
-        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(mockHistBuilder.build()).thenReturn(histogram);
-    Mockito.when(mockHistBuilder.ofLongs())
-        .thenReturn(Mockito.mock(LongHistogramBuilder.class, Mockito.RETURNS_DEEP_STUBS));
-    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
-    Mockito.when(mockMeter.histogramBuilder(Mockito.anyString())).thenReturn(mockHistBuilder);
-    MeterBuilder mockMeterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(mockMeterBuilder.build()).thenReturn(mockMeter);
-    MeterProvider mockMeterProvider = Mockito.mock(MeterProvider.class);
-    Mockito.when(mockMeterProvider.meterBuilder(Mockito.anyString())).thenReturn(mockMeterBuilder);
-    return StorageOptions.grpc()
-        .setProjectId("test-project")
-        .setCredentials(NoCredentials.getInstance())
-        .setEnableGrpcClientMetrics(false)
-        .setEnableOtelMetrics(true)
-        .setMeterProvider(mockMeterProvider)
-        .build()
-        .getStorageClientMetrics();
   }
 
   private static <ReqT, RespT> ClientCall<ReqT, RespT> passthroughCall(
