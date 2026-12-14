@@ -49,6 +49,7 @@ import com.google.cloud.http.HttpTransportOptions;
 import com.google.common.collect.ImmutableList;
 import com.google.common.io.ByteStreams;
 import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.common.AttributesBuilder;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanContext;
 import io.opentelemetry.api.trace.TraceFlags;
@@ -72,6 +73,7 @@ import java.util.List;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.zip.GZIPInputStream;
 import org.junit.After;
@@ -2051,19 +2053,17 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(points).hasSize(1);
     assertThat(points.get(0).getValue()).isEqualTo(expectedValue);
     assertThat(points.get(0).getAttributes())
-        .isEqualTo(
-            Attributes.builder()
-                .put(
-                    StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
-                    StorageClientMetrics.SERVICE_STORAGE)
-                .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
-                .put(
-                    StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
-                    StorageClientMetrics.ARTIFACT_STORAGE)
-                .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http")
-                .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
-                .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, expectedOperation)
-                .build());
+        .isEqualTo(baseHttpAttributes(expectedOperation).build());
+  }
+
+  private static AttributesBuilder baseHttpAttributes(String operationName) {
+    return Attributes.builder()
+        .put(StorageClientMetrics.KEY_GCP_CLIENT_SERVICE, StorageClientMetrics.SERVICE_STORAGE)
+        .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
+        .put(StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT, StorageClientMetrics.ARTIFACT_STORAGE)
+        .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http")
+        .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
+        .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, operationName);
   }
 
   private void assertInternallyRetriedAttempt(String errorType, long httpStatusCode) {
@@ -2090,13 +2090,7 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   private static Attributes expectedRetryAttributes(String operationName, String errorType) {
-    return Attributes.builder()
-        .put(StorageClientMetrics.KEY_GCP_CLIENT_SERVICE, StorageClientMetrics.SERVICE_STORAGE)
-        .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
-        .put(StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT, StorageClientMetrics.ARTIFACT_STORAGE)
-        .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http")
-        .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
-        .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, operationName)
+    return baseHttpAttributes(operationName)
         .put(StorageClientMetrics.KEY_NETWORK_PATH, StorageClientMetrics.NETWORK_PATH_CLOUDPATH)
         .put(StorageClientMetrics.KEY_ERROR_TYPE, errorType)
         .build();

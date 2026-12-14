@@ -54,6 +54,9 @@ import org.jspecify.annotations.Nullable;
  * <p>gRPC {@code gcp.storage.client.ttfb} is recorded on the first response message; calls that
  * close with a trailers-only status and no message (such as trailers-only server errors, unlike
  * HTTP {@code 4xx}/{@code 5xx}) record no TTFB sample.
+ *
+ * <p>When debug metrics are enabled, {@code gcp.storage.client.request.active} is incremented when
+ * a call starts and decremented once on {@code onClose} (or if {@code start} throws).
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {

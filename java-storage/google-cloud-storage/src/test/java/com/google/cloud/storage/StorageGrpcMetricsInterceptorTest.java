@@ -17,6 +17,7 @@
 package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
+import static org.junit.Assert.assertThrows;
 
 import com.google.api.gax.grpc.GrpcInterceptorProvider;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
@@ -1304,27 +1305,6 @@ public final class StorageGrpcMetricsInterceptorTest {
     return metric.getLongSumData().getPoints().iterator().next();
   }
 
-  private static StorageClientMetrics metricsWithHistogram(DoubleHistogram histogram) {
-    DoubleHistogramBuilder mockHistBuilder =
-        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(mockHistBuilder.build()).thenReturn(histogram);
-    Mockito.when(mockHistBuilder.ofLongs())
-        .thenReturn(Mockito.mock(LongHistogramBuilder.class, Mockito.RETURNS_DEEP_STUBS));
-    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
-    Mockito.when(mockMeter.histogramBuilder(Mockito.anyString())).thenReturn(mockHistBuilder);
-    MeterBuilder mockMeterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(mockMeterBuilder.build()).thenReturn(mockMeter);
-    MeterProvider mockMeterProvider = Mockito.mock(MeterProvider.class);
-    Mockito.when(mockMeterProvider.meterBuilder(Mockito.anyString())).thenReturn(mockMeterBuilder);
-    return StorageOptions.grpc()
-        .setProjectId("test-project")
-        .setCredentials(NoCredentials.getInstance())
-        .setEnableGrpcClientMetrics(false)
-        .setEnableOtelMetrics(true)
-        .setMeterProvider(mockMeterProvider)
-        .build()
-        .getStorageClientMetrics();
-  }
   private static <ReqT, RespT> ClientCall<ReqT, RespT> passthroughCall(
       MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
     return next.newCall(method, callOptions);

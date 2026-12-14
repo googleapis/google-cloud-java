@@ -63,6 +63,10 @@ import org.jspecify.annotations.Nullable;
  * uploads with non-empty bodies (excluding resumable session-open POSTs), TTFB is measured from
  * when writing (and encoding, if present) the request body completes, and is skipped if the body
  * write does not complete.
+ *
+ * <p>When debug metrics are enabled, {@code gcp.storage.client.request.active} tracks HTTP request
+ * execution up to response headers (or {@code IOException}); streaming body transfer is not
+ * counted.
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
