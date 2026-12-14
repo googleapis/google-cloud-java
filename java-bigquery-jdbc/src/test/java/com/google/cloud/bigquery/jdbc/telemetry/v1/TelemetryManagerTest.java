@@ -290,7 +290,50 @@ public class TelemetryManagerTest {
     assertNull(TelemetryManager.getInstance(optOut));
 
     assertFalse(TelemetryManager.isInitialized());
+    assertTrue(TelemetryManager.isGloballyDisabled());
     assertEquals(0, requestCount.get());
     assertNull(TelemetryManager.getInstance());
+  }
+
+  @Test
+  public void testInitializeForConnection_respectsTypedBooleanAndDisableGlobally() {
+    TelemetryManager active = TelemetryManager.initializeForConnection(Boolean.TRUE);
+    assertNotNull(active);
+    assertSame(active, TelemetryManager.initializeForConnection(null));
+    assertFalse(TelemetryManager.isGloballyDisabled());
+
+    assertNull(TelemetryManager.initializeForConnection(Boolean.FALSE));
+    assertFalse(TelemetryManager.isInitialized());
+    assertTrue(TelemetryManager.isGloballyDisabled());
+    assertNull(TelemetryManager.initializeForConnection(Boolean.TRUE));
+  }
+
+  @Test
+  public void testCheckEnabledOrDisable_respectsPrecedenceAndDoesNotInitialize() {
+    String key = "BIGQUERY_JDBC_TELEMETRY_ENABLED";
+    String previous = System.getProperty(key);
+    try {
+      System.clearProperty(key);
+      assertTrue(TelemetryManager.checkEnabledOrDisable(null));
+      assertFalse(TelemetryManager.isInitialized());
+      assertFalse(TelemetryManager.isGloballyDisabled());
+
+      // System property true overrides connection-level false
+      System.setProperty(key, "true");
+      assertTrue(TelemetryManager.checkEnabledOrDisable(Boolean.FALSE));
+      assertFalse(TelemetryManager.isInitialized());
+      assertFalse(TelemetryManager.isGloballyDisabled());
+
+      // System property false disables globally even when connection-level override is true
+      System.setProperty(key, "false");
+      assertFalse(TelemetryManager.checkEnabledOrDisable(Boolean.TRUE));
+      assertTrue(TelemetryManager.isGloballyDisabled());
+    } finally {
+      if (previous == null) {
+        System.clearProperty(key);
+      } else {
+        System.setProperty(key, previous);
+      }
+    }
   }
 }
