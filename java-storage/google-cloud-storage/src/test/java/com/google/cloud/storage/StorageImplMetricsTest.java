@@ -1550,6 +1550,7 @@ public class StorageImplMetricsTest {
       }
       assertGrpcOperationCount("ReadObject", STATUS_OK, 1L);
       assertGrpcAttemptCount("ReadObject", 1L);
+      assertGrpcResponseBodySize(5L, STATUS_OK);
     }
   }
 
@@ -2164,23 +2165,6 @@ public class StorageImplMetricsTest {
               () -> storage.readAllBytes(BlobId.of(GRPC_BUCKET_NAME, "fail")));
 
           assertGrpcResponseBodySize(0L, "PERMISSION_DENIED");
-        });
-  }
-
-  @Test
-  public void grpc_reader_recordsResponseBodySize() throws Exception {
-    byte[] payload = "grpc-reader-payload-bytes".getBytes(StandardCharsets.UTF_8);
-    withFakeGrpcReadStorage(
-        payload,
-        true,
-        storage -> {
-          try (ReadChannel channel = storage.reader(GRPC_BLOB_ID)) {
-            ByteArrayOutputStream actual = new ByteArrayOutputStream();
-            ByteStreams.copy(channel, Channels.newChannel(actual));
-            assertThat(actual.toByteArray()).isEqualTo(payload);
-          }
-
-          assertGrpcResponseBodySize(payload.length, STATUS_OK);
         });
   }
 

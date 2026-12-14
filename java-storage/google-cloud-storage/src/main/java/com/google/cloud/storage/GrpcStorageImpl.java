@@ -1619,9 +1619,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     opts.bidiReadObjectRequest().apply(b);
     BidiReadObjectRequest req = b.build();
 
-    StorageMetricsContext metricsContext =
-        StorageClientMetrics.createMultiStepContext(
-            getOptions().getStorageClientMetrics(), "ReadObject");
+    StorageMetricsContext metricsContext = startMultiStep("ReadObject");
     GrpcCallContext baseContext =
         metricsContext != null
             ? metricsContext.attach(GrpcCallContext.createDefault())
@@ -1632,9 +1630,7 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       return BlobReadSessionAdapter.wrap(
           session, metricsContext, getOptions().getStorageClientMetrics());
     } catch (Throwable t) {
-      if (metricsContext != null) {
-        metricsContext.recordOperation(getOptions().getStorageClientMetrics(), t);
-      }
+      recordOperation(metricsContext, t);
       throw t;
     }
   }
@@ -2081,17 +2077,13 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
       BlobSourceOption... options) {
     StorageMetricsContext multiContext = startMultiStep("ReadObject");
     Throwable error = null;
-    try {
-      UnbufferedReadableByteChannelSession<Object> session =
-          unbufferedReadSession(blob, options, multiContext);
-      long copied;
-      try (UnbufferedReadableByteChannel r = session.open();
-          WritableByteChannel w =
-              recordPartialBytesOnError
-                  ? countBytes(targetSupplier.call(), multiContext)
-                  : targetSupplier.call()) {
-        copied = ByteStreams.copy(r, w);
-      }
+    try (UnbufferedReadableByteChannel r =
+            unbufferedReadSession(blob, options, multiContext).open();
+        WritableByteChannel w =
+            recordPartialBytesOnError
+                ? countBytes(targetSupplier.call(), multiContext)
+                : targetSupplier.call()) {
+      long copied = ByteStreams.copy(r, w);
       if (!recordPartialBytesOnError && multiContext != null) {
         multiContext.setResponseBytes(copied);
       }
