@@ -42,6 +42,7 @@ import com.google.cloud.bigtable.data.v2.internal.csm.MetricRegistry.BuiltinReco
 import com.google.cloud.bigtable.data.v2.internal.csm.MetricsImpl;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.ClientInfo;
 import com.google.cloud.bigtable.data.v2.internal.csm.attributes.MethodInfo;
+import com.google.cloud.bigtable.data.v2.internal.csm.metrics.MetricAttributes;
 import com.google.cloud.bigtable.data.v2.internal.middleware.RetryingVRpc;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc;
 import com.google.cloud.bigtable.data.v2.internal.session.BigtableTimer;
@@ -107,6 +108,7 @@ public class VRpcTracerTest {
 
   private MetricRegistry metricRegistry;
   private BuiltinRecorderRegistry recorderRegistry;
+  private MetricAttributes metricAttributes;
   private InMemoryMetricReader metricReader;
   private MetricsImpl metrics;
   private Session session;
@@ -145,6 +147,7 @@ public class VRpcTracerTest {
 
     metricRegistry = new MetricRegistry();
     recorderRegistry = metricRegistry.newBuiltinRecorderRegistry(otel.getMeterProvider());
+    metricAttributes = new MetricAttributes();
 
     metrics =
         new MetricsImpl(
@@ -180,6 +183,19 @@ public class VRpcTracerTest {
     timer.stop();
   }
 
+  private MetricAttributes tableAttrs(MethodInfo methodInfo) {
+    return metricAttributes
+        .with(MetricAttributes.CLIENT, poolInfo.getClientInfo())
+        .with(MetricAttributes.METHOD, methodInfo)
+        .with(MetricAttributes.TABLE, poolInfo.getName());
+  }
+
+  private MetricAttributes transportAttrs(MethodInfo methodInfo) {
+    return metricAttributes
+        .with(MetricAttributes.SESSION_POOL, poolInfo)
+        .with(MetricAttributes.METHOD, methodInfo);
+  }
+
   @Test
   public void operationLatencyTest() throws Exception {
     // Set up a session to return 1 error response with a retry delay and 1 vrpc response.
@@ -210,7 +226,13 @@ public class VRpcTracerTest {
         MethodInfo.builder().setName("Bigtable.ReadRow").setStreaming(false).build();
     VRpcTracer tracer =
         new VRpcTracerImpl(
-            recorderRegistry, poolInfo, methodInfo, Deadline.after(1, TimeUnit.MINUTES)) {
+            recorderRegistry,
+            poolInfo,
+            methodInfo,
+            tableAttrs(methodInfo),
+            transportAttrs(methodInfo),
+            Deadline.after(1, TimeUnit.MINUTES),
+            false) {
           @Override
           public void onOperationFinish(VRpc.VRpcResult result) {
             super.onOperationFinish(result);
@@ -269,7 +291,13 @@ public class VRpcTracerTest {
         MethodInfo.builder().setName("Bigtable.ReadRow").setStreaming(false).build();
     VRpcTracer tracer =
         new VRpcTracerImpl(
-            recorderRegistry, poolInfo, methodInfo, Deadline.after(1, TimeUnit.MINUTES)) {
+            recorderRegistry,
+            poolInfo,
+            methodInfo,
+            tableAttrs(methodInfo),
+            transportAttrs(methodInfo),
+            Deadline.after(1, TimeUnit.MINUTES),
+            false) {
           @Override
           public void onAttemptFinish(VRpc.VRpcResult result) {
             super.onAttemptFinish(result);
@@ -328,7 +356,13 @@ public class VRpcTracerTest {
         MethodInfo.builder().setName("Bigtable.ReadRow").setStreaming(false).build();
     VRpcTracer tracer =
         new VRpcTracerImpl(
-            recorderRegistry, poolInfo, methodInfo, Deadline.after(1, TimeUnit.MINUTES)) {
+            recorderRegistry,
+            poolInfo,
+            methodInfo,
+            tableAttrs(methodInfo),
+            transportAttrs(methodInfo),
+            Deadline.after(1, TimeUnit.MINUTES),
+            false) {
           @Override
           public void onOperationFinish(VRpc.VRpcResult result) {
             super.onOperationFinish(result);
@@ -379,7 +413,13 @@ public class VRpcTracerTest {
         MethodInfo.builder().setName("Bigtable.ReadRow").setStreaming(false).build();
     VRpcTracer tracer =
         new VRpcTracerImpl(
-            recorderRegistry, poolInfo, methodInfo, Deadline.after(1, TimeUnit.MINUTES)) {
+            recorderRegistry,
+            poolInfo,
+            methodInfo,
+            tableAttrs(methodInfo),
+            transportAttrs(methodInfo),
+            Deadline.after(1, TimeUnit.MINUTES),
+            false) {
           @Override
           public void onAttemptFinish(VRpc.VRpcResult result) {
             super.onAttemptFinish(result);

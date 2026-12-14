@@ -66,7 +66,7 @@ public class VRpcTracerImpl implements VRpcTracer {
   private final Stopwatch operationTimer = Stopwatch.createStarted(); // per operation
   private final Stopwatch clientBlockingTimer = Stopwatch.createStarted(); // per attempt
   private final Stopwatch firstResponsePerOpTimer = Stopwatch.createStarted(); // per operation
-  private long applicationBlockingNanos = 0L; // per operation
+  private Duration applicationBlockingLatency = Duration.ZERO; // per operation
   private long remainingDeadline; // per attempt
 
   @Nullable private MetricAttributes lastClusterAttrs;
@@ -75,37 +75,6 @@ public class VRpcTracerImpl implements VRpcTracer {
   private int numAttempts = 0;
 
   private final boolean enableCustomMetric;
-
-  public VRpcTracerImpl(
-      PublicRecorderRegistry metricRegistry,
-      SessionPoolInfo poolInfo,
-      MethodInfo methodInfo,
-      Deadline deadline) {
-    this(metricRegistry, poolInfo, methodInfo, deadline, false);
-  }
-
-  public VRpcTracerImpl(
-      PublicRecorderRegistry metricRegistry,
-      SessionPoolInfo poolInfo,
-      MethodInfo methodInfo,
-      Deadline deadline,
-      boolean enableCustomMetric) {
-    this(
-        metricRegistry,
-        poolInfo,
-        methodInfo,
-        new MetricAttributes()
-            .with(MetricAttributes.CLIENT, poolInfo.getClientInfo())
-            .with(MetricAttributes.METHOD, methodInfo)
-            .with(MetricAttributes.TABLE, poolInfo.getName()),
-        metricRegistry instanceof BuiltinRecorderRegistry
-            ? new MetricAttributes()
-                .with(MetricAttributes.SESSION_POOL, poolInfo)
-                .with(MetricAttributes.METHOD, methodInfo)
-            : null,
-        deadline,
-        enableCustomMetric);
-  }
 
   public VRpcTracerImpl(
       PublicRecorderRegistry metricRegistry,
@@ -160,7 +129,7 @@ public class VRpcTracerImpl implements VRpcTracer {
 
   @Override
   public void recordApplicationBlockingLatencies(Duration elapsed) {
-    applicationBlockingNanos += elapsed.toNanos();
+    applicationBlockingLatency = applicationBlockingLatency.plus(elapsed);
   }
 
   @Override
@@ -229,7 +198,8 @@ public class VRpcTracerImpl implements VRpcTracer {
     metricRegistry.operationLatency.record(
         statusAttrs.with(MetricAttributes.STREAMING, methodInfo.getStreaming()).get(),
         operationTimer.elapsed(TimeUnit.NANOSECONDS));
-    metricRegistry.applicationBlockingLatency.record(clusterAttrs.get(), applicationBlockingNanos);
+    metricRegistry.applicationBlockingLatency.record(
+        clusterAttrs.get(), applicationBlockingLatency.toNanos());
     metricRegistry.firstResponseLantency.record(
         statusAttrs.get(), firstResponsePerOpTimer.elapsed(TimeUnit.NANOSECONDS));
     metricRegistry.retryCount.record(statusAttrs.get(), numAttempts - 1);
