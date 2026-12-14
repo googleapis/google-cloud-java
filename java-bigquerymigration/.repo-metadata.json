@@ -12,5 +12,6 @@
   "distribution_name": "com.google.cloud:google-cloud-bigquerymigration",
   "api_id": "bigquerymigration.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/savedsearches/559654",
   "rest_documentation": "https://cloud.google.com/bigquery/docs/reference/rest"
 }

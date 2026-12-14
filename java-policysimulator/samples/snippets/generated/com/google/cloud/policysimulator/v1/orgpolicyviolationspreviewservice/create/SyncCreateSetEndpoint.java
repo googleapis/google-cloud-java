@@ -19,7 +19,6 @@ package com.google.cloud.policysimulator.v1.samples;
 // [START policysimulator_v1_generated_OrgPolicyViolationsPreviewService_Create_SetEndpoint_sync]
 import com.google.cloud.policysimulator.v1.OrgPolicyViolationsPreviewServiceClient;
 import com.google.cloud.policysimulator.v1.OrgPolicyViolationsPreviewServiceSettings;
-import com.google.cloud.policysimulator.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     OrgPolicyViolationsPreviewServiceSettings orgPolicyViolationsPreviewServiceSettings =
         OrgPolicyViolationsPreviewServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     OrgPolicyViolationsPreviewServiceClient orgPolicyViolationsPreviewServiceClient =
         OrgPolicyViolationsPreviewServiceClient.create(orgPolicyViolationsPreviewServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    orgPolicyViolationsPreviewServiceClient.close();
   }
 }
 // [END policysimulator_v1_generated_OrgPolicyViolationsPreviewService_Create_SetEndpoint_sync]

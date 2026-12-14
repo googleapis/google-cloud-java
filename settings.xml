@@ -21,4 +21,42 @@
   <!-- This file contains settings used by .kokoro/build.sh. These are global
    configs used by almost every build script.
   -->
+  <profiles>
+    <profile>
+      <id>google-maven-central</id>
+      <repositories>
+        <!-- Prefer Google's GCS Maven Central mirror to avoid Maven Central HTTP 429
+         rate limits, while keeping `central` enabled as a fallback for newly published
+         artifacts that have not synced to GCS yet.
+        -->
+        <repository>
+          <id>google-maven-central</id>
+          <name>GCS Maven Central mirror</name>
+          <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+        </repository>
+      </repositories>
+      <pluginRepositories>
+        <pluginRepository>
+          <id>google-maven-central</id>
+          <name>GCS Maven Central mirror</name>
+          <url>https://maven-central.storage-download.googleapis.com/maven2/</url>
+          <releases>
+            <enabled>true</enabled>
+          </releases>
+          <snapshots>
+            <enabled>false</enabled>
+          </snapshots>
+        </pluginRepository>
+      </pluginRepositories>
+    </profile>
+  </profiles>
+  <activeProfiles>
+    <activeProfile>google-maven-central</activeProfile>
+  </activeProfiles>
 </settings>

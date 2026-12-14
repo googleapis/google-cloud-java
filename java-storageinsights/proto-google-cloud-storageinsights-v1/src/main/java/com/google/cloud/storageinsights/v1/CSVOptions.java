@@ -24,7 +24,7 @@ package com.google.cloud.storageinsights.v1;
  *
  *
  * <pre>
- * Options to configure CSV formatted reports.
+ * Options to configure inventory reports in CSV format.
  * </pre>
  *
  * Protobuf type {@code google.cloud.storageinsights.v1.CSVOptions}
@@ -80,10 +80,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Record separator characters in CSV.
+   * Optional. Record separator characters in CSV.
    * </pre>
    *
-   * <code>string record_separator = 1;</code>
+   * <code>string record_separator = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The recordSeparator.
    */
@@ -104,10 +104,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Record separator characters in CSV.
+   * Optional. Record separator characters in CSV.
    * </pre>
    *
-   * <code>string record_separator = 1;</code>
+   * <code>string record_separator = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bytes for recordSeparator.
    */
@@ -133,10 +133,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Delimiter characters in CSV.
+   * Optional. Delimiter characters in CSV.
    * </pre>
    *
-   * <code>string delimiter = 2;</code>
+   * <code>string delimiter = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The delimiter.
    */
@@ -157,10 +157,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Delimiter characters in CSV.
+   * Optional. Delimiter characters in CSV.
    * </pre>
    *
-   * <code>string delimiter = 2;</code>
+   * <code>string delimiter = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bytes for delimiter.
    */
@@ -184,10 +184,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * If set, will include a header row in the CSV report.
+   * Optional. If set, includes a header row in the CSV report.
    * </pre>
    *
-   * <code>bool header_required = 3;</code>
+   * <code>bool header_required = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The headerRequired.
    */
@@ -378,7 +378,7 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Options to configure CSV formatted reports.
+   * Options to configure inventory reports in CSV format.
    * </pre>
    *
    * Protobuf type {@code google.cloud.storageinsights.v1.CSVOptions}
@@ -557,10 +557,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Record separator characters in CSV.
+     * Optional. Record separator characters in CSV.
      * </pre>
      *
-     * <code>string record_separator = 1;</code>
+     * <code>string record_separator = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The recordSeparator.
      */
@@ -580,10 +580,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Record separator characters in CSV.
+     * Optional. Record separator characters in CSV.
      * </pre>
      *
-     * <code>string record_separator = 1;</code>
+     * <code>string record_separator = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The bytes for recordSeparator.
      */
@@ -603,10 +603,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Record separator characters in CSV.
+     * Optional. Record separator characters in CSV.
      * </pre>
      *
-     * <code>string record_separator = 1;</code>
+     * <code>string record_separator = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The recordSeparator to set.
      * @return This builder for chaining.
@@ -625,10 +625,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Record separator characters in CSV.
+     * Optional. Record separator characters in CSV.
      * </pre>
      *
-     * <code>string record_separator = 1;</code>
+     * <code>string record_separator = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return This builder for chaining.
      */
@@ -643,10 +643,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Record separator characters in CSV.
+     * Optional. Record separator characters in CSV.
      * </pre>
      *
-     * <code>string record_separator = 1;</code>
+     * <code>string record_separator = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The bytes for recordSeparator to set.
      * @return This builder for chaining.
@@ -668,10 +668,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Delimiter characters in CSV.
+     * Optional. Delimiter characters in CSV.
      * </pre>
      *
-     * <code>string delimiter = 2;</code>
+     * <code>string delimiter = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The delimiter.
      */
@@ -691,10 +691,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Delimiter characters in CSV.
+     * Optional. Delimiter characters in CSV.
      * </pre>
      *
-     * <code>string delimiter = 2;</code>
+     * <code>string delimiter = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The bytes for delimiter.
      */
@@ -714,10 +714,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Delimiter characters in CSV.
+     * Optional. Delimiter characters in CSV.
      * </pre>
      *
-     * <code>string delimiter = 2;</code>
+     * <code>string delimiter = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The delimiter to set.
      * @return This builder for chaining.
@@ -736,10 +736,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Delimiter characters in CSV.
+     * Optional. Delimiter characters in CSV.
      * </pre>
      *
-     * <code>string delimiter = 2;</code>
+     * <code>string delimiter = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return This builder for chaining.
      */
@@ -754,10 +754,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Delimiter characters in CSV.
+     * Optional. Delimiter characters in CSV.
      * </pre>
      *
-     * <code>string delimiter = 2;</code>
+     * <code>string delimiter = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The bytes for delimiter to set.
      * @return This builder for chaining.
@@ -779,10 +779,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * If set, will include a header row in the CSV report.
+     * Optional. If set, includes a header row in the CSV report.
      * </pre>
      *
-     * <code>bool header_required = 3;</code>
+     * <code>bool header_required = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The headerRequired.
      */
@@ -795,10 +795,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * If set, will include a header row in the CSV report.
+     * Optional. If set, includes a header row in the CSV report.
      * </pre>
      *
-     * <code>bool header_required = 3;</code>
+     * <code>bool header_required = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The headerRequired to set.
      * @return This builder for chaining.
@@ -815,10 +815,10 @@ public final class CSVOptions extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * If set, will include a header row in the CSV report.
+     * Optional. If set, includes a header row in the CSV report.
      * </pre>
      *
-     * <code>bool header_required = 3;</code>
+     * <code>bool header_required = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return This builder for chaining.
      */

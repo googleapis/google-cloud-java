@@ -65,7 +65,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
  *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
  *   Instance response = secureSourceManagerClient.getInstance(name);
@@ -130,7 +130,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createInstanceAsync(CreateInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createInstanceAsync(LocationName parent, Instance instance, String instanceId)
  *           <li><p> createInstanceAsync(String parent, Instance instance, String instanceId)
@@ -150,7 +150,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteInstanceAsync(DeleteInstanceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteInstanceAsync(InstanceName name)
  *           <li><p> deleteInstanceAsync(String name)
@@ -211,7 +211,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createRepositoryAsync(CreateRepositoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRepositoryAsync(LocationName parent, Repository repository, String repositoryId)
  *           <li><p> createRepositoryAsync(String parent, Repository repository, String repositoryId)
@@ -231,7 +231,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateRepositoryAsync(UpdateRepositoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRepositoryAsync(Repository repository, FieldMask updateMask)
  *      </ul>
@@ -250,7 +250,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRepositoryAsync(DeleteRepositoryRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRepositoryAsync(RepositoryName name)
  *           <li><p> deleteRepositoryAsync(String name)
@@ -309,7 +309,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createHookAsync(CreateHookRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createHookAsync(RepositoryName parent, Hook hook, String hookId)
  *           <li><p> createHookAsync(String parent, Hook hook, String hookId)
@@ -329,7 +329,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateHookAsync(UpdateHookRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateHookAsync(Hook hook, FieldMask updateMask)
  *      </ul>
@@ -348,7 +348,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteHookAsync(DeleteHookRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteHookAsync(HookName name)
  *           <li><p> deleteHookAsync(String name)
@@ -425,7 +425,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBranchRuleAsync(CreateBranchRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBranchRuleAsync(RepositoryName parent, BranchRule branchRule, String branchRuleId)
  *           <li><p> createBranchRuleAsync(String parent, BranchRule branchRule, String branchRuleId)
@@ -484,7 +484,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBranchRuleAsync(UpdateBranchRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBranchRuleAsync(BranchRule branchRule, FieldMask updateMask)
  *      </ul>
@@ -503,7 +503,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBranchRuleAsync(DeleteBranchRuleRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBranchRuleAsync(BranchRuleName name)
  *           <li><p> deleteBranchRuleAsync(String name)
@@ -523,7 +523,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPullRequestAsync(CreatePullRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPullRequestAsync(RepositoryName parent, PullRequest pullRequest)
  *           <li><p> createPullRequestAsync(String parent, PullRequest pullRequest)
@@ -582,7 +582,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePullRequestAsync(UpdatePullRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePullRequestAsync(PullRequest pullRequest, FieldMask updateMask)
  *      </ul>
@@ -601,7 +601,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> mergePullRequestAsync(MergePullRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> mergePullRequestAsync(PullRequestName name)
  *           <li><p> mergePullRequestAsync(String name)
@@ -621,7 +621,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> openPullRequestAsync(OpenPullRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> openPullRequestAsync(PullRequestName name)
  *           <li><p> openPullRequestAsync(String name)
@@ -641,7 +641,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> closePullRequestAsync(ClosePullRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> closePullRequestAsync(PullRequestName name)
  *           <li><p> closePullRequestAsync(String name)
@@ -725,7 +725,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createIssueAsync(CreateIssueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createIssueAsync(RepositoryName parent, Issue issue)
  *           <li><p> createIssueAsync(String parent, Issue issue)
@@ -784,7 +784,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateIssueAsync(UpdateIssueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateIssueAsync(Issue issue, FieldMask updateMask)
  *      </ul>
@@ -803,7 +803,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteIssueAsync(DeleteIssueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteIssueAsync(IssueName name)
  *           <li><p> deleteIssueAsync(String name)
@@ -823,7 +823,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> openIssueAsync(OpenIssueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> openIssueAsync(IssueName name)
  *           <li><p> openIssueAsync(String name)
@@ -843,7 +843,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> closeIssueAsync(CloseIssueRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> closeIssueAsync(IssueName name)
  *           <li><p> closeIssueAsync(String name)
@@ -902,7 +902,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPullRequestCommentAsync(CreatePullRequestCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPullRequestCommentAsync(PullRequestName parent, PullRequestComment pullRequestComment)
  *           <li><p> createPullRequestCommentAsync(String parent, PullRequestComment pullRequestComment)
@@ -922,7 +922,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updatePullRequestCommentAsync(UpdatePullRequestCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updatePullRequestCommentAsync(PullRequestComment pullRequestComment, FieldMask updateMask)
  *      </ul>
@@ -941,7 +941,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePullRequestCommentAsync(DeletePullRequestCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePullRequestCommentAsync(PullRequestCommentName name)
  *           <li><p> deletePullRequestCommentAsync(String name)
@@ -978,7 +978,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> resolvePullRequestCommentsAsync(ResolvePullRequestCommentsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> resolvePullRequestCommentsAsync(PullRequestName parent, List&lt;String&gt; names)
  *           <li><p> resolvePullRequestCommentsAsync(String parent, List&lt;String&gt; names)
@@ -998,7 +998,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> unresolvePullRequestCommentsAsync(UnresolvePullRequestCommentsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> unresolvePullRequestCommentsAsync(PullRequestName parent, List&lt;String&gt; names)
  *           <li><p> unresolvePullRequestCommentsAsync(String parent, List&lt;String&gt; names)
@@ -1018,7 +1018,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createIssueCommentAsync(CreateIssueCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createIssueCommentAsync(IssueName parent, IssueComment issueComment)
  *           <li><p> createIssueCommentAsync(String parent, IssueComment issueComment)
@@ -1077,7 +1077,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateIssueCommentAsync(UpdateIssueCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateIssueCommentAsync(IssueComment issueComment, FieldMask updateMask)
  *      </ul>
@@ -1096,7 +1096,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteIssueCommentAsync(DeleteIssueCommentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteIssueCommentAsync(IssueCommentName name)
  *           <li><p> deleteIssueCommentAsync(String name)
@@ -1188,8 +1188,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SecureSourceManagerSettings to
  * create(). For example:
@@ -1201,13 +1202,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SecureSourceManagerSettings secureSourceManagerSettings =
  *     SecureSourceManagerSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SecureSourceManagerClient secureSourceManagerClient =
  *     SecureSourceManagerClient.create(secureSourceManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * secureSourceManagerClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1217,11 +1221,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SecureSourceManagerSettings secureSourceManagerSettings =
  *     SecureSourceManagerSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SecureSourceManagerClient secureSourceManagerClient =
  *     SecureSourceManagerClient.create(secureSourceManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * secureSourceManagerClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1232,11 +1239,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * SecureSourceManagerSettings secureSourceManagerSettings =
  *     SecureSourceManagerSettings.newHttpJsonBuilder().build();
  * SecureSourceManagerClient secureSourceManagerClient =
  *     SecureSourceManagerClient.create(secureSourceManagerSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * secureSourceManagerClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1328,7 +1337,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Instance element : secureSourceManagerClient.listInstances(parent).iterateAll()) {
@@ -1359,7 +1368,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Instance element : secureSourceManagerClient.listInstances(parent).iterateAll()) {
@@ -1387,7 +1396,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -1421,7 +1430,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -1456,7 +1465,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListInstancesRequest request =
    *       ListInstancesRequest.newBuilder()
@@ -1497,7 +1506,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   Instance response = secureSourceManagerClient.getInstance(name);
@@ -1524,7 +1533,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   Instance response = secureSourceManagerClient.getInstance(name);
@@ -1550,7 +1559,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetInstanceRequest request =
    *       GetInstanceRequest.newBuilder()
@@ -1578,7 +1587,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetInstanceRequest request =
    *       GetInstanceRequest.newBuilder()
@@ -1606,7 +1615,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Instance instance = Instance.newBuilder().build();
@@ -1643,7 +1652,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Instance instance = Instance.newBuilder().build();
@@ -1680,7 +1689,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateInstanceRequest request =
    *       CreateInstanceRequest.newBuilder()
@@ -1712,7 +1721,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateInstanceRequest request =
    *       CreateInstanceRequest.newBuilder()
@@ -1744,7 +1753,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateInstanceRequest request =
    *       CreateInstanceRequest.newBuilder()
@@ -1775,7 +1784,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   InstanceName name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
    *   secureSourceManagerClient.deleteInstanceAsync(name).get();
@@ -1803,7 +1812,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
    *   secureSourceManagerClient.deleteInstanceAsync(name).get();
@@ -1829,7 +1838,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteInstanceRequest request =
    *       DeleteInstanceRequest.newBuilder()
@@ -1860,7 +1869,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteInstanceRequest request =
    *       DeleteInstanceRequest.newBuilder()
@@ -1891,7 +1900,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteInstanceRequest request =
    *       DeleteInstanceRequest.newBuilder()
@@ -1924,7 +1933,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Repository element : secureSourceManagerClient.listRepositories(parent).iterateAll()) {
@@ -1958,7 +1967,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Repository element : secureSourceManagerClient.listRepositories(parent).iterateAll()) {
@@ -1990,7 +1999,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListRepositoriesRequest request =
    *       ListRepositoriesRequest.newBuilder()
@@ -2027,7 +2036,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListRepositoriesRequest request =
    *       ListRepositoriesRequest.newBuilder()
@@ -2065,7 +2074,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListRepositoriesRequest request =
    *       ListRepositoriesRequest.newBuilder()
@@ -2107,7 +2116,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Repository response = secureSourceManagerClient.getRepository(name);
@@ -2135,7 +2144,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   Repository response = secureSourceManagerClient.getRepository(name);
@@ -2162,7 +2171,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetRepositoryRequest request =
    *       GetRepositoryRequest.newBuilder()
@@ -2190,7 +2199,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetRepositoryRequest request =
    *       GetRepositoryRequest.newBuilder()
@@ -2221,7 +2230,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Repository repository = Repository.newBuilder().build();
@@ -2264,7 +2273,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Repository repository = Repository.newBuilder().build();
@@ -2307,7 +2316,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateRepositoryRequest request =
    *       CreateRepositoryRequest.newBuilder()
@@ -2341,7 +2350,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateRepositoryRequest request =
    *       CreateRepositoryRequest.newBuilder()
@@ -2375,7 +2384,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateRepositoryRequest request =
    *       CreateRepositoryRequest.newBuilder()
@@ -2405,7 +2414,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   Repository repository = Repository.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2442,7 +2451,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateRepositoryRequest request =
    *       UpdateRepositoryRequest.newBuilder()
@@ -2473,7 +2482,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateRepositoryRequest request =
    *       UpdateRepositoryRequest.newBuilder()
@@ -2504,7 +2513,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateRepositoryRequest request =
    *       UpdateRepositoryRequest.newBuilder()
@@ -2534,7 +2543,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   secureSourceManagerClient.deleteRepositoryAsync(name).get();
@@ -2563,7 +2572,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   secureSourceManagerClient.deleteRepositoryAsync(name).get();
@@ -2590,7 +2599,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteRepositoryRequest request =
    *       DeleteRepositoryRequest.newBuilder()
@@ -2620,7 +2629,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteRepositoryRequest request =
    *       DeleteRepositoryRequest.newBuilder()
@@ -2650,7 +2659,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteRepositoryRequest request =
    *       DeleteRepositoryRequest.newBuilder()
@@ -2679,7 +2688,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (Hook element : secureSourceManagerClient.listHooks(parent).iterateAll()) {
@@ -2708,7 +2717,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (Hook element : secureSourceManagerClient.listHooks(parent).iterateAll()) {
@@ -2736,7 +2745,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListHooksRequest request =
    *       ListHooksRequest.newBuilder()
@@ -2768,7 +2777,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListHooksRequest request =
    *       ListHooksRequest.newBuilder()
@@ -2800,7 +2809,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListHooksRequest request =
    *       ListHooksRequest.newBuilder()
@@ -2838,7 +2847,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   HookName name = HookName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[HOOK]");
    *   Hook response = secureSourceManagerClient.getHook(name);
@@ -2866,7 +2875,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = HookName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[HOOK]").toString();
    *   Hook response = secureSourceManagerClient.getHook(name);
@@ -2893,7 +2902,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetHookRequest request =
    *       GetHookRequest.newBuilder()
@@ -2921,7 +2930,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetHookRequest request =
    *       GetHookRequest.newBuilder()
@@ -2948,7 +2957,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Hook hook = Hook.newBuilder().build();
@@ -2988,7 +2997,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   Hook hook = Hook.newBuilder().build();
@@ -3024,7 +3033,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateHookRequest request =
    *       CreateHookRequest.newBuilder()
@@ -3054,7 +3063,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateHookRequest request =
    *       CreateHookRequest.newBuilder()
@@ -3085,7 +3094,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateHookRequest request =
    *       CreateHookRequest.newBuilder()
@@ -3115,7 +3124,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   Hook hook = Hook.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3148,7 +3157,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateHookRequest request =
    *       UpdateHookRequest.newBuilder()
@@ -3177,7 +3186,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateHookRequest request =
    *       UpdateHookRequest.newBuilder()
@@ -3207,7 +3216,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateHookRequest request =
    *       UpdateHookRequest.newBuilder()
@@ -3236,7 +3245,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   HookName name = HookName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[HOOK]");
    *   secureSourceManagerClient.deleteHookAsync(name).get();
@@ -3264,7 +3273,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = HookName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[HOOK]").toString();
    *   secureSourceManagerClient.deleteHookAsync(name).get();
@@ -3291,7 +3300,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteHookRequest request =
    *       DeleteHookRequest.newBuilder()
@@ -3320,7 +3329,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteHookRequest request =
    *       DeleteHookRequest.newBuilder()
@@ -3349,7 +3358,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteHookRequest request =
    *       DeleteHookRequest.newBuilder()
@@ -3377,7 +3386,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ResourceName resource = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Policy response = secureSourceManagerClient.getIamPolicyRepo(resource);
@@ -3407,7 +3416,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String resource = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Policy response = secureSourceManagerClient.getIamPolicyRepo(resource);
@@ -3434,7 +3443,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3463,7 +3472,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -3492,7 +3501,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ResourceName resource = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Policy response = secureSourceManagerClient.setIamPolicyRepo(resource);
@@ -3522,7 +3531,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String resource = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Policy response = secureSourceManagerClient.setIamPolicyRepo(resource);
@@ -3549,7 +3558,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3579,7 +3588,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -3609,7 +3618,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ResourceName resource = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   TestIamPermissionsResponse response =
@@ -3640,7 +3649,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String resource = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   TestIamPermissionsResponse response =
@@ -3669,7 +3678,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -3700,7 +3709,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -3730,7 +3739,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   BranchRule branchRule = BranchRule.newBuilder().build();
@@ -3767,7 +3776,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   BranchRule branchRule = BranchRule.newBuilder().build();
@@ -3804,7 +3813,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateBranchRuleRequest request =
    *       CreateBranchRuleRequest.newBuilder()
@@ -3835,7 +3844,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateBranchRuleRequest request =
    *       CreateBranchRuleRequest.newBuilder()
@@ -3866,7 +3875,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateBranchRuleRequest request =
    *       CreateBranchRuleRequest.newBuilder()
@@ -3896,7 +3905,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (BranchRule element : secureSourceManagerClient.listBranchRules(parent).iterateAll()) {
@@ -3927,7 +3936,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (BranchRule element : secureSourceManagerClient.listBranchRules(parent).iterateAll()) {
@@ -3955,7 +3964,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListBranchRulesRequest request =
    *       ListBranchRulesRequest.newBuilder()
@@ -3987,7 +3996,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListBranchRulesRequest request =
    *       ListBranchRulesRequest.newBuilder()
@@ -4020,7 +4029,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListBranchRulesRequest request =
    *       ListBranchRulesRequest.newBuilder()
@@ -4060,7 +4069,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   BranchRuleName name =
    *       BranchRuleName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[BRANCH_RULE]");
@@ -4089,7 +4098,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       BranchRuleName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[BRANCH_RULE]").toString();
@@ -4117,7 +4126,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetBranchRuleRequest request =
    *       GetBranchRuleRequest.newBuilder()
@@ -4147,7 +4156,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetBranchRuleRequest request =
    *       GetBranchRuleRequest.newBuilder()
@@ -4177,7 +4186,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   BranchRule branchRule = BranchRule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4214,7 +4223,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateBranchRuleRequest request =
    *       UpdateBranchRuleRequest.newBuilder()
@@ -4245,7 +4254,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateBranchRuleRequest request =
    *       UpdateBranchRuleRequest.newBuilder()
@@ -4276,7 +4285,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateBranchRuleRequest request =
    *       UpdateBranchRuleRequest.newBuilder()
@@ -4306,7 +4315,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   BranchRuleName name =
    *       BranchRuleName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[BRANCH_RULE]");
@@ -4335,7 +4344,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       BranchRuleName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[BRANCH_RULE]").toString();
@@ -4362,7 +4371,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteBranchRuleRequest request =
    *       DeleteBranchRuleRequest.newBuilder()
@@ -4394,7 +4403,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteBranchRuleRequest request =
    *       DeleteBranchRuleRequest.newBuilder()
@@ -4426,7 +4435,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteBranchRuleRequest request =
    *       DeleteBranchRuleRequest.newBuilder()
@@ -4457,7 +4466,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   PullRequest pullRequest = PullRequest.newBuilder().build();
@@ -4492,7 +4501,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   PullRequest pullRequest = PullRequest.newBuilder().build();
@@ -4524,7 +4533,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreatePullRequestRequest request =
    *       CreatePullRequestRequest.newBuilder()
@@ -4554,7 +4563,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreatePullRequestRequest request =
    *       CreatePullRequestRequest.newBuilder()
@@ -4584,7 +4593,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreatePullRequestRequest request =
    *       CreatePullRequestRequest.newBuilder()
@@ -4613,7 +4622,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -4642,7 +4651,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -4671,7 +4680,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetPullRequestRequest request =
    *       GetPullRequestRequest.newBuilder()
@@ -4701,7 +4710,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetPullRequestRequest request =
    *       GetPullRequestRequest.newBuilder()
@@ -4731,7 +4740,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (PullRequest element : secureSourceManagerClient.listPullRequests(parent).iterateAll()) {
@@ -4763,7 +4772,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (PullRequest element : secureSourceManagerClient.listPullRequests(parent).iterateAll()) {
@@ -4793,7 +4802,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestsRequest request =
    *       ListPullRequestsRequest.newBuilder()
@@ -4825,7 +4834,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestsRequest request =
    *       ListPullRequestsRequest.newBuilder()
@@ -4858,7 +4867,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestsRequest request =
    *       ListPullRequestsRequest.newBuilder()
@@ -4898,7 +4907,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequest pullRequest = PullRequest.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4935,7 +4944,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdatePullRequestRequest request =
    *       UpdatePullRequestRequest.newBuilder()
@@ -4965,7 +4974,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdatePullRequestRequest request =
    *       UpdatePullRequestRequest.newBuilder()
@@ -4995,7 +5004,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdatePullRequestRequest request =
    *       UpdatePullRequestRequest.newBuilder()
@@ -5024,7 +5033,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -5054,7 +5063,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -5083,7 +5092,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   MergePullRequestRequest request =
    *       MergePullRequestRequest.newBuilder()
@@ -5114,7 +5123,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   MergePullRequestRequest request =
    *       MergePullRequestRequest.newBuilder()
@@ -5145,7 +5154,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   MergePullRequestRequest request =
    *       MergePullRequestRequest.newBuilder()
@@ -5175,7 +5184,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -5205,7 +5214,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -5234,7 +5243,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   OpenPullRequestRequest request =
    *       OpenPullRequestRequest.newBuilder()
@@ -5265,7 +5274,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   OpenPullRequestRequest request =
    *       OpenPullRequestRequest.newBuilder()
@@ -5296,7 +5305,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   OpenPullRequestRequest request =
    *       OpenPullRequestRequest.newBuilder()
@@ -5326,7 +5335,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -5356,7 +5365,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -5385,7 +5394,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ClosePullRequestRequest request =
    *       ClosePullRequestRequest.newBuilder()
@@ -5416,7 +5425,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ClosePullRequestRequest request =
    *       ClosePullRequestRequest.newBuilder()
@@ -5447,7 +5456,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ClosePullRequestRequest request =
    *       ClosePullRequestRequest.newBuilder()
@@ -5477,7 +5486,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -5512,7 +5521,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -5545,7 +5554,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestFileDiffsRequest request =
    *       ListPullRequestFileDiffsRequest.newBuilder()
@@ -5581,7 +5590,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestFileDiffsRequest request =
    *       ListPullRequestFileDiffsRequest.newBuilder()
@@ -5616,7 +5625,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestFileDiffsRequest request =
    *       ListPullRequestFileDiffsRequest.newBuilder()
@@ -5658,7 +5667,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchTreeRequest request =
    *       FetchTreeRequest.newBuilder()
@@ -5693,7 +5702,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchTreeRequest request =
    *       FetchTreeRequest.newBuilder()
@@ -5728,7 +5737,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchTreeRequest request =
    *       FetchTreeRequest.newBuilder()
@@ -5769,7 +5778,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchBlobRequest request =
    *       FetchBlobRequest.newBuilder()
@@ -5799,7 +5808,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchBlobRequest request =
    *       FetchBlobRequest.newBuilder()
@@ -5829,7 +5838,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchRefsRequest request =
    *       FetchRefsRequest.newBuilder()
@@ -5862,7 +5871,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchRefsRequest request =
    *       FetchRefsRequest.newBuilder()
@@ -5895,7 +5904,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   FetchRefsRequest request =
    *       FetchRefsRequest.newBuilder()
@@ -5934,7 +5943,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   Issue issue = Issue.newBuilder().build();
@@ -5968,7 +5977,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   Issue issue = Issue.newBuilder().build();
@@ -5999,7 +6008,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateIssueRequest request =
    *       CreateIssueRequest.newBuilder()
@@ -6029,7 +6038,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateIssueRequest request =
    *       CreateIssueRequest.newBuilder()
@@ -6059,7 +6068,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateIssueRequest request =
    *       CreateIssueRequest.newBuilder()
@@ -6088,7 +6097,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueName name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]");
    *   Issue response = secureSourceManagerClient.getIssue(name);
@@ -6116,7 +6125,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]").toString();
    *   Issue response = secureSourceManagerClient.getIssue(name);
@@ -6143,7 +6152,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIssueRequest request =
    *       GetIssueRequest.newBuilder()
@@ -6172,7 +6181,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIssueRequest request =
    *       GetIssueRequest.newBuilder()
@@ -6200,7 +6209,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   RepositoryName parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]");
    *   for (Issue element : secureSourceManagerClient.listIssues(parent).iterateAll()) {
@@ -6230,7 +6239,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = RepositoryName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]").toString();
    *   for (Issue element : secureSourceManagerClient.listIssues(parent).iterateAll()) {
@@ -6259,7 +6268,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListIssuesRequest request =
    *       ListIssuesRequest.newBuilder()
@@ -6292,7 +6301,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListIssuesRequest request =
    *       ListIssuesRequest.newBuilder()
@@ -6325,7 +6334,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListIssuesRequest request =
    *       ListIssuesRequest.newBuilder()
@@ -6364,7 +6373,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   Issue issue = Issue.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6397,7 +6406,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateIssueRequest request =
    *       UpdateIssueRequest.newBuilder()
@@ -6427,7 +6436,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateIssueRequest request =
    *       UpdateIssueRequest.newBuilder()
@@ -6457,7 +6466,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateIssueRequest request =
    *       UpdateIssueRequest.newBuilder()
@@ -6486,7 +6495,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueName name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]");
    *   secureSourceManagerClient.deleteIssueAsync(name).get();
@@ -6515,7 +6524,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]").toString();
    *   secureSourceManagerClient.deleteIssueAsync(name).get();
@@ -6542,7 +6551,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteIssueRequest request =
    *       DeleteIssueRequest.newBuilder()
@@ -6573,7 +6582,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteIssueRequest request =
    *       DeleteIssueRequest.newBuilder()
@@ -6604,7 +6613,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteIssueRequest request =
    *       DeleteIssueRequest.newBuilder()
@@ -6634,7 +6643,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueName name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]");
    *   Issue response = secureSourceManagerClient.openIssueAsync(name).get();
@@ -6662,7 +6671,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]").toString();
    *   Issue response = secureSourceManagerClient.openIssueAsync(name).get();
@@ -6689,7 +6698,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   OpenIssueRequest request =
    *       OpenIssueRequest.newBuilder()
@@ -6719,7 +6728,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   OpenIssueRequest request =
    *       OpenIssueRequest.newBuilder()
@@ -6750,7 +6759,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   OpenIssueRequest request =
    *       OpenIssueRequest.newBuilder()
@@ -6780,7 +6789,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueName name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]");
    *   Issue response = secureSourceManagerClient.closeIssueAsync(name).get();
@@ -6808,7 +6817,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]").toString();
    *   Issue response = secureSourceManagerClient.closeIssueAsync(name).get();
@@ -6835,7 +6844,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CloseIssueRequest request =
    *       CloseIssueRequest.newBuilder()
@@ -6866,7 +6875,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CloseIssueRequest request =
    *       CloseIssueRequest.newBuilder()
@@ -6897,7 +6906,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CloseIssueRequest request =
    *       CloseIssueRequest.newBuilder()
@@ -6927,7 +6936,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestCommentName name =
    *       PullRequestCommentName.of(
@@ -6959,7 +6968,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestCommentName.of(
@@ -6990,7 +6999,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetPullRequestCommentRequest request =
    *       GetPullRequestCommentRequest.newBuilder()
@@ -7021,7 +7030,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetPullRequestCommentRequest request =
    *       GetPullRequestCommentRequest.newBuilder()
@@ -7053,7 +7062,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -7088,7 +7097,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -7121,7 +7130,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestCommentsRequest request =
    *       ListPullRequestCommentsRequest.newBuilder()
@@ -7157,7 +7166,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestCommentsRequest request =
    *       ListPullRequestCommentsRequest.newBuilder()
@@ -7192,7 +7201,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListPullRequestCommentsRequest request =
    *       ListPullRequestCommentsRequest.newBuilder()
@@ -7237,7 +7246,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -7276,7 +7285,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -7316,7 +7325,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreatePullRequestCommentRequest request =
    *       CreatePullRequestCommentRequest.newBuilder()
@@ -7352,7 +7361,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreatePullRequestCommentRequest request =
    *       CreatePullRequestCommentRequest.newBuilder()
@@ -7388,7 +7397,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreatePullRequestCommentRequest request =
    *       CreatePullRequestCommentRequest.newBuilder()
@@ -7420,7 +7429,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestComment pullRequestComment = PullRequestComment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7457,7 +7466,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdatePullRequestCommentRequest request =
    *       UpdatePullRequestCommentRequest.newBuilder()
@@ -7488,7 +7497,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdatePullRequestCommentRequest request =
    *       UpdatePullRequestCommentRequest.newBuilder()
@@ -7519,7 +7528,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdatePullRequestCommentRequest request =
    *       UpdatePullRequestCommentRequest.newBuilder()
@@ -7549,7 +7558,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestCommentName name =
    *       PullRequestCommentName.of(
@@ -7582,7 +7591,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       PullRequestCommentName.of(
@@ -7614,7 +7623,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeletePullRequestCommentRequest request =
    *       DeletePullRequestCommentRequest.newBuilder()
@@ -7646,7 +7655,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeletePullRequestCommentRequest request =
    *       DeletePullRequestCommentRequest.newBuilder()
@@ -7678,7 +7687,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeletePullRequestCommentRequest request =
    *       DeletePullRequestCommentRequest.newBuilder()
@@ -7713,7 +7722,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -7756,7 +7765,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -7800,7 +7809,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   BatchCreatePullRequestCommentsRequest request =
    *       BatchCreatePullRequestCommentsRequest.newBuilder()
@@ -7836,7 +7845,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   BatchCreatePullRequestCommentsRequest request =
    *       BatchCreatePullRequestCommentsRequest.newBuilder()
@@ -7876,7 +7885,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   BatchCreatePullRequestCommentsRequest request =
    *       BatchCreatePullRequestCommentsRequest.newBuilder()
@@ -7910,7 +7919,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -7950,7 +7959,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -7988,7 +7997,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ResolvePullRequestCommentsRequest request =
    *       ResolvePullRequestCommentsRequest.newBuilder()
@@ -8024,7 +8033,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ResolvePullRequestCommentsRequest request =
    *       ResolvePullRequestCommentsRequest.newBuilder()
@@ -8062,7 +8071,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ResolvePullRequestCommentsRequest request =
    *       ResolvePullRequestCommentsRequest.newBuilder()
@@ -8097,7 +8106,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   PullRequestName parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]");
@@ -8137,7 +8146,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent =
    *       PullRequestName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[PULL_REQUEST]")
@@ -8178,7 +8187,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UnresolvePullRequestCommentsRequest request =
    *       UnresolvePullRequestCommentsRequest.newBuilder()
@@ -8214,7 +8223,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UnresolvePullRequestCommentsRequest request =
    *       UnresolvePullRequestCommentsRequest.newBuilder()
@@ -8254,7 +8263,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UnresolvePullRequestCommentsRequest request =
    *       UnresolvePullRequestCommentsRequest.newBuilder()
@@ -8287,7 +8296,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueName parent = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]");
    *   IssueComment issueComment = IssueComment.newBuilder().build();
@@ -8322,7 +8331,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]").toString();
    *   IssueComment issueComment = IssueComment.newBuilder().build();
@@ -8357,7 +8366,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateIssueCommentRequest request =
    *       CreateIssueCommentRequest.newBuilder()
@@ -8388,7 +8397,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateIssueCommentRequest request =
    *       CreateIssueCommentRequest.newBuilder()
@@ -8419,7 +8428,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   CreateIssueCommentRequest request =
    *       CreateIssueCommentRequest.newBuilder()
@@ -8449,7 +8458,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueCommentName name =
    *       IssueCommentName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]", "[COMMENT]");
@@ -8478,7 +8487,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       IssueCommentName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]", "[COMMENT]")
@@ -8507,7 +8516,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIssueCommentRequest request =
    *       GetIssueCommentRequest.newBuilder()
@@ -8538,7 +8547,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIssueCommentRequest request =
    *       GetIssueCommentRequest.newBuilder()
@@ -8569,7 +8578,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueName parent = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]");
    *   for (IssueComment element :
@@ -8602,7 +8611,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String parent = IssueName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]").toString();
    *   for (IssueComment element :
@@ -8633,7 +8642,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListIssueCommentsRequest request =
    *       ListIssueCommentsRequest.newBuilder()
@@ -8667,7 +8676,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListIssueCommentsRequest request =
    *       ListIssueCommentsRequest.newBuilder()
@@ -8701,7 +8710,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListIssueCommentsRequest request =
    *       ListIssueCommentsRequest.newBuilder()
@@ -8742,7 +8751,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueComment issueComment = IssueComment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8779,7 +8788,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateIssueCommentRequest request =
    *       UpdateIssueCommentRequest.newBuilder()
@@ -8809,7 +8818,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateIssueCommentRequest request =
    *       UpdateIssueCommentRequest.newBuilder()
@@ -8839,7 +8848,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   UpdateIssueCommentRequest request =
    *       UpdateIssueCommentRequest.newBuilder()
@@ -8868,7 +8877,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   IssueCommentName name =
    *       IssueCommentName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]", "[COMMENT]");
@@ -8900,7 +8909,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   String name =
    *       IssueCommentName.of("[PROJECT]", "[LOCATION]", "[REPOSITORY]", "[ISSUE]", "[COMMENT]")
@@ -8930,7 +8939,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteIssueCommentRequest request =
    *       DeleteIssueCommentRequest.newBuilder()
@@ -8962,7 +8971,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteIssueCommentRequest request =
    *       DeleteIssueCommentRequest.newBuilder()
@@ -8994,7 +9003,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   DeleteIssueCommentRequest request =
    *       DeleteIssueCommentRequest.newBuilder()
@@ -9037,7 +9046,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -9082,7 +9091,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -9128,7 +9137,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -9168,7 +9177,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = secureSourceManagerClient.getLocation(request);
@@ -9193,7 +9202,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -9220,7 +9229,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -9252,7 +9261,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -9283,7 +9292,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -9313,7 +9322,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -9347,7 +9356,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -9381,7 +9390,7 @@ public class SecureSourceManagerClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SecureSourceManagerClient secureSourceManagerClient = SecureSourceManagerClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

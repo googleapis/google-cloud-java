@@ -19,7 +19,6 @@ package com.google.cloud.vectorsearch.v1beta.samples;
 // [START vectorsearch_v1beta_generated_VectorSearchService_Create_SetEndpoint_sync]
 import com.google.cloud.vectorsearch.v1beta.VectorSearchServiceClient;
 import com.google.cloud.vectorsearch.v1beta.VectorSearchServiceSettings;
-import com.google.cloud.vectorsearch.v1beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     VectorSearchServiceSettings vectorSearchServiceSettings =
         VectorSearchServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     VectorSearchServiceClient vectorSearchServiceClient =
         VectorSearchServiceClient.create(vectorSearchServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    vectorSearchServiceClient.close();
   }
 }
 // [END vectorsearch_v1beta_generated_VectorSearchService_Create_SetEndpoint_sync]

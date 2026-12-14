@@ -75,7 +75,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
  *     DataprocMetastoreFederationClient.create()) {
  *   FederationName name = FederationName.of("[PROJECT]", "[LOCATION]", "[FEDERATION]");
@@ -141,7 +141,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createFederationAsync(CreateFederationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createFederationAsync(LocationName parent, Federation federation, String federationId)
  *           <li><p> createFederationAsync(String parent, Federation federation, String federationId)
@@ -161,7 +161,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateFederationAsync(UpdateFederationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateFederationAsync(Federation federation, FieldMask updateMask)
  *      </ul>
@@ -180,7 +180,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteFederationAsync(DeleteFederationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFederationAsync(FederationName name)
  *           <li><p> deleteFederationAsync(String name)
@@ -270,8 +270,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * DataprocMetastoreFederationSettings to create(). For example:
@@ -283,13 +284,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataprocMetastoreFederationSettings dataprocMetastoreFederationSettings =
  *     DataprocMetastoreFederationSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
  *     DataprocMetastoreFederationClient.create(dataprocMetastoreFederationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataprocMetastoreFederationClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -299,11 +303,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataprocMetastoreFederationSettings dataprocMetastoreFederationSettings =
  *     DataprocMetastoreFederationSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
  *     DataprocMetastoreFederationClient.create(dataprocMetastoreFederationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataprocMetastoreFederationClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -314,11 +321,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataprocMetastoreFederationSettings dataprocMetastoreFederationSettings =
  *     DataprocMetastoreFederationSettings.newHttpJsonBuilder().build();
  * DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
  *     DataprocMetastoreFederationClient.create(dataprocMetastoreFederationSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataprocMetastoreFederationClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -413,7 +422,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -447,7 +456,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -478,7 +487,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   ListFederationsRequest request =
@@ -514,7 +523,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   ListFederationsRequest request =
@@ -550,7 +559,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   ListFederationsRequest request =
@@ -593,7 +602,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   FederationName name = FederationName.of("[PROJECT]", "[LOCATION]", "[FEDERATION]");
@@ -623,7 +632,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   String name = FederationName.of("[PROJECT]", "[LOCATION]", "[FEDERATION]").toString();
@@ -652,7 +661,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   GetFederationRequest request =
@@ -681,7 +690,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   GetFederationRequest request =
@@ -710,7 +719,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -757,7 +766,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -804,7 +813,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   CreateFederationRequest request =
@@ -837,7 +846,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   CreateFederationRequest request =
@@ -870,7 +879,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   CreateFederationRequest request =
@@ -902,7 +911,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   Federation federation = Federation.newBuilder().build();
@@ -943,7 +952,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   UpdateFederationRequest request =
@@ -975,7 +984,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   UpdateFederationRequest request =
@@ -1007,7 +1016,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   UpdateFederationRequest request =
@@ -1038,7 +1047,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   FederationName name = FederationName.of("[PROJECT]", "[LOCATION]", "[FEDERATION]");
@@ -1069,7 +1078,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   String name = FederationName.of("[PROJECT]", "[LOCATION]", "[FEDERATION]").toString();
@@ -1098,7 +1107,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   DeleteFederationRequest request =
@@ -1129,7 +1138,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   DeleteFederationRequest request =
@@ -1160,7 +1169,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   DeleteFederationRequest request =
@@ -1190,7 +1199,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   ListLocationsRequest request =
@@ -1225,7 +1234,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   ListLocationsRequest request =
@@ -1260,7 +1269,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   ListLocationsRequest request =
@@ -1301,7 +1310,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1327,7 +1336,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1355,7 +1364,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1389,7 +1398,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1422,7 +1431,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1454,7 +1463,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1490,7 +1499,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1526,7 +1535,7 @@ public class DataprocMetastoreFederationClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataprocMetastoreFederationClient dataprocMetastoreFederationClient =
    *     DataprocMetastoreFederationClient.create()) {
    *   TestIamPermissionsRequest request =

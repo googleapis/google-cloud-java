@@ -32,19 +32,33 @@ import java.util.concurrent.TimeUnit;
  *
  * <p>The Read API can be used to read data from BigQuery.
  *
- * <p>This class provides the ability to make remote calls to the backing service through method
- * calls that map to API methods. Sample code to get started:
+ * <p>Reading a table with the Storage Read API is a two-step workflow: first call {@link
+ * #createReadSession(CreateReadSessionRequest)} to divide the table into one or more read streams,
+ * then iterate through each stream's rows with {@link #readRowsCallable()}. Sample code to get
+ * started:
  *
- * <pre>
- * <code>
- * try (BigQueryReadClient BigQueryReadClient = BigQueryReadClient.create()) {
- *   String parent = "";
- *   ReadSession readSession = ReadSession.newBuilder().build();
- *   int maxStreamCount = 0;
- *   ReadSession response = BigQueryReadClient.createReadSession(parent, readSession, maxStreamCount);
+ * <pre>{@code
+ * try (BigQueryReadClient bigQueryReadClient = BigQueryReadClient.create()) {
+ *   String parent = ProjectName.of("my-project").toString();
+ *   String table = TableName.of("my-project", "my-dataset", "my-table").toString();
+ *   ReadSession readSession =
+ *       ReadSession.newBuilder()
+ *           .setTable(table)
+ *           .setDataFormat(DataFormat.AVRO)
+ *           .build();
+ *   // maxStreamCount = 0 lets BigQuery choose an appropriate number of parallel streams.
+ *   ReadSession session = bigQueryReadClient.createReadSession(parent, readSession, 0);
+ *   if (session.getStreamsCount() > 0) {
+ *     ReadRowsRequest readRequest =
+ *         ReadRowsRequest.newBuilder()
+ *             .setReadStream(session.getStreams(0).getName())
+ *             .build();
+ *     for (ReadRowsResponse response : bigQueryReadClient.readRowsCallable().call(readRequest)) {
+ *       // Deserialize response.getAvroRows() using session.getAvroSchema().
+ *     }
+ *   }
  * }
- * </code>
- * </pre>
+ * }</pre>
  *
  * <p>Note: close() needs to be called on the BigQueryReadClient object to clean up resources such
  * as threads. In the example above, try-with-resources is used, which automatically calls close().
@@ -65,36 +79,34 @@ import java.util.concurrent.TimeUnit;
  *
  * <p>See the individual methods for example code.
  *
- * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * <p>Many parameters require resource names to be formatted in a particular way. Use the generated
+ * resource-name helper classes (such as {@link ProjectName}, {@link TableName}, and {@link
+ * ReadStreamName}) to format and parse resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BigQueryReadSettings to
  * create(). For example:
  *
  * <p>To customize credentials:
  *
- * <pre>
- * <code>
- * BigQueryReadSettings BigQueryReadSettings =
+ * <pre>{@code
+ * BigQueryReadSettings bigQueryReadSettings =
  *     BigQueryReadSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
- * BigQueryReadClient BigQueryReadClient =
- *     BigQueryReadClient.create(BigQueryReadSettings);
- * </code>
- * </pre>
+ * try (BigQueryReadClient bigQueryReadClient = BigQueryReadClient.create(bigQueryReadSettings)) {
+ *   // Use bigQueryReadClient.
+ * }
+ * }</pre>
  *
- * To customize the endpoint:
+ * <p>To customize the endpoint:
  *
- * <pre>
- * <code>
- * BigQueryReadSettings BigQueryReadSettings =
+ * <pre>{@code
+ * BigQueryReadSettings bigQueryReadSettings =
  *     BigQueryReadSettings.newBuilder().setEndpoint(myEndpoint).build();
- * BigQueryReadClient BigQueryReadClient =
- *     BigQueryReadClient.create(BigQueryReadSettings);
- * </code>
- * </pre>
+ * try (BigQueryReadClient bigQueryReadClient = BigQueryReadClient.create(bigQueryReadSettings)) {
+ *   // Use bigQueryReadClient.
+ * }
+ * }</pre>
  */
 @BetaApi
 public class BigQueryReadClient implements BackgroundResource {
@@ -116,7 +128,7 @@ public class BigQueryReadClient implements BackgroundResource {
 
   /**
    * Constructs an instance of BigQueryReadClient, using the given stub for making calls. This is
-   * for advanced usage - prefer to use BigQueryReadSettings}.
+   * for advanced usage. Prefer {@link BigQueryReadSettings} for standard configuration.
    */
   @BetaApi("A restructuring of stub classes is planned, so this may break in the future")
   public static final BigQueryReadClient create(EnhancedBigQueryReadStub stub) {
@@ -164,26 +176,36 @@ public class BigQueryReadClient implements BackgroundResource {
    *
    * <p>Data is assigned to each stream such that roughly the same number of rows can be read from
    * each stream. Because the server-side unit for assigning data is collections of rows, the API
-   * does not guarantee that each stream will return the same number or rows. Additionally, the
+   * does not guarantee that each stream will return the same number of rows. Additionally, the
    * limits are enforced based on the number of pre-filtered rows, so some filters can lead to
    * lopsided assignments.
    *
-   * <p>Read sessions automatically expire 24 hours after they are created and do not require manual
-   * clean-up by the caller.
+   * <p>Read sessions automatically expire 6 hours after they are created and do not require manual
+   * clean-up by the caller. See the <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.BigQueryRead.CreateReadSession">CreateReadSession
+   * RPC reference</a> for the 6-hour session expiration behavior and RPC fields, and <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage#create_a_session">Create a
+   * session</a> for how read sessions and their expiration window are initialized.
    *
    * <p>Sample code:
    *
-   * <pre><code>
-   * try (BigQueryReadClient BigQueryReadClient = BigQueryReadClient.create()) {
-   *   String parent = "";
-   *   ReadSession readSession = ReadSession.newBuilder().build();
+   * <pre>{@code
+   * try (BigQueryReadClient bigQueryReadClient = BigQueryReadClient.create()) {
+   *   String parent = ProjectName.of("my-project").toString();
+   *   String table = TableName.of("my-project", "my-dataset", "my-table").toString();
+   *   ReadSession readSession =
+   *       ReadSession.newBuilder()
+   *           .setTable(table)
+   *           .setDataFormat(DataFormat.AVRO)
+   *           .build();
    *   int maxStreamCount = 0;
-   *   ReadSession response = BigQueryReadClient.createReadSession(parent, readSession, maxStreamCount);
+   *   ReadSession response =
+   *       bigQueryReadClient.createReadSession(parent, readSession, maxStreamCount);
    * }
-   * </code></pre>
+   * }</pre>
    *
-   * @param parent Required. The request project that owns the session, in the form of
-   *     `projects/{project_id}`.
+   * @param parent Required. The request project that owns the session, in the form of {@code
+   *     projects/{project_id}}.
    * @param readSession Required. Session to be created.
    * @param maxStreamCount Max initial number of streams. If unset or zero, the server will provide
    *     a value of streams so as to produce reasonable throughput. Must be non-negative. The number
@@ -216,21 +238,33 @@ public class BigQueryReadClient implements BackgroundResource {
    *
    * <p>Data is assigned to each stream such that roughly the same number of rows can be read from
    * each stream. Because the server-side unit for assigning data is collections of rows, the API
-   * does not guarantee that each stream will return the same number or rows. Additionally, the
+   * does not guarantee that each stream will return the same number of rows. Additionally, the
    * limits are enforced based on the number of pre-filtered rows, so some filters can lead to
    * lopsided assignments.
    *
-   * <p>Read sessions automatically expire 24 hours after they are created and do not require manual
-   * clean-up by the caller.
+   * <p>Read sessions automatically expire 6 hours after they are created and do not require manual
+   * clean-up by the caller. See the <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.BigQueryRead.CreateReadSession">CreateReadSession
+   * RPC reference</a> for the 6-hour session expiration behavior and RPC fields, and <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage#create_a_session">Create a
+   * session</a> for how read sessions and their expiration window are initialized.
    *
    * <p>Sample code:
    *
-   * <pre><code>
-   * try (BigQueryReadClient BigQueryReadClient = BigQueryReadClient.create()) {
-   *   CreateReadSessionRequest request = CreateReadSessionRequest.newBuilder().build();
-   *   ReadSession response = BigQueryReadClient.createReadSession(request);
+   * <pre>{@code
+   * try (BigQueryReadClient bigQueryReadClient = BigQueryReadClient.create()) {
+   *   CreateReadSessionRequest request =
+   *       CreateReadSessionRequest.newBuilder()
+   *           .setParent(ProjectName.of("my-project").toString())
+   *           .setReadSession(
+   *               ReadSession.newBuilder()
+   *                   .setTable(TableName.of("my-project", "my-dataset", "my-table").toString())
+   *                   .setDataFormat(DataFormat.AVRO)
+   *                   .build())
+   *           .build();
+   *   ReadSession response = bigQueryReadClient.createReadSession(request);
    * }
-   * </code></pre>
+   * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
@@ -275,23 +309,36 @@ public class BigQueryReadClient implements BackgroundResource {
    *
    * <p>Data is assigned to each stream such that roughly the same number of rows can be read from
    * each stream. Because the server-side unit for assigning data is collections of rows, the API
-   * does not guarantee that each stream will return the same number or rows. Additionally, the
+   * does not guarantee that each stream will return the same number of rows. Additionally, the
    * limits are enforced based on the number of pre-filtered rows, so some filters can lead to
    * lopsided assignments.
    *
-   * <p>Read sessions automatically expire 24 hours after they are created and do not require manual
-   * clean-up by the caller.
+   * <p>Read sessions automatically expire 6 hours after they are created and do not require manual
+   * clean-up by the caller. See the <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.BigQueryRead.CreateReadSession">CreateReadSession
+   * RPC reference</a> for the 6-hour session expiration behavior and RPC fields, and <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage#create_a_session">Create a
+   * session</a> for how read sessions and their expiration window are initialized.
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryReadClient bigQueryReadClient = BigQueryReadClient.create()) {
-   *   CreateReadSessionRequest request = CreateReadSessionRequest.newBuilder().build();
-   *   ApiFuture&lt;ReadSession&gt; future = BigQueryReadClient.createReadSessionCallable().futureCall(request);
+   *   CreateReadSessionRequest request =
+   *       CreateReadSessionRequest.newBuilder()
+   *           .setParent(ProjectName.of("my-project").toString())
+   *           .setReadSession(
+   *               ReadSession.newBuilder()
+   *                   .setTable(TableName.of("my-project", "my-dataset", "my-table").toString())
+   *                   .setDataFormat(DataFormat.AVRO)
+   *                   .build())
+   *           .build();
+   *   ApiFuture<ReadSession> future =
+   *       bigQueryReadClient.createReadSessionCallable().futureCall(request);
    *   // Do something
    *   ReadSession response = future.get();
    * }
-   * </code></pre>
+   * }</pre>
    */
   public final UnaryCallable<CreateReadSessionRequest, ReadSession> createReadSessionCallable() {
     Span createReadSessionCallable = null;
@@ -314,24 +361,28 @@ public class BigQueryReadClient implements BackgroundResource {
 
   /**
    * Reads rows from the stream in the format prescribed by the ReadSession. Each response contains
-   * one or more table rows, up to a maximum of 100 MiB per response; read requests which attempt to
-   * read individual rows larger than 100 MiB will fail.
+   * one or more table rows, up to a maximum of 128 MB per response; read requests which attempt to
+   * read individual rows larger than 128 MB will fail. See the <a
+   * href="https://docs.cloud.google.com/bigquery/docs/reference/storage/rpc/google.cloud.bigquery.storage.v1#google.cloud.bigquery.storage.v1.BigQueryRead.ReadRows">ReadRows
+   * RPC reference</a> for the 128 MB per-response limit and response fields, and <a
+   * href="https://docs.cloud.google.com/bigquery/quotas#storage-limits">Storage Read API limits</a>
+   * for serialized data size limits and concurrent read connection quotas.
    *
    * <p>Each request also returns a set of stream statistics reflecting the current state of the
    * stream.
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryReadClient bigQueryReadClient = BigQueryReadClient.create()) {
-   *   ReadRowsRequest request = ReadRowsRequest.newBuilder().build();
-   *
-   *   ServerStream&lt;ReadRowsResponse&gt; stream = bigQueryReadClient.readRowsCallable().call(request);
+   *   ReadRowsRequest request =
+   *       ReadRowsRequest.newBuilder().setReadStream(streamName).build();
+   *   ServerStream<ReadRowsResponse> stream = bigQueryReadClient.readRowsCallable().call(request);
    *   for (ReadRowsResponse response : stream) {
-   *     // Do something when receive a response
+   *     // Process each batch of rows in response.
    *   }
    * }
-   * </code></pre>
+   * }</pre>
    */
   public final ServerStreamingCallable<ReadRowsRequest, ReadRowsResponse> readRowsCallable() {
     Span readRowsCallable = null;
@@ -353,25 +404,26 @@ public class BigQueryReadClient implements BackgroundResource {
   }
 
   /**
-   * Splits a given `ReadStream` into two `ReadStream` objects. These `ReadStream` objects are
-   * referred to as the primary and the residual streams of the split. The original `ReadStream` can
-   * still be read from in the same manner as before. Both of the returned `ReadStream` objects can
-   * also be read from, and the rows returned by both child streams will be the same as the rows
-   * read from the original stream.
+   * Splits a given {@code ReadStream} into two {@code ReadStream} objects. These {@code ReadStream}
+   * objects are referred to as the primary and the residual streams of the split. The original
+   * {@code ReadStream} can still be read from in the same manner as before. Both of the returned
+   * {@code ReadStream} objects can also be read from, and the rows returned by both child streams
+   * will be the same as the rows read from the original stream.
    *
-   * <p>Moreover, the two child streams will be allocated back-to-back in the original `ReadStream`.
-   * Concretely, it is guaranteed that for streams original, primary, and residual, that
-   * original[0-j] = primary[0-j] and original[j-n] = residual[0-m] once the streams have been read
-   * to completion.
+   * <p>Additionally, the two child streams will be allocated back-to-back in the original {@code
+   * ReadStream}. Concretely, it is guaranteed that for streams original, primary, and residual,
+   * that original[0-j] = primary[0-j] and original[j-n] = residual[0-m] once the streams have been
+   * read to completion.
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryReadClient bigQueryReadClient = BigQueryReadClient.create()) {
-   *   SplitReadStreamRequest request = SplitReadStreamRequest.newBuilder().build();
+   *   SplitReadStreamRequest request =
+   *       SplitReadStreamRequest.newBuilder().setName(streamName).setFraction(0.5f).build();
    *   SplitReadStreamResponse response = bigQueryReadClient.splitReadStream(request);
    * }
-   * </code></pre>
+   * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
@@ -397,27 +449,29 @@ public class BigQueryReadClient implements BackgroundResource {
   }
 
   /**
-   * Splits a given `ReadStream` into two `ReadStream` objects. These `ReadStream` objects are
-   * referred to as the primary and the residual streams of the split. The original `ReadStream` can
-   * still be read from in the same manner as before. Both of the returned `ReadStream` objects can
-   * also be read from, and the rows returned by both child streams will be the same as the rows
-   * read from the original stream.
+   * Splits a given {@code ReadStream} into two {@code ReadStream} objects. These {@code ReadStream}
+   * objects are referred to as the primary and the residual streams of the split. The original
+   * {@code ReadStream} can still be read from in the same manner as before. Both of the returned
+   * {@code ReadStream} objects can also be read from, and the rows returned by both child streams
+   * will be the same as the rows read from the original stream.
    *
-   * <p>Moreover, the two child streams will be allocated back-to-back in the original `ReadStream`.
-   * Concretely, it is guaranteed that for streams original, primary, and residual, that
-   * original[0-j] = primary[0-j] and original[j-n] = residual[0-m] once the streams have been read
-   * to completion.
+   * <p>Additionally, the two child streams will be allocated back-to-back in the original {@code
+   * ReadStream}. Concretely, it is guaranteed that for streams original, primary, and residual,
+   * that original[0-j] = primary[0-j] and original[j-n] = residual[0-m] once the streams have been
+   * read to completion.
    *
    * <p>Sample code:
    *
-   * <pre><code>
+   * <pre>{@code
    * try (BigQueryReadClient bigQueryReadClient = BigQueryReadClient.create()) {
-   *   SplitReadStreamRequest request = SplitReadStreamRequest.newBuilder().build();
-   *   ApiFuture&lt;SplitReadStreamResponse&gt; future = bigQueryReadClient.splitReadStreamCallable().futureCall(request);
+   *   SplitReadStreamRequest request =
+   *       SplitReadStreamRequest.newBuilder().setName(streamName).setFraction(0.5f).build();
+   *   ApiFuture<SplitReadStreamResponse> future =
+   *       bigQueryReadClient.splitReadStreamCallable().futureCall(request);
    *   // Do something
    *   SplitReadStreamResponse response = future.get();
    * }
-   * </code></pre>
+   * }</pre>
    */
   public final UnaryCallable<SplitReadStreamRequest, SplitReadStreamResponse>
       splitReadStreamCallable() {

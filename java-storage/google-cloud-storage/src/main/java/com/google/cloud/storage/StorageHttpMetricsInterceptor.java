@@ -130,11 +130,6 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     this.clock = StorageClientMetrics.monotonicClock(requireNonNull(clock, "clock cannot be null"));
   }
 
-  @VisibleForTesting
-  ApiClock getClock() {
-    return clock;
-  }
-
   @Override
   public void initialize(HttpRequest request) throws IOException {
     if (delegate != null) {
@@ -172,43 +167,37 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           recorded.set(false);
         });
 
-    if (existingUnsuccessfulHandler != null) {
-      request.setUnsuccessfulResponseHandler(
-          new HttpUnsuccessfulResponseHandler() {
-            private HttpUnsuccessfulResponseHandler delegateHandler = existingUnsuccessfulHandler;
+    request.setUnsuccessfulResponseHandler(
+        new HttpUnsuccessfulResponseHandler() {
+          @Nullable
+          private HttpUnsuccessfulResponseHandler delegateHandler = existingUnsuccessfulHandler;
 
-            @Override
-            public boolean handleResponse(
-                HttpRequest req, HttpResponse response, boolean supportsRetry) throws IOException {
-              long endNanos = clock.nanoTime();
-              boolean handled = false;
-              boolean threw = true;
-              try {
-                handled = delegateHandler.handleResponse(req, response, supportsRetry);
-                threw = false;
-                return handled;
-              } finally {
-                // HttpCredentialsAdapter re-runs initialize(req) after a token refresh, which
-                // replaces this handler; adopt the new delegate and re-install this wrapper.
-                HttpUnsuccessfulResponseHandler current = req.getUnsuccessfulResponseHandler();
-                if (current != this && current != null) {
-                  delegateHandler = current;
-                  req.setUnsuccessfulResponseHandler(this);
-                }
-                if ((handled || threw)
-                    && response.getRequest() == req
-                    && recorded.compareAndSet(false, true)) {
-                  recordResponse(
-                      req,
-                      startTimeNanos.get(),
-                      ttfbStartNanos.get(),
-                      endNanos,
-                      response.getStatusCode());
-                }
+          @Override
+          public boolean handleResponse(
+              HttpRequest req, HttpResponse response, boolean supportsRetry) throws IOException {
+            long endNanos = clock.nanoTime();
+            try {
+              return delegateHandler != null
+                  && delegateHandler.handleResponse(req, response, supportsRetry);
+            } finally {
+              // HttpCredentialsAdapter re-runs initialize(req) after a token refresh, which
+              // replaces this handler; adopt the new delegate and re-install this wrapper.
+              HttpUnsuccessfulResponseHandler current = req.getUnsuccessfulResponseHandler();
+              if (current != this && current != null) {
+                delegateHandler = current;
+                req.setUnsuccessfulResponseHandler(this);
+              }
+              if (response.getRequest() == req && recorded.compareAndSet(false, true)) {
+                recordResponse(
+                    req,
+                    startTimeNanos.get(),
+                    ttfbStartNanos.get(),
+                    endNanos,
+                    response.getStatusCode());
               }
             }
-          });
-    }
+          }
+        });
 
     request.setResponseInterceptor(
         response -> {
@@ -341,13 +330,24 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     }
   }
 
+  private static @Nullable String normalizedRawPath(GenericUrl url) {
+    String path = url.getRawPath();
+    if (path == null) {
+      return null;
+    }
+    while (path.startsWith("//")) {
+      path = path.substring(1);
+    }
+    return path;
+  }
+
   @VisibleForTesting
   static boolean isMediaDownloadRequest(HttpRequest request) {
     if (!"GET".equalsIgnoreCase(effectiveMethod(request))) {
       return false;
     }
     GenericUrl url = request.getUrl();
-    String path = url.getRawPath();
+    String path = normalizedRawPath(url);
     return (path != null && path.startsWith("/download/storage/v1/"))
         || "media".equals(url.getFirst("alt"));
   }
@@ -367,8 +367,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
   @VisibleForTesting
   static String extractUrlTemplate(GenericUrl url) {
-    String path = url.getRawPath();
-    if (path == null || path.isEmpty()) {
+    String rawPath = url.getRawPath();
+    if (rawPath == null || rawPath.isEmpty()) {
       return "/";
     }
     String host = url.getHost();
@@ -376,11 +376,9 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         && host.endsWith(".storage.googleapis.com")
         && !host.equals("storage.googleapis.com")) {
       // Retained for cross-SDK parity with Go's computeURLTemplate.
-      return "/".equals(path) ? "/" : "/{object}";
+      return "/".equals(rawPath) ? "/" : "/{object}";
     }
-    while (path.startsWith("//")) {
-      path = path.substring(1);
-    }
+    String path = requireNonNull(normalizedRawPath(url));
     if (path.length() > 1 && path.endsWith("/")) {
       path = path.substring(0, path.length() - 1);
     }

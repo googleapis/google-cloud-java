@@ -19,21 +19,21 @@
  *
  * <p>The interfaces provided are listed below, along with usage samples.
  *
- * <p>======================= AdBreakServiceClient =======================
+ * <p>======================= AdCategoryServiceClient =======================
  *
- * <p>Service Description: Provides methods for handling `AdBreak` objects.
+ * <p>Service Description: Provides methods for reading `AdCategory` objects.
  *
- * <p>Sample for AdBreakServiceClient:
+ * <p>Sample for AdCategoryServiceClient:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
- * try (AdBreakServiceClient adBreakServiceClient = AdBreakServiceClient.create()) {
- *   AdBreakName name = AdBreakName.of("[NETWORK_CODE]", "[ASSET_KEY]", "[AD_BREAK]");
- *   AdBreak response = adBreakServiceClient.getAdBreak(name);
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (AdCategoryServiceClient adCategoryServiceClient = AdCategoryServiceClient.create()) {
+ *   AdCategoryName name = AdCategoryName.of("[NETWORK_CODE]", "[AD_CATEGORY]");
+ *   AdCategory response = adCategoryServiceClient.getAdCategory(name);
  * }
  * }</pre>
  *
@@ -48,7 +48,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AdReviewCenterAdServiceClient adReviewCenterAdServiceClient =
  *     AdReviewCenterAdServiceClient.create()) {
  *   WebPropertyName parent = WebPropertyName.of("[NETWORK_CODE]", "[WEB_PROPERTY]");
@@ -68,7 +68,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
  *   AdRuleName name = AdRuleName.of("[NETWORK_CODE]", "[AD_RULE]");
  *   AdRule response = adRuleServiceClient.getAdRule(name);
@@ -86,7 +86,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AdSpotServiceClient adSpotServiceClient = AdSpotServiceClient.create()) {
  *   AdSpotName name = AdSpotName.of("[NETWORK_CODE]", "[AD_SPOT]");
  *   AdSpot response = adSpotServiceClient.getAdSpot(name);
@@ -104,7 +104,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AdUnitServiceClient adUnitServiceClient = AdUnitServiceClient.create()) {
  *   AdUnitName name = AdUnitName.of("[NETWORK_CODE]", "[AD_UNIT]");
  *   AdUnit response = adUnitServiceClient.getAdUnit(name);
@@ -122,7 +122,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ApplicationServiceClient applicationServiceClient = ApplicationServiceClient.create()) {
  *   ApplicationName name = ApplicationName.of("[NETWORK_CODE]", "[APPLICATION]");
  *   Application response = applicationServiceClient.getApplication(name);
@@ -140,7 +140,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AudienceSegmentCategoryServiceClient audienceSegmentCategoryServiceClient =
  *     AudienceSegmentCategoryServiceClient.create()) {
  *   AudienceSegmentCategoryName name =
@@ -161,7 +161,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AudienceSegmentServiceClient audienceSegmentServiceClient =
  *     AudienceSegmentServiceClient.create()) {
  *   AudienceSegmentName name = AudienceSegmentName.of("[NETWORK_CODE]", "[AUDIENCE_SEGMENT]");
@@ -180,11 +180,29 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BandwidthGroupServiceClient bandwidthGroupServiceClient =
  *     BandwidthGroupServiceClient.create()) {
  *   BandwidthGroupName name = BandwidthGroupName.of("[NETWORK_CODE]", "[BANDWIDTH_GROUP]");
  *   BandwidthGroup response = bandwidthGroupServiceClient.getBandwidthGroup(name);
+ * }
+ * }</pre>
+ *
+ * <p>======================= BidderServiceClient =======================
+ *
+ * <p>Service Description: Provides methods for handling `Bidder` objects.
+ *
+ * <p>Sample for BidderServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (BidderServiceClient bidderServiceClient = BidderServiceClient.create()) {
+ *   BidderName name = BidderName.of("[NETWORK_CODE]", "[BIDDER]");
+ *   Bidder response = bidderServiceClient.getBidder(name);
  * }
  * }</pre>
  *
@@ -199,7 +217,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BreakTemplateServiceClient breakTemplateServiceClient =
  *     BreakTemplateServiceClient.create()) {
  *   BreakTemplateName name = BreakTemplateName.of("[NETWORK_CODE]", "[BREAK_TEMPLATE]");
@@ -218,7 +236,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BrowserLanguageServiceClient browserLanguageServiceClient =
  *     BrowserLanguageServiceClient.create()) {
  *   BrowserLanguageName name = BrowserLanguageName.of("[NETWORK_CODE]", "[BROWSER_LANGUAGE]");
@@ -237,7 +255,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BrowserServiceClient browserServiceClient = BrowserServiceClient.create()) {
  *   BrowserName name = BrowserName.of("[NETWORK_CODE]", "[BROWSER]");
  *   Browser response = browserServiceClient.getBrowser(name);
@@ -255,7 +273,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CdnConfigServiceClient cdnConfigServiceClient = CdnConfigServiceClient.create()) {
  *   CdnConfigName name = CdnConfigName.of("[NETWORK_CODE]", "[CDN_CONFIG]");
  *   CdnConfig response = cdnConfigServiceClient.getCdnConfig(name);
@@ -273,7 +291,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ChangeEventServiceClient changeEventServiceClient = ChangeEventServiceClient.create()) {
  *   ChangeEventName name = ChangeEventName.of("[NETWORK_CODE]", "[CHANGE_EVENT]");
  *   ChangeEvent response = changeEventServiceClient.getChangeEvent(name);
@@ -292,7 +310,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ChildPublisherServiceClient childPublisherServiceClient =
  *     ChildPublisherServiceClient.create()) {
  *   ChildPublisherName name = ChildPublisherName.of("[NETWORK_CODE]", "[CHILD_PUBLISHER]");
@@ -311,7 +329,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CmsMetadataKeyServiceClient cmsMetadataKeyServiceClient =
  *     CmsMetadataKeyServiceClient.create()) {
  *   CmsMetadataKeyName name = CmsMetadataKeyName.of("[NETWORK_CODE]", "[CMS_METADATA_KEY]");
@@ -330,7 +348,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
  *     CmsMetadataValueServiceClient.create()) {
  *   CmsMetadataValueName name = CmsMetadataValueName.of("[NETWORK_CODE]", "[CMS_METADATA_VALUE]");
@@ -350,7 +368,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CompanyServiceClient companyServiceClient = CompanyServiceClient.create()) {
  *   CompanyName name = CompanyName.of("[NETWORK_CODE]", "[COMPANY]");
  *   Company response = companyServiceClient.getCompany(name);
@@ -368,7 +386,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ContactServiceClient contactServiceClient = ContactServiceClient.create()) {
  *   ContactName name = ContactName.of("[NETWORK_CODE]", "[CONTACT]");
  *   Contact response = contactServiceClient.getContact(name);
@@ -386,7 +404,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ContentBundleServiceClient contentBundleServiceClient =
  *     ContentBundleServiceClient.create()) {
  *   ContentBundleName name = ContentBundleName.of("[NETWORK_CODE]", "[CONTENT_BUNDLE]");
@@ -405,7 +423,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ContentLabelServiceClient contentLabelServiceClient = ContentLabelServiceClient.create()) {
  *   ContentLabelName name = ContentLabelName.of("[NETWORK_CODE]", "[CONTENT_LABEL]");
  *   ContentLabel response = contentLabelServiceClient.getContentLabel(name);
@@ -423,7 +441,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ContentServiceClient contentServiceClient = ContentServiceClient.create()) {
  *   ContentName name = ContentName.of("[NETWORK_CODE]", "[CONTENT]");
  *   Content response = contentServiceClient.getContent(name);
@@ -441,7 +459,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CreativeServiceClient creativeServiceClient = CreativeServiceClient.create()) {
  *   CreativeName name = CreativeName.of("[NETWORK_CODE]", "[CREATIVE]");
  *   Creative response = creativeServiceClient.getCreative(name);
@@ -459,7 +477,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
  *   CreativeSetName name = CreativeSetName.of("[NETWORK_CODE]", "[CREATIVE_SET]");
  *   CreativeSet response = creativeSetServiceClient.getCreativeSet(name);
@@ -477,7 +495,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CreativeTemplateServiceClient creativeTemplateServiceClient =
  *     CreativeTemplateServiceClient.create()) {
  *   CreativeTemplateName name = CreativeTemplateName.of("[NETWORK_CODE]", "[CREATIVE_TEMPLATE]");
@@ -496,7 +514,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
  *     CreativeWrapperServiceClient.create()) {
  *   CreativeWrapperName name = CreativeWrapperName.of("[NETWORK_CODE]", "[CREATIVE_WRAPPER]");
@@ -515,7 +533,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CustomFieldServiceClient customFieldServiceClient = CustomFieldServiceClient.create()) {
  *   CustomFieldName name = CustomFieldName.of("[NETWORK_CODE]", "[CUSTOM_FIELD]");
  *   CustomField response = customFieldServiceClient.getCustomField(name);
@@ -533,7 +551,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CustomTargetingKeyServiceClient customTargetingKeyServiceClient =
  *     CustomTargetingKeyServiceClient.create()) {
  *   CustomTargetingKeyName name =
@@ -553,7 +571,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CustomTargetingValueServiceClient customTargetingValueServiceClient =
  *     CustomTargetingValueServiceClient.create()) {
  *   CustomTargetingValueName name =
@@ -574,7 +592,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
  *     DaiAuthenticationKeyServiceClient.create()) {
  *   DaiAuthenticationKeyName name =
@@ -595,7 +613,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
  *     DaiEncodingProfileServiceClient.create()) {
  *   DaiEncodingProfileName name =
@@ -615,7 +633,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DaiSessionServiceClient daiSessionServiceClient = DaiSessionServiceClient.create()) {
  *   DaiSessionName name = DaiSessionName.of("[NETWORK_CODE]", "[DAI_SESSION]");
  *   DaiSession response = daiSessionServiceClient.getDaiSession(name);
@@ -633,7 +651,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeviceCapabilityServiceClient deviceCapabilityServiceClient =
  *     DeviceCapabilityServiceClient.create()) {
  *   DeviceCapabilityName name = DeviceCapabilityName.of("[NETWORK_CODE]", "[DEVICE_CAPABILITY]");
@@ -652,7 +670,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeviceCategoryServiceClient deviceCategoryServiceClient =
  *     DeviceCategoryServiceClient.create()) {
  *   DeviceCategoryName name = DeviceCategoryName.of("[NETWORK_CODE]", "[DEVICE_CATEGORY]");
@@ -671,7 +689,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeviceManufacturerServiceClient deviceManufacturerServiceClient =
  *     DeviceManufacturerServiceClient.create()) {
  *   DeviceManufacturerName name =
@@ -691,13 +709,52 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EntitySignalsMappingServiceClient entitySignalsMappingServiceClient =
  *     EntitySignalsMappingServiceClient.create()) {
  *   EntitySignalsMappingName name =
  *       EntitySignalsMappingName.of("[NETWORK_CODE]", "[ENTITY_SIGNALS_MAPPING]");
  *   EntitySignalsMapping response =
  *       entitySignalsMappingServiceClient.getEntitySignalsMapping(name);
+ * }
+ * }</pre>
+ *
+ * <p>======================= ExchangeAdvertiserServiceClient =======================
+ *
+ * <p>Service Description: Provides methods for handling `ExchangeAdvertiser` objects.
+ *
+ * <p>Sample for ExchangeAdvertiserServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (ExchangeAdvertiserServiceClient exchangeAdvertiserServiceClient =
+ *     ExchangeAdvertiserServiceClient.create()) {
+ *   ExchangeAdvertiserName name =
+ *       ExchangeAdvertiserName.of("[NETWORK_CODE]", "[EXCHANGE_ADVERTISER]");
+ *   ExchangeAdvertiser response = exchangeAdvertiserServiceClient.getExchangeAdvertiser(name);
+ * }
+ * }</pre>
+ *
+ * <p>======================= ExchangeBrandServiceClient =======================
+ *
+ * <p>Service Description: Provides methods for handling `ExchangeBrand` objects.
+ *
+ * <p>Sample for ExchangeBrandServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (ExchangeBrandServiceClient exchangeBrandServiceClient =
+ *     ExchangeBrandServiceClient.create()) {
+ *   ExchangeBrandName name = ExchangeBrandName.of("[NETWORK_CODE]", "[EXCHANGE_BRAND]");
+ *   ExchangeBrand response = exchangeBrandServiceClient.getExchangeBrand(name);
  * }
  * }</pre>
  *
@@ -712,7 +769,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ForecastAdjustmentServiceClient forecastAdjustmentServiceClient =
  *     ForecastAdjustmentServiceClient.create()) {
  *   ForecastAdjustmentName name =
@@ -732,7 +789,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ForecastServiceClient forecastServiceClient = ForecastServiceClient.create()) {
  *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
  *   RunAvailabilityForecastResponse response =
@@ -751,7 +808,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GeoTargetServiceClient geoTargetServiceClient = GeoTargetServiceClient.create()) {
  *   GeoTargetName name = GeoTargetName.of("[NETWORK_CODE]", "[GEO_TARGET]");
  *   GeoTarget response = geoTargetServiceClient.getGeoTarget(name);
@@ -769,7 +826,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LabelServiceClient labelServiceClient = LabelServiceClient.create()) {
  *   LabelName name = LabelName.of("[NETWORK_CODE]", "[LABEL]");
  *   Label response = labelServiceClient.getLabel(name);
@@ -787,7 +844,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LineItemCreativeAssociationServiceClient lineItemCreativeAssociationServiceClient =
  *     LineItemCreativeAssociationServiceClient.create()) {
  *   LineItemCreativeAssociationName name =
@@ -808,7 +865,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
  *   LineItemName name = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]");
  *   LineItem response = lineItemServiceClient.getLineItem(name);
@@ -826,7 +883,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LineItemTemplateServiceClient lineItemTemplateServiceClient =
  *     LineItemTemplateServiceClient.create()) {
  *   LineItemTemplateName name = LineItemTemplateName.of("[NETWORK_CODE]", "[LINE_ITEM_TEMPLATE]");
@@ -845,7 +902,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LinkedDeviceServiceClient linkedDeviceServiceClient = LinkedDeviceServiceClient.create()) {
  *   LinkedDeviceName name = LinkedDeviceName.of("[NETWORK_CODE]", "[LINKED_DEVICE]");
  *   LinkedDevice response = linkedDeviceServiceClient.getLinkedDevice(name);
@@ -863,7 +920,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LiveStreamServiceClient liveStreamServiceClient = LiveStreamServiceClient.create()) {
  *   LiveStreamName name = LiveStreamName.of("[NETWORK_CODE]", "[LIVE_STREAM]");
  *   LiveStream response = liveStreamServiceClient.getLiveStream(name);
@@ -881,7 +938,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (McmEarningsServiceClient mcmEarningsServiceClient = McmEarningsServiceClient.create()) {
  *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
  *   for (McmEarnings element : mcmEarningsServiceClient.fetchMcmEarnings(parent).iterateAll()) {
@@ -901,7 +958,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MobileCarrierServiceClient mobileCarrierServiceClient =
  *     MobileCarrierServiceClient.create()) {
  *   MobileCarrierName name = MobileCarrierName.of("[NETWORK_CODE]", "[MOBILE_CARRIER]");
@@ -920,7 +977,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MobileDeviceServiceClient mobileDeviceServiceClient = MobileDeviceServiceClient.create()) {
  *   MobileDeviceName name = MobileDeviceName.of("[NETWORK_CODE]", "[MOBILE_DEVICE]");
  *   MobileDevice response = mobileDeviceServiceClient.getMobileDevice(name);
@@ -938,7 +995,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (MobileDeviceSubmodelServiceClient mobileDeviceSubmodelServiceClient =
  *     MobileDeviceSubmodelServiceClient.create()) {
  *   MobileDeviceSubmodelName name =
@@ -959,7 +1016,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
  *   NativeStyleName name = NativeStyleName.of("[NETWORK_CODE]", "[NATIVE_STYLE]");
  *   NativeStyle response = nativeStyleServiceClient.getNativeStyle(name);
@@ -977,7 +1034,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NetworkServiceClient networkServiceClient = NetworkServiceClient.create()) {
  *   NetworkName name = NetworkName.of("[NETWORK_CODE]");
  *   Network response = networkServiceClient.getNetwork(name);
@@ -995,7 +1052,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OperatingSystemServiceClient operatingSystemServiceClient =
  *     OperatingSystemServiceClient.create()) {
  *   OperatingSystemName name = OperatingSystemName.of("[NETWORK_CODE]", "[OPERATING_SYSTEM]");
@@ -1014,7 +1071,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OperatingSystemVersionServiceClient operatingSystemVersionServiceClient =
  *     OperatingSystemVersionServiceClient.create()) {
  *   OperatingSystemVersionName name =
@@ -1035,7 +1092,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OrderServiceClient orderServiceClient = OrderServiceClient.create()) {
  *   OrderName name = OrderName.of("[NETWORK_CODE]", "[ORDER]");
  *   Order response = orderServiceClient.getOrder(name);
@@ -1054,7 +1111,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PartnerServiceClient partnerServiceClient = PartnerServiceClient.create()) {
  *   PartnerName name = PartnerName.of("[NETWORK_CODE]", "[PARTNER]");
  *   Partner response = partnerServiceClient.getPartner(name);
@@ -1072,10 +1129,28 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PlacementServiceClient placementServiceClient = PlacementServiceClient.create()) {
  *   PlacementName name = PlacementName.of("[NETWORK_CODE]", "[PLACEMENT]");
  *   Placement response = placementServiceClient.getPlacement(name);
+ * }
+ * }</pre>
+ *
+ * <p>======================= PricingRuleServiceClient =======================
+ *
+ * <p>Service Description: Provides methods for handling `PricingRule` objects.
+ *
+ * <p>Sample for PricingRuleServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (PricingRuleServiceClient pricingRuleServiceClient = PricingRuleServiceClient.create()) {
+ *   PricingRuleName name = PricingRuleName.of("[NETWORK_CODE]", "[PRICING_RULE]");
+ *   PricingRule response = pricingRuleServiceClient.getPricingRule(name);
  * }
  * }</pre>
  *
@@ -1090,7 +1165,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PrivateAuctionDealServiceClient privateAuctionDealServiceClient =
  *     PrivateAuctionDealServiceClient.create()) {
  *   PrivateAuctionDealName name =
@@ -1110,7 +1185,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PrivateAuctionServiceClient privateAuctionServiceClient =
  *     PrivateAuctionServiceClient.create()) {
  *   PrivateAuctionName name = PrivateAuctionName.of("[NETWORK_CODE]", "[PRIVATE_AUCTION]");
@@ -1129,12 +1204,31 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProgrammaticBuyerServiceClient programmaticBuyerServiceClient =
  *     ProgrammaticBuyerServiceClient.create()) {
  *   ProgrammaticBuyerName name =
  *       ProgrammaticBuyerName.of("[NETWORK_CODE]", "[PROGRAMMATIC_BUYER]");
  *   ProgrammaticBuyer response = programmaticBuyerServiceClient.getProgrammaticBuyer(name);
+ * }
+ * }</pre>
+ *
+ * <p>======================= ProposalLineItemServiceClient =======================
+ *
+ * <p>Service Description: Provides methods for handling `ProposalLineItem` objects.
+ *
+ * <p>Sample for ProposalLineItemServiceClient:
+ *
+ * <pre>{@code
+ * // This snippet has been automatically generated and should be regarded as a code template only.
+ * // It will require modifications to work:
+ * // - It may require correct/in-range values for request initialization.
+ * // - It may require specifying regional endpoints when creating the service client as shown in
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * try (ProposalLineItemServiceClient proposalLineItemServiceClient =
+ *     ProposalLineItemServiceClient.create()) {
+ *   ProposalLineItemName name = ProposalLineItemName.of("[NETWORK_CODE]", "[PROPOSAL_LINE_ITEM]");
+ *   ProposalLineItem response = proposalLineItemServiceClient.getProposalLineItem(name);
  * }
  * }</pre>
  *
@@ -1149,7 +1243,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProposalServiceClient proposalServiceClient = ProposalServiceClient.create()) {
  *   ProposalName name = ProposalName.of("[NETWORK_CODE]", "[PROPOSAL]");
  *   Proposal response = proposalServiceClient.getProposal(name);
@@ -1167,7 +1261,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ReportServiceClient reportServiceClient = ReportServiceClient.create()) {
  *   ReportName name = ReportName.of("[NETWORK_CODE]", "[REPORT]");
  *   Report response = reportServiceClient.getReport(name);
@@ -1185,7 +1279,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RichMediaAdsCompanyServiceClient richMediaAdsCompanyServiceClient =
  *     RichMediaAdsCompanyServiceClient.create()) {
  *   RichMediaAdsCompanyName name =
@@ -1205,7 +1299,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RoleServiceClient roleServiceClient = RoleServiceClient.create()) {
  *   RoleName name = RoleName.of("[NETWORK_CODE]", "[ROLE]");
  *   Role response = roleServiceClient.getRole(name);
@@ -1223,7 +1317,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SiteServiceClient siteServiceClient = SiteServiceClient.create()) {
  *   SiteName name = SiteName.of("[NETWORK_CODE]", "[SITE]");
  *   Site response = siteServiceClient.getSite(name);
@@ -1241,7 +1335,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SlateServiceClient slateServiceClient = SlateServiceClient.create()) {
  *   SlateName name = SlateName.of("[NETWORK_CODE]", "[SLATE]");
  *   Slate response = slateServiceClient.getSlate(name);
@@ -1259,7 +1353,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
  *     SuggestedAdUnitServiceClient.create()) {
  *   SuggestedAdUnitName name = SuggestedAdUnitName.of("[NETWORK_CODE]", "[SUGGESTED_AD_UNIT]");
@@ -1278,7 +1372,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TargetingPresetServiceClient targetingPresetServiceClient =
  *     TargetingPresetServiceClient.create()) {
  *   TargetingPresetName name = TargetingPresetName.of("[NETWORK_CODE]", "[TARGETING_PRESET]");
@@ -1297,7 +1391,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TaxonomyCategoryServiceClient taxonomyCategoryServiceClient =
  *     TaxonomyCategoryServiceClient.create()) {
  *   TaxonomyCategoryName name = TaxonomyCategoryName.of("[NETWORK_CODE]", "[TAXONOMY_CATEGORY]");
@@ -1316,7 +1410,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TeamServiceClient teamServiceClient = TeamServiceClient.create()) {
  *   TeamName name = TeamName.of("[NETWORK_CODE]", "[TEAM]");
  *   Team response = teamServiceClient.getTeam(name);
@@ -1335,7 +1429,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ThirdPartyCompanyServiceClient thirdPartyCompanyServiceClient =
  *     ThirdPartyCompanyServiceClient.create()) {
  *   ThirdPartyCompanyName name =
@@ -1355,7 +1449,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TrafficForecastSegmentServiceClient trafficForecastSegmentServiceClient =
  *     TrafficForecastSegmentServiceClient.create()) {
  *   TrafficForecastSegmentName name =
@@ -1376,7 +1470,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
  *   UserName name = UserName.of("[NETWORK_CODE]", "[USER]");
  *   User response = userServiceClient.getUser(name);
@@ -1395,7 +1489,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ViewabilityProviderServiceClient viewabilityProviderServiceClient =
  *     ViewabilityProviderServiceClient.create()) {
  *   ViewabilityProviderName name =
@@ -1415,7 +1509,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (YieldGroupServiceClient yieldGroupServiceClient = YieldGroupServiceClient.create()) {
  *   YieldGroupName name = YieldGroupName.of("[NETWORK_CODE]", "[YIELD_GROUP]");
  *   YieldGroup response = yieldGroupServiceClient.getYieldGroup(name);
@@ -1433,7 +1527,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (YieldPartnerServiceClient yieldPartnerServiceClient = YieldPartnerServiceClient.create()) {
  *   YieldPartnerName name = YieldPartnerName.of("[NETWORK_CODE]", "[YIELD_PARTNER]");
  *   YieldPartner response = yieldPartnerServiceClient.getYieldPartner(name);

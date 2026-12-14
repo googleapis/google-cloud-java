@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
  *     EnterpriseKnowledgeGraphServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -247,8 +247,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * EnterpriseKnowledgeGraphServiceSettings to create(). For example:
@@ -260,13 +261,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * EnterpriseKnowledgeGraphServiceSettings enterpriseKnowledgeGraphServiceSettings =
  *     EnterpriseKnowledgeGraphServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
  *     EnterpriseKnowledgeGraphServiceClient.create(enterpriseKnowledgeGraphServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * enterpriseKnowledgeGraphServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -276,11 +280,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * EnterpriseKnowledgeGraphServiceSettings enterpriseKnowledgeGraphServiceSettings =
  *     EnterpriseKnowledgeGraphServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
  *     EnterpriseKnowledgeGraphServiceClient.create(enterpriseKnowledgeGraphServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * enterpriseKnowledgeGraphServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -291,11 +298,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * EnterpriseKnowledgeGraphServiceSettings enterpriseKnowledgeGraphServiceSettings =
  *     EnterpriseKnowledgeGraphServiceSettings.newHttpJsonBuilder().build();
  * EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
  *     EnterpriseKnowledgeGraphServiceClient.create(enterpriseKnowledgeGraphServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * enterpriseKnowledgeGraphServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -368,7 +377,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -407,7 +416,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -446,7 +455,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   CreateEntityReconciliationJobRequest request =
@@ -479,7 +488,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   CreateEntityReconciliationJobRequest request =
@@ -512,7 +521,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   EntityReconciliationJobName name =
@@ -546,7 +555,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String name =
@@ -578,7 +587,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   GetEntityReconciliationJobRequest request =
@@ -612,7 +621,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   GetEntityReconciliationJobRequest request =
@@ -647,7 +656,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -682,7 +691,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -715,7 +724,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   ListEntityReconciliationJobsRequest request =
@@ -753,7 +762,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   ListEntityReconciliationJobsRequest request =
@@ -791,7 +800,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   ListEntityReconciliationJobsRequest request =
@@ -836,7 +845,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   EntityReconciliationJobName name =
@@ -868,7 +877,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String name =
@@ -899,7 +908,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   CancelEntityReconciliationJobRequest request =
@@ -931,7 +940,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   CancelEntityReconciliationJobRequest request =
@@ -967,7 +976,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   EntityReconciliationJobName name =
@@ -1000,7 +1009,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String name =
@@ -1032,7 +1041,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   DeleteEntityReconciliationJobRequest request =
@@ -1065,7 +1074,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   DeleteEntityReconciliationJobRequest request =
@@ -1100,7 +1109,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1134,7 +1143,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1164,7 +1173,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LookupRequest request =
@@ -1195,7 +1204,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LookupRequest request =
@@ -1226,7 +1235,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1260,7 +1269,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1290,7 +1299,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   SearchRequest request =
@@ -1323,7 +1332,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   SearchRequest request =
@@ -1356,7 +1365,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1392,7 +1401,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1424,7 +1433,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LookupPublicKgRequest request =
@@ -1456,7 +1465,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LookupPublicKgRequest request =
@@ -1488,7 +1497,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1523,7 +1532,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1555,7 +1564,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   SearchPublicKgRequest request =
@@ -1589,7 +1598,7 @@ public class EnterpriseKnowledgeGraphServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (EnterpriseKnowledgeGraphServiceClient enterpriseKnowledgeGraphServiceClient =
    *     EnterpriseKnowledgeGraphServiceClient.create()) {
    *   SearchPublicKgRequest request =

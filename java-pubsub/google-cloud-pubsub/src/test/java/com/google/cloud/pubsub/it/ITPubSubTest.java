@@ -126,7 +126,10 @@ public class ITPubSubTest {
         topicAdminClient.getIamPolicy(
             GetIamPolicyRequest.newBuilder().setResource(topicName.toString()).build());
     Binding binding =
-        Binding.newBuilder().setRole("roles/viewer").addMembers("allAuthenticatedUsers").build();
+        Binding.newBuilder()
+            .setRole("roles/pubsub.viewer")
+            .addMembers("allAuthenticatedUsers")
+            .build();
 
     Policy newPolicy =
         topicAdminClient.setIamPolicy(

@@ -32,7 +32,7 @@ public class SyncListImageImportJobsString {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (VmMigrationClient vmMigrationClient = VmMigrationClient.create()) {
       String parent = ImageImportName.of("[PROJECT]", "[LOCATION]", "[JOB]").toString();
       for (ImageImportJob element : vmMigrationClient.listImageImportJobs(parent).iterateAll()) {

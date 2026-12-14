@@ -23,9 +23,9 @@ import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assume.assumeTrue;
 
 import com.google.cloud.spanner.Dialect;
+import com.google.common.base.Strings;
 import org.junit.Test;
 import org.junit.runner.RunWith;
 import org.junit.runners.Parameterized;
@@ -199,6 +199,7 @@ public class SimpleParserTest {
     assertEquals(
         found("test"), parserFor("/* comment */'test'/*comment*/").eatSingleQuotedString());
     assertEquals(found("test"), parserFor("-- comment\n'test'--comment\n").eatSingleQuotedString());
+    assertEquals(found("test"), parserFor("-- comment\r'test'--comment\r").eatSingleQuotedString());
     assertEquals(
         found("test /* not a comment */"),
         parserFor("'test /* not a comment */'").eatSingleQuotedString());
@@ -210,6 +211,9 @@ public class SimpleParserTest {
     assertEquals(NOT_FOUND, parserFor("'test\n'").eatSingleQuotedString());
     assertEquals(NOT_FOUND, parserFor("'\ntest'").eatSingleQuotedString());
     assertEquals(NOT_FOUND, parserFor("'te\nst'").eatSingleQuotedString());
+    assertEquals(NOT_FOUND, parserFor("'test\r'").eatSingleQuotedString());
+    assertEquals(NOT_FOUND, parserFor("'\rtest'").eatSingleQuotedString());
+    assertEquals(NOT_FOUND, parserFor("'te\rst'").eatSingleQuotedString());
   }
 
   @Test
@@ -225,26 +229,149 @@ public class SimpleParserTest {
 
   @Test
   public void testSkipHint() {
-    assumeTrue("Hints in PostgreSQL are comments", dialect == Dialect.GOOGLE_STANDARD_SQL);
+    String startHint = dialect == Dialect.POSTGRESQL ? "/*@" : "@{";
+    String endHint = dialect == Dialect.POSTGRESQL ? "*/" : "}";
 
     assertEquals("SELECT 1", skipHint("SELECT 1"));
-    assertEquals("SELECT 1", skipHint("@{rpc_priority=HIGH}SELECT 1"));
-    assertEquals("SELECT 1", skipHint("@{statement_tag='test'}SELECT 1"));
-    assertEquals("  \nSELECT 1", skipHint("  @{statement_tag =  'test'}  \nSELECT 1"));
+    assertEquals("SELECT 1", skipHint(startHint + "rpc_priority=HIGH" + endHint + "SELECT 1"));
+    assertEquals("SELECT 1", skipHint(startHint + "statement_tag='test'" + endHint + "SELECT 1"));
+    assertEquals(
+        "  \nSELECT 1",
+        skipHint("  " + startHint + "statement_tag =  'test'" + endHint + "  \nSELECT 1"));
     assertEquals(
         " /* comment after */ SELECT 1",
-        skipHint("/* comment before */ @{statement_tag='test'} /* comment after */ SELECT 1"));
+        skipHint(
+            "/* comment before */ "
+                + startHint
+                + "statement_tag='test'"
+                + endHint
+                + " /* comment after */ SELECT 1"));
     assertEquals(
         " -- comment after\nSELECT 1",
-        skipHint("-- comment before\n @{statement_tag='test'} -- comment after\nSELECT 1"));
+        skipHint(
+            "-- comment before\n "
+                + startHint
+                + "statement_tag='test'"
+                + endHint
+                + " -- comment after\nSELECT 1"));
     assertEquals(
-        "-- comment @{statement_tag='test'}\n -- also a comment\nSELECT 1",
-        skipHint("-- comment @{statement_tag='test'}\n -- also a comment\nSELECT 1"));
+        "-- comment "
+            + startHint
+            + "statement_tag='test'"
+            + endHint
+            + "\n -- also a comment\nSELECT 1",
+        skipHint(
+            "-- comment "
+                + startHint
+                + "statement_tag='test'"
+                + endHint
+                + "\n -- also a comment\nSELECT 1"));
+
+    if (dialect == Dialect.POSTGRESQL) {
+      assertEquals(" DELETE FROM t", skipHint("/*@ x.y='*/ SELECT 1 /*' */ DELETE FROM t"));
+      assertEquals(" DELETE FROM t", skipHint("/*@ /* nested */ x='1' */ DELETE FROM t"));
+      assertEquals(" DELETE FROM t", skipHint("/*@ /*@ x='*/ */ SELECT 1 /*' */ DELETE FROM t"));
+      assertEquals(" DELETE FROM t", skipHint("/*@    x='1'    */ DELETE FROM t"));
+      assertEquals("", skipHint("/*@ x='y'"));
+      assertEquals("", skipHint("/*@ x='y'   "));
+      assertEquals("", skipHint("/*@ x='1' * / DELETE FROM t"));
+    }
   }
 
-  static String skipHint(String sql) {
-    SimpleParser parser = new SimpleParser(Dialect.GOOGLE_STANDARD_SQL, sql);
+  String skipHint(String sql) {
+    SimpleParser parser = new SimpleParser(dialect, sql);
     parser.skipHint();
     return parser.getSql().substring(parser.getPos());
+  }
+
+  @Test(timeout = 10_000L)
+  public void testSkipHintScansWhitespaceLinearly() {
+    String startHint = dialect == Dialect.POSTGRESQL ? "/*@" : "@{";
+    String endHint = dialect == Dialect.POSTGRESQL ? "*/" : "}";
+    String padding = Strings.repeat(" ", 1_000_000);
+
+    assertEquals(" SELECT 1", skipHint(startHint + "x=1" + padding + endHint + " SELECT 1"));
+  }
+
+  @Test
+  public void testPeekAndEatPrefix() {
+    SimpleParser parser = parserFor("  /*@ statement_tag='x' */ SELECT 1");
+    assertEquals(dialect == Dialect.POSTGRESQL, parser.peekPrefix("/*@"));
+    assertEquals(0, parser.getPos());
+    if (dialect == Dialect.POSTGRESQL) {
+      assertTrue(parser.eatPrefix("/*@"));
+      assertEquals("  /*@".length(), parser.getPos());
+      assertFalse(parser.peekPrefix("*/"));
+      assertFalse(parser.eatPrefix("*/"));
+      assertEquals("  /*@".length(), parser.getPos());
+    }
+
+    SimpleParser splitStart = parserFor("/ * @ statement_tag='x' * /");
+    assertFalse(splitStart.peekPrefix("/*@"));
+    assertFalse(splitStart.eatPrefix("/*@"));
+    assertEquals(0, splitStart.getPos());
+
+    SimpleParser shortSql = parserFor("/*");
+    assertFalse(shortSql.peekPrefix("/*@"));
+    assertFalse(shortSql.eatPrefix("/*@"));
+    assertEquals(0, shortSql.getPos());
+  }
+
+  @Test
+  public void testEatSingleQuotedStringDialectEscapes() {
+    assertEquals(found(""), parserFor("''").eatSingleQuotedString());
+    if (dialect == Dialect.GOOGLE_STANDARD_SQL) {
+      assertEquals(found("a\\'b"), parserFor("'a\\'b'").eatSingleQuotedString());
+      assertEquals(found("a\\\\"), parserFor("'a\\\\'").eatSingleQuotedString());
+      assertEquals(found("a\\nb"), parserFor("'a\\nb'").eatSingleQuotedString());
+      assertEquals(NOT_FOUND, parserFor("'a\\'").eatSingleQuotedString());
+      assertEquals(NOT_FOUND, parserFor("'a\\").eatSingleQuotedString());
+    } else {
+      assertEquals(found("a''b"), parserFor("'a''b'").eatSingleQuotedString());
+      assertEquals(found("''"), parserFor("''''").eatSingleQuotedString());
+      assertEquals(NOT_FOUND, parserFor("'''").eatSingleQuotedString());
+      assertEquals(found("a\\"), parserFor("'a\\'").eatSingleQuotedString());
+    }
+  }
+
+  @Test
+  public void testSkipCommentsWithCarriageReturnAndNestedDelimiters() {
+    SimpleParser crParser = parserFor("-- comment\rSELECT");
+    assertTrue(crParser.skipSingleLineComment(2));
+    assertEquals("-- comment\r".length(), crParser.getPos());
+    assertEquals(found("SELECT"), parserFor("-- comment\rSELECT").eatKeyword());
+
+    SimpleParser crlfParser = parserFor("-- comment\r\nSELECT");
+    assertTrue(crlfParser.skipSingleLineComment(2));
+    assertEquals("-- comment\r\n".length(), crlfParser.getPos());
+    assertEquals(found("SELECT"), parserFor("-- comment\r\nSELECT").eatKeyword());
+
+    if (dialect == Dialect.GOOGLE_STANDARD_SQL) {
+      SimpleParser hashCrParser = parserFor("# comment\rSELECT");
+      assertTrue(hashCrParser.skipSingleLineComment(1));
+      assertEquals("# comment\r".length(), hashCrParser.getPos());
+      assertEquals(found("SELECT"), parserFor("# comment\rSELECT").eatKeyword());
+    }
+
+    if (dialect == Dialect.POSTGRESQL) {
+      SimpleParser unclosedNested = parserFor("/*/*/");
+      assertFalse(unclosedNested.skipMultiLineComment());
+      assertEquals("/*/*/".length(), unclosedNested.getPos());
+
+      SimpleParser balancedSlashStarSlash = parserFor("/*/*/ */ */SELECT");
+      assertTrue(balancedSlashStarSlash.skipMultiLineComment());
+      assertEquals("/*/*/ */ */".length(), balancedSlashStarSlash.getPos());
+      assertEquals(found("SELECT"), balancedSlashStarSlash.eatKeyword());
+
+      SimpleParser balancedStarSlashStar = parserFor("/* /* inner */* outer */SELECT");
+      assertTrue(balancedStarSlashStar.skipMultiLineComment());
+      assertEquals("/* /* inner */* outer */".length(), balancedStarSlashStar.getPos());
+      assertEquals(found("SELECT"), balancedStarSlashStar.eatKeyword());
+    } else {
+      SimpleParser nonNested = parserFor("/*/*/SELECT");
+      assertTrue(nonNested.skipMultiLineComment());
+      assertEquals("/*/*/".length(), nonNested.getPos());
+      assertEquals(found("SELECT"), nonNested.eatKeyword());
+    }
   }
 }

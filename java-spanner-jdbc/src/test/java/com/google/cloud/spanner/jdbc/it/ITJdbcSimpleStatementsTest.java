@@ -103,7 +103,8 @@ public class ITJdbcSimpleStatementsTest extends ITAbstractJdbcTest {
   @Test
   public void testPreparedStatement() throws SQLException {
     String sql =
-        "select * from (select 1 as number union all select 2 union all select 3) numbers where number=?";
+        "select * from (select 1 as number union all select 2 union all select 3) numbers where"
+            + " number=?";
     try (Connection connection = createConnection(env, database)) {
       try (PreparedStatement ps = connection.prepareStatement(sql)) {
         for (int i = 1; i <= 3; i++) {
@@ -127,7 +128,8 @@ public class ITJdbcSimpleStatementsTest extends ITAbstractJdbcTest {
     String createTableFoo3 =
         "CREATE TABLE FOO3 (ID INT64 NOT NULL, NAME STRING(100)) PRIMARY KEY (ID)";
     String countTable =
-        "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='' AND TABLE_NAME LIKE 'FOO%'";
+        "SELECT COUNT(*) FROM INFORMATION_SCHEMA.TABLES WHERE TABLE_SCHEMA='' AND TABLE_NAME LIKE"
+            + " 'FOO%'";
     if (dialect.dialect == Dialect.POSTGRESQL) {
       createTableFoo1 = "CREATE TABLE FOO1 (ID BIGINT PRIMARY KEY, NAME VARCHAR (100))";
       createTableFoo2 = "CREATE TABLE FOO2 (ID BIGINT PRIMARY KEY, NAME VARCHAR(100))";
@@ -174,7 +176,8 @@ public class ITJdbcSimpleStatementsTest extends ITAbstractJdbcTest {
           connection
               .createStatement()
               .executeQuery(
-                  "SELECT COUNT(*) FROM INFORMATION_SCHEMA.INDEXES WHERE TABLE_SCHEMA='' AND INDEX_NAME='IDX_FOO1_UNIQUE'")) {
+                  "SELECT COUNT(*) FROM INFORMATION_SCHEMA.INDEXES WHERE TABLE_SCHEMA='' AND"
+                      + " INDEX_NAME='IDX_FOO1_UNIQUE'")) {
         assertThat(rs.next()).isTrue();
         assertThat(rs.getLong(1)).isEqualTo(0L);
       }
