@@ -26,7 +26,7 @@ import java.io.Serializable;
 
 /**
  * A Google Cloud Datastore cursor. The cursor can be used to as a starting point or an ending point
- * for a {@link Query}
+ * for a {@link com.google.cloud.datastore.Query Query}
  */
 public final class Cursor implements Serializable {
 

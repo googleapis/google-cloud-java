@@ -31,11 +31,13 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     ResumableUploadServiceSettings resumableUploadServiceSettings =
         ResumableUploadServiceSettings.newHttpJsonBuilder().build();
     ResumableUploadServiceClient resumableUploadServiceClient =
         ResumableUploadServiceClient.create(resumableUploadServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    resumableUploadServiceClient.close();
   }
 }
 // [END localhost7469_v1beta1_generated_ResumableUploadService_Create_UseHttpJsonTransport_sync]

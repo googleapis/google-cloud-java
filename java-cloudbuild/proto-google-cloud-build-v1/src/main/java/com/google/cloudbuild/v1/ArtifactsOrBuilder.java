@@ -532,4 +532,186 @@ public interface ArtifactsOrBuilder
    * <code>repeated .google.devtools.cloudbuild.v1.Artifacts.NpmPackage npm_packages = 6;</code>
    */
   com.google.cloudbuild.v1.Artifacts.NpmPackageOrBuilder getNpmPackagesOrBuilder(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+   * successful completion of all build steps.
+   *
+   * OCI images in the specified paths will be uploaded
+   * to the specified Artifact Registry repository using the builder service
+   * account's credentials.
+   *
+   * If any images fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.List<com.google.cloudbuild.v1.Artifacts.Oci> getOciList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+   * successful completion of all build steps.
+   *
+   * OCI images in the specified paths will be uploaded
+   * to the specified Artifact Registry repository using the builder service
+   * account's credentials.
+   *
+   * If any images fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloudbuild.v1.Artifacts.Oci getOci(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+   * successful completion of all build steps.
+   *
+   * OCI images in the specified paths will be uploaded
+   * to the specified Artifact Registry repository using the builder service
+   * account's credentials.
+   *
+   * If any images fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  int getOciCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+   * successful completion of all build steps.
+   *
+   * OCI images in the specified paths will be uploaded
+   * to the specified Artifact Registry repository using the builder service
+   * account's credentials.
+   *
+   * If any images fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.List<? extends com.google.cloudbuild.v1.Artifacts.OciOrBuilder> getOciOrBuilderList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of OCI images to be uploaded to Artifact Registry upon
+   * successful completion of all build steps.
+   *
+   * OCI images in the specified paths will be uploaded
+   * to the specified Artifact Registry repository using the builder service
+   * account's credentials.
+   *
+   * If any images fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.Oci oci = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloudbuild.v1.Artifacts.OciOrBuilder getOciOrBuilder(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+   * upon successful completion of all build steps.
+   *
+   * If any artifacts fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.List<com.google.cloudbuild.v1.Artifacts.GenericArtifact> getGenericArtifactsList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+   * upon successful completion of all build steps.
+   *
+   * If any artifacts fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloudbuild.v1.Artifacts.GenericArtifact getGenericArtifacts(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+   * upon successful completion of all build steps.
+   *
+   * If any artifacts fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  int getGenericArtifactsCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+   * upon successful completion of all build steps.
+   *
+   * If any artifacts fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.List<? extends com.google.cloudbuild.v1.Artifacts.GenericArtifactOrBuilder>
+      getGenericArtifactsOrBuilderList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A list of generic artifacts to be uploaded to Artifact Registry
+   * upon successful completion of all build steps.
+   *
+   * If any artifacts fail to be pushed, the build is marked FAILURE.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.devtools.cloudbuild.v1.Artifacts.GenericArtifact generic_artifacts = 9 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloudbuild.v1.Artifacts.GenericArtifactOrBuilder getGenericArtifactsOrBuilder(
+      int index);
 }

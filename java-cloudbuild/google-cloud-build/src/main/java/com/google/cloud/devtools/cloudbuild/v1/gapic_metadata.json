@@ -13,8 +13,14 @@
             "ApproveBuild": {
               "methods": ["approveBuildAsync", "approveBuildAsync", "approveBuildOperationCallable", "approveBuildCallable"]
             },
+            "BatchCreateBitbucketServerConnectedRepositories": {
+              "methods": ["batchCreateBitbucketServerConnectedRepositoriesAsync", "batchCreateBitbucketServerConnectedRepositoriesAsync", "batchCreateBitbucketServerConnectedRepositoriesAsync", "batchCreateBitbucketServerConnectedRepositoriesOperationCallable", "batchCreateBitbucketServerConnectedRepositoriesCallable"]
+            },
             "CancelBuild": {
               "methods": ["cancelBuild", "cancelBuild", "cancelBuild", "cancelBuild", "cancelBuildCallable"]
+            },
+            "CreateBitbucketServerConfig": {
+              "methods": ["createBitbucketServerConfigAsync", "createBitbucketServerConfigAsync", "createBitbucketServerConfigAsync", "createBitbucketServerConfigOperationCallable", "createBitbucketServerConfigCallable"]
             },
             "CreateBuild": {
               "methods": ["createBuildAsync", "createBuildAsync", "createBuildAsync", "createBuildAsync", "createBuildAsync", "createBuildOperationCallable", "createBuildCallable"]
@@ -22,14 +28,26 @@
             "CreateBuildTrigger": {
               "methods": ["createBuildTrigger", "createBuildTrigger", "createBuildTrigger", "createBuildTrigger", "createBuildTrigger", "createBuildTriggerCallable"]
             },
+            "CreateGitHubEnterpriseConfig": {
+              "methods": ["createGitHubEnterpriseConfigAsync", "createGitHubEnterpriseConfigAsync", "createGitHubEnterpriseConfigAsync", "createGitHubEnterpriseConfigOperationCallable", "createGitHubEnterpriseConfigCallable"]
+            },
             "CreateWorkerPool": {
               "methods": ["createWorkerPoolAsync", "createWorkerPoolAsync", "createWorkerPoolAsync", "createWorkerPoolOperationCallable", "createWorkerPoolCallable"]
+            },
+            "DeleteBitbucketServerConfig": {
+              "methods": ["deleteBitbucketServerConfigAsync", "deleteBitbucketServerConfigAsync", "deleteBitbucketServerConfigAsync", "deleteBitbucketServerConfigOperationCallable", "deleteBitbucketServerConfigCallable"]
             },
             "DeleteBuildTrigger": {
               "methods": ["deleteBuildTrigger", "deleteBuildTrigger", "deleteBuildTrigger", "deleteBuildTrigger", "deleteBuildTriggerCallable"]
             },
+            "DeleteGitHubEnterpriseConfig": {
+              "methods": ["deleteGitHubEnterpriseConfigAsync", "deleteGitHubEnterpriseConfigAsync", "deleteGitHubEnterpriseConfigOperationCallable", "deleteGitHubEnterpriseConfigCallable"]
+            },
             "DeleteWorkerPool": {
               "methods": ["deleteWorkerPoolAsync", "deleteWorkerPoolAsync", "deleteWorkerPoolAsync", "deleteWorkerPoolOperationCallable", "deleteWorkerPoolCallable"]
+            },
+            "GetBitbucketServerConfig": {
+              "methods": ["getBitbucketServerConfig", "getBitbucketServerConfig", "getBitbucketServerConfig", "getBitbucketServerConfigCallable"]
             },
             "GetBuild": {
               "methods": ["getBuild", "getBuild", "getBuild", "getBuild", "getBuildCallable"]
@@ -40,8 +58,17 @@
             "GetDefaultServiceAccount": {
               "methods": ["getDefaultServiceAccount", "getDefaultServiceAccount", "getDefaultServiceAccount", "getDefaultServiceAccountCallable"]
             },
+            "GetGitHubEnterpriseConfig": {
+              "methods": ["getGitHubEnterpriseConfig", "getGitHubEnterpriseConfig", "getGitHubEnterpriseConfigCallable"]
+            },
             "GetWorkerPool": {
               "methods": ["getWorkerPool", "getWorkerPool", "getWorkerPool", "getWorkerPoolCallable"]
+            },
+            "ListBitbucketServerConfigs": {
+              "methods": ["listBitbucketServerConfigs", "listBitbucketServerConfigs", "listBitbucketServerConfigs", "listBitbucketServerConfigsPagedCallable", "listBitbucketServerConfigsCallable"]
+            },
+            "ListBitbucketServerRepositories": {
+              "methods": ["listBitbucketServerRepositories", "listBitbucketServerRepositories", "listBitbucketServerRepositories", "listBitbucketServerRepositoriesPagedCallable", "listBitbucketServerRepositoriesCallable"]
             },
             "ListBuildTriggers": {
               "methods": ["listBuildTriggers", "listBuildTriggers", "listBuildTriggersPagedCallable", "listBuildTriggersCallable"]
@@ -49,11 +76,26 @@
             "ListBuilds": {
               "methods": ["listBuilds", "listBuilds", "listBuildsPagedCallable", "listBuildsCallable"]
             },
+            "ListGitHubEnterpriseConfigs": {
+              "methods": ["listGitHubEnterpriseConfigs", "listGitHubEnterpriseConfigs", "listGitHubEnterpriseConfigsCallable"]
+            },
             "ListWorkerPools": {
               "methods": ["listWorkerPools", "listWorkerPools", "listWorkerPools", "listWorkerPoolsPagedCallable", "listWorkerPoolsCallable"]
             },
+            "ReceiveGitHubDotComWebhook": {
+              "methods": ["receiveGitHubDotComWebhook", "receiveGitHubDotComWebhookCallable"]
+            },
+            "ReceiveRegionalWebhook": {
+              "methods": ["receiveRegionalWebhook", "receiveRegionalWebhookCallable"]
+            },
             "ReceiveTriggerWebhook": {
               "methods": ["receiveTriggerWebhook", "receiveTriggerWebhookCallable"]
+            },
+            "ReceiveWebhook": {
+              "methods": ["receiveWebhook", "receiveWebhookCallable"]
+            },
+            "RemoveBitbucketServerConnectedRepository": {
+              "methods": ["removeBitbucketServerConnectedRepository", "removeBitbucketServerConnectedRepositoryCallable"]
             },
             "RetryBuild": {
               "methods": ["retryBuildAsync", "retryBuildAsync", "retryBuildAsync", "retryBuildAsync", "retryBuildOperationCallable", "retryBuildCallable"]
@@ -61,8 +103,14 @@
             "RunBuildTrigger": {
               "methods": ["runBuildTriggerAsync", "runBuildTriggerAsync", "runBuildTriggerOperationCallable", "runBuildTriggerCallable"]
             },
+            "UpdateBitbucketServerConfig": {
+              "methods": ["updateBitbucketServerConfigAsync", "updateBitbucketServerConfigAsync", "updateBitbucketServerConfigOperationCallable", "updateBitbucketServerConfigCallable"]
+            },
             "UpdateBuildTrigger": {
               "methods": ["updateBuildTrigger", "updateBuildTrigger", "updateBuildTriggerCallable"]
+            },
+            "UpdateGitHubEnterpriseConfig": {
+              "methods": ["updateGitHubEnterpriseConfigAsync", "updateGitHubEnterpriseConfigAsync", "updateGitHubEnterpriseConfigOperationCallable", "updateGitHubEnterpriseConfigCallable"]
             },
             "UpdateWorkerPool": {
               "methods": ["updateWorkerPoolAsync", "updateWorkerPoolAsync", "updateWorkerPoolOperationCallable", "updateWorkerPoolCallable"]

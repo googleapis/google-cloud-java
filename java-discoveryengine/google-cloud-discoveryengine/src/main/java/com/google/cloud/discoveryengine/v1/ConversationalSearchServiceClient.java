@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
  *     ConversationalSearchServiceClient.create()) {
  *   ConversationName name =
@@ -336,8 +336,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ConversationalSearchServiceSettings to create(). For example:
@@ -349,13 +350,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ConversationalSearchServiceSettings conversationalSearchServiceSettings =
  *     ConversationalSearchServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ConversationalSearchServiceClient conversationalSearchServiceClient =
  *     ConversationalSearchServiceClient.create(conversationalSearchServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conversationalSearchServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -365,11 +369,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ConversationalSearchServiceSettings conversationalSearchServiceSettings =
  *     ConversationalSearchServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ConversationalSearchServiceClient conversationalSearchServiceClient =
  *     ConversationalSearchServiceClient.create(conversationalSearchServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conversationalSearchServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -380,11 +387,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ConversationalSearchServiceSettings conversationalSearchServiceSettings =
  *     ConversationalSearchServiceSettings.newHttpJsonBuilder().build();
  * ConversationalSearchServiceClient conversationalSearchServiceClient =
  *     ConversationalSearchServiceClient.create(conversationalSearchServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conversationalSearchServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -454,7 +463,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   ConversationName name =
@@ -496,7 +505,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   String name =
@@ -535,7 +544,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   ConverseConversationRequest request =
@@ -580,7 +589,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   ConverseConversationRequest request =
@@ -627,7 +636,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   DataStoreName parent =
@@ -667,7 +676,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   String parent =
@@ -707,7 +716,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   CreateConversationRequest request =
@@ -743,7 +752,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   CreateConversationRequest request =
@@ -779,7 +788,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   ConversationName name =
@@ -815,7 +824,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   String name =
@@ -850,7 +859,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   DeleteConversationRequest request =
@@ -885,7 +894,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   DeleteConversationRequest request =
@@ -921,7 +930,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   Conversation conversation = Conversation.newBuilder().build();
@@ -965,7 +974,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   UpdateConversationRequest request =
@@ -999,7 +1008,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   UpdateConversationRequest request =
@@ -1029,7 +1038,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   ConversationName name =
@@ -1060,7 +1069,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   String name =
@@ -1091,7 +1100,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   GetConversationRequest request =
@@ -1123,7 +1132,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   GetConversationRequest request =
@@ -1155,7 +1164,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   DataStoreName parent =
@@ -1190,7 +1199,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   String parent =
@@ -1224,7 +1233,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   ListConversationsRequest request =
@@ -1263,7 +1272,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   ListConversationsRequest request =
@@ -1302,7 +1311,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   ListConversationsRequest request =
@@ -1348,7 +1357,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   AnswerQueryRequest request =
@@ -1396,7 +1405,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   AnswerQueryRequest request =
@@ -1448,7 +1457,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   AnswerQueryRequest request =
@@ -1498,7 +1507,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   AnswerName name =
@@ -1529,7 +1538,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   String name =
@@ -1560,7 +1569,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   GetAnswerRequest request =
@@ -1592,7 +1601,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   GetAnswerRequest request =
@@ -1627,7 +1636,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   DataStoreName parent =
@@ -1665,7 +1674,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   String parent =
@@ -1701,7 +1710,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   CreateSessionRequest request =
@@ -1738,7 +1747,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   CreateSessionRequest request =
@@ -1775,7 +1784,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   SessionName name =
@@ -1809,7 +1818,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   String name =
@@ -1843,7 +1852,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   DeleteSessionRequest request =
@@ -1878,7 +1887,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   DeleteSessionRequest request =
@@ -1914,7 +1923,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   Session session = Session.newBuilder().build();
@@ -1954,7 +1963,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   UpdateSessionRequest request =
@@ -1988,7 +1997,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   UpdateSessionRequest request =
@@ -2018,7 +2027,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   SessionName name =
@@ -2049,7 +2058,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   String name =
@@ -2080,7 +2089,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   GetSessionRequest request =
@@ -2113,7 +2122,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   GetSessionRequest request =
@@ -2146,7 +2155,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   DataStoreName parent =
@@ -2180,7 +2189,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   String parent =
@@ -2212,7 +2221,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   ListSessionsRequest request =
@@ -2250,7 +2259,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   ListSessionsRequest request =
@@ -2289,7 +2298,7 @@ public class ConversationalSearchServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationalSearchServiceClient conversationalSearchServiceClient =
    *     ConversationalSearchServiceClient.create()) {
    *   ListSessionsRequest request =

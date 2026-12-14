@@ -95,7 +95,7 @@ public class RetryOption implements Serializable {
     return new RetryOption(OptionType.MAX_ATTEMPTS, maxAttempts);
   }
 
-  /** See {@link RetrySettings#isJittered()} ()}. */
+  /** See {@link RetrySettings#isJittered()}. */
   public static RetryOption jittered(boolean jittered) {
     return new RetryOption(OptionType.JITTERED, jittered);
   }

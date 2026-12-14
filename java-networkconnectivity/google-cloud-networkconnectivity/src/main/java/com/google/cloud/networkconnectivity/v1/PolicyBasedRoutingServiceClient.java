@@ -61,7 +61,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
  *     PolicyBasedRoutingServiceClient.create()) {
  *   PolicyBasedRouteName name = PolicyBasedRouteName.of("[PROJECT]", "[POLICY_BASED_ROUTE]");
@@ -127,7 +127,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createPolicyBasedRouteAsync(CreatePolicyBasedRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createPolicyBasedRouteAsync(LocationName parent, PolicyBasedRoute policyBasedRoute, String policyBasedRouteId)
  *           <li><p> createPolicyBasedRouteAsync(String parent, PolicyBasedRoute policyBasedRoute, String policyBasedRouteId)
@@ -147,7 +147,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deletePolicyBasedRouteAsync(DeletePolicyBasedRouteRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deletePolicyBasedRouteAsync(PolicyBasedRouteName name)
  *           <li><p> deletePolicyBasedRouteAsync(String name)
@@ -237,8 +237,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * PolicyBasedRoutingServiceSettings to create(). For example:
@@ -250,13 +251,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PolicyBasedRoutingServiceSettings policyBasedRoutingServiceSettings =
  *     PolicyBasedRoutingServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
  *     PolicyBasedRoutingServiceClient.create(policyBasedRoutingServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * policyBasedRoutingServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -266,11 +270,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PolicyBasedRoutingServiceSettings policyBasedRoutingServiceSettings =
  *     PolicyBasedRoutingServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
  *     PolicyBasedRoutingServiceClient.create(policyBasedRoutingServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * policyBasedRoutingServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -350,7 +357,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -384,7 +391,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -415,7 +422,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   ListPolicyBasedRoutesRequest request =
@@ -452,7 +459,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   ListPolicyBasedRoutesRequest request =
@@ -488,7 +495,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   ListPolicyBasedRoutesRequest request =
@@ -531,7 +538,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   PolicyBasedRouteName name = PolicyBasedRouteName.of("[PROJECT]", "[POLICY_BASED_ROUTE]");
@@ -561,7 +568,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   String name = PolicyBasedRouteName.of("[PROJECT]", "[POLICY_BASED_ROUTE]").toString();
@@ -589,7 +596,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   GetPolicyBasedRouteRequest request =
@@ -618,7 +625,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   GetPolicyBasedRouteRequest request =
@@ -648,7 +655,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -694,7 +701,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -740,7 +747,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   CreatePolicyBasedRouteRequest request =
@@ -774,7 +781,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   CreatePolicyBasedRouteRequest request =
@@ -809,7 +816,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   CreatePolicyBasedRouteRequest request =
@@ -842,7 +849,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   PolicyBasedRouteName name = PolicyBasedRouteName.of("[PROJECT]", "[POLICY_BASED_ROUTE]");
@@ -873,7 +880,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   String name = PolicyBasedRouteName.of("[PROJECT]", "[POLICY_BASED_ROUTE]").toString();
@@ -901,7 +908,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   DeletePolicyBasedRouteRequest request =
@@ -932,7 +939,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   DeletePolicyBasedRouteRequest request =
@@ -965,7 +972,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   DeletePolicyBasedRouteRequest request =
@@ -996,7 +1003,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1030,7 +1037,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1065,7 +1072,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -1106,7 +1113,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1132,7 +1139,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1160,7 +1167,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1193,7 +1200,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -1225,7 +1232,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1256,7 +1263,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -1291,7 +1298,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -1327,7 +1334,7 @@ public class PolicyBasedRoutingServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PolicyBasedRoutingServiceClient policyBasedRoutingServiceClient =
    *     PolicyBasedRoutingServiceClient.create()) {
    *   TestIamPermissionsRequest request =

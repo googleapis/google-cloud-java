@@ -31,11 +31,13 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     LicenseConfigServiceSettings licenseConfigServiceSettings =
         LicenseConfigServiceSettings.newHttpJsonBuilder().build();
     LicenseConfigServiceClient licenseConfigServiceClient =
         LicenseConfigServiceClient.create(licenseConfigServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    licenseConfigServiceClient.close();
   }
 }
 // [END discoveryengine_v1beta_generated_LicenseConfigService_Create_UseHttpJsonTransport_sync]

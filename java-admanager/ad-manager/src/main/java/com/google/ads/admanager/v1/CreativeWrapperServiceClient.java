@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
  *     CreativeWrapperServiceClient.create()) {
  *   CreativeWrapperName name = CreativeWrapperName.of("[NETWORK_CODE]", "[CREATIVE_WRAPPER]");
@@ -217,8 +217,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CreativeWrapperServiceSettings
  * to create(). For example:
@@ -230,13 +231,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CreativeWrapperServiceSettings creativeWrapperServiceSettings =
  *     CreativeWrapperServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CreativeWrapperServiceClient creativeWrapperServiceClient =
  *     CreativeWrapperServiceClient.create(creativeWrapperServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * creativeWrapperServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -246,11 +250,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CreativeWrapperServiceSettings creativeWrapperServiceSettings =
  *     CreativeWrapperServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CreativeWrapperServiceClient creativeWrapperServiceClient =
  *     CreativeWrapperServiceClient.create(creativeWrapperServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * creativeWrapperServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -318,7 +325,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   CreativeWrapperName name = CreativeWrapperName.of("[NETWORK_CODE]", "[CREATIVE_WRAPPER]");
@@ -349,7 +356,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   String name = CreativeWrapperName.of("[NETWORK_CODE]", "[CREATIVE_WRAPPER]").toString();
@@ -378,7 +385,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   GetCreativeWrapperRequest request =
@@ -407,7 +414,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   GetCreativeWrapperRequest request =
@@ -437,7 +444,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -472,7 +479,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -504,7 +511,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   ListCreativeWrappersRequest request =
@@ -542,7 +549,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   ListCreativeWrappersRequest request =
@@ -579,7 +586,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   ListCreativeWrappersRequest request =
@@ -623,7 +630,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -659,7 +666,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -695,7 +702,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   CreateCreativeWrapperRequest request =
@@ -725,7 +732,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   CreateCreativeWrapperRequest request =
@@ -756,7 +763,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -794,7 +801,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -832,7 +839,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   BatchCreateCreativeWrappersRequest request =
@@ -864,7 +871,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   BatchCreateCreativeWrappersRequest request =
@@ -896,7 +903,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   CreativeWrapper creativeWrapper = CreativeWrapper.newBuilder().build();
@@ -932,7 +939,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   UpdateCreativeWrapperRequest request =
@@ -962,7 +969,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   UpdateCreativeWrapperRequest request =
@@ -993,7 +1000,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1031,7 +1038,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1069,7 +1076,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   BatchUpdateCreativeWrappersRequest request =
@@ -1101,7 +1108,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   BatchUpdateCreativeWrappersRequest request =
@@ -1133,7 +1140,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1169,7 +1176,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1205,7 +1212,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   BatchActivateCreativeWrappersRequest request =
@@ -1237,7 +1244,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   BatchActivateCreativeWrappersRequest request =
@@ -1269,7 +1276,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1305,7 +1312,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1341,7 +1348,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   BatchDeactivateCreativeWrappersRequest request =
@@ -1373,7 +1380,7 @@ public class CreativeWrapperServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeWrapperServiceClient creativeWrapperServiceClient =
    *     CreativeWrapperServiceClient.create()) {
    *   BatchDeactivateCreativeWrappersRequest request =

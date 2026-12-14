@@ -63,7 +63,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
  *   SpaceName name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
  *   Space response = designCenterClient.getSpace(name);
@@ -318,7 +318,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> snapshotApplicationTemplateAsync(SnapshotApplicationTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> snapshotApplicationTemplateAsync(ApplicationTemplateName name)
  *           <li><p> snapshotApplicationTemplateAsync(String name)
@@ -357,7 +357,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportApplicationTemplateIaCAsync(ExportApplicationTemplateIaCRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportApplicationTemplateIaCAsync(ApplicationTemplateName name)
  *           <li><p> exportApplicationTemplateIaCAsync(String name)
@@ -396,7 +396,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportApplicationTemplateRevisionIaCAsync(ExportApplicationTemplateRevisionIaCRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportApplicationTemplateRevisionIaCAsync(ApplicationTemplateRevisionName name)
  *           <li><p> exportApplicationTemplateRevisionIaCAsync(String name)
@@ -740,7 +740,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCatalogAsync(DeleteCatalogRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCatalogAsync(CatalogName name)
  *           <li><p> deleteCatalogAsync(String name)
@@ -836,7 +836,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCatalogTemplateAsync(DeleteCatalogTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCatalogTemplateAsync(CatalogTemplateName name)
  *           <li><p> deleteCatalogTemplateAsync(String name)
@@ -856,7 +856,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createShareAsync(CreateShareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createShareAsync(CatalogName parent, Share share, String shareId)
  *           <li><p> createShareAsync(String parent, Share share, String shareId)
@@ -915,7 +915,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteShareAsync(DeleteShareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteShareAsync(ShareName name)
  *           <li><p> deleteShareAsync(String name)
@@ -935,7 +935,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> syncShareAsync(SyncShareRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> syncShareAsync(ShareName name)
  *           <li><p> syncShareAsync(String name)
@@ -1026,6 +1026,25 @@ import org.jspecify.annotations.Nullable;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> FetchSharedTemplateRevisionAssessmentReport</td>
+ *      <td><p> Fetches the assessment report of a shared template revision if present.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchSharedTemplateRevisionAssessmentReport(FetchSharedTemplateRevisionAssessmentReportRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> fetchSharedTemplateRevisionAssessmentReport(SharedTemplateRevisionName name)
+ *           <li><p> fetchSharedTemplateRevisionAssessmentReport(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchSharedTemplateRevisionAssessmentReportCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> CreateCatalogTemplateRevision</td>
  *      <td><p> Creates a template revision.</td>
  *      <td>
@@ -1033,7 +1052,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCatalogTemplateRevisionAsync(CreateCatalogTemplateRevisionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCatalogTemplateRevisionAsync(CatalogTemplateName parent, CatalogTemplateRevision catalogTemplateRevision, String catalogTemplateRevisionId)
  *           <li><p> createCatalogTemplateRevisionAsync(String parent, CatalogTemplateRevision catalogTemplateRevision, String catalogTemplateRevisionId)
@@ -1085,6 +1104,25 @@ import org.jspecify.annotations.Nullable;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> FetchCatalogTemplateRevisionAssessmentReport</td>
+ *      <td><p> Fetches the assessment report of a catalog template revision if present.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> fetchCatalogTemplateRevisionAssessmentReport(FetchCatalogTemplateRevisionAssessmentReportRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> fetchCatalogTemplateRevisionAssessmentReport(CatalogTemplateRevisionName name)
+ *           <li><p> fetchCatalogTemplateRevisionAssessmentReport(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> fetchCatalogTemplateRevisionAssessmentReportCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> DeleteCatalogTemplateRevision</td>
  *      <td><p> Deletes a template revision.</td>
  *      <td>
@@ -1092,7 +1130,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCatalogTemplateRevisionAsync(DeleteCatalogTemplateRevisionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCatalogTemplateRevisionAsync(CatalogTemplateRevisionName name)
  *           <li><p> deleteCatalogTemplateRevisionAsync(String name)
@@ -1188,7 +1226,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteApplicationAsync(DeleteApplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteApplicationAsync(ApplicationName name)
  *           <li><p> deleteApplicationAsync(String name)
@@ -1208,7 +1246,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deployApplicationAsync(DeployApplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deployApplicationAsync(ApplicationName name)
  *           <li><p> deployApplicationAsync(String name)
@@ -1228,7 +1266,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> previewApplicationAsync(PreviewApplicationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> previewApplicationAsync(ApplicationName name)
  *           <li><p> previewApplicationAsync(String name)
@@ -1267,7 +1305,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> generateApplicationAssessmentReportAsync(GenerateApplicationAssessmentReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> generateApplicationAssessmentReportAsync(ApplicationName name)
  *           <li><p> generateApplicationAssessmentReportAsync(String name)
@@ -1287,7 +1325,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> generateApplicationTemplateAssessmentReportAsync(GenerateApplicationTemplateAssessmentReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> generateApplicationTemplateAssessmentReportAsync(ApplicationTemplateName name)
  *           <li><p> generateApplicationTemplateAssessmentReportAsync(String name)
@@ -1308,7 +1346,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> generateAssessmentReportAsync(GenerateAssessmentReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> generateAssessmentReportAsync(SpaceName spaceName)
  *           <li><p> generateAssessmentReportAsync(String spaceName)
@@ -1328,7 +1366,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> generateTerraformPlanAssessmentReportAsync(GenerateTerraformPlanAssessmentReportRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> generateTerraformPlanAssessmentReportAsync(SpaceName name, ByteString terraformPlan)
  *           <li><p> generateTerraformPlanAssessmentReportAsync(String name, ByteString terraformPlan)
@@ -1481,7 +1519,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportApplicationIaCAsync(ExportApplicationIaCRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportApplicationIaCAsync(ApplicationName name)
  *           <li><p> exportApplicationIaCAsync(String name)
@@ -1520,7 +1558,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> ingestApplicationTemplateIaCAsync(IngestApplicationTemplateIaCRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> ingestApplicationTemplateIaCAsync(ApplicationTemplateName name)
  *           <li><p> ingestApplicationTemplateIaCAsync(String name)
@@ -1559,7 +1597,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> registerAppHubApplicationResourcesAsync(RegisterAppHubApplicationResourcesRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> registerAppHubApplicationResourcesAsync(LocationName parent, String apphubApplication, String tfstateContent)
  *           <li><p> registerAppHubApplicationResourcesAsync(String parent, String apphubApplication, String tfstateContent)
@@ -1620,7 +1658,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> recommendIAMRolesAsync(RecommendIAMRolesRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> recommendIAMRolesAsync(ApplicationName name)
  *           <li><p> recommendIAMRolesAsync(String name)
@@ -1712,8 +1750,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DesignCenterSettings to
  * create(). For example:
@@ -1725,12 +1764,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DesignCenterSettings designCenterSettings =
  *     DesignCenterSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DesignCenterClient designCenterClient = DesignCenterClient.create(designCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * designCenterClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1740,10 +1782,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DesignCenterSettings designCenterSettings =
  *     DesignCenterSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DesignCenterClient designCenterClient = DesignCenterClient.create(designCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * designCenterClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1754,9 +1799,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DesignCenterSettings designCenterSettings = DesignCenterSettings.newHttpJsonBuilder().build();
  * DesignCenterClient designCenterClient = DesignCenterClient.create(designCenterSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * designCenterClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1847,7 +1894,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   Space response = designCenterClient.getSpace(name);
@@ -1874,7 +1921,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   Space response = designCenterClient.getSpace(name);
@@ -1900,7 +1947,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetSpaceRequest request =
    *       GetSpaceRequest.newBuilder()
@@ -1928,7 +1975,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetSpaceRequest request =
    *       GetSpaceRequest.newBuilder()
@@ -1955,7 +2002,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Space element : designCenterClient.listSpaces(parent).iterateAll()) {
@@ -1984,7 +2031,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Space element : designCenterClient.listSpaces(parent).iterateAll()) {
@@ -2012,7 +2059,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSpacesRequest request =
    *       ListSpacesRequest.newBuilder()
@@ -2046,7 +2093,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSpacesRequest request =
    *       ListSpacesRequest.newBuilder()
@@ -2079,7 +2126,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSpacesRequest request =
    *       ListSpacesRequest.newBuilder()
@@ -2119,7 +2166,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Space space = Space.newBuilder().build();
@@ -2154,7 +2201,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Space space = Space.newBuilder().build();
@@ -2189,7 +2236,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateSpaceRequest request =
    *       CreateSpaceRequest.newBuilder()
@@ -2219,7 +2266,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateSpaceRequest request =
    *       CreateSpaceRequest.newBuilder()
@@ -2248,7 +2295,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   Space space = Space.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2278,7 +2325,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateSpaceRequest request =
    *       UpdateSpaceRequest.newBuilder()
@@ -2307,7 +2354,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateSpaceRequest request =
    *       UpdateSpaceRequest.newBuilder()
@@ -2335,7 +2382,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   designCenterClient.deleteSpace(name);
@@ -2362,7 +2409,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   designCenterClient.deleteSpace(name);
@@ -2388,7 +2435,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteSpaceRequest request =
    *       DeleteSpaceRequest.newBuilder()
@@ -2417,7 +2464,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteSpaceRequest request =
    *       DeleteSpaceRequest.newBuilder()
@@ -2445,7 +2492,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -2476,7 +2523,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -2505,7 +2552,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationTemplateRequest request =
    *       GetApplicationTemplateRequest.newBuilder()
@@ -2536,7 +2583,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationTemplateRequest request =
    *       GetApplicationTemplateRequest.newBuilder()
@@ -2568,7 +2615,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   for (ApplicationTemplate element :
@@ -2601,7 +2648,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   for (ApplicationTemplate element :
@@ -2631,7 +2678,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplatesRequest request =
    *       ListApplicationTemplatesRequest.newBuilder()
@@ -2667,7 +2714,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplatesRequest request =
    *       ListApplicationTemplatesRequest.newBuilder()
@@ -2702,7 +2749,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplatesRequest request =
    *       ListApplicationTemplatesRequest.newBuilder()
@@ -2744,7 +2791,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   ApplicationTemplate applicationTemplate = ApplicationTemplate.newBuilder().build();
@@ -2784,7 +2831,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   ApplicationTemplate applicationTemplate = ApplicationTemplate.newBuilder().build();
@@ -2822,7 +2869,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateApplicationTemplateRequest request =
    *       CreateApplicationTemplateRequest.newBuilder()
@@ -2853,7 +2900,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateApplicationTemplateRequest request =
    *       CreateApplicationTemplateRequest.newBuilder()
@@ -2884,7 +2931,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplate applicationTemplate = ApplicationTemplate.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2921,7 +2968,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateApplicationTemplateRequest request =
    *       UpdateApplicationTemplateRequest.newBuilder()
@@ -2951,7 +2998,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateApplicationTemplateRequest request =
    *       UpdateApplicationTemplateRequest.newBuilder()
@@ -2981,7 +3028,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3024,7 +3071,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3064,7 +3111,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3106,7 +3153,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3146,7 +3193,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ImportApplicationTemplateRequest request =
    *       ImportApplicationTemplateRequest.newBuilder()
@@ -3179,7 +3226,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ImportApplicationTemplateRequest request =
    *       ImportApplicationTemplateRequest.newBuilder()
@@ -3212,7 +3259,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3243,7 +3290,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3272,7 +3319,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationTemplateRequest request =
    *       DeleteApplicationTemplateRequest.newBuilder()
@@ -3304,7 +3351,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationTemplateRequest request =
    *       DeleteApplicationTemplateRequest.newBuilder()
@@ -3337,7 +3384,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3369,7 +3416,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3398,7 +3445,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CommitApplicationTemplateRequest request =
    *       CommitApplicationTemplateRequest.newBuilder()
@@ -3430,7 +3477,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CommitApplicationTemplateRequest request =
    *       CommitApplicationTemplateRequest.newBuilder()
@@ -3462,7 +3509,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3495,7 +3542,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3526,7 +3573,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SnapshotApplicationTemplateRequest request =
    *       SnapshotApplicationTemplateRequest.newBuilder()
@@ -3559,7 +3606,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SnapshotApplicationTemplateRequest request =
    *       SnapshotApplicationTemplateRequest.newBuilder()
@@ -3594,7 +3641,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SnapshotApplicationTemplateRequest request =
    *       SnapshotApplicationTemplateRequest.newBuilder()
@@ -3628,7 +3675,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3663,7 +3710,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3695,7 +3742,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateIaCRequest request =
    *       GenerateApplicationTemplateIaCRequest.newBuilder()
@@ -3732,7 +3779,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateIaCRequest request =
    *       GenerateApplicationTemplateIaCRequest.newBuilder()
@@ -3769,7 +3816,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -3804,7 +3851,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -3837,7 +3884,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationTemplateIaCRequest request =
    *       ExportApplicationTemplateIaCRequest.newBuilder()
@@ -3874,7 +3921,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationTemplateIaCRequest request =
    *       ExportApplicationTemplateIaCRequest.newBuilder()
@@ -3913,7 +3960,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationTemplateIaCRequest request =
    *       ExportApplicationTemplateIaCRequest.newBuilder()
@@ -3949,7 +3996,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateRevisionName name =
    *       ApplicationTemplateRevisionName.of(
@@ -3984,7 +4031,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateRevisionName.of(
@@ -4018,7 +4065,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateRevisionIaCRequest request =
    *       GenerateApplicationTemplateRevisionIaCRequest.newBuilder()
@@ -4059,7 +4106,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateRevisionIaCRequest request =
    *       GenerateApplicationTemplateRevisionIaCRequest.newBuilder()
@@ -4100,7 +4147,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateRevisionName name =
    *       ApplicationTemplateRevisionName.of(
@@ -4135,7 +4182,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateRevisionName.of(
@@ -4169,7 +4216,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationTemplateRevisionIaCRequest request =
    *       ExportApplicationTemplateRevisionIaCRequest.newBuilder()
@@ -4211,7 +4258,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationTemplateRevisionIaCRequest request =
    *       ExportApplicationTemplateRevisionIaCRequest.newBuilder()
@@ -4256,7 +4303,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationTemplateRevisionIaCRequest request =
    *       ExportApplicationTemplateRevisionIaCRequest.newBuilder()
@@ -4294,7 +4341,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ComponentName name =
    *       ComponentName.of(
@@ -4323,7 +4370,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ComponentName.of(
@@ -4352,7 +4399,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetComponentRequest request =
    *       GetComponentRequest.newBuilder()
@@ -4387,7 +4434,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetComponentRequest request =
    *       GetComponentRequest.newBuilder()
@@ -4421,7 +4468,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName parent =
    *       ApplicationTemplateName.of(
@@ -4455,7 +4502,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -4485,7 +4532,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListComponentsRequest request =
    *       ListComponentsRequest.newBuilder()
@@ -4522,7 +4569,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListComponentsRequest request =
    *       ListComponentsRequest.newBuilder()
@@ -4560,7 +4607,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListComponentsRequest request =
    *       ListComponentsRequest.newBuilder()
@@ -4604,7 +4651,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName parent =
    *       ApplicationTemplateName.of(
@@ -4642,7 +4689,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -4679,7 +4726,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateComponentRequest request =
    *       CreateComponentRequest.newBuilder()
@@ -4712,7 +4759,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateComponentRequest request =
    *       CreateComponentRequest.newBuilder()
@@ -4745,7 +4792,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   Component component = Component.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4778,7 +4825,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateComponentRequest request =
    *       UpdateComponentRequest.newBuilder()
@@ -4807,7 +4854,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateComponentRequest request =
    *       UpdateComponentRequest.newBuilder()
@@ -4836,7 +4883,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ComponentName name =
    *       ComponentName.of(
@@ -4865,7 +4912,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ComponentName.of(
@@ -4894,7 +4941,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteComponentRequest request =
    *       DeleteComponentRequest.newBuilder()
@@ -4930,7 +4977,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteComponentRequest request =
    *       DeleteComponentRequest.newBuilder()
@@ -4965,7 +5012,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ConnectionName name =
    *       ConnectionName.of(
@@ -4999,7 +5046,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ConnectionName.of(
@@ -5033,7 +5080,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetConnectionRequest request =
    *       GetConnectionRequest.newBuilder()
@@ -5069,7 +5116,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetConnectionRequest request =
    *       GetConnectionRequest.newBuilder()
@@ -5104,7 +5151,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ComponentName parent =
    *       ComponentName.of(
@@ -5137,7 +5184,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ComponentName.of(
@@ -5168,7 +5215,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -5209,7 +5256,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -5251,7 +5298,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListConnectionsRequest request =
    *       ListConnectionsRequest.newBuilder()
@@ -5300,7 +5347,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ComponentName parent =
    *       ComponentName.of(
@@ -5338,7 +5385,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ComponentName.of(
@@ -5377,7 +5424,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateConnectionRequest request =
    *       CreateConnectionRequest.newBuilder()
@@ -5414,7 +5461,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateConnectionRequest request =
    *       CreateConnectionRequest.newBuilder()
@@ -5451,7 +5498,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   Connection connection = Connection.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5485,7 +5532,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateConnectionRequest request =
    *       UpdateConnectionRequest.newBuilder()
@@ -5514,7 +5561,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateConnectionRequest request =
    *       UpdateConnectionRequest.newBuilder()
@@ -5543,7 +5590,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ConnectionName name =
    *       ConnectionName.of(
@@ -5577,7 +5624,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ConnectionName.of(
@@ -5611,7 +5658,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteConnectionRequest request =
    *       DeleteConnectionRequest.newBuilder()
@@ -5647,7 +5694,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteConnectionRequest request =
    *       DeleteConnectionRequest.newBuilder()
@@ -5682,7 +5729,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateRevisionName name =
    *       ApplicationTemplateRevisionName.of(
@@ -5715,7 +5762,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateRevisionName.of(
@@ -5746,7 +5793,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationTemplateRevisionRequest request =
    *       GetApplicationTemplateRevisionRequest.newBuilder()
@@ -5783,7 +5830,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationTemplateRevisionRequest request =
    *       GetApplicationTemplateRevisionRequest.newBuilder()
@@ -5819,7 +5866,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName parent =
    *       ApplicationTemplateName.of(
@@ -5854,7 +5901,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -5887,7 +5934,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplateRevisionsRequest request =
    *       ListApplicationTemplateRevisionsRequest.newBuilder()
@@ -5926,7 +5973,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplateRevisionsRequest request =
    *       ListApplicationTemplateRevisionsRequest.newBuilder()
@@ -5965,7 +6012,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplateRevisionsRequest request =
    *       ListApplicationTemplateRevisionsRequest.newBuilder()
@@ -6011,7 +6058,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateRevisionName name =
    *       ApplicationTemplateRevisionName.of(
@@ -6043,7 +6090,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateRevisionName.of(
@@ -6073,7 +6120,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationTemplateRevisionRequest request =
    *       DeleteApplicationTemplateRevisionRequest.newBuilder()
@@ -6109,7 +6156,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationTemplateRevisionRequest request =
    *       DeleteApplicationTemplateRevisionRequest.newBuilder()
@@ -6145,7 +6192,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogName name = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]");
    *   Catalog response = designCenterClient.getCatalog(name);
@@ -6173,7 +6220,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]").toString();
    *   Catalog response = designCenterClient.getCatalog(name);
@@ -6200,7 +6247,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetCatalogRequest request =
    *       GetCatalogRequest.newBuilder()
@@ -6228,7 +6275,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetCatalogRequest request =
    *       GetCatalogRequest.newBuilder()
@@ -6255,7 +6302,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   for (Catalog element : designCenterClient.listCatalogs(parent).iterateAll()) {
@@ -6287,7 +6334,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   for (Catalog element : designCenterClient.listCatalogs(parent).iterateAll()) {
@@ -6316,7 +6363,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogsRequest request =
    *       ListCatalogsRequest.newBuilder()
@@ -6350,7 +6397,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogsRequest request =
    *       ListCatalogsRequest.newBuilder()
@@ -6385,7 +6432,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogsRequest request =
    *       ListCatalogsRequest.newBuilder()
@@ -6425,7 +6472,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   Catalog catalog = Catalog.newBuilder().build();
@@ -6462,7 +6509,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   Catalog catalog = Catalog.newBuilder().build();
@@ -6498,7 +6545,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogRequest request =
    *       CreateCatalogRequest.newBuilder()
@@ -6528,7 +6575,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogRequest request =
    *       CreateCatalogRequest.newBuilder()
@@ -6557,7 +6604,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   Catalog catalog = Catalog.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6587,7 +6634,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateCatalogRequest request =
    *       UpdateCatalogRequest.newBuilder()
@@ -6616,7 +6663,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateCatalogRequest request =
    *       UpdateCatalogRequest.newBuilder()
@@ -6644,7 +6691,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogName name = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]");
    *   designCenterClient.deleteCatalogAsync(name).get();
@@ -6673,7 +6720,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]").toString();
    *   designCenterClient.deleteCatalogAsync(name).get();
@@ -6700,7 +6747,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogRequest request =
    *       DeleteCatalogRequest.newBuilder()
@@ -6730,7 +6777,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogRequest request =
    *       DeleteCatalogRequest.newBuilder()
@@ -6760,7 +6807,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogRequest request =
    *       DeleteCatalogRequest.newBuilder()
@@ -6788,7 +6835,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]");
    *   CatalogTemplate catalogTemplate = CatalogTemplate.newBuilder().build();
@@ -6826,7 +6873,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]").toString();
    *   CatalogTemplate catalogTemplate = CatalogTemplate.newBuilder().build();
@@ -6864,7 +6911,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogTemplateRequest request =
    *       CreateCatalogTemplateRequest.newBuilder()
@@ -6895,7 +6942,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogTemplateRequest request =
    *       CreateCatalogTemplateRequest.newBuilder()
@@ -6927,7 +6974,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplateName name =
    *       CatalogTemplateName.of(
@@ -6959,7 +7006,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       CatalogTemplateName.of(
@@ -6990,7 +7037,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetCatalogTemplateRequest request =
    *       GetCatalogTemplateRequest.newBuilder()
@@ -7021,7 +7068,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetCatalogTemplateRequest request =
    *       GetCatalogTemplateRequest.newBuilder()
@@ -7053,7 +7100,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]");
    *   for (CatalogTemplate element : designCenterClient.listCatalogTemplates(parent).iterateAll()) {
@@ -7086,7 +7133,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]").toString();
    *   for (CatalogTemplate element : designCenterClient.listCatalogTemplates(parent).iterateAll()) {
@@ -7116,7 +7163,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogTemplatesRequest request =
    *       ListCatalogTemplatesRequest.newBuilder()
@@ -7153,7 +7200,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogTemplatesRequest request =
    *       ListCatalogTemplatesRequest.newBuilder()
@@ -7189,7 +7236,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogTemplatesRequest request =
    *       ListCatalogTemplatesRequest.newBuilder()
@@ -7232,7 +7279,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplate catalogTemplate = CatalogTemplate.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7270,7 +7317,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateCatalogTemplateRequest request =
    *       UpdateCatalogTemplateRequest.newBuilder()
@@ -7299,7 +7346,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateCatalogTemplateRequest request =
    *       UpdateCatalogTemplateRequest.newBuilder()
@@ -7329,7 +7376,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplateName name =
    *       CatalogTemplateName.of(
@@ -7362,7 +7409,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       CatalogTemplateName.of(
@@ -7393,7 +7440,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogTemplateRequest request =
    *       DeleteCatalogTemplateRequest.newBuilder()
@@ -7426,7 +7473,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogTemplateRequest request =
    *       DeleteCatalogTemplateRequest.newBuilder()
@@ -7459,7 +7506,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogTemplateRequest request =
    *       DeleteCatalogTemplateRequest.newBuilder()
@@ -7492,7 +7539,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]");
    *   Share share = Share.newBuilder().build();
@@ -7528,7 +7575,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]").toString();
    *   Share share = Share.newBuilder().build();
@@ -7564,7 +7611,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateShareRequest request =
    *       CreateShareRequest.newBuilder()
@@ -7596,7 +7643,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateShareRequest request =
    *       CreateShareRequest.newBuilder()
@@ -7628,7 +7675,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateShareRequest request =
    *       CreateShareRequest.newBuilder()
@@ -7658,7 +7705,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogName parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]");
    *   for (Share element : designCenterClient.listShares(parent).iterateAll()) {
@@ -7687,7 +7734,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = CatalogName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]").toString();
    *   for (Share element : designCenterClient.listShares(parent).iterateAll()) {
@@ -7715,7 +7762,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharesRequest request =
    *       ListSharesRequest.newBuilder()
@@ -7749,7 +7796,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharesRequest request =
    *       ListSharesRequest.newBuilder()
@@ -7782,7 +7829,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharesRequest request =
    *       ListSharesRequest.newBuilder()
@@ -7822,7 +7869,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ShareName name = ShareName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[SHARE]");
    *   Share response = designCenterClient.getShare(name);
@@ -7850,7 +7897,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ShareName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[SHARE]").toString();
@@ -7878,7 +7925,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetShareRequest request =
    *       GetShareRequest.newBuilder()
@@ -7908,7 +7955,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetShareRequest request =
    *       GetShareRequest.newBuilder()
@@ -7937,7 +7984,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ShareName name = ShareName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[SHARE]");
    *   designCenterClient.deleteShareAsync(name).get();
@@ -7966,7 +8013,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ShareName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[SHARE]").toString();
@@ -7994,7 +8041,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteShareRequest request =
    *       DeleteShareRequest.newBuilder()
@@ -8025,7 +8072,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteShareRequest request =
    *       DeleteShareRequest.newBuilder()
@@ -8056,7 +8103,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteShareRequest request =
    *       DeleteShareRequest.newBuilder()
@@ -8086,7 +8133,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ShareName name = ShareName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[SHARE]");
    *   Share response = designCenterClient.syncShareAsync(name).get();
@@ -8115,7 +8162,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ShareName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[CATALOG]", "[SHARE]").toString();
@@ -8144,7 +8191,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SyncShareRequest request =
    *       SyncShareRequest.newBuilder()
@@ -8175,7 +8222,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SyncShareRequest request =
    *       SyncShareRequest.newBuilder()
@@ -8207,7 +8254,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SyncShareRequest request =
    *       SyncShareRequest.newBuilder()
@@ -8236,7 +8283,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SharedTemplateName name =
    *       SharedTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]");
@@ -8267,7 +8314,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       SharedTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]")
@@ -8296,7 +8343,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetSharedTemplateRequest request =
    *       GetSharedTemplateRequest.newBuilder()
@@ -8326,7 +8373,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetSharedTemplateRequest request =
    *       GetSharedTemplateRequest.newBuilder()
@@ -8356,7 +8403,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   for (SharedTemplate element : designCenterClient.listSharedTemplates(parent).iterateAll()) {
@@ -8388,7 +8435,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   for (SharedTemplate element : designCenterClient.listSharedTemplates(parent).iterateAll()) {
@@ -8418,7 +8465,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharedTemplatesRequest request =
    *       ListSharedTemplatesRequest.newBuilder()
@@ -8453,7 +8500,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharedTemplatesRequest request =
    *       ListSharedTemplatesRequest.newBuilder()
@@ -8488,7 +8535,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharedTemplatesRequest request =
    *       ListSharedTemplatesRequest.newBuilder()
@@ -8530,7 +8577,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SharedTemplateRevisionName name =
    *       SharedTemplateRevisionName.of(
@@ -8563,7 +8610,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       SharedTemplateRevisionName.of(
@@ -8594,7 +8641,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetSharedTemplateRevisionRequest request =
    *       GetSharedTemplateRevisionRequest.newBuilder()
@@ -8626,7 +8673,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetSharedTemplateRevisionRequest request =
    *       GetSharedTemplateRevisionRequest.newBuilder()
@@ -8658,7 +8705,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SharedTemplateName parent =
    *       SharedTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]");
@@ -8694,7 +8741,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       SharedTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]")
@@ -8728,7 +8775,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharedTemplateRevisionsRequest request =
    *       ListSharedTemplateRevisionsRequest.newBuilder()
@@ -8766,7 +8813,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharedTemplateRevisionsRequest request =
    *       ListSharedTemplateRevisionsRequest.newBuilder()
@@ -8804,7 +8851,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListSharedTemplateRevisionsRequest request =
    *       ListSharedTemplateRevisionsRequest.newBuilder()
@@ -8840,6 +8887,143 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
+   * Fetches the assessment report of a shared template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   SharedTemplateRevisionName name =
+   *       SharedTemplateRevisionName.of(
+   *           "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]");
+   *   FetchSharedTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchSharedTemplateRevisionAssessmentReport(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The shared template revision name in the following format:
+   *     `projects/{project}/locations/{location}/spaces/{space}/sharedTemplates/{shared_template}/revisions/{revision}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchSharedTemplateRevisionAssessmentReportResponse
+      fetchSharedTemplateRevisionAssessmentReport(@Nullable SharedTemplateRevisionName name) {
+    FetchSharedTemplateRevisionAssessmentReportRequest request =
+        FetchSharedTemplateRevisionAssessmentReportRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .build();
+    return fetchSharedTemplateRevisionAssessmentReport(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a shared template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   String name =
+   *       SharedTemplateRevisionName.of(
+   *               "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]")
+   *           .toString();
+   *   FetchSharedTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchSharedTemplateRevisionAssessmentReport(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The shared template revision name in the following format:
+   *     `projects/{project}/locations/{location}/spaces/{space}/sharedTemplates/{shared_template}/revisions/{revision}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchSharedTemplateRevisionAssessmentReportResponse
+      fetchSharedTemplateRevisionAssessmentReport(String name) {
+    FetchSharedTemplateRevisionAssessmentReportRequest request =
+        FetchSharedTemplateRevisionAssessmentReportRequest.newBuilder().setName(name).build();
+    return fetchSharedTemplateRevisionAssessmentReport(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a shared template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   FetchSharedTemplateRevisionAssessmentReportRequest request =
+   *       FetchSharedTemplateRevisionAssessmentReportRequest.newBuilder()
+   *           .setName(
+   *               SharedTemplateRevisionName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]")
+   *                   .toString())
+   *           .build();
+   *   FetchSharedTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchSharedTemplateRevisionAssessmentReport(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchSharedTemplateRevisionAssessmentReportResponse
+      fetchSharedTemplateRevisionAssessmentReport(
+          FetchSharedTemplateRevisionAssessmentReportRequest request) {
+    return fetchSharedTemplateRevisionAssessmentReportCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a shared template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   FetchSharedTemplateRevisionAssessmentReportRequest request =
+   *       FetchSharedTemplateRevisionAssessmentReportRequest.newBuilder()
+   *           .setName(
+   *               SharedTemplateRevisionName.of(
+   *                       "[PROJECT]", "[LOCATION]", "[SPACE]", "[SHARED_TEMPLATE]", "[REVISION]")
+   *                   .toString())
+   *           .build();
+   *   ApiFuture<FetchSharedTemplateRevisionAssessmentReportResponse> future =
+   *       designCenterClient
+   *           .fetchSharedTemplateRevisionAssessmentReportCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   FetchSharedTemplateRevisionAssessmentReportResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportCallable() {
+    return stub.fetchSharedTemplateRevisionAssessmentReportCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
    * Creates a template revision.
    *
    * <p>Sample code:
@@ -8849,7 +9033,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplateName parent =
    *       CatalogTemplateName.of(
@@ -8897,7 +9081,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       CatalogTemplateName.of(
@@ -8946,7 +9130,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogTemplateRevisionRequest request =
    *       CreateCatalogTemplateRevisionRequest.newBuilder()
@@ -8981,7 +9165,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogTemplateRevisionRequest request =
    *       CreateCatalogTemplateRevisionRequest.newBuilder()
@@ -9016,7 +9200,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateCatalogTemplateRevisionRequest request =
    *       CreateCatalogTemplateRevisionRequest.newBuilder()
@@ -9050,7 +9234,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplateRevisionName name =
    *       CatalogTemplateRevisionName.of(
@@ -9087,7 +9271,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       CatalogTemplateRevisionName.of(
@@ -9122,7 +9306,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetCatalogTemplateRevisionRequest request =
    *       GetCatalogTemplateRevisionRequest.newBuilder()
@@ -9159,7 +9343,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetCatalogTemplateRevisionRequest request =
    *       GetCatalogTemplateRevisionRequest.newBuilder()
@@ -9196,7 +9380,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplateName parent =
    *       CatalogTemplateName.of(
@@ -9232,7 +9416,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       CatalogTemplateName.of(
@@ -9267,7 +9451,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogTemplateRevisionsRequest request =
    *       ListCatalogTemplateRevisionsRequest.newBuilder()
@@ -9306,7 +9490,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogTemplateRevisionsRequest request =
    *       ListCatalogTemplateRevisionsRequest.newBuilder()
@@ -9345,7 +9529,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListCatalogTemplateRevisionsRequest request =
    *       ListCatalogTemplateRevisionsRequest.newBuilder()
@@ -9382,6 +9566,163 @@ public class DesignCenterClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
+   * Fetches the assessment report of a catalog template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   CatalogTemplateRevisionName name =
+   *       CatalogTemplateRevisionName.of(
+   *           "[PROJECT]",
+   *           "[LOCATION]",
+   *           "[SPACE]",
+   *           "[CATALOG]",
+   *           "[CATALOG_TEMPLATE]",
+   *           "[REVISION]");
+   *   FetchCatalogTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchCatalogTemplateRevisionAssessmentReport(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The catalog template revision name in the following format:
+   *     `projects/{project}/locations/{location}/spaces/{space}/catalogs/{catalog}/templates/{template}/revisions/{revision}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchCatalogTemplateRevisionAssessmentReportResponse
+      fetchCatalogTemplateRevisionAssessmentReport(@Nullable CatalogTemplateRevisionName name) {
+    FetchCatalogTemplateRevisionAssessmentReportRequest request =
+        FetchCatalogTemplateRevisionAssessmentReportRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .build();
+    return fetchCatalogTemplateRevisionAssessmentReport(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a catalog template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   String name =
+   *       CatalogTemplateRevisionName.of(
+   *               "[PROJECT]",
+   *               "[LOCATION]",
+   *               "[SPACE]",
+   *               "[CATALOG]",
+   *               "[CATALOG_TEMPLATE]",
+   *               "[REVISION]")
+   *           .toString();
+   *   FetchCatalogTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchCatalogTemplateRevisionAssessmentReport(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The catalog template revision name in the following format:
+   *     `projects/{project}/locations/{location}/spaces/{space}/catalogs/{catalog}/templates/{template}/revisions/{revision}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchCatalogTemplateRevisionAssessmentReportResponse
+      fetchCatalogTemplateRevisionAssessmentReport(String name) {
+    FetchCatalogTemplateRevisionAssessmentReportRequest request =
+        FetchCatalogTemplateRevisionAssessmentReportRequest.newBuilder().setName(name).build();
+    return fetchCatalogTemplateRevisionAssessmentReport(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a catalog template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   FetchCatalogTemplateRevisionAssessmentReportRequest request =
+   *       FetchCatalogTemplateRevisionAssessmentReportRequest.newBuilder()
+   *           .setName(
+   *               CatalogTemplateRevisionName.of(
+   *                       "[PROJECT]",
+   *                       "[LOCATION]",
+   *                       "[SPACE]",
+   *                       "[CATALOG]",
+   *                       "[CATALOG_TEMPLATE]",
+   *                       "[REVISION]")
+   *                   .toString())
+   *           .build();
+   *   FetchCatalogTemplateRevisionAssessmentReportResponse response =
+   *       designCenterClient.fetchCatalogTemplateRevisionAssessmentReport(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final FetchCatalogTemplateRevisionAssessmentReportResponse
+      fetchCatalogTemplateRevisionAssessmentReport(
+          FetchCatalogTemplateRevisionAssessmentReportRequest request) {
+    return fetchCatalogTemplateRevisionAssessmentReportCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Fetches the assessment report of a catalog template revision if present.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
+   *   FetchCatalogTemplateRevisionAssessmentReportRequest request =
+   *       FetchCatalogTemplateRevisionAssessmentReportRequest.newBuilder()
+   *           .setName(
+   *               CatalogTemplateRevisionName.of(
+   *                       "[PROJECT]",
+   *                       "[LOCATION]",
+   *                       "[SPACE]",
+   *                       "[CATALOG]",
+   *                       "[CATALOG_TEMPLATE]",
+   *                       "[REVISION]")
+   *                   .toString())
+   *           .build();
+   *   ApiFuture<FetchCatalogTemplateRevisionAssessmentReportResponse> future =
+   *       designCenterClient
+   *           .fetchCatalogTemplateRevisionAssessmentReportCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   FetchCatalogTemplateRevisionAssessmentReportResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportCallable() {
+    return stub.fetchCatalogTemplateRevisionAssessmentReportCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
    * Deletes a template revision.
    *
    * <p>Sample code:
@@ -9391,7 +9732,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CatalogTemplateRevisionName name =
    *       CatalogTemplateRevisionName.of(
@@ -9428,7 +9769,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       CatalogTemplateRevisionName.of(
@@ -9464,7 +9805,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogTemplateRevisionRequest request =
    *       DeleteCatalogTemplateRevisionRequest.newBuilder()
@@ -9501,7 +9842,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogTemplateRevisionRequest request =
    *       DeleteCatalogTemplateRevisionRequest.newBuilder()
@@ -9538,7 +9879,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteCatalogTemplateRevisionRequest request =
    *       DeleteCatalogTemplateRevisionRequest.newBuilder()
@@ -9575,7 +9916,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   Application application = Application.newBuilder().build();
@@ -9613,7 +9954,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   Application application = Application.newBuilder().build();
@@ -9651,7 +9992,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateApplicationRequest request =
    *       CreateApplicationRequest.newBuilder()
@@ -9681,7 +10022,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreateApplicationRequest request =
    *       CreateApplicationRequest.newBuilder()
@@ -9711,7 +10052,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -9740,7 +10081,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -9768,7 +10109,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationRequest request =
    *       GetApplicationRequest.newBuilder()
@@ -9798,7 +10139,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationRequest request =
    *       GetApplicationRequest.newBuilder()
@@ -9828,7 +10169,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   for (Application element : designCenterClient.listApplications(parent).iterateAll()) {
@@ -9859,7 +10200,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   for (Application element : designCenterClient.listApplications(parent).iterateAll()) {
@@ -9888,7 +10229,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationsRequest request =
    *       ListApplicationsRequest.newBuilder()
@@ -9922,7 +10263,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationsRequest request =
    *       ListApplicationsRequest.newBuilder()
@@ -9957,7 +10298,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationsRequest request =
    *       ListApplicationsRequest.newBuilder()
@@ -9999,7 +10340,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   Application application = Application.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10032,7 +10373,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateApplicationRequest request =
    *       UpdateApplicationRequest.newBuilder()
@@ -10061,7 +10402,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdateApplicationRequest request =
    *       UpdateApplicationRequest.newBuilder()
@@ -10090,7 +10431,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -10122,7 +10463,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -10150,7 +10491,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationRequest request =
    *       DeleteApplicationRequest.newBuilder()
@@ -10182,7 +10523,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationRequest request =
    *       DeleteApplicationRequest.newBuilder()
@@ -10214,7 +10555,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeleteApplicationRequest request =
    *       DeleteApplicationRequest.newBuilder()
@@ -10245,7 +10586,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -10277,7 +10618,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -10306,7 +10647,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeployApplicationRequest request =
    *       DeployApplicationRequest.newBuilder()
@@ -10341,7 +10682,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeployApplicationRequest request =
    *       DeployApplicationRequest.newBuilder()
@@ -10377,7 +10718,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeployApplicationRequest request =
    *       DeployApplicationRequest.newBuilder()
@@ -10411,7 +10752,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -10443,7 +10784,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -10473,7 +10814,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   PreviewApplicationRequest request =
    *       PreviewApplicationRequest.newBuilder()
@@ -10507,7 +10848,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   PreviewApplicationRequest request =
    *       PreviewApplicationRequest.newBuilder()
@@ -10541,7 +10882,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   PreviewApplicationRequest request =
    *       PreviewApplicationRequest.newBuilder()
@@ -10573,7 +10914,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -10606,7 +10947,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -10637,7 +10978,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   FetchApplicationAssessmentReportRequest request =
    *       FetchApplicationAssessmentReportRequest.newBuilder()
@@ -10669,7 +11010,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   FetchApplicationAssessmentReportRequest request =
    *       FetchApplicationAssessmentReportRequest.newBuilder()
@@ -10701,7 +11042,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -10734,7 +11075,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -10765,7 +11106,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationAssessmentReportRequest request =
    *       GenerateApplicationAssessmentReportRequest.newBuilder()
@@ -10797,7 +11138,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationAssessmentReportRequest request =
    *       GenerateApplicationAssessmentReportRequest.newBuilder()
@@ -10833,7 +11174,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationAssessmentReportRequest request =
    *       GenerateApplicationAssessmentReportRequest.newBuilder()
@@ -10864,7 +11205,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -10899,7 +11240,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -10932,7 +11273,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateAssessmentReportRequest request =
    *       GenerateApplicationTemplateAssessmentReportRequest.newBuilder()
@@ -10968,7 +11309,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateAssessmentReportRequest request =
    *       GenerateApplicationTemplateAssessmentReportRequest.newBuilder()
@@ -11007,7 +11348,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationTemplateAssessmentReportRequest request =
    *       GenerateApplicationTemplateAssessmentReportRequest.newBuilder()
@@ -11044,7 +11385,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName spaceName = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   GenerateAssessmentReportResponse response =
@@ -11080,7 +11421,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String spaceName = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   GenerateAssessmentReportResponse response =
@@ -11114,7 +11455,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateAssessmentReportRequest request =
    *       GenerateAssessmentReportRequest.newBuilder()
@@ -11150,7 +11491,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateAssessmentReportRequest request =
    *       GenerateAssessmentReportRequest.newBuilder()
@@ -11187,7 +11528,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateAssessmentReportRequest request =
    *       GenerateAssessmentReportRequest.newBuilder()
@@ -11221,7 +11562,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SpaceName name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]");
    *   ByteString terraformPlan = ByteString.EMPTY;
@@ -11258,7 +11599,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name = SpaceName.of("[PROJECT]", "[LOCATION]", "[SPACE]").toString();
    *   ByteString terraformPlan = ByteString.EMPTY;
@@ -11294,7 +11635,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateTerraformPlanAssessmentReportRequest request =
    *       GenerateTerraformPlanAssessmentReportRequest.newBuilder()
@@ -11327,7 +11668,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateTerraformPlanAssessmentReportRequest request =
    *       GenerateTerraformPlanAssessmentReportRequest.newBuilder()
@@ -11363,7 +11704,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateTerraformPlanAssessmentReportRequest request =
    *       GenerateTerraformPlanAssessmentReportRequest.newBuilder()
@@ -11394,7 +11735,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   PolicyName name =
    *       PolicyName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]", "[POLICY]");
@@ -11423,7 +11764,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       PolicyName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]", "[POLICY]")
@@ -11452,7 +11793,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetPolicyRequest request =
    *       GetPolicyRequest.newBuilder()
@@ -11487,7 +11828,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetPolicyRequest request =
    *       GetPolicyRequest.newBuilder()
@@ -11522,7 +11863,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName parent =
    *       ApplicationTemplateName.of(
@@ -11557,7 +11898,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -11589,7 +11930,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListPoliciesRequest request =
    *       ListPoliciesRequest.newBuilder()
@@ -11626,7 +11967,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListPoliciesRequest request =
    *       ListPoliciesRequest.newBuilder()
@@ -11663,7 +12004,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListPoliciesRequest request =
    *       ListPoliciesRequest.newBuilder()
@@ -11706,7 +12047,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName parent =
    *       ApplicationTemplateName.of(
@@ -11748,7 +12089,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -11788,7 +12129,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreatePolicyRequest request =
    *       CreatePolicyRequest.newBuilder()
@@ -11821,7 +12162,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   CreatePolicyRequest request =
    *       CreatePolicyRequest.newBuilder()
@@ -11854,7 +12195,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   Policy policy = Policy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -11886,7 +12227,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdatePolicyRequest request =
    *       UpdatePolicyRequest.newBuilder()
@@ -11915,7 +12256,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   UpdatePolicyRequest request =
    *       UpdatePolicyRequest.newBuilder()
@@ -11944,7 +12285,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   PolicyName name =
    *       PolicyName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]", "[POLICY]");
@@ -11973,7 +12314,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       PolicyName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]", "[POLICY]")
@@ -12002,7 +12343,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeletePolicyRequest request =
    *       DeletePolicyRequest.newBuilder()
@@ -12037,7 +12378,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   DeletePolicyRequest request =
    *       DeletePolicyRequest.newBuilder()
@@ -12071,7 +12412,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = "parent-995424086";
    *   for (Framework element : designCenterClient.fetchFrameworks(parent).iterateAll()) {
@@ -12100,7 +12441,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   FetchFrameworksRequest request =
    *       FetchFrameworksRequest.newBuilder()
@@ -12134,7 +12475,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   FetchFrameworksRequest request =
    *       FetchFrameworksRequest.newBuilder()
@@ -12169,7 +12510,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   FetchFrameworksRequest request =
    *       FetchFrameworksRequest.newBuilder()
@@ -12211,7 +12552,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -12242,7 +12583,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -12270,7 +12611,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationIaCRequest request =
    *       GenerateApplicationIaCRequest.newBuilder()
@@ -12304,7 +12645,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GenerateApplicationIaCRequest request =
    *       GenerateApplicationIaCRequest.newBuilder()
@@ -12338,7 +12679,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -12370,7 +12711,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -12400,7 +12741,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationIaCRequest request =
    *       ExportApplicationIaCRequest.newBuilder()
@@ -12435,7 +12776,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationIaCRequest request =
    *       ExportApplicationIaCRequest.newBuilder()
@@ -12470,7 +12811,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ExportApplicationIaCRequest request =
    *       ExportApplicationIaCRequest.newBuilder()
@@ -12504,7 +12845,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -12537,7 +12878,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -12567,7 +12908,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ImportApplicationTemplateIaCRequest request =
    *       ImportApplicationTemplateIaCRequest.newBuilder()
@@ -12602,7 +12943,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ImportApplicationTemplateIaCRequest request =
    *       ImportApplicationTemplateIaCRequest.newBuilder()
@@ -12637,7 +12978,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName name =
    *       ApplicationTemplateName.of(
@@ -12670,7 +13011,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -12701,7 +13042,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   IngestApplicationTemplateIaCRequest request =
    *       IngestApplicationTemplateIaCRequest.newBuilder()
@@ -12736,7 +13077,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   IngestApplicationTemplateIaCRequest request =
    *       IngestApplicationTemplateIaCRequest.newBuilder()
@@ -12773,7 +13114,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   IngestApplicationTemplateIaCRequest request =
    *       IngestApplicationTemplateIaCRequest.newBuilder()
@@ -12807,7 +13148,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -12837,7 +13178,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -12865,7 +13206,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ImportApplicationIaCRequest request =
    *       ImportApplicationIaCRequest.newBuilder()
@@ -12898,7 +13239,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ImportApplicationIaCRequest request =
    *       ImportApplicationIaCRequest.newBuilder()
@@ -12931,7 +13272,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String apphubApplication = "apphubApplication104302972";
@@ -12973,7 +13314,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String apphubApplication = "apphubApplication104302972";
@@ -13015,7 +13356,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   RegisterAppHubApplicationResourcesRequest request =
    *       RegisterAppHubApplicationResourcesRequest.newBuilder()
@@ -13046,7 +13387,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   RegisterAppHubApplicationResourcesRequest request =
    *       RegisterAppHubApplicationResourcesRequest.newBuilder()
@@ -13081,7 +13422,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   RegisterAppHubApplicationResourcesRequest request =
    *       RegisterAppHubApplicationResourcesRequest.newBuilder()
@@ -13111,7 +13452,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateName parent =
    *       ApplicationTemplateName.of(
@@ -13148,7 +13489,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String parent =
    *       ApplicationTemplateName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION_TEMPLATE]")
@@ -13183,7 +13524,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplateSystemRevisionsRequest request =
    *       ListApplicationTemplateSystemRevisionsRequest.newBuilder()
@@ -13222,7 +13563,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplateSystemRevisionsRequest request =
    *       ListApplicationTemplateSystemRevisionsRequest.newBuilder()
@@ -13263,7 +13604,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListApplicationTemplateSystemRevisionsRequest request =
    *       ListApplicationTemplateSystemRevisionsRequest.newBuilder()
@@ -13310,7 +13651,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationTemplateSystemRevisionName name =
    *       ApplicationTemplateSystemRevisionName.of(
@@ -13344,7 +13685,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationTemplateSystemRevisionName.of(
@@ -13380,7 +13721,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationTemplateSystemRevisionRequest request =
    *       GetApplicationTemplateSystemRevisionRequest.newBuilder()
@@ -13417,7 +13758,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetApplicationTemplateSystemRevisionRequest request =
    *       GetApplicationTemplateSystemRevisionRequest.newBuilder()
@@ -13462,7 +13803,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ApplicationName name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]");
@@ -13502,7 +13843,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   String name =
    *       ApplicationName.of("[PROJECT]", "[LOCATION]", "[SPACE]", "[APPLICATION]").toString();
@@ -13539,7 +13880,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   RecommendIAMRolesRequest request =
    *       RecommendIAMRolesRequest.newBuilder()
@@ -13578,7 +13919,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   RecommendIAMRolesRequest request =
    *       RecommendIAMRolesRequest.newBuilder()
@@ -13618,7 +13959,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   RecommendIAMRolesRequest request =
    *       RecommendIAMRolesRequest.newBuilder()
@@ -13660,7 +14001,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -13705,7 +14046,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -13751,7 +14092,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -13790,7 +14131,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = designCenterClient.getLocation(request);
@@ -13815,7 +14156,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = designCenterClient.getLocationCallable().futureCall(request);
@@ -13841,7 +14182,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -13873,7 +14214,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -13903,7 +14244,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -13933,7 +14274,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -13966,7 +14307,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -14000,7 +14341,7 @@ public class DesignCenterClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DesignCenterClient designCenterClient = DesignCenterClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

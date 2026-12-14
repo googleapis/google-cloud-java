@@ -49,8 +49,16 @@ import org.jspecify.annotations.Nullable;
  * gcp.storage.client.ttfb} for gRPC calls, and publishes the peer-detected {@code network.path} to
  * the call's {@link StorageMetricsContext}.
  *
+ * <p>Resolves {@link StorageMetricsContext} from {@link CallOptions} first (which survives thread
+ * hops) and falls back to {@link StorageMetricsContext#fromContext(Context)} from {@code
+ * Context.current()} when {@link CallOptions} does not carry one (e.g., GAX paged calls).
+ *
  * <p>gRPC {@code gcp.storage.client.ttfb} is recorded on the first response message; calls that
- * close with a trailers-only status and no message (such as error responses) record no TTFB sample.
+ * close with a trailers-only status and no message (such as trailers-only server errors, unlike
+ * HTTP {@code 4xx}/{@code 5xx}) record no TTFB sample.
+ *
+ * <p>When debug metrics are enabled, {@code gcp.storage.client.request.active} is incremented when
+ * a call starts and decremented once on {@code onClose} (or if {@code start} throws).
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -67,16 +75,15 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     this.clock = StorageClientMetrics.monotonicClock(requireNonNull(clock, "clock cannot be null"));
   }
 
-  @VisibleForTesting
-  ApiClock getClock() {
-    return clock;
-  }
-
   @Override
   public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
       MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
     String rpcMethod = method.getFullMethodName();
-    StorageMetricsContext metricsCtx = StorageMetricsContext.from(callOptions);
+    StorageMetricsContext fromCallOptions = StorageMetricsContext.from(callOptions);
+    StorageMetricsContext metricsCtx =
+        fromCallOptions != null
+            ? fromCallOptions
+            : StorageMetricsContext.fromContext(Context.current());
     Context otelContext = metricsCtx != null ? metricsCtx.getOtelContext() : Context.current();
     String operationName =
         metricsCtx != null
@@ -145,8 +152,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
               @Override
               public void onClose(Status status, Metadata trailers) {
                 try {
-                  double durationSeconds =
-                      Math.max(0L, clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
+                  double durationSeconds = (clock.nanoTime() - startTimeNanos) / 1_000_000_000.0;
                   String networkPath = detectNetworkPath(getAttributes());
                   if (metricsCtx != null) {
                     metricsCtx.setNetworkPath(networkPath);
@@ -177,9 +183,9 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
       @Override
       public void sendMessage(ReqT message) {
-        // Re-anchor write TTFB once at the first flush/finish_write (or halfClose below).
+        // Re-anchor write TTFB once on a response-requesting write message (or halfClose below).
         if (!ttfbRecorded.get()
-            && isWriteFlush(message)
+            && requestsWriteResponse(message)
             && ttfbReanchored.compareAndSet(false, true)) {
           ttfbStartNanos.set(clock.nanoTime());
         }
@@ -227,10 +233,10 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   }
 
   @VisibleForTesting
-  static boolean isWriteFlush(Object message) {
+  static boolean requestsWriteResponse(Object message) {
     if (message instanceof BidiWriteObjectRequest) {
       BidiWriteObjectRequest req = (BidiWriteObjectRequest) message;
-      return req.getFlush() || req.getFinishWrite();
+      return req.getStateLookup() || req.getFinishWrite();
     }
     if (message instanceof WriteObjectRequest) {
       return ((WriteObjectRequest) message).getFinishWrite();

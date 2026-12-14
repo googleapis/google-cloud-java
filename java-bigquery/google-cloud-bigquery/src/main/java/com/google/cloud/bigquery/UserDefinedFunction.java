@@ -28,8 +28,8 @@ import java.util.Objects;
  * and produces zero or more rows as output. The output can potentially have a different schema than
  * the input.
  *
- * @see <a href="https://cloud.google.com/bigquery/user-defined-functions">User-Defined Functions
- *     </a>
+ * @see <a href="https://docs.cloud.google.com/bigquery/docs/user-defined-functions">User-Defined
+ *     Functions </a>
  */
 public abstract class UserDefinedFunction implements Serializable {
 
@@ -73,9 +73,9 @@ public abstract class UserDefinedFunction implements Serializable {
   }
 
   /**
-   * If {@link #getType()} is {@link Type#INLINE} this method returns a code blob. If {@link
-   * #getType()} is {@link Type#FROM_URI} the method returns a Google Cloud Storage URI (e.g.
-   * gs://bucket/path).
+   * If {@link #getType()} is {@link UserDefinedFunction.Type#INLINE} this method returns a code
+   * blob. If {@link #getType()} is {@link UserDefinedFunction.Type#FROM_URI} the method returns a
+   * Google Cloud Storage URI (e.g. gs://bucket/path).
    */
   public String getContent() {
     return content;

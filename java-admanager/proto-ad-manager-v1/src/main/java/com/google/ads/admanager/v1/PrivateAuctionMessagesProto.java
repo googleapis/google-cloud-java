@@ -56,34 +56,30 @@ public final class PrivateAuctionMessagesProto extends com.google.protobuf.Gener
       "\n"
           + "6google/ads/admanager/v1/private_auction_messages.proto\022\027google.ads.admanager.v"
           + "1\032\037google/api/field_behavior.proto\032\031goog"
-          + "le/api/resource.proto\032\037google/protobuf/timestamp.proto\"\332\004\n"
+          + "le/api/resource.proto\032\037google/protobuf/timestamp.proto\"\232\004\n"
           + "\016PrivateAuction\022\022\n"
-          + "\004name\030\001 \001(\tB\004\342A\001\010\022\'\n"
-          + "\022private_auction_id\030\002"
-          + " \001(\003B\006\030\001\342A\001\003H\000\210\001\001\022\037\n"
-          + "\014display_name\030\003 \001(\tB\004\342A\001\002H\001\210\001\001\022\036\n"
-          + "\013description\030\004 \001(\tB\004\342A\001\001H\002\210\001\001\022D\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\037\n"
+          + "\014display_name\030\003 \001(\tB\004\342A\001\002H\000\210\001\001\022\036\n"
+          + "\013description\030\004 \001(\tB\004\342A\001\001H\001\210\001\001\022D\n"
           + "\024seller_contact_users\030\t \003(\tB&\342A\001\001\372A\037\n"
           + "\035admanager.googleapis.com/User\022\033\n"
-          + "\010archived\030\006 \001(\010B\004\342A\001\003H\003\210\001\001\022:\n"
-          + "\013create_time\030\007 \001(\0132"
-          + "\032.google.protobuf.TimestampB\004\342A\001\003H\004\210\001\001\022:\n"
+          + "\010archived\030\006 \001(\010B\004\342A\001\003H\002\210\001\001\022:\n"
+          + "\013create_time\030\007"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003H\003\210\001\001\022:\n"
           + "\013update_time\030\010"
-          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003H\005\210\001\001:\211\001\352A\205\001\n"
-          + "\'admanager.googleapis.com/PrivateAuction\0229networks/{ne"
-          + "twork_code}/privateAuctions/{private_auc"
-          + "tion}*\017privateAuctions2\016privateAuctionB\025\n"
-          + "\023_private_auction_idB\017\n\r"
+          + " \001(\0132\032.google.protobuf.TimestampB\004\342A\001\003H\004\210\001\001:\211\001\352A\205\001\n"
+          + "\'admanager.googleapis.com/PrivateAuction\0229networks/{net"
+          + "work_code}/privateAuctions/{private_auction}*\017privateAuctions2\016privateAuctionB\017\n"
+          + "\r"
           + "_display_nameB\016\n"
           + "\014_descriptionB\013\n"
           + "\t_archivedB\016\n"
           + "\014_create_timeB\016\n"
           + "\014_update_timeB\317\001\n"
-          + "\033com.google.ads.admanager.v1B\033PrivateAuctionMessagesProto"
-          + "P\001Z@google.golang.org/genproto/googleapi"
-          + "s/ads/admanager/v1;admanager\252\002\027Google.Ad"
-          + "s.AdManager.V1\312\002\027Google\\Ads\\AdManager\\V1"
-          + "\352\002\032Google::Ads::AdManager::V1b\006proto3"
+          + "\033com.google.ads.admanager.v1B\033PrivateAuct"
+          + "ionMessagesProtoP\001Z@google.golang.org/genproto/googleapis/ads/admanager/v1;adman"
+          + "ager\252\002\027Google.Ads.AdManager.V1\312\002\027Google\\"
+          + "Ads\\AdManager\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -100,7 +96,6 @@ public final class PrivateAuctionMessagesProto extends com.google.protobuf.Gener
             internal_static_google_ads_admanager_v1_PrivateAuction_descriptor,
             new java.lang.String[] {
               "Name",
-              "PrivateAuctionId",
               "DisplayName",
               "Description",
               "SellerContactUsers",

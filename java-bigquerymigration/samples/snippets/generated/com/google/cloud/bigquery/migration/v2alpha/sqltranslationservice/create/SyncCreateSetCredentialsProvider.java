@@ -18,9 +18,9 @@ package com.google.cloud.bigquery.migration.v2alpha.samples;
 
 // [START bigquerymigration_v2alpha_generated_SqlTranslationService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.bigquery.migration.v2alpha.SqlTranslationServiceClient;
 import com.google.cloud.bigquery.migration.v2alpha.SqlTranslationServiceSettings;
-import com.google.cloud.bigquery.migration.v2alpha.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     SqlTranslationServiceSettings sqlTranslationServiceSettings =
         SqlTranslationServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     SqlTranslationServiceClient sqlTranslationServiceClient =
         SqlTranslationServiceClient.create(sqlTranslationServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    sqlTranslationServiceClient.close();
   }
 }
 // [END bigquerymigration_v2alpha_generated_SqlTranslationService_Create_SetCredentialsProvider_sync]

@@ -188,6 +188,18 @@
         }
       }
     },
+    "FeaturedContentRuleService": {
+      "clients": {
+        "grpc": {
+          "libraryClient": "FeaturedContentRuleServiceClient",
+          "rpcs": {
+            "ListFeaturedContentRules": {
+              "methods": ["listFeaturedContentRules", "listFeaturedContentRules", "listFeaturedContentRules", "listFeaturedContentRulesPagedCallable", "listFeaturedContentRulesCallable"]
+            }
+          }
+        }
+      }
+    },
     "FeedsService": {
       "clients": {
         "grpc": {

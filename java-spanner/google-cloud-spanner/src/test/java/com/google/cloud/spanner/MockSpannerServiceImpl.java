@@ -27,7 +27,7 @@ import com.google.common.base.Predicate;
 import com.google.common.base.Stopwatch;
 import com.google.common.base.Throwables;
 import com.google.common.collect.Iterables;
-import com.google.common.util.concurrent.Uninterruptibles;
+import com.google.common.util.concurrent.MoreExecutors;
 import com.google.protobuf.AbstractMessage;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Duration;
@@ -79,6 +79,8 @@ import com.google.spanner.v1.TransactionSelector;
 import com.google.spanner.v1.Type;
 import com.google.spanner.v1.TypeAnnotationCode;
 import com.google.spanner.v1.TypeCode;
+import io.grpc.Context;
+import io.grpc.Contexts;
 import io.grpc.Metadata;
 import io.grpc.ServerServiceDefinition;
 import io.grpc.Status;
@@ -354,6 +356,20 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
     }
 
     /**
+     * Creates a result for the query that detects the dialect and default transaction isolation
+     * level of the database, with the given value for the default transaction isolation level. Use
+     * this to return a value that is not known to the client.
+     */
+    public static StatementResult detectDialectResult(
+        Dialect resultDialect, String defaultIsolationLevelValue) {
+      Map<String, String> options = new LinkedHashMap<>();
+      options.put(DatabaseMetadata.DATABASE_DIALECT_OPTION, resultDialect.toString());
+      options.put(
+          DatabaseMetadata.DEFAULT_TRANSACTION_ISOLATION_OPTION, defaultIsolationLevelValue);
+      return detectDatabaseMetadataResult(options);
+    }
+
+    /**
      * Creates a result for the query that reads the database options that are cached by the client.
      * The result contains one row for each option in the given map. Options that are not in the map
      * are treated as not set.
@@ -618,16 +634,62 @@ public class MockSpannerServiceImpl extends SpannerImplBase implements MockGrpcS
         Queue<Exception> globalExceptions,
         boolean stickyGlobalExceptions,
         CountDownLatch freezeLock) {
-      Uninterruptibles.awaitUninterruptibly(freezeLock);
+      awaitFreezeLock(freezeLock);
+      checkContextCancelled();
       if (minimumExecutionTime > 0 || randomExecutionTime > 0) {
-        Uninterruptibles.sleepUninterruptibly(
-            (randomExecutionTime == 0 ? 0 : RANDOM.nextInt(randomExecutionTime))
-                + minimumExecutionTime,
-            TimeUnit.MILLISECONDS);
+        long sleepTimeMillis =
+            (randomExecutionTime == 0 ? 0L : RANDOM.nextInt(randomExecutionTime))
+                + (long) minimumExecutionTime;
+        if (sleepTimeMillis > 0) {
+          sleepCancelable(sleepTimeMillis);
+        }
       }
       checkException(globalExceptions, stickyGlobalExceptions);
       if (streamIndices.isEmpty()) {
         checkException(this.exceptions, stickyException);
+      }
+    }
+
+    int pendingExceptionCount() {
+      return exceptions.size();
+    }
+
+    private static void awaitFreezeLock(CountDownLatch freezeLock) {
+      if (freezeLock.getCount() == 0) {
+        return;
+      }
+      try {
+        freezeLock.await();
+      } catch (InterruptedException interruptedException) {
+        Thread.currentThread().interrupt();
+        throw Status.CANCELLED.withCause(interruptedException).asRuntimeException();
+      }
+    }
+
+    private static void checkContextCancelled() {
+      Context context = Context.current();
+      if (context.isCancelled()) {
+        throw Contexts.statusFromCancelled(context).asRuntimeException();
+      }
+    }
+
+    private static void sleepCancelable(long sleepTimeMillis) {
+      Context context = Context.current();
+      if (context.isCancelled()) {
+        throw Contexts.statusFromCancelled(context).asRuntimeException();
+      }
+      CountDownLatch cancelLatch = new CountDownLatch(1);
+      Context.CancellationListener listener = ignored -> cancelLatch.countDown();
+      context.addListener(listener, MoreExecutors.directExecutor());
+      try {
+        if (context.isCancelled() || cancelLatch.await(sleepTimeMillis, TimeUnit.MILLISECONDS)) {
+          throw Contexts.statusFromCancelled(context).asRuntimeException();
+        }
+      } catch (InterruptedException interruptedException) {
+        Thread.currentThread().interrupt();
+        throw Status.CANCELLED.withCause(interruptedException).asRuntimeException();
+      } finally {
+        context.removeListener(listener);
       }
     }
 

@@ -56,6 +56,7 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
     negotiationStatus_ = 0;
     marketplaceComment_ = "";
     partnerClientId_ = "";
+    programmaticBuyer_ = "";
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -164,9 +165,9 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
    * from Marketplace. If the buyer updates the Proposal while this is open for
    * local editing, Google will set
    * [newVersionFromBuyer][google.ads.admanager.v1.ProposalMarketplaceInfo.new_version_from_buyer]
-   * to `true`. You will then need to call
-   * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals]
-   * to revert your edits to get the buyer's latest changes.
+   * to `true`. To revert your local edits and get the buyer's latest changes,
+   * call
+   * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals].
    * </pre>
    *
    * <code>optional bool draft_proposal = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -187,9 +188,9 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
    * from Marketplace. If the buyer updates the Proposal while this is open for
    * local editing, Google will set
    * [newVersionFromBuyer][google.ads.admanager.v1.ProposalMarketplaceInfo.new_version_from_buyer]
-   * to `true`. You will then need to call
-   * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals]
-   * to revert your edits to get the buyer's latest changes.
+   * to `true`. To revert your local edits and get the buyer's latest changes,
+   * call
+   * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals].
    * </pre>
    *
    * <code>optional bool draft_proposal = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -386,15 +387,20 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
    *
    *
    * <pre>
-   * Required. The account ID of the buyer that this Proposal is being
-   * negotiated with.
+   * Optional. Deprecated: The account ID of the buyer that this Proposal is
+   * being negotiated with.
    * </pre>
    *
-   * <code>optional int64 buyer_account_id = 9 [(.google.api.field_behavior) = REQUIRED];</code>
+   * <code>
+   * optional int64 buyer_account_id = 9 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.ProposalMarketplaceInfo.buyer_account_id is deprecated. See
+   *     google/ads/admanager/v1/proposal_messages.proto;l=362
    * @return Whether the buyerAccountId field is set.
    */
   @java.lang.Override
+  @java.lang.Deprecated
   public boolean hasBuyerAccountId() {
     return ((bitField0_ & 0x00000020) != 0);
   }
@@ -403,15 +409,20 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
    *
    *
    * <pre>
-   * Required. The account ID of the buyer that this Proposal is being
-   * negotiated with.
+   * Optional. Deprecated: The account ID of the buyer that this Proposal is
+   * being negotiated with.
    * </pre>
    *
-   * <code>optional int64 buyer_account_id = 9 [(.google.api.field_behavior) = REQUIRED];</code>
+   * <code>
+   * optional int64 buyer_account_id = 9 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.ProposalMarketplaceInfo.buyer_account_id is deprecated. See
+   *     google/ads/admanager/v1/proposal_messages.proto;l=362
    * @return The buyerAccountId.
    */
   @java.lang.Override
+  @java.lang.Deprecated
   public long getBuyerAccountId() {
     return buyerAccountId_;
   }
@@ -494,6 +505,90 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
     }
   }
 
+  public static final int PROGRAMMATIC_BUYER_FIELD_NUMBER = 12;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object programmaticBuyer_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The resource name of the
+   * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] that this
+   * Proposal is being negotiated with. Format:
+   * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string programmatic_buyer = 12 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return Whether the programmaticBuyer field is set.
+   */
+  @java.lang.Override
+  public boolean hasProgrammaticBuyer() {
+    return ((bitField0_ & 0x00000080) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The resource name of the
+   * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] that this
+   * Proposal is being negotiated with. Format:
+   * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string programmatic_buyer = 12 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The programmaticBuyer.
+   */
+  @java.lang.Override
+  public java.lang.String getProgrammaticBuyer() {
+    java.lang.Object ref = programmaticBuyer_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      programmaticBuyer_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The resource name of the
+   * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] that this
+   * Proposal is being negotiated with. Format:
+   * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string programmatic_buyer = 12 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for programmaticBuyer.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getProgrammaticBuyerBytes() {
+    java.lang.Object ref = programmaticBuyer_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      programmaticBuyer_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -529,6 +624,9 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
     if (((bitField0_ & 0x00000040) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 10, partnerClientId_);
     }
+    if (((bitField0_ & 0x00000080) != 0)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 12, programmaticBuyer_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -558,6 +656,9 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
     }
     if (((bitField0_ & 0x00000040) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(10, partnerClientId_);
+    }
+    if (((bitField0_ & 0x00000080) != 0)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(12, programmaticBuyer_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -603,6 +704,10 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
     if (hasPartnerClientId()) {
       if (!getPartnerClientId().equals(other.getPartnerClientId())) return false;
     }
+    if (hasProgrammaticBuyer() != other.hasProgrammaticBuyer()) return false;
+    if (hasProgrammaticBuyer()) {
+      if (!getProgrammaticBuyer().equals(other.getProgrammaticBuyer())) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -641,6 +746,10 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
     if (hasPartnerClientId()) {
       hash = (37 * hash) + PARTNER_CLIENT_ID_FIELD_NUMBER;
       hash = (53 * hash) + getPartnerClientId().hashCode();
+    }
+    if (hasProgrammaticBuyer()) {
+      hash = (37 * hash) + PROGRAMMATIC_BUYER_FIELD_NUMBER;
+      hash = (53 * hash) + getProgrammaticBuyer().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -789,6 +898,7 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
       newVersionFromBuyer_ = false;
       buyerAccountId_ = 0L;
       partnerClientId_ = "";
+      programmaticBuyer_ = "";
       return this;
     }
 
@@ -854,6 +964,10 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
         result.partnerClientId_ = partnerClientId_;
         to_bitField0_ |= 0x00000040;
       }
+      if (((from_bitField0_ & 0x00000080) != 0)) {
+        result.programmaticBuyer_ = programmaticBuyer_;
+        to_bitField0_ |= 0x00000080;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -895,6 +1009,11 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
       if (other.hasPartnerClientId()) {
         partnerClientId_ = other.partnerClientId_;
         bitField0_ |= 0x00000040;
+        onChanged();
+      }
+      if (other.hasProgrammaticBuyer()) {
+        programmaticBuyer_ = other.programmaticBuyer_;
+        bitField0_ |= 0x00000080;
         onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
@@ -965,6 +1084,12 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
                 bitField0_ |= 0x00000040;
                 break;
               } // case 82
+            case 98:
+              {
+                programmaticBuyer_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 98
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1139,9 +1264,9 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
      * from Marketplace. If the buyer updates the Proposal while this is open for
      * local editing, Google will set
      * [newVersionFromBuyer][google.ads.admanager.v1.ProposalMarketplaceInfo.new_version_from_buyer]
-     * to `true`. You will then need to call
-     * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals]
-     * to revert your edits to get the buyer's latest changes.
+     * to `true`. To revert your local edits and get the buyer's latest changes,
+     * call
+     * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals].
      * </pre>
      *
      * <code>optional bool draft_proposal = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -1162,9 +1287,9 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
      * from Marketplace. If the buyer updates the Proposal while this is open for
      * local editing, Google will set
      * [newVersionFromBuyer][google.ads.admanager.v1.ProposalMarketplaceInfo.new_version_from_buyer]
-     * to `true`. You will then need to call
-     * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals]
-     * to revert your edits to get the buyer's latest changes.
+     * to `true`. To revert your local edits and get the buyer's latest changes,
+     * call
+     * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals].
      * </pre>
      *
      * <code>optional bool draft_proposal = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -1185,9 +1310,9 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
      * from Marketplace. If the buyer updates the Proposal while this is open for
      * local editing, Google will set
      * [newVersionFromBuyer][google.ads.admanager.v1.ProposalMarketplaceInfo.new_version_from_buyer]
-     * to `true`. You will then need to call
-     * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals]
-     * to revert your edits to get the buyer's latest changes.
+     * to `true`. To revert your local edits and get the buyer's latest changes,
+     * call
+     * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals].
      * </pre>
      *
      * <code>optional bool draft_proposal = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -1212,9 +1337,9 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
      * from Marketplace. If the buyer updates the Proposal while this is open for
      * local editing, Google will set
      * [newVersionFromBuyer][google.ads.admanager.v1.ProposalMarketplaceInfo.new_version_from_buyer]
-     * to `true`. You will then need to call
-     * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals]
-     * to revert your edits to get the buyer's latest changes.
+     * to `true`. To revert your local edits and get the buyer's latest changes,
+     * call
+     * [ProposalService.BatchDiscardDraftProposals][google.ads.admanager.v1.ProposalService.BatchDiscardDraftProposals].
      * </pre>
      *
      * <code>optional bool draft_proposal = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
@@ -1587,15 +1712,20 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
      *
      *
      * <pre>
-     * Required. The account ID of the buyer that this Proposal is being
-     * negotiated with.
+     * Optional. Deprecated: The account ID of the buyer that this Proposal is
+     * being negotiated with.
      * </pre>
      *
-     * <code>optional int64 buyer_account_id = 9 [(.google.api.field_behavior) = REQUIRED];</code>
+     * <code>
+     * optional int64 buyer_account_id = 9 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.ProposalMarketplaceInfo.buyer_account_id is deprecated.
+     *     See google/ads/admanager/v1/proposal_messages.proto;l=362
      * @return Whether the buyerAccountId field is set.
      */
     @java.lang.Override
+    @java.lang.Deprecated
     public boolean hasBuyerAccountId() {
       return ((bitField0_ & 0x00000020) != 0);
     }
@@ -1604,15 +1734,20 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
      *
      *
      * <pre>
-     * Required. The account ID of the buyer that this Proposal is being
-     * negotiated with.
+     * Optional. Deprecated: The account ID of the buyer that this Proposal is
+     * being negotiated with.
      * </pre>
      *
-     * <code>optional int64 buyer_account_id = 9 [(.google.api.field_behavior) = REQUIRED];</code>
+     * <code>
+     * optional int64 buyer_account_id = 9 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.ProposalMarketplaceInfo.buyer_account_id is deprecated.
+     *     See google/ads/admanager/v1/proposal_messages.proto;l=362
      * @return The buyerAccountId.
      */
     @java.lang.Override
+    @java.lang.Deprecated
     public long getBuyerAccountId() {
       return buyerAccountId_;
     }
@@ -1621,15 +1756,20 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
      *
      *
      * <pre>
-     * Required. The account ID of the buyer that this Proposal is being
-     * negotiated with.
+     * Optional. Deprecated: The account ID of the buyer that this Proposal is
+     * being negotiated with.
      * </pre>
      *
-     * <code>optional int64 buyer_account_id = 9 [(.google.api.field_behavior) = REQUIRED];</code>
+     * <code>
+     * optional int64 buyer_account_id = 9 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.ProposalMarketplaceInfo.buyer_account_id is deprecated.
+     *     See google/ads/admanager/v1/proposal_messages.proto;l=362
      * @param value The buyerAccountId to set.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder setBuyerAccountId(long value) {
 
       buyerAccountId_ = value;
@@ -1642,14 +1782,19 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
      *
      *
      * <pre>
-     * Required. The account ID of the buyer that this Proposal is being
-     * negotiated with.
+     * Optional. Deprecated: The account ID of the buyer that this Proposal is
+     * being negotiated with.
      * </pre>
      *
-     * <code>optional int64 buyer_account_id = 9 [(.google.api.field_behavior) = REQUIRED];</code>
+     * <code>
+     * optional int64 buyer_account_id = 9 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.ProposalMarketplaceInfo.buyer_account_id is deprecated.
+     *     See google/ads/admanager/v1/proposal_messages.proto;l=362
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder clearBuyerAccountId() {
       bitField0_ = (bitField0_ & ~0x00000020);
       buyerAccountId_ = 0L;
@@ -1797,6 +1942,162 @@ public final class ProposalMarketplaceInfo extends com.google.protobuf.Generated
       checkByteStringIsUtf8(value);
       partnerClientId_ = value;
       bitField0_ |= 0x00000040;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object programmaticBuyer_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The resource name of the
+     * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] that this
+     * Proposal is being negotiated with. Format:
+     * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string programmatic_buyer = 12 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return Whether the programmaticBuyer field is set.
+     */
+    public boolean hasProgrammaticBuyer() {
+      return ((bitField0_ & 0x00000080) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The resource name of the
+     * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] that this
+     * Proposal is being negotiated with. Format:
+     * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string programmatic_buyer = 12 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The programmaticBuyer.
+     */
+    public java.lang.String getProgrammaticBuyer() {
+      java.lang.Object ref = programmaticBuyer_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        programmaticBuyer_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The resource name of the
+     * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] that this
+     * Proposal is being negotiated with. Format:
+     * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string programmatic_buyer = 12 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The bytes for programmaticBuyer.
+     */
+    public com.google.protobuf.ByteString getProgrammaticBuyerBytes() {
+      java.lang.Object ref = programmaticBuyer_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        programmaticBuyer_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The resource name of the
+     * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] that this
+     * Proposal is being negotiated with. Format:
+     * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string programmatic_buyer = 12 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The programmaticBuyer to set.
+     * @return This builder for chaining.
+     */
+    public Builder setProgrammaticBuyer(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      programmaticBuyer_ = value;
+      bitField0_ |= 0x00000080;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The resource name of the
+     * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] that this
+     * Proposal is being negotiated with. Format:
+     * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string programmatic_buyer = 12 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearProgrammaticBuyer() {
+      programmaticBuyer_ = getDefaultInstance().getProgrammaticBuyer();
+      bitField0_ = (bitField0_ & ~0x00000080);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The resource name of the
+     * [ProgrammaticBuyer][google.ads.admanager.v1.ProgrammaticBuyer] that this
+     * Proposal is being negotiated with. Format:
+     * `networks/{network_code}/programmaticBuyers/{buyer_account_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string programmatic_buyer = 12 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The bytes for programmaticBuyer to set.
+     * @return This builder for chaining.
+     */
+    public Builder setProgrammaticBuyerBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      programmaticBuyer_ = value;
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }

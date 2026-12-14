@@ -60,7 +60,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
  *   PublisherModelName name = PublisherModelName.of("[PUBLISHER]", "[MODEL]");
  *   PublisherModel response = modelGardenServiceClient.getPublisherModel(name);
@@ -281,8 +281,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ModelGardenServiceSettings to
  * create(). For example:
@@ -294,13 +295,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ModelGardenServiceSettings modelGardenServiceSettings =
  *     ModelGardenServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ModelGardenServiceClient modelGardenServiceClient =
  *     ModelGardenServiceClient.create(modelGardenServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * modelGardenServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -310,11 +314,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ModelGardenServiceSettings modelGardenServiceSettings =
  *     ModelGardenServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ModelGardenServiceClient modelGardenServiceClient =
  *     ModelGardenServiceClient.create(modelGardenServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * modelGardenServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -393,7 +400,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   PublisherModelName name = PublisherModelName.of("[PUBLISHER]", "[MODEL]");
    *   PublisherModel response = modelGardenServiceClient.getPublisherModel(name);
@@ -423,7 +430,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   String name = PublisherModelName.of("[PUBLISHER]", "[MODEL]").toString();
    *   PublisherModel response = modelGardenServiceClient.getPublisherModel(name);
@@ -450,7 +457,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   GetPublisherModelRequest request =
    *       GetPublisherModelRequest.newBuilder()
@@ -483,7 +490,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   GetPublisherModelRequest request =
    *       GetPublisherModelRequest.newBuilder()
@@ -516,7 +523,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   String parent = "parent-995424086";
    *   for (PublisherModel element :
@@ -547,7 +554,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ListPublisherModelsRequest request =
    *       ListPublisherModelsRequest.newBuilder()
@@ -586,7 +593,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ListPublisherModelsRequest request =
    *       ListPublisherModelsRequest.newBuilder()
@@ -624,7 +631,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ListPublisherModelsRequest request =
    *       ListPublisherModelsRequest.newBuilder()
@@ -669,7 +676,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   DeployRequest request =
    *       DeployRequest.newBuilder()
@@ -701,7 +708,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   DeployRequest request =
    *       DeployRequest.newBuilder()
@@ -733,7 +740,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   DeployRequest request =
    *       DeployRequest.newBuilder()
@@ -763,7 +770,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   DeployPublisherModelRequest request =
    *       DeployPublisherModelRequest.newBuilder()
@@ -801,7 +808,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   DeployPublisherModelRequest request =
    *       DeployPublisherModelRequest.newBuilder()
@@ -842,7 +849,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   DeployPublisherModelRequest request =
    *       DeployPublisherModelRequest.newBuilder()
@@ -880,7 +887,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ExportPublisherModelRequest request =
    *       ExportPublisherModelRequest.newBuilder()
@@ -912,7 +919,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ExportPublisherModelRequest request =
    *       ExportPublisherModelRequest.newBuilder()
@@ -946,7 +953,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ExportPublisherModelRequest request =
    *       ExportPublisherModelRequest.newBuilder()
@@ -977,7 +984,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   PublisherModelName publisherModel = PublisherModelName.of("[PUBLISHER]", "[MODEL]");
@@ -1014,7 +1021,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   String publisherModel = PublisherModelName.of("[PUBLISHER]", "[MODEL]").toString();
@@ -1051,7 +1058,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   PublisherModelName publisherModel = PublisherModelName.of("[PUBLISHER]", "[MODEL]");
@@ -1088,7 +1095,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   String publisherModel = PublisherModelName.of("[PUBLISHER]", "[MODEL]").toString();
@@ -1125,7 +1132,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   CheckPublisherModelEulaAcceptanceRequest request =
    *       CheckPublisherModelEulaAcceptanceRequest.newBuilder()
@@ -1156,7 +1163,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   CheckPublisherModelEulaAcceptanceRequest request =
    *       CheckPublisherModelEulaAcceptanceRequest.newBuilder()
@@ -1186,7 +1193,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   PublisherModelName publisherModel = PublisherModelName.of("[PUBLISHER]", "[MODEL]");
@@ -1223,7 +1230,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   String publisherModel = PublisherModelName.of("[PUBLISHER]", "[MODEL]").toString();
@@ -1260,7 +1267,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   PublisherModelName publisherModel = PublisherModelName.of("[PUBLISHER]", "[MODEL]");
@@ -1297,7 +1304,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   String publisherModel = PublisherModelName.of("[PUBLISHER]", "[MODEL]").toString();
@@ -1334,7 +1341,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   AcceptPublisherModelEulaRequest request =
    *       AcceptPublisherModelEulaRequest.newBuilder()
@@ -1365,7 +1372,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   AcceptPublisherModelEulaRequest request =
    *       AcceptPublisherModelEulaRequest.newBuilder()
@@ -1395,7 +1402,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1428,7 +1435,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1462,7 +1469,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1502,7 +1509,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = modelGardenServiceClient.getLocation(request);
@@ -1527,7 +1534,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =
@@ -1554,7 +1561,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1589,7 +1596,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -1623,7 +1630,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1656,7 +1663,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -1693,7 +1700,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -1730,7 +1737,7 @@ public class ModelGardenServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ModelGardenServiceClient modelGardenServiceClient = ModelGardenServiceClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
