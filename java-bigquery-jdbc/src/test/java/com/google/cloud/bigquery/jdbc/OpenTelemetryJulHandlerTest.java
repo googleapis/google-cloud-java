@@ -17,11 +17,14 @@
 package com.google.cloud.bigquery.jdbc;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
 
+import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
+import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import com.google.cloud.logging.LogEntry;
 import com.google.cloud.logging.Logging;
 import com.google.cloud.logging.Payload;
@@ -31,7 +34,11 @@ import io.opentelemetry.api.logs.Severity;
 import io.opentelemetry.context.Scope;
 import io.opentelemetry.sdk.logs.data.LogRecordData;
 import io.opentelemetry.sdk.testing.junit5.OpenTelemetryExtension;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.sql.Connection;
 import java.util.List;
+import java.util.Properties;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
@@ -39,6 +46,7 @@ import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.junit.jupiter.api.io.TempDir;
 import org.mockito.ArgumentCaptor;
 
 public class OpenTelemetryJulHandlerTest {
@@ -206,5 +214,131 @@ public class OpenTelemetryJulHandlerTest {
     List<LogRecordData> logs = otelTesting.getLogRecords();
     assertEquals(1, logs.size());
     assertEquals("severe-should-export", logs.get(0).getBody().asString());
+  }
+
+  private static URIBuilder baseConnectionUri() {
+    return new URIBuilder(TestUtilities.getBaseConnectionUrl())
+        .append("OAuthType", 2)
+        .append("OAuthAccessToken", "RedactedToken")
+        .append("ProjectId", "test-project");
+  }
+
+  @Test
+  public void testRuntimeSetLevelEnablesOtelExportWithoutFileLogging(@TempDir Path tempDir)
+      throws Exception {
+    BigQueryJdbcRootLogger.resetForTest();
+    Path unusedLogDir = tempDir.resolve("otel_no_file");
+    String baseUrl = baseConnectionUri().append("LogPath", unusedLogDir.toString()).toString();
+    Properties otelProps = new Properties();
+    otelProps.put("customOpenTelemetry", otelTesting.getOpenTelemetry());
+
+    BigQueryDriver driver = new BigQueryDriver();
+    BigQueryJdbcCustomLogger customLogger =
+        new BigQueryJdbcCustomLogger("com.google.cloud.bigquery.jdbc.RuntimeOtelTest");
+    try (Connection conn = driver.connect(baseUrl, otelProps)) {
+      String connId = conn.unwrap(BigQueryConnection.class).getConnectionId();
+      assertEquals(Level.OFF, logger.getLevel());
+      assertTrue(otelTesting.getLogRecords().isEmpty());
+      assertFalse(Files.exists(unusedLogDir));
+
+      BigQueryJdbcResultSetLogger rsLogger =
+          BigQueryJdbcResultSetLogger.getLogger(BigQueryBaseResultSet.class, connId);
+      Baggage baggage =
+          Baggage.builder()
+              .put(BigQueryJdbcOpenTelemetry.CONNECTION_ID_BAGGAGE_KEY, connId)
+              .build();
+
+      // Raising JUL level at runtime enables OTel export immediately without activating file logs.
+      logger.setLevel(Level.FINE);
+      try (Scope scope = baggage.makeCurrent();
+          BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(connId)) {
+        customLogger.finer("runtime-finer-should-drop");
+        customLogger.fine("runtime-fine-should-export");
+        rsLogger.finestTrace("next", "runtime-rs-finest-should-drop");
+        rsLogger.fineTrace("next", "runtime-rs-fine-should-export");
+      }
+
+      List<LogRecordData> exported = otelTesting.getLogRecords();
+      assertEquals(2, exported.size());
+      assertEquals("runtime-fine-should-export", exported.get(0).getBody().asString());
+      assertEquals("runtime-rs-fine-should-export", exported.get(1).getBody().asString());
+      assertFalse(Files.exists(unusedLogDir));
+
+      // Opening and closing a sibling non-OTel connection must not clobber the runtime level.
+      try (Connection plainSibling = driver.connect(baseUrl, new Properties())) {
+        assertFalse(plainSibling.isClosed());
+      }
+      assertEquals(Level.FINE, logger.getLevel());
+      assertFalse(Files.exists(unusedLogDir));
+
+      // Lowering back to OFF immediately stops OTel export.
+      logger.setLevel(Level.OFF);
+      try (Scope scope = baggage.makeCurrent();
+          BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(connId)) {
+        customLogger.severe("runtime-off-should-drop");
+      }
+      assertEquals(2, otelTesting.getLogRecords().size());
+    }
+  }
+
+  @Test
+  public void testPreConnectSetLevelSurvivesNonOtelConnectionAndExportsToOtel() throws Exception {
+    BigQueryJdbcRootLogger.resetForTest();
+    String baseUrl = baseConnectionUri().toString();
+    BigQueryDriver driver = new BigQueryDriver();
+
+    logger.setLevel(Level.INFO);
+    try (Connection plainConn = driver.connect(baseUrl, new Properties())) {
+      assertFalse(plainConn.isClosed());
+    }
+    assertEquals(Level.INFO, logger.getLevel());
+
+    Properties otelProps = new Properties();
+    otelProps.put("customOpenTelemetry", otelTesting.getOpenTelemetry());
+    try (Connection otelConn = driver.connect(baseUrl, otelProps)) {
+      assertFalse(otelConn.isClosed());
+    }
+    assertTrue(
+        otelTesting.getLogRecords().stream()
+            .anyMatch(r -> r.getBody().asString().contains("Driver info :")));
+  }
+
+  @Test
+  public void testOmittedLogLevelOtelConnectionIsolatedFromVerboseSibling(@TempDir Path tempDir)
+      throws Exception {
+    BigQueryJdbcRootLogger.resetForTest();
+    Path siblingDir = tempDir.resolve("verbose_sibling");
+    String otelUrl = baseConnectionUri().toString();
+    String verboseUrl =
+        baseConnectionUri()
+            .append("LogLevel", "7")
+            .append("LogPath", siblingDir.toString())
+            .toString();
+
+    Properties otelProps = new Properties();
+    otelProps.put("customOpenTelemetry", otelTesting.getOpenTelemetry());
+    BigQueryDriver driver = new BigQueryDriver();
+    BigQueryJdbcCustomLogger customLogger =
+        new BigQueryJdbcCustomLogger("com.google.cloud.bigquery.jdbc.SiblingIsolationOtelTest");
+
+    try (Connection otelConn = driver.connect(otelUrl, otelProps);
+        Connection verboseConn = driver.connect(verboseUrl, new Properties())) {
+      assertFalse(verboseConn.isClosed());
+      assertEquals(Level.FINEST, logger.getLevel());
+
+      String otelConnId = otelConn.unwrap(BigQueryConnection.class).getConnectionId();
+      Baggage baggage =
+          Baggage.builder()
+              .put(BigQueryJdbcOpenTelemetry.CONNECTION_ID_BAGGAGE_KEY, otelConnId)
+              .build();
+      try (Scope scope = baggage.makeCurrent();
+          BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(otelConnId)) {
+        assertFalse(customLogger.isLoggable(Level.FINEST));
+        customLogger.info("custom-info-should-drop");
+        logger.info("direct-jul-info-should-drop");
+      }
+
+      assertTrue(otelTesting.getLogRecords().isEmpty());
+    }
   }
 }

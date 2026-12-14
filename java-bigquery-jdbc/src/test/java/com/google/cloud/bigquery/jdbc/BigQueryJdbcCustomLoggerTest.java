@@ -765,6 +765,7 @@ public class BigQueryJdbcCustomLoggerTest extends BigQueryJdbcLoggingBaseTest {
       @TempDir Path tempDir) throws Exception {
     Logger rootLogger = BigQueryJdbcRootLogger.getRootLogger();
     rootLogger.removeHandler(this.handler);
+    rootLogger.setLevel(null);
     logger.removeHandler(testHandler);
     logger.setLevel(null);
 
@@ -870,6 +871,7 @@ public class BigQueryJdbcCustomLoggerTest extends BigQueryJdbcLoggingBaseTest {
       throws Exception {
     Logger rootLogger = BigQueryJdbcRootLogger.getRootLogger();
     rootLogger.removeHandler(this.handler);
+    rootLogger.setLevel(null);
     logger.removeHandler(testHandler);
     logger.setLevel(null);
 
@@ -926,6 +928,7 @@ public class BigQueryJdbcCustomLoggerTest extends BigQueryJdbcLoggingBaseTest {
       throws Exception {
     Logger rootLogger = BigQueryJdbcRootLogger.getRootLogger();
     rootLogger.removeHandler(this.handler);
+    rootLogger.setLevel(null);
     logger.removeHandler(testHandler);
     logger.setLevel(null);
 

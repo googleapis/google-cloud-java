@@ -32,6 +32,7 @@ final class ConnectionLogContext {
   private final String connectionId;
   private final Path preConnectDir;
   private final boolean explicitLevel;
+  private final boolean inheritsExternalLevel;
   private volatile int levelValue;
 
   ConnectionLogContext(String connectionId, int levelValue) {
@@ -39,15 +40,21 @@ final class ConnectionLogContext {
         Objects.requireNonNull(connectionId, "connectionId cannot be null"),
         levelValue,
         null,
-        true);
+        true,
+        false);
   }
 
   private ConnectionLogContext(
-      String connectionId, int levelValue, Path preConnectDir, boolean explicitLevel) {
+      String connectionId,
+      int levelValue,
+      Path preConnectDir,
+      boolean explicitLevel,
+      boolean inheritsExternalLevel) {
     this.connectionId = connectionId;
     this.levelValue = levelValue;
     this.preConnectDir = preConnectDir;
     this.explicitLevel = explicitLevel;
+    this.inheritsExternalLevel = inheritsExternalLevel;
   }
 
   static ConnectionLogContext unregistered(String connectionId) {
@@ -55,11 +62,21 @@ final class ConnectionLogContext {
         Objects.requireNonNull(connectionId, "connectionId cannot be null"),
         ALL_VALUE,
         null,
+        false,
         false);
   }
 
+  static ConnectionLogContext inheritExternal(String connectionId) {
+    return new ConnectionLogContext(
+        Objects.requireNonNull(connectionId, "connectionId cannot be null"),
+        ALL_VALUE,
+        null,
+        true,
+        true);
+  }
+
   static ConnectionLogContext preConnect(int levelValue, Path preConnectDir) {
-    return new ConnectionLogContext(null, levelValue, preConnectDir, true);
+    return new ConnectionLogContext(null, levelValue, preConnectDir, true, false);
   }
 
   String connectionId() {
@@ -85,6 +102,9 @@ final class ConnectionLogContext {
   boolean isLoggable(Level level) {
     if (level == null || levelValue == OFF_VALUE) {
       return false;
+    }
+    if (inheritsExternalLevel) {
+      return BigQueryJdbcRootLogger.isExternalLevelLoggable(level);
     }
     if (levelValue == ALL_VALUE) {
       return true;

@@ -68,8 +68,9 @@ class BigQueryJdbcRootLogger {
   private static Thread cleanerThread = null;
   private static int trackedConnectionCount = 0;
   private static int activePreConnectScopes = 0;
-  private static Level externalRootLevel = null;
-  private static Level lastManagedRootLevel = logger.getLevel();
+  private static volatile Level externalRootLevel = logger.getLevel();
+  private static volatile Level lastManagedRootLevel = logger.getLevel();
+  private static volatile long managedLevelSeq = 0L;
 
   static final String PROCESS_ID = ManagementFactory.getRuntimeMXBean().getName().split("@")[0];
 
@@ -126,6 +127,25 @@ class BigQueryJdbcRootLogger {
     RootDriverLogger(String name) {
       super(name, null);
       super.setUseParentHandlers(false);
+    }
+
+    @Override
+    public synchronized void setLevel(Level newLevel) throws SecurityException {
+      super.setLevel(newLevel);
+      externalRootLevel = newLevel;
+    }
+
+    synchronized Level applyManagedLevel(boolean hasPreConnect, Level minConnLevel) {
+      Level target =
+          resolveTargetLevel(
+              hasPreConnect, minConnLevel, externalRootLevel, externalHandlerAttached);
+      super.setLevel(target);
+      return target;
+    }
+
+    synchronized void resetManagedLevel(Level target) {
+      externalRootLevel = null;
+      super.setLevel(target);
     }
 
     @Override
@@ -192,6 +212,29 @@ class BigQueryJdbcRootLogger {
       return externalHandlerAttached;
     }
     return scanForExternalHandler(logger);
+  }
+
+  static boolean isExternalLevelLoggable(Level level) {
+    if (level == null || level.intValue() == ConnectionLogContext.OFF_VALUE) {
+      return false;
+    }
+    Level effective = externalRootLevel;
+    if (!(logger instanceof RootDriverLogger)) {
+      long seq = managedLevelSeq;
+      if ((seq & 1L) == 0L) {
+        Level current = logger.getLevel();
+        Level managed = lastManagedRootLevel;
+        if (managedLevelSeq == seq && current != managed) {
+          effective = current;
+        }
+      }
+    }
+    if (effective == null) {
+      effective = hasExternalHandler() ? resolveInheritedLevel(logger) : Level.OFF;
+    }
+    int effectiveVal = effective.intValue();
+    return effectiveVal != ConnectionLogContext.OFF_VALUE
+        && (effectiveVal == ConnectionLogContext.ALL_VALUE || level.intValue() >= effectiveVal);
   }
 
   public static Formatter getFormatter() {
@@ -362,15 +405,14 @@ class BigQueryJdbcRootLogger {
     try {
       captureExternalRootLevelLocked();
       drainCleanupQueueLocked();
+      boolean hasExplicitLogLevel = rawLogLevel != null;
       Level connLevel =
-          rawLogLevel != null
-              ? BigQueryJdbcUrlUtility.parseLogLevel(rawLogLevel)
-              : (externalRootLevel != null ? externalRootLevel : Level.OFF);
+          hasExplicitLogLevel ? BigQueryJdbcUrlUtility.parseLogLevel(rawLogLevel) : Level.OFF;
       if (connLevel == null) {
         connLevel = Level.OFF;
       }
       ManagedFileHandler managed = null;
-      if (connLevel != Level.OFF && logPath != null) {
+      if (hasExplicitLogLevel && connLevel != Level.OFF && logPath != null) {
         try {
           managed = acquireHandlerLocked(logPath);
           managed.handler.registerConnection(connectionId, connLevel);
@@ -378,13 +420,12 @@ class BigQueryJdbcRootLogger {
           logger.log(Level.WARNING, "Log File warning", ex);
         }
       }
+      ConnectionLogContext context =
+          hasExplicitLogLevel
+              ? new ConnectionLogContext(connectionId, connLevel.intValue())
+              : ConnectionLogContext.inheritExternal(connectionId);
       ConnectionLogConfig previous =
-          activeConnections.put(
-              connectionId,
-              new ConnectionLogConfig(
-                  new ConnectionLogContext(connectionId, connLevel.intValue()),
-                  connLevel,
-                  managed));
+          activeConnections.put(connectionId, new ConnectionLogConfig(context, connLevel, managed));
       if (previous != null) {
         closeConfigLocked(connectionId, previous);
       }
@@ -545,10 +586,14 @@ class BigQueryJdbcRootLogger {
       }
       handlersByPath.clear();
       activePreConnectScopes = 0;
-      externalRootLevel = null;
-      lastManagedRootLevel = Level.OFF;
       logger.setUseParentHandlers(false);
-      logger.setLevel(Level.OFF);
+      if (logger instanceof RootDriverLogger) {
+        ((RootDriverLogger) logger).resetManagedLevel(Level.OFF);
+        lastManagedRootLevel = Level.OFF;
+      } else {
+        externalRootLevel = null;
+        setPlainLoggerLevelLocked(Level.OFF);
+      }
       externalHandlerAttached = scanForExternalHandler(logger);
     } finally {
       HANDLER_LOCK.unlock();
@@ -583,13 +628,11 @@ class BigQueryJdbcRootLogger {
   }
 
   private static void captureExternalRootLevelLocked() {
-    if (!hasExternalHandler()) {
-      externalRootLevel = null;
-      return;
-    }
-    Level current = logger.getLevel();
-    if (current != lastManagedRootLevel) {
-      externalRootLevel = current;
+    if (!(logger instanceof RootDriverLogger)) {
+      Level current = logger.getLevel();
+      if (current != lastManagedRootLevel) {
+        externalRootLevel = current;
+      }
     }
   }
 
@@ -603,34 +646,57 @@ class BigQueryJdbcRootLogger {
     return Level.INFO;
   }
 
-  private static void updateEffectiveRootLevelLocked() {
-    if (activePreConnectScopes > 0) {
-      lastManagedRootLevel = Level.ALL;
-      logger.setLevel(Level.ALL);
-      return;
-    }
-    Level effective = externalRootLevel != null ? externalRootLevel : Level.OFF;
-    int minVal = effective != null ? effective.intValue() : Level.OFF.intValue();
+  private static Level computeMinConnectionLevelLocked() {
+    Level minLevel = Level.OFF;
+    int minVal = Level.OFF.intValue();
     for (ConnectionLogConfig cfg : activeConnections.values()) {
       int connVal = cfg.level.intValue();
       if (connVal < minVal) {
         minVal = connVal;
-        effective = cfg.level;
+        minLevel = cfg.level;
       }
     }
-    if (externalRootLevel == null && hasExternalHandler()) {
-      Level inherited = resolveInheritedLevel(logger);
-      if (minVal >= inherited.intValue()) {
-        lastManagedRootLevel = null;
-        logger.setLevel(null);
-        return;
-      }
+    return minLevel;
+  }
+
+  private static Level resolveTargetLevel(
+      boolean hasPreConnect, Level minConnLevel, Level extLevel, boolean hasExtHandler) {
+    if (hasPreConnect) {
+      return Level.ALL;
     }
-    if (effective == null) {
-      effective = Level.OFF;
+    Level effective = extLevel != null ? extLevel : Level.OFF;
+    if (minConnLevel.intValue() < effective.intValue()) {
+      effective = minConnLevel;
     }
-    lastManagedRootLevel = effective;
-    logger.setLevel(effective);
+    if (extLevel == null
+        && hasExtHandler
+        && effective.intValue() >= resolveInheritedLevel(logger).intValue()) {
+      return null;
+    }
+    return effective;
+  }
+
+  private static void setPlainLoggerLevelLocked(Level target) {
+    managedLevelSeq++;
+    try {
+      lastManagedRootLevel = target;
+      logger.setLevel(target);
+    } finally {
+      managedLevelSeq++;
+    }
+  }
+
+  private static void updateEffectiveRootLevelLocked() {
+    boolean hasPreConnect = activePreConnectScopes > 0;
+    Level minConnLevel = hasPreConnect ? Level.ALL : computeMinConnectionLevelLocked();
+    if (logger instanceof RootDriverLogger) {
+      lastManagedRootLevel =
+          ((RootDriverLogger) logger).applyManagedLevel(hasPreConnect, minConnLevel);
+      return;
+    }
+    Level target =
+        resolveTargetLevel(hasPreConnect, minConnLevel, externalRootLevel, hasExternalHandler());
+    setPlainLoggerLevelLocked(target);
   }
 
   private static String canonicalPathKey(String logPath) {
