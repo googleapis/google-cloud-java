@@ -173,8 +173,8 @@ final class StorageErrorTypeMapper {
 
   /**
    * Returns {@code true} if {@code t} or a cause in its chain (bounded by {@link #MAX_CAUSE_DEPTH})
-   * is a {@link SocketTimeoutException}, stopping before an authentication exception so credential
-   * refresh timeouts are not reported as GCS data stalls.
+   * is a non-connect {@link SocketTimeoutException}, stopping before an authentication exception so
+   * credential refresh and connect timeouts are not reported as GCS data stalls.
    */
   static boolean hasSocketTimeoutCause(@Nullable Throwable t) {
     Throwable current = t;
@@ -184,7 +184,7 @@ final class StorageErrorTypeMapper {
         return false;
       }
       if (current instanceof SocketTimeoutException) {
-        return true;
+        return !isConnectTimeout((SocketTimeoutException) current);
       }
       Throwable next = current.getCause();
       if (next == current) {
@@ -296,6 +296,10 @@ final class StorageErrorTypeMapper {
 
     if (t instanceof StatusException) {
       return mapGrpcStatus(((StatusException) t).getStatus(), depth + 1);
+    }
+
+    if (t instanceof SocketTimeoutException && isConnectTimeout((SocketTimeoutException) t)) {
+      return STATUS_CONNECTION_ERROR;
     }
 
     if (t instanceof WatchdogTimeoutException
@@ -503,6 +507,11 @@ final class StorageErrorTypeMapper {
       }
     }
     return false;
+  }
+
+  private static boolean isConnectTimeout(SocketTimeoutException e) {
+    String message = e.getMessage();
+    return message != null && Ascii.toLowerCase(message).contains("connect timed out");
   }
 
   private StorageErrorTypeMapper() {}

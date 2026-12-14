@@ -19,7 +19,6 @@ package com.google.cloud.contentwarehouse.v1.samples;
 // [START contentwarehouse_v1_generated_RuleSetService_Create_SetEndpoint_sync]
 import com.google.cloud.contentwarehouse.v1.RuleSetServiceClient;
 import com.google.cloud.contentwarehouse.v1.RuleSetServiceSettings;
-import com.google.cloud.contentwarehouse.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     RuleSetServiceSettings ruleSetServiceSettings =
         RuleSetServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     RuleSetServiceClient ruleSetServiceClient = RuleSetServiceClient.create(ruleSetServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    ruleSetServiceClient.close();
   }
 }
 // [END contentwarehouse_v1_generated_RuleSetService_Create_SetEndpoint_sync]

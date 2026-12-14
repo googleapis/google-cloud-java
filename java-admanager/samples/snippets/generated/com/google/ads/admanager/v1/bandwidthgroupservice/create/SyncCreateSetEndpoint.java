@@ -19,7 +19,6 @@ package com.google.ads.admanager.v1.samples;
 // [START admanager_v1_generated_BandwidthGroupService_Create_SetEndpoint_sync]
 import com.google.ads.admanager.v1.BandwidthGroupServiceClient;
 import com.google.ads.admanager.v1.BandwidthGroupServiceSettings;
-import com.google.ads.admanager.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     BandwidthGroupServiceSettings bandwidthGroupServiceSettings =
         BandwidthGroupServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     BandwidthGroupServiceClient bandwidthGroupServiceClient =
         BandwidthGroupServiceClient.create(bandwidthGroupServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    bandwidthGroupServiceClient.close();
   }
 }
 // [END admanager_v1_generated_BandwidthGroupService_Create_SetEndpoint_sync]

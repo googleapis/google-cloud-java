@@ -55,6 +55,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
     name_ = "";
     displayName_ = "";
     categoryIds_ = emptyLongList();
+    audienceSegmentCategories_ = com.google.protobuf.LazyStringArrayList.emptyList();
     description_ = "";
     status_ = 0;
     dataProviderDisplayName_ = "";
@@ -5693,18 +5694,21 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Optional. Unordered list. IDs of the categories that this audience segment
-   * belongs to. See `segment_categories` for additional information about the
-   * categories.
+   * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+   * instead. IDs of the categories that this audience segment belongs to. See
+   * `segment_categories` for additional information about the categories.
    * </pre>
    *
    * <code>
-   * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+   * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+   *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
    * @return A list containing the categoryIds.
    */
   @java.lang.Override
+  @java.lang.Deprecated
   public java.util.List<java.lang.Long> getCategoryIdsList() {
     return categoryIds_;
   }
@@ -5713,17 +5717,20 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Optional. Unordered list. IDs of the categories that this audience segment
-   * belongs to. See `segment_categories` for additional information about the
-   * categories.
+   * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+   * instead. IDs of the categories that this audience segment belongs to. See
+   * `segment_categories` for additional information about the categories.
    * </pre>
    *
    * <code>
-   * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+   * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+   *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
    * @return The count of categoryIds.
    */
+  @java.lang.Deprecated
   public int getCategoryIdsCount() {
     return categoryIds_.size();
   }
@@ -5732,23 +5739,114 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Optional. Unordered list. IDs of the categories that this audience segment
-   * belongs to. See `segment_categories` for additional information about the
-   * categories.
+   * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+   * instead. IDs of the categories that this audience segment belongs to. See
+   * `segment_categories` for additional information about the categories.
    * </pre>
    *
    * <code>
-   * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+   * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+   *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
    * @param index The index of the element to return.
    * @return The categoryIds at the given index.
    */
+  @java.lang.Deprecated
   public long getCategoryIds(int index) {
     return categoryIds_.getLong(index);
   }
 
   private int categoryIdsMemoizedSerializedSize = -1;
+
+  public static final int AUDIENCE_SEGMENT_CATEGORIES_FIELD_NUMBER = 33;
+
+  @SuppressWarnings("serial")
+  private com.google.protobuf.LazyStringArrayList audienceSegmentCategories_ =
+      com.google.protobuf.LazyStringArrayList.emptyList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Unordered list. The resource names of the
+   * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+   * resources that this audience segment belongs to. Format:
+   * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return A list containing the audienceSegmentCategories.
+   */
+  public com.google.protobuf.ProtocolStringList getAudienceSegmentCategoriesList() {
+    return audienceSegmentCategories_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Unordered list. The resource names of the
+   * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+   * resources that this audience segment belongs to. Format:
+   * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The count of audienceSegmentCategories.
+   */
+  public int getAudienceSegmentCategoriesCount() {
+    return audienceSegmentCategories_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Unordered list. The resource names of the
+   * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+   * resources that this audience segment belongs to. Format:
+   * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The audienceSegmentCategories at the given index.
+   */
+  public java.lang.String getAudienceSegmentCategories(int index) {
+    return audienceSegmentCategories_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Unordered list. The resource names of the
+   * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+   * resources that this audience segment belongs to. Format:
+   * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The bytes of the audienceSegmentCategories at the given index.
+   */
+  public com.google.protobuf.ByteString getAudienceSegmentCategoriesBytes(int index) {
+    return audienceSegmentCategories_.getByteString(index);
+  }
 
   public static final int DESCRIPTION_FIELD_NUMBER = 4;
 
@@ -6294,6 +6392,10 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
     if (sharedId_ != 0L) {
       output.writeInt64(17, sharedId_);
     }
+    for (int i = 0; i < audienceSegmentCategories_.size(); i++) {
+      com.google.protobuf.GeneratedMessage.writeString(
+          output, 33, audienceSegmentCategories_.getRaw(i));
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -6371,6 +6473,14 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
     if (sharedId_ != 0L) {
       size += com.google.protobuf.CodedOutputStream.computeInt64Size(17, sharedId_);
     }
+    {
+      int dataSize = 0;
+      for (int i = 0; i < audienceSegmentCategories_.size(); i++) {
+        dataSize += computeStringSizeNoTag(audienceSegmentCategories_.getRaw(i));
+      }
+      size += dataSize;
+      size += 2 * getAudienceSegmentCategoriesList().size();
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -6394,6 +6504,8 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
       if (!getDisplayName().equals(other.getDisplayName())) return false;
     }
     if (!getCategoryIdsList().equals(other.getCategoryIdsList())) return false;
+    if (!getAudienceSegmentCategoriesList().equals(other.getAudienceSegmentCategoriesList()))
+      return false;
     if (hasDescription() != other.hasDescription()) return false;
     if (hasDescription()) {
       if (!getDescription().equals(other.getDescription())) return false;
@@ -6469,6 +6581,10 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
     if (getCategoryIdsCount() > 0) {
       hash = (37 * hash) + CATEGORY_IDS_FIELD_NUMBER;
       hash = (53 * hash) + getCategoryIdsList().hashCode();
+    }
+    if (getAudienceSegmentCategoriesCount() > 0) {
+      hash = (37 * hash) + AUDIENCE_SEGMENT_CATEGORIES_FIELD_NUMBER;
+      hash = (53 * hash) + getAudienceSegmentCategoriesList().hashCode();
     }
     if (hasDescription()) {
       hash = (37 * hash) + DESCRIPTION_FIELD_NUMBER;
@@ -6675,6 +6791,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
       sharedId_ = 0L;
       displayName_ = "";
       categoryIds_ = emptyLongList();
+      audienceSegmentCategories_ = com.google.protobuf.LazyStringArrayList.emptyList();
       description_ = "";
       status_ = 0;
       size_ = 0L;
@@ -6739,38 +6856,42 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
         result.categoryIds_ = categoryIds_;
       }
       if (((from_bitField0_ & 0x00000080) != 0)) {
+        audienceSegmentCategories_.makeImmutable();
+        result.audienceSegmentCategories_ = audienceSegmentCategories_;
+      }
+      if (((from_bitField0_ & 0x00000100) != 0)) {
         result.description_ = description_;
         to_bitField0_ |= 0x00000002;
       }
-      if (((from_bitField0_ & 0x00000100) != 0)) {
+      if (((from_bitField0_ & 0x00000200) != 0)) {
         result.status_ = status_;
         to_bitField0_ |= 0x00000004;
       }
-      if (((from_bitField0_ & 0x00000200) != 0)) {
+      if (((from_bitField0_ & 0x00000400) != 0)) {
         result.size_ = size_;
         to_bitField0_ |= 0x00000008;
       }
-      if (((from_bitField0_ & 0x00000400) != 0)) {
+      if (((from_bitField0_ & 0x00000800) != 0)) {
         result.mobileWebSize_ = mobileWebSize_;
         to_bitField0_ |= 0x00000010;
       }
-      if (((from_bitField0_ & 0x00000800) != 0)) {
+      if (((from_bitField0_ & 0x00001000) != 0)) {
         result.idfaSize_ = idfaSize_;
         to_bitField0_ |= 0x00000020;
       }
-      if (((from_bitField0_ & 0x00001000) != 0)) {
+      if (((from_bitField0_ & 0x00002000) != 0)) {
         result.adIdSize_ = adIdSize_;
         to_bitField0_ |= 0x00000040;
       }
-      if (((from_bitField0_ & 0x00002000) != 0)) {
+      if (((from_bitField0_ & 0x00004000) != 0)) {
         result.ppidSize_ = ppidSize_;
         to_bitField0_ |= 0x00000080;
       }
-      if (((from_bitField0_ & 0x00004000) != 0)) {
+      if (((from_bitField0_ & 0x00008000) != 0)) {
         result.dataProviderDisplayName_ = dataProviderDisplayName_;
         to_bitField0_ |= 0x00000100;
       }
-      if (((from_bitField0_ & 0x00008000) != 0)) {
+      if (((from_bitField0_ & 0x00010000) != 0)) {
         result.segmentType_ = segmentType_;
         to_bitField0_ |= 0x00000200;
       }
@@ -6827,9 +6948,19 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
         }
         onChanged();
       }
+      if (!other.audienceSegmentCategories_.isEmpty()) {
+        if (audienceSegmentCategories_.isEmpty()) {
+          audienceSegmentCategories_ = other.audienceSegmentCategories_;
+          bitField0_ |= 0x00000080;
+        } else {
+          ensureAudienceSegmentCategoriesIsMutable();
+          audienceSegmentCategories_.addAll(other.audienceSegmentCategories_);
+        }
+        onChanged();
+      }
       if (other.hasDescription()) {
         description_ = other.description_;
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00000100;
         onChanged();
       }
       if (other.hasStatus()) {
@@ -6852,7 +6983,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
       }
       if (other.hasDataProviderDisplayName()) {
         dataProviderDisplayName_ = other.dataProviderDisplayName_;
-        bitField0_ |= 0x00004000;
+        bitField0_ |= 0x00008000;
         onChanged();
       }
       if (other.hasSegmentType()) {
@@ -6939,55 +7070,55 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
             case 34:
               {
                 description_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000100;
                 break;
               } // case 34
             case 40:
               {
                 status_ = input.readEnum();
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000200;
                 break;
               } // case 40
             case 48:
               {
                 size_ = input.readInt64();
-                bitField0_ |= 0x00000200;
+                bitField0_ |= 0x00000400;
                 break;
               } // case 48
             case 56:
               {
                 mobileWebSize_ = input.readInt64();
-                bitField0_ |= 0x00000400;
+                bitField0_ |= 0x00000800;
                 break;
               } // case 56
             case 64:
               {
                 idfaSize_ = input.readInt64();
-                bitField0_ |= 0x00000800;
+                bitField0_ |= 0x00001000;
                 break;
               } // case 64
             case 72:
               {
                 adIdSize_ = input.readInt64();
-                bitField0_ |= 0x00001000;
+                bitField0_ |= 0x00002000;
                 break;
               } // case 72
             case 80:
               {
                 ppidSize_ = input.readInt64();
-                bitField0_ |= 0x00002000;
+                bitField0_ |= 0x00004000;
                 break;
               } // case 80
             case 90:
               {
                 dataProviderDisplayName_ = input.readStringRequireUtf8();
-                bitField0_ |= 0x00004000;
+                bitField0_ |= 0x00008000;
                 break;
               } // case 90
             case 96:
               {
                 segmentType_ = input.readEnum();
-                bitField0_ |= 0x00008000;
+                bitField0_ |= 0x00010000;
                 break;
               } // case 96
             case 106:
@@ -7020,6 +7151,13 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000010;
                 break;
               } // case 136
+            case 266:
+              {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureAudienceSegmentCategoriesIsMutable();
+                audienceSegmentCategories_.add(s);
+                break;
+              } // case 266
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -8198,17 +8336,20 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Optional. Unordered list. IDs of the categories that this audience segment
-     * belongs to. See `segment_categories` for additional information about the
-     * categories.
+     * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+     * instead. IDs of the categories that this audience segment belongs to. See
+     * `segment_categories` for additional information about the categories.
      * </pre>
      *
      * <code>
-     * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+     * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+     *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
      * @return A list containing the categoryIds.
      */
+    @java.lang.Deprecated
     public java.util.List<java.lang.Long> getCategoryIdsList() {
       categoryIds_.makeImmutable();
       return categoryIds_;
@@ -8218,17 +8359,20 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Optional. Unordered list. IDs of the categories that this audience segment
-     * belongs to. See `segment_categories` for additional information about the
-     * categories.
+     * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+     * instead. IDs of the categories that this audience segment belongs to. See
+     * `segment_categories` for additional information about the categories.
      * </pre>
      *
      * <code>
-     * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+     * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+     *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
      * @return The count of categoryIds.
      */
+    @java.lang.Deprecated
     public int getCategoryIdsCount() {
       return categoryIds_.size();
     }
@@ -8237,18 +8381,21 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Optional. Unordered list. IDs of the categories that this audience segment
-     * belongs to. See `segment_categories` for additional information about the
-     * categories.
+     * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+     * instead. IDs of the categories that this audience segment belongs to. See
+     * `segment_categories` for additional information about the categories.
      * </pre>
      *
      * <code>
-     * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+     * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+     *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
      * @param index The index of the element to return.
      * @return The categoryIds at the given index.
      */
+    @java.lang.Deprecated
     public long getCategoryIds(int index) {
       return categoryIds_.getLong(index);
     }
@@ -8257,19 +8404,22 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Optional. Unordered list. IDs of the categories that this audience segment
-     * belongs to. See `segment_categories` for additional information about the
-     * categories.
+     * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+     * instead. IDs of the categories that this audience segment belongs to. See
+     * `segment_categories` for additional information about the categories.
      * </pre>
      *
      * <code>
-     * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+     * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+     *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
      * @param index The index to set the value at.
      * @param value The categoryIds to set.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder setCategoryIds(int index, long value) {
 
       ensureCategoryIdsIsMutable();
@@ -8283,18 +8433,21 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Optional. Unordered list. IDs of the categories that this audience segment
-     * belongs to. See `segment_categories` for additional information about the
-     * categories.
+     * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+     * instead. IDs of the categories that this audience segment belongs to. See
+     * `segment_categories` for additional information about the categories.
      * </pre>
      *
      * <code>
-     * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+     * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+     *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
      * @param value The categoryIds to add.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder addCategoryIds(long value) {
 
       ensureCategoryIdsIsMutable();
@@ -8308,18 +8461,21 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Optional. Unordered list. IDs of the categories that this audience segment
-     * belongs to. See `segment_categories` for additional information about the
-     * categories.
+     * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+     * instead. IDs of the categories that this audience segment belongs to. See
+     * `segment_categories` for additional information about the categories.
      * </pre>
      *
      * <code>
-     * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+     * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+     *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
      * @param values The categoryIds to add.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder addAllCategoryIds(java.lang.Iterable<? extends java.lang.Long> values) {
       ensureCategoryIdsIsMutable();
       com.google.protobuf.AbstractMessageLite.Builder.addAll(values, categoryIds_);
@@ -8332,20 +8488,252 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Optional. Unordered list. IDs of the categories that this audience segment
-     * belongs to. See `segment_categories` for additional information about the
-     * categories.
+     * Optional. Unordered list. Deprecated: Use `audience_segment_categories`
+     * instead. IDs of the categories that this audience segment belongs to. See
+     * `segment_categories` for additional information about the categories.
      * </pre>
      *
      * <code>
-     * repeated int64 category_ids = 3 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+     * repeated int64 category_ids = 3 [deprecated = true, (.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST];
+     * </code>
+     *
+     * @deprecated google.ads.admanager.v1.AudienceSegment.category_ids is deprecated. See
+     *     google/ads/admanager/v1/audience_segment_messages.proto;l=162
+     * @return This builder for chaining.
+     */
+    @java.lang.Deprecated
+    public Builder clearCategoryIds() {
+      categoryIds_ = emptyLongList();
+      bitField0_ = (bitField0_ & ~0x00000040);
+      onChanged();
+      return this;
+    }
+
+    private com.google.protobuf.LazyStringArrayList audienceSegmentCategories_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+
+    private void ensureAudienceSegmentCategoriesIsMutable() {
+      if (!audienceSegmentCategories_.isModifiable()) {
+        audienceSegmentCategories_ =
+            new com.google.protobuf.LazyStringArrayList(audienceSegmentCategories_);
+      }
+      bitField0_ |= 0x00000080;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Unordered list. The resource names of the
+     * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+     * resources that this audience segment belongs to. Format:
+     * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return A list containing the audienceSegmentCategories.
+     */
+    public com.google.protobuf.ProtocolStringList getAudienceSegmentCategoriesList() {
+      audienceSegmentCategories_.makeImmutable();
+      return audienceSegmentCategories_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Unordered list. The resource names of the
+     * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+     * resources that this audience segment belongs to. Format:
+     * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The count of audienceSegmentCategories.
+     */
+    public int getAudienceSegmentCategoriesCount() {
+      return audienceSegmentCategories_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Unordered list. The resource names of the
+     * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+     * resources that this audience segment belongs to. Format:
+     * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index of the element to return.
+     * @return The audienceSegmentCategories at the given index.
+     */
+    public java.lang.String getAudienceSegmentCategories(int index) {
+      return audienceSegmentCategories_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Unordered list. The resource names of the
+     * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+     * resources that this audience segment belongs to. Format:
+     * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index of the value to return.
+     * @return The bytes of the audienceSegmentCategories at the given index.
+     */
+    public com.google.protobuf.ByteString getAudienceSegmentCategoriesBytes(int index) {
+      return audienceSegmentCategories_.getByteString(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Unordered list. The resource names of the
+     * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+     * resources that this audience segment belongs to. Format:
+     * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index to set the value at.
+     * @param value The audienceSegmentCategories to set.
+     * @return This builder for chaining.
+     */
+    public Builder setAudienceSegmentCategories(int index, java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureAudienceSegmentCategoriesIsMutable();
+      audienceSegmentCategories_.set(index, value);
+      bitField0_ |= 0x00000080;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Unordered list. The resource names of the
+     * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+     * resources that this audience segment belongs to. Format:
+     * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The audienceSegmentCategories to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAudienceSegmentCategories(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureAudienceSegmentCategoriesIsMutable();
+      audienceSegmentCategories_.add(value);
+      bitField0_ |= 0x00000080;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Unordered list. The resource names of the
+     * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+     * resources that this audience segment belongs to. Format:
+     * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param values The audienceSegmentCategories to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllAudienceSegmentCategories(java.lang.Iterable<java.lang.String> values) {
+      ensureAudienceSegmentCategoriesIsMutable();
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(values, audienceSegmentCategories_);
+      bitField0_ |= 0x00000080;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Unordered list. The resource names of the
+     * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+     * resources that this audience segment belongs to. Format:
+     * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
      * </code>
      *
      * @return This builder for chaining.
      */
-    public Builder clearCategoryIds() {
-      categoryIds_ = emptyLongList();
-      bitField0_ = (bitField0_ & ~0x00000040);
+    public Builder clearAudienceSegmentCategories() {
+      audienceSegmentCategories_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      bitField0_ = (bitField0_ & ~0x00000080);
+      ;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Unordered list. The resource names of the
+     * [AudienceSegmentCategory][google.ads.admanager.v1.AudienceSegmentCategory]
+     * resources that this audience segment belongs to. Format:
+     * `networks/{network_code}/audienceSegmentCategories/{audience_segment_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string audience_segment_categories = 33 [(.google.api.field_behavior) = OPTIONAL, (.google.api.field_behavior) = UNORDERED_LIST, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The bytes of the audienceSegmentCategories to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAudienceSegmentCategoriesBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      ensureAudienceSegmentCategoriesIsMutable();
+      audienceSegmentCategories_.add(value);
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }
@@ -8365,7 +8753,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      * @return Whether the description field is set.
      */
     public boolean hasDescription() {
-      return ((bitField0_ & 0x00000080) != 0);
+      return ((bitField0_ & 0x00000100) != 0);
     }
 
     /**
@@ -8434,7 +8822,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       description_ = value;
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -8453,7 +8841,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDescription() {
       description_ = getDefaultInstance().getDescription();
-      bitField0_ = (bitField0_ & ~0x00000080);
+      bitField0_ = (bitField0_ & ~0x00000100);
       onChanged();
       return this;
     }
@@ -8477,7 +8865,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       description_ = value;
-      bitField0_ |= 0x00000080;
+      bitField0_ |= 0x00000100;
       onChanged();
       return this;
     }
@@ -8501,7 +8889,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasStatus() {
-      return ((bitField0_ & 0x00000100) != 0);
+      return ((bitField0_ & 0x00000200) != 0);
     }
 
     /**
@@ -8542,7 +8930,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      */
     public Builder setStatusValue(int value) {
       status_ = value;
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       onChanged();
       return this;
     }
@@ -8593,7 +8981,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00000100;
+      bitField0_ |= 0x00000200;
       status_ = value.getNumber();
       onChanged();
       return this;
@@ -8615,7 +9003,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearStatus() {
-      bitField0_ = (bitField0_ & ~0x00000100);
+      bitField0_ = (bitField0_ & ~0x00000200);
       status_ = 0;
       onChanged();
       return this;
@@ -8636,7 +9024,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasSize() {
-      return ((bitField0_ & 0x00000200) != 0);
+      return ((bitField0_ & 0x00000400) != 0);
     }
 
     /**
@@ -8670,7 +9058,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
     public Builder setSize(long value) {
 
       size_ = value;
-      bitField0_ |= 0x00000200;
+      bitField0_ |= 0x00000400;
       onChanged();
       return this;
     }
@@ -8687,7 +9075,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearSize() {
-      bitField0_ = (bitField0_ & ~0x00000200);
+      bitField0_ = (bitField0_ & ~0x00000400);
       size_ = 0L;
       onChanged();
       return this;
@@ -8709,7 +9097,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasMobileWebSize() {
-      return ((bitField0_ & 0x00000400) != 0);
+      return ((bitField0_ & 0x00000800) != 0);
     }
 
     /**
@@ -8745,7 +9133,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
     public Builder setMobileWebSize(long value) {
 
       mobileWebSize_ = value;
-      bitField0_ |= 0x00000400;
+      bitField0_ |= 0x00000800;
       onChanged();
       return this;
     }
@@ -8763,7 +9151,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearMobileWebSize() {
-      bitField0_ = (bitField0_ & ~0x00000400);
+      bitField0_ = (bitField0_ & ~0x00000800);
       mobileWebSize_ = 0L;
       onChanged();
       return this;
@@ -8785,7 +9173,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasIdfaSize() {
-      return ((bitField0_ & 0x00000800) != 0);
+      return ((bitField0_ & 0x00001000) != 0);
     }
 
     /**
@@ -8821,7 +9209,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
     public Builder setIdfaSize(long value) {
 
       idfaSize_ = value;
-      bitField0_ |= 0x00000800;
+      bitField0_ |= 0x00001000;
       onChanged();
       return this;
     }
@@ -8839,7 +9227,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearIdfaSize() {
-      bitField0_ = (bitField0_ & ~0x00000800);
+      bitField0_ = (bitField0_ & ~0x00001000);
       idfaSize_ = 0L;
       onChanged();
       return this;
@@ -8860,7 +9248,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasAdIdSize() {
-      return ((bitField0_ & 0x00001000) != 0);
+      return ((bitField0_ & 0x00002000) != 0);
     }
 
     /**
@@ -8894,7 +9282,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
     public Builder setAdIdSize(long value) {
 
       adIdSize_ = value;
-      bitField0_ |= 0x00001000;
+      bitField0_ |= 0x00002000;
       onChanged();
       return this;
     }
@@ -8911,7 +9299,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearAdIdSize() {
-      bitField0_ = (bitField0_ & ~0x00001000);
+      bitField0_ = (bitField0_ & ~0x00002000);
       adIdSize_ = 0L;
       onChanged();
       return this;
@@ -8933,7 +9321,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasPpidSize() {
-      return ((bitField0_ & 0x00002000) != 0);
+      return ((bitField0_ & 0x00004000) != 0);
     }
 
     /**
@@ -8969,7 +9357,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
     public Builder setPpidSize(long value) {
 
       ppidSize_ = value;
-      bitField0_ |= 0x00002000;
+      bitField0_ |= 0x00004000;
       onChanged();
       return this;
     }
@@ -8987,7 +9375,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearPpidSize() {
-      bitField0_ = (bitField0_ & ~0x00002000);
+      bitField0_ = (bitField0_ & ~0x00004000);
       ppidSize_ = 0L;
       onChanged();
       return this;
@@ -9012,7 +9400,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      * @return Whether the dataProviderDisplayName field is set.
      */
     public boolean hasDataProviderDisplayName() {
-      return ((bitField0_ & 0x00004000) != 0);
+      return ((bitField0_ & 0x00008000) != 0);
     }
 
     /**
@@ -9093,7 +9481,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
         throw new NullPointerException();
       }
       dataProviderDisplayName_ = value;
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       onChanged();
       return this;
     }
@@ -9116,7 +9504,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      */
     public Builder clearDataProviderDisplayName() {
       dataProviderDisplayName_ = getDefaultInstance().getDataProviderDisplayName();
-      bitField0_ = (bitField0_ & ~0x00004000);
+      bitField0_ = (bitField0_ & ~0x00008000);
       onChanged();
       return this;
     }
@@ -9144,7 +9532,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
       }
       checkByteStringIsUtf8(value);
       dataProviderDisplayName_ = value;
-      bitField0_ |= 0x00004000;
+      bitField0_ |= 0x00008000;
       onChanged();
       return this;
     }
@@ -9167,7 +9555,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      */
     @java.lang.Override
     public boolean hasSegmentType() {
-      return ((bitField0_ & 0x00008000) != 0);
+      return ((bitField0_ & 0x00010000) != 0);
     }
 
     /**
@@ -9206,7 +9594,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      */
     public Builder setSegmentTypeValue(int value) {
       segmentType_ = value;
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       onChanged();
       return this;
     }
@@ -9256,7 +9644,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
       if (value == null) {
         throw new NullPointerException();
       }
-      bitField0_ |= 0x00008000;
+      bitField0_ |= 0x00010000;
       segmentType_ = value.getNumber();
       onChanged();
       return this;
@@ -9277,7 +9665,7 @@ public final class AudienceSegment extends com.google.protobuf.GeneratedMessage
      * @return This builder for chaining.
      */
     public Builder clearSegmentType() {
-      bitField0_ = (bitField0_ & ~0x00008000);
+      bitField0_ = (bitField0_ & ~0x00010000);
       segmentType_ = 0;
       onChanged();
       return this;

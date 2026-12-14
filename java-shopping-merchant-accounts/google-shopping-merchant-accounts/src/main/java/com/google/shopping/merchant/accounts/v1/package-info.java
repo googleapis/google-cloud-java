@@ -30,7 +30,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccountIssueServiceClient accountIssueServiceClient = AccountIssueServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT]");
  *   for (AccountIssue element :
@@ -51,7 +51,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccountRelationshipsServiceClient accountRelationshipsServiceClient =
  *     AccountRelationshipsServiceClient.create()) {
  *   AccountRelationshipName name = AccountRelationshipName.of("[ACCOUNT]", "[RELATIONSHIP]");
@@ -70,7 +70,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccountsServiceClient accountsServiceClient = AccountsServiceClient.create()) {
  *   AccountName name = AccountName.of("[ACCOUNT]");
  *   Account response = accountsServiceClient.getAccount(name);
@@ -88,7 +88,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccountServicesServiceClient accountServicesServiceClient =
  *     AccountServicesServiceClient.create()) {
  *   AccountServiceName name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]");
@@ -108,7 +108,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AutofeedSettingsServiceClient autofeedSettingsServiceClient =
  *     AutofeedSettingsServiceClient.create()) {
  *   AutofeedSettingsName name = AutofeedSettingsName.of("[ACCOUNT]");
@@ -129,7 +129,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AutomaticImprovementsServiceClient automaticImprovementsServiceClient =
  *     AutomaticImprovementsServiceClient.create()) {
  *   AutomaticImprovementsName name = AutomaticImprovementsName.of("[ACCOUNT]");
@@ -150,7 +150,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BusinessIdentityServiceClient businessIdentityServiceClient =
  *     BusinessIdentityServiceClient.create()) {
  *   BusinessIdentityName name = BusinessIdentityName.of("[ACCOUNT]");
@@ -169,7 +169,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BusinessInfoServiceClient businessInfoServiceClient = BusinessInfoServiceClient.create()) {
  *   BusinessInfoName name = BusinessInfoName.of("[ACCOUNT]");
  *   BusinessInfo response = businessInfoServiceClient.getBusinessInfo(name);
@@ -188,7 +188,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CheckoutSettingsServiceClient checkoutSettingsServiceClient =
  *     CheckoutSettingsServiceClient.create()) {
  *   CheckoutSettingsName name = CheckoutSettingsName.of("[ACCOUNT]", "[PROGRAM]");
@@ -207,7 +207,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DeveloperRegistrationServiceClient developerRegistrationServiceClient =
  *     DeveloperRegistrationServiceClient.create()) {
  *   RegisterGcpRequest request =
@@ -230,7 +230,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (EmailPreferencesServiceClient emailPreferencesServiceClient =
  *     EmailPreferencesServiceClient.create()) {
  *   EmailPreferencesName name = EmailPreferencesName.of("[ACCOUNT]", "[EMAIL]");
@@ -251,7 +251,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GbpAccountsServiceClient gbpAccountsServiceClient = GbpAccountsServiceClient.create()) {
  *   AccountName parent = AccountName.of("[ACCOUNT]");
  *   LinkGbpAccountResponse response = gbpAccountsServiceClient.linkGbpAccount(parent);
@@ -269,7 +269,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (HomepageServiceClient homepageServiceClient = HomepageServiceClient.create()) {
  *   HomepageName name = HomepageName.of("[ACCOUNT]");
  *   Homepage response = homepageServiceClient.getHomepage(name);
@@ -289,7 +289,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LfpProvidersServiceClient lfpProvidersServiceClient = LfpProvidersServiceClient.create()) {
  *   LfpProviderName name =
  *       LfpProviderName.of("[ACCOUNT]", "[OMNICHANNEL_SETTING]", "[LFP_PROVIDER]");
@@ -311,7 +311,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OmnichannelSettingsServiceClient omnichannelSettingsServiceClient =
  *     OmnichannelSettingsServiceClient.create()) {
  *   OmnichannelSettingName name = OmnichannelSettingName.of("[ACCOUNT]", "[OMNICHANNEL_SETTING]");
@@ -334,7 +334,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OnlineReturnPolicyServiceClient onlineReturnPolicyServiceClient =
  *     OnlineReturnPolicyServiceClient.create()) {
  *   OnlineReturnPolicyName name = OnlineReturnPolicyName.of("[ACCOUNT]", "[RETURN_POLICY]");
@@ -360,7 +360,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProgramsServiceClient programsServiceClient = ProgramsServiceClient.create()) {
  *   ProgramName name = ProgramName.of("[ACCOUNT]", "[PROGRAM]");
  *   Program response = programsServiceClient.getProgram(name);
@@ -382,7 +382,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
  *   RegionName name = RegionName.of("[ACCOUNT]", "[REGION]");
  *   Region response = regionsServiceClient.getRegion(name);
@@ -401,7 +401,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ShippingSettingsServiceClient shippingSettingsServiceClient =
  *     ShippingSettingsServiceClient.create()) {
  *   ShippingSettingsName name = ShippingSettingsName.of("[ACCOUNT]");
@@ -420,7 +420,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TermsOfServiceServiceClient termsOfServiceServiceClient =
  *     TermsOfServiceServiceClient.create()) {
  *   TermsOfServiceName name = TermsOfServiceName.of("[VERSION]");
@@ -439,7 +439,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TermsOfServiceAgreementStateServiceClient termsOfServiceAgreementStateServiceClient =
  *     TermsOfServiceAgreementStateServiceClient.create()) {
  *   TermsOfServiceAgreementStateName name =
@@ -460,7 +460,7 @@
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (UserServiceClient userServiceClient = UserServiceClient.create()) {
  *   UserName name = UserName.of("[ACCOUNT]", "[EMAIL]");
  *   User response = userServiceClient.getUser(name);

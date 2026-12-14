@@ -210,6 +210,25 @@ public final class BatchReserveLineItemsRequest extends com.google.protobuf.Gene
     return names_.getByteString(index);
   }
 
+  public static final int ALLOW_OVERBOOK_FIELD_NUMBER = 3;
+  private boolean allowOverbook_ = false;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Whether to allow overbooking when reserving inventory.
+   * </pre>
+   *
+   * <code>bool allow_overbook = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The allowOverbook.
+   */
+  @java.lang.Override
+  public boolean getAllowOverbook() {
+    return allowOverbook_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -229,6 +248,9 @@ public final class BatchReserveLineItemsRequest extends com.google.protobuf.Gene
     }
     for (int i = 0; i < names_.size(); i++) {
       com.google.protobuf.GeneratedMessage.writeString(output, 2, names_.getRaw(i));
+    }
+    if (allowOverbook_ != false) {
+      output.writeBool(3, allowOverbook_);
     }
     getUnknownFields().writeTo(output);
   }
@@ -250,6 +272,9 @@ public final class BatchReserveLineItemsRequest extends com.google.protobuf.Gene
       size += dataSize;
       size += 1 * getNamesList().size();
     }
+    if (allowOverbook_ != false) {
+      size += com.google.protobuf.CodedOutputStream.computeBoolSize(3, allowOverbook_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -268,6 +293,7 @@ public final class BatchReserveLineItemsRequest extends com.google.protobuf.Gene
 
     if (!getParent().equals(other.getParent())) return false;
     if (!getNamesList().equals(other.getNamesList())) return false;
+    if (getAllowOverbook() != other.getAllowOverbook()) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -285,6 +311,8 @@ public final class BatchReserveLineItemsRequest extends com.google.protobuf.Gene
       hash = (37 * hash) + NAMES_FIELD_NUMBER;
       hash = (53 * hash) + getNamesList().hashCode();
     }
+    hash = (37 * hash) + ALLOW_OVERBOOK_FIELD_NUMBER;
+    hash = (53 * hash) + com.google.protobuf.Internal.hashBoolean(getAllowOverbook());
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -428,6 +456,7 @@ public final class BatchReserveLineItemsRequest extends com.google.protobuf.Gene
       bitField0_ = 0;
       parent_ = "";
       names_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      allowOverbook_ = false;
       return this;
     }
 
@@ -471,6 +500,9 @@ public final class BatchReserveLineItemsRequest extends com.google.protobuf.Gene
         names_.makeImmutable();
         result.names_ = names_;
       }
+      if (((from_bitField0_ & 0x00000004) != 0)) {
+        result.allowOverbook_ = allowOverbook_;
+      }
     }
 
     @java.lang.Override
@@ -500,6 +532,9 @@ public final class BatchReserveLineItemsRequest extends com.google.protobuf.Gene
           names_.addAll(other.names_);
         }
         onChanged();
+      }
+      if (other.getAllowOverbook() != false) {
+        setAllowOverbook(other.getAllowOverbook());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -540,6 +575,12 @@ public final class BatchReserveLineItemsRequest extends com.google.protobuf.Gene
                 names_.add(s);
                 break;
               } // case 18
+            case 24:
+              {
+                allowOverbook_ = input.readBool();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -891,6 +932,62 @@ public final class BatchReserveLineItemsRequest extends com.google.protobuf.Gene
       ensureNamesIsMutable();
       names_.add(value);
       bitField0_ |= 0x00000002;
+      onChanged();
+      return this;
+    }
+
+    private boolean allowOverbook_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Whether to allow overbooking when reserving inventory.
+     * </pre>
+     *
+     * <code>bool allow_overbook = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The allowOverbook.
+     */
+    @java.lang.Override
+    public boolean getAllowOverbook() {
+      return allowOverbook_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Whether to allow overbooking when reserving inventory.
+     * </pre>
+     *
+     * <code>bool allow_overbook = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param value The allowOverbook to set.
+     * @return This builder for chaining.
+     */
+    public Builder setAllowOverbook(boolean value) {
+
+      allowOverbook_ = value;
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Whether to allow overbooking when reserving inventory.
+     * </pre>
+     *
+     * <code>bool allow_overbook = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearAllowOverbook() {
+      bitField0_ = (bitField0_ & ~0x00000004);
+      allowOverbook_ = false;
       onChanged();
       return this;
     }

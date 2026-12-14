@@ -16,6 +16,7 @@
 
 package com.google.cloud.spanner.connection;
 
+import com.google.api.gax.rpc.TransportChannelProvider;
 import com.google.cloud.grpc.GcpManagedChannelOptions.GcpChannelPoolOptions;
 import com.google.cloud.spanner.DecodeMode;
 import com.google.cloud.spanner.ErrorCode;
@@ -130,8 +131,8 @@ public class SpannerPool {
       if (options.getOAuthTokenHash() != null) {
         return new CredentialsKey(options.getOAuthTokenHash());
       }
-      if (options.getEncodedCredentialsHash() != null) {
-        return new CredentialsKey(options.getEncodedCredentialsHash());
+      if (options.getCredentials() instanceof SpannerOmniCredentials) {
+        return new CredentialsKey(options.getCredentials());
       }
       if (options.getCredentialsProvider() != null && options.getCredentials() != null) {
         return new CredentialsKey(options.getCredentials());
@@ -139,11 +140,11 @@ public class SpannerPool {
       if (options.getFixedCredentials() != null) {
         return new CredentialsKey(options.getFixedCredentials());
       }
+      if (options.getEncodedCredentialsHash() != null) {
+        return new CredentialsKey(options.getEncodedCredentialsHash());
+      }
       if (options.getCredentialsUrl() != null) {
         return new CredentialsKey(options.getCredentialsUrl());
-      }
-      if (options.getCredentials() instanceof SpannerOmniCredentials) {
-        return new CredentialsKey(options.getCredentials());
       }
       return new CredentialsKey(DEFAULT_CREDENTIALS_KEY);
     }
@@ -192,6 +193,7 @@ public class SpannerPool {
     private final SpannerOptions.InstanceType instanceType;
     private final Boolean enableDirectAccess;
     private final String universeDomain;
+    private final String channelProvider;
     private final String grpcInterceptorProvider;
 
     @VisibleForTesting
@@ -238,6 +240,7 @@ public class SpannerPool {
       this.instanceType = options.getInstanceType();
       this.enableDirectAccess = options.isEnableDirectAccess();
       this.universeDomain = options.getUniverseDomain();
+      this.channelProvider = options.getChannelProviderName();
       this.grpcInterceptorProvider = options.getGrpcInterceptorProviderName();
       this.grpcKeepAliveTime = options.getGrpcKeepAliveTime();
       this.grpcKeepAliveTimeout = options.getGrpcKeepAliveTimeout();
@@ -279,6 +282,7 @@ public class SpannerPool {
           && Objects.equals(this.instanceType, other.instanceType)
           && Objects.equals(this.enableDirectAccess, other.enableDirectAccess)
           && Objects.equals(this.universeDomain, other.universeDomain)
+          && Objects.equals(this.channelProvider, other.channelProvider)
           && Objects.equals(this.grpcInterceptorProvider, other.grpcInterceptorProvider)
           && Objects.equals(this.grpcKeepAliveTime, other.grpcKeepAliveTime)
           && Objects.equals(this.grpcKeepAliveTimeout, other.grpcKeepAliveTimeout);
@@ -315,6 +319,7 @@ public class SpannerPool {
           this.instanceType,
           this.enableDirectAccess,
           this.universeDomain,
+          this.channelProvider,
           this.grpcInterceptorProvider,
           this.grpcKeepAliveTime,
           this.grpcKeepAliveTimeout);
@@ -532,8 +537,9 @@ public class SpannerPool {
         builder.disableDynamicChannelPool();
       }
     }
-    if (options.getChannelProvider() != null) {
-      builder.setChannelProvider(options.getChannelProvider());
+    TransportChannelProvider channelProvider = options.getChannelProvider();
+    if (channelProvider != null) {
+      builder.setChannelProvider(channelProvider);
     }
     if (key.grpcKeepAliveTime != null) {
       builder.setGrpcKeepAliveTime(key.grpcKeepAliveTime);
@@ -577,6 +583,14 @@ public class SpannerPool {
       options.getConfigurator().configure(builder);
     }
     return builder.build().getService();
+  }
+
+  @VisibleForTesting
+  boolean hasConnectionKey(ConnectionOptions options) {
+    SpannerPoolKey key = SpannerPoolKey.of(options);
+    synchronized (this) {
+      return connections.containsKey(key);
+    }
   }
 
   /**
@@ -719,6 +733,7 @@ public class SpannerPool {
               // Even if the close operation failed, we should remove the spanner object as it is no
               // longer valid.
               spanners.remove(entry.getKey());
+              connections.remove(entry.getKey());
               keysToBeRemoved.add(entry.getKey());
             }
           }

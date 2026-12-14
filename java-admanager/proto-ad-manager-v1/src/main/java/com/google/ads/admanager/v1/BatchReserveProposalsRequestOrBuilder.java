@@ -131,9 +131,9 @@ public interface BatchReserveProposalsRequestOrBuilder
    * Optional. Whether to allow overbooking when reserving inventory.
    * </pre>
    *
-   * <code>bool overbooking_allowed = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>bool allow_overbook = 3 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
-   * @return The overbookingAllowed.
+   * @return The allowOverbook.
    */
-  boolean getOverbookingAllowed();
+  boolean getAllowOverbook();
 }

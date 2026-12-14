@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
  *   CloudExadataInfrastructureName name =
  *       CloudExadataInfrastructureName.of(
@@ -125,7 +125,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCloudExadataInfrastructureAsync(CreateCloudExadataInfrastructureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCloudExadataInfrastructureAsync(LocationName parent, CloudExadataInfrastructure cloudExadataInfrastructure, String cloudExadataInfrastructureId)
  *           <li><p> createCloudExadataInfrastructureAsync(String parent, CloudExadataInfrastructure cloudExadataInfrastructure, String cloudExadataInfrastructureId)
@@ -145,7 +145,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateCloudExadataInfrastructureAsync(UpdateCloudExadataInfrastructureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCloudExadataInfrastructureAsync(CloudExadataInfrastructure cloudExadataInfrastructure, FieldMask updateMask)
  *      </ul>
@@ -164,7 +164,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCloudExadataInfrastructureAsync(DeleteCloudExadataInfrastructureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCloudExadataInfrastructureAsync(CloudExadataInfrastructureName name)
  *           <li><p> deleteCloudExadataInfrastructureAsync(String name)
@@ -184,7 +184,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> configureExascaleCloudExadataInfrastructureAsync(ConfigureExascaleCloudExadataInfrastructureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> configureExascaleCloudExadataInfrastructureAsync(CloudExadataInfrastructureName name, int totalStorageSizeGb)
  *           <li><p> configureExascaleCloudExadataInfrastructureAsync(String name, int totalStorageSizeGb)
@@ -243,7 +243,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCloudVmClusterAsync(CreateCloudVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCloudVmClusterAsync(LocationName parent, CloudVmCluster cloudVmCluster, String cloudVmClusterId)
  *           <li><p> createCloudVmClusterAsync(String parent, CloudVmCluster cloudVmCluster, String cloudVmClusterId)
@@ -263,7 +263,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateCloudVmClusterAsync(UpdateCloudVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCloudVmClusterAsync(CloudVmCluster cloudVmCluster, FieldMask updateMask)
  *      </ul>
@@ -282,7 +282,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCloudVmClusterAsync(DeleteCloudVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCloudVmClusterAsync(CloudVmClusterName name)
  *           <li><p> deleteCloudVmClusterAsync(String name)
@@ -302,7 +302,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> enableCloudVmClusterIdentityConnectorAsync(EnableCloudVmClusterIdentityConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enableCloudVmClusterIdentityConnectorAsync(CloudVmClusterName name)
  *           <li><p> enableCloudVmClusterIdentityConnectorAsync(String name)
@@ -322,7 +322,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> disableCloudVmClusterIdentityConnectorAsync(DisableCloudVmClusterIdentityConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableCloudVmClusterIdentityConnectorAsync(CloudVmClusterName name)
  *           <li><p> disableCloudVmClusterIdentityConnectorAsync(String name)
@@ -342,7 +342,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> enableExadbVmClusterIdentityConnectorAsync(EnableExadbVmClusterIdentityConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enableExadbVmClusterIdentityConnectorAsync(ExadbVmClusterName name)
  *           <li><p> enableExadbVmClusterIdentityConnectorAsync(String name)
@@ -362,7 +362,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> disableExadbVmClusterIdentityConnectorAsync(DisableExadbVmClusterIdentityConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableExadbVmClusterIdentityConnectorAsync(ExadbVmClusterName name)
  *           <li><p> disableExadbVmClusterIdentityConnectorAsync(String name)
@@ -562,7 +562,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAutonomousDatabaseAsync(CreateAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAutonomousDatabaseAsync(LocationName parent, AutonomousDatabase autonomousDatabase, String autonomousDatabaseId)
  *           <li><p> createAutonomousDatabaseAsync(String parent, AutonomousDatabase autonomousDatabase, String autonomousDatabaseId)
@@ -582,7 +582,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAutonomousDatabaseAsync(UpdateAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAutonomousDatabaseAsync(AutonomousDatabase autonomousDatabase, FieldMask updateMask)
  *      </ul>
@@ -601,7 +601,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAutonomousDatabaseAsync(DeleteAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAutonomousDatabaseAsync(AutonomousDatabaseName name)
  *           <li><p> deleteAutonomousDatabaseAsync(String name)
@@ -621,7 +621,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> restoreAutonomousDatabaseAsync(RestoreAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> restoreAutonomousDatabaseAsync(AutonomousDatabaseName name, Timestamp restoreTime)
  *           <li><p> restoreAutonomousDatabaseAsync(String name, Timestamp restoreTime)
@@ -720,7 +720,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> stopAutonomousDatabaseAsync(StopAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopAutonomousDatabaseAsync(AutonomousDatabaseName name)
  *           <li><p> stopAutonomousDatabaseAsync(String name)
@@ -740,7 +740,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startAutonomousDatabaseAsync(StartAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startAutonomousDatabaseAsync(AutonomousDatabaseName name)
  *           <li><p> startAutonomousDatabaseAsync(String name)
@@ -760,7 +760,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> restartAutonomousDatabaseAsync(RestartAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> restartAutonomousDatabaseAsync(AutonomousDatabaseName name)
  *           <li><p> restartAutonomousDatabaseAsync(String name)
@@ -780,7 +780,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> switchoverAutonomousDatabaseAsync(SwitchoverAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> switchoverAutonomousDatabaseAsync(AutonomousDatabaseName name, AutonomousDatabaseName peerAutonomousDatabase)
  *           <li><p> switchoverAutonomousDatabaseAsync(AutonomousDatabaseName name, String peerAutonomousDatabase)
@@ -802,7 +802,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> failoverAutonomousDatabaseAsync(FailoverAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> failoverAutonomousDatabaseAsync(AutonomousDatabaseName name, AutonomousDatabaseName peerAutonomousDatabase)
  *           <li><p> failoverAutonomousDatabaseAsync(AutonomousDatabaseName name, String peerAutonomousDatabase)
@@ -824,7 +824,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> refreshAutonomousDatabaseAsync(RefreshAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> refreshAutonomousDatabaseAsync(AutonomousDatabaseName name, Timestamp refreshCutoffTime)
  *           <li><p> refreshAutonomousDatabaseAsync(String name, Timestamp refreshCutoffTime)
@@ -902,7 +902,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createOdbNetworkAsync(CreateOdbNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createOdbNetworkAsync(LocationName parent, OdbNetwork odbNetwork, String odbNetworkId)
  *           <li><p> createOdbNetworkAsync(String parent, OdbNetwork odbNetwork, String odbNetworkId)
@@ -922,7 +922,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateOdbNetworkAsync(UpdateOdbNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateOdbNetworkAsync(OdbNetwork odbNetwork, FieldMask updateMask)
  *      </ul>
@@ -941,7 +941,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteOdbNetworkAsync(DeleteOdbNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteOdbNetworkAsync(OdbNetworkName name)
  *           <li><p> deleteOdbNetworkAsync(String name)
@@ -1000,7 +1000,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createOdbSubnetAsync(CreateOdbSubnetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createOdbSubnetAsync(OdbNetworkName parent, OdbSubnet odbSubnet, String odbSubnetId)
  *           <li><p> createOdbSubnetAsync(String parent, OdbSubnet odbSubnet, String odbSubnetId)
@@ -1020,7 +1020,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateOdbSubnetAsync(UpdateOdbSubnetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateOdbSubnetAsync(OdbSubnet odbSubnet, FieldMask updateMask)
  *      </ul>
@@ -1039,7 +1039,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteOdbSubnetAsync(DeleteOdbSubnetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteOdbSubnetAsync(OdbSubnetName name)
  *           <li><p> deleteOdbSubnetAsync(String name)
@@ -1098,7 +1098,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createOdbDnsZoneAsync(CreateOdbDnsZoneRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createOdbDnsZoneAsync(OdbNetworkName parent, OdbDnsZone odbDnsZone, String odbDnsZoneId)
  *           <li><p> createOdbDnsZoneAsync(String parent, OdbDnsZone odbDnsZone, String odbDnsZoneId)
@@ -1111,6 +1111,25 @@ import org.jspecify.annotations.Nullable;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> UpdateOdbDnsZone</td>
+ *      <td><p> Updates the `labels` of a single ODB DNS Zone.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateOdbDnsZoneAsync(UpdateOdbDnsZoneRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> updateOdbDnsZoneAsync(OdbDnsZone odbDnsZone, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateOdbDnsZoneOperationCallable()
+ *           <li><p> updateOdbDnsZoneCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> DeleteOdbDnsZone</td>
  *      <td><p> Deletes a single ODB DNS Zone.</td>
  *      <td>
@@ -1118,7 +1137,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteOdbDnsZoneAsync(DeleteOdbDnsZoneRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteOdbDnsZoneAsync(OdbDnsZoneName name)
  *           <li><p> deleteOdbDnsZoneAsync(String name)
@@ -1177,7 +1196,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createExadbVmClusterAsync(CreateExadbVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createExadbVmClusterAsync(LocationName parent, ExadbVmCluster exadbVmCluster, String exadbVmClusterId)
  *           <li><p> createExadbVmClusterAsync(String parent, ExadbVmCluster exadbVmCluster, String exadbVmClusterId)
@@ -1197,7 +1216,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteExadbVmClusterAsync(DeleteExadbVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteExadbVmClusterAsync(ExadbVmClusterName name)
  *           <li><p> deleteExadbVmClusterAsync(String name)
@@ -1217,7 +1236,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateExadbVmClusterAsync(UpdateExadbVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateExadbVmClusterAsync(ExadbVmCluster exadbVmCluster, FieldMask updateMask)
  *      </ul>
@@ -1236,7 +1255,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeVirtualMachineExadbVmClusterAsync(RemoveVirtualMachineExadbVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeVirtualMachineExadbVmClusterAsync(ExadbVmClusterName name, List&lt;String&gt; hostnames)
  *           <li><p> removeVirtualMachineExadbVmClusterAsync(String name, List&lt;String&gt; hostnames)
@@ -1295,7 +1314,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createExascaleDbStorageVaultAsync(CreateExascaleDbStorageVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createExascaleDbStorageVaultAsync(LocationName parent, ExascaleDbStorageVault exascaleDbStorageVault, String exascaleDbStorageVaultId)
  *           <li><p> createExascaleDbStorageVaultAsync(String parent, ExascaleDbStorageVault exascaleDbStorageVault, String exascaleDbStorageVaultId)
@@ -1315,7 +1334,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateExascaleDbStorageVaultAsync(UpdateExascaleDbStorageVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateExascaleDbStorageVaultAsync(ExascaleDbStorageVault exascaleDbStorageVault, FieldMask updateMask)
  *      </ul>
@@ -1334,7 +1353,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteExascaleDbStorageVaultAsync(DeleteExascaleDbStorageVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteExascaleDbStorageVaultAsync(ExascaleDbStorageVaultName name)
  *           <li><p> deleteExascaleDbStorageVaultAsync(String name)
@@ -1511,7 +1530,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDbSystemAsync(CreateDbSystemRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDbSystemAsync(LocationName parent, DbSystem dbSystem, String dbSystemId)
  *           <li><p> createDbSystemAsync(String parent, DbSystem dbSystem, String dbSystemId)
@@ -1531,7 +1550,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDbSystemAsync(UpdateDbSystemRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDbSystemAsync(DbSystem dbSystem, FieldMask updateMask)
  *      </ul>
@@ -1550,7 +1569,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDbSystemAsync(DeleteDbSystemRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDbSystemAsync(DbSystemName name)
  *           <li><p> deleteDbSystemAsync(String name)
@@ -1609,7 +1628,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGoldengateDeploymentAsync(CreateGoldengateDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGoldengateDeploymentAsync(LocationName parent, GoldengateDeployment goldengateDeployment, String goldengateDeploymentId)
  *           <li><p> createGoldengateDeploymentAsync(String parent, GoldengateDeployment goldengateDeployment, String goldengateDeploymentId)
@@ -1629,7 +1648,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGoldengateDeploymentAsync(UpdateGoldengateDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGoldengateDeploymentAsync(GoldengateDeployment goldengateDeployment, FieldMask updateMask)
  *      </ul>
@@ -1648,7 +1667,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGoldengateDeploymentAsync(DeleteGoldengateDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGoldengateDeploymentAsync(GoldengateDeploymentName name)
  *           <li><p> deleteGoldengateDeploymentAsync(String name)
@@ -1668,7 +1687,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> stopGoldengateDeploymentAsync(StopGoldengateDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopGoldengateDeploymentAsync(GoldengateDeploymentName name)
  *           <li><p> stopGoldengateDeploymentAsync(String name)
@@ -1688,7 +1707,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startGoldengateDeploymentAsync(StartGoldengateDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startGoldengateDeploymentAsync(GoldengateDeploymentName name)
  *           <li><p> startGoldengateDeploymentAsync(String name)
@@ -1747,7 +1766,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGoldengateConnectionAsync(CreateGoldengateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGoldengateConnectionAsync(LocationName parent, GoldengateConnection goldengateConnection, String goldengateConnectionId)
  *           <li><p> createGoldengateConnectionAsync(String parent, GoldengateConnection goldengateConnection, String goldengateConnectionId)
@@ -1767,7 +1786,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGoldengateConnectionAsync(UpdateGoldengateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGoldengateConnectionAsync(GoldengateConnection goldengateConnection, FieldMask updateMask)
  *      </ul>
@@ -1786,7 +1805,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGoldengateConnectionAsync(DeleteGoldengateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGoldengateConnectionAsync(GoldengateConnectionName name)
  *           <li><p> deleteGoldengateConnectionAsync(String name)
@@ -1965,7 +1984,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGoldengateConnectionAssignmentAsync(CreateGoldengateConnectionAssignmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGoldengateConnectionAssignmentAsync(LocationName parent, GoldengateConnectionAssignment goldengateConnectionAssignment, String goldengateConnectionAssignmentId)
  *           <li><p> createGoldengateConnectionAssignmentAsync(String parent, GoldengateConnectionAssignment goldengateConnectionAssignment, String goldengateConnectionAssignmentId)
@@ -1985,7 +2004,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGoldengateConnectionAssignmentAsync(UpdateGoldengateConnectionAssignmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGoldengateConnectionAssignmentAsync(GoldengateConnectionAssignment goldengateConnectionAssignment, FieldMask updateMask)
  *      </ul>
@@ -2004,7 +2023,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGoldengateConnectionAssignmentAsync(DeleteGoldengateConnectionAssignmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGoldengateConnectionAssignmentAsync(GoldengateConnectionAssignmentName name)
  *           <li><p> deleteGoldengateConnectionAssignmentAsync(String name)
@@ -2082,7 +2101,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDatabaseConnectionAsync(CreateDatabaseConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDatabaseConnectionAsync(LocationName parent, DatabaseConnection databaseConnection, String databaseConnectionId)
  *           <li><p> createDatabaseConnectionAsync(String parent, DatabaseConnection databaseConnection, String databaseConnectionId)
@@ -2102,7 +2121,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDatabaseConnectionAsync(UpdateDatabaseConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDatabaseConnectionAsync(DatabaseConnection databaseConnection, FieldMask updateMask)
  *      </ul>
@@ -2121,7 +2140,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDatabaseConnectionAsync(DeleteDatabaseConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDatabaseConnectionAsync(DatabaseConnectionName name)
  *           <li><p> deleteDatabaseConnectionAsync(String name)
@@ -2207,8 +2226,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of OracleDatabaseSettings to
  * create(). For example:
@@ -2220,12 +2240,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OracleDatabaseSettings oracleDatabaseSettings =
  *     OracleDatabaseSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create(oracleDatabaseSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * oracleDatabaseClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -2235,10 +2258,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OracleDatabaseSettings oracleDatabaseSettings =
  *     OracleDatabaseSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create(oracleDatabaseSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * oracleDatabaseClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -2249,10 +2275,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * OracleDatabaseSettings oracleDatabaseSettings =
  *     OracleDatabaseSettings.newHttpJsonBuilder().build();
  * OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create(oracleDatabaseSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * oracleDatabaseClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -2344,7 +2372,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CloudExadataInfrastructure element :
@@ -2378,7 +2406,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CloudExadataInfrastructure element :
@@ -2410,7 +2438,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListCloudExadataInfrastructuresRequest request =
    *       ListCloudExadataInfrastructuresRequest.newBuilder()
@@ -2446,7 +2474,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListCloudExadataInfrastructuresRequest request =
    *       ListCloudExadataInfrastructuresRequest.newBuilder()
@@ -2482,7 +2510,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListCloudExadataInfrastructuresRequest request =
    *       ListCloudExadataInfrastructuresRequest.newBuilder()
@@ -2525,7 +2553,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudExadataInfrastructureName name =
    *       CloudExadataInfrastructureName.of(
@@ -2559,7 +2587,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudExadataInfrastructureName.of(
@@ -2591,7 +2619,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetCloudExadataInfrastructureRequest request =
    *       GetCloudExadataInfrastructureRequest.newBuilder()
@@ -2624,7 +2652,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetCloudExadataInfrastructureRequest request =
    *       GetCloudExadataInfrastructureRequest.newBuilder()
@@ -2656,7 +2684,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CloudExadataInfrastructure cloudExadataInfrastructure =
@@ -2704,7 +2732,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CloudExadataInfrastructure cloudExadataInfrastructure =
@@ -2752,7 +2780,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateCloudExadataInfrastructureRequest request =
    *       CreateCloudExadataInfrastructureRequest.newBuilder()
@@ -2785,7 +2813,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateCloudExadataInfrastructureRequest request =
    *       CreateCloudExadataInfrastructureRequest.newBuilder()
@@ -2820,7 +2848,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateCloudExadataInfrastructureRequest request =
    *       CreateCloudExadataInfrastructureRequest.newBuilder()
@@ -2852,7 +2880,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudExadataInfrastructure cloudExadataInfrastructure =
    *       CloudExadataInfrastructure.newBuilder().build();
@@ -2900,7 +2928,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateCloudExadataInfrastructureRequest request =
    *       UpdateCloudExadataInfrastructureRequest.newBuilder()
@@ -2932,7 +2960,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateCloudExadataInfrastructureRequest request =
    *       UpdateCloudExadataInfrastructureRequest.newBuilder()
@@ -2966,7 +2994,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateCloudExadataInfrastructureRequest request =
    *       UpdateCloudExadataInfrastructureRequest.newBuilder()
@@ -2997,7 +3025,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudExadataInfrastructureName name =
    *       CloudExadataInfrastructureName.of(
@@ -3030,7 +3058,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudExadataInfrastructureName.of(
@@ -3062,7 +3090,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteCloudExadataInfrastructureRequest request =
    *       DeleteCloudExadataInfrastructureRequest.newBuilder()
@@ -3096,7 +3124,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteCloudExadataInfrastructureRequest request =
    *       DeleteCloudExadataInfrastructureRequest.newBuilder()
@@ -3132,7 +3160,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteCloudExadataInfrastructureRequest request =
    *       DeleteCloudExadataInfrastructureRequest.newBuilder()
@@ -3166,7 +3194,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudExadataInfrastructureName name =
    *       CloudExadataInfrastructureName.of(
@@ -3206,7 +3234,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudExadataInfrastructureName.of(
@@ -3246,7 +3274,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ConfigureExascaleCloudExadataInfrastructureRequest request =
    *       ConfigureExascaleCloudExadataInfrastructureRequest.newBuilder()
@@ -3283,7 +3311,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ConfigureExascaleCloudExadataInfrastructureRequest request =
    *       ConfigureExascaleCloudExadataInfrastructureRequest.newBuilder()
@@ -3323,7 +3351,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ConfigureExascaleCloudExadataInfrastructureRequest request =
    *       ConfigureExascaleCloudExadataInfrastructureRequest.newBuilder()
@@ -3360,7 +3388,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CloudVmCluster element : oracleDatabaseClient.listCloudVmClusters(parent).iterateAll()) {
@@ -3392,7 +3420,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CloudVmCluster element : oracleDatabaseClient.listCloudVmClusters(parent).iterateAll()) {
@@ -3422,7 +3450,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListCloudVmClustersRequest request =
    *       ListCloudVmClustersRequest.newBuilder()
@@ -3457,7 +3485,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListCloudVmClustersRequest request =
    *       ListCloudVmClustersRequest.newBuilder()
@@ -3491,7 +3519,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListCloudVmClustersRequest request =
    *       ListCloudVmClustersRequest.newBuilder()
@@ -3532,7 +3560,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudVmClusterName name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]");
@@ -3563,7 +3591,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]").toString();
@@ -3591,7 +3619,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetCloudVmClusterRequest request =
    *       GetCloudVmClusterRequest.newBuilder()
@@ -3620,7 +3648,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetCloudVmClusterRequest request =
    *       GetCloudVmClusterRequest.newBuilder()
@@ -3649,7 +3677,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CloudVmCluster cloudVmCluster = CloudVmCluster.newBuilder().build();
@@ -3691,7 +3719,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CloudVmCluster cloudVmCluster = CloudVmCluster.newBuilder().build();
@@ -3733,7 +3761,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateCloudVmClusterRequest request =
    *       CreateCloudVmClusterRequest.newBuilder()
@@ -3765,7 +3793,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateCloudVmClusterRequest request =
    *       CreateCloudVmClusterRequest.newBuilder()
@@ -3797,7 +3825,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateCloudVmClusterRequest request =
    *       CreateCloudVmClusterRequest.newBuilder()
@@ -3829,7 +3857,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudVmCluster cloudVmCluster = CloudVmCluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3871,7 +3899,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateCloudVmClusterRequest request =
    *       UpdateCloudVmClusterRequest.newBuilder()
@@ -3902,7 +3930,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateCloudVmClusterRequest request =
    *       UpdateCloudVmClusterRequest.newBuilder()
@@ -3933,7 +3961,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateCloudVmClusterRequest request =
    *       UpdateCloudVmClusterRequest.newBuilder()
@@ -3964,7 +3992,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudVmClusterName name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]");
@@ -3996,7 +4024,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]").toString();
@@ -4025,7 +4053,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteCloudVmClusterRequest request =
    *       DeleteCloudVmClusterRequest.newBuilder()
@@ -4057,7 +4085,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteCloudVmClusterRequest request =
    *       DeleteCloudVmClusterRequest.newBuilder()
@@ -4089,7 +4117,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteCloudVmClusterRequest request =
    *       DeleteCloudVmClusterRequest.newBuilder()
@@ -4121,7 +4149,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudVmClusterName name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]");
@@ -4154,7 +4182,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]").toString();
@@ -4185,7 +4213,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   EnableCloudVmClusterIdentityConnectorRequest request =
    *       EnableCloudVmClusterIdentityConnectorRequest.newBuilder()
@@ -4217,7 +4245,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   EnableCloudVmClusterIdentityConnectorRequest request =
    *       EnableCloudVmClusterIdentityConnectorRequest.newBuilder()
@@ -4250,7 +4278,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   EnableCloudVmClusterIdentityConnectorRequest request =
    *       EnableCloudVmClusterIdentityConnectorRequest.newBuilder()
@@ -4280,7 +4308,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudVmClusterName name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]");
@@ -4313,7 +4341,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]").toString();
@@ -4344,7 +4372,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DisableCloudVmClusterIdentityConnectorRequest request =
    *       DisableCloudVmClusterIdentityConnectorRequest.newBuilder()
@@ -4376,7 +4404,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DisableCloudVmClusterIdentityConnectorRequest request =
    *       DisableCloudVmClusterIdentityConnectorRequest.newBuilder()
@@ -4409,7 +4437,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DisableCloudVmClusterIdentityConnectorRequest request =
    *       DisableCloudVmClusterIdentityConnectorRequest.newBuilder()
@@ -4439,7 +4467,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmClusterName name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]");
@@ -4472,7 +4500,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]").toString();
@@ -4503,7 +4531,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   EnableExadbVmClusterIdentityConnectorRequest request =
    *       EnableExadbVmClusterIdentityConnectorRequest.newBuilder()
@@ -4535,7 +4563,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   EnableExadbVmClusterIdentityConnectorRequest request =
    *       EnableExadbVmClusterIdentityConnectorRequest.newBuilder()
@@ -4568,7 +4596,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   EnableExadbVmClusterIdentityConnectorRequest request =
    *       EnableExadbVmClusterIdentityConnectorRequest.newBuilder()
@@ -4598,7 +4626,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmClusterName name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]");
@@ -4631,7 +4659,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]").toString();
@@ -4662,7 +4690,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DisableExadbVmClusterIdentityConnectorRequest request =
    *       DisableExadbVmClusterIdentityConnectorRequest.newBuilder()
@@ -4694,7 +4722,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DisableExadbVmClusterIdentityConnectorRequest request =
    *       DisableExadbVmClusterIdentityConnectorRequest.newBuilder()
@@ -4727,7 +4755,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DisableExadbVmClusterIdentityConnectorRequest request =
    *       DisableExadbVmClusterIdentityConnectorRequest.newBuilder()
@@ -4757,7 +4785,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Entitlement element : oracleDatabaseClient.listEntitlements(parent).iterateAll()) {
@@ -4789,7 +4817,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Entitlement element : oracleDatabaseClient.listEntitlements(parent).iterateAll()) {
@@ -4819,7 +4847,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListEntitlementsRequest request =
    *       ListEntitlementsRequest.newBuilder()
@@ -4851,7 +4879,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListEntitlementsRequest request =
    *       ListEntitlementsRequest.newBuilder()
@@ -4884,7 +4912,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListEntitlementsRequest request =
    *       ListEntitlementsRequest.newBuilder()
@@ -4924,7 +4952,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FlexComponent element : oracleDatabaseClient.listFlexComponents(parent).iterateAll()) {
@@ -4956,7 +4984,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (FlexComponent element : oracleDatabaseClient.listFlexComponents(parent).iterateAll()) {
@@ -4986,7 +5014,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListFlexComponentsRequest request =
    *       ListFlexComponentsRequest.newBuilder()
@@ -5020,7 +5048,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListFlexComponentsRequest request =
    *       ListFlexComponentsRequest.newBuilder()
@@ -5054,7 +5082,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListFlexComponentsRequest request =
    *       ListFlexComponentsRequest.newBuilder()
@@ -5095,7 +5123,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudExadataInfrastructureName parent =
    *       CloudExadataInfrastructureName.of(
@@ -5130,7 +5158,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent =
    *       CloudExadataInfrastructureName.of(
@@ -5162,7 +5190,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbServersRequest request =
    *       ListDbServersRequest.newBuilder()
@@ -5197,7 +5225,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbServersRequest request =
    *       ListDbServersRequest.newBuilder()
@@ -5233,7 +5261,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbServersRequest request =
    *       ListDbServersRequest.newBuilder()
@@ -5274,7 +5302,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudVmClusterName parent =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]");
@@ -5307,7 +5335,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmClusterName parent =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]");
@@ -5340,7 +5368,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]").toString();
@@ -5370,7 +5398,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbNodesRequest request =
    *       ListDbNodesRequest.newBuilder()
@@ -5403,7 +5431,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbNodesRequest request =
    *       ListDbNodesRequest.newBuilder()
@@ -5437,7 +5465,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbNodesRequest request =
    *       ListDbNodesRequest.newBuilder()
@@ -5477,7 +5505,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GiVersion element : oracleDatabaseClient.listGiVersions(parent).iterateAll()) {
@@ -5510,7 +5538,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GiVersion element : oracleDatabaseClient.listGiVersions(parent).iterateAll()) {
@@ -5540,7 +5568,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGiVersionsRequest request =
    *       ListGiVersionsRequest.newBuilder()
@@ -5574,7 +5602,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGiVersionsRequest request =
    *       ListGiVersionsRequest.newBuilder()
@@ -5609,7 +5637,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGiVersionsRequest request =
    *       ListGiVersionsRequest.newBuilder()
@@ -5651,7 +5679,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GiVersionName parent = GiVersionName.of("[PROJECT]", "[LOCATION]", "[GI_VERSION]");
    *   for (MinorVersion element : oracleDatabaseClient.listMinorVersions(parent).iterateAll()) {
@@ -5684,7 +5712,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = GiVersionName.of("[PROJECT]", "[LOCATION]", "[GI_VERSION]").toString();
    *   for (MinorVersion element : oracleDatabaseClient.listMinorVersions(parent).iterateAll()) {
@@ -5715,7 +5743,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListMinorVersionsRequest request =
    *       ListMinorVersionsRequest.newBuilder()
@@ -5749,7 +5777,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListMinorVersionsRequest request =
    *       ListMinorVersionsRequest.newBuilder()
@@ -5784,7 +5812,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListMinorVersionsRequest request =
    *       ListMinorVersionsRequest.newBuilder()
@@ -5825,7 +5853,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DbSystemShape element : oracleDatabaseClient.listDbSystemShapes(parent).iterateAll()) {
@@ -5857,7 +5885,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DbSystemShape element : oracleDatabaseClient.listDbSystemShapes(parent).iterateAll()) {
@@ -5887,7 +5915,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemShapesRequest request =
    *       ListDbSystemShapesRequest.newBuilder()
@@ -5921,7 +5949,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemShapesRequest request =
    *       ListDbSystemShapesRequest.newBuilder()
@@ -5955,7 +5983,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemShapesRequest request =
    *       ListDbSystemShapesRequest.newBuilder()
@@ -5996,7 +6024,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AutonomousDatabase element :
@@ -6030,7 +6058,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AutonomousDatabase element :
@@ -6061,7 +6089,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabasesRequest request =
    *       ListAutonomousDatabasesRequest.newBuilder()
@@ -6097,7 +6125,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabasesRequest request =
    *       ListAutonomousDatabasesRequest.newBuilder()
@@ -6132,7 +6160,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabasesRequest request =
    *       ListAutonomousDatabasesRequest.newBuilder()
@@ -6174,7 +6202,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -6205,7 +6233,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -6234,7 +6262,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetAutonomousDatabaseRequest request =
    *       GetAutonomousDatabaseRequest.newBuilder()
@@ -6264,7 +6292,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetAutonomousDatabaseRequest request =
    *       GetAutonomousDatabaseRequest.newBuilder()
@@ -6295,7 +6323,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AutonomousDatabase autonomousDatabase = AutonomousDatabase.newBuilder().build();
@@ -6339,7 +6367,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AutonomousDatabase autonomousDatabase = AutonomousDatabase.newBuilder().build();
@@ -6381,7 +6409,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateAutonomousDatabaseRequest request =
    *       CreateAutonomousDatabaseRequest.newBuilder()
@@ -6414,7 +6442,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateAutonomousDatabaseRequest request =
    *       CreateAutonomousDatabaseRequest.newBuilder()
@@ -6447,7 +6475,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateAutonomousDatabaseRequest request =
    *       CreateAutonomousDatabaseRequest.newBuilder()
@@ -6479,7 +6507,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabase autonomousDatabase = AutonomousDatabase.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6521,7 +6549,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateAutonomousDatabaseRequest request =
    *       UpdateAutonomousDatabaseRequest.newBuilder()
@@ -6553,7 +6581,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateAutonomousDatabaseRequest request =
    *       UpdateAutonomousDatabaseRequest.newBuilder()
@@ -6585,7 +6613,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateAutonomousDatabaseRequest request =
    *       UpdateAutonomousDatabaseRequest.newBuilder()
@@ -6616,7 +6644,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -6648,7 +6676,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -6678,7 +6706,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteAutonomousDatabaseRequest request =
    *       DeleteAutonomousDatabaseRequest.newBuilder()
@@ -6710,7 +6738,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteAutonomousDatabaseRequest request =
    *       DeleteAutonomousDatabaseRequest.newBuilder()
@@ -6742,7 +6770,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteAutonomousDatabaseRequest request =
    *       DeleteAutonomousDatabaseRequest.newBuilder()
@@ -6774,7 +6802,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -6810,7 +6838,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -6846,7 +6874,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RestoreAutonomousDatabaseRequest request =
    *       RestoreAutonomousDatabaseRequest.newBuilder()
@@ -6879,7 +6907,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RestoreAutonomousDatabaseRequest request =
    *       RestoreAutonomousDatabaseRequest.newBuilder()
@@ -6912,7 +6940,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RestoreAutonomousDatabaseRequest request =
    *       RestoreAutonomousDatabaseRequest.newBuilder()
@@ -6944,7 +6972,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -6992,7 +7020,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -7037,7 +7065,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GenerateAutonomousDatabaseWalletRequest request =
    *       GenerateAutonomousDatabaseWalletRequest.newBuilder()
@@ -7072,7 +7100,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GenerateAutonomousDatabaseWalletRequest request =
    *       GenerateAutonomousDatabaseWalletRequest.newBuilder()
@@ -7107,7 +7135,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AutonomousDbVersion element :
@@ -7141,7 +7169,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AutonomousDbVersion element :
@@ -7172,7 +7200,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDbVersionsRequest request =
    *       ListAutonomousDbVersionsRequest.newBuilder()
@@ -7206,7 +7234,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDbVersionsRequest request =
    *       ListAutonomousDbVersionsRequest.newBuilder()
@@ -7239,7 +7267,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDbVersionsRequest request =
    *       ListAutonomousDbVersionsRequest.newBuilder()
@@ -7279,7 +7307,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AutonomousDatabaseCharacterSet element :
@@ -7313,7 +7341,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AutonomousDatabaseCharacterSet element :
@@ -7345,7 +7373,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabaseCharacterSetsRequest request =
    *       ListAutonomousDatabaseCharacterSetsRequest.newBuilder()
@@ -7380,7 +7408,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabaseCharacterSetsRequest request =
    *       ListAutonomousDatabaseCharacterSetsRequest.newBuilder()
@@ -7418,7 +7446,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabaseCharacterSetsRequest request =
    *       ListAutonomousDatabaseCharacterSetsRequest.newBuilder()
@@ -7461,7 +7489,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AutonomousDatabaseBackup element :
@@ -7495,7 +7523,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AutonomousDatabaseBackup element :
@@ -7527,7 +7555,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabaseBackupsRequest request =
    *       ListAutonomousDatabaseBackupsRequest.newBuilder()
@@ -7562,7 +7590,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabaseBackupsRequest request =
    *       ListAutonomousDatabaseBackupsRequest.newBuilder()
@@ -7597,7 +7625,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabaseBackupsRequest request =
    *       ListAutonomousDatabaseBackupsRequest.newBuilder()
@@ -7639,7 +7667,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -7671,7 +7699,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -7701,7 +7729,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StopAutonomousDatabaseRequest request =
    *       StopAutonomousDatabaseRequest.newBuilder()
@@ -7732,7 +7760,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StopAutonomousDatabaseRequest request =
    *       StopAutonomousDatabaseRequest.newBuilder()
@@ -7764,7 +7792,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StopAutonomousDatabaseRequest request =
    *       StopAutonomousDatabaseRequest.newBuilder()
@@ -7795,7 +7823,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -7827,7 +7855,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -7857,7 +7885,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StartAutonomousDatabaseRequest request =
    *       StartAutonomousDatabaseRequest.newBuilder()
@@ -7889,7 +7917,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StartAutonomousDatabaseRequest request =
    *       StartAutonomousDatabaseRequest.newBuilder()
@@ -7921,7 +7949,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StartAutonomousDatabaseRequest request =
    *       StartAutonomousDatabaseRequest.newBuilder()
@@ -7952,7 +7980,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -7984,7 +8012,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8014,7 +8042,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RestartAutonomousDatabaseRequest request =
    *       RestartAutonomousDatabaseRequest.newBuilder()
@@ -8046,7 +8074,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RestartAutonomousDatabaseRequest request =
    *       RestartAutonomousDatabaseRequest.newBuilder()
@@ -8078,7 +8106,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RestartAutonomousDatabaseRequest request =
    *       RestartAutonomousDatabaseRequest.newBuilder()
@@ -8109,7 +8137,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -8152,7 +8180,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -8193,7 +8221,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8235,7 +8263,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8275,7 +8303,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   SwitchoverAutonomousDatabaseRequest request =
    *       SwitchoverAutonomousDatabaseRequest.newBuilder()
@@ -8310,7 +8338,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   SwitchoverAutonomousDatabaseRequest request =
    *       SwitchoverAutonomousDatabaseRequest.newBuilder()
@@ -8345,7 +8373,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   SwitchoverAutonomousDatabaseRequest request =
    *       SwitchoverAutonomousDatabaseRequest.newBuilder()
@@ -8379,7 +8407,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -8420,7 +8448,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -8459,7 +8487,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8499,7 +8527,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8537,7 +8565,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   FailoverAutonomousDatabaseRequest request =
    *       FailoverAutonomousDatabaseRequest.newBuilder()
@@ -8572,7 +8600,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   FailoverAutonomousDatabaseRequest request =
    *       FailoverAutonomousDatabaseRequest.newBuilder()
@@ -8607,7 +8635,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   FailoverAutonomousDatabaseRequest request =
    *       FailoverAutonomousDatabaseRequest.newBuilder()
@@ -8641,7 +8669,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -8680,7 +8708,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8718,7 +8746,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RefreshAutonomousDatabaseRequest request =
    *       RefreshAutonomousDatabaseRequest.newBuilder()
@@ -8751,7 +8779,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RefreshAutonomousDatabaseRequest request =
    *       RefreshAutonomousDatabaseRequest.newBuilder()
@@ -8784,7 +8812,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RefreshAutonomousDatabaseRequest request =
    *       RefreshAutonomousDatabaseRequest.newBuilder()
@@ -8816,7 +8844,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -8850,7 +8878,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8882,7 +8910,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetAutonomousDatabaseRefreshableClonesRequest request =
    *       GetAutonomousDatabaseRefreshableClonesRequest.newBuilder()
@@ -8914,7 +8942,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetAutonomousDatabaseRefreshableClonesRequest request =
    *       GetAutonomousDatabaseRefreshableClonesRequest.newBuilder()
@@ -8946,7 +8974,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (OdbNetwork element : oracleDatabaseClient.listOdbNetworks(parent).iterateAll()) {
@@ -8978,7 +9006,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (OdbNetwork element : oracleDatabaseClient.listOdbNetworks(parent).iterateAll()) {
@@ -9007,7 +9035,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbNetworksRequest request =
    *       ListOdbNetworksRequest.newBuilder()
@@ -9041,7 +9069,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbNetworksRequest request =
    *       ListOdbNetworksRequest.newBuilder()
@@ -9076,7 +9104,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbNetworksRequest request =
    *       ListOdbNetworksRequest.newBuilder()
@@ -9118,7 +9146,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetworkName name = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]");
    *   OdbNetwork response = oracleDatabaseClient.getOdbNetwork(name);
@@ -9146,7 +9174,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]").toString();
    *   OdbNetwork response = oracleDatabaseClient.getOdbNetwork(name);
@@ -9173,7 +9201,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetOdbNetworkRequest request =
    *       GetOdbNetworkRequest.newBuilder()
@@ -9201,7 +9229,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetOdbNetworkRequest request =
    *       GetOdbNetworkRequest.newBuilder()
@@ -9229,7 +9257,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   OdbNetwork odbNetwork = OdbNetwork.newBuilder().build();
@@ -9269,7 +9297,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   OdbNetwork odbNetwork = OdbNetwork.newBuilder().build();
@@ -9309,7 +9337,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbNetworkRequest request =
    *       CreateOdbNetworkRequest.newBuilder()
@@ -9341,7 +9369,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbNetworkRequest request =
    *       CreateOdbNetworkRequest.newBuilder()
@@ -9373,7 +9401,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbNetworkRequest request =
    *       CreateOdbNetworkRequest.newBuilder()
@@ -9404,7 +9432,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetwork odbNetwork = OdbNetwork.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -9447,7 +9475,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbNetworkRequest request =
    *       UpdateOdbNetworkRequest.newBuilder()
@@ -9478,7 +9506,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbNetworkRequest request =
    *       UpdateOdbNetworkRequest.newBuilder()
@@ -9509,7 +9537,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbNetworkRequest request =
    *       UpdateOdbNetworkRequest.newBuilder()
@@ -9539,7 +9567,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetworkName name = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]");
    *   oracleDatabaseClient.deleteOdbNetworkAsync(name).get();
@@ -9568,7 +9596,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]").toString();
    *   oracleDatabaseClient.deleteOdbNetworkAsync(name).get();
@@ -9595,7 +9623,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbNetworkRequest request =
    *       DeleteOdbNetworkRequest.newBuilder()
@@ -9625,7 +9653,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbNetworkRequest request =
    *       DeleteOdbNetworkRequest.newBuilder()
@@ -9655,7 +9683,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbNetworkRequest request =
    *       DeleteOdbNetworkRequest.newBuilder()
@@ -9684,7 +9712,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetworkName parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]");
    *   for (OdbSubnet element : oracleDatabaseClient.listOdbSubnets(parent).iterateAll()) {
@@ -9716,7 +9744,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]").toString();
    *   for (OdbSubnet element : oracleDatabaseClient.listOdbSubnets(parent).iterateAll()) {
@@ -9745,7 +9773,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbSubnetsRequest request =
    *       ListOdbSubnetsRequest.newBuilder()
@@ -9779,7 +9807,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbSubnetsRequest request =
    *       ListOdbSubnetsRequest.newBuilder()
@@ -9814,7 +9842,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbSubnetsRequest request =
    *       ListOdbSubnetsRequest.newBuilder()
@@ -9856,7 +9884,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbSubnetName name =
    *       OdbSubnetName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_SUBNET]");
@@ -9885,7 +9913,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       OdbSubnetName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_SUBNET]").toString();
@@ -9913,7 +9941,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetOdbSubnetRequest request =
    *       GetOdbSubnetRequest.newBuilder()
@@ -9943,7 +9971,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetOdbSubnetRequest request =
    *       GetOdbSubnetRequest.newBuilder()
@@ -9972,7 +10000,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetworkName parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]");
    *   OdbSubnet odbSubnet = OdbSubnet.newBuilder().build();
@@ -10012,7 +10040,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]").toString();
    *   OdbSubnet odbSubnet = OdbSubnet.newBuilder().build();
@@ -10052,7 +10080,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbSubnetRequest request =
    *       CreateOdbSubnetRequest.newBuilder()
@@ -10084,7 +10112,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbSubnetRequest request =
    *       CreateOdbSubnetRequest.newBuilder()
@@ -10116,7 +10144,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbSubnetRequest request =
    *       CreateOdbSubnetRequest.newBuilder()
@@ -10147,7 +10175,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbSubnet odbSubnet = OdbSubnet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10188,7 +10216,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbSubnetRequest request =
    *       UpdateOdbSubnetRequest.newBuilder()
@@ -10219,7 +10247,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbSubnetRequest request =
    *       UpdateOdbSubnetRequest.newBuilder()
@@ -10250,7 +10278,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbSubnetRequest request =
    *       UpdateOdbSubnetRequest.newBuilder()
@@ -10280,7 +10308,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbSubnetName name =
    *       OdbSubnetName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_SUBNET]");
@@ -10310,7 +10338,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       OdbSubnetName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_SUBNET]").toString();
@@ -10338,7 +10366,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbSubnetRequest request =
    *       DeleteOdbSubnetRequest.newBuilder()
@@ -10370,7 +10398,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbSubnetRequest request =
    *       DeleteOdbSubnetRequest.newBuilder()
@@ -10402,7 +10430,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbSubnetRequest request =
    *       DeleteOdbSubnetRequest.newBuilder()
@@ -10433,7 +10461,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetworkName parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]");
    *   for (OdbDnsZone element : oracleDatabaseClient.listOdbDnsZones(parent).iterateAll()) {
@@ -10465,7 +10493,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]").toString();
    *   for (OdbDnsZone element : oracleDatabaseClient.listOdbDnsZones(parent).iterateAll()) {
@@ -10494,7 +10522,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbDnsZonesRequest request =
    *       ListOdbDnsZonesRequest.newBuilder()
@@ -10528,7 +10556,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbDnsZonesRequest request =
    *       ListOdbDnsZonesRequest.newBuilder()
@@ -10563,7 +10591,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbDnsZonesRequest request =
    *       ListOdbDnsZonesRequest.newBuilder()
@@ -10605,7 +10633,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbDnsZoneName name =
    *       OdbDnsZoneName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_DNS_ZONE]");
@@ -10634,7 +10662,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       OdbDnsZoneName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_DNS_ZONE]")
@@ -10663,7 +10691,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetOdbDnsZoneRequest request =
    *       GetOdbDnsZoneRequest.newBuilder()
@@ -10693,7 +10721,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetOdbDnsZoneRequest request =
    *       GetOdbDnsZoneRequest.newBuilder()
@@ -10723,7 +10751,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetworkName parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]");
    *   OdbDnsZone odbDnsZone = OdbDnsZone.newBuilder().build();
@@ -10763,7 +10791,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]").toString();
    *   OdbDnsZone odbDnsZone = OdbDnsZone.newBuilder().build();
@@ -10803,7 +10831,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbDnsZoneRequest request =
    *       CreateOdbDnsZoneRequest.newBuilder()
@@ -10835,7 +10863,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbDnsZoneRequest request =
    *       CreateOdbDnsZoneRequest.newBuilder()
@@ -10867,7 +10895,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbDnsZoneRequest request =
    *       CreateOdbDnsZoneRequest.newBuilder()
@@ -10889,6 +10917,140 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
+   * Updates the `labels` of a single ODB DNS Zone.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
+   *   OdbDnsZone odbDnsZone = OdbDnsZone.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   OdbDnsZone response =
+   *       oracleDatabaseClient.updateOdbDnsZoneAsync(odbDnsZone, updateMask).get();
+   * }
+   * }</pre>
+   *
+   * @param odbDnsZone Required. The resource being updated. Note only labels can be updated. The
+   *     provided labels will completely replace the existing labels. Any existing label keys that
+   *     are not included in the update request will be deleted. Not providing labels and
+   *     update_mask will not update the labels. To clear all labels, specify `labels` in the
+   *     `update_mask` and omit or leave the `labels` field empty in the update request.
+   * @param updateMask Optional. A mask specifying which fields in the OdbDnsZone should be updated.
+   *     A field specified in the mask is updated. If a mask isn't provided, the service treats this
+   *     as an implied field mask equivalent to all fields that are populated (have a non-empty
+   *     value). To clear or unset a field, the field must be explicitly specified in the
+   *     `update_mask`.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<OdbDnsZone, OperationMetadata> updateOdbDnsZoneAsync(
+      OdbDnsZone odbDnsZone, FieldMask updateMask) {
+    UpdateOdbDnsZoneRequest request =
+        UpdateOdbDnsZoneRequest.newBuilder()
+            .setOdbDnsZone(odbDnsZone)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateOdbDnsZoneAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates the `labels` of a single ODB DNS Zone.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
+   *   UpdateOdbDnsZoneRequest request =
+   *       UpdateOdbDnsZoneRequest.newBuilder()
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .setOdbDnsZone(OdbDnsZone.newBuilder().build())
+   *           .setRequestId("requestId693933066")
+   *           .build();
+   *   OdbDnsZone response = oracleDatabaseClient.updateOdbDnsZoneAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<OdbDnsZone, OperationMetadata> updateOdbDnsZoneAsync(
+      UpdateOdbDnsZoneRequest request) {
+    return updateOdbDnsZoneOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates the `labels` of a single ODB DNS Zone.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
+   *   UpdateOdbDnsZoneRequest request =
+   *       UpdateOdbDnsZoneRequest.newBuilder()
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .setOdbDnsZone(OdbDnsZone.newBuilder().build())
+   *           .setRequestId("requestId693933066")
+   *           .build();
+   *   OperationFuture<OdbDnsZone, OperationMetadata> future =
+   *       oracleDatabaseClient.updateOdbDnsZoneOperationCallable().futureCall(request);
+   *   // Do something.
+   *   OdbDnsZone response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<UpdateOdbDnsZoneRequest, OdbDnsZone, OperationMetadata>
+      updateOdbDnsZoneOperationCallable() {
+    return stub.updateOdbDnsZoneOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates the `labels` of a single ODB DNS Zone.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
+   *   UpdateOdbDnsZoneRequest request =
+   *       UpdateOdbDnsZoneRequest.newBuilder()
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .setOdbDnsZone(OdbDnsZone.newBuilder().build())
+   *           .setRequestId("requestId693933066")
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       oracleDatabaseClient.updateOdbDnsZoneCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateOdbDnsZoneRequest, Operation> updateOdbDnsZoneCallable() {
+    return stub.updateOdbDnsZoneCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
    * Deletes a single ODB DNS Zone.
    *
    * <p>Sample code:
@@ -10898,7 +11060,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbDnsZoneName name =
    *       OdbDnsZoneName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_DNS_ZONE]");
@@ -10928,7 +11090,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       OdbDnsZoneName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_DNS_ZONE]")
@@ -10957,7 +11119,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbDnsZoneRequest request =
    *       DeleteOdbDnsZoneRequest.newBuilder()
@@ -10989,7 +11151,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbDnsZoneRequest request =
    *       DeleteOdbDnsZoneRequest.newBuilder()
@@ -11021,7 +11183,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbDnsZoneRequest request =
    *       DeleteOdbDnsZoneRequest.newBuilder()
@@ -11052,7 +11214,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ExadbVmCluster element : oracleDatabaseClient.listExadbVmClusters(parent).iterateAll()) {
@@ -11084,7 +11246,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ExadbVmCluster element : oracleDatabaseClient.listExadbVmClusters(parent).iterateAll()) {
@@ -11114,7 +11276,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListExadbVmClustersRequest request =
    *       ListExadbVmClustersRequest.newBuilder()
@@ -11150,7 +11312,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListExadbVmClustersRequest request =
    *       ListExadbVmClustersRequest.newBuilder()
@@ -11185,7 +11347,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListExadbVmClustersRequest request =
    *       ListExadbVmClustersRequest.newBuilder()
@@ -11227,7 +11389,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmClusterName name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]");
@@ -11258,7 +11420,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]").toString();
@@ -11286,7 +11448,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetExadbVmClusterRequest request =
    *       GetExadbVmClusterRequest.newBuilder()
@@ -11315,7 +11477,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetExadbVmClusterRequest request =
    *       GetExadbVmClusterRequest.newBuilder()
@@ -11344,7 +11506,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ExadbVmCluster exadbVmCluster = ExadbVmCluster.newBuilder().build();
@@ -11386,7 +11548,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ExadbVmCluster exadbVmCluster = ExadbVmCluster.newBuilder().build();
@@ -11428,7 +11590,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateExadbVmClusterRequest request =
    *       CreateExadbVmClusterRequest.newBuilder()
@@ -11460,7 +11622,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateExadbVmClusterRequest request =
    *       CreateExadbVmClusterRequest.newBuilder()
@@ -11492,7 +11654,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateExadbVmClusterRequest request =
    *       CreateExadbVmClusterRequest.newBuilder()
@@ -11524,7 +11686,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmClusterName name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]");
@@ -11556,7 +11718,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]").toString();
@@ -11585,7 +11747,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteExadbVmClusterRequest request =
    *       DeleteExadbVmClusterRequest.newBuilder()
@@ -11616,7 +11778,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteExadbVmClusterRequest request =
    *       DeleteExadbVmClusterRequest.newBuilder()
@@ -11647,7 +11809,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteExadbVmClusterRequest request =
    *       DeleteExadbVmClusterRequest.newBuilder()
@@ -11679,7 +11841,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmCluster exadbVmCluster = ExadbVmCluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -11722,7 +11884,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateExadbVmClusterRequest request =
    *       UpdateExadbVmClusterRequest.newBuilder()
@@ -11754,7 +11916,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateExadbVmClusterRequest request =
    *       UpdateExadbVmClusterRequest.newBuilder()
@@ -11786,7 +11948,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateExadbVmClusterRequest request =
    *       UpdateExadbVmClusterRequest.newBuilder()
@@ -11817,7 +11979,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmClusterName name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]");
@@ -11855,7 +12017,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]").toString();
@@ -11892,7 +12054,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RemoveVirtualMachineExadbVmClusterRequest request =
    *       RemoveVirtualMachineExadbVmClusterRequest.newBuilder()
@@ -11925,7 +12087,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RemoveVirtualMachineExadbVmClusterRequest request =
    *       RemoveVirtualMachineExadbVmClusterRequest.newBuilder()
@@ -11960,7 +12122,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RemoveVirtualMachineExadbVmClusterRequest request =
    *       RemoveVirtualMachineExadbVmClusterRequest.newBuilder()
@@ -11992,7 +12154,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ExascaleDbStorageVault element :
@@ -12026,7 +12188,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ExascaleDbStorageVault element :
@@ -12057,7 +12219,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListExascaleDbStorageVaultsRequest request =
    *       ListExascaleDbStorageVaultsRequest.newBuilder()
@@ -12093,7 +12255,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListExascaleDbStorageVaultsRequest request =
    *       ListExascaleDbStorageVaultsRequest.newBuilder()
@@ -12129,7 +12291,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListExascaleDbStorageVaultsRequest request =
    *       ListExascaleDbStorageVaultsRequest.newBuilder()
@@ -12172,7 +12334,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExascaleDbStorageVaultName name =
    *       ExascaleDbStorageVaultName.of("[PROJECT]", "[LOCATION]", "[EXASCALE_DB_STORAGE_VAULT]");
@@ -12204,7 +12366,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExascaleDbStorageVaultName.of("[PROJECT]", "[LOCATION]", "[EXASCALE_DB_STORAGE_VAULT]")
@@ -12234,7 +12396,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetExascaleDbStorageVaultRequest request =
    *       GetExascaleDbStorageVaultRequest.newBuilder()
@@ -12266,7 +12428,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetExascaleDbStorageVaultRequest request =
    *       GetExascaleDbStorageVaultRequest.newBuilder()
@@ -12298,7 +12460,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ExascaleDbStorageVault exascaleDbStorageVault = ExascaleDbStorageVault.newBuilder().build();
@@ -12344,7 +12506,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ExascaleDbStorageVault exascaleDbStorageVault = ExascaleDbStorageVault.newBuilder().build();
@@ -12390,7 +12552,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateExascaleDbStorageVaultRequest request =
    *       CreateExascaleDbStorageVaultRequest.newBuilder()
@@ -12423,7 +12585,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateExascaleDbStorageVaultRequest request =
    *       CreateExascaleDbStorageVaultRequest.newBuilder()
@@ -12456,7 +12618,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateExascaleDbStorageVaultRequest request =
    *       CreateExascaleDbStorageVaultRequest.newBuilder()
@@ -12488,7 +12650,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExascaleDbStorageVault exascaleDbStorageVault = ExascaleDbStorageVault.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -12533,7 +12695,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateExascaleDbStorageVaultRequest request =
    *       UpdateExascaleDbStorageVaultRequest.newBuilder()
@@ -12565,7 +12727,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateExascaleDbStorageVaultRequest request =
    *       UpdateExascaleDbStorageVaultRequest.newBuilder()
@@ -12597,7 +12759,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateExascaleDbStorageVaultRequest request =
    *       UpdateExascaleDbStorageVaultRequest.newBuilder()
@@ -12628,7 +12790,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExascaleDbStorageVaultName name =
    *       ExascaleDbStorageVaultName.of("[PROJECT]", "[LOCATION]", "[EXASCALE_DB_STORAGE_VAULT]");
@@ -12660,7 +12822,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExascaleDbStorageVaultName.of("[PROJECT]", "[LOCATION]", "[EXASCALE_DB_STORAGE_VAULT]")
@@ -12691,7 +12853,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteExascaleDbStorageVaultRequest request =
    *       DeleteExascaleDbStorageVaultRequest.newBuilder()
@@ -12724,7 +12886,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteExascaleDbStorageVaultRequest request =
    *       DeleteExascaleDbStorageVaultRequest.newBuilder()
@@ -12757,7 +12919,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteExascaleDbStorageVaultRequest request =
    *       DeleteExascaleDbStorageVaultRequest.newBuilder()
@@ -12790,7 +12952,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DbSystemInitialStorageSize element :
@@ -12824,7 +12986,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DbSystemInitialStorageSize element :
@@ -12856,7 +13018,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemInitialStorageSizesRequest request =
    *       ListDbSystemInitialStorageSizesRequest.newBuilder()
@@ -12890,7 +13052,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemInitialStorageSizesRequest request =
    *       ListDbSystemInitialStorageSizesRequest.newBuilder()
@@ -12924,7 +13086,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemInitialStorageSizesRequest request =
    *       ListDbSystemInitialStorageSizesRequest.newBuilder()
@@ -12965,7 +13127,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DbSystemComputePerformance element :
@@ -12999,7 +13161,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DbSystemComputePerformance element :
@@ -13031,7 +13193,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemComputePerformancesRequest request =
    *       ListDbSystemComputePerformancesRequest.newBuilder()
@@ -13066,7 +13228,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemComputePerformancesRequest request =
    *       ListDbSystemComputePerformancesRequest.newBuilder()
@@ -13101,7 +13263,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemComputePerformancesRequest request =
    *       ListDbSystemComputePerformancesRequest.newBuilder()
@@ -13143,7 +13305,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Database element : oracleDatabaseClient.listDatabases(parent).iterateAll()) {
@@ -13175,7 +13337,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Database element : oracleDatabaseClient.listDatabases(parent).iterateAll()) {
@@ -13204,7 +13366,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -13237,7 +13399,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -13271,7 +13433,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -13310,7 +13472,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[LOCATION]", "[DATABASE]");
    *   Database response = oracleDatabaseClient.getDatabase(name);
@@ -13338,7 +13500,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name = DatabaseName.of("[PROJECT]", "[LOCATION]", "[DATABASE]").toString();
    *   Database response = oracleDatabaseClient.getDatabase(name);
@@ -13365,7 +13527,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetDatabaseRequest request =
    *       GetDatabaseRequest.newBuilder()
@@ -13393,7 +13555,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetDatabaseRequest request =
    *       GetDatabaseRequest.newBuilder()
@@ -13420,7 +13582,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PluggableDatabase element :
@@ -13454,7 +13616,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PluggableDatabase element :
@@ -13485,7 +13647,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListPluggableDatabasesRequest request =
    *       ListPluggableDatabasesRequest.newBuilder()
@@ -13520,7 +13682,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListPluggableDatabasesRequest request =
    *       ListPluggableDatabasesRequest.newBuilder()
@@ -13554,7 +13716,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListPluggableDatabasesRequest request =
    *       ListPluggableDatabasesRequest.newBuilder()
@@ -13595,7 +13757,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   PluggableDatabaseName name =
    *       PluggableDatabaseName.of("[PROJECT]", "[LOCATION]", "[PLUGGABLE_DATABASE]");
@@ -13626,7 +13788,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       PluggableDatabaseName.of("[PROJECT]", "[LOCATION]", "[PLUGGABLE_DATABASE]").toString();
@@ -13655,7 +13817,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetPluggableDatabaseRequest request =
    *       GetPluggableDatabaseRequest.newBuilder()
@@ -13685,7 +13847,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetPluggableDatabaseRequest request =
    *       GetPluggableDatabaseRequest.newBuilder()
@@ -13716,7 +13878,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DbSystem element : oracleDatabaseClient.listDbSystems(parent).iterateAll()) {
@@ -13748,7 +13910,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DbSystem element : oracleDatabaseClient.listDbSystems(parent).iterateAll()) {
@@ -13777,7 +13939,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemsRequest request =
    *       ListDbSystemsRequest.newBuilder()
@@ -13811,7 +13973,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemsRequest request =
    *       ListDbSystemsRequest.newBuilder()
@@ -13846,7 +14008,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemsRequest request =
    *       ListDbSystemsRequest.newBuilder()
@@ -13886,7 +14048,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DbSystemName name = DbSystemName.of("[PROJECT]", "[LOCATION]", "[DB_SYSTEM]");
    *   DbSystem response = oracleDatabaseClient.getDbSystem(name);
@@ -13914,7 +14076,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name = DbSystemName.of("[PROJECT]", "[LOCATION]", "[DB_SYSTEM]").toString();
    *   DbSystem response = oracleDatabaseClient.getDbSystem(name);
@@ -13941,7 +14103,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetDbSystemRequest request =
    *       GetDbSystemRequest.newBuilder()
@@ -13969,7 +14131,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetDbSystemRequest request =
    *       GetDbSystemRequest.newBuilder()
@@ -13996,7 +14158,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DbSystem dbSystem = DbSystem.newBuilder().build();
@@ -14036,7 +14198,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DbSystem dbSystem = DbSystem.newBuilder().build();
@@ -14076,7 +14238,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateDbSystemRequest request =
    *       CreateDbSystemRequest.newBuilder()
@@ -14108,7 +14270,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateDbSystemRequest request =
    *       CreateDbSystemRequest.newBuilder()
@@ -14140,7 +14302,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateDbSystemRequest request =
    *       CreateDbSystemRequest.newBuilder()
@@ -14171,7 +14333,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DbSystem dbSystem = DbSystem.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -14209,7 +14371,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateDbSystemRequest request =
    *       UpdateDbSystemRequest.newBuilder()
@@ -14240,7 +14402,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateDbSystemRequest request =
    *       UpdateDbSystemRequest.newBuilder()
@@ -14271,7 +14433,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateDbSystemRequest request =
    *       UpdateDbSystemRequest.newBuilder()
@@ -14301,7 +14463,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DbSystemName name = DbSystemName.of("[PROJECT]", "[LOCATION]", "[DB_SYSTEM]");
    *   oracleDatabaseClient.deleteDbSystemAsync(name).get();
@@ -14330,7 +14492,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name = DbSystemName.of("[PROJECT]", "[LOCATION]", "[DB_SYSTEM]").toString();
    *   oracleDatabaseClient.deleteDbSystemAsync(name).get();
@@ -14357,7 +14519,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteDbSystemRequest request =
    *       DeleteDbSystemRequest.newBuilder()
@@ -14387,7 +14549,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteDbSystemRequest request =
    *       DeleteDbSystemRequest.newBuilder()
@@ -14417,7 +14579,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteDbSystemRequest request =
    *       DeleteDbSystemRequest.newBuilder()
@@ -14446,7 +14608,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateDeployment element :
@@ -14480,7 +14642,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateDeployment element :
@@ -14511,7 +14673,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentsRequest request =
    *       ListGoldengateDeploymentsRequest.newBuilder()
@@ -14547,7 +14709,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentsRequest request =
    *       ListGoldengateDeploymentsRequest.newBuilder()
@@ -14583,7 +14745,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentsRequest request =
    *       ListGoldengateDeploymentsRequest.newBuilder()
@@ -14625,7 +14787,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateDeploymentName name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]");
@@ -14657,7 +14819,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]")
@@ -14687,7 +14849,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetGoldengateDeploymentRequest request =
    *       GetGoldengateDeploymentRequest.newBuilder()
@@ -14718,7 +14880,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetGoldengateDeploymentRequest request =
    *       GetGoldengateDeploymentRequest.newBuilder()
@@ -14749,7 +14911,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   GoldengateDeployment goldengateDeployment = GoldengateDeployment.newBuilder().build();
@@ -14794,7 +14956,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   GoldengateDeployment goldengateDeployment = GoldengateDeployment.newBuilder().build();
@@ -14837,7 +14999,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateDeploymentRequest request =
    *       CreateGoldengateDeploymentRequest.newBuilder()
@@ -14870,7 +15032,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateDeploymentRequest request =
    *       CreateGoldengateDeploymentRequest.newBuilder()
@@ -14903,7 +15065,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateDeploymentRequest request =
    *       CreateGoldengateDeploymentRequest.newBuilder()
@@ -14935,7 +15097,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateDeployment goldengateDeployment = GoldengateDeployment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -14980,7 +15142,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateDeploymentRequest request =
    *       UpdateGoldengateDeploymentRequest.newBuilder()
@@ -15012,7 +15174,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateDeploymentRequest request =
    *       UpdateGoldengateDeploymentRequest.newBuilder()
@@ -15044,7 +15206,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateDeploymentRequest request =
    *       UpdateGoldengateDeploymentRequest.newBuilder()
@@ -15075,7 +15237,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateDeploymentName name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]");
@@ -15107,7 +15269,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]")
@@ -15138,7 +15300,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateDeploymentRequest request =
    *       DeleteGoldengateDeploymentRequest.newBuilder()
@@ -15170,7 +15332,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateDeploymentRequest request =
    *       DeleteGoldengateDeploymentRequest.newBuilder()
@@ -15202,7 +15364,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateDeploymentRequest request =
    *       DeleteGoldengateDeploymentRequest.newBuilder()
@@ -15234,7 +15396,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateDeploymentName name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]");
@@ -15267,7 +15429,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]")
@@ -15299,7 +15461,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StopGoldengateDeploymentRequest request =
    *       StopGoldengateDeploymentRequest.newBuilder()
@@ -15331,7 +15493,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StopGoldengateDeploymentRequest request =
    *       StopGoldengateDeploymentRequest.newBuilder()
@@ -15363,7 +15525,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StopGoldengateDeploymentRequest request =
    *       StopGoldengateDeploymentRequest.newBuilder()
@@ -15394,7 +15556,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateDeploymentName name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]");
@@ -15427,7 +15589,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]")
@@ -15459,7 +15621,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StartGoldengateDeploymentRequest request =
    *       StartGoldengateDeploymentRequest.newBuilder()
@@ -15491,7 +15653,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StartGoldengateDeploymentRequest request =
    *       StartGoldengateDeploymentRequest.newBuilder()
@@ -15523,7 +15685,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StartGoldengateDeploymentRequest request =
    *       StartGoldengateDeploymentRequest.newBuilder()
@@ -15554,7 +15716,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateConnection element :
@@ -15588,7 +15750,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateConnection element :
@@ -15619,7 +15781,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionsRequest request =
    *       ListGoldengateConnectionsRequest.newBuilder()
@@ -15655,7 +15817,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionsRequest request =
    *       ListGoldengateConnectionsRequest.newBuilder()
@@ -15691,7 +15853,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionsRequest request =
    *       ListGoldengateConnectionsRequest.newBuilder()
@@ -15733,7 +15895,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnectionName name =
    *       GoldengateConnectionName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_CONNECTION]");
@@ -15765,7 +15927,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateConnectionName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_CONNECTION]")
@@ -15795,7 +15957,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetGoldengateConnectionRequest request =
    *       GetGoldengateConnectionRequest.newBuilder()
@@ -15826,7 +15988,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetGoldengateConnectionRequest request =
    *       GetGoldengateConnectionRequest.newBuilder()
@@ -15857,7 +16019,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   GoldengateConnection goldengateConnection = GoldengateConnection.newBuilder().build();
@@ -15902,7 +16064,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   GoldengateConnection goldengateConnection = GoldengateConnection.newBuilder().build();
@@ -15945,7 +16107,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateConnectionRequest request =
    *       CreateGoldengateConnectionRequest.newBuilder()
@@ -15978,7 +16140,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateConnectionRequest request =
    *       CreateGoldengateConnectionRequest.newBuilder()
@@ -16011,7 +16173,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateConnectionRequest request =
    *       CreateGoldengateConnectionRequest.newBuilder()
@@ -16043,7 +16205,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnection goldengateConnection = GoldengateConnection.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -16088,7 +16250,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateConnectionRequest request =
    *       UpdateGoldengateConnectionRequest.newBuilder()
@@ -16120,7 +16282,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateConnectionRequest request =
    *       UpdateGoldengateConnectionRequest.newBuilder()
@@ -16152,7 +16314,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateConnectionRequest request =
    *       UpdateGoldengateConnectionRequest.newBuilder()
@@ -16183,7 +16345,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnectionName name =
    *       GoldengateConnectionName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_CONNECTION]");
@@ -16215,7 +16377,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateConnectionName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_CONNECTION]")
@@ -16246,7 +16408,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateConnectionRequest request =
    *       DeleteGoldengateConnectionRequest.newBuilder()
@@ -16278,7 +16440,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateConnectionRequest request =
    *       DeleteGoldengateConnectionRequest.newBuilder()
@@ -16310,7 +16472,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateConnectionRequest request =
    *       DeleteGoldengateConnectionRequest.newBuilder()
@@ -16342,7 +16504,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateDeploymentVersion element :
@@ -16376,7 +16538,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateDeploymentVersion element :
@@ -16408,7 +16570,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentVersionsRequest request =
    *       ListGoldengateDeploymentVersionsRequest.newBuilder()
@@ -16443,7 +16605,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentVersionsRequest request =
    *       ListGoldengateDeploymentVersionsRequest.newBuilder()
@@ -16478,7 +16640,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentVersionsRequest request =
    *       ListGoldengateDeploymentVersionsRequest.newBuilder()
@@ -16520,7 +16682,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateDeploymentType element :
@@ -16553,7 +16715,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateDeploymentType element :
@@ -16584,7 +16746,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentTypesRequest request =
    *       ListGoldengateDeploymentTypesRequest.newBuilder()
@@ -16620,7 +16782,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentTypesRequest request =
    *       ListGoldengateDeploymentTypesRequest.newBuilder()
@@ -16656,7 +16818,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentTypesRequest request =
    *       ListGoldengateDeploymentTypesRequest.newBuilder()
@@ -16699,7 +16861,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateDeploymentEnvironment element :
@@ -16733,7 +16895,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateDeploymentEnvironment element :
@@ -16765,7 +16927,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentEnvironmentsRequest request =
    *       ListGoldengateDeploymentEnvironmentsRequest.newBuilder()
@@ -16799,7 +16961,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentEnvironmentsRequest request =
    *       ListGoldengateDeploymentEnvironmentsRequest.newBuilder()
@@ -16836,7 +16998,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentEnvironmentsRequest request =
    *       ListGoldengateDeploymentEnvironmentsRequest.newBuilder()
@@ -16878,7 +17040,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateConnectionType element :
@@ -16912,7 +17074,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateConnectionType element :
@@ -16944,7 +17106,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionTypesRequest request =
    *       ListGoldengateConnectionTypesRequest.newBuilder()
@@ -16979,7 +17141,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionTypesRequest request =
    *       ListGoldengateConnectionTypesRequest.newBuilder()
@@ -17014,7 +17176,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionTypesRequest request =
    *       ListGoldengateConnectionTypesRequest.newBuilder()
@@ -17056,7 +17218,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DbVersion element : oracleDatabaseClient.listDbVersions(parent).iterateAll()) {
@@ -17088,7 +17250,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DbVersion element : oracleDatabaseClient.listDbVersions(parent).iterateAll()) {
@@ -17117,7 +17279,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbVersionsRequest request =
    *       ListDbVersionsRequest.newBuilder()
@@ -17150,7 +17312,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbVersionsRequest request =
    *       ListDbVersionsRequest.newBuilder()
@@ -17184,7 +17346,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbVersionsRequest request =
    *       ListDbVersionsRequest.newBuilder()
@@ -17225,7 +17387,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DatabaseCharacterSet element :
@@ -17259,7 +17421,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DatabaseCharacterSet element :
@@ -17290,7 +17452,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabaseCharacterSetsRequest request =
    *       ListDatabaseCharacterSetsRequest.newBuilder()
@@ -17325,7 +17487,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabaseCharacterSetsRequest request =
    *       ListDatabaseCharacterSetsRequest.newBuilder()
@@ -17360,7 +17522,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabaseCharacterSetsRequest request =
    *       ListDatabaseCharacterSetsRequest.newBuilder()
@@ -17401,7 +17563,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateConnectionAssignment element :
@@ -17435,7 +17597,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateConnectionAssignment element :
@@ -17467,7 +17629,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionAssignmentsRequest request =
    *       ListGoldengateConnectionAssignmentsRequest.newBuilder()
@@ -17503,7 +17665,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionAssignmentsRequest request =
    *       ListGoldengateConnectionAssignmentsRequest.newBuilder()
@@ -17542,7 +17704,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionAssignmentsRequest request =
    *       ListGoldengateConnectionAssignmentsRequest.newBuilder()
@@ -17586,7 +17748,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnectionAssignmentName name =
    *       GoldengateConnectionAssignmentName.of(
@@ -17620,7 +17782,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateConnectionAssignmentName.of(
@@ -17652,7 +17814,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetGoldengateConnectionAssignmentRequest request =
    *       GetGoldengateConnectionAssignmentRequest.newBuilder()
@@ -17685,7 +17847,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetGoldengateConnectionAssignmentRequest request =
    *       GetGoldengateConnectionAssignmentRequest.newBuilder()
@@ -17718,7 +17880,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   GoldengateConnectionAssignment goldengateConnectionAssignment =
@@ -17764,7 +17926,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   GoldengateConnectionAssignment goldengateConnectionAssignment =
@@ -17810,7 +17972,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateConnectionAssignmentRequest request =
    *       CreateGoldengateConnectionAssignmentRequest.newBuilder()
@@ -17845,7 +18007,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateConnectionAssignmentRequest request =
    *       CreateGoldengateConnectionAssignmentRequest.newBuilder()
@@ -17883,7 +18045,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateConnectionAssignmentRequest request =
    *       CreateGoldengateConnectionAssignmentRequest.newBuilder()
@@ -17916,7 +18078,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnectionAssignment goldengateConnectionAssignment =
    *       GoldengateConnectionAssignment.newBuilder().build();
@@ -17963,7 +18125,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateConnectionAssignmentRequest request =
    *       UpdateGoldengateConnectionAssignmentRequest.newBuilder()
@@ -17997,7 +18159,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateConnectionAssignmentRequest request =
    *       UpdateGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18034,7 +18196,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateConnectionAssignmentRequest request =
    *       UpdateGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18066,7 +18228,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnectionAssignmentName name =
    *       GoldengateConnectionAssignmentName.of(
@@ -18099,7 +18261,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateConnectionAssignmentName.of(
@@ -18131,7 +18293,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateConnectionAssignmentRequest request =
    *       DeleteGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18164,7 +18326,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateConnectionAssignmentRequest request =
    *       DeleteGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18200,7 +18362,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateConnectionAssignmentRequest request =
    *       DeleteGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18233,7 +18395,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnectionAssignmentName name =
    *       GoldengateConnectionAssignmentName.of(
@@ -18267,7 +18429,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateConnectionAssignmentName.of(
@@ -18300,7 +18462,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   TestGoldengateConnectionAssignmentRequest request =
    *       TestGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18333,7 +18495,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   TestGoldengateConnectionAssignmentRequest request =
    *       TestGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18366,7 +18528,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DatabaseConnection element :
@@ -18400,7 +18562,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DatabaseConnection element :
@@ -18431,7 +18593,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabaseConnectionsRequest request =
    *       ListDatabaseConnectionsRequest.newBuilder()
@@ -18467,7 +18629,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabaseConnectionsRequest request =
    *       ListDatabaseConnectionsRequest.newBuilder()
@@ -18502,7 +18664,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabaseConnectionsRequest request =
    *       ListDatabaseConnectionsRequest.newBuilder()
@@ -18544,7 +18706,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DatabaseConnectionName name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]");
@@ -18575,7 +18737,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]").toString();
@@ -18604,7 +18766,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetDatabaseConnectionRequest request =
    *       GetDatabaseConnectionRequest.newBuilder()
@@ -18634,7 +18796,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetDatabaseConnectionRequest request =
    *       GetDatabaseConnectionRequest.newBuilder()
@@ -18665,7 +18827,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DatabaseConnection databaseConnection = DatabaseConnection.newBuilder().build();
@@ -18709,7 +18871,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DatabaseConnection databaseConnection = DatabaseConnection.newBuilder().build();
@@ -18751,7 +18913,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateDatabaseConnectionRequest request =
    *       CreateDatabaseConnectionRequest.newBuilder()
@@ -18784,7 +18946,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateDatabaseConnectionRequest request =
    *       CreateDatabaseConnectionRequest.newBuilder()
@@ -18817,7 +18979,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateDatabaseConnectionRequest request =
    *       CreateDatabaseConnectionRequest.newBuilder()
@@ -18849,7 +19011,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DatabaseConnection databaseConnection = DatabaseConnection.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -18885,7 +19047,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateDatabaseConnectionRequest request =
    *       UpdateDatabaseConnectionRequest.newBuilder()
@@ -18917,7 +19079,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateDatabaseConnectionRequest request =
    *       UpdateDatabaseConnectionRequest.newBuilder()
@@ -18949,7 +19111,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateDatabaseConnectionRequest request =
    *       UpdateDatabaseConnectionRequest.newBuilder()
@@ -18980,7 +19142,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DatabaseConnectionName name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]");
@@ -19012,7 +19174,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]").toString();
@@ -19042,7 +19204,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteDatabaseConnectionRequest request =
    *       DeleteDatabaseConnectionRequest.newBuilder()
@@ -19074,7 +19236,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteDatabaseConnectionRequest request =
    *       DeleteDatabaseConnectionRequest.newBuilder()
@@ -19106,7 +19268,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteDatabaseConnectionRequest request =
    *       DeleteDatabaseConnectionRequest.newBuilder()
@@ -19138,7 +19300,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DatabaseConnectionName name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]");
@@ -19170,7 +19332,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]").toString();
@@ -19199,7 +19361,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   TestDatabaseConnectionRequest request =
    *       TestDatabaseConnectionRequest.newBuilder()
@@ -19231,7 +19393,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   TestDatabaseConnectionRequest request =
    *       TestDatabaseConnectionRequest.newBuilder()
@@ -19262,7 +19424,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DatabaseConnectionName name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]");
@@ -19297,7 +19459,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]").toString();
@@ -19328,7 +19490,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExecuteSqlRequest request =
    *       ExecuteSqlRequest.newBuilder()
@@ -19360,7 +19522,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExecuteSqlRequest request =
    *       ExecuteSqlRequest.newBuilder()
@@ -19404,7 +19566,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -19449,7 +19611,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -19495,7 +19657,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -19534,7 +19696,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = oracleDatabaseClient.getLocation(request);
@@ -19559,7 +19721,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = oracleDatabaseClient.getLocationCallable().futureCall(request);

@@ -16,6 +16,9 @@
 
 package com.google.cloud.dns;
 
+import static org.junit.Assert.assertEquals;
+
+import com.google.cloud.NoCredentials;
 import com.google.cloud.TransportOptions;
 import org.easymock.EasyMock;
 import org.junit.Rule;
@@ -31,5 +34,41 @@ public class DnsOptionsTest {
     thrown.expect(IllegalArgumentException.class);
     DnsOptions.newBuilder()
         .setTransportOptions(EasyMock.<TransportOptions>createMock(TransportOptions.class));
+  }
+
+  @Test
+  public void build_defaultConfiguration_usesDefaultGoogleapisHost() {
+    DnsOptions options =
+        DnsOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+
+    assertEquals("https://dns.googleapis.com/", options.getHost());
+  }
+
+  @Test
+  public void build_explicitUniverseDomain_resolvesHostFromUniverseDomain() {
+    DnsOptions options =
+        DnsOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .setUniverseDomain("custom.example.com")
+            .build();
+
+    assertEquals("https://dns.custom.example.com/", options.getHost());
+  }
+
+  @Test
+  public void toBuilder_defaultHost_recomputesHostForNewUniverseDomain() {
+    DnsOptions original =
+        DnsOptions.newBuilder()
+            .setProjectId("test-project")
+            .setCredentials(NoCredentials.getInstance())
+            .build();
+
+    DnsOptions rebuilt = original.toBuilder().setUniverseDomain("custom.example.com").build();
+
+    assertEquals("https://dns.custom.example.com/", rebuilt.getHost());
   }
 }

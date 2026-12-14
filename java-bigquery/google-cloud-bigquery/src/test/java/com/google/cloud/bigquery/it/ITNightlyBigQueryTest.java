@@ -103,12 +103,16 @@ public class ITNightlyBigQueryTest {
   private static BigQuery globalBigQuery;
 
   private static final String BASE_QUERY =
-      "select StringField, GeographyField, BooleanField, BigNumericField, IntegerField, NumericField, BytesField,  "
-          + "TimestampField, TimeField, DateField, IntegerArrayField,  RecordField.BooleanField, RecordField.StringField ,"
-          + " JSONField, JSONField.hello, JSONField.id from %s.%s order by IntegerField asc LIMIT %s";
+      "select StringField, GeographyField, BooleanField, BigNumericField, IntegerField,"
+          + " NumericField, BytesField,  TimestampField, TimeField, DateField, IntegerArrayField, "
+          + " RecordField.BooleanField, RecordField.StringField , JSONField, JSONField.hello,"
+          + " JSONField.id from %s.%s order by IntegerField asc LIMIT %s";
   private static final String POSITIONAL_QUERY =
       String.format(
-          "select RecordField.BooleanField, RecordField.StringField, StringField, BooleanField, BytesField, IntegerField, GeographyField, NumericField, BigNumericField, TimeField, DateField, TimestampField, JSONField from %s.%s where DateField = ? and BooleanField = ? and IntegerField > ? and NumericField > ? LIMIT %s",
+          "select RecordField.BooleanField, RecordField.StringField, StringField, BooleanField,"
+              + " BytesField, IntegerField, GeographyField, NumericField, BigNumericField,"
+              + " TimeField, DateField, TimestampField, JSONField from %s.%s where DateField = ?"
+              + " and BooleanField = ? and IntegerField > ? and NumericField > ? LIMIT %s",
           DATASET, TABLE, MULTI_LIMIT_RECS);
   private static final String QUERY = String.format(BASE_QUERY, DATASET, TABLE, LIMIT_RECS);
   private static final String MULTI_QUERY =

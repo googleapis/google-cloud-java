@@ -21,6 +21,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertSame;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
@@ -38,6 +39,7 @@ import com.google.cloud.spanner.AbstractResultSet.CloseableIterator;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Value;
+import com.google.spanner.v1.ExecuteSqlRequest.QueryOptions;
 import com.google.spanner.v1.PartialResultSet;
 import java.time.Duration;
 import java.util.NoSuchElementException;
@@ -48,6 +50,9 @@ import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.SimpleFormatter;
 import org.jspecify.annotations.Nullable;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -308,6 +313,142 @@ public class GrpcStreamIteratorTest {
 
     SpannerException thrown = assertThrows(SpannerException.class, streamIterator::hasNext);
     assertTrue(thrown.getMessage().contains(statement.getSql()));
+  }
+
+  @Test
+  public void onErrorAtFinestAndAllLogsParametersOnlyInFinestRecord() {
+    Statement statement =
+        Statement.newBuilder(
+                "SELECT * FROM Users WHERE token = @token AND count = @count AND pattern LIKE '%s'")
+            .bind("token")
+            .to("secret-token-42-{0}")
+            .bind("count")
+            .to(99L)
+            .withQueryOptions(QueryOptions.newBuilder().setOptimizerVersion("7").build())
+            .build();
+    SimpleFormatter formatter = new SimpleFormatter();
+
+    for (Level level : new Level[] {Level.FINEST, Level.ALL}) {
+      try (CapturingLogHandler handler =
+          CapturingLogHandler.install(GrpcStreamIterator.class, level)) {
+        GrpcStreamIterator streamIterator =
+            new GrpcStreamIterator(
+                statement,
+                /* lastStatement= */ false,
+                /* prefetchChunks= */ 2,
+                /* cancelQueryWhenClientIsClosed= */ false);
+        SpannerException originalException =
+            SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, "Invalid");
+        streamIterator.consumer().onError(originalException);
+
+        SpannerException thrown = assertThrows(SpannerException.class, streamIterator::hasNext);
+        assertSame(originalException, thrown);
+        assertTrue(thrown.getMessage().contains("Statement: '" + statement.getSql() + "'"));
+        assertFalse(thrown.getMessage().contains("secret-token-42"));
+        assertFalse(thrown.getMessage().contains("99"));
+        assertFalse(thrown.getMessage().contains("optimizer_version"));
+
+        assertEquals(1, handler.getRecords().size());
+        LogRecord record = handler.getRecords().get(0);
+        assertEquals(Level.FINEST, record.getLevel());
+        String expectedMessage = "Error executing statement: '" + statement + "'";
+        assertEquals(expectedMessage, record.getMessage());
+        assertEquals(expectedMessage, formatter.formatMessage(record));
+        assertTrue(record.getMessage().contains("secret-token-42-{0}"));
+        assertTrue(record.getMessage().contains("count: 99"));
+        assertTrue(record.getMessage().contains("optimizer_version"));
+        assertSame(thrown, record.getThrown());
+        assertFalse(record.getThrown().getMessage().contains("secret-token-42"));
+        assertFalse(record.getThrown().getMessage().contains("99"));
+        assertFalse(record.getThrown().getMessage().contains("optimizer_version"));
+      }
+    }
+  }
+
+  @Test
+  public void onErrorBelowFinestDoesNotEmitFinestLogOrLeakParameters() {
+    Statement statement =
+        Statement.newBuilder("SELECT * FROM Users WHERE token = @token")
+            .bind("token")
+            .to("secret-token-42")
+            .withQueryOptions(QueryOptions.newBuilder().setOptimizerVersion("7").build())
+            .build();
+    try (CapturingLogHandler handler =
+        CapturingLogHandler.install(GrpcStreamIterator.class, Level.FINE)) {
+      GrpcStreamIterator streamIterator =
+          new GrpcStreamIterator(
+              statement,
+              /* lastStatement= */ false,
+              /* prefetchChunks= */ 2,
+              /* cancelQueryWhenClientIsClosed= */ false);
+      SpannerException originalException =
+          SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, "Invalid");
+      streamIterator.consumer().onError(originalException);
+
+      SpannerException thrown = assertThrows(SpannerException.class, streamIterator::hasNext);
+      assertTrue(thrown.getMessage().contains("Statement: '" + statement.getSql() + "'"));
+      assertFalse(thrown.getMessage().contains("secret-token-42"));
+      assertFalse(thrown.getMessage().contains("optimizer_version"));
+      assertTrue(handler.getRecords().isEmpty());
+    }
+  }
+
+  @Test
+  public void onErrorAtFinestWithNullStatementDoesNotLogOrAppendStatement() {
+    try (CapturingLogHandler handler =
+        CapturingLogHandler.install(GrpcStreamIterator.class, Level.FINEST)) {
+      GrpcStreamIterator streamIterator =
+          new GrpcStreamIterator(
+              /* statement= */ null,
+              /* lastStatement= */ false,
+              /* prefetchChunks= */ 2,
+              /* cancelQueryWhenClientIsClosed= */ false);
+      SpannerException originalException =
+          SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, "Invalid read");
+      streamIterator.consumer().onError(originalException);
+
+      SpannerException thrown = assertThrows(SpannerException.class, streamIterator::hasNext);
+      assertFalse(thrown.getMessage().contains("Statement:"));
+      assertTrue(handler.getRecords().isEmpty());
+    }
+  }
+
+  @Test
+  public void onErrorAtFinestWithParameterlessAndNullSqlStatements() {
+    try (CapturingLogHandler handler =
+        CapturingLogHandler.install(GrpcStreamIterator.class, Level.FINEST)) {
+      Statement parameterless = Statement.of("SELECT 1");
+      GrpcStreamIterator parameterlessIterator =
+          new GrpcStreamIterator(
+              parameterless,
+              /* lastStatement= */ false,
+              /* prefetchChunks= */ 2,
+              /* cancelQueryWhenClientIsClosed= */ false);
+      parameterlessIterator
+          .consumer()
+          .onError(SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, "Err"));
+      SpannerException thrown1 =
+          assertThrows(SpannerException.class, parameterlessIterator::hasNext);
+      assertTrue(thrown1.getMessage().contains("Statement: 'SELECT 1'"));
+
+      Statement nullSql = Statement.of(null);
+      GrpcStreamIterator nullSqlIterator =
+          new GrpcStreamIterator(
+              nullSql,
+              /* lastStatement= */ false,
+              /* prefetchChunks= */ 2,
+              /* cancelQueryWhenClientIsClosed= */ false);
+      nullSqlIterator
+          .consumer()
+          .onError(SpannerExceptionFactory.newSpannerException(ErrorCode.INVALID_ARGUMENT, "Err"));
+      SpannerException thrown2 = assertThrows(SpannerException.class, nullSqlIterator::hasNext);
+      assertFalse(thrown2.getMessage().contains("Statement:"));
+
+      assertEquals(2, handler.getRecords().size());
+      assertEquals(
+          "Error executing statement: 'SELECT 1'", handler.getRecords().get(0).getMessage());
+      assertEquals("Error executing statement: 'null'", handler.getRecords().get(1).getMessage());
+    }
   }
 
   @Test

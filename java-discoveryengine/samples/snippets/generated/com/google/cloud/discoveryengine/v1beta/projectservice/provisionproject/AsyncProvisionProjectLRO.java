@@ -18,6 +18,7 @@ package com.google.cloud.discoveryengine.v1beta.samples;
 
 // [START discoveryengine_v1beta_generated_ProjectService_ProvisionProject_LRO_async]
 import com.google.api.gax.longrunning.OperationFuture;
+import com.google.cloud.discoveryengine.v1beta.IdpConfig;
 import com.google.cloud.discoveryengine.v1beta.Project;
 import com.google.cloud.discoveryengine.v1beta.ProjectName;
 import com.google.cloud.discoveryengine.v1beta.ProjectServiceClient;
@@ -35,7 +36,7 @@ public class AsyncProvisionProjectLRO {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     try (ProjectServiceClient projectServiceClient = ProjectServiceClient.create()) {
       ProvisionProjectRequest request =
           ProvisionProjectRequest.newBuilder()
@@ -43,6 +44,8 @@ public class AsyncProvisionProjectLRO {
               .setAcceptDataUseTerms(true)
               .setDataUseTermsVersion("dataUseTermsVersion-1913570450")
               .setSaasParams(ProvisionProjectRequest.SaasParams.newBuilder().build())
+              .setIdpConfig(IdpConfig.newBuilder().build())
+              .setPreProvisionMode(true)
               .build();
       OperationFuture<Project, ProvisionProjectMetadata> future =
           projectServiceClient.provisionProjectOperationCallable().futureCall(request);

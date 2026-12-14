@@ -32,41 +32,71 @@ import com.google.cloud.devtools.cloudbuild.v1.stub.CloudBuildStub;
 import com.google.cloud.devtools.cloudbuild.v1.stub.CloudBuildStubSettings;
 import com.google.cloudbuild.v1.ApprovalResult;
 import com.google.cloudbuild.v1.ApproveBuildRequest;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesRequest;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesResponse;
+import com.google.cloudbuild.v1.BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata;
+import com.google.cloudbuild.v1.BitbucketServerConfig;
+import com.google.cloudbuild.v1.BitbucketServerConfigName;
+import com.google.cloudbuild.v1.BitbucketServerRepository;
 import com.google.cloudbuild.v1.Build;
 import com.google.cloudbuild.v1.BuildName;
 import com.google.cloudbuild.v1.BuildOperationMetadata;
 import com.google.cloudbuild.v1.BuildTrigger;
 import com.google.cloudbuild.v1.BuildTriggerName;
 import com.google.cloudbuild.v1.CancelBuildRequest;
+import com.google.cloudbuild.v1.CreateBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.CreateBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.CreateBuildRequest;
 import com.google.cloudbuild.v1.CreateBuildTriggerRequest;
+import com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.CreateGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.CreateWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.CreateWorkerPoolRequest;
 import com.google.cloudbuild.v1.DefaultServiceAccount;
 import com.google.cloudbuild.v1.DefaultServiceAccountName;
+import com.google.cloudbuild.v1.DeleteBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.DeleteBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.DeleteBuildTriggerRequest;
+import com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.DeleteGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.DeleteWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.DeleteWorkerPoolRequest;
+import com.google.cloudbuild.v1.GetBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.GetBuildRequest;
 import com.google.cloudbuild.v1.GetBuildTriggerRequest;
 import com.google.cloudbuild.v1.GetDefaultServiceAccountRequest;
+import com.google.cloudbuild.v1.GetGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.GetWorkerPoolRequest;
+import com.google.cloudbuild.v1.GitHubEnterpriseConfig;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsRequest;
+import com.google.cloudbuild.v1.ListBitbucketServerConfigsResponse;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesRequest;
+import com.google.cloudbuild.v1.ListBitbucketServerRepositoriesResponse;
 import com.google.cloudbuild.v1.ListBuildTriggersRequest;
 import com.google.cloudbuild.v1.ListBuildTriggersResponse;
 import com.google.cloudbuild.v1.ListBuildsRequest;
 import com.google.cloudbuild.v1.ListBuildsResponse;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsRequest;
+import com.google.cloudbuild.v1.ListGithubEnterpriseConfigsResponse;
 import com.google.cloudbuild.v1.ListWorkerPoolsRequest;
 import com.google.cloudbuild.v1.ListWorkerPoolsResponse;
 import com.google.cloudbuild.v1.LocationName;
 import com.google.cloudbuild.v1.ProjectName;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookRequest;
 import com.google.cloudbuild.v1.ReceiveTriggerWebhookResponse;
+import com.google.cloudbuild.v1.RegionalWebhookRequest;
+import com.google.cloudbuild.v1.RemoveBitbucketServerConnectedRepositoryRequest;
 import com.google.cloudbuild.v1.RepoSource;
 import com.google.cloudbuild.v1.RetryBuildRequest;
 import com.google.cloudbuild.v1.RunBuildTriggerRequest;
+import com.google.cloudbuild.v1.UpdateBitbucketServerConfigOperationMetadata;
+import com.google.cloudbuild.v1.UpdateBitbucketServerConfigRequest;
 import com.google.cloudbuild.v1.UpdateBuildTriggerRequest;
+import com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigOperationMetadata;
+import com.google.cloudbuild.v1.UpdateGitHubEnterpriseConfigRequest;
 import com.google.cloudbuild.v1.UpdateWorkerPoolOperationMetadata;
 import com.google.cloudbuild.v1.UpdateWorkerPoolRequest;
+import com.google.cloudbuild.v1.WebhookRequest;
 import com.google.cloudbuild.v1.WorkerPool;
 import com.google.cloudbuild.v1.WorkerPoolName;
 import com.google.common.util.concurrent.MoreExecutors;
@@ -98,7 +128,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
  *   BuildName name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]");
  *   Build response = cloudBuildClient.getBuild(name);
@@ -118,13 +148,14 @@ import org.jspecify.annotations.Nullable;
  *    <tr>
  *      <td><p> CreateBuild</td>
  *      <td><p> Starts a build with the specified configuration.
- * <p>  This method returns a long-running `Operation`, which includes the build ID. Pass the build ID to `GetBuild` to determine the build status (such as `SUCCESS` or `FAILURE`).</td>
+ * <p>  This method returns a long-running `Operation`, which includes the build ID. Pass the build ID to `GetBuild` to determine the build status (such as `SUCCESS` or `FAILURE`).
+ * <p>  Note: This method only creates builds in the "global" region when using the legacy resource path projects/{project_id}/builds. For all regions, use the regional resource path: `projects/{project_id}/locations/{location}/builds`.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
  *           <li><p> createBuildAsync(CreateBuildRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBuildAsync(LocationName parent)
  *           <li><p> createBuildAsync(ProjectName parent)
@@ -141,7 +172,8 @@ import org.jspecify.annotations.Nullable;
  *    <tr>
  *      <td><p> GetBuild</td>
  *      <td><p> Returns information about a previously requested build.
- * <p>  The `Build` that is returned includes its status (such as `SUCCESS`, `FAILURE`, or `WORKING`), and timing information.</td>
+ * <p>  The `Build` that is returned includes its status (such as `SUCCESS`, `FAILURE`, or `WORKING`), and timing information.
+ * <p>  Note: This method only gets builds in the "global" region when using the legacy resource path projects/{project_id}/builds/{id}. For all regions, use the regional resource path: `projects/{project_id}/locations/{location}/builds/{id}`.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -162,7 +194,8 @@ import org.jspecify.annotations.Nullable;
  *    <tr>
  *      <td><p> ListBuilds</td>
  *      <td><p> Lists previously requested builds.
- * <p>  Previously requested builds may still be in-progress, or may have finished successfully or unsuccessfully.</td>
+ * <p>  Previously requested builds may still be in-progress, or may have finished successfully or unsuccessfully.
+ * <p>  Note: This method only lists builds in the "global" region when using the legacy resource path projects/{project_id}/builds. For all regions, use the regional resource path: `projects/{project_id}/locations/{location}/builds`.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -181,7 +214,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> CancelBuild</td>
- *      <td><p> Cancels a build in progress.</td>
+ *      <td><p> Cancels a build in progress.
+ * <p>  Note: This method only cancels builds in the "global" region when using the legacy resource path projects/{project_id}/builds/{id}:cancel. For all regions, use the regional resource path: `projects/{project_id}/locations/{location}/builds/{id}:cancel`.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -202,6 +236,7 @@ import org.jspecify.annotations.Nullable;
  *    <tr>
  *      <td><p> RetryBuild</td>
  *      <td><p> Creates a new build based on the specified build.
+ * <p>  Note: This method only creates builds in the "global" region when using the legacy resource path projects/{project_id}/builds/{id}:retry. For all regions, use the regional resource path: `projects/{project_id}/locations/{location}/builds/{id}:retry`.
  * <p>  This method creates a new build using the original build request, which may or may not result in an identical build.
  * <p>  For triggered builds:
  * <ul>
@@ -222,7 +257,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> retryBuildAsync(RetryBuildRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> retryBuildAsync(BuildName name)
  *           <li><p> retryBuildAsync(String name)
@@ -239,13 +274,14 @@ import org.jspecify.annotations.Nullable;
  *      <td><p> ApproveBuild</td>
  *      <td><p> Approves or rejects a pending build.
  * <p>  If approved, the returned long-running operation (LRO) will be analogous to the LRO returned from a CreateBuild call.
- * <p>  If rejected, the returned LRO will be immediately done.</td>
+ * <p>  If rejected, the returned LRO will be immediately done.
+ * <p>  Note: This method only approves or rejects builds in the "global" region when using the legacy resource path projects/{project_id}/builds/{id}:approve. For all regions, use the regional resource path: `projects/{project_id}/locations/{location}/builds/{id}:approve`.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
  *           <li><p> approveBuildAsync(ApproveBuildRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> approveBuildAsync(String name, ApprovalResult approvalResult)
  *      </ul>
@@ -258,7 +294,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> CreateBuildTrigger</td>
- *      <td><p> Creates a new `BuildTrigger`.</td>
+ *      <td><p> Creates a new `BuildTrigger`.
+ * <p>  Note: This method only creates triggers in the "global" region when using the legacy resource path projects/{project_id}/triggers. For all regions, use the regional resource path: `projects/{project_id}/locations/{location}/triggers`.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -279,7 +316,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> GetBuildTrigger</td>
- *      <td><p> Returns information about a `BuildTrigger`.</td>
+ *      <td><p> Returns information about a `BuildTrigger`.
+ * <p>  Note: This method only gets triggers in the "global" region when using the legacy resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional resource path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -299,7 +337,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> ListBuildTriggers</td>
- *      <td><p> Lists existing `BuildTrigger`s.</td>
+ *      <td><p> Lists existing `BuildTrigger`s.
+ * <p>  Note: This method only lists triggers in the "global" region when using the legacy resource path projects/{project_id}/triggers. For all regions, use the regional resource path: `projects/{project_id}/locations/{location}/triggers`.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -318,7 +357,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> DeleteBuildTrigger</td>
- *      <td><p> Deletes a `BuildTrigger` by its project ID and trigger ID.</td>
+ *      <td><p> Deletes a `BuildTrigger` by its project ID and trigger ID.
+ * <p>  Note: This method only deletes triggers in the "global" region when using the legacy resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional resource path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -338,7 +378,8 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> UpdateBuildTrigger</td>
- *      <td><p> Updates a `BuildTrigger` by its project ID and trigger ID.</td>
+ *      <td><p> Updates a `BuildTrigger` by its project ID and trigger ID.
+ * <p>  Note: This method only updates triggers in the "global" region when using the legacy resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional resource path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -363,7 +404,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> runBuildTriggerAsync(RunBuildTriggerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runBuildTriggerAsync(String projectId, String triggerId, RepoSource source)
  *      </ul>
@@ -371,6 +412,48 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> runBuildTriggerOperationCallable()
  *           <li><p> runBuildTriggerCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> ReceiveGitHubDotComWebhook</td>
+ *      <td><p> ReceiveGitHubDotComWebhook is called when the API receives a github.com webhook.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> receiveGitHubDotComWebhook(WebhookRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> receiveGitHubDotComWebhookCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> ReceiveRegionalWebhook</td>
+ *      <td><p> ReceiveRegionalWebhook is called when the API receives a regional GitHub webhook.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> receiveRegionalWebhook(RegionalWebhookRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> receiveRegionalWebhookCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> ReceiveWebhook</td>
+ *      <td><p> ReceiveWebhook is called when the API receives a GitHub webhook.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> receiveWebhook(WebhookRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> receiveWebhookCallable()
  *      </ul>
  *       </td>
  *    </tr>
@@ -389,6 +472,259 @@ import org.jspecify.annotations.Nullable;
  *       </td>
  *    </tr>
  *    <tr>
+ *      <td><p> CreateBitbucketServerConfig</td>
+ *      <td><p> Creates a new `BitbucketServerConfig`.
+ * <p>  This API is experimental.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> createBitbucketServerConfigAsync(CreateBitbucketServerConfigRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> createBitbucketServerConfigAsync(LocationName parent, BitbucketServerConfig bitbucketServerConfig, String bitbucketServerConfigId)
+ *           <li><p> createBitbucketServerConfigAsync(String parent, BitbucketServerConfig bitbucketServerConfig, String bitbucketServerConfigId)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> createBitbucketServerConfigOperationCallable()
+ *           <li><p> createBitbucketServerConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> UpdateBitbucketServerConfig</td>
+ *      <td><p> Updates an existing `BitbucketServerConfig`.
+ * <p>  This API is experimental.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateBitbucketServerConfigAsync(UpdateBitbucketServerConfigRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> updateBitbucketServerConfigAsync(BitbucketServerConfig bitbucketServerConfig, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateBitbucketServerConfigOperationCallable()
+ *           <li><p> updateBitbucketServerConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> GetBitbucketServerConfig</td>
+ *      <td><p> Retrieve a `BitbucketServerConfig`.
+ * <p>  This API is experimental.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> getBitbucketServerConfig(GetBitbucketServerConfigRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> getBitbucketServerConfig(BitbucketServerConfigName name)
+ *           <li><p> getBitbucketServerConfig(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> getBitbucketServerConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> ListBitbucketServerConfigs</td>
+ *      <td><p> List all `BitbucketServerConfigs` for a given project.
+ * <p>  This API is experimental.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> listBitbucketServerConfigs(ListBitbucketServerConfigsRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> listBitbucketServerConfigs(LocationName parent)
+ *           <li><p> listBitbucketServerConfigs(String parent)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> listBitbucketServerConfigsPagedCallable()
+ *           <li><p> listBitbucketServerConfigsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> DeleteBitbucketServerConfig</td>
+ *      <td><p> Delete a `BitbucketServerConfig`.
+ * <p>  This API is experimental.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> deleteBitbucketServerConfigAsync(DeleteBitbucketServerConfigRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> deleteBitbucketServerConfigAsync(BitbucketServerConfigName name)
+ *           <li><p> deleteBitbucketServerConfigAsync(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> deleteBitbucketServerConfigOperationCallable()
+ *           <li><p> deleteBitbucketServerConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> ListBitbucketServerRepositories</td>
+ *      <td><p> List all repositories for a given `BitbucketServerConfig`.
+ * <p>  This API is experimental.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> listBitbucketServerRepositories(ListBitbucketServerRepositoriesRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> listBitbucketServerRepositories(BitbucketServerConfigName parent)
+ *           <li><p> listBitbucketServerRepositories(String parent)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> listBitbucketServerRepositoriesPagedCallable()
+ *           <li><p> listBitbucketServerRepositoriesCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> RemoveBitbucketServerConnectedRepository</td>
+ *      <td><p> Remove a Bitbucket Server repository from a given BitbucketServerConfig's connected repositories.
+ * <p>  This API is experimental.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> removeBitbucketServerConnectedRepository(RemoveBitbucketServerConnectedRepositoryRequest request)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> removeBitbucketServerConnectedRepositoryCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> BatchCreateBitbucketServerConnectedRepositories</td>
+ *      <td><p> Batch connecting Bitbucket Server repositories to Cloud Build.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> batchCreateBitbucketServerConnectedRepositoriesAsync(BatchCreateBitbucketServerConnectedRepositoriesRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> batchCreateBitbucketServerConnectedRepositoriesAsync(BitbucketServerConfigName parent)
+ *           <li><p> batchCreateBitbucketServerConnectedRepositoriesAsync(String parent)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> batchCreateBitbucketServerConnectedRepositoriesOperationCallable()
+ *           <li><p> batchCreateBitbucketServerConnectedRepositoriesCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> CreateGitHubEnterpriseConfig</td>
+ *      <td><p> Create an association between a GCP project and a GitHub Enterprise server.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> createGitHubEnterpriseConfigAsync(CreateGitHubEnterpriseConfigRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> createGitHubEnterpriseConfigAsync(String parent, GitHubEnterpriseConfig config)
+ *           <li><p> createGitHubEnterpriseConfigAsync(String parent, GitHubEnterpriseConfig config, String gheConfigId)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> createGitHubEnterpriseConfigOperationCallable()
+ *           <li><p> createGitHubEnterpriseConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> UpdateGitHubEnterpriseConfig</td>
+ *      <td><p> Update an association between a GCP project and a GitHub Enterprise server.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> updateGitHubEnterpriseConfigAsync(UpdateGitHubEnterpriseConfigRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> updateGitHubEnterpriseConfigAsync(GitHubEnterpriseConfig githubEnterpriseConfig, FieldMask updateMask)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> updateGitHubEnterpriseConfigOperationCallable()
+ *           <li><p> updateGitHubEnterpriseConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> GetGitHubEnterpriseConfig</td>
+ *      <td><p> Retrieve a GitHubEnterpriseConfig.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> getGitHubEnterpriseConfig(GetGitHubEnterpriseConfigRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> getGitHubEnterpriseConfig(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> getGitHubEnterpriseConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> ListGitHubEnterpriseConfigs</td>
+ *      <td><p> List all GitHubEnterpriseConfigs for a given project.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> listGitHubEnterpriseConfigs(ListGithubEnterpriseConfigsRequest request)
+ *      </ul>
+ *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
+ *      <ul>
+ *           <li><p> listGitHubEnterpriseConfigs(String parent)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> listGitHubEnterpriseConfigsCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
+ *      <td><p> DeleteGitHubEnterpriseConfig</td>
+ *      <td><p> Delete an association between a GCP project and a GitHub Enterprise server.</td>
+ *      <td>
+ *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
+ *      <ul>
+ *           <li><p> deleteGitHubEnterpriseConfigAsync(DeleteGitHubEnterpriseConfigRequest request)
+ *      </ul>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
+ *      <ul>
+ *           <li><p> deleteGitHubEnterpriseConfigAsync(String name)
+ *      </ul>
+ *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
+ *      <ul>
+ *           <li><p> deleteGitHubEnterpriseConfigOperationCallable()
+ *           <li><p> deleteGitHubEnterpriseConfigCallable()
+ *      </ul>
+ *       </td>
+ *    </tr>
+ *    <tr>
  *      <td><p> CreateWorkerPool</td>
  *      <td><p> Creates a `WorkerPool`.</td>
  *      <td>
@@ -396,7 +732,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createWorkerPoolAsync(CreateWorkerPoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWorkerPoolAsync(LocationName parent, WorkerPool workerPool, String workerPoolId)
  *           <li><p> createWorkerPoolAsync(String parent, WorkerPool workerPool, String workerPoolId)
@@ -435,7 +771,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteWorkerPoolAsync(DeleteWorkerPoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteWorkerPoolAsync(WorkerPoolName name)
  *           <li><p> deleteWorkerPoolAsync(String name)
@@ -455,7 +791,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateWorkerPoolAsync(UpdateWorkerPoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateWorkerPoolAsync(WorkerPool workerPool, FieldMask updateMask)
  *      </ul>
@@ -510,8 +846,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CloudBuildSettings to
  * create(). For example:
@@ -523,12 +860,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudBuildSettings cloudBuildSettings =
  *     CloudBuildSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudBuildClient cloudBuildClient = CloudBuildClient.create(cloudBuildSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudBuildClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -538,10 +878,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudBuildSettings cloudBuildSettings =
  *     CloudBuildSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudBuildClient cloudBuildClient = CloudBuildClient.create(cloudBuildSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudBuildClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -552,9 +895,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudBuildSettings cloudBuildSettings = CloudBuildSettings.newHttpJsonBuilder().build();
  * CloudBuildClient cloudBuildClient = CloudBuildClient.create(cloudBuildSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudBuildClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -640,6 +985,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>This method returns a long-running `Operation`, which includes the build ID. Pass the build
    * ID to `GetBuild` to determine the build status (such as `SUCCESS` or `FAILURE`).
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -647,7 +996,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Build response = cloudBuildClient.createBuildAsync(parent).get();
@@ -674,6 +1023,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>This method returns a long-running `Operation`, which includes the build ID. Pass the build
    * ID to `GetBuild` to determine the build status (such as `SUCCESS` or `FAILURE`).
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -681,7 +1034,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Build response = cloudBuildClient.createBuildAsync(parent).get();
@@ -708,6 +1061,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>This method returns a long-running `Operation`, which includes the build ID. Pass the build
    * ID to `GetBuild` to determine the build status (such as `SUCCESS` or `FAILURE`).
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -715,7 +1072,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Build response = cloudBuildClient.createBuildAsync(parent).get();
@@ -738,6 +1095,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>This method returns a long-running `Operation`, which includes the build ID. Pass the build
    * ID to `GetBuild` to determine the build status (such as `SUCCESS` or `FAILURE`).
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -745,7 +1106,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   Build build = Build.newBuilder().build();
@@ -771,6 +1132,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>This method returns a long-running `Operation`, which includes the build ID. Pass the build
    * ID to `GetBuild` to determine the build status (such as `SUCCESS` or `FAILURE`).
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -778,7 +1143,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBuildRequest request =
    *       CreateBuildRequest.newBuilder()
@@ -805,6 +1170,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>This method returns a long-running `Operation`, which includes the build ID. Pass the build
    * ID to `GetBuild` to determine the build status (such as `SUCCESS` or `FAILURE`).
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -812,7 +1181,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBuildRequest request =
    *       CreateBuildRequest.newBuilder()
@@ -839,6 +1208,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>This method returns a long-running `Operation`, which includes the build ID. Pass the build
    * ID to `GetBuild` to determine the build status (such as `SUCCESS` or `FAILURE`).
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -846,7 +1219,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBuildRequest request =
    *       CreateBuildRequest.newBuilder()
@@ -871,6 +1244,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>The `Build` that is returned includes its status (such as `SUCCESS`, `FAILURE`, or
    * `WORKING`), and timing information.
    *
+   * <p>Note: This method only gets builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -878,7 +1255,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BuildName name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]");
    *   Build response = cloudBuildClient.getBuild(name);
@@ -902,6 +1279,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>The `Build` that is returned includes its status (such as `SUCCESS`, `FAILURE`, or
    * `WORKING`), and timing information.
    *
+   * <p>Note: This method only gets builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -909,7 +1290,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]").toString();
    *   Build response = cloudBuildClient.getBuild(name);
@@ -932,6 +1313,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>The `Build` that is returned includes its status (such as `SUCCESS`, `FAILURE`, or
    * `WORKING`), and timing information.
    *
+   * <p>Note: This method only gets builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -939,7 +1324,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String id = "id3355";
@@ -964,6 +1349,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>The `Build` that is returned includes its status (such as `SUCCESS`, `FAILURE`, or
    * `WORKING`), and timing information.
    *
+   * <p>Note: This method only gets builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -971,7 +1360,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetBuildRequest request =
    *       GetBuildRequest.newBuilder()
@@ -997,6 +1386,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>The `Build` that is returned includes its status (such as `SUCCESS`, `FAILURE`, or
    * `WORKING`), and timing information.
    *
+   * <p>Note: This method only gets builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1004,7 +1397,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetBuildRequest request =
    *       GetBuildRequest.newBuilder()
@@ -1029,6 +1422,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>Previously requested builds may still be in-progress, or may have finished successfully or
    * unsuccessfully.
    *
+   * <p>Note: This method only lists builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1036,7 +1433,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String filter = "filter-1274492040";
@@ -1063,6 +1460,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>Previously requested builds may still be in-progress, or may have finished successfully or
    * unsuccessfully.
    *
+   * <p>Note: This method only lists builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1070,7 +1471,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBuildsRequest request =
    *       ListBuildsRequest.newBuilder()
@@ -1100,6 +1501,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>Previously requested builds may still be in-progress, or may have finished successfully or
    * unsuccessfully.
    *
+   * <p>Note: This method only lists builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1107,7 +1512,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBuildsRequest request =
    *       ListBuildsRequest.newBuilder()
@@ -1136,6 +1541,10 @@ public class CloudBuildClient implements BackgroundResource {
    * <p>Previously requested builds may still be in-progress, or may have finished successfully or
    * unsuccessfully.
    *
+   * <p>Note: This method only lists builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1143,7 +1552,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBuildsRequest request =
    *       ListBuildsRequest.newBuilder()
@@ -1176,6 +1585,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Cancels a build in progress.
    *
+   * <p>Note: This method only cancels builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}:cancel. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}:cancel`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1183,7 +1596,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BuildName name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]");
    *   Build response = cloudBuildClient.cancelBuild(name);
@@ -1204,6 +1617,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Cancels a build in progress.
    *
+   * <p>Note: This method only cancels builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}:cancel. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}:cancel`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1211,7 +1628,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]").toString();
    *   Build response = cloudBuildClient.cancelBuild(name);
@@ -1231,6 +1648,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Cancels a build in progress.
    *
+   * <p>Note: This method only cancels builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}:cancel. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}:cancel`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1238,7 +1659,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String id = "id3355";
@@ -1260,6 +1681,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Cancels a build in progress.
    *
+   * <p>Note: This method only cancels builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}:cancel. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}:cancel`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1267,7 +1692,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CancelBuildRequest request =
    *       CancelBuildRequest.newBuilder()
@@ -1290,6 +1715,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Cancels a build in progress.
    *
+   * <p>Note: This method only cancels builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}:cancel. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}:cancel`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1297,7 +1726,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CancelBuildRequest request =
    *       CancelBuildRequest.newBuilder()
@@ -1319,6 +1748,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a new build based on the specified build.
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}:retry. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}:retry`.
+   *
    * <p>This method creates a new build using the original build request, which may or may not
    * result in an identical build.
    *
@@ -1356,7 +1789,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BuildName name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]");
    *   Build response = cloudBuildClient.retryBuildAsync(name).get();
@@ -1378,6 +1811,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a new build based on the specified build.
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}:retry. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}:retry`.
+   *
    * <p>This method creates a new build using the original build request, which may or may not
    * result in an identical build.
    *
@@ -1415,7 +1852,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]").toString();
    *   Build response = cloudBuildClient.retryBuildAsync(name).get();
@@ -1435,6 +1872,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a new build based on the specified build.
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}:retry. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}:retry`.
+   *
    * <p>This method creates a new build using the original build request, which may or may not
    * result in an identical build.
    *
@@ -1472,7 +1913,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String id = "id3355";
@@ -1495,6 +1936,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a new build based on the specified build.
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}:retry. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}:retry`.
+   *
    * <p>This method creates a new build using the original build request, which may or may not
    * result in an identical build.
    *
@@ -1532,7 +1977,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RetryBuildRequest request =
    *       RetryBuildRequest.newBuilder()
@@ -1556,6 +2001,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a new build based on the specified build.
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}:retry. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}:retry`.
+   *
    * <p>This method creates a new build using the original build request, which may or may not
    * result in an identical build.
    *
@@ -1593,7 +2042,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RetryBuildRequest request =
    *       RetryBuildRequest.newBuilder()
@@ -1617,6 +2066,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a new build based on the specified build.
    *
+   * <p>Note: This method only creates builds in the "global" region when using the legacy resource
+   * path projects/{project_id}/builds/{id}:retry. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/builds/{id}:retry`.
+   *
    * <p>This method creates a new build using the original build request, which may or may not
    * result in an identical build.
    *
@@ -1654,7 +2107,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RetryBuildRequest request =
    *       RetryBuildRequest.newBuilder()
@@ -1681,6 +2134,10 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * <p>If rejected, the returned LRO will be immediately done.
    *
+   * <p>Note: This method only approves or rejects builds in the "global" region when using the
+   * legacy resource path projects/{project_id}/builds/{id}:approve. For all regions, use the
+   * regional resource path: `projects/{project_id}/locations/{location}/builds/{id}:approve`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1688,7 +2145,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = "name3373707";
    *   ApprovalResult approvalResult = ApprovalResult.newBuilder().build();
@@ -1717,6 +2174,10 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * <p>If rejected, the returned LRO will be immediately done.
    *
+   * <p>Note: This method only approves or rejects builds in the "global" region when using the
+   * legacy resource path projects/{project_id}/builds/{id}:approve. For all regions, use the
+   * regional resource path: `projects/{project_id}/locations/{location}/builds/{id}:approve`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1724,7 +2185,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ApproveBuildRequest request =
    *       ApproveBuildRequest.newBuilder()
@@ -1752,6 +2213,10 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * <p>If rejected, the returned LRO will be immediately done.
    *
+   * <p>Note: This method only approves or rejects builds in the "global" region when using the
+   * legacy resource path projects/{project_id}/builds/{id}:approve. For all regions, use the
+   * regional resource path: `projects/{project_id}/locations/{location}/builds/{id}:approve`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1759,7 +2224,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ApproveBuildRequest request =
    *       ApproveBuildRequest.newBuilder()
@@ -1787,6 +2252,10 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * <p>If rejected, the returned LRO will be immediately done.
    *
+   * <p>Note: This method only approves or rejects builds in the "global" region when using the
+   * legacy resource path projects/{project_id}/builds/{id}:approve. For all regions, use the
+   * regional resource path: `projects/{project_id}/locations/{location}/builds/{id}:approve`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1794,7 +2263,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ApproveBuildRequest request =
    *       ApproveBuildRequest.newBuilder()
@@ -1815,6 +2284,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a new `BuildTrigger`.
    *
+   * <p>Note: This method only creates triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/triggers`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1822,7 +2295,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BuildTrigger response = cloudBuildClient.createBuildTrigger(parent);
@@ -1845,6 +2318,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a new `BuildTrigger`.
    *
+   * <p>Note: This method only creates triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/triggers`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1852,7 +2329,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   BuildTrigger response = cloudBuildClient.createBuildTrigger(parent);
@@ -1875,6 +2352,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a new `BuildTrigger`.
    *
+   * <p>Note: This method only creates triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/triggers`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1882,7 +2363,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   BuildTrigger response = cloudBuildClient.createBuildTrigger(parent);
@@ -1903,6 +2384,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a new `BuildTrigger`.
    *
+   * <p>Note: This method only creates triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/triggers`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1910,7 +2395,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   BuildTrigger trigger = BuildTrigger.newBuilder().build();
@@ -1932,6 +2417,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a new `BuildTrigger`.
    *
+   * <p>Note: This method only creates triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/triggers`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1939,7 +2428,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBuildTriggerRequest request =
    *       CreateBuildTriggerRequest.newBuilder()
@@ -1962,6 +2451,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a new `BuildTrigger`.
    *
+   * <p>Note: This method only creates triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/triggers`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1969,7 +2462,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBuildTriggerRequest request =
    *       CreateBuildTriggerRequest.newBuilder()
@@ -1992,6 +2485,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Returns information about a `BuildTrigger`.
    *
+   * <p>Note: This method only gets triggers in the "global" region when using the legacy resource
+   * path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional resource
+   * path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1999,7 +2496,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BuildTriggerName name = BuildTriggerName.ofProjectTriggerName("[PROJECT]", "[TRIGGER]");
    *   BuildTrigger response = cloudBuildClient.getBuildTrigger(name);
@@ -2020,6 +2517,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Returns information about a `BuildTrigger`.
    *
+   * <p>Note: This method only gets triggers in the "global" region when using the legacy resource
+   * path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional resource
+   * path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2027,7 +2528,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = BuildTriggerName.ofProjectTriggerName("[PROJECT]", "[TRIGGER]").toString();
    *   BuildTrigger response = cloudBuildClient.getBuildTrigger(name);
@@ -2047,6 +2548,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Returns information about a `BuildTrigger`.
    *
+   * <p>Note: This method only gets triggers in the "global" region when using the legacy resource
+   * path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional resource
+   * path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2054,7 +2559,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String triggerId = "triggerId-648752909";
@@ -2076,6 +2581,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Returns information about a `BuildTrigger`.
    *
+   * <p>Note: This method only gets triggers in the "global" region when using the legacy resource
+   * path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional resource
+   * path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2083,7 +2592,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetBuildTriggerRequest request =
    *       GetBuildTriggerRequest.newBuilder()
@@ -2106,6 +2615,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Returns information about a `BuildTrigger`.
    *
+   * <p>Note: This method only gets triggers in the "global" region when using the legacy resource
+   * path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional resource
+   * path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2113,7 +2626,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetBuildTriggerRequest request =
    *       GetBuildTriggerRequest.newBuilder()
@@ -2136,6 +2649,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Lists existing `BuildTrigger`s.
    *
+   * <p>Note: This method only lists triggers in the "global" region when using the legacy resource
+   * path projects/{project_id}/triggers. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/triggers`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2143,7 +2660,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   for (BuildTrigger element : cloudBuildClient.listBuildTriggers(projectId).iterateAll()) {
@@ -2165,6 +2682,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Lists existing `BuildTrigger`s.
    *
+   * <p>Note: This method only lists triggers in the "global" region when using the legacy resource
+   * path projects/{project_id}/triggers. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/triggers`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2172,7 +2693,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBuildTriggersRequest request =
    *       ListBuildTriggersRequest.newBuilder()
@@ -2198,6 +2719,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Lists existing `BuildTrigger`s.
    *
+   * <p>Note: This method only lists triggers in the "global" region when using the legacy resource
+   * path projects/{project_id}/triggers. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/triggers`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2205,7 +2730,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBuildTriggersRequest request =
    *       ListBuildTriggersRequest.newBuilder()
@@ -2232,6 +2757,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Lists existing `BuildTrigger`s.
    *
+   * <p>Note: This method only lists triggers in the "global" region when using the legacy resource
+   * path projects/{project_id}/triggers. For all regions, use the regional resource path:
+   * `projects/{project_id}/locations/{location}/triggers`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2239,7 +2768,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBuildTriggersRequest request =
    *       ListBuildTriggersRequest.newBuilder()
@@ -2273,6 +2802,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Deletes a `BuildTrigger` by its project ID and trigger ID.
    *
+   * <p>Note: This method only deletes triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional
+   * resource path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2280,7 +2813,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BuildTriggerName name = BuildTriggerName.ofProjectTriggerName("[PROJECT]", "[TRIGGER]");
    *   cloudBuildClient.deleteBuildTrigger(name);
@@ -2303,6 +2836,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Deletes a `BuildTrigger` by its project ID and trigger ID.
    *
+   * <p>Note: This method only deletes triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional
+   * resource path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2310,7 +2847,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = BuildTriggerName.ofProjectTriggerName("[PROJECT]", "[TRIGGER]").toString();
    *   cloudBuildClient.deleteBuildTrigger(name);
@@ -2331,6 +2868,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Deletes a `BuildTrigger` by its project ID and trigger ID.
    *
+   * <p>Note: This method only deletes triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional
+   * resource path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2338,7 +2879,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String triggerId = "triggerId-648752909";
@@ -2363,6 +2904,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Deletes a `BuildTrigger` by its project ID and trigger ID.
    *
+   * <p>Note: This method only deletes triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional
+   * resource path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2370,7 +2915,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteBuildTriggerRequest request =
    *       DeleteBuildTriggerRequest.newBuilder()
@@ -2393,6 +2938,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Deletes a `BuildTrigger` by its project ID and trigger ID.
    *
+   * <p>Note: This method only deletes triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional
+   * resource path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2400,7 +2949,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteBuildTriggerRequest request =
    *       DeleteBuildTriggerRequest.newBuilder()
@@ -2422,6 +2971,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Updates a `BuildTrigger` by its project ID and trigger ID.
    *
+   * <p>Note: This method only updates triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional
+   * resource path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2429,7 +2982,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String triggerId = "triggerId-648752909";
@@ -2458,6 +3011,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Updates a `BuildTrigger` by its project ID and trigger ID.
    *
+   * <p>Note: This method only updates triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional
+   * resource path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2465,7 +3022,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateBuildTriggerRequest request =
    *       UpdateBuildTriggerRequest.newBuilder()
@@ -2489,6 +3046,10 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Updates a `BuildTrigger` by its project ID and trigger ID.
    *
+   * <p>Note: This method only updates triggers in the "global" region when using the legacy
+   * resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional
+   * resource path: `projects/{project_id}/locations/{location}/triggers/{trigger_id}`.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2496,7 +3057,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateBuildTriggerRequest request =
    *       UpdateBuildTriggerRequest.newBuilder()
@@ -2532,7 +3093,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String triggerId = "triggerId-648752909";
@@ -2574,7 +3135,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RunBuildTriggerRequest request =
    *       RunBuildTriggerRequest.newBuilder()
@@ -2611,7 +3172,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RunBuildTriggerRequest request =
    *       RunBuildTriggerRequest.newBuilder()
@@ -2648,7 +3209,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RunBuildTriggerRequest request =
    *       RunBuildTriggerRequest.newBuilder()
@@ -2669,6 +3230,181 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
+   * ReceiveGitHubDotComWebhook is called when the API receives a github.com webhook.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   WebhookRequest request =
+   *       WebhookRequest.newBuilder()
+   *           .setBody(HttpBody.newBuilder().build())
+   *           .setWebhookKey("webhookKey311855208")
+   *           .build();
+   *   cloudBuildClient.receiveGitHubDotComWebhook(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void receiveGitHubDotComWebhook(WebhookRequest request) {
+    receiveGitHubDotComWebhookCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * ReceiveGitHubDotComWebhook is called when the API receives a github.com webhook.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   WebhookRequest request =
+   *       WebhookRequest.newBuilder()
+   *           .setBody(HttpBody.newBuilder().build())
+   *           .setWebhookKey("webhookKey311855208")
+   *           .build();
+   *   ApiFuture<Empty> future =
+   *       cloudBuildClient.receiveGitHubDotComWebhookCallable().futureCall(request);
+   *   // Do something.
+   *   future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<WebhookRequest, Empty> receiveGitHubDotComWebhookCallable() {
+    return stub.receiveGitHubDotComWebhookCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * ReceiveRegionalWebhook is called when the API receives a regional GitHub webhook.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   RegionalWebhookRequest request =
+   *       RegionalWebhookRequest.newBuilder()
+   *           .setLocation("location1901043637")
+   *           .setBody(HttpBody.newBuilder().build())
+   *           .setWebhookKey("webhookKey311855208")
+   *           .build();
+   *   cloudBuildClient.receiveRegionalWebhook(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void receiveRegionalWebhook(RegionalWebhookRequest request) {
+    receiveRegionalWebhookCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * ReceiveRegionalWebhook is called when the API receives a regional GitHub webhook.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   RegionalWebhookRequest request =
+   *       RegionalWebhookRequest.newBuilder()
+   *           .setLocation("location1901043637")
+   *           .setBody(HttpBody.newBuilder().build())
+   *           .setWebhookKey("webhookKey311855208")
+   *           .build();
+   *   ApiFuture<Empty> future =
+   *       cloudBuildClient.receiveRegionalWebhookCallable().futureCall(request);
+   *   // Do something.
+   *   future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<RegionalWebhookRequest, Empty> receiveRegionalWebhookCallable() {
+    return stub.receiveRegionalWebhookCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * ReceiveWebhook is called when the API receives a GitHub webhook.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   WebhookRequest request =
+   *       WebhookRequest.newBuilder()
+   *           .setBody(HttpBody.newBuilder().build())
+   *           .setWebhookKey("webhookKey311855208")
+   *           .build();
+   *   cloudBuildClient.receiveWebhook(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void receiveWebhook(WebhookRequest request) {
+    receiveWebhookCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * ReceiveWebhook is called when the API receives a GitHub webhook.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   WebhookRequest request =
+   *       WebhookRequest.newBuilder()
+   *           .setBody(HttpBody.newBuilder().build())
+   *           .setWebhookKey("webhookKey311855208")
+   *           .build();
+   *   ApiFuture<Empty> future = cloudBuildClient.receiveWebhookCallable().futureCall(request);
+   *   // Do something.
+   *   future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<WebhookRequest, Empty> receiveWebhookCallable() {
+    return stub.receiveWebhookCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
    * ReceiveTriggerWebhook [Experimental] is called when the API receives a webhook request targeted
    * at a specific trigger.
    *
@@ -2679,7 +3415,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ReceiveTriggerWebhookRequest request =
    *       ReceiveTriggerWebhookRequest.newBuilder()
@@ -2713,7 +3449,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ReceiveTriggerWebhookRequest request =
    *       ReceiveTriggerWebhookRequest.newBuilder()
@@ -2737,6 +3473,1876 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
+   * Creates a new `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+   *   BitbucketServerConfig bitbucketServerConfig = BitbucketServerConfig.newBuilder().build();
+   *   String bitbucketServerConfigId = "bitbucketServerConfigId288640375";
+   *   BitbucketServerConfig response =
+   *       cloudBuildClient
+   *           .createBitbucketServerConfigAsync(
+   *               parent, bitbucketServerConfig, bitbucketServerConfigId)
+   *           .get();
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Name of the parent resource.
+   * @param bitbucketServerConfig Required. The Bitbucket Server configuration. Name should not be
+   *     set.
+   * @param bitbucketServerConfigId Optional. The ID to use for the BitbucketServerConfig, which
+   *     will become the final component of the BitbucketServerConfig's resource name.
+   *     <p>bitbucket_server_config_id must meet the following requirements: + They must contain
+   *     only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must
+   *     begin and end with an alphanumeric character.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<BitbucketServerConfig, CreateBitbucketServerConfigOperationMetadata>
+      createBitbucketServerConfigAsync(
+          @Nullable LocationName parent,
+          BitbucketServerConfig bitbucketServerConfig,
+          String bitbucketServerConfigId) {
+    CreateBitbucketServerConfigRequest request =
+        CreateBitbucketServerConfigRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .setBitbucketServerConfig(bitbucketServerConfig)
+            .setBitbucketServerConfigId(bitbucketServerConfigId)
+            .build();
+    return createBitbucketServerConfigAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
+   *   BitbucketServerConfig bitbucketServerConfig = BitbucketServerConfig.newBuilder().build();
+   *   String bitbucketServerConfigId = "bitbucketServerConfigId288640375";
+   *   BitbucketServerConfig response =
+   *       cloudBuildClient
+   *           .createBitbucketServerConfigAsync(
+   *               parent, bitbucketServerConfig, bitbucketServerConfigId)
+   *           .get();
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Name of the parent resource.
+   * @param bitbucketServerConfig Required. The Bitbucket Server configuration. Name should not be
+   *     set.
+   * @param bitbucketServerConfigId Optional. The ID to use for the BitbucketServerConfig, which
+   *     will become the final component of the BitbucketServerConfig's resource name.
+   *     <p>bitbucket_server_config_id must meet the following requirements: + They must contain
+   *     only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must
+   *     begin and end with an alphanumeric character.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<BitbucketServerConfig, CreateBitbucketServerConfigOperationMetadata>
+      createBitbucketServerConfigAsync(
+          String parent,
+          BitbucketServerConfig bitbucketServerConfig,
+          String bitbucketServerConfigId) {
+    CreateBitbucketServerConfigRequest request =
+        CreateBitbucketServerConfigRequest.newBuilder()
+            .setParent(parent)
+            .setBitbucketServerConfig(bitbucketServerConfig)
+            .setBitbucketServerConfigId(bitbucketServerConfigId)
+            .build();
+    return createBitbucketServerConfigAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   CreateBitbucketServerConfigRequest request =
+   *       CreateBitbucketServerConfigRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setBitbucketServerConfig(BitbucketServerConfig.newBuilder().build())
+   *           .setBitbucketServerConfigId("bitbucketServerConfigId288640375")
+   *           .build();
+   *   BitbucketServerConfig response =
+   *       cloudBuildClient.createBitbucketServerConfigAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<BitbucketServerConfig, CreateBitbucketServerConfigOperationMetadata>
+      createBitbucketServerConfigAsync(CreateBitbucketServerConfigRequest request) {
+    return createBitbucketServerConfigOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   CreateBitbucketServerConfigRequest request =
+   *       CreateBitbucketServerConfigRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setBitbucketServerConfig(BitbucketServerConfig.newBuilder().build())
+   *           .setBitbucketServerConfigId("bitbucketServerConfigId288640375")
+   *           .build();
+   *   OperationFuture<BitbucketServerConfig, CreateBitbucketServerConfigOperationMetadata> future =
+   *       cloudBuildClient.createBitbucketServerConfigOperationCallable().futureCall(request);
+   *   // Do something.
+   *   BitbucketServerConfig response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<
+          CreateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          CreateBitbucketServerConfigOperationMetadata>
+      createBitbucketServerConfigOperationCallable() {
+    return stub.createBitbucketServerConfigOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Creates a new `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   CreateBitbucketServerConfigRequest request =
+   *       CreateBitbucketServerConfigRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setBitbucketServerConfig(BitbucketServerConfig.newBuilder().build())
+   *           .setBitbucketServerConfigId("bitbucketServerConfigId288640375")
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       cloudBuildClient.createBitbucketServerConfigCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<CreateBitbucketServerConfigRequest, Operation>
+      createBitbucketServerConfigCallable() {
+    return stub.createBitbucketServerConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates an existing `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   BitbucketServerConfig bitbucketServerConfig = BitbucketServerConfig.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   BitbucketServerConfig response =
+   *       cloudBuildClient
+   *           .updateBitbucketServerConfigAsync(bitbucketServerConfig, updateMask)
+   *           .get();
+   * }
+   * }</pre>
+   *
+   * @param bitbucketServerConfig Required. The config to update. Name is used to identify the
+   *     config to update.
+   * @param updateMask Update mask for the resource. If this is set, the server will only update the
+   *     fields specified in the field mask. Otherwise, a full update of the mutable resource fields
+   *     will be performed.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<BitbucketServerConfig, UpdateBitbucketServerConfigOperationMetadata>
+      updateBitbucketServerConfigAsync(
+          BitbucketServerConfig bitbucketServerConfig, FieldMask updateMask) {
+    UpdateBitbucketServerConfigRequest request =
+        UpdateBitbucketServerConfigRequest.newBuilder()
+            .setBitbucketServerConfig(bitbucketServerConfig)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateBitbucketServerConfigAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates an existing `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   UpdateBitbucketServerConfigRequest request =
+   *       UpdateBitbucketServerConfigRequest.newBuilder()
+   *           .setBitbucketServerConfig(BitbucketServerConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   BitbucketServerConfig response =
+   *       cloudBuildClient.updateBitbucketServerConfigAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<BitbucketServerConfig, UpdateBitbucketServerConfigOperationMetadata>
+      updateBitbucketServerConfigAsync(UpdateBitbucketServerConfigRequest request) {
+    return updateBitbucketServerConfigOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates an existing `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   UpdateBitbucketServerConfigRequest request =
+   *       UpdateBitbucketServerConfigRequest.newBuilder()
+   *           .setBitbucketServerConfig(BitbucketServerConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   OperationFuture<BitbucketServerConfig, UpdateBitbucketServerConfigOperationMetadata> future =
+   *       cloudBuildClient.updateBitbucketServerConfigOperationCallable().futureCall(request);
+   *   // Do something.
+   *   BitbucketServerConfig response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<
+          UpdateBitbucketServerConfigRequest,
+          BitbucketServerConfig,
+          UpdateBitbucketServerConfigOperationMetadata>
+      updateBitbucketServerConfigOperationCallable() {
+    return stub.updateBitbucketServerConfigOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Updates an existing `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   UpdateBitbucketServerConfigRequest request =
+   *       UpdateBitbucketServerConfigRequest.newBuilder()
+   *           .setBitbucketServerConfig(BitbucketServerConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       cloudBuildClient.updateBitbucketServerConfigCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateBitbucketServerConfigRequest, Operation>
+      updateBitbucketServerConfigCallable() {
+    return stub.updateBitbucketServerConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retrieve a `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   BitbucketServerConfigName name =
+   *       BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
+   *   BitbucketServerConfig response = cloudBuildClient.getBitbucketServerConfig(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The config resource name.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BitbucketServerConfig getBitbucketServerConfig(
+      @Nullable BitbucketServerConfigName name) {
+    GetBitbucketServerConfigRequest request =
+        GetBitbucketServerConfigRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .build();
+    return getBitbucketServerConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retrieve a `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   String name = BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString();
+   *   BitbucketServerConfig response = cloudBuildClient.getBitbucketServerConfig(name);
+   * }
+   * }</pre>
+   *
+   * @param name Required. The config resource name.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BitbucketServerConfig getBitbucketServerConfig(String name) {
+    GetBitbucketServerConfigRequest request =
+        GetBitbucketServerConfigRequest.newBuilder().setName(name).build();
+    return getBitbucketServerConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retrieve a `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   GetBitbucketServerConfigRequest request =
+   *       GetBitbucketServerConfigRequest.newBuilder()
+   *           .setName(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .build();
+   *   BitbucketServerConfig response = cloudBuildClient.getBitbucketServerConfig(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final BitbucketServerConfig getBitbucketServerConfig(
+      GetBitbucketServerConfigRequest request) {
+    return getBitbucketServerConfigCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retrieve a `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   GetBitbucketServerConfigRequest request =
+   *       GetBitbucketServerConfigRequest.newBuilder()
+   *           .setName(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .build();
+   *   ApiFuture<BitbucketServerConfig> future =
+   *       cloudBuildClient.getBitbucketServerConfigCallable().futureCall(request);
+   *   // Do something.
+   *   BitbucketServerConfig response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<GetBitbucketServerConfigRequest, BitbucketServerConfig>
+      getBitbucketServerConfigCallable() {
+    return stub.getBitbucketServerConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all `BitbucketServerConfigs` for a given project.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
+   *   for (BitbucketServerConfig element :
+   *       cloudBuildClient.listBitbucketServerConfigs(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Name of the parent resource.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListBitbucketServerConfigsPagedResponse listBitbucketServerConfigs(
+      @Nullable LocationName parent) {
+    ListBitbucketServerConfigsRequest request =
+        ListBitbucketServerConfigsRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return listBitbucketServerConfigs(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all `BitbucketServerConfigs` for a given project.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
+   *   for (BitbucketServerConfig element :
+   *       cloudBuildClient.listBitbucketServerConfigs(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Name of the parent resource.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListBitbucketServerConfigsPagedResponse listBitbucketServerConfigs(String parent) {
+    ListBitbucketServerConfigsRequest request =
+        ListBitbucketServerConfigsRequest.newBuilder().setParent(parent).build();
+    return listBitbucketServerConfigs(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all `BitbucketServerConfigs` for a given project.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   ListBitbucketServerConfigsRequest request =
+   *       ListBitbucketServerConfigsRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   for (BitbucketServerConfig element :
+   *       cloudBuildClient.listBitbucketServerConfigs(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListBitbucketServerConfigsPagedResponse listBitbucketServerConfigs(
+      ListBitbucketServerConfigsRequest request) {
+    return listBitbucketServerConfigsPagedCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all `BitbucketServerConfigs` for a given project.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   ListBitbucketServerConfigsRequest request =
+   *       ListBitbucketServerConfigsRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   ApiFuture<BitbucketServerConfig> future =
+   *       cloudBuildClient.listBitbucketServerConfigsPagedCallable().futureCall(request);
+   *   // Do something.
+   *   for (BitbucketServerConfig element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsPagedResponse>
+      listBitbucketServerConfigsPagedCallable() {
+    return stub.listBitbucketServerConfigsPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all `BitbucketServerConfigs` for a given project.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   ListBitbucketServerConfigsRequest request =
+   *       ListBitbucketServerConfigsRequest.newBuilder()
+   *           .setParent(LocationName.of("[PROJECT]", "[LOCATION]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   while (true) {
+   *     ListBitbucketServerConfigsResponse response =
+   *         cloudBuildClient.listBitbucketServerConfigsCallable().call(request);
+   *     for (BitbucketServerConfig element : response.getBitbucketServerConfigsList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<ListBitbucketServerConfigsRequest, ListBitbucketServerConfigsResponse>
+      listBitbucketServerConfigsCallable() {
+    return stub.listBitbucketServerConfigsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Delete a `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   BitbucketServerConfigName name =
+   *       BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
+   *   cloudBuildClient.deleteBitbucketServerConfigAsync(name).get();
+   * }
+   * }</pre>
+   *
+   * @param name Required. The config resource name.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<Empty, DeleteBitbucketServerConfigOperationMetadata>
+      deleteBitbucketServerConfigAsync(@Nullable BitbucketServerConfigName name) {
+    DeleteBitbucketServerConfigRequest request =
+        DeleteBitbucketServerConfigRequest.newBuilder()
+            .setName(name == null ? null : name.toString())
+            .build();
+    return deleteBitbucketServerConfigAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Delete a `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   String name = BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString();
+   *   cloudBuildClient.deleteBitbucketServerConfigAsync(name).get();
+   * }
+   * }</pre>
+   *
+   * @param name Required. The config resource name.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<Empty, DeleteBitbucketServerConfigOperationMetadata>
+      deleteBitbucketServerConfigAsync(String name) {
+    DeleteBitbucketServerConfigRequest request =
+        DeleteBitbucketServerConfigRequest.newBuilder().setName(name).build();
+    return deleteBitbucketServerConfigAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Delete a `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   DeleteBitbucketServerConfigRequest request =
+   *       DeleteBitbucketServerConfigRequest.newBuilder()
+   *           .setName(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .build();
+   *   cloudBuildClient.deleteBitbucketServerConfigAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<Empty, DeleteBitbucketServerConfigOperationMetadata>
+      deleteBitbucketServerConfigAsync(DeleteBitbucketServerConfigRequest request) {
+    return deleteBitbucketServerConfigOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Delete a `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   DeleteBitbucketServerConfigRequest request =
+   *       DeleteBitbucketServerConfigRequest.newBuilder()
+   *           .setName(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .build();
+   *   OperationFuture<Empty, DeleteBitbucketServerConfigOperationMetadata> future =
+   *       cloudBuildClient.deleteBitbucketServerConfigOperationCallable().futureCall(request);
+   *   // Do something.
+   *   future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<
+          DeleteBitbucketServerConfigRequest, Empty, DeleteBitbucketServerConfigOperationMetadata>
+      deleteBitbucketServerConfigOperationCallable() {
+    return stub.deleteBitbucketServerConfigOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Delete a `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   DeleteBitbucketServerConfigRequest request =
+   *       DeleteBitbucketServerConfigRequest.newBuilder()
+   *           .setName(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       cloudBuildClient.deleteBitbucketServerConfigCallable().futureCall(request);
+   *   // Do something.
+   *   future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<DeleteBitbucketServerConfigRequest, Operation>
+      deleteBitbucketServerConfigCallable() {
+    return stub.deleteBitbucketServerConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all repositories for a given `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   BitbucketServerConfigName parent =
+   *       BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
+   *   for (BitbucketServerRepository element :
+   *       cloudBuildClient.listBitbucketServerRepositories(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Name of the parent resource.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListBitbucketServerRepositoriesPagedResponse listBitbucketServerRepositories(
+      @Nullable BitbucketServerConfigName parent) {
+    ListBitbucketServerRepositoriesRequest request =
+        ListBitbucketServerRepositoriesRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return listBitbucketServerRepositories(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all repositories for a given `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   String parent =
+   *       BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString();
+   *   for (BitbucketServerRepository element :
+   *       cloudBuildClient.listBitbucketServerRepositories(parent).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param parent Required. Name of the parent resource.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListBitbucketServerRepositoriesPagedResponse listBitbucketServerRepositories(
+      String parent) {
+    ListBitbucketServerRepositoriesRequest request =
+        ListBitbucketServerRepositoriesRequest.newBuilder().setParent(parent).build();
+    return listBitbucketServerRepositories(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all repositories for a given `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   ListBitbucketServerRepositoriesRequest request =
+   *       ListBitbucketServerRepositoriesRequest.newBuilder()
+   *           .setParent(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   for (BitbucketServerRepository element :
+   *       cloudBuildClient.listBitbucketServerRepositories(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListBitbucketServerRepositoriesPagedResponse listBitbucketServerRepositories(
+      ListBitbucketServerRepositoriesRequest request) {
+    return listBitbucketServerRepositoriesPagedCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all repositories for a given `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   ListBitbucketServerRepositoriesRequest request =
+   *       ListBitbucketServerRepositoriesRequest.newBuilder()
+   *           .setParent(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   ApiFuture<BitbucketServerRepository> future =
+   *       cloudBuildClient.listBitbucketServerRepositoriesPagedCallable().futureCall(request);
+   *   // Do something.
+   *   for (BitbucketServerRepository element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          ListBitbucketServerRepositoriesRequest, ListBitbucketServerRepositoriesPagedResponse>
+      listBitbucketServerRepositoriesPagedCallable() {
+    return stub.listBitbucketServerRepositoriesPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all repositories for a given `BitbucketServerConfig`.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   ListBitbucketServerRepositoriesRequest request =
+   *       ListBitbucketServerRepositoriesRequest.newBuilder()
+   *           .setParent(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .build();
+   *   while (true) {
+   *     ListBitbucketServerRepositoriesResponse response =
+   *         cloudBuildClient.listBitbucketServerRepositoriesCallable().call(request);
+   *     for (BitbucketServerRepository element : response.getBitbucketServerRepositoriesList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          ListBitbucketServerRepositoriesRequest, ListBitbucketServerRepositoriesResponse>
+      listBitbucketServerRepositoriesCallable() {
+    return stub.listBitbucketServerRepositoriesCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Remove a Bitbucket Server repository from a given BitbucketServerConfig's connected
+   * repositories.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   RemoveBitbucketServerConnectedRepositoryRequest request =
+   *       RemoveBitbucketServerConnectedRepositoryRequest.newBuilder()
+   *           .setConfig(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .setConnectedRepository(BitbucketServerRepositoryId.newBuilder().build())
+   *           .build();
+   *   cloudBuildClient.removeBitbucketServerConnectedRepository(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final void removeBitbucketServerConnectedRepository(
+      RemoveBitbucketServerConnectedRepositoryRequest request) {
+    removeBitbucketServerConnectedRepositoryCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Remove a Bitbucket Server repository from a given BitbucketServerConfig's connected
+   * repositories.
+   *
+   * <p>This API is experimental.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   RemoveBitbucketServerConnectedRepositoryRequest request =
+   *       RemoveBitbucketServerConnectedRepositoryRequest.newBuilder()
+   *           .setConfig(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .setConnectedRepository(BitbucketServerRepositoryId.newBuilder().build())
+   *           .build();
+   *   ApiFuture<Empty> future =
+   *       cloudBuildClient.removeBitbucketServerConnectedRepositoryCallable().futureCall(request);
+   *   // Do something.
+   *   future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<RemoveBitbucketServerConnectedRepositoryRequest, Empty>
+      removeBitbucketServerConnectedRepositoryCallable() {
+    return stub.removeBitbucketServerConnectedRepositoryCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Batch connecting Bitbucket Server repositories to Cloud Build.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   BitbucketServerConfigName parent =
+   *       BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
+   *   BatchCreateBitbucketServerConnectedRepositoriesResponse response =
+   *       cloudBuildClient.batchCreateBitbucketServerConnectedRepositoriesAsync(parent).get();
+   * }
+   * }</pre>
+   *
+   * @param parent The name of the `BitbucketServerConfig` that added connected repository. Format:
+   *     `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<
+          BatchCreateBitbucketServerConnectedRepositoriesResponse,
+          BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+      batchCreateBitbucketServerConnectedRepositoriesAsync(
+          @Nullable BitbucketServerConfigName parent) {
+    BatchCreateBitbucketServerConnectedRepositoriesRequest request =
+        BatchCreateBitbucketServerConnectedRepositoriesRequest.newBuilder()
+            .setParent(parent == null ? null : parent.toString())
+            .build();
+    return batchCreateBitbucketServerConnectedRepositoriesAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Batch connecting Bitbucket Server repositories to Cloud Build.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   String parent =
+   *       BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString();
+   *   BatchCreateBitbucketServerConnectedRepositoriesResponse response =
+   *       cloudBuildClient.batchCreateBitbucketServerConnectedRepositoriesAsync(parent).get();
+   * }
+   * }</pre>
+   *
+   * @param parent The name of the `BitbucketServerConfig` that added connected repository. Format:
+   *     `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}`
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<
+          BatchCreateBitbucketServerConnectedRepositoriesResponse,
+          BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+      batchCreateBitbucketServerConnectedRepositoriesAsync(String parent) {
+    BatchCreateBitbucketServerConnectedRepositoriesRequest request =
+        BatchCreateBitbucketServerConnectedRepositoriesRequest.newBuilder()
+            .setParent(parent)
+            .build();
+    return batchCreateBitbucketServerConnectedRepositoriesAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Batch connecting Bitbucket Server repositories to Cloud Build.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   BatchCreateBitbucketServerConnectedRepositoriesRequest request =
+   *       BatchCreateBitbucketServerConnectedRepositoriesRequest.newBuilder()
+   *           .setParent(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .addAllRequests(new ArrayList<CreateBitbucketServerConnectedRepositoryRequest>())
+   *           .build();
+   *   BatchCreateBitbucketServerConnectedRepositoriesResponse response =
+   *       cloudBuildClient.batchCreateBitbucketServerConnectedRepositoriesAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<
+          BatchCreateBitbucketServerConnectedRepositoriesResponse,
+          BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+      batchCreateBitbucketServerConnectedRepositoriesAsync(
+          BatchCreateBitbucketServerConnectedRepositoriesRequest request) {
+    return batchCreateBitbucketServerConnectedRepositoriesOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Batch connecting Bitbucket Server repositories to Cloud Build.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   BatchCreateBitbucketServerConnectedRepositoriesRequest request =
+   *       BatchCreateBitbucketServerConnectedRepositoriesRequest.newBuilder()
+   *           .setParent(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .addAllRequests(new ArrayList<CreateBitbucketServerConnectedRepositoryRequest>())
+   *           .build();
+   *   OperationFuture<
+   *           BatchCreateBitbucketServerConnectedRepositoriesResponse,
+   *           BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+   *       future =
+   *           cloudBuildClient
+   *               .batchCreateBitbucketServerConnectedRepositoriesOperationCallable()
+   *               .futureCall(request);
+   *   // Do something.
+   *   BatchCreateBitbucketServerConnectedRepositoriesResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<
+          BatchCreateBitbucketServerConnectedRepositoriesRequest,
+          BatchCreateBitbucketServerConnectedRepositoriesResponse,
+          BatchCreateBitbucketServerConnectedRepositoriesResponseMetadata>
+      batchCreateBitbucketServerConnectedRepositoriesOperationCallable() {
+    return stub.batchCreateBitbucketServerConnectedRepositoriesOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Batch connecting Bitbucket Server repositories to Cloud Build.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   BatchCreateBitbucketServerConnectedRepositoriesRequest request =
+   *       BatchCreateBitbucketServerConnectedRepositoriesRequest.newBuilder()
+   *           .setParent(
+   *               BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString())
+   *           .addAllRequests(new ArrayList<CreateBitbucketServerConnectedRepositoryRequest>())
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       cloudBuildClient
+   *           .batchCreateBitbucketServerConnectedRepositoriesCallable()
+   *           .futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<BatchCreateBitbucketServerConnectedRepositoriesRequest, Operation>
+      batchCreateBitbucketServerConnectedRepositoriesCallable() {
+    return stub.batchCreateBitbucketServerConnectedRepositoriesCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Create an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   String parent = "parent-995424086";
+   *   GitHubEnterpriseConfig config = GitHubEnterpriseConfig.newBuilder().build();
+   *   GitHubEnterpriseConfig response =
+   *       cloudBuildClient.createGitHubEnterpriseConfigAsync(parent, config).get();
+   * }
+   * }</pre>
+   *
+   * @param parent Name of the parent project. For example: projects/{$project_number} or
+   *     projects/{$project_id}
+   * @param config Required. The GitHubEnterprise configuration. Name should not be set.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<
+          GitHubEnterpriseConfig, CreateGitHubEnterpriseConfigOperationMetadata>
+      createGitHubEnterpriseConfigAsync(String parent, GitHubEnterpriseConfig config) {
+    CreateGitHubEnterpriseConfigRequest request =
+        CreateGitHubEnterpriseConfigRequest.newBuilder()
+            .setParent(parent)
+            .setConfig(config)
+            .build();
+    return createGitHubEnterpriseConfigAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Create an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   String parent = "parent-995424086";
+   *   GitHubEnterpriseConfig config = GitHubEnterpriseConfig.newBuilder().build();
+   *   String gheConfigId = "gheConfigId-2044734527";
+   *   GitHubEnterpriseConfig response =
+   *       cloudBuildClient.createGitHubEnterpriseConfigAsync(parent, config, gheConfigId).get();
+   * }
+   * }</pre>
+   *
+   * @param parent Name of the parent project. For example: projects/{$project_number} or
+   *     projects/{$project_id}
+   * @param config Required. The GitHubEnterprise configuration. Name should not be set.
+   * @param gheConfigId Optional. The ID to use for the GithubEnterpriseConfig, which will become
+   *     the final component of the GithubEnterpriseConfig's resource name.
+   *     <p>ghe_config_id must meet the following requirements: + They must contain only
+   *     alphanumeric characters and dashes. + They can be 1-64 characters long. + They must begin
+   *     and end with an alphanumeric character
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<
+          GitHubEnterpriseConfig, CreateGitHubEnterpriseConfigOperationMetadata>
+      createGitHubEnterpriseConfigAsync(
+          String parent, GitHubEnterpriseConfig config, String gheConfigId) {
+    CreateGitHubEnterpriseConfigRequest request =
+        CreateGitHubEnterpriseConfigRequest.newBuilder()
+            .setParent(parent)
+            .setConfig(config)
+            .setGheConfigId(gheConfigId)
+            .build();
+    return createGitHubEnterpriseConfigAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Create an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   CreateGitHubEnterpriseConfigRequest request =
+   *       CreateGitHubEnterpriseConfigRequest.newBuilder()
+   *           .setProjectId("projectId-894832108")
+   *           .setParent("parent-995424086")
+   *           .setConfig(GitHubEnterpriseConfig.newBuilder().build())
+   *           .setGheConfigId("gheConfigId-2044734527")
+   *           .build();
+   *   GitHubEnterpriseConfig response =
+   *       cloudBuildClient.createGitHubEnterpriseConfigAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<
+          GitHubEnterpriseConfig, CreateGitHubEnterpriseConfigOperationMetadata>
+      createGitHubEnterpriseConfigAsync(CreateGitHubEnterpriseConfigRequest request) {
+    return createGitHubEnterpriseConfigOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Create an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   CreateGitHubEnterpriseConfigRequest request =
+   *       CreateGitHubEnterpriseConfigRequest.newBuilder()
+   *           .setProjectId("projectId-894832108")
+   *           .setParent("parent-995424086")
+   *           .setConfig(GitHubEnterpriseConfig.newBuilder().build())
+   *           .setGheConfigId("gheConfigId-2044734527")
+   *           .build();
+   *   OperationFuture<GitHubEnterpriseConfig, CreateGitHubEnterpriseConfigOperationMetadata>
+   *       future =
+   *           cloudBuildClient.createGitHubEnterpriseConfigOperationCallable().futureCall(request);
+   *   // Do something.
+   *   GitHubEnterpriseConfig response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<
+          CreateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          CreateGitHubEnterpriseConfigOperationMetadata>
+      createGitHubEnterpriseConfigOperationCallable() {
+    return stub.createGitHubEnterpriseConfigOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Create an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   CreateGitHubEnterpriseConfigRequest request =
+   *       CreateGitHubEnterpriseConfigRequest.newBuilder()
+   *           .setProjectId("projectId-894832108")
+   *           .setParent("parent-995424086")
+   *           .setConfig(GitHubEnterpriseConfig.newBuilder().build())
+   *           .setGheConfigId("gheConfigId-2044734527")
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       cloudBuildClient.createGitHubEnterpriseConfigCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<CreateGitHubEnterpriseConfigRequest, Operation>
+      createGitHubEnterpriseConfigCallable() {
+    return stub.createGitHubEnterpriseConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Update an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   GitHubEnterpriseConfig githubEnterpriseConfig = GitHubEnterpriseConfig.newBuilder().build();
+   *   FieldMask updateMask = FieldMask.newBuilder().build();
+   *   GitHubEnterpriseConfig response =
+   *       cloudBuildClient
+   *           .updateGitHubEnterpriseConfigAsync(githubEnterpriseConfig, updateMask)
+   *           .get();
+   * }
+   * }</pre>
+   *
+   * @param githubEnterpriseConfig Required. The `GitHubEnterpriseConfig` to update. The `name`
+   *     field is used to identify the `GitHubEnterpriseConfig` to be updated. Format:
+   *     "projects/project-1/githubEnterpriseConfigs/id"
+   * @param updateMask Update mask for the resource. If this is set, the server will only update the
+   *     fields specified in the field mask. Otherwise, a full update of the mutable resource fields
+   *     will be performed.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<
+          GitHubEnterpriseConfig, UpdateGitHubEnterpriseConfigOperationMetadata>
+      updateGitHubEnterpriseConfigAsync(
+          GitHubEnterpriseConfig githubEnterpriseConfig, FieldMask updateMask) {
+    UpdateGitHubEnterpriseConfigRequest request =
+        UpdateGitHubEnterpriseConfigRequest.newBuilder()
+            .setGithubEnterpriseConfig(githubEnterpriseConfig)
+            .setUpdateMask(updateMask)
+            .build();
+    return updateGitHubEnterpriseConfigAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Update an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   UpdateGitHubEnterpriseConfigRequest request =
+   *       UpdateGitHubEnterpriseConfigRequest.newBuilder()
+   *           .setGithubEnterpriseConfig(GitHubEnterpriseConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   GitHubEnterpriseConfig response =
+   *       cloudBuildClient.updateGitHubEnterpriseConfigAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<
+          GitHubEnterpriseConfig, UpdateGitHubEnterpriseConfigOperationMetadata>
+      updateGitHubEnterpriseConfigAsync(UpdateGitHubEnterpriseConfigRequest request) {
+    return updateGitHubEnterpriseConfigOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Update an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   UpdateGitHubEnterpriseConfigRequest request =
+   *       UpdateGitHubEnterpriseConfigRequest.newBuilder()
+   *           .setGithubEnterpriseConfig(GitHubEnterpriseConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   OperationFuture<GitHubEnterpriseConfig, UpdateGitHubEnterpriseConfigOperationMetadata>
+   *       future =
+   *           cloudBuildClient.updateGitHubEnterpriseConfigOperationCallable().futureCall(request);
+   *   // Do something.
+   *   GitHubEnterpriseConfig response = future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<
+          UpdateGitHubEnterpriseConfigRequest,
+          GitHubEnterpriseConfig,
+          UpdateGitHubEnterpriseConfigOperationMetadata>
+      updateGitHubEnterpriseConfigOperationCallable() {
+    return stub.updateGitHubEnterpriseConfigOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Update an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   UpdateGitHubEnterpriseConfigRequest request =
+   *       UpdateGitHubEnterpriseConfigRequest.newBuilder()
+   *           .setGithubEnterpriseConfig(GitHubEnterpriseConfig.newBuilder().build())
+   *           .setUpdateMask(FieldMask.newBuilder().build())
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       cloudBuildClient.updateGitHubEnterpriseConfigCallable().futureCall(request);
+   *   // Do something.
+   *   Operation response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<UpdateGitHubEnterpriseConfigRequest, Operation>
+      updateGitHubEnterpriseConfigCallable() {
+    return stub.updateGitHubEnterpriseConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retrieve a GitHubEnterpriseConfig.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   String name = "name3373707";
+   *   GitHubEnterpriseConfig response = cloudBuildClient.getGitHubEnterpriseConfig(name);
+   * }
+   * }</pre>
+   *
+   * @param name This field should contain the name of the enterprise config resource. For example:
+   *     "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final GitHubEnterpriseConfig getGitHubEnterpriseConfig(String name) {
+    GetGitHubEnterpriseConfigRequest request =
+        GetGitHubEnterpriseConfigRequest.newBuilder().setName(name).build();
+    return getGitHubEnterpriseConfig(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retrieve a GitHubEnterpriseConfig.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   GetGitHubEnterpriseConfigRequest request =
+   *       GetGitHubEnterpriseConfigRequest.newBuilder()
+   *           .setProjectId("projectId-894832108")
+   *           .setConfigId("configId-580140035")
+   *           .setName("name3373707")
+   *           .build();
+   *   GitHubEnterpriseConfig response = cloudBuildClient.getGitHubEnterpriseConfig(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final GitHubEnterpriseConfig getGitHubEnterpriseConfig(
+      GetGitHubEnterpriseConfigRequest request) {
+    return getGitHubEnterpriseConfigCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Retrieve a GitHubEnterpriseConfig.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   GetGitHubEnterpriseConfigRequest request =
+   *       GetGitHubEnterpriseConfigRequest.newBuilder()
+   *           .setProjectId("projectId-894832108")
+   *           .setConfigId("configId-580140035")
+   *           .setName("name3373707")
+   *           .build();
+   *   ApiFuture<GitHubEnterpriseConfig> future =
+   *       cloudBuildClient.getGitHubEnterpriseConfigCallable().futureCall(request);
+   *   // Do something.
+   *   GitHubEnterpriseConfig response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<GetGitHubEnterpriseConfigRequest, GitHubEnterpriseConfig>
+      getGitHubEnterpriseConfigCallable() {
+    return stub.getGitHubEnterpriseConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all GitHubEnterpriseConfigs for a given project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   String parent = "parent-995424086";
+   *   ListGithubEnterpriseConfigsResponse response =
+   *       cloudBuildClient.listGitHubEnterpriseConfigs(parent);
+   * }
+   * }</pre>
+   *
+   * @param parent Name of the parent project. For example: projects/{$project_number} or
+   *     projects/{$project_id}
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListGithubEnterpriseConfigsResponse listGitHubEnterpriseConfigs(String parent) {
+    ListGithubEnterpriseConfigsRequest request =
+        ListGithubEnterpriseConfigsRequest.newBuilder().setParent(parent).build();
+    return listGitHubEnterpriseConfigs(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all GitHubEnterpriseConfigs for a given project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   ListGithubEnterpriseConfigsRequest request =
+   *       ListGithubEnterpriseConfigsRequest.newBuilder()
+   *           .setProjectId("projectId-894832108")
+   *           .setParent("parent-995424086")
+   *           .build();
+   *   ListGithubEnterpriseConfigsResponse response =
+   *       cloudBuildClient.listGitHubEnterpriseConfigs(request);
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final ListGithubEnterpriseConfigsResponse listGitHubEnterpriseConfigs(
+      ListGithubEnterpriseConfigsRequest request) {
+    return listGitHubEnterpriseConfigsCallable().call(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * List all GitHubEnterpriseConfigs for a given project.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   ListGithubEnterpriseConfigsRequest request =
+   *       ListGithubEnterpriseConfigsRequest.newBuilder()
+   *           .setProjectId("projectId-894832108")
+   *           .setParent("parent-995424086")
+   *           .build();
+   *   ApiFuture<ListGithubEnterpriseConfigsResponse> future =
+   *       cloudBuildClient.listGitHubEnterpriseConfigsCallable().futureCall(request);
+   *   // Do something.
+   *   ListGithubEnterpriseConfigsResponse response = future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<
+          ListGithubEnterpriseConfigsRequest, ListGithubEnterpriseConfigsResponse>
+      listGitHubEnterpriseConfigsCallable() {
+    return stub.listGitHubEnterpriseConfigsCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Delete an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   String name = "name3373707";
+   *   cloudBuildClient.deleteGitHubEnterpriseConfigAsync(name).get();
+   * }
+   * }</pre>
+   *
+   * @param name This field should contain the name of the enterprise config resource. For example:
+   *     "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<Empty, DeleteGitHubEnterpriseConfigOperationMetadata>
+      deleteGitHubEnterpriseConfigAsync(String name) {
+    DeleteGitHubEnterpriseConfigRequest request =
+        DeleteGitHubEnterpriseConfigRequest.newBuilder().setName(name).build();
+    return deleteGitHubEnterpriseConfigAsync(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Delete an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   DeleteGitHubEnterpriseConfigRequest request =
+   *       DeleteGitHubEnterpriseConfigRequest.newBuilder()
+   *           .setProjectId("projectId-894832108")
+   *           .setConfigId("configId-580140035")
+   *           .setName("name3373707")
+   *           .build();
+   *   cloudBuildClient.deleteGitHubEnterpriseConfigAsync(request).get();
+   * }
+   * }</pre>
+   *
+   * @param request The request object containing all of the parameters for the API call.
+   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   */
+  public final OperationFuture<Empty, DeleteGitHubEnterpriseConfigOperationMetadata>
+      deleteGitHubEnterpriseConfigAsync(DeleteGitHubEnterpriseConfigRequest request) {
+    return deleteGitHubEnterpriseConfigOperationCallable().futureCall(request);
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Delete an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   DeleteGitHubEnterpriseConfigRequest request =
+   *       DeleteGitHubEnterpriseConfigRequest.newBuilder()
+   *           .setProjectId("projectId-894832108")
+   *           .setConfigId("configId-580140035")
+   *           .setName("name3373707")
+   *           .build();
+   *   OperationFuture<Empty, DeleteGitHubEnterpriseConfigOperationMetadata> future =
+   *       cloudBuildClient.deleteGitHubEnterpriseConfigOperationCallable().futureCall(request);
+   *   // Do something.
+   *   future.get();
+   * }
+   * }</pre>
+   */
+  public final OperationCallable<
+          DeleteGitHubEnterpriseConfigRequest, Empty, DeleteGitHubEnterpriseConfigOperationMetadata>
+      deleteGitHubEnterpriseConfigOperationCallable() {
+    return stub.deleteGitHubEnterpriseConfigOperationCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Delete an association between a GCP project and a GitHub Enterprise server.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
+   *   DeleteGitHubEnterpriseConfigRequest request =
+   *       DeleteGitHubEnterpriseConfigRequest.newBuilder()
+   *           .setProjectId("projectId-894832108")
+   *           .setConfigId("configId-580140035")
+   *           .setName("name3373707")
+   *           .build();
+   *   ApiFuture<Operation> future =
+   *       cloudBuildClient.deleteGitHubEnterpriseConfigCallable().futureCall(request);
+   *   // Do something.
+   *   future.get();
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<DeleteGitHubEnterpriseConfigRequest, Operation>
+      deleteGitHubEnterpriseConfigCallable() {
+    return stub.deleteGitHubEnterpriseConfigCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
    * Creates a `WorkerPool`.
    *
    * <p>Sample code:
@@ -2746,7 +5352,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   WorkerPool workerPool = WorkerPool.newBuilder().build();
@@ -2786,7 +5392,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   WorkerPool workerPool = WorkerPool.newBuilder().build();
@@ -2826,7 +5432,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateWorkerPoolRequest request =
    *       CreateWorkerPoolRequest.newBuilder()
@@ -2858,7 +5464,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateWorkerPoolRequest request =
    *       CreateWorkerPoolRequest.newBuilder()
@@ -2891,7 +5497,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateWorkerPoolRequest request =
    *       CreateWorkerPoolRequest.newBuilder()
@@ -2921,7 +5527,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   WorkerPoolName name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]");
    *   WorkerPool response = cloudBuildClient.getWorkerPool(name);
@@ -2949,7 +5555,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]").toString();
    *   WorkerPool response = cloudBuildClient.getWorkerPool(name);
@@ -2976,7 +5582,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetWorkerPoolRequest request =
    *       GetWorkerPoolRequest.newBuilder()
@@ -3004,7 +5610,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetWorkerPoolRequest request =
    *       GetWorkerPoolRequest.newBuilder()
@@ -3031,7 +5637,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   WorkerPoolName name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]");
    *   cloudBuildClient.deleteWorkerPoolAsync(name).get();
@@ -3060,7 +5666,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]").toString();
    *   cloudBuildClient.deleteWorkerPoolAsync(name).get();
@@ -3088,7 +5694,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteWorkerPoolRequest request =
    *       DeleteWorkerPoolRequest.newBuilder()
@@ -3120,7 +5726,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteWorkerPoolRequest request =
    *       DeleteWorkerPoolRequest.newBuilder()
@@ -3152,7 +5758,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteWorkerPoolRequest request =
    *       DeleteWorkerPoolRequest.newBuilder()
@@ -3182,7 +5788,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   WorkerPool workerPool = WorkerPool.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3217,7 +5823,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateWorkerPoolRequest request =
    *       UpdateWorkerPoolRequest.newBuilder()
@@ -3248,7 +5854,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateWorkerPoolRequest request =
    *       UpdateWorkerPoolRequest.newBuilder()
@@ -3280,7 +5886,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateWorkerPoolRequest request =
    *       UpdateWorkerPoolRequest.newBuilder()
@@ -3309,7 +5915,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (WorkerPool element : cloudBuildClient.listWorkerPools(parent).iterateAll()) {
@@ -3341,7 +5947,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (WorkerPool element : cloudBuildClient.listWorkerPools(parent).iterateAll()) {
@@ -3370,7 +5976,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListWorkerPoolsRequest request =
    *       ListWorkerPoolsRequest.newBuilder()
@@ -3402,7 +6008,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListWorkerPoolsRequest request =
    *       ListWorkerPoolsRequest.newBuilder()
@@ -3435,7 +6041,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListWorkerPoolsRequest request =
    *       ListWorkerPoolsRequest.newBuilder()
@@ -3474,7 +6080,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DefaultServiceAccountName name = DefaultServiceAccountName.of("[PROJECT]", "[LOCATION]");
    *   DefaultServiceAccount response = cloudBuildClient.getDefaultServiceAccount(name);
@@ -3505,7 +6111,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = DefaultServiceAccountName.of("[PROJECT]", "[LOCATION]").toString();
    *   DefaultServiceAccount response = cloudBuildClient.getDefaultServiceAccount(name);
@@ -3533,7 +6139,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetDefaultServiceAccountRequest request =
    *       GetDefaultServiceAccountRequest.newBuilder()
@@ -3562,7 +6168,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetDefaultServiceAccountRequest request =
    *       GetDefaultServiceAccountRequest.newBuilder()
@@ -3764,6 +6370,205 @@ public class CloudBuildClient implements BackgroundResource {
     protected ListBuildTriggersFixedSizeCollection createCollection(
         @Nullable List<ListBuildTriggersPage> pages, int collectionSize) {
       return new ListBuildTriggersFixedSizeCollection(pages, collectionSize);
+    }
+  }
+
+  public static class ListBitbucketServerConfigsPagedResponse
+      extends AbstractPagedListResponse<
+          ListBitbucketServerConfigsRequest,
+          ListBitbucketServerConfigsResponse,
+          BitbucketServerConfig,
+          ListBitbucketServerConfigsPage,
+          ListBitbucketServerConfigsFixedSizeCollection> {
+
+    public static ApiFuture<ListBitbucketServerConfigsPagedResponse> createAsync(
+        PageContext<
+                ListBitbucketServerConfigsRequest,
+                ListBitbucketServerConfigsResponse,
+                BitbucketServerConfig>
+            context,
+        ApiFuture<ListBitbucketServerConfigsResponse> futureResponse) {
+      ApiFuture<ListBitbucketServerConfigsPage> futurePage =
+          ListBitbucketServerConfigsPage.createEmptyPage().createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage,
+          input -> new ListBitbucketServerConfigsPagedResponse(input),
+          MoreExecutors.directExecutor());
+    }
+
+    private ListBitbucketServerConfigsPagedResponse(ListBitbucketServerConfigsPage page) {
+      super(page, ListBitbucketServerConfigsFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class ListBitbucketServerConfigsPage
+      extends AbstractPage<
+          ListBitbucketServerConfigsRequest,
+          ListBitbucketServerConfigsResponse,
+          BitbucketServerConfig,
+          ListBitbucketServerConfigsPage> {
+
+    private ListBitbucketServerConfigsPage(
+        @Nullable
+            PageContext<
+                ListBitbucketServerConfigsRequest,
+                ListBitbucketServerConfigsResponse,
+                BitbucketServerConfig>
+            context,
+        @Nullable ListBitbucketServerConfigsResponse response) {
+      super(context, response);
+    }
+
+    private static ListBitbucketServerConfigsPage createEmptyPage() {
+      return new ListBitbucketServerConfigsPage(null, null);
+    }
+
+    @Override
+    protected ListBitbucketServerConfigsPage createPage(
+        @Nullable
+            PageContext<
+                ListBitbucketServerConfigsRequest,
+                ListBitbucketServerConfigsResponse,
+                BitbucketServerConfig>
+            context,
+        @Nullable ListBitbucketServerConfigsResponse response) {
+      return new ListBitbucketServerConfigsPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<ListBitbucketServerConfigsPage> createPageAsync(
+        @Nullable
+            PageContext<
+                ListBitbucketServerConfigsRequest,
+                ListBitbucketServerConfigsResponse,
+                BitbucketServerConfig>
+            context,
+        ApiFuture<ListBitbucketServerConfigsResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class ListBitbucketServerConfigsFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          ListBitbucketServerConfigsRequest,
+          ListBitbucketServerConfigsResponse,
+          BitbucketServerConfig,
+          ListBitbucketServerConfigsPage,
+          ListBitbucketServerConfigsFixedSizeCollection> {
+
+    private ListBitbucketServerConfigsFixedSizeCollection(
+        @Nullable List<ListBitbucketServerConfigsPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static ListBitbucketServerConfigsFixedSizeCollection createEmptyCollection() {
+      return new ListBitbucketServerConfigsFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected ListBitbucketServerConfigsFixedSizeCollection createCollection(
+        @Nullable List<ListBitbucketServerConfigsPage> pages, int collectionSize) {
+      return new ListBitbucketServerConfigsFixedSizeCollection(pages, collectionSize);
+    }
+  }
+
+  public static class ListBitbucketServerRepositoriesPagedResponse
+      extends AbstractPagedListResponse<
+          ListBitbucketServerRepositoriesRequest,
+          ListBitbucketServerRepositoriesResponse,
+          BitbucketServerRepository,
+          ListBitbucketServerRepositoriesPage,
+          ListBitbucketServerRepositoriesFixedSizeCollection> {
+
+    public static ApiFuture<ListBitbucketServerRepositoriesPagedResponse> createAsync(
+        PageContext<
+                ListBitbucketServerRepositoriesRequest,
+                ListBitbucketServerRepositoriesResponse,
+                BitbucketServerRepository>
+            context,
+        ApiFuture<ListBitbucketServerRepositoriesResponse> futureResponse) {
+      ApiFuture<ListBitbucketServerRepositoriesPage> futurePage =
+          ListBitbucketServerRepositoriesPage.createEmptyPage()
+              .createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage,
+          input -> new ListBitbucketServerRepositoriesPagedResponse(input),
+          MoreExecutors.directExecutor());
+    }
+
+    private ListBitbucketServerRepositoriesPagedResponse(ListBitbucketServerRepositoriesPage page) {
+      super(page, ListBitbucketServerRepositoriesFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class ListBitbucketServerRepositoriesPage
+      extends AbstractPage<
+          ListBitbucketServerRepositoriesRequest,
+          ListBitbucketServerRepositoriesResponse,
+          BitbucketServerRepository,
+          ListBitbucketServerRepositoriesPage> {
+
+    private ListBitbucketServerRepositoriesPage(
+        @Nullable
+            PageContext<
+                ListBitbucketServerRepositoriesRequest,
+                ListBitbucketServerRepositoriesResponse,
+                BitbucketServerRepository>
+            context,
+        @Nullable ListBitbucketServerRepositoriesResponse response) {
+      super(context, response);
+    }
+
+    private static ListBitbucketServerRepositoriesPage createEmptyPage() {
+      return new ListBitbucketServerRepositoriesPage(null, null);
+    }
+
+    @Override
+    protected ListBitbucketServerRepositoriesPage createPage(
+        @Nullable
+            PageContext<
+                ListBitbucketServerRepositoriesRequest,
+                ListBitbucketServerRepositoriesResponse,
+                BitbucketServerRepository>
+            context,
+        @Nullable ListBitbucketServerRepositoriesResponse response) {
+      return new ListBitbucketServerRepositoriesPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<ListBitbucketServerRepositoriesPage> createPageAsync(
+        @Nullable
+            PageContext<
+                ListBitbucketServerRepositoriesRequest,
+                ListBitbucketServerRepositoriesResponse,
+                BitbucketServerRepository>
+            context,
+        ApiFuture<ListBitbucketServerRepositoriesResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class ListBitbucketServerRepositoriesFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          ListBitbucketServerRepositoriesRequest,
+          ListBitbucketServerRepositoriesResponse,
+          BitbucketServerRepository,
+          ListBitbucketServerRepositoriesPage,
+          ListBitbucketServerRepositoriesFixedSizeCollection> {
+
+    private ListBitbucketServerRepositoriesFixedSizeCollection(
+        @Nullable List<ListBitbucketServerRepositoriesPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static ListBitbucketServerRepositoriesFixedSizeCollection createEmptyCollection() {
+      return new ListBitbucketServerRepositoriesFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected ListBitbucketServerRepositoriesFixedSizeCollection createCollection(
+        @Nullable List<ListBitbucketServerRepositoriesPage> pages, int collectionSize) {
+      return new ListBitbucketServerRepositoriesFixedSizeCollection(pages, collectionSize);
     }
   }
 

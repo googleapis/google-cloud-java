@@ -413,9 +413,12 @@ public class PartitionedQueryMockServerTest extends AbstractMockServerTest {
           mockSpanner.putPartialStatementResult(
               StatementResult.query(
                   Statement.of(
-                      "SELECT TABLE_CATALOG AS TABLE_CAT, TABLE_SCHEMA AS TABLE_SCHEM, TABLE_NAME,\n"
-                          + "       CASE WHEN TABLE_TYPE = 'BASE TABLE' THEN 'TABLE' ELSE TABLE_TYPE END AS TABLE_TYPE,\n"
-                          + "       NULL AS REMARKS, NULL AS TYPE_CAT, NULL AS TYPE_SCHEM, NULL AS TYPE_NAME,\n"
+                      "SELECT TABLE_CATALOG AS TABLE_CAT, TABLE_SCHEMA AS TABLE_SCHEM,"
+                          + " TABLE_NAME,\n"
+                          + "       CASE WHEN TABLE_TYPE = 'BASE TABLE' THEN 'TABLE' ELSE"
+                          + " TABLE_TYPE END AS TABLE_TYPE,\n"
+                          + "       NULL AS REMARKS, NULL AS TYPE_CAT, NULL AS TYPE_SCHEM, NULL AS"
+                          + " TYPE_NAME,\n"
                           + "       NULL AS SELF_REFERENCING_COL_NAME, NULL AS REF_GENERATION\n"
                           + "FROM INFORMATION_SCHEMA.TABLES AS T"),
                   SELECT_COUNT_RESULTSET_BEFORE_INSERT));
@@ -432,17 +435,25 @@ public class PartitionedQueryMockServerTest extends AbstractMockServerTest {
                           + " *\n"
                           + " *       http://www.apache.org/licenses/LICENSE-2.0\n"
                           + " *\n"
-                          + " * Unless required by applicable law or agreed to in writing, software\n"
-                          + " * distributed under the License is distributed on an \"AS IS\" BASIS,\n"
-                          + " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.\n"
-                          + " * See the License for the specific language governing permissions and\n"
+                          + " * Unless required by applicable law or agreed to in writing,"
+                          + " software\n"
+                          + " * distributed under the License is distributed on an \"AS IS\""
+                          + " BASIS,\n"
+                          + " * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or"
+                          + " implied.\n"
+                          + " * See the License for the specific language governing permissions"
+                          + " and\n"
                           + " * limitations under the License.\n"
                           + " */\n"
                           + "\n"
-                          + "SELECT TABLE_CATALOG AS \"TABLE_CAT\", TABLE_SCHEMA AS \"TABLE_SCHEM\", TABLE_NAME AS \"TABLE_NAME\",\n"
-                          + "       CASE WHEN TABLE_TYPE = 'BASE TABLE' THEN 'TABLE' ELSE TABLE_TYPE END AS \"TABLE_TYPE\",\n"
-                          + "       NULL AS \"REMARKS\", NULL AS \"TYPE_CAT\", NULL AS \"TYPE_SCHEM\", NULL AS \"TYPE_NAME\",\n"
-                          + "       NULL AS \"SELF_REFERENCING_COL_NAME\", NULL AS \"REF_GENERATION\"\n"
+                          + "SELECT TABLE_CATALOG AS \"TABLE_CAT\", TABLE_SCHEMA AS"
+                          + " \"TABLE_SCHEM\", TABLE_NAME AS \"TABLE_NAME\",\n"
+                          + "       CASE WHEN TABLE_TYPE = 'BASE TABLE' THEN 'TABLE' ELSE"
+                          + " TABLE_TYPE END AS \"TABLE_TYPE\",\n"
+                          + "       NULL AS \"REMARKS\", NULL AS \"TYPE_CAT\", NULL AS"
+                          + " \"TYPE_SCHEM\", NULL AS \"TYPE_NAME\",\n"
+                          + "       NULL AS \"SELF_REFERENCING_COL_NAME\", NULL AS"
+                          + " \"REF_GENERATION\"\n"
                           + "FROM INFORMATION_SCHEMA.TABLES AS T"),
                   SELECT_COUNT_RESULTSET_BEFORE_INSERT));
         }
