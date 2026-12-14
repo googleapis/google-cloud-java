@@ -43,20 +43,27 @@ import com.google.firestore.v1.BatchWriteRequest;
 import com.google.firestore.v1.BatchWriteResponse;
 import com.google.firestore.v1.Value;
 import com.google.firestore.v1.Write;
+import com.google.protobuf.CodedOutputStream;
 import com.google.protobuf.Message;
 import com.google.rpc.Code;
 import io.grpc.Status;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import javax.annotation.Nonnull;
 import org.junit.After;
 import org.junit.Assert;
@@ -1428,5 +1435,987 @@ public class BulkWriterTest {
     bulkWriter.close();
     responseStubber.verifyAllRequestsSent();
     assertEquals(numOps, responseStubber.actualRequestList.size());
+  }
+
+  private static Map<String, Object> createStringPayload(int sizeChars, char fillChar) {
+    char[] chars = new char[sizeChars];
+    Arrays.fill(chars, fillChar);
+    return Collections.singletonMap("data", new String(chars));
+  }
+
+  private static Map<String, Object> createBlobPayload(int sizeBytes, byte fillByte) {
+    byte[] bytes = new byte[sizeBytes];
+    Arrays.fill(bytes, fillByte);
+    return Collections.singletonMap("data", Blob.fromBytes(bytes));
+  }
+
+  private static BatchWriteResponse buildSuccessBatchResponse(int count, int baseSeconds) {
+    BatchWriteResponse.Builder response = BatchWriteResponse.newBuilder();
+    for (int i = 0; i < count; i++) {
+      response.addWriteResultsBuilder().getUpdateTimeBuilder().setSeconds(baseSeconds + i);
+      response.addStatusBuilder().setCode(Code.OK_VALUE);
+    }
+    return response.build();
+  }
+
+  private static BatchWriteResponse buildFailedBatchResponse(int count, int statusCode) {
+    BatchWriteResponse.Builder response = BatchWriteResponse.newBuilder();
+    for (int i = 0; i < count; i++) {
+      response.addWriteResultsBuilder();
+      response.addStatusBuilder().setCode(statusCode);
+    }
+    return response.build();
+  }
+
+  private void stubBatchWriteSuccess(final List<BatchWriteRequest> capturedRequests) {
+    final AtomicInteger batchCounter = new AtomicInteger(1);
+    doAnswer(
+            invocation -> {
+              BatchWriteRequest req = invocation.getArgument(0);
+              capturedRequests.add(req);
+              int base = batchCounter.getAndIncrement() * 100;
+              return ApiFutures.immediateFuture(
+                  buildSuccessBatchResponse(req.getWritesCount(), base));
+            })
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+  }
+
+  @Test
+  public void splitsInitialBatchesAtTenMiBTwoSixMiBDocs() throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    stubBatchWriteSuccess(capturedRequests);
+
+    int sixMiB = 6 * 1024 * 1024;
+    ApiFuture<WriteResult> res1 = bulkWriter.set(doc1, createStringPayload(sixMiB, 'a'));
+    ApiFuture<WriteResult> res2 = bulkWriter.set(doc2, createStringPayload(sixMiB, 'b'));
+    bulkWriter.close();
+
+    assertEquals(2, capturedRequests.size());
+    assertEquals(1, capturedRequests.get(0).getWritesCount());
+    assertEquals(1, capturedRequests.get(1).getWritesCount());
+    assertEquals(doc1.getName(), capturedRequests.get(0).getWrites(0).getUpdate().getName());
+    assertEquals(doc2.getName(), capturedRequests.get(1).getWrites(0).getUpdate().getName());
+    assertTrue(capturedRequests.get(0).getSerializedSize() > sixMiB);
+    assertTrue(capturedRequests.get(0).getSerializedSize() <= BulkWriter.MAX_BATCH_PAYLOAD_BYTES);
+    assertTrue(capturedRequests.get(1).getSerializedSize() > sixMiB);
+    assertTrue(capturedRequests.get(1).getSerializedSize() <= BulkWriter.MAX_BATCH_PAYLOAD_BYTES);
+    assertEquals(Timestamp.ofTimeSecondsAndNanos(100, 0), res1.get().getUpdateTime());
+    assertEquals(Timestamp.ofTimeSecondsAndNanos(200, 0), res2.get().getUpdateTime());
+  }
+
+  @Test
+  public void splitsInitialBatchesAtTenMiBElevenOneMiBDocs() throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    stubBatchWriteSuccess(capturedRequests);
+
+    int oneMiB = 1024 * 1024;
+    List<ApiFuture<WriteResult>> futures = new ArrayList<>();
+    for (int i = 0; i < 11; i++) {
+      futures.add(
+          bulkWriter.set(
+              firestoreMock.document("coll/doc" + i), createBlobPayload(oneMiB, (byte) (i + 1))));
+    }
+    bulkWriter.close();
+
+    assertEquals(2, capturedRequests.size());
+    BatchWriteRequest firstBatch = capturedRequests.get(0);
+    BatchWriteRequest secondBatch = capturedRequests.get(1);
+    assertEquals(9, firstBatch.getWritesCount());
+    assertEquals(2, secondBatch.getWritesCount());
+    assertTrue(firstBatch.getSerializedSize() <= BulkWriter.MAX_BATCH_PAYLOAD_BYTES);
+    assertTrue(secondBatch.getSerializedSize() <= BulkWriter.MAX_BATCH_PAYLOAD_BYTES);
+
+    int nextWriteWireSize =
+        CodedOutputStream.computeMessageSize(
+            BatchWriteRequest.WRITES_FIELD_NUMBER, secondBatch.getWrites(0));
+    assertTrue(
+        firstBatch.getSerializedSize() + nextWriteWireSize > BulkWriter.MAX_BATCH_PAYLOAD_BYTES);
+
+    for (ApiFuture<WriteResult> future : futures) {
+      future.get();
+    }
+  }
+
+  @Test
+  public void batchesTwentySmallDocsInSingleBatch() throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    stubBatchWriteSuccess(capturedRequests);
+
+    List<ApiFuture<WriteResult>> futures = new ArrayList<>();
+    for (int i = 0; i < BulkWriter.MAX_BATCH_SIZE; i++) {
+      futures.add(
+          bulkWriter.set(
+              firestoreMock.document("coll/small" + i),
+              Collections.singletonMap("field", "value-" + i)));
+    }
+    bulkWriter.close();
+
+    assertEquals(1, capturedRequests.size());
+    assertEquals(BulkWriter.MAX_BATCH_SIZE, capturedRequests.get(0).getWritesCount());
+    assertTrue(capturedRequests.get(0).getSerializedSize() <= BulkWriter.MAX_BATCH_PAYLOAD_BYTES);
+    for (ApiFuture<WriteResult> future : futures) {
+      future.get();
+    }
+  }
+
+  @Test
+  public void exactByteBudgetBoundaryIncludesDatabaseOverhead() throws Exception {
+    Map<String, Object> data1 = Collections.singletonMap("k1", "value-one");
+    Map<String, Object> data2 = Collections.singletonMap("k2", "value-two");
+    Map<String, Object> data3 = Collections.singletonMap("k3", "value-three");
+    DocumentReference doc3 = firestoreMock.document("coll/doc3");
+
+    Write write1 = UpdateBuilder.buildSetWrite(firestoreMock, doc1, data1, SetOptions.OVERWRITE);
+    Write write2 = UpdateBuilder.buildSetWrite(firestoreMock, doc2, data2, SetOptions.OVERWRITE);
+    int baseSize =
+        CodedOutputStream.computeStringSize(
+            BatchWriteRequest.DATABASE_FIELD_NUMBER, firestoreMock.getDatabaseName());
+    int exactTwoDocBatchSize =
+        baseSize
+            + CodedOutputStream.computeMessageSize(BatchWriteRequest.WRITES_FIELD_NUMBER, write1)
+            + CodedOutputStream.computeMessageSize(BatchWriteRequest.WRITES_FIELD_NUMBER, write2);
+
+    // Exact fit: doc1 + doc2 fit in Batch 1 (flushed immediately at >= budget), doc3 in Batch 2.
+    final List<BatchWriteRequest> exactFitRequests = new CopyOnWriteArrayList<>();
+    stubBatchWriteSuccess(exactFitRequests);
+    bulkWriter.setMaxBatchByteSize(exactTwoDocBatchSize);
+    ApiFuture<WriteResult> r1 = bulkWriter.set(doc1, data1);
+    ApiFuture<WriteResult> r2 = bulkWriter.set(doc2, data2);
+    timeoutExecutor.submit(() -> {}).get();
+    // Must flush immediately upon reaching == maxBatchByteSize (before doc3 or close()).
+    assertEquals(1, exactFitRequests.size());
+    assertEquals(2, exactFitRequests.get(0).getWritesCount());
+    assertEquals(exactTwoDocBatchSize, exactFitRequests.get(0).getSerializedSize());
+
+    ApiFuture<WriteResult> r3 = bulkWriter.set(doc3, data3);
+    bulkWriter.close();
+
+    assertEquals(2, exactFitRequests.size());
+    assertEquals(1, exactFitRequests.get(1).getWritesCount());
+    r1.get();
+    r2.get();
+    r3.get();
+
+    // One byte under exact fit: doc1 and doc2 must split into 2 separate batches.
+    final List<BatchWriteRequest> oneUnderRequests = new CopyOnWriteArrayList<>();
+    stubBatchWriteSuccess(oneUnderRequests);
+    BulkWriter tightWriter =
+        firestoreMock.bulkWriter(BulkWriterOptions.builder().setExecutor(timeoutExecutor).build());
+    tightWriter.setMaxBatchByteSize(exactTwoDocBatchSize - 1);
+    ApiFuture<WriteResult> t1 = tightWriter.set(doc1, data1);
+    ApiFuture<WriteResult> t2 = tightWriter.set(doc2, data2);
+    tightWriter.close();
+
+    assertEquals(2, oneUnderRequests.size());
+    assertEquals(1, oneUnderRequests.get(0).getWritesCount());
+    assertEquals(1, oneUnderRequests.get(1).getWritesCount());
+    t1.get();
+    t2.get();
+  }
+
+  @Test
+  public void retryBatchSplitsAtTenMiB() throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    final SettableApiFuture<BatchWriteResponse> firstBatchResp = SettableApiFuture.create();
+    final SettableApiFuture<BatchWriteResponse> secondBatchResp = SettableApiFuture.create();
+    final CountDownLatch initialBatchesSent = new CountDownLatch(2);
+    final AtomicInteger requestIndex = new AtomicInteger(0);
+
+    doAnswer(
+            invocation -> {
+              BatchWriteRequest req = invocation.getArgument(0);
+              capturedRequests.add(req);
+              int idx = requestIndex.getAndIncrement();
+              if (idx == 0) {
+                initialBatchesSent.countDown();
+                return firstBatchResp;
+              } else if (idx == 1) {
+                initialBatchesSent.countDown();
+                return secondBatchResp;
+              }
+              return ApiFutures.immediateFuture(
+                  buildSuccessBatchResponse(req.getWritesCount(), (idx + 1) * 10));
+            })
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    // 3 writes of 3.2 MB (~9.6 MB) fit within 10 MiB; 4 writes (~12.8 MB) exceed 10 MiB.
+    // Enqueue 7 writes so Batch 1 (docs 0..2) and Batch 2 (docs 3..5) are sent immediately while
+    // doc 6 stays in the pending batch.
+    int payloadSize = 3_200_000;
+    List<ApiFuture<WriteResult>> futures = new ArrayList<>();
+    for (int i = 0; i < 7; i++) {
+      futures.add(
+          bulkWriter.set(
+              firestoreMock.document("coll/retry" + i),
+              createBlobPayload(payloadSize, (byte) (i + 1))));
+    }
+
+    assertTrue(initialBatchesSent.await(1, TimeUnit.SECONDS));
+    assertEquals(3, capturedRequests.get(0).getWritesCount());
+    assertEquals(3, capturedRequests.get(1).getWritesCount());
+
+    // Fail all 6 writes across Batch 1 and Batch 2 with ABORTED so all 6 retry concurrently
+    // (6 <= RETRY_MAX_BATCH_SIZE, so only the 10 MiB byte budget forces the retry batches to
+    // split).
+    firstBatchResp.set(buildFailedBatchResponse(3, Code.ABORTED_VALUE));
+    secondBatchResp.set(buildFailedBatchResponse(3, Code.ABORTED_VALUE));
+    timeoutExecutor.submit(() -> {}).get();
+
+    bulkWriter.close();
+
+    for (ApiFuture<WriteResult> future : futures) {
+      future.get();
+    }
+
+    // Every batch (initial and retry) must respect the 10 MiB budget.
+    int totalWritesSent = 0;
+    for (BatchWriteRequest req : capturedRequests) {
+      assertTrue(
+          "Batch exceeded 10 MiB: " + req.getSerializedSize(),
+          req.getSerializedSize() <= BulkWriter.MAX_BATCH_PAYLOAD_BYTES);
+      totalWritesSent += req.getWritesCount();
+    }
+    // 7 initial writes + 6 retried writes = 13 total writes sent across >= 5 batches.
+    assertEquals(13, totalWritesSent);
+    assertTrue(capturedRequests.size() >= 5);
+  }
+
+  @Test
+  public void retryNeverInflatesMaxBatchSizeAboveConfiguredLimit() throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    final List<SettableApiFuture<BatchWriteResponse>> initialResponses =
+        Arrays.asList(
+            SettableApiFuture.create(), SettableApiFuture.create(), SettableApiFuture.create());
+    final CountDownLatch initialBatchesSent = new CountDownLatch(3);
+    final AtomicInteger requestIndex = new AtomicInteger(0);
+
+    doAnswer(
+            invocation -> {
+              BatchWriteRequest req = invocation.getArgument(0);
+              capturedRequests.add(req);
+              int idx = requestIndex.getAndIncrement();
+              if (idx < 3) {
+                initialBatchesSent.countDown();
+                return initialResponses.get(idx);
+              }
+              return ApiFutures.immediateFuture(
+                  buildSuccessBatchResponse(req.getWritesCount(), (idx + 1) * 10));
+            })
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    bulkWriter.setMaxBatchSize(1);
+    ApiFuture<WriteResult> f0 =
+        bulkWriter.set(firestoreMock.document("coll/min0"), Collections.singletonMap("v", "zero"));
+    ApiFuture<WriteResult> f1 =
+        bulkWriter.set(firestoreMock.document("coll/min1"), Collections.singletonMap("v", "one"));
+    ApiFuture<WriteResult> f2 =
+        bulkWriter.set(firestoreMock.document("coll/min2"), Collections.singletonMap("v", "two"));
+
+    assertTrue(initialBatchesSent.await(1, TimeUnit.SECONDS));
+
+    // Fail all 3 before close(); if retry inflated maxBatchSize above the configured limit (1),
+    // retries would either group together or leave the final retry unflushed until close().
+    for (SettableApiFuture<BatchWriteResponse> resp : initialResponses) {
+      resp.set(buildFailedBatchResponse(1, Code.ABORTED_VALUE));
+    }
+    // Drain two single-threaded executor hops: hop 1 runs the retry callbacks (scheduling each
+    // 1-op retry batch); hop 2 runs those scheduled sendBatchLocked tasks before close().
+    timeoutExecutor.submit(() -> {}).get();
+    timeoutExecutor.submit(() -> {}).get();
+
+    assertEquals(6, capturedRequests.size());
+    f0.get(1, TimeUnit.SECONDS);
+    f1.get(1, TimeUnit.SECONDS);
+    f2.get(1, TimeUnit.SECONDS);
+
+    bulkWriter.close();
+
+    assertEquals(6, capturedRequests.size());
+    for (BatchWriteRequest req : capturedRequests) {
+      assertEquals(1, req.getWritesCount());
+    }
+  }
+
+  @Test
+  public void sameDocConflictDuringRetryPreservesRetryMaxBatchSize() throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    final SettableApiFuture<BatchWriteResponse> resp1 = SettableApiFuture.create();
+    final SettableApiFuture<BatchWriteResponse> resp2 = SettableApiFuture.create();
+    final CountDownLatch initialBatchesSent = new CountDownLatch(2);
+    final CountDownLatch flushedRetryBatchSent = new CountDownLatch(1);
+    final AtomicInteger requestIndex = new AtomicInteger(0);
+
+    doAnswer(
+            invocation -> {
+              BatchWriteRequest req = invocation.getArgument(0);
+              capturedRequests.add(req);
+              int idx = requestIndex.getAndIncrement();
+              if (idx == 0) {
+                initialBatchesSent.countDown();
+                return resp1;
+              } else if (idx == 1) {
+                initialBatchesSent.countDown();
+                return resp2;
+              }
+              if (idx == 2) {
+                flushedRetryBatchSent.countDown();
+              }
+              return ApiFutures.immediateFuture(
+                  buildSuccessBatchResponse(req.getWritesCount(), (idx + 1) * 10));
+            })
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    List<ApiFuture<WriteResult>> futures = new ArrayList<>();
+    // Batch 1: [doc1/A], flushed immediately by same-doc write doc1/B.
+    futures.add(bulkWriter.set(doc1, Collections.singletonMap("ver", "A")));
+    futures.add(bulkWriter.set(doc1, Collections.singletonMap("ver", "B")));
+    // Fill Batch 2 to MAX_BATCH_SIZE (20) so it schedules immediately without flush().
+    for (int i = 0; i < BulkWriter.MAX_BATCH_SIZE - 1; i++) {
+      futures.add(
+          bulkWriter.set(firestoreMock.document("coll/pad" + i), Collections.singletonMap("p", i)));
+    }
+    assertTrue(initialBatchesSent.await(1, TimeUnit.SECONDS));
+
+    // Fail doc1/A so its retry sits in bulkCommitBatch.
+    resp1.set(buildFailedBatchResponse(1, Code.ABORTED_VALUE));
+    timeoutExecutor.submit(() -> {}).get();
+
+    // Fail only doc1/B in Batch 2; its retry triggers a same-doc flush of [doc1/A] and starts a
+    // new batch that MUST keep RETRY_MAX_BATCH_SIZE (10).
+    BatchWriteResponse.Builder batch2Response = BatchWriteResponse.newBuilder();
+    batch2Response.addWriteResultsBuilder();
+    batch2Response.addStatusBuilder().setCode(Code.ABORTED_VALUE);
+    for (int i = 1; i < BulkWriter.MAX_BATCH_SIZE; i++) {
+      batch2Response.addWriteResultsBuilder().getUpdateTimeBuilder().setSeconds(i);
+      batch2Response.addStatusBuilder().setCode(Code.OK_VALUE);
+    }
+    resp2.set(batch2Response.build());
+    assertTrue(flushedRetryBatchSent.await(1, TimeUnit.SECONDS));
+
+    // Enqueue 12 fresh non-retry writes; the batch containing retry doc1/B must flush at 10.
+    for (int i = 0; i < 12; i++) {
+      futures.add(
+          bulkWriter.set(
+              firestoreMock.document("coll/fresh" + i), Collections.singletonMap("f", i)));
+    }
+    bulkWriter.close();
+
+    for (ApiFuture<WriteResult> future : futures) {
+      future.get();
+    }
+
+    // Expected batches: [doc1/A], [doc1/B + 19 pads], [retry doc1/A], [retry doc1/B + 9 fresh],
+    // [3 remaining fresh].
+    assertEquals(5, capturedRequests.size());
+    assertEquals(1, capturedRequests.get(2).getWritesCount());
+    assertEquals(BulkWriter.RETRY_MAX_BATCH_SIZE, capturedRequests.get(3).getWritesCount());
+    assertEquals(doc1.getName(), capturedRequests.get(3).getWrites(0).getUpdate().getName());
+    assertEquals(3, capturedRequests.get(4).getWritesCount());
+  }
+
+  @Test
+  public void byteOverflowDuringRetryPreservesRetryMaxBatchSize() throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    final SettableApiFuture<BatchWriteResponse> resp1 = SettableApiFuture.create();
+    final SettableApiFuture<BatchWriteResponse> resp2 = SettableApiFuture.create();
+    final CountDownLatch initialBatchesSent = new CountDownLatch(2);
+    final CountDownLatch flushedRetryBatchSent = new CountDownLatch(1);
+    final AtomicInteger requestIndex = new AtomicInteger(0);
+
+    doAnswer(
+            invocation -> {
+              BatchWriteRequest req = invocation.getArgument(0);
+              capturedRequests.add(req);
+              int idx = requestIndex.getAndIncrement();
+              if (idx == 0) {
+                initialBatchesSent.countDown();
+                return resp1;
+              } else if (idx == 1) {
+                initialBatchesSent.countDown();
+                return resp2;
+              }
+              if (idx == 2) {
+                flushedRetryBatchSent.countDown();
+              }
+              return ApiFutures.immediateFuture(
+                  buildSuccessBatchResponse(req.getWritesCount(), (idx + 1) * 10));
+            })
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    DocumentReference big1 = firestoreMock.document("coll/big1");
+    DocumentReference big2 = firestoreMock.document("coll/big2");
+    List<ApiFuture<WriteResult>> futures = new ArrayList<>();
+
+    // 9.9 MB + 1.0 MB > 10 MiB: big2 triggers a byte-overflow flush of Batch 1 ([big1]).
+    futures.add(bulkWriter.set(big1, createBlobPayload(9_900_000, (byte) 1)));
+    futures.add(bulkWriter.set(big2, createBlobPayload(1_000_000, (byte) 2)));
+    // Fill Batch 2 to MAX_BATCH_SIZE (20) with tiny docs so Batch 2 stays well under 10 MiB.
+    for (int i = 0; i < BulkWriter.MAX_BATCH_SIZE - 1; i++) {
+      futures.add(
+          bulkWriter.set(firestoreMock.document("coll/pad" + i), Collections.singletonMap("p", i)));
+    }
+    assertTrue(initialBatchesSent.await(1, TimeUnit.SECONDS));
+
+    // Fail big1 so its retry sits in bulkCommitBatch (~9.9 MB).
+    resp1.set(buildFailedBatchResponse(1, Code.ABORTED_VALUE));
+    timeoutExecutor.submit(() -> {}).get();
+
+    // Fail only big2 in Batch 2; its retry overflows 10 MiB, flushes [big1], and starts a fresh
+    // batch containing retry big2 (~1.0 MB) that MUST preserve RETRY_MAX_BATCH_SIZE (10).
+    BatchWriteResponse.Builder batch2Response = BatchWriteResponse.newBuilder();
+    batch2Response.addWriteResultsBuilder();
+    batch2Response.addStatusBuilder().setCode(Code.ABORTED_VALUE);
+    for (int i = 1; i < BulkWriter.MAX_BATCH_SIZE; i++) {
+      batch2Response.addWriteResultsBuilder().getUpdateTimeBuilder().setSeconds(i);
+      batch2Response.addStatusBuilder().setCode(Code.OK_VALUE);
+    }
+    resp2.set(batch2Response.build());
+    assertTrue(flushedRetryBatchSent.await(1, TimeUnit.SECONDS));
+
+    // Enqueue 12 tiny fresh writes (~1 MB total << 10 MiB); batch with retry big2 must flush at 10.
+    for (int i = 0; i < 12; i++) {
+      futures.add(
+          bulkWriter.set(
+              firestoreMock.document("coll/fresh" + i), Collections.singletonMap("f", i)));
+    }
+    bulkWriter.close();
+
+    for (ApiFuture<WriteResult> future : futures) {
+      future.get();
+    }
+
+    // Expected batches: [big1], [big2 + 19 pads], [retry big1], [retry big2 + 9 fresh],
+    // [3 remaining fresh].
+    assertEquals(5, capturedRequests.size());
+    assertEquals(1, capturedRequests.get(2).getWritesCount());
+    assertEquals(BulkWriter.RETRY_MAX_BATCH_SIZE, capturedRequests.get(3).getWritesCount());
+    assertEquals(big2.getName(), capturedRequests.get(3).getWrites(0).getUpdate().getName());
+    assertEquals(3, capturedRequests.get(4).getWritesCount());
+    for (BatchWriteRequest req : capturedRequests) {
+      assertTrue(req.getSerializedSize() <= BulkWriter.MAX_BATCH_PAYLOAD_BYTES);
+    }
+  }
+
+  @Test
+  public void soloOperationExceedingTenMiBSucceedsInitiallyAndOnRetry() throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    final AtomicInteger largeDocAttempts = new AtomicInteger(0);
+    final DocumentReference largeDoc = firestoreMock.document("coll/large16MiB");
+
+    doAnswer(
+            invocation -> {
+              BatchWriteRequest req = invocation.getArgument(0);
+              capturedRequests.add(req);
+              if (req.getWritesCount() == 1
+                  && req.getWrites(0).getUpdate().getName().equals(largeDoc.getName())
+                  && largeDocAttempts.getAndIncrement() == 0) {
+                return ApiFutures.immediateFuture(buildFailedBatchResponse(1, Code.ABORTED_VALUE));
+              }
+              return ApiFutures.immediateFuture(buildSuccessBatchResponse(req.getWritesCount(), 5));
+            })
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    int sixteenMiB = 16 * 1024 * 1024;
+    ApiFuture<WriteResult> smallBefore =
+        bulkWriter.set(doc1, Collections.singletonMap("stage", "before"));
+    ApiFuture<WriteResult> huge =
+        bulkWriter.set(largeDoc, createBlobPayload(sixteenMiB, (byte) 0x5A));
+    ApiFuture<WriteResult> smallAfter =
+        bulkWriter.set(doc2, Collections.singletonMap("stage", "after"));
+
+    bulkWriter.flush().get();
+    bulkWriter.close();
+
+    assertEquals(Timestamp.ofTimeSecondsAndNanos(5, 0), smallBefore.get().getUpdateTime());
+    assertEquals(Timestamp.ofTimeSecondsAndNanos(5, 0), huge.get().getUpdateTime());
+    assertEquals(Timestamp.ofTimeSecondsAndNanos(5, 0), smallAfter.get().getUpdateTime());
+    assertEquals(2, largeDocAttempts.get());
+
+    int soloHugeBatches = 0;
+    for (BatchWriteRequest req : capturedRequests) {
+      boolean containsLarge = false;
+      for (Write w : req.getWritesList()) {
+        if (w.getUpdate().getName().equals(largeDoc.getName())) {
+          containsLarge = true;
+        }
+      }
+      if (containsLarge) {
+        assertEquals(1, req.getWritesCount());
+        assertTrue(req.getSerializedSize() > sixteenMiB);
+        assertTrue(req.getSerializedSize() > BulkWriter.MAX_BATCH_PAYLOAD_BYTES);
+        soloHugeBatches++;
+      }
+    }
+    assertEquals(2, soloHugeBatches);
+    assertEquals(4, capturedRequests.size());
+  }
+
+  @Test
+  public void mutatingUserMapAfterSetDoesNotAlterRetriedOrBufferedPayload() throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    final AtomicInteger attempts = new AtomicInteger(0);
+
+    doAnswer(
+            invocation -> {
+              BatchWriteRequest req = invocation.getArgument(0);
+              capturedRequests.add(req);
+              if (attempts.getAndIncrement() == 0) {
+                return ApiFutures.immediateFuture(buildFailedBatchResponse(1, Code.ABORTED_VALUE));
+              }
+              return ApiFutures.immediateFuture(buildSuccessBatchResponse(req.getWritesCount(), 7));
+            })
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    Map<String, Object> mutableData = new HashMap<>();
+    mutableData.put("foo", "initial");
+    ApiFuture<WriteResult> res = bulkWriter.set(doc1, mutableData);
+    // Mutate the caller's Map immediately after enqueuing.
+    mutableData.put("foo", "mutated");
+    mutableData.put("extra", "unexpected");
+
+    bulkWriter.flush().get();
+    res.get();
+
+    assertEquals(2, capturedRequests.size());
+    for (BatchWriteRequest req : capturedRequests) {
+      Map<String, Value> fields = req.getWrites(0).getUpdate().getFieldsMap();
+      assertEquals("initial", fields.get("foo").getStringValue());
+      assertFalse(fields.containsKey("extra"));
+    }
+
+    // Also verify buffered writes snapshot the immutable Write before buffering.
+    final List<BatchWriteRequest> bufferedRequests = new CopyOnWriteArrayList<>();
+    final SettableApiFuture<BatchWriteResponse> firstResp = SettableApiFuture.create();
+    final CountDownLatch firstSent = new CountDownLatch(1);
+    final AtomicInteger bufferedCall = new AtomicInteger(0);
+    doAnswer(
+            invocation -> {
+              BatchWriteRequest req = invocation.getArgument(0);
+              bufferedRequests.add(req);
+              if (bufferedCall.getAndIncrement() == 0) {
+                firstSent.countDown();
+                return firstResp;
+              }
+              return ApiFutures.immediateFuture(buildSuccessBatchResponse(req.getWritesCount(), 9));
+            })
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    bulkWriter.setMaxPendingOpCount(1);
+    ApiFuture<WriteResult> first = bulkWriter.set(doc1, Collections.singletonMap("k", "first-op"));
+    Map<String, Object> bufferedMap = new HashMap<>();
+    bufferedMap.put("foo", "buffered-initial");
+    ApiFuture<WriteResult> second = bulkWriter.set(doc2, bufferedMap);
+    assertEquals(1, bulkWriter.getBufferedOperationsCount());
+    bufferedMap.put("foo", "buffered-mutated");
+    bufferedMap.put("extra", "unexpected");
+
+    bulkWriter.flush();
+    assertTrue(firstSent.await(1, TimeUnit.SECONDS));
+    firstResp.set(buildSuccessBatchResponse(1, 8));
+    bulkWriter.close();
+    first.get();
+    second.get();
+
+    assertEquals(2, bufferedRequests.size());
+    Map<String, Value> doc2Fields = bufferedRequests.get(1).getWrites(0).getUpdate().getFieldsMap();
+    assertEquals("buffered-initial", doc2Fields.get("foo").getStringValue());
+    assertFalse(doc2Fields.containsKey("extra"));
+  }
+
+  @Test
+  public void invalidInputThrowsSynchronouslyWithoutFlushingPriorBatch() throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    stubBatchWriteSuccess(capturedRequests);
+
+    ApiFuture<WriteResult> valid1 = bulkWriter.set(doc1, LocalFirestoreHelper.SINGLE_FIELD_MAP);
+    timeoutExecutor.submit(() -> {}).get();
+    assertEquals(0, capturedRequests.size());
+
+    // Invalid update to the SAME doc as the pending batch must throw synchronously without
+    // flushing doc1 or corrupting BulkWriter state.
+    try {
+      bulkWriter.update(doc1, Collections.emptyMap());
+      fail("Expected IllegalArgumentException for empty update()");
+    } catch (IllegalArgumentException e) {
+      assertEquals("Data for update() cannot be empty.", e.getMessage());
+    }
+
+    // Invalid primitive POJO for set() and create() must throw synchronously.
+    try {
+      bulkWriter.set(doc2, (Object) "primitive-value");
+      fail("Expected IllegalArgumentException for primitive set()");
+    } catch (IllegalArgumentException e) {
+      assertTrue(e.getMessage().contains("Can't set a document's data to an array or primitive"));
+    }
+
+    try {
+      bulkWriter.create(doc1, (Object) 123);
+      fail("Expected FirestoreException for primitive create()");
+    } catch (FirestoreException e) {
+      assertTrue(e.getMessage().contains("Can't set a document's data to an array or primitive"));
+    }
+
+    timeoutExecutor.submit(() -> {}).get();
+    assertEquals(0, capturedRequests.size());
+
+    // Subsequent valid write should still batch together with doc1 and close cleanly.
+    ApiFuture<WriteResult> valid2 = bulkWriter.set(doc2, LocalFirestoreHelper.UPDATED_FIELD_MAP);
+    bulkWriter.close();
+
+    assertEquals(1, capturedRequests.size());
+    assertEquals(2, capturedRequests.get(0).getWritesCount());
+    valid1.get();
+    valid2.get();
+
+    // Closed check must still take precedence over invalid input validation.
+    try {
+      bulkWriter.update(doc1, Collections.emptyMap());
+      fail("Expected IllegalStateException on closed BulkWriter");
+    } catch (IllegalStateException e) {
+      assertEquals("BulkWriter has already been closed.", e.getMessage());
+    }
+  }
+
+  @Test
+  public void initialOpsPerSecondLessThanMaxBatchSizeClampsInitialBatch() throws Exception {
+    final List<Long> scheduledDelays = new CopyOnWriteArrayList<>();
+    final ScheduledExecutorService delayRecordingExecutor =
+        new ScheduledThreadPoolExecutor(1) {
+          @Override
+          @Nonnull
+          public ScheduledFuture<?> schedule(Runnable command, long delay, TimeUnit unit) {
+            scheduledDelays.add(delay);
+            return super.schedule(command, delay, unit);
+          }
+        };
+
+    try {
+      final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+      stubBatchWriteSuccess(capturedRequests);
+
+      BulkWriter throttledWriter =
+          firestoreMock.bulkWriter(
+              BulkWriterOptions.builder()
+                  .setInitialOpsPerSecond(10)
+                  .setMaxOpsPerSecond(10)
+                  .setExecutor(delayRecordingExecutor)
+                  .build());
+
+      List<ApiFuture<WriteResult>> futures = new ArrayList<>();
+      for (int i = 0; i < 11; i++) {
+        futures.add(
+            throttledWriter.set(
+                firestoreMock.document("coll/throttled" + i), Collections.singletonMap("idx", i)));
+      }
+      throttledWriter.close();
+
+      for (ApiFuture<WriteResult> future : futures) {
+        future.get();
+      }
+
+      assertEquals(2, capturedRequests.size());
+      assertEquals(10, capturedRequests.get(0).getWritesCount());
+      assertEquals(1, capturedRequests.get(1).getWritesCount());
+      boolean sawPositiveDelay = false;
+      for (long delay : scheduledDelays) {
+        assertTrue("Expected non-negative rate-limiter delay, got: " + delay, delay >= 0);
+        if (delay > 0) {
+          sawPositiveDelay = true;
+        }
+      }
+      assertTrue("Expected rate limiter to delay second batch", sawPositiveDelay);
+    } finally {
+      shutdownScheduledExecutorService(delayRecordingExecutor);
+    }
+  }
+
+  @Test
+  public void maxOpsPerSecondLessThanMaxBatchSizeClampsInitialBatch() throws Exception {
+    final List<Long> scheduledDelays = new CopyOnWriteArrayList<>();
+    final ScheduledExecutorService delayRecordingExecutor =
+        new ScheduledThreadPoolExecutor(1) {
+          @Override
+          @Nonnull
+          public ScheduledFuture<?> schedule(Runnable command, long delay, TimeUnit unit) {
+            scheduledDelays.add(delay);
+            return super.schedule(command, delay, unit);
+          }
+        };
+
+    try {
+      final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+      stubBatchWriteSuccess(capturedRequests);
+
+      BulkWriter maxOnlyWriter =
+          firestoreMock.bulkWriter(
+              BulkWriterOptions.builder()
+                  .setMaxOpsPerSecond(10)
+                  .setExecutor(delayRecordingExecutor)
+                  .build());
+
+      List<ApiFuture<WriteResult>> maxOnlyFutures = new ArrayList<>();
+      for (int i = 0; i < 11; i++) {
+        maxOnlyFutures.add(
+            maxOnlyWriter.set(
+                firestoreMock.document("coll/maxonly" + i), Collections.singletonMap("idx", i)));
+      }
+      maxOnlyWriter.close();
+
+      for (ApiFuture<WriteResult> future : maxOnlyFutures) {
+        future.get();
+      }
+
+      assertEquals(2, capturedRequests.size());
+      assertEquals(10, capturedRequests.get(0).getWritesCount());
+      assertEquals(1, capturedRequests.get(1).getWritesCount());
+      boolean sawPositiveDelay = false;
+      for (long delay : scheduledDelays) {
+        assertTrue("Expected non-negative rate-limiter delay, got: " + delay, delay >= 0);
+        if (delay > 0) {
+          sawPositiveDelay = true;
+        }
+      }
+      assertTrue("Expected rate limiter to delay second batch", sawPositiveDelay);
+    } finally {
+      shutdownScheduledExecutorService(delayRecordingExecutor);
+    }
+  }
+
+  @Test
+  public void retryArrivingWithMoreThanRetryMaxNonRetryWritesFlushesNonRetryBatchFirst()
+      throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    final SettableApiFuture<BatchWriteResponse> firstBatchResp = SettableApiFuture.create();
+    final CountDownLatch firstBatchSent = new CountDownLatch(1);
+    final CountDownLatch secondBatchSent = new CountDownLatch(1);
+    final AtomicInteger requestIndex = new AtomicInteger(0);
+
+    doAnswer(
+            invocation -> {
+              BatchWriteRequest req = invocation.getArgument(0);
+              capturedRequests.add(req);
+              int idx = requestIndex.getAndIncrement();
+              if (idx == 0) {
+                firstBatchSent.countDown();
+                return firstBatchResp;
+              }
+              if (idx == 1) {
+                secondBatchSent.countDown();
+              }
+              return ApiFutures.immediateFuture(
+                  buildSuccessBatchResponse(req.getWritesCount(), (idx + 1) * 10));
+            })
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    List<ApiFuture<WriteResult>> futures = new ArrayList<>();
+    // Batch 1: 20 small writes -> flushes immediately at MAX_BATCH_SIZE (20).
+    for (int i = 0; i < BulkWriter.MAX_BATCH_SIZE; i++) {
+      futures.add(
+          bulkWriter.set(
+              firestoreMock.document("coll/init" + i), Collections.singletonMap("i", i)));
+    }
+    assertTrue(firstBatchSent.await(1, TimeUnit.SECONDS));
+
+    // Queue 15 (> RETRY_MAX_BATCH_SIZE, < MAX_BATCH_SIZE) fresh non-retry writes in
+    // bulkCommitBatch.
+    int bufferedNonRetryCount = 15;
+    for (int i = 0; i < bufferedNonRetryCount; i++) {
+      futures.add(
+          bulkWriter.set(
+              firestoreMock.document("coll/fresh" + i), Collections.singletonMap("f", i)));
+    }
+    timeoutExecutor.submit(() -> {}).get();
+    assertEquals(1, capturedRequests.size());
+
+    // Fail only init0 in Batch 1 so its retry arrives while 15 non-retry writes sit in
+    // bulkCommitBatch. It must flush the 15-write batch first and start a RETRY_MAX_BATCH_SIZE
+    // capped batch without throwing IllegalStateException.
+    BatchWriteResponse.Builder batch1Response = BatchWriteResponse.newBuilder();
+    batch1Response.addWriteResultsBuilder();
+    batch1Response.addStatusBuilder().setCode(Code.ABORTED_VALUE);
+    for (int i = 1; i < BulkWriter.MAX_BATCH_SIZE; i++) {
+      batch1Response.addWriteResultsBuilder().getUpdateTimeBuilder().setSeconds(i);
+      batch1Response.addStatusBuilder().setCode(Code.OK_VALUE);
+    }
+    firstBatchResp.set(batch1Response.build());
+    assertTrue(secondBatchSent.await(1, TimeUnit.SECONDS));
+
+    // The 15 non-retry writes should now have been flushed as Batch 2, while init0 sits in a new
+    // RETRY_MAX_BATCH_SIZE-capped batch.
+    assertEquals(2, capturedRequests.size());
+    assertEquals(bufferedNonRetryCount, capturedRequests.get(1).getWritesCount());
+
+    // Enqueue 11 more non-retry writes; retry init0 + first 9 must flush at RETRY_MAX_BATCH_SIZE
+    // (10), leaving 2 for close().
+    for (int i = 0; i < 11; i++) {
+      futures.add(
+          bulkWriter.set(
+              firestoreMock.document("coll/after" + i), Collections.singletonMap("a", i)));
+    }
+    bulkWriter.close();
+
+    for (ApiFuture<WriteResult> future : futures) {
+      future.get();
+    }
+
+    assertEquals(4, capturedRequests.size());
+    assertEquals(BulkWriter.MAX_BATCH_SIZE, capturedRequests.get(0).getWritesCount());
+    assertEquals(bufferedNonRetryCount, capturedRequests.get(1).getWritesCount());
+    assertEquals(BulkWriter.RETRY_MAX_BATCH_SIZE, capturedRequests.get(2).getWritesCount());
+    assertEquals(
+        firestoreMock.document("coll/init0").getName(),
+        capturedRequests.get(2).getWrites(0).getUpdate().getName());
+    assertEquals(2, capturedRequests.get(3).getWritesCount());
+  }
+
+  @Test
+  public void preCloseByteSplitBatchRetriesAndCompletesClose() throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    final SettableApiFuture<BatchWriteResponse> batch1Resp = SettableApiFuture.create();
+    final CountDownLatch batch1Sent = new CountDownLatch(1);
+    final CountDownLatch batch2Sent = new CountDownLatch(1);
+    final AtomicInteger requestIndex = new AtomicInteger(0);
+
+    doAnswer(
+            invocation -> {
+              BatchWriteRequest req = invocation.getArgument(0);
+              capturedRequests.add(req);
+              int idx = requestIndex.getAndIncrement();
+              if (idx == 0) {
+                batch1Sent.countDown();
+                return batch1Resp;
+              }
+              if (idx == 1) {
+                batch2Sent.countDown();
+              }
+              return ApiFutures.immediateFuture(
+                  buildSuccessBatchResponse(req.getWritesCount(), (idx + 1) * 10));
+            })
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    int sixMiB = 6 * 1024 * 1024;
+    // doc2 causes Batch 1 ([doc1]) to flush BEFORE close(), while lastFlushOperation.isDone().
+    ApiFuture<WriteResult> res1 = bulkWriter.set(doc1, createBlobPayload(sixMiB, (byte) 1));
+    ApiFuture<WriteResult> res2 = bulkWriter.set(doc2, createBlobPayload(sixMiB, (byte) 2));
+    assertTrue(batch1Sent.await(1, TimeUnit.SECONDS));
+
+    Future<?> closeFuture =
+        testExecutor.submit(
+            () -> {
+              bulkWriter.close();
+              return null;
+            });
+    // Wait until close() has set lastFlushOperation and Batch 2 ([doc2]) plus its completion
+    // listener have finished before failing Batch 1.
+    assertTrue(batch2Sent.await(1, TimeUnit.SECONDS));
+    res2.get(1, TimeUnit.SECONDS);
+    timeoutExecutor.submit(() -> {}).get();
+
+    // Now fail pre-close Batch 1 with ABORTED; its retry must be scheduled and close() must
+    // complete instead of hanging.
+    batch1Resp.set(buildFailedBatchResponse(1, Code.ABORTED_VALUE));
+
+    closeFuture.get(1, TimeUnit.SECONDS);
+    res1.get();
+
+    assertEquals(3, capturedRequests.size());
+    assertEquals(doc1.getName(), capturedRequests.get(0).getWrites(0).getUpdate().getName());
+    assertEquals(doc2.getName(), capturedRequests.get(1).getWrites(0).getUpdate().getName());
+    assertEquals(doc1.getName(), capturedRequests.get(2).getWrites(0).getUpdate().getName());
+  }
+
+  @Test
+  public void preCloseSoloLargeBatchDrainsBufferedSmallOpAfterClose() throws Exception {
+    final List<BatchWriteRequest> capturedRequests = new CopyOnWriteArrayList<>();
+    final SettableApiFuture<BatchWriteResponse> batch1Resp = SettableApiFuture.create();
+    final CountDownLatch batch1Sent = new CountDownLatch(1);
+    final AtomicInteger requestIndex = new AtomicInteger(0);
+
+    doAnswer(
+            invocation -> {
+              BatchWriteRequest req = invocation.getArgument(0);
+              capturedRequests.add(req);
+              int idx = requestIndex.getAndIncrement();
+              if (idx == 0) {
+                batch1Sent.countDown();
+                return batch1Resp;
+              }
+              return ApiFutures.immediateFuture(
+                  buildSuccessBatchResponse(req.getWritesCount(), (idx + 1) * 10));
+            })
+        .when(firestoreMock)
+        .sendRequest(
+            batchWriteCapture.capture(),
+            ArgumentMatchers.<UnaryCallable<BatchWriteRequest, BatchWriteResponse>>any());
+
+    bulkWriter.setMaxPendingOpCount(1);
+    int elevenMiB = 11 * 1024 * 1024;
+    // Solo >10 MiB doc1 flushes BEFORE close() while lastFlushOperation.isDone(); doc2 buffers.
+    ApiFuture<WriteResult> res1 = bulkWriter.set(doc1, createBlobPayload(elevenMiB, (byte) 3));
+    ApiFuture<WriteResult> res2 = bulkWriter.set(doc2, createBlobPayload(1024, (byte) 4));
+    assertEquals(1, bulkWriter.getBufferedOperationsCount());
+    assertTrue(batch1Sent.await(1, TimeUnit.SECONDS));
+
+    Future<?> closeFuture =
+        testExecutor.submit(
+            () -> {
+              bulkWriter.close();
+              return null;
+            });
+    // Wait until close() has entered synchronized(lock), run flushLocked() on the empty batch,
+    // and marked BulkWriter closed.
+    while (true) {
+      try {
+        bulkWriter.verifyNotClosed();
+        Thread.sleep(1);
+      } catch (IllegalStateException expectedClosed) {
+        break;
+      }
+    }
+
+    // Completing pre-close Batch 1 pops buffered doc2 into bulkCommitBatch; Batch 1's listener
+    // must flush doc2 so close() completes instead of hanging.
+    batch1Resp.set(buildSuccessBatchResponse(1, 10));
+
+    closeFuture.get(1, TimeUnit.SECONDS);
+    res1.get();
+    res2.get();
+
+    assertEquals(2, capturedRequests.size());
+    assertEquals(1, capturedRequests.get(0).getWritesCount());
+    assertEquals(doc1.getName(), capturedRequests.get(0).getWrites(0).getUpdate().getName());
+    assertTrue(capturedRequests.get(0).getSerializedSize() > BulkWriter.MAX_BATCH_PAYLOAD_BYTES);
+    assertEquals(1, capturedRequests.get(1).getWritesCount());
+    assertEquals(doc2.getName(), capturedRequests.get(1).getWrites(0).getUpdate().getName());
   }
 }
