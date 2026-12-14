@@ -33,8 +33,10 @@ import io.grpc.MethodDescriptor;
 import io.grpc.Status;
 import java.time.Duration;
 import java.util.ArrayList;
+import java.util.EnumMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
@@ -62,6 +64,8 @@ public class GcpFallbackChannel extends ManagedChannel {
   // Fallback channel that was provided in constructor. Kept warm while routing on primary so
   // failover can happen immediately without connection setup latency.
   @Nullable private final ManagedChannel fallbackDelegateChannel;
+  // Wrapped primary channel to be used for RPCs.
+  private final Channel primaryChannel;
   // Wrapped fallback channel to be used for RPCs.
   private final Channel fallbackChannel;
   private final GcpFallbackState fallbackState;
@@ -70,13 +74,13 @@ public class GcpFallbackChannel extends ManagedChannel {
   private LongSupplier nanoTimeSupplier = System::nanoTime;
 
   private volatile boolean channelInFallback = false;
-  private volatile long channelFallbackEpoch = 0;
+  private long channelFallbackEpoch = 0;
   private long primaryProbeSuccesses = 0;
   private long firstPrimaryProbeSuccessNanos = 0;
-  private long currentPrimaryProbeDelayMillis = 0;
-  private long primaryProbeScheduleSeq = 0;
   private String lastPrimaryProbeFailureReason = "";
   private final Set<Runnable> stateChangeCallbacks = new HashSet<>();
+  private final DelegateStateWatcher primaryStateWatcher = new DelegateStateWatcher();
+  private final DelegateStateWatcher fallbackStateWatcher = new DelegateStateWatcher();
   private volatile boolean isShutdown = false;
 
   private volatile ScheduledFuture<?> primaryProbeFuture = null;
@@ -146,6 +150,14 @@ public class GcpFallbackChannel extends ManagedChannel {
     }
     fallbackDelegateChannel = fallbackChannel;
 
+    if (primaryDelegateChannel != null) {
+      this.primaryChannel =
+          ClientInterceptors.intercept(
+              primaryDelegateChannel, new MonitoringInterceptor(this::processPrimaryStatusCode));
+    } else {
+      this.primaryChannel = null;
+    }
+
     if (fallbackDelegateChannel != null) {
       this.fallbackChannel =
           ClientInterceptors.intercept(
@@ -154,8 +166,18 @@ public class GcpFallbackChannel extends ManagedChannel {
       this.fallbackChannel = null;
     }
 
-    fallbackState.getOrCreateExecutorService(options, execService);
-    init();
+    try {
+      fallbackState.getOrCreateExecutorService(options, execService);
+      init();
+    } catch (RuntimeException e) {
+      if (primaryDelegateChannel != null) {
+        primaryDelegateChannel.shutdownNow();
+      }
+      if (fallbackDelegateChannel != null) {
+        fallbackDelegateChannel.shutdownNow();
+      }
+      throw e;
+    }
   }
 
   @VisibleForTesting
@@ -184,6 +206,10 @@ public class GcpFallbackChannel extends ManagedChannel {
     }
     primaryDelegateChannel = primaryChannel;
     fallbackDelegateChannel = fallbackChannel;
+    ClientInterceptor primaryMonitorInterceptor =
+        new MonitoringInterceptor(this::processPrimaryStatusCode);
+    this.primaryChannel =
+        ClientInterceptors.intercept(primaryDelegateChannel, primaryMonitorInterceptor);
     ClientInterceptor fallbackMonitorInterceptor =
         new MonitoringInterceptor(this::processFallbackStatusCode);
     this.fallbackChannel =
@@ -192,7 +218,7 @@ public class GcpFallbackChannel extends ManagedChannel {
   }
 
   public boolean isInFallbackMode() {
-    return (channelInFallback && fallbackChannel != null) || primaryDelegateChannel == null;
+    return (channelInFallback && fallbackChannel != null) || primaryChannel == null;
   }
 
   @VisibleForTesting
@@ -255,17 +281,11 @@ public class GcpFallbackChannel extends ManagedChannel {
         return null;
       }
       boolean wasInFallback = channelInFallback;
-      // Write channelInFallback before channelFallbackEpoch so newCall() (which reads
-      // channelFallbackEpoch before checking isInFallbackMode()) cannot tag a pre-fallback primary
-      // RPC with the new epoch.
       channelInFallback = true;
       channelFallbackEpoch = epoch;
       primaryProbeSuccesses = 0;
       firstPrimaryProbeSuccessNanos = 0;
       lastPrimaryProbeFailureReason = "";
-      if (isPrimaryProbeBackoffEnabled()) {
-        currentPrimaryProbeDelayMillis = options.getPrimaryProbingInterval().toMillis();
-      }
       return wasInFallback ? null : snapshotAndClearCallbacks();
     }
   }
@@ -286,9 +306,6 @@ public class GcpFallbackChannel extends ManagedChannel {
     primaryProbeSuccesses = 0;
     firstPrimaryProbeSuccessNanos = 0;
     channelInFallback = false;
-    if (isPrimaryProbeBackoffEnabled()) {
-      currentPrimaryProbeDelayMillis = options.getPrimaryProbingInterval().toMillis();
-    }
     return snapshotAndClearCallbacks();
   }
 
@@ -368,53 +385,14 @@ public class GcpFallbackChannel extends ManagedChannel {
     return true;
   }
 
-  private boolean isPrimaryProbeBackoffEnabled() {
-    Duration base = options.getPrimaryProbingInterval();
-    Duration max = options.getMaxPrimaryProbingInterval();
-    return base != null && max != null && base.toMillis() > 0 && max.toMillis() > base.toMillis();
-  }
-
-  private long computeNextPrimaryProbeDelayMillis(boolean success, long probeEpoch) {
-    long baseMillis = options.getPrimaryProbingInterval().toMillis();
-    long maxMillis = options.getMaxPrimaryProbingInterval().toMillis();
-    synchronized (this) {
-      if (success || !isInFallbackMode()) {
-        currentPrimaryProbeDelayMillis = baseMillis;
-        return baseMillis;
-      }
-      if (probeEpoch != channelFallbackEpoch) {
-        // A new fallback episode already reset currentPrimaryProbeDelayMillis.
-        return currentPrimaryProbeDelayMillis;
-      }
-      long nextBase =
-          currentPrimaryProbeDelayMillis > maxMillis / 2
-              ? maxMillis
-              : Math.min(maxMillis, currentPrimaryProbeDelayMillis * 2);
-      currentPrimaryProbeDelayMillis = nextBase;
-      return jitteredInitialDelayMillis(nextBase);
+  void cancelProbes(boolean mayInterruptIfRunning) {
+    ScheduledFuture<?> primaryFuture = this.primaryProbeFuture;
+    if (primaryFuture != null) {
+      primaryFuture.cancel(mayInterruptIfRunning);
     }
-  }
-
-  private void scheduleNextPrimaryProbe(long delayMillis) {
-    final long scheduleSeq;
-    synchronized (this) {
-      if (isShutdown) {
-        return;
-      }
-      scheduleSeq = ++primaryProbeScheduleSeq;
-    }
-    ScheduledFuture<?> future =
-        fallbackState.scheduleProbeOnce(this::probePrimary, delayMillis, MILLISECONDS);
-    boolean shouldCancel = false;
-    synchronized (this) {
-      if (isShutdown) {
-        shouldCancel = true;
-      } else if (scheduleSeq == primaryProbeScheduleSeq) {
-        this.primaryProbeFuture = future;
-      }
-    }
-    if (shouldCancel && future != null) {
-      future.cancel(false);
+    ScheduledFuture<?> fallbackFuture = this.fallbackProbeFuture;
+    if (fallbackFuture != null) {
+      fallbackFuture.cancel(mayInterruptIfRunning);
     }
   }
 
@@ -430,11 +408,6 @@ public class GcpFallbackChannel extends ManagedChannel {
 
   private void init() {
     boolean registered = false;
-    if (this.fallbackChannel != null && this.primaryDelegateChannel != null) {
-      fallbackState.registerChannel(this);
-      registered = true;
-    }
-
     try {
       fallbackState.startPeriodicEvaluation(options);
 
@@ -443,19 +416,12 @@ public class GcpFallbackChannel extends ManagedChannel {
           && primaryInterval != null
           && primaryInterval.toMillis() > 0) {
         long intervalMillis = primaryInterval.toMillis();
-        if (isPrimaryProbeBackoffEnabled()) {
-          synchronized (this) {
-            currentPrimaryProbeDelayMillis = intervalMillis;
-          }
-          scheduleNextPrimaryProbe(jitteredInitialDelayMillis(intervalMillis));
-        } else {
-          this.primaryProbeFuture =
-              fallbackState.scheduleProbeTask(
-                  this::probePrimary,
-                  jitteredInitialDelayMillis(intervalMillis),
-                  intervalMillis,
-                  MILLISECONDS);
-        }
+        this.primaryProbeFuture =
+            fallbackState.scheduleProbeTask(
+                this::probePrimary,
+                jitteredInitialDelayMillis(intervalMillis),
+                intervalMillis,
+                MILLISECONDS);
       }
 
       Duration fallbackInterval = options.getFallbackProbingInterval();
@@ -467,18 +433,19 @@ public class GcpFallbackChannel extends ManagedChannel {
             fallbackState.scheduleProbeTask(
                 this::probeFallback, intervalMillis, intervalMillis, MILLISECONDS);
       }
+
+      // Register last so this channel is not published to fallbackState until scheduling succeeds.
+      if (this.fallbackChannel != null && this.primaryChannel != null) {
+        fallbackState.registerChannel(this);
+        registered = true;
+      }
     } catch (RuntimeException e) {
       synchronized (this) {
         isShutdown = true;
       }
-      if (this.primaryProbeFuture != null) {
-        this.primaryProbeFuture.cancel(false);
-        this.primaryProbeFuture = null;
-      }
-      if (this.fallbackProbeFuture != null) {
-        this.fallbackProbeFuture.cancel(false);
-        this.fallbackProbeFuture = null;
-      }
+      cancelProbes(false);
+      this.primaryProbeFuture = null;
+      this.fallbackProbeFuture = null;
       if (registered) {
         fallbackState.unregisterChannel(this);
       }
@@ -489,15 +456,14 @@ public class GcpFallbackChannel extends ManagedChannel {
     }
   }
 
-  private void processPrimaryStatusCode(Status.Code statusCode, long callEpoch) {
-    if (!isShutdown && !isInFallbackMode() && callEpoch == channelFallbackEpoch) {
+  private void processPrimaryStatusCode(Status.Code statusCode) {
+    if (!isShutdown
+        && !isInFallbackMode()
+        && (fallbackChannel != null || !fallbackState.isInFallbackMode())) {
       if (options.getErroneousStates().contains(statusCode)) {
         fallbackState.getPrimaryFailures().increment();
       } else {
         fallbackState.getPrimarySuccesses().increment();
-      }
-      if (statusCode == Status.Code.OK) {
-        fallbackState.onPrimaryCallSucceeded(callEpoch);
       }
     }
     openTelemetry.getModule().reportStatus(options.getPrimaryChannelName(), statusCode);
@@ -518,53 +484,35 @@ public class GcpFallbackChannel extends ManagedChannel {
   }
 
   private void probePrimary() {
-    boolean backoffEnabled = isPrimaryProbeBackoffEnabled();
-    long nextDelayMillis = backoffEnabled ? options.getPrimaryProbingInterval().toMillis() : 0L;
-    try {
-      long probeEpoch;
-      long probeStartNanos;
-      synchronized (this) {
-        if (isShutdown) {
-          return;
-        }
-        if (!isInFallbackMode()) {
-          if (backoffEnabled) {
-            currentPrimaryProbeDelayMillis = options.getPrimaryProbingInterval().toMillis();
-            nextDelayMillis = currentPrimaryProbeDelayMillis;
-          }
-          return;
-        }
-        probeEpoch = channelFallbackEpoch;
-        probeStartNanos = nanoTimeSupplier.getAsLong();
+    long probeEpoch;
+    long probeStartNanos;
+    synchronized (this) {
+      if (isShutdown || !isInFallbackMode()) {
+        return;
       }
-      String result = "";
-      if (primaryDelegateChannel == null) {
-        result = INIT_FAILURE_REASON;
-      } else {
-        try {
-          result = options.getPrimaryProbingFunction().apply(primaryDelegateChannel);
-        } catch (Exception e) {
-          result = exceptionReason(e);
-        }
+      probeEpoch = channelFallbackEpoch;
+      probeStartNanos = nanoTimeSupplier.getAsLong();
+    }
+    String result = "";
+    if (primaryDelegateChannel == null) {
+      result = INIT_FAILURE_REASON;
+    } else {
+      try {
+        result = options.getPrimaryProbingFunction().apply(primaryDelegateChannel);
+      } catch (Exception e) {
+        result = exceptionReason(e);
       }
-      boolean success = "".equals(result);
-      boolean shouldReportMetric;
-      if (primaryDelegateChannel == null) {
-        shouldReportMetric = !isShutdown;
-      } else {
-        shouldReportMetric = recordPrimaryProbeResult(success, result, probeEpoch, probeStartNanos);
-      }
-      if (shouldReportMetric) {
-        // Report metric based on result.
-        openTelemetry.getModule().reportProbeResult(options.getPrimaryChannelName(), result);
-      }
-      if (backoffEnabled) {
-        nextDelayMillis = computeNextPrimaryProbeDelayMillis(success, probeEpoch);
-      }
-    } finally {
-      if (backoffEnabled && !isShutdown) {
-        scheduleNextPrimaryProbe(nextDelayMillis);
-      }
+    }
+    boolean shouldReportMetric;
+    if (primaryDelegateChannel == null) {
+      shouldReportMetric = !isShutdown;
+    } else {
+      shouldReportMetric =
+          recordPrimaryProbeResult("".equals(result), result, probeEpoch, probeStartNanos);
+    }
+    if (shouldReportMetric) {
+      // Report metric based on result.
+      openTelemetry.getModule().reportProbeResult(options.getPrimaryChannelName(), result);
     }
   }
 
@@ -591,16 +539,11 @@ public class GcpFallbackChannel extends ManagedChannel {
   @Override
   public <RequestT, ResponseT> ClientCall<RequestT, ResponseT> newCall(
       MethodDescriptor<RequestT, ResponseT> methodDescriptor, CallOptions callOptions) {
-    final long callEpoch = channelFallbackEpoch;
     if (isInFallbackMode()) {
       return fallbackChannel.newCall(methodDescriptor, callOptions);
     }
 
-    return new MonitoringInterceptor.MonitoredClientCall<>(
-        code -> processPrimaryStatusCode(code, callEpoch),
-        primaryDelegateChannel,
-        methodDescriptor,
-        callOptions);
+    return primaryChannel.newCall(methodDescriptor, callOptions);
   }
 
   @Override
@@ -609,7 +552,7 @@ public class GcpFallbackChannel extends ManagedChannel {
       return fallbackChannel.authority();
     }
 
-    return primaryDelegateChannel.authority();
+    return primaryChannel.authority();
   }
 
   @Override
@@ -627,20 +570,66 @@ public class GcpFallbackChannel extends ManagedChannel {
     return ConnectivityState.SHUTDOWN;
   }
 
+  /**
+   * Multiplexes delegate {@link ManagedChannel#notifyWhenStateChanged} subscriptions so at most one
+   * listener per {@link ConnectivityState} is registered on each delegate even across repeated
+   * fallback/recovery flaps while the delegate stays in the same state.
+   */
+  private static final class DelegateStateWatcher {
+    private final Map<ConnectivityState, List<Runnable>> listenersBySource =
+        new EnumMap<>(ConnectivityState.class);
+
+    synchronized boolean addListener(ConnectivityState source, Runnable listener) {
+      List<Runnable> listeners = listenersBySource.get(source);
+      if (listeners != null) {
+        listeners.add(listener);
+        return false;
+      }
+      listeners = new ArrayList<>();
+      listeners.add(listener);
+      listenersBySource.put(source, listeners);
+      return true;
+    }
+
+    synchronized void removeListener(ConnectivityState source, Runnable listener) {
+      List<Runnable> listeners = listenersBySource.get(source);
+      if (listeners != null) {
+        listeners.remove(listener);
+      }
+    }
+
+    @Nullable
+    synchronized List<Runnable> drain(ConnectivityState source) {
+      return listenersBySource.remove(source);
+    }
+  }
+
   @Override
   public void notifyWhenStateChanged(ConnectivityState source, Runnable callback) {
     boolean initialFallbackMode = isInFallbackMode();
     ManagedChannel delegate =
         initialFallbackMode ? fallbackDelegateChannel : primaryDelegateChannel;
+    DelegateStateWatcher watcher = initialFallbackMode ? fallbackStateWatcher : primaryStateWatcher;
     AtomicReference<Runnable> callbackRef = new AtomicReference<>(callback);
+    Runnable[] delegateListenerRef = new Runnable[1];
     Runnable once =
         () -> {
           Runnable cb = callbackRef.getAndSet(null);
           if (cb != null) {
+            Runnable dl = delegateListenerRef[0];
+            if (dl != null) {
+              watcher.removeListener(source, dl);
+            }
             cb.run();
           }
         };
     if (delegate != null) {
+      Runnable onDelegateChange =
+          () -> {
+            unregisterStateChangeCallback(once);
+            once.run();
+          };
+      delegateListenerRef[0] = onDelegateChange;
       if (source != ConnectivityState.SHUTDOWN) {
         registerStateChangeCallback(once);
         if (isInFallbackMode() != initialFallbackMode) {
@@ -649,12 +638,10 @@ public class GcpFallbackChannel extends ManagedChannel {
           return;
         }
       }
-      delegate.notifyWhenStateChanged(
-          source,
-          () -> {
-            unregisterStateChangeCallback(once);
-            once.run();
-          });
+      if (watcher.addListener(source, onDelegateChange)) {
+        delegate.notifyWhenStateChanged(
+            source, () -> runStateChangeCallbacks(watcher.drain(source)));
+      }
     } else if (source != ConnectivityState.SHUTDOWN) {
       once.run();
     }
@@ -666,12 +653,7 @@ public class GcpFallbackChannel extends ManagedChannel {
       isShutdown = true;
       stateChangeCallbacks.clear();
     }
-    if (primaryProbeFuture != null) {
-      primaryProbeFuture.cancel(false);
-    }
-    if (fallbackProbeFuture != null) {
-      fallbackProbeFuture.cancel(false);
-    }
+    cancelProbes(false);
     fallbackState.unregisterChannel(this);
     if (primaryDelegateChannel != null) {
       primaryDelegateChannel.shutdown();
@@ -691,12 +673,7 @@ public class GcpFallbackChannel extends ManagedChannel {
       isShutdown = true;
       stateChangeCallbacks.clear();
     }
-    if (primaryProbeFuture != null) {
-      primaryProbeFuture.cancel(true);
-    }
-    if (fallbackProbeFuture != null) {
-      fallbackProbeFuture.cancel(true);
-    }
+    cancelProbes(true);
     fallbackState.unregisterChannel(this);
     if (primaryDelegateChannel != null) {
       primaryDelegateChannel.shutdownNow();

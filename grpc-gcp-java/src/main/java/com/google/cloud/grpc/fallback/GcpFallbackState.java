@@ -47,8 +47,6 @@ public class GcpFallbackState implements AutoCloseable {
   private volatile boolean inFallbackMode = false;
   private long fallbackEpoch = 0;
   private long lastReportedRecoveryEpoch = 0;
-  private volatile long recoveryVerifiedEpoch = 0;
-  private GcpFallbackChannel recoveryCanaryChannel = null;
   private final AtomicBoolean evaluationStarted = new AtomicBoolean(false);
   private final Set<GcpFallbackChannel> channels = new HashSet<>();
 
@@ -56,10 +54,7 @@ public class GcpFallbackState implements AutoCloseable {
   private ScheduledExecutorService probeExecService = null;
   private boolean ownsExecutor = false;
   private boolean isShutdown = false;
-  private long evaluationGeneration = 0;
   private volatile ScheduledFuture<?> scheduledEvaluationFuture = null;
-  private GcpFallbackChannelOptions evaluationOptions = null;
-  private GcpFallbackOpenTelemetry evaluationOpenTelemetry = null;
 
   public GcpFallbackState() {}
 
@@ -103,7 +98,7 @@ public class GcpFallbackState implements AutoCloseable {
   synchronized void registerChannel(GcpFallbackChannel channel) {
     if (!isShutdown) {
       channels.add(channel);
-      if (inFallbackMode || recoveryVerifiedEpoch < fallbackEpoch) {
+      if (inFallbackMode) {
         // Channel is still under construction, so it has no registered state-change callbacks.
         channel.markFallbackMode(fallbackEpoch);
       }
@@ -113,13 +108,6 @@ public class GcpFallbackState implements AutoCloseable {
   synchronized void unregisterChannel(GcpFallbackChannel channel) {
     if (!channels.remove(channel)) {
       return;
-    }
-    if (channel == recoveryCanaryChannel) {
-      recoveryCanaryChannel = null;
-      if (!inFallbackMode && recoveryVerifiedEpoch < fallbackEpoch) {
-        // Restore shared fallback without bumping epoch so the next ready sibling can be promoted.
-        inFallbackMode = true;
-      }
     }
     if (!inFallbackMode && !channels.isEmpty() && allChannelsInFallback()) {
       // Restore shared fallback without bumping epoch so siblings keep probe progress.
@@ -150,27 +138,16 @@ public class GcpFallbackState implements AutoCloseable {
       if (isShutdown || probeEpoch != fallbackEpoch || !channels.contains(channel)) {
         return false;
       }
-      boolean promotingFromFallback = inFallbackMode;
-      if (!promotingFromFallback
-          && recoveryVerifiedEpoch < fallbackEpoch
-          && recoveryCanaryChannel != null) {
-        // A canary channel is already on primary but has not yet completed a Status.Code.OK RPC.
-        return false;
-      }
       callbacks = channel.completeRecovery(probeEpoch);
       if (callbacks == null) {
         return false;
       }
-      if (promotingFromFallback) {
+      if (inFallbackMode) {
         inFallbackMode = false;
-        if (recoveryVerifiedEpoch < fallbackEpoch) {
-          recoveryCanaryChannel = channel;
-        }
         // Clears the primary call counters when the first channel recovers so the post-recovery
         // error window starts fresh without resetting counters again when later channels recover.
         primaryFailures.reset();
         primarySuccesses.reset();
-        rearmPeriodicEvaluation();
         if (lastReportedRecoveryEpoch != fallbackEpoch) {
           lastReportedRecoveryEpoch = fallbackEpoch;
           reportPoolRecovery = true;
@@ -182,52 +159,6 @@ public class GcpFallbackState implements AutoCloseable {
   }
 
   /**
-   * Marks recovery for {@code callEpoch} as verified once a real primary RPC completes with {@code
-   * Status.Code.OK}, unlocking sibling channels to exit fallback mode.
-   */
-  void onPrimaryCallSucceeded(long callEpoch) {
-    if (recoveryVerifiedEpoch >= callEpoch) {
-      return;
-    }
-    synchronized (this) {
-      if (!isShutdown
-          && !inFallbackMode
-          && callEpoch == fallbackEpoch
-          && recoveryVerifiedEpoch < fallbackEpoch) {
-        recoveryVerifiedEpoch = fallbackEpoch;
-        recoveryCanaryChannel = null;
-      }
-    }
-  }
-
-  /** Must be called while holding {@code synchronized (this)}. */
-  private void rearmPeriodicEvaluation() {
-    if (isShutdown || !evaluationStarted.get() || evaluationOptions == null) {
-      return;
-    }
-    if (scheduledEvaluationFuture != null) {
-      scheduledEvaluationFuture.cancel(false);
-      scheduledEvaluationFuture = null;
-    }
-    final long expectedGeneration = ++evaluationGeneration;
-    final GcpFallbackChannelOptions options = evaluationOptions;
-    final GcpFallbackOpenTelemetry openTelemetry = evaluationOpenTelemetry;
-    long periodMillis = options.getPeriod().toMillis();
-    try {
-      scheduledEvaluationFuture =
-          scheduleTask(
-              () -> checkErrorRates(options, openTelemetry, expectedGeneration),
-              periodMillis,
-              periodMillis,
-              TimeUnit.MILLISECONDS);
-    } catch (RuntimeException e) {
-      scheduledEvaluationFuture = null;
-      evaluationStarted.set(false);
-      logger.log(Level.WARNING, "Failed to re-arm periodic error rate evaluation", e);
-    }
-  }
-
-  /**
    * Transitions all registered channels into fallback mode under a new epoch and appends pending
    * state-change callbacks to {@code callbacksOut}. Must be called while holding {@code
    * synchronized (this)}.
@@ -235,7 +166,6 @@ public class GcpFallbackState implements AutoCloseable {
   private void markRegisteredChannelsFallback(List<Runnable> callbacksOut) {
     fallbackEpoch++;
     inFallbackMode = true;
-    recoveryCanaryChannel = null;
     for (GcpFallbackChannel channel : channels) {
       List<Runnable> channelCallbacks = channel.markFallbackMode(fallbackEpoch);
       if (channelCallbacks != null) {
@@ -297,6 +227,8 @@ public class GcpFallbackState implements AutoCloseable {
           new ScheduledThreadPoolExecutor(
               1, GcpThreadFactory.newThreadFactory("gcp-fallback-eval-%d"));
       evalExecutor.setRemoveOnCancelPolicy(true);
+      // Separate 2-thread probe pool so blocking primary/fallback probes across pooled channels
+      // cannot delay periodic error-rate evaluation on evalExecutor.
       ScheduledThreadPoolExecutor probeExecutor =
           new ScheduledThreadPoolExecutor(
               2, GcpThreadFactory.newThreadFactory("gcp-fallback-probe-%d"));
@@ -318,6 +250,7 @@ public class GcpFallbackState implements AutoCloseable {
           try {
             command.run();
           } catch (Throwable t) {
+            logger.log(Level.WARNING, "Scheduled fallback evaluation task failed unexpectedly", t);
           }
         },
         initialDelay,
@@ -346,25 +279,6 @@ public class GcpFallbackState implements AutoCloseable {
         unit);
   }
 
-  synchronized ScheduledFuture<?> scheduleProbeOnce(Runnable command, long delay, TimeUnit unit) {
-    if (delay <= 0
-        || isShutdown
-        || this.probeExecService == null
-        || this.probeExecService.isShutdown()) {
-      return null;
-    }
-    return this.probeExecService.schedule(
-        () -> {
-          try {
-            command.run();
-          } catch (Throwable t) {
-            logger.log(Level.WARNING, "Scheduled fallback probe task failed unexpectedly", t);
-          }
-        },
-        delay,
-        unit);
-  }
-
   /** Starts the periodic error rate evaluation loop once across all channels sharing this state. */
   synchronized void startPeriodicEvaluation(GcpFallbackChannelOptions options) {
     if (isShutdown
@@ -386,18 +300,13 @@ public class GcpFallbackState implements AutoCloseable {
               : GcpFallbackOpenTelemetry.newBuilder().build();
 
       try {
-        final long expectedGeneration = ++evaluationGeneration;
-        this.evaluationOptions = options;
-        this.evaluationOpenTelemetry = openTelemetry;
         scheduledEvaluationFuture =
             scheduleTask(
-                () -> checkErrorRates(options, openTelemetry, expectedGeneration),
+                () -> checkErrorRates(options, openTelemetry),
                 options.getPeriod().toMillis(),
                 options.getPeriod().toMillis(),
                 TimeUnit.MILLISECONDS);
       } catch (RuntimeException e) {
-        this.evaluationOptions = null;
-        this.evaluationOpenTelemetry = null;
         evaluationStarted.set(false);
         throw e;
       }
@@ -406,18 +315,11 @@ public class GcpFallbackState implements AutoCloseable {
 
   /** Evaluates error rates across all channels sharing this state and updates fallback mode. */
   void checkErrorRates(GcpFallbackChannelOptions options, GcpFallbackOpenTelemetry openTelemetry) {
-    checkErrorRates(options, openTelemetry, -1L);
-  }
-
-  private void checkErrorRates(
-      GcpFallbackChannelOptions options,
-      GcpFallbackOpenTelemetry openTelemetry,
-      long expectedGeneration) {
     float primaryErrorRate = 0f;
     boolean switchedToFallback = false;
     List<Runnable> callbacks = null;
     synchronized (this) {
-      if (isShutdown || (expectedGeneration >= 0 && expectedGeneration != evaluationGeneration)) {
+      if (isShutdown) {
         return;
       }
       long primarySuccessCount = primarySuccesses.sumThenReset();
@@ -469,13 +371,10 @@ public class GcpFallbackState implements AutoCloseable {
   }
 
   synchronized void stopPeriodicEvaluation() {
-    evaluationGeneration++;
     if (scheduledEvaluationFuture != null) {
       scheduledEvaluationFuture.cancel(false);
       scheduledEvaluationFuture = null;
     }
-    evaluationOptions = null;
-    evaluationOpenTelemetry = null;
     evaluationStarted.set(false);
   }
 
@@ -533,7 +432,9 @@ public class GcpFallbackState implements AutoCloseable {
   /** Shuts down the state, cancelling evaluation and shutting down internal executors if owned. */
   public synchronized void shutdown() {
     isShutdown = true;
-    recoveryCanaryChannel = null;
+    for (GcpFallbackChannel channel : channels) {
+      channel.cancelProbes(false);
+    }
     channels.clear();
     stopPeriodicEvaluation();
     if (ownsExecutor) {
@@ -554,7 +455,9 @@ public class GcpFallbackState implements AutoCloseable {
    */
   public synchronized void shutdownNow() {
     isShutdown = true;
-    recoveryCanaryChannel = null;
+    for (GcpFallbackChannel channel : channels) {
+      channel.cancelProbes(true);
+    }
     channels.clear();
     stopPeriodicEvaluation();
     if (ownsExecutor) {
