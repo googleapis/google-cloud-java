@@ -508,7 +508,7 @@ abstract class AbstractReadContext
             request.getRetryableCodes(this.rpc),
             this.session.getRequestIdCreator()) {
           private volatile boolean closed;
-          private boolean initialTransactionSelectorResolved;
+          private volatile boolean initialTransactionSelectorResolved;
 
           @Override
           @Nullable ApiFuture<TransactionSelector> prepareTransactionSelectorAsync(

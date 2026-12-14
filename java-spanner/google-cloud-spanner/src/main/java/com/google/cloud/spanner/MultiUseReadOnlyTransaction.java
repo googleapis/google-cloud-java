@@ -140,7 +140,9 @@ class MultiUseReadOnlyTransaction extends AbstractReadContext implements ReadOnl
   private final AtomicInteger pendingStarts = new AtomicInteger(0);
 
   private static final long WAIT_FOR_INLINE_BEGIN_TIMEOUT_MILLIS = 60_000L;
-  @VisibleForTesting long waitForInlineBeginTimeoutMillis = WAIT_FOR_INLINE_BEGIN_TIMEOUT_MILLIS;
+
+  @VisibleForTesting
+  volatile long waitForInlineBeginTimeoutMillis = WAIT_FOR_INLINE_BEGIN_TIMEOUT_MILLIS;
 
   private final Map<SpannerRpc.Option, ?> channelHint;
   private final Options.BeginTransactionOption beginTransactionOption;

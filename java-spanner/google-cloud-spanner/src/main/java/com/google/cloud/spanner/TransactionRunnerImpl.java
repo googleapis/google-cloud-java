@@ -213,7 +213,7 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
      */
     @VisibleForTesting volatile SettableApiFuture<ByteString> transactionIdFuture = null;
 
-    @VisibleForTesting long waitForTransactionTimeoutMillis = 60_000L;
+    @VisibleForTesting volatile long waitForTransactionTimeoutMillis = 60_000L;
     private final boolean trackTransactionStarter;
     private volatile Exception transactionStarter;
 
