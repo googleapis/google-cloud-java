@@ -215,16 +215,10 @@ public class MetricsImpl implements Metrics, Closeable {
     MethodInfo methodInfo = descriptor.getMethodInfo();
     MetricAttributes tableAttrs =
         (internalRecorder != null || userRecorder != null)
-            ? metricAttributes
-                .with(MetricAttributes.CLIENT, poolInfo.getClientInfo())
-                .with(MetricAttributes.METHOD, methodInfo)
-                .with(MetricAttributes.TABLE, poolInfo.getName())
+            ? metricAttributes.forTable(poolInfo.getClientInfo(), methodInfo, poolInfo.getName())
             : null;
     if (internalRecorder != null) {
-      MetricAttributes transportAttrs =
-          metricAttributes
-              .with(MetricAttributes.SESSION_POOL, poolInfo)
-              .with(MetricAttributes.METHOD, methodInfo);
+      MetricAttributes transportAttrs = metricAttributes.forSession(poolInfo, methodInfo);
       builder.add(
           new VRpcTracerImpl(
               internalRecorder,

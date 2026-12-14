@@ -184,16 +184,11 @@ public class VRpcTracerTest {
   }
 
   private MetricAttributes tableAttrs(MethodInfo methodInfo) {
-    return metricAttributes
-        .with(MetricAttributes.CLIENT, poolInfo.getClientInfo())
-        .with(MetricAttributes.METHOD, methodInfo)
-        .with(MetricAttributes.TABLE, poolInfo.getName());
+    return metricAttributes.forTable(poolInfo.getClientInfo(), methodInfo, poolInfo.getName());
   }
 
   private MetricAttributes transportAttrs(MethodInfo methodInfo) {
-    return metricAttributes
-        .with(MetricAttributes.SESSION_POOL, poolInfo)
-        .with(MetricAttributes.METHOD, methodInfo);
+    return metricAttributes.forSession(poolInfo, methodInfo);
   }
 
   @Test
