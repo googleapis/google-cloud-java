@@ -46,6 +46,7 @@ import com.google.api.gax.rpc.UnavailableException;
 import com.google.api.services.storage.model.BucketAccessControl;
 import com.google.api.services.storage.model.ObjectAccessControl;
 import com.google.api.services.storage.model.StorageObject;
+import com.google.cloud.Policy;
 import com.google.cloud.ReadChannel;
 import com.google.cloud.RestorableState;
 import com.google.cloud.ServiceOptions;
@@ -55,15 +56,20 @@ import com.google.cloud.storage.Acl.Role;
 import com.google.cloud.storage.Acl.User;
 import com.google.cloud.storage.BufferedWritableByteChannelSession.BufferedWritableByteChannel;
 import com.google.cloud.storage.Storage.BucketListOption;
+import com.google.cloud.storage.Storage.ComposeRequest;
 import com.google.cloud.storage.Storage.MoveBlobRequest;
 import com.google.cloud.storage.UnifiedOpts.Opts;
 import com.google.cloud.storage.spi.StorageRpcFactory;
 import com.google.cloud.storage.spi.v1.StorageRpc;
 import com.google.common.collect.ImmutableList;
-import com.google.common.collect.ImmutableMap;
+import com.google.iam.v1.GetIamPolicyRequest;
+import com.google.iam.v1.SetIamPolicyRequest;
+import com.google.iam.v1.TestIamPermissionsRequest;
+import com.google.iam.v1.TestIamPermissionsResponse;
 import com.google.protobuf.ByteString;
 import com.google.protobuf.Empty;
 import com.google.storage.v2.ChecksummedData;
+import com.google.storage.v2.ComposeObjectRequest;
 import com.google.storage.v2.CreateBucketRequest;
 import com.google.storage.v2.DeleteBucketRequest;
 import com.google.storage.v2.DeleteObjectRequest;
@@ -73,6 +79,7 @@ import com.google.storage.v2.ListBucketsRequest;
 import com.google.storage.v2.ListBucketsResponse;
 import com.google.storage.v2.ListObjectsRequest;
 import com.google.storage.v2.ListObjectsResponse;
+import com.google.storage.v2.LockBucketRetentionPolicyRequest;
 import com.google.storage.v2.MoveObjectRequest;
 import com.google.storage.v2.Object;
 import com.google.storage.v2.QueryWriteStatusRequest;
@@ -118,7 +125,6 @@ import java.util.ArrayList;
 import java.util.Collection;
 import java.util.Collections;
 import java.util.List;
-import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.function.Consumer;
 import java.util.function.UnaryOperator;
@@ -141,6 +147,8 @@ public class StorageImplMetricsTest {
   private static final Acl.Entity ACL_ENTITY = new User("user@example.com");
   private static final String GRPC_BUCKET_NAME = "test-bucket";
   private static final String GRPC_BLOB_NAME = "test-blob";
+  private static final BlobId GRPC_BLOB_ID = BlobId.of(GRPC_BUCKET_NAME, GRPC_BLOB_NAME);
+  private static final Acl ACL_READER = Acl.of(ACL_ENTITY, Role.READER);
   private static final String GRPC_BUCKET_RESOURCE = "projects/_/buckets/" + GRPC_BUCKET_NAME;
 
   @Rule public final TemporaryFolder tmpDir = new TemporaryFolder();
@@ -1322,14 +1330,24 @@ public class StorageImplMetricsTest {
   }
 
   @Test
-  public void grpc_writeObjectEntryPoints_recordSingleWriteObjectOperation() throws Exception {
+  public void grpc_createBytes_recordsSingleWriteObjectOperation() throws Exception {
     BlobInfo info = BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build();
     byte[] bytes = "hello".getBytes(StandardCharsets.UTF_8);
-    Path src = tmpDir.newFile("upload.bin").toPath();
-    Files.write(src, bytes);
-
     assertWriteObjectEntryPoint(s -> assertThat(s.create(info, bytes)).isNotNull(), 1L);
+  }
+
+  @Test
+  public void grpc_createFromPath_recordsSingleWriteObjectOperation() throws Exception {
+    BlobInfo info = BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build();
+    Path src = tmpDir.newFile("upload.bin").toPath();
+    Files.write(src, "hello".getBytes(StandardCharsets.UTF_8));
     assertWriteObjectEntryPoint(s -> assertThat(s.createFrom(info, src)).isNotNull(), 2L);
+  }
+
+  @Test
+  public void grpc_createFromInputStream_recordsSingleWriteObjectOperation() throws Exception {
+    BlobInfo info = BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build();
+    byte[] bytes = "hello".getBytes(StandardCharsets.UTF_8);
     assertWriteObjectEntryPoint(
         s -> assertThat(s.createFrom(info, new ByteArrayInputStream(bytes))).isNotNull(), 2L);
   }
@@ -1391,78 +1409,132 @@ public class StorageImplMetricsTest {
   }
 
   @Test
-  public void grpc_aclUpdates_recordOperationMetrics() throws Exception {
-    String entity = encodeEntity(ACL_ENTITY);
-    StorageImplBase service =
-        new StorageImplBase() {
-          @Override
-          public void getBucket(
-              GetBucketRequest request,
-              StreamObserver<com.google.storage.v2.Bucket> responseObserver) {
-            respondUnary(responseObserver, grpcBucketProto(GRPC_BUCKET_NAME));
-          }
+  public void grpc_createBucketAcl_recordsOperationMetrics() throws Exception {
+    assertAclOperation(
+        "CreateBucketACL",
+        2L,
+        s -> assertThat(s.createAcl(GRPC_BUCKET_NAME, ACL_READER)).isNotNull());
+  }
 
-          @Override
-          public void updateBucket(
-              UpdateBucketRequest request,
-              StreamObserver<com.google.storage.v2.Bucket> responseObserver) {
-            respondUnary(
-                responseObserver,
-                grpcBucketProto(GRPC_BUCKET_NAME).toBuilder()
-                    .addAcl(
-                        com.google.storage.v2.BucketAccessControl.newBuilder()
-                            .setEntity(entity)
-                            .setRole("READER")
-                            .build())
-                    .addDefaultObjectAcl(
-                        com.google.storage.v2.ObjectAccessControl.newBuilder()
-                            .setEntity(entity)
-                            .setRole("READER")
-                            .build())
-                    .build());
-          }
+  @Test
+  public void grpc_updateBucketAcl_recordsOperationMetrics() throws Exception {
+    assertAclOperation(
+        "UpdateBucketACL",
+        2L,
+        s -> assertThat(s.updateAcl(GRPC_BUCKET_NAME, ACL_READER)).isNotNull());
+  }
 
-          @Override
-          public void getObject(GetObjectRequest request, StreamObserver<Object> responseObserver) {
-            respondUnary(responseObserver, grpcObjectProto(GRPC_BLOB_NAME));
-          }
+  @Test
+  public void grpc_createDefaultObjectAcl_recordsOperationMetrics() throws Exception {
+    assertAclOperation(
+        "CreateDefaultObjectACL",
+        2L,
+        s -> assertThat(s.createDefaultAcl(GRPC_BUCKET_NAME, ACL_READER)).isNotNull());
+  }
 
-          @Override
-          public void updateObject(
-              UpdateObjectRequest request, StreamObserver<Object> responseObserver) {
-            respondUnary(
-                responseObserver,
-                grpcObjectProto(GRPC_BLOB_NAME).toBuilder()
-                    .addAcl(
-                        com.google.storage.v2.ObjectAccessControl.newBuilder()
-                            .setEntity(entity)
-                            .setRole("READER")
-                            .build())
-                    .build());
-          }
-        };
+  @Test
+  public void grpc_updateDefaultObjectAcl_recordsOperationMetrics() throws Exception {
+    assertAclOperation(
+        "UpdateDefaultObjectACL",
+        2L,
+        s -> assertThat(s.updateDefaultAcl(GRPC_BUCKET_NAME, ACL_READER)).isNotNull());
+  }
 
-    Acl acl = Acl.of(ACL_ENTITY, Role.READER);
-    BlobId blobId = BlobId.of(GRPC_BUCKET_NAME, GRPC_BLOB_NAME);
-    Map<String, ThrowingStorageAction> cases =
-        ImmutableMap.<String, ThrowingStorageAction>builder()
-            .put("CreateBucketACL", s -> s.createAcl(GRPC_BUCKET_NAME, acl))
-            .put("UpdateBucketACL", s -> s.updateAcl(GRPC_BUCKET_NAME, acl))
-            .put("CreateDefaultObjectACL", s -> s.createDefaultAcl(GRPC_BUCKET_NAME, acl))
-            .put("UpdateDefaultObjectACL", s -> s.updateDefaultAcl(GRPC_BUCKET_NAME, acl))
-            .put("CreateObjectACL", s -> s.createAcl(blobId, acl))
-            .put("UpdateObjectACL", s -> s.updateAcl(blobId, acl))
-            .build();
+  @Test
+  public void grpc_createObjectAcl_recordsOperationMetrics() throws Exception {
+    assertAclOperation(
+        "CreateObjectACL", 2L, s -> assertThat(s.createAcl(GRPC_BLOB_ID, ACL_READER)).isNotNull());
+  }
 
-    for (Map.Entry<String, ThrowingStorageAction> entry : cases.entrySet()) {
-      resetGrpcMeter();
-      try (FakeServer server = FakeServer.of(service);
-          GrpcStorageImpl storage = newGrpcStorage(server)) {
-        entry.getValue().run(storage);
-        assertGrpcOperationCount(entry.getKey(), STATUS_OK, 1L);
-        assertGrpcAttemptCount(entry.getKey(), 2L);
-      }
-    }
+  @Test
+  public void grpc_updateObjectAcl_recordsOperationMetrics() throws Exception {
+    assertAclOperation(
+        "UpdateObjectACL", 2L, s -> assertThat(s.updateAcl(GRPC_BLOB_ID, ACL_READER)).isNotNull());
+  }
+
+  @Test
+  public void grpc_getBucketAcl_recordsOperationMetrics() throws Exception {
+    assertAclOperation(
+        "GetBucketACL", 1L, s -> assertThat(s.getAcl(GRPC_BUCKET_NAME, ACL_ENTITY)).isNotNull());
+  }
+
+  @Test
+  public void grpc_listBucketAcls_recordsOperationMetrics() throws Exception {
+    assertAclOperation(
+        "ListBucketACLs", 1L, s -> assertThat(s.listAcls(GRPC_BUCKET_NAME)).hasSize(1));
+  }
+
+  @Test
+  public void grpc_getDefaultObjectAcl_recordsOperationMetrics() throws Exception {
+    assertAclOperation(
+        "GetDefaultObjectACL",
+        1L,
+        s -> assertThat(s.getDefaultAcl(GRPC_BUCKET_NAME, ACL_ENTITY)).isNotNull());
+  }
+
+  @Test
+  public void grpc_listDefaultObjectAcls_recordsOperationMetrics() throws Exception {
+    assertAclOperation(
+        "ListDefaultObjectACLs",
+        1L,
+        s -> assertThat(s.listDefaultAcls(GRPC_BUCKET_NAME)).hasSize(1));
+  }
+
+  @Test
+  public void grpc_getObjectAcl_recordsOperationMetrics() throws Exception {
+    assertAclOperation(
+        "GetObjectACL", 1L, s -> assertThat(s.getAcl(GRPC_BLOB_ID, ACL_ENTITY)).isNotNull());
+  }
+
+  @Test
+  public void grpc_listObjectAcls_recordsOperationMetrics() throws Exception {
+    assertAclOperation("ListObjectACLs", 1L, s -> assertThat(s.listAcls(GRPC_BLOB_ID)).hasSize(1));
+  }
+
+  @Test
+  public void grpc_composeObject_recordsOperationMetrics() throws Exception {
+    assertSingleStepOp(
+        "ComposeObject",
+        s ->
+            assertThat(
+                    s.compose(
+                        ComposeRequest.of(
+                            GRPC_BUCKET_NAME, ImmutableList.of("s1", "s2"), GRPC_BLOB_NAME)))
+                .isNotNull());
+  }
+
+  @Test
+  public void grpc_lockRetentionPolicy_recordsOperationMetrics() throws Exception {
+    assertSingleStepOp(
+        "LockBucketRetentionPolicy",
+        s ->
+            assertThat(
+                    s.lockRetentionPolicy(
+                        BucketInfo.newBuilder(GRPC_BUCKET_NAME).setMetageneration(1L).build()))
+                .isNotNull());
+  }
+
+  @Test
+  public void grpc_getIamPolicy_recordsOperationMetrics() throws Exception {
+    assertSingleStepOp(
+        "GetIamPolicy", s -> assertThat(s.getIamPolicy(GRPC_BUCKET_NAME)).isNotNull());
+  }
+
+  @Test
+  public void grpc_setIamPolicy_recordsOperationMetrics() throws Exception {
+    assertSingleStepOp(
+        "SetIamPolicy",
+        s -> assertThat(s.setIamPolicy(GRPC_BUCKET_NAME, Policy.newBuilder().build())).isNotNull());
+  }
+
+  @Test
+  public void grpc_testIamPermissions_recordsOperationMetrics() throws Exception {
+    assertSingleStepOp(
+        "TestIamPermissions",
+        s ->
+            assertThat(
+                    s.testIamPermissions(GRPC_BUCKET_NAME, ImmutableList.of("storage.objects.get")))
+                .containsExactly(true));
   }
 
   @Test
@@ -1735,12 +1807,6 @@ public class StorageImplMetricsTest {
     void run(GrpcStorageImpl storage) throws Exception;
   }
 
-  private void resetGrpcMeter() {
-    grpcMeterProvider.close();
-    grpcMetricReader = InMemoryMetricReader.create();
-    grpcMeterProvider = SdkMeterProvider.builder().registerMetricReader(grpcMetricReader).build();
-  }
-
   private static String encodeEntity(Acl.Entity entity) {
     return Conversions.grpc().entity().encode(entity);
   }
@@ -1984,14 +2050,115 @@ public class StorageImplMetricsTest {
     }
   }
 
+  private static StorageImplBase aclService() {
+    String entity = encodeEntity(ACL_ENTITY);
+    com.google.storage.v2.BucketAccessControl bucketAcl =
+        com.google.storage.v2.BucketAccessControl.newBuilder()
+            .setEntity(entity)
+            .setRole("READER")
+            .build();
+    com.google.storage.v2.ObjectAccessControl objectAcl =
+        com.google.storage.v2.ObjectAccessControl.newBuilder()
+            .setEntity(entity)
+            .setRole("READER")
+            .build();
+    com.google.storage.v2.Bucket bucketWithAcls =
+        grpcBucketProto(GRPC_BUCKET_NAME).toBuilder()
+            .addAcl(bucketAcl)
+            .addDefaultObjectAcl(objectAcl)
+            .build();
+    Object objectWithAcls = grpcObjectProto(GRPC_BLOB_NAME).toBuilder().addAcl(objectAcl).build();
+    return new StorageImplBase() {
+      @Override
+      public void getBucket(
+          GetBucketRequest request, StreamObserver<com.google.storage.v2.Bucket> responseObserver) {
+        respondUnary(responseObserver, bucketWithAcls);
+      }
+
+      @Override
+      public void updateBucket(
+          UpdateBucketRequest request,
+          StreamObserver<com.google.storage.v2.Bucket> responseObserver) {
+        respondUnary(responseObserver, bucketWithAcls);
+      }
+
+      @Override
+      public void getObject(GetObjectRequest request, StreamObserver<Object> responseObserver) {
+        respondUnary(responseObserver, objectWithAcls);
+      }
+
+      @Override
+      public void updateObject(
+          UpdateObjectRequest request, StreamObserver<Object> responseObserver) {
+        respondUnary(responseObserver, objectWithAcls);
+      }
+    };
+  }
+
+  private static StorageImplBase singleStepOpsService() {
+    com.google.iam.v1.Policy iamPolicy = com.google.iam.v1.Policy.getDefaultInstance();
+    return new StorageImplBase() {
+      @Override
+      public void composeObject(
+          ComposeObjectRequest request, StreamObserver<Object> responseObserver) {
+        respondUnary(responseObserver, grpcObjectProto(GRPC_BLOB_NAME));
+      }
+
+      @Override
+      public void lockBucketRetentionPolicy(
+          LockBucketRetentionPolicyRequest request,
+          StreamObserver<com.google.storage.v2.Bucket> responseObserver) {
+        respondUnary(responseObserver, grpcBucketProto(GRPC_BUCKET_NAME));
+      }
+
+      @Override
+      public void getIamPolicy(
+          GetIamPolicyRequest request, StreamObserver<com.google.iam.v1.Policy> responseObserver) {
+        respondUnary(responseObserver, iamPolicy);
+      }
+
+      @Override
+      public void setIamPolicy(
+          SetIamPolicyRequest request, StreamObserver<com.google.iam.v1.Policy> responseObserver) {
+        respondUnary(responseObserver, iamPolicy);
+      }
+
+      @Override
+      public void testIamPermissions(
+          TestIamPermissionsRequest request,
+          StreamObserver<TestIamPermissionsResponse> responseObserver) {
+        respondUnary(
+            responseObserver,
+            TestIamPermissionsResponse.newBuilder().addPermissions("storage.objects.get").build());
+      }
+    };
+  }
+
+  private void assertAclOperation(
+      String operation, long expectedAttempts, ThrowingStorageAction action) throws Exception {
+    assertGrpcOperationAndAttempt(aclService(), operation, expectedAttempts, action);
+  }
+
+  private void assertSingleStepOp(String operation, ThrowingStorageAction action) throws Exception {
+    assertGrpcOperationAndAttempt(singleStepOpsService(), operation, 1L, action);
+  }
+
   private void assertWriteObjectEntryPoint(ThrowingStorageAction action, long expectedAttempts)
       throws Exception {
-    resetGrpcMeter();
-    try (FakeServer server = FakeServer.of(uploadService());
+    assertGrpcOperationAndAttempt(uploadService(), "WriteObject", expectedAttempts, action);
+  }
+
+  private void assertGrpcOperationAndAttempt(
+      StorageImplBase service,
+      String operation,
+      long expectedAttempts,
+      ThrowingStorageAction action)
+      throws Exception {
+    try (FakeServer server = FakeServer.of(service);
         GrpcStorageImpl storage = newGrpcStorage(server)) {
       action.run(storage);
-      assertGrpcOperationCount("WriteObject", STATUS_OK, 1L);
-      assertGrpcAttemptCount("WriteObject", expectedAttempts);
+      assertGrpcOperationCount(operation, STATUS_OK, 1L);
+      assertGrpcAttemptCount(operation, expectedAttempts);
     }
   }
 
