@@ -32,6 +32,7 @@ import com.google.cloud.bigtable.data.v2.stub.MetadataExtractorInterceptor;
 import com.google.cloud.bigtable.data.v2.stub.MetadataExtractorInterceptor.SidebandData;
 import com.google.cloud.bigtable.data.v2.stub.metrics.BigtableTracer;
 import com.google.common.base.Stopwatch;
+import com.google.common.collect.Comparators;
 import com.google.common.math.IntMath;
 import io.grpc.Deadline;
 import java.time.Duration;
@@ -50,7 +51,6 @@ class BuiltinMetricsTracer extends BigtableTracer {
   private static final MethodInfo READ_ROWS =
       MethodInfo.builder().setName("Bigtable.ReadRows").setStreaming(true).build();
   private static final Scope NOOP_SCOPE = () -> {};
-  private static final SidebandData EMPTY_SIDEBAND_DATA = new SidebandData();
 
   private final PublicRecorderRegistry recorder;
   @Nullable private final BuiltinRecorderRegistry builtinRecorder;
@@ -91,9 +91,9 @@ class BuiltinMetricsTracer extends BigtableTracer {
   private final AtomicLong grpcMessageSentDelay = new AtomicLong(0);
 
   private Deadline operationDeadline = null;
-  private volatile long remainingDeadlineAtAttemptStartNanos = 0L;
+  private volatile Duration remainingDeadlineAtAttemptStart = Duration.ZERO;
 
-  private volatile SidebandData sidebandData = EMPTY_SIDEBAND_DATA;
+  private volatile MetadataExtractorInterceptor.SidebandData sidebandData = new SidebandData();
 
   BuiltinMetricsTracer(
       PublicRecorderRegistry recorder,
@@ -160,8 +160,8 @@ class BuiltinMetricsTracer extends BigtableTracer {
     attemptCount++;
     attemptTimer.reset().start();
     if (operationDeadline != null) {
-      remainingDeadlineAtAttemptStartNanos =
-          TimeUnit.MILLISECONDS.toNanos(operationDeadline.timeRemaining(TimeUnit.MILLISECONDS));
+      remainingDeadlineAtAttemptStart =
+          Duration.ofMillis(operationDeadline.timeRemaining(TimeUnit.MILLISECONDS));
     }
     if (request != null) {
       String extracted = Util.extractTableId(request);
@@ -298,7 +298,7 @@ class BuiltinMetricsTracer extends BigtableTracer {
     if (operationDeadline == null && !totalTimeoutDuration.isZero()) {
       this.operationDeadline =
           Deadline.after(totalTimeoutDuration.toMillis(), TimeUnit.MILLISECONDS);
-      this.remainingDeadlineAtAttemptStartNanos = totalTimeoutDuration.toNanos();
+      this.remainingDeadlineAtAttemptStart = totalTimeoutDuration;
     }
   }
 
@@ -386,7 +386,8 @@ class BuiltinMetricsTracer extends BigtableTracer {
       // send a new attempt. In this case we'll record 0.
       if (operationDeadline != null) {
         builtinRecorder.remainingDeadline.record(
-            statusStreamingAttrs.get(), Math.max(remainingDeadlineAtAttemptStartNanos, 0L));
+            statusStreamingAttrs.get(),
+            Comparators.max(remainingDeadlineAtAttemptStart, Duration.ZERO).toNanos());
       }
     }
 
