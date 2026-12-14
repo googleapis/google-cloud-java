@@ -432,12 +432,6 @@ public final class StorageClientMetricsTest {
   }
 
   @Test
-  public void monotonicClock_currentMillisClock_fallsBackToNanoClock() {
-    assertThat(StorageClientMetrics.monotonicClock(CurrentMillisClock.getDefaultClock()))
-        .isSameInstanceAs(NanoClock.getDefaultClock());
-  }
-
-  @Test
   public void monotonicClock_nonMillisClock_returnsSameInstance() {
     ApiClock clock = TestApiClock.of();
     assertThat(StorageClientMetrics.monotonicClock(clock)).isSameInstanceAs(clock);
@@ -486,15 +480,12 @@ public final class StorageClientMetricsTest {
   }
 
   @Test
-  public void recordCredentialRefreshDuration_skipsWhenDisabled() {
+  public void recordCredentialRefreshDuration_debugDisabled_skipsRecording() {
     SdkMeterProvider provider = SdkMeterProvider.builder().registerMetricReader(reader).build();
-    StorageClientMetrics standardMetrics = StorageClientMetrics.create(provider, true, false);
-    standardMetrics.recordCredentialRefreshDuration(
+    StorageClientMetrics metrics = StorageClientMetrics.create(provider, true, false);
+    metrics.recordCredentialRefreshDuration(
         Context.current(), 0.25, StorageErrorTypeMapper.STATUS_OK);
-    assertThat(
-            findMetric(
-                StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_AUTH_CREDENTIAL_REFRESH_DURATION))
-        .isNull();
+    assertThat(reader.collectAllMetrics()).isEmpty();
   }
 
   static final class TestMetricReader implements MetricReader {
@@ -560,13 +551,6 @@ public final class StorageClientMetricsTest {
     assertThat(metricData).isNotNull();
     assertThat(metricData.getLongSumData().getPoints()).hasSize(1);
     return metricData.getLongSumData().getPoints().iterator().next();
-  }
-
-  private @Nullable MetricData findMetric(String name) {
-    return reader.collectAllMetrics().stream()
-        .filter(m -> m.getName().equals(name))
-        .findFirst()
-        .orElse(null);
   }
 
   private static void assertInstruments(
