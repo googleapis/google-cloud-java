@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccountServicesServiceClient accountServicesServiceClient =
  *     AccountServicesServiceClient.create()) {
  *   AccountServiceName name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]");
@@ -167,8 +167,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AccountServicesServiceSettings
  * to create(). For example:
@@ -180,13 +181,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AccountServicesServiceSettings accountServicesServiceSettings =
  *     AccountServicesServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AccountServicesServiceClient accountServicesServiceClient =
  *     AccountServicesServiceClient.create(accountServicesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountServicesServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -196,11 +200,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AccountServicesServiceSettings accountServicesServiceSettings =
  *     AccountServicesServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AccountServicesServiceClient accountServicesServiceClient =
  *     AccountServicesServiceClient.create(accountServicesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountServicesServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -211,11 +218,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AccountServicesServiceSettings accountServicesServiceSettings =
  *     AccountServicesServiceSettings.newHttpJsonBuilder().build();
  * AccountServicesServiceClient accountServicesServiceClient =
  *     AccountServicesServiceClient.create(accountServicesServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accountServicesServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -283,7 +292,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   AccountServiceName name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]");
@@ -314,7 +323,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   String name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]").toString();
@@ -342,7 +351,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   GetAccountServiceRequest request =
@@ -371,7 +380,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   GetAccountServiceRequest request =
@@ -400,7 +409,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -434,7 +443,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -466,7 +475,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ListAccountServicesRequest request =
@@ -501,7 +510,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ListAccountServicesRequest request =
@@ -535,7 +544,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ListAccountServicesRequest request =
@@ -576,7 +585,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -617,7 +626,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -658,7 +667,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ProposeAccountServiceRequest request =
@@ -689,7 +698,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ProposeAccountServiceRequest request =
@@ -721,7 +730,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   AccountServiceName name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]");
@@ -752,7 +761,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   String name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]").toString();
@@ -781,7 +790,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ApproveAccountServiceRequest request =
@@ -810,7 +819,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   ApproveAccountServiceRequest request =
@@ -840,7 +849,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   AccountServiceName name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]");
@@ -871,7 +880,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   String name = AccountServiceName.of("[ACCOUNT]", "[SERVICE]").toString();
@@ -900,7 +909,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   RejectAccountServiceRequest request =
@@ -929,7 +938,7 @@ public class AccountServicesServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccountServicesServiceClient accountServicesServiceClient =
    *     AccountServicesServiceClient.create()) {
    *   RejectAccountServiceRequest request =

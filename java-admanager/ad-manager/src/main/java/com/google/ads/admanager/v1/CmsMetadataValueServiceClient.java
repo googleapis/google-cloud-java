@@ -46,7 +46,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
  *     CmsMetadataValueServiceClient.create()) {
  *   CmsMetadataValueName name = CmsMetadataValueName.of("[NETWORK_CODE]", "[CMS_METADATA_VALUE]");
@@ -147,8 +147,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * CmsMetadataValueServiceSettings to create(). For example:
@@ -160,13 +161,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CmsMetadataValueServiceSettings cmsMetadataValueServiceSettings =
  *     CmsMetadataValueServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
  *     CmsMetadataValueServiceClient.create(cmsMetadataValueServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cmsMetadataValueServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -176,11 +180,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CmsMetadataValueServiceSettings cmsMetadataValueServiceSettings =
  *     CmsMetadataValueServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
  *     CmsMetadataValueServiceClient.create(cmsMetadataValueServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cmsMetadataValueServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -248,7 +255,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   CmsMetadataValueName name = CmsMetadataValueName.of("[NETWORK_CODE]", "[CMS_METADATA_VALUE]");
@@ -279,7 +286,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   String name = CmsMetadataValueName.of("[NETWORK_CODE]", "[CMS_METADATA_VALUE]").toString();
@@ -308,7 +315,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   GetCmsMetadataValueRequest request =
@@ -337,7 +344,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   GetCmsMetadataValueRequest request =
@@ -367,7 +374,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -402,7 +409,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -434,7 +441,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   ListCmsMetadataValuesRequest request =
@@ -472,7 +479,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   ListCmsMetadataValuesRequest request =
@@ -509,7 +516,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   ListCmsMetadataValuesRequest request =
@@ -553,7 +560,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -590,7 +597,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -627,7 +634,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   BatchActivateCmsMetadataValuesRequest request =
@@ -659,7 +666,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   BatchActivateCmsMetadataValuesRequest request =
@@ -693,7 +700,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -730,7 +737,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -767,7 +774,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   BatchDeactivateCmsMetadataValuesRequest request =
@@ -799,7 +806,7 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CmsMetadataValueServiceClient cmsMetadataValueServiceClient =
    *     CmsMetadataValueServiceClient.create()) {
    *   BatchDeactivateCmsMetadataValuesRequest request =

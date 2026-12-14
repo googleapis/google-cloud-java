@@ -2936,6 +2936,68 @@ public final class AuthProvider extends com.google.protobuf.GeneratedMessage
     return workloadIds_.getByteString(index);
   }
 
+  public static final int POLICY_MEMBER_FIELD_NUMBER = 13;
+  private com.google.iam.v1.ResourcePolicyMember policyMember_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The IAM principal identifiers for this auth provider's
+   * resource identity, used to represent this resource in IAM policies.
+   * </pre>
+   *
+   * <code>
+   * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the policyMember field is set.
+   */
+  @java.lang.Override
+  public boolean hasPolicyMember() {
+    return ((bitField0_ & 0x00000010) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The IAM principal identifiers for this auth provider's
+   * resource identity, used to represent this resource in IAM policies.
+   * </pre>
+   *
+   * <code>
+   * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The policyMember.
+   */
+  @java.lang.Override
+  public com.google.iam.v1.ResourcePolicyMember getPolicyMember() {
+    return policyMember_ == null
+        ? com.google.iam.v1.ResourcePolicyMember.getDefaultInstance()
+        : policyMember_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The IAM principal identifiers for this auth provider's
+   * resource identity, used to represent this resource in IAM policies.
+   * </pre>
+   *
+   * <code>
+   * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.iam.v1.ResourcePolicyMemberOrBuilder getPolicyMemberOrBuilder() {
+    return policyMember_ == null
+        ? com.google.iam.v1.ResourcePolicyMember.getDefaultInstance()
+        : policyMember_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -2985,6 +3047,9 @@ public final class AuthProvider extends com.google.protobuf.GeneratedMessage
     }
     for (int i = 0; i < workloadIds_.size(); i++) {
       com.google.protobuf.GeneratedMessage.writeString(output, 12, workloadIds_.getRaw(i));
+    }
+    if (((bitField0_ & 0x00000010) != 0)) {
+      output.writeMessage(13, getPolicyMember());
     }
     getUnknownFields().writeTo(output);
   }
@@ -3055,6 +3120,9 @@ public final class AuthProvider extends com.google.protobuf.GeneratedMessage
       size += dataSize;
       size += 1 * getWorkloadIdsList().size();
     }
+    if (((bitField0_ & 0x00000010) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(13, getPolicyMember());
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -3095,6 +3163,10 @@ public final class AuthProvider extends com.google.protobuf.GeneratedMessage
     }
     if (state_ != other.state_) return false;
     if (!getWorkloadIdsList().equals(other.getWorkloadIdsList())) return false;
+    if (hasPolicyMember() != other.hasPolicyMember()) return false;
+    if (hasPolicyMember()) {
+      if (!getPolicyMember().equals(other.getPolicyMember())) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -3145,6 +3217,10 @@ public final class AuthProvider extends com.google.protobuf.GeneratedMessage
     if (getWorkloadIdsCount() > 0) {
       hash = (37 * hash) + WORKLOAD_IDS_FIELD_NUMBER;
       hash = (53 * hash) + getWorkloadIdsList().hashCode();
+    }
+    if (hasPolicyMember()) {
+      hash = (37 * hash) + POLICY_MEMBER_FIELD_NUMBER;
+      hash = (53 * hash) + getPolicyMember().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -3313,6 +3389,7 @@ public final class AuthProvider extends com.google.protobuf.GeneratedMessage
         internalGetUpdateTimeFieldBuilder();
         internalGetAuthProviderTypeParamsFieldBuilder();
         internalGetExpireTimeFieldBuilder();
+        internalGetPolicyMemberFieldBuilder();
       }
     }
 
@@ -3348,6 +3425,11 @@ public final class AuthProvider extends com.google.protobuf.GeneratedMessage
       }
       state_ = 0;
       workloadIds_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      policyMember_ = null;
+      if (policyMemberBuilder_ != null) {
+        policyMemberBuilder_.dispose();
+        policyMemberBuilder_ = null;
+      }
       return this;
     }
 
@@ -3432,6 +3514,11 @@ public final class AuthProvider extends com.google.protobuf.GeneratedMessage
         workloadIds_.makeImmutable();
         result.workloadIds_ = workloadIds_;
       }
+      if (((from_bitField0_ & 0x00001000) != 0)) {
+        result.policyMember_ =
+            policyMemberBuilder_ == null ? policyMember_ : policyMemberBuilder_.build();
+        to_bitField0_ |= 0x00000010;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -3506,6 +3593,9 @@ public final class AuthProvider extends com.google.protobuf.GeneratedMessage
           workloadIds_.addAll(other.workloadIds_);
         }
         onChanged();
+      }
+      if (other.hasPolicyMember()) {
+        mergePolicyMember(other.getPolicyMember());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -3619,6 +3709,13 @@ public final class AuthProvider extends com.google.protobuf.GeneratedMessage
                 workloadIds_.add(s);
                 break;
               } // case 98
+            case 106:
+              {
+                input.readMessage(
+                    internalGetPolicyMemberFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00001000;
+                break;
+              } // case 106
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -5738,6 +5835,227 @@ public final class AuthProvider extends com.google.protobuf.GeneratedMessage
       bitField0_ |= 0x00000800;
       onChanged();
       return this;
+    }
+
+    private com.google.iam.v1.ResourcePolicyMember policyMember_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.iam.v1.ResourcePolicyMember,
+            com.google.iam.v1.ResourcePolicyMember.Builder,
+            com.google.iam.v1.ResourcePolicyMemberOrBuilder>
+        policyMemberBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The IAM principal identifiers for this auth provider's
+     * resource identity, used to represent this resource in IAM policies.
+     * </pre>
+     *
+     * <code>
+     * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the policyMember field is set.
+     */
+    public boolean hasPolicyMember() {
+      return ((bitField0_ & 0x00001000) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The IAM principal identifiers for this auth provider's
+     * resource identity, used to represent this resource in IAM policies.
+     * </pre>
+     *
+     * <code>
+     * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The policyMember.
+     */
+    public com.google.iam.v1.ResourcePolicyMember getPolicyMember() {
+      if (policyMemberBuilder_ == null) {
+        return policyMember_ == null
+            ? com.google.iam.v1.ResourcePolicyMember.getDefaultInstance()
+            : policyMember_;
+      } else {
+        return policyMemberBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The IAM principal identifiers for this auth provider's
+     * resource identity, used to represent this resource in IAM policies.
+     * </pre>
+     *
+     * <code>
+     * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setPolicyMember(com.google.iam.v1.ResourcePolicyMember value) {
+      if (policyMemberBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        policyMember_ = value;
+      } else {
+        policyMemberBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00001000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The IAM principal identifiers for this auth provider's
+     * resource identity, used to represent this resource in IAM policies.
+     * </pre>
+     *
+     * <code>
+     * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder setPolicyMember(com.google.iam.v1.ResourcePolicyMember.Builder builderForValue) {
+      if (policyMemberBuilder_ == null) {
+        policyMember_ = builderForValue.build();
+      } else {
+        policyMemberBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00001000;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The IAM principal identifiers for this auth provider's
+     * resource identity, used to represent this resource in IAM policies.
+     * </pre>
+     *
+     * <code>
+     * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder mergePolicyMember(com.google.iam.v1.ResourcePolicyMember value) {
+      if (policyMemberBuilder_ == null) {
+        if (((bitField0_ & 0x00001000) != 0)
+            && policyMember_ != null
+            && policyMember_ != com.google.iam.v1.ResourcePolicyMember.getDefaultInstance()) {
+          getPolicyMemberBuilder().mergeFrom(value);
+        } else {
+          policyMember_ = value;
+        }
+      } else {
+        policyMemberBuilder_.mergeFrom(value);
+      }
+      if (policyMember_ != null) {
+        bitField0_ |= 0x00001000;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The IAM principal identifiers for this auth provider's
+     * resource identity, used to represent this resource in IAM policies.
+     * </pre>
+     *
+     * <code>
+     * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public Builder clearPolicyMember() {
+      bitField0_ = (bitField0_ & ~0x00001000);
+      policyMember_ = null;
+      if (policyMemberBuilder_ != null) {
+        policyMemberBuilder_.dispose();
+        policyMemberBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The IAM principal identifiers for this auth provider's
+     * resource identity, used to represent this resource in IAM policies.
+     * </pre>
+     *
+     * <code>
+     * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.iam.v1.ResourcePolicyMember.Builder getPolicyMemberBuilder() {
+      bitField0_ |= 0x00001000;
+      onChanged();
+      return internalGetPolicyMemberFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The IAM principal identifiers for this auth provider's
+     * resource identity, used to represent this resource in IAM policies.
+     * </pre>
+     *
+     * <code>
+     * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    public com.google.iam.v1.ResourcePolicyMemberOrBuilder getPolicyMemberOrBuilder() {
+      if (policyMemberBuilder_ != null) {
+        return policyMemberBuilder_.getMessageOrBuilder();
+      } else {
+        return policyMember_ == null
+            ? com.google.iam.v1.ResourcePolicyMember.getDefaultInstance()
+            : policyMember_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The IAM principal identifiers for this auth provider's
+     * resource identity, used to represent this resource in IAM policies.
+     * </pre>
+     *
+     * <code>
+     * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.iam.v1.ResourcePolicyMember,
+            com.google.iam.v1.ResourcePolicyMember.Builder,
+            com.google.iam.v1.ResourcePolicyMemberOrBuilder>
+        internalGetPolicyMemberFieldBuilder() {
+      if (policyMemberBuilder_ == null) {
+        policyMemberBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.iam.v1.ResourcePolicyMember,
+                com.google.iam.v1.ResourcePolicyMember.Builder,
+                com.google.iam.v1.ResourcePolicyMemberOrBuilder>(
+                getPolicyMember(), getParentForChildren(), isClean());
+        policyMember_ = null;
+      }
+      return policyMemberBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.cloud.agentidentity.v1.AuthProvider)

@@ -51,7 +51,8 @@ import org.jspecify.annotations.Nullable;
 class GoldenSignalsMetricsRecorder {
   static final String CLIENT_REQUEST_DURATION_METRIC_NAME = "gcp.client.request.duration";
   static final String CLIENT_REQUEST_DURATION_METRIC_DESCRIPTION =
-      "Measures the total time taken for a logical client request, including any retries, backoff, and pre/post-processing";
+      "Measures the total time taken for a logical client request, including any retries, backoff,"
+          + " and pre/post-processing";
 
   static final List<Double> BOUNDARIES =
       Arrays.asList(

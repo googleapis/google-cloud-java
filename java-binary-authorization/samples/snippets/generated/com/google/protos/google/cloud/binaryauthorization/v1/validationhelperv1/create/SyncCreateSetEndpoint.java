@@ -19,7 +19,6 @@ package com.google.protos.google.cloud.binaryauthorization.v1.samples;
 // [START binaryauthorization_v1_generated_ValidationHelperV1_Create_SetEndpoint_sync]
 import com.google.protos.google.cloud.binaryauthorization.v1.ValidationHelperV1Client;
 import com.google.protos.google.cloud.binaryauthorization.v1.ValidationHelperV1Settings;
-import com.google.protos.google.cloud.binaryauthorization.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ValidationHelperV1Settings validationHelperV1Settings =
         ValidationHelperV1Settings.newBuilder().setEndpoint(myEndpoint).build();
     ValidationHelperV1Client validationHelperV1Client =
         ValidationHelperV1Client.create(validationHelperV1Settings);
+    // Reuse the client across requests, and close it on application shutdown.
+    validationHelperV1Client.close();
   }
 }
 // [END binaryauthorization_v1_generated_ValidationHelperV1_Create_SetEndpoint_sync]

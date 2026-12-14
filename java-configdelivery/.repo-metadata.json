@@ -12,5 +12,6 @@
   "distribution_name": "com.google.cloud:google-cloud-configdelivery",
   "api_id": "configdelivery.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1400250",
   "rest_documentation": "https://cloud.google.com/kubernetes-engine/enterprise/config-sync/docs/reference/rest"
 }

@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
  *   String project = "project-309310695";
  *   String sslCertificate = "sslCertificate-1304941589";
@@ -98,7 +98,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteSslCertificateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String sslCertificate)
  *      </ul>
@@ -135,7 +135,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertSslCertificateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, SslCertificate sslCertificateResource)
  *      </ul>
@@ -170,8 +170,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SslCertificatesSettings to
  * create(). For example:
@@ -183,13 +184,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SslCertificatesSettings sslCertificatesSettings =
  *     SslCertificatesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SslCertificatesClient sslCertificatesClient =
  *     SslCertificatesClient.create(sslCertificatesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sslCertificatesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -199,11 +203,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SslCertificatesSettings sslCertificatesSettings =
  *     SslCertificatesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SslCertificatesClient sslCertificatesClient =
  *     SslCertificatesClient.create(sslCertificatesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * sslCertificatesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -274,7 +281,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   String project = "project-309310695";
    *   for (Map.Entry<String, SslCertificatesScopedList> element :
@@ -308,7 +315,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   AggregatedListSslCertificatesRequest request =
    *       AggregatedListSslCertificatesRequest.newBuilder()
@@ -350,7 +357,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   AggregatedListSslCertificatesRequest request =
    *       AggregatedListSslCertificatesRequest.newBuilder()
@@ -391,7 +398,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   AggregatedListSslCertificatesRequest request =
    *       AggregatedListSslCertificatesRequest.newBuilder()
@@ -435,7 +442,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   String project = "project-309310695";
    *   String sslCertificate = "sslCertificate-1304941589";
@@ -468,7 +475,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   DeleteSslCertificateRequest request =
    *       DeleteSslCertificateRequest.newBuilder()
@@ -499,7 +506,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   DeleteSslCertificateRequest request =
    *       DeleteSslCertificateRequest.newBuilder()
@@ -530,7 +537,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   DeleteSslCertificateRequest request =
    *       DeleteSslCertificateRequest.newBuilder()
@@ -559,7 +566,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   String project = "project-309310695";
    *   String sslCertificate = "sslCertificate-1304941589";
@@ -591,7 +598,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   GetSslCertificateRequest request =
    *       GetSslCertificateRequest.newBuilder()
@@ -620,7 +627,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   GetSslCertificateRequest request =
    *       GetSslCertificateRequest.newBuilder()
@@ -649,7 +656,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   String project = "project-309310695";
    *   SslCertificate sslCertificateResource = SslCertificate.newBuilder().build();
@@ -683,7 +690,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   InsertSslCertificateRequest request =
    *       InsertSslCertificateRequest.newBuilder()
@@ -715,7 +722,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   InsertSslCertificateRequest request =
    *       InsertSslCertificateRequest.newBuilder()
@@ -747,7 +754,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   InsertSslCertificateRequest request =
    *       InsertSslCertificateRequest.newBuilder()
@@ -776,7 +783,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   String project = "project-309310695";
    *   for (SslCertificate element : sslCertificatesClient.list(project).iterateAll()) {
@@ -805,7 +812,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   ListSslCertificatesRequest request =
    *       ListSslCertificatesRequest.newBuilder()
@@ -839,7 +846,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   ListSslCertificatesRequest request =
    *       ListSslCertificatesRequest.newBuilder()
@@ -873,7 +880,7 @@ public class SslCertificatesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SslCertificatesClient sslCertificatesClient = SslCertificatesClient.create()) {
    *   ListSslCertificatesRequest request =
    *       ListSslCertificatesRequest.newBuilder()

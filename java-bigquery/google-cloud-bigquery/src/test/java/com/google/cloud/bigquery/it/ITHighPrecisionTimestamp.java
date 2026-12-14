@@ -207,7 +207,8 @@ class ITHighPrecisionTimestamp {
   void queryNamedParameter_highPrecisionTimestamp() throws InterruptedException {
     String query =
         String.format(
-            "SELECT * FROM %s.%s WHERE timestampHighPrecisionField >= CAST(@timestampParam AS TIMESTAMP(12))",
+            "SELECT * FROM %s.%s WHERE timestampHighPrecisionField >= CAST(@timestampParam AS"
+                + " TIMESTAMP(12))",
             DATASET, defaultTableId.getTable());
 
     QueryJobConfiguration queryConfig =
@@ -262,7 +263,8 @@ class ITHighPrecisionTimestamp {
   void queryNamedParameter_highPrecisionTimestamp_microsLong() throws InterruptedException {
     String query =
         String.format(
-            "SELECT * FROM %s.%s WHERE timestampHighPrecisionField >= CAST(@timestampParam AS TIMESTAMP(12))",
+            "SELECT * FROM %s.%s WHERE timestampHighPrecisionField >= CAST(@timestampParam AS"
+                + " TIMESTAMP(12))",
             DATASET, defaultTableId.getTable());
 
     QueryJobConfiguration queryConfig =
@@ -293,7 +295,8 @@ class ITHighPrecisionTimestamp {
   void queryNamedParameter_highPrecisionTimestamp_microsISOString() throws InterruptedException {
     String query =
         String.format(
-            "SELECT * FROM %s.%s WHERE timestampHighPrecisionField >= CAST(@timestampParam AS TIMESTAMP(12))",
+            "SELECT * FROM %s.%s WHERE timestampHighPrecisionField >= CAST(@timestampParam AS"
+                + " TIMESTAMP(12))",
             DATASET, defaultTableId.getTable());
 
     QueryJobConfiguration queryConfig =

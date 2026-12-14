@@ -18,9 +18,9 @@ package com.google.cloud.policytroubleshooter.v1.samples;
 
 // [START policytroubleshooter_v1_generated_IamChecker_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.policytroubleshooter.v1.IamCheckerClient;
 import com.google.cloud.policytroubleshooter.v1.IamCheckerSettings;
-import com.google.cloud.policytroubleshooter.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     IamCheckerSettings iamCheckerSettings =
         IamCheckerSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     IamCheckerClient iamCheckerClient = IamCheckerClient.create(iamCheckerSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    iamCheckerClient.close();
   }
 }
 // [END policytroubleshooter_v1_generated_IamChecker_Create_SetCredentialsProvider_sync]

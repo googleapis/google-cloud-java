@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
  *   ManagementServerName name =
  *       ManagementServerName.of("[PROJECT]", "[LOCATION]", "[MANAGEMENTSERVER]");
@@ -127,7 +127,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createManagementServerAsync(CreateManagementServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createManagementServerAsync(LocationName parent, ManagementServer managementServer, String managementServerId)
  *           <li><p> createManagementServerAsync(String parent, ManagementServer managementServer, String managementServerId)
@@ -147,7 +147,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteManagementServerAsync(DeleteManagementServerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteManagementServerAsync(ManagementServerName name)
  *           <li><p> deleteManagementServerAsync(String name)
@@ -167,7 +167,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createRestoreTemplateAsync(CreateRestoreTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRestoreTemplateAsync(LocationName parent, RestoreTemplate restoreTemplate, String restoreTemplateId)
  *           <li><p> createRestoreTemplateAsync(String parent, RestoreTemplate restoreTemplate, String restoreTemplateId)
@@ -226,7 +226,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateRestoreTemplateAsync(UpdateRestoreTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRestoreTemplateAsync(RestoreTemplate restoreTemplate, FieldMask updateMask)
  *      </ul>
@@ -245,7 +245,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRestoreTemplateAsync(DeleteRestoreTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRestoreTemplateAsync(RestoreTemplateName name)
  *           <li><p> deleteRestoreTemplateAsync(String name)
@@ -265,7 +265,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> runRestoreTemplateAsync(RunRestoreTemplateRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runRestoreTemplateAsync(RestoreTemplateName name)
  *           <li><p> runRestoreTemplateAsync(String name)
@@ -324,7 +324,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> triggerRestoreCleanupAsync(TriggerRestoreCleanupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> triggerRestoreCleanupAsync(RestoreTemplateExecutionName name)
  *           <li><p> triggerRestoreCleanupAsync(String name)
@@ -344,7 +344,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createRestoreVerificationPlanAsync(CreateRestoreVerificationPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRestoreVerificationPlanAsync(LocationName parent, RestoreVerificationPlan restoreVerificationPlan, String restoreVerificationPlanId)
  *           <li><p> createRestoreVerificationPlanAsync(String parent, RestoreVerificationPlan restoreVerificationPlan, String restoreVerificationPlanId)
@@ -364,7 +364,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createRestoreVerificationPlanAssociationAsync(CreateRestoreVerificationPlanAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRestoreVerificationPlanAssociationAsync(RestoreVerificationPlanName parent, RestoreVerificationPlanAssociation restoreVerificationPlanAssociation, String restoreVerificationPlanAssociationId)
  *           <li><p> createRestoreVerificationPlanAssociationAsync(String parent, RestoreVerificationPlanAssociation restoreVerificationPlanAssociation, String restoreVerificationPlanAssociationId)
@@ -423,7 +423,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRestoreVerificationPlanAssociationAsync(DeleteRestoreVerificationPlanAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRestoreVerificationPlanAssociationAsync(RestoreVerificationPlanAssociationName name)
  *           <li><p> deleteRestoreVerificationPlanAssociationAsync(String name)
@@ -443,7 +443,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> triggerRestoreVerificationAsync(TriggerRestoreVerificationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> triggerRestoreVerificationAsync(RestoreVerificationPlanAssociationName name)
  *           <li><p> triggerRestoreVerificationAsync(String name)
@@ -502,7 +502,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteRestoreVerificationPlanAsync(DeleteRestoreVerificationPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteRestoreVerificationPlanAsync(RestoreVerificationPlanName name)
  *           <li><p> deleteRestoreVerificationPlanAsync(String name)
@@ -522,7 +522,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBackupVaultAsync(CreateBackupVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupVaultAsync(LocationName parent, BackupVault backupVault, String backupVaultId)
  *           <li><p> createBackupVaultAsync(String parent, BackupVault backupVault, String backupVaultId)
@@ -601,7 +601,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBackupVaultAsync(UpdateBackupVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupVaultAsync(BackupVault backupVault, FieldMask updateMask)
  *      </ul>
@@ -620,7 +620,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBackupVaultAsync(DeleteBackupVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupVaultAsync(BackupVaultName name)
  *           <li><p> deleteBackupVaultAsync(String name)
@@ -679,7 +679,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDataSourceAsync(UpdateDataSourceRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDataSourceAsync(DataSource dataSource, FieldMask updateMask)
  *      </ul>
@@ -757,7 +757,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBackupAsync(UpdateBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupAsync(Backup backup, FieldMask updateMask)
  *      </ul>
@@ -776,7 +776,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBackupAsync(DeleteBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupAsync(BackupName name)
  *           <li><p> deleteBackupAsync(String name)
@@ -796,7 +796,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> restoreBackupAsync(RestoreBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> restoreBackupAsync(BackupName name)
  *           <li><p> restoreBackupAsync(String name)
@@ -816,7 +816,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBackupPlanAsync(CreateBackupPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupPlanAsync(LocationName parent, BackupPlan backupPlan, String backupPlanId)
  *           <li><p> createBackupPlanAsync(String parent, BackupPlan backupPlan, String backupPlanId)
@@ -836,7 +836,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBackupPlanAsync(UpdateBackupPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupPlanAsync(BackupPlan backupPlan, FieldMask updateMask)
  *      </ul>
@@ -894,7 +894,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBackupPlanAsync(DeleteBackupPlanRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupPlanAsync(BackupPlanName name)
  *           <li><p> deleteBackupPlanAsync(String name)
@@ -953,7 +953,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBackupPlanAssociationAsync(CreateBackupPlanAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBackupPlanAssociationAsync(LocationName parent, BackupPlanAssociation backupPlanAssociation, String backupPlanAssociationId)
  *           <li><p> createBackupPlanAssociationAsync(String parent, BackupPlanAssociation backupPlanAssociation, String backupPlanAssociationId)
@@ -973,7 +973,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBackupPlanAssociationAsync(UpdateBackupPlanAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBackupPlanAssociationAsync(BackupPlanAssociation backupPlanAssociation, FieldMask updateMask)
  *      </ul>
@@ -1051,7 +1051,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBackupPlanAssociationAsync(DeleteBackupPlanAssociationRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBackupPlanAssociationAsync(BackupPlanAssociationName name)
  *           <li><p> deleteBackupPlanAssociationAsync(String name)
@@ -1071,7 +1071,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> triggerBackupAsync(TriggerBackupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> triggerBackupAsync(BackupPlanAssociationName name, String ruleId)
  *           <li><p> triggerBackupAsync(String name, String ruleId)
@@ -1165,7 +1165,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAutoProtectionPolicyAsync(CreateAutoProtectionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAutoProtectionPolicyAsync(LocationName parent, AutoProtectionPolicy autoProtectionPolicy, String autoProtectionPolicyId)
  *           <li><p> createAutoProtectionPolicyAsync(String parent, AutoProtectionPolicy autoProtectionPolicy, String autoProtectionPolicyId)
@@ -1224,7 +1224,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAutoProtectionPolicyAsync(UpdateAutoProtectionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAutoProtectionPolicyAsync(AutoProtectionPolicy autoProtectionPolicy, FieldMask updateMask)
  *      </ul>
@@ -1243,7 +1243,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAutoProtectionPolicyAsync(DeleteAutoProtectionPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAutoProtectionPolicyAsync(AutoProtectionPolicyName name)
  *           <li><p> deleteAutoProtectionPolicyAsync(String name)
@@ -1263,7 +1263,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAutoProtectionPolicyBindingAsync(CreateAutoProtectionPolicyBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAutoProtectionPolicyBindingAsync(AutoProtectionPolicyName parent, AutoProtectionPolicyBinding autoProtectionPolicyBinding, String autoProtectionPolicyBindingId)
  *           <li><p> createAutoProtectionPolicyBindingAsync(String parent, AutoProtectionPolicyBinding autoProtectionPolicyBinding, String autoProtectionPolicyBindingId)
@@ -1342,7 +1342,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> initiateDeleteAutoProtectionPolicyBindingAsync(InitiateDeleteAutoProtectionPolicyBindingRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> initiateDeleteAutoProtectionPolicyBindingAsync(AutoProtectionPolicyBindingName name)
  *           <li><p> initiateDeleteAutoProtectionPolicyBindingAsync(String name)
@@ -1473,8 +1473,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BackupDRSettings to create().
  * For example:
@@ -1486,12 +1487,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BackupDRSettings backupDRSettings =
  *     BackupDRSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BackupDRClient backupDRClient = BackupDRClient.create(backupDRSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * backupDRClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1501,10 +1505,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BackupDRSettings backupDRSettings =
  *     BackupDRSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BackupDRClient backupDRClient = BackupDRClient.create(backupDRSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * backupDRClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1515,9 +1522,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * BackupDRSettings backupDRSettings = BackupDRSettings.newHttpJsonBuilder().build();
  * BackupDRClient backupDRClient = BackupDRClient.create(backupDRSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * backupDRClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1608,7 +1617,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ManagementServer element : backupDRClient.listManagementServers(parent).iterateAll()) {
@@ -1647,7 +1656,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ManagementServer element : backupDRClient.listManagementServers(parent).iterateAll()) {
@@ -1683,7 +1692,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListManagementServersRequest request =
    *       ListManagementServersRequest.newBuilder()
@@ -1718,7 +1727,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListManagementServersRequest request =
    *       ListManagementServersRequest.newBuilder()
@@ -1753,7 +1762,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListManagementServersRequest request =
    *       ListManagementServersRequest.newBuilder()
@@ -1795,7 +1804,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ManagementServerName name =
    *       ManagementServerName.of("[PROJECT]", "[LOCATION]", "[MANAGEMENTSERVER]");
@@ -1826,7 +1835,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       ManagementServerName.of("[PROJECT]", "[LOCATION]", "[MANAGEMENTSERVER]").toString();
@@ -1855,7 +1864,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetManagementServerRequest request =
    *       GetManagementServerRequest.newBuilder()
@@ -1885,7 +1894,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetManagementServerRequest request =
    *       GetManagementServerRequest.newBuilder()
@@ -1916,7 +1925,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ManagementServer managementServer = ManagementServer.newBuilder().build();
@@ -1959,7 +1968,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ManagementServer managementServer = ManagementServer.newBuilder().build();
@@ -2002,7 +2011,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateManagementServerRequest request =
    *       CreateManagementServerRequest.newBuilder()
@@ -2034,7 +2043,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateManagementServerRequest request =
    *       CreateManagementServerRequest.newBuilder()
@@ -2066,7 +2075,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateManagementServerRequest request =
    *       CreateManagementServerRequest.newBuilder()
@@ -2098,7 +2107,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ManagementServerName name =
    *       ManagementServerName.of("[PROJECT]", "[LOCATION]", "[MANAGEMENTSERVER]");
@@ -2129,7 +2138,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       ManagementServerName.of("[PROJECT]", "[LOCATION]", "[MANAGEMENTSERVER]").toString();
@@ -2157,7 +2166,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteManagementServerRequest request =
    *       DeleteManagementServerRequest.newBuilder()
@@ -2189,7 +2198,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteManagementServerRequest request =
    *       DeleteManagementServerRequest.newBuilder()
@@ -2221,7 +2230,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteManagementServerRequest request =
    *       DeleteManagementServerRequest.newBuilder()
@@ -2253,7 +2262,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   RestoreTemplate restoreTemplate = RestoreTemplate.newBuilder().build();
@@ -2294,7 +2303,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   RestoreTemplate restoreTemplate = RestoreTemplate.newBuilder().build();
@@ -2335,7 +2344,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreTemplateRequest request =
    *       CreateRestoreTemplateRequest.newBuilder()
@@ -2367,7 +2376,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreTemplateRequest request =
    *       CreateRestoreTemplateRequest.newBuilder()
@@ -2399,7 +2408,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreTemplateRequest request =
    *       CreateRestoreTemplateRequest.newBuilder()
@@ -2431,7 +2440,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplateName name =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]");
@@ -2462,7 +2471,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]").toString();
@@ -2491,7 +2500,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreTemplateRequest request =
    *       GetRestoreTemplateRequest.newBuilder()
@@ -2521,7 +2530,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreTemplateRequest request =
    *       GetRestoreTemplateRequest.newBuilder()
@@ -2552,7 +2561,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (RestoreTemplate element : backupDRClient.listRestoreTemplates(parent).iterateAll()) {
@@ -2585,7 +2594,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (RestoreTemplate element : backupDRClient.listRestoreTemplates(parent).iterateAll()) {
@@ -2615,7 +2624,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreTemplatesRequest request =
    *       ListRestoreTemplatesRequest.newBuilder()
@@ -2650,7 +2659,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreTemplatesRequest request =
    *       ListRestoreTemplatesRequest.newBuilder()
@@ -2685,7 +2694,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreTemplatesRequest request =
    *       ListRestoreTemplatesRequest.newBuilder()
@@ -2727,7 +2736,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplate restoreTemplate = RestoreTemplate.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2764,7 +2773,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateRestoreTemplateRequest request =
    *       UpdateRestoreTemplateRequest.newBuilder()
@@ -2796,7 +2805,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateRestoreTemplateRequest request =
    *       UpdateRestoreTemplateRequest.newBuilder()
@@ -2828,7 +2837,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateRestoreTemplateRequest request =
    *       UpdateRestoreTemplateRequest.newBuilder()
@@ -2860,7 +2869,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplateName name =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]");
@@ -2892,7 +2901,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]").toString();
@@ -2921,7 +2930,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreTemplateRequest request =
    *       DeleteRestoreTemplateRequest.newBuilder()
@@ -2954,7 +2963,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreTemplateRequest request =
    *       DeleteRestoreTemplateRequest.newBuilder()
@@ -2987,7 +2996,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreTemplateRequest request =
    *       DeleteRestoreTemplateRequest.newBuilder()
@@ -3020,7 +3029,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplateName name =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]");
@@ -3052,7 +3061,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]").toString();
@@ -3082,7 +3091,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RunRestoreTemplateRequest request =
    *       RunRestoreTemplateRequest.newBuilder()
@@ -3118,7 +3127,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RunRestoreTemplateRequest request =
    *       RunRestoreTemplateRequest.newBuilder()
@@ -3155,7 +3164,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RunRestoreTemplateRequest request =
    *       RunRestoreTemplateRequest.newBuilder()
@@ -3189,7 +3198,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplateExecutionName name =
    *       RestoreTemplateExecutionName.of(
@@ -3222,7 +3231,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreTemplateExecutionName.of(
@@ -3253,7 +3262,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreTemplateExecutionRequest request =
    *       GetRestoreTemplateExecutionRequest.newBuilder()
@@ -3285,7 +3294,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreTemplateExecutionRequest request =
    *       GetRestoreTemplateExecutionRequest.newBuilder()
@@ -3317,7 +3326,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplateName parent =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]");
@@ -3353,7 +3362,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       RestoreTemplateName.of("[PROJECT]", "[LOCATION]", "[RESTORE_TEMPLATE]").toString();
@@ -3387,7 +3396,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreTemplateExecutionsRequest request =
    *       ListRestoreTemplateExecutionsRequest.newBuilder()
@@ -3425,7 +3434,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreTemplateExecutionsRequest request =
    *       ListRestoreTemplateExecutionsRequest.newBuilder()
@@ -3463,7 +3472,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreTemplateExecutionsRequest request =
    *       ListRestoreTemplateExecutionsRequest.newBuilder()
@@ -3508,7 +3517,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreTemplateExecutionName name =
    *       RestoreTemplateExecutionName.of(
@@ -3541,7 +3550,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreTemplateExecutionName.of(
@@ -3573,7 +3582,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerRestoreCleanupRequest request =
    *       TriggerRestoreCleanupRequest.newBuilder()
@@ -3606,7 +3615,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerRestoreCleanupRequest request =
    *       TriggerRestoreCleanupRequest.newBuilder()
@@ -3640,7 +3649,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerRestoreCleanupRequest request =
    *       TriggerRestoreCleanupRequest.newBuilder()
@@ -3673,7 +3682,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   RestoreVerificationPlan restoreVerificationPlan =
@@ -3723,7 +3732,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   RestoreVerificationPlan restoreVerificationPlan =
@@ -3773,7 +3782,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreVerificationPlanRequest request =
    *       CreateRestoreVerificationPlanRequest.newBuilder()
@@ -3806,7 +3815,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreVerificationPlanRequest request =
    *       CreateRestoreVerificationPlanRequest.newBuilder()
@@ -3839,7 +3848,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreVerificationPlanRequest request =
    *       CreateRestoreVerificationPlanRequest.newBuilder()
@@ -3871,7 +3880,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanName parent =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]");
@@ -3921,7 +3930,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]")
@@ -3972,7 +3981,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreVerificationPlanAssociationRequest request =
    *       CreateRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -4011,7 +4020,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreVerificationPlanAssociationRequest request =
    *       CreateRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -4053,7 +4062,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateRestoreVerificationPlanAssociationRequest request =
    *       CreateRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -4090,7 +4099,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanAssociationName name =
    *       RestoreVerificationPlanAssociationName.of(
@@ -4125,7 +4134,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreVerificationPlanAssociationName.of(
@@ -4159,7 +4168,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreVerificationPlanAssociationRequest request =
    *       GetRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -4192,7 +4201,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreVerificationPlanAssociationRequest request =
    *       GetRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -4225,7 +4234,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanName parent =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]");
@@ -4260,7 +4269,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]")
@@ -4294,7 +4303,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreVerificationPlanAssociationsRequest request =
    *       ListRestoreVerificationPlanAssociationsRequest.newBuilder()
@@ -4334,7 +4343,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreVerificationPlanAssociationsRequest request =
    *       ListRestoreVerificationPlanAssociationsRequest.newBuilder()
@@ -4374,7 +4383,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreVerificationPlanAssociationsRequest request =
    *       ListRestoreVerificationPlanAssociationsRequest.newBuilder()
@@ -4422,7 +4431,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanAssociationName name =
    *       RestoreVerificationPlanAssociationName.of(
@@ -4457,7 +4466,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreVerificationPlanAssociationName.of(
@@ -4490,7 +4499,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreVerificationPlanAssociationRequest request =
    *       DeleteRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -4524,7 +4533,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreVerificationPlanAssociationRequest request =
    *       DeleteRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -4560,7 +4569,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreVerificationPlanAssociationRequest request =
    *       DeleteRestoreVerificationPlanAssociationRequest.newBuilder()
@@ -4593,7 +4602,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanAssociationName name =
    *       RestoreVerificationPlanAssociationName.of(
@@ -4628,7 +4637,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreVerificationPlanAssociationName.of(
@@ -4662,7 +4671,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerRestoreVerificationRequest request =
    *       TriggerRestoreVerificationRequest.newBuilder()
@@ -4696,7 +4705,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerRestoreVerificationRequest request =
    *       TriggerRestoreVerificationRequest.newBuilder()
@@ -4730,7 +4739,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerRestoreVerificationRequest request =
    *       TriggerRestoreVerificationRequest.newBuilder()
@@ -4764,7 +4773,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanName name =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]");
@@ -4798,7 +4807,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]")
@@ -4830,7 +4839,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreVerificationPlanRequest request =
    *       GetRestoreVerificationPlanRequest.newBuilder()
@@ -4863,7 +4872,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetRestoreVerificationPlanRequest request =
    *       GetRestoreVerificationPlanRequest.newBuilder()
@@ -4895,7 +4904,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (RestoreVerificationPlan element :
@@ -4932,7 +4941,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (RestoreVerificationPlan element :
@@ -4967,7 +4976,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreVerificationPlansRequest request =
    *       ListRestoreVerificationPlansRequest.newBuilder()
@@ -5003,7 +5012,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreVerificationPlansRequest request =
    *       ListRestoreVerificationPlansRequest.newBuilder()
@@ -5039,7 +5048,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListRestoreVerificationPlansRequest request =
    *       ListRestoreVerificationPlansRequest.newBuilder()
@@ -5084,7 +5093,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreVerificationPlanName name =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]");
@@ -5119,7 +5128,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       RestoreVerificationPlanName.of("[PROJECT]", "[LOCATION]", "[RESTOREVERIFICATIONPLAN]")
@@ -5153,7 +5162,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreVerificationPlanRequest request =
    *       DeleteRestoreVerificationPlanRequest.newBuilder()
@@ -5189,7 +5198,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreVerificationPlanRequest request =
    *       DeleteRestoreVerificationPlanRequest.newBuilder()
@@ -5225,7 +5234,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteRestoreVerificationPlanRequest request =
    *       DeleteRestoreVerificationPlanRequest.newBuilder()
@@ -5259,7 +5268,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BackupVault backupVault = BackupVault.newBuilder().build();
@@ -5297,7 +5306,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BackupVault backupVault = BackupVault.newBuilder().build();
@@ -5335,7 +5344,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupVaultRequest request =
    *       CreateBackupVaultRequest.newBuilder()
@@ -5368,7 +5377,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupVaultRequest request =
    *       CreateBackupVaultRequest.newBuilder()
@@ -5401,7 +5410,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupVaultRequest request =
    *       CreateBackupVaultRequest.newBuilder()
@@ -5432,7 +5441,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupVault element : backupDRClient.listBackupVaults(parent).iterateAll()) {
@@ -5470,7 +5479,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupVault element : backupDRClient.listBackupVaults(parent).iterateAll()) {
@@ -5506,7 +5515,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupVaultsRequest request =
    *       ListBackupVaultsRequest.newBuilder()
@@ -5541,7 +5550,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupVaultsRequest request =
    *       ListBackupVaultsRequest.newBuilder()
@@ -5577,7 +5586,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupVaultsRequest request =
    *       ListBackupVaultsRequest.newBuilder()
@@ -5620,7 +5629,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupVault element : backupDRClient.fetchUsableBackupVaults(parent).iterateAll()) {
@@ -5660,7 +5669,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupVault element : backupDRClient.fetchUsableBackupVaults(parent).iterateAll()) {
@@ -5697,7 +5706,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchUsableBackupVaultsRequest request =
    *       FetchUsableBackupVaultsRequest.newBuilder()
@@ -5733,7 +5742,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchUsableBackupVaultsRequest request =
    *       FetchUsableBackupVaultsRequest.newBuilder()
@@ -5769,7 +5778,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchUsableBackupVaultsRequest request =
    *       FetchUsableBackupVaultsRequest.newBuilder()
@@ -5811,7 +5820,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupVaultName name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]");
    *   BackupVault response = backupDRClient.getBackupVault(name);
@@ -5839,7 +5848,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]").toString();
    *   BackupVault response = backupDRClient.getBackupVault(name);
@@ -5866,7 +5875,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupVaultRequest request =
    *       GetBackupVaultRequest.newBuilder()
@@ -5895,7 +5904,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupVaultRequest request =
    *       GetBackupVaultRequest.newBuilder()
@@ -5923,7 +5932,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupVault backupVault = BackupVault.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5959,7 +5968,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupVaultRequest request =
    *       UpdateBackupVaultRequest.newBuilder()
@@ -5993,7 +6002,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupVaultRequest request =
    *       UpdateBackupVaultRequest.newBuilder()
@@ -6027,7 +6036,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupVaultRequest request =
    *       UpdateBackupVaultRequest.newBuilder()
@@ -6059,7 +6068,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupVaultName name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]");
    *   backupDRClient.deleteBackupVaultAsync(name).get();
@@ -6089,7 +6098,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]").toString();
    *   backupDRClient.deleteBackupVaultAsync(name).get();
@@ -6115,7 +6124,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupVaultRequest request =
    *       DeleteBackupVaultRequest.newBuilder()
@@ -6150,7 +6159,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupVaultRequest request =
    *       DeleteBackupVaultRequest.newBuilder()
@@ -6185,7 +6194,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupVaultRequest request =
    *       DeleteBackupVaultRequest.newBuilder()
@@ -6218,7 +6227,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupVaultName parent = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]");
    *   for (DataSource element : backupDRClient.listDataSources(parent).iterateAll()) {
@@ -6256,7 +6265,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = BackupVaultName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]").toString();
    *   for (DataSource element : backupDRClient.listDataSources(parent).iterateAll()) {
@@ -6291,7 +6300,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListDataSourcesRequest request =
    *       ListDataSourcesRequest.newBuilder()
@@ -6325,7 +6334,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListDataSourcesRequest request =
    *       ListDataSourcesRequest.newBuilder()
@@ -6360,7 +6369,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListDataSourcesRequest request =
    *       ListDataSourcesRequest.newBuilder()
@@ -6401,7 +6410,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DataSourceName name =
    *       DataSourceName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]");
@@ -6430,7 +6439,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       DataSourceName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]").toString();
@@ -6458,7 +6467,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetDataSourceRequest request =
    *       GetDataSourceRequest.newBuilder()
@@ -6488,7 +6497,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetDataSourceRequest request =
    *       GetDataSourceRequest.newBuilder()
@@ -6517,7 +6526,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DataSource dataSource = DataSource.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6553,7 +6562,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateDataSourceRequest request =
    *       UpdateDataSourceRequest.newBuilder()
@@ -6585,7 +6594,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateDataSourceRequest request =
    *       UpdateDataSourceRequest.newBuilder()
@@ -6617,7 +6626,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateDataSourceRequest request =
    *       UpdateDataSourceRequest.newBuilder()
@@ -6647,7 +6656,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DataSourceName parent =
    *       DataSourceName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]");
@@ -6686,7 +6695,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       DataSourceName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]").toString();
@@ -6722,7 +6731,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -6759,7 +6768,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -6796,7 +6805,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupsRequest request =
    *       ListBackupsRequest.newBuilder()
@@ -6839,7 +6848,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DataSourceName parent =
    *       DataSourceName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]");
@@ -6878,7 +6887,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       DataSourceName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]").toString();
@@ -6917,7 +6926,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchBackupsForResourceTypeRequest request =
    *       FetchBackupsForResourceTypeRequest.newBuilder()
@@ -6956,7 +6965,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchBackupsForResourceTypeRequest request =
    *       FetchBackupsForResourceTypeRequest.newBuilder()
@@ -6996,7 +7005,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchBackupsForResourceTypeRequest request =
    *       FetchBackupsForResourceTypeRequest.newBuilder()
@@ -7043,7 +7052,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupName name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]", "[BACKUP]");
@@ -7072,7 +7081,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]", "[BACKUP]")
@@ -7101,7 +7110,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -7133,7 +7142,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupRequest request =
    *       GetBackupRequest.newBuilder()
@@ -7164,7 +7173,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   Backup backup = Backup.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7197,7 +7206,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -7228,7 +7237,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -7259,7 +7268,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupRequest request =
    *       UpdateBackupRequest.newBuilder()
@@ -7288,7 +7297,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupName name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]", "[BACKUP]");
@@ -7317,7 +7326,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]", "[BACKUP]")
@@ -7345,7 +7354,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -7378,7 +7387,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -7411,7 +7420,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupRequest request =
    *       DeleteBackupRequest.newBuilder()
@@ -7442,7 +7451,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupName name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]", "[BACKUP]");
@@ -7472,7 +7481,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupName.of("[PROJECT]", "[LOCATION]", "[BACKUPVAULT]", "[DATASOURCE]", "[BACKUP]")
@@ -7502,7 +7511,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreBackupRequest request =
    *       RestoreBackupRequest.newBuilder()
@@ -7536,7 +7545,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreBackupRequest request =
    *       RestoreBackupRequest.newBuilder()
@@ -7570,7 +7579,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   RestoreBackupRequest request =
    *       RestoreBackupRequest.newBuilder()
@@ -7602,7 +7611,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BackupPlan backupPlan = BackupPlan.newBuilder().build();
@@ -7643,7 +7652,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BackupPlan backupPlan = BackupPlan.newBuilder().build();
@@ -7684,7 +7693,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupPlanRequest request =
    *       CreateBackupPlanRequest.newBuilder()
@@ -7716,7 +7725,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupPlanRequest request =
    *       CreateBackupPlanRequest.newBuilder()
@@ -7748,7 +7757,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupPlanRequest request =
    *       CreateBackupPlanRequest.newBuilder()
@@ -7778,7 +7787,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlan backupPlan = BackupPlan.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7816,7 +7825,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupPlanRequest request =
    *       UpdateBackupPlanRequest.newBuilder()
@@ -7847,7 +7856,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupPlanRequest request =
    *       UpdateBackupPlanRequest.newBuilder()
@@ -7878,7 +7887,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupPlanRequest request =
    *       UpdateBackupPlanRequest.newBuilder()
@@ -7907,7 +7916,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanName name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]");
    *   BackupPlan response = backupDRClient.getBackupPlan(name);
@@ -7935,7 +7944,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]").toString();
    *   BackupPlan response = backupDRClient.getBackupPlan(name);
@@ -7962,7 +7971,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupPlanRequest request =
    *       GetBackupPlanRequest.newBuilder()
@@ -7990,7 +7999,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupPlanRequest request =
    *       GetBackupPlanRequest.newBuilder()
@@ -8017,7 +8026,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupPlan element : backupDRClient.listBackupPlans(parent).iterateAll()) {
@@ -8055,7 +8064,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupPlan element : backupDRClient.listBackupPlans(parent).iterateAll()) {
@@ -8090,7 +8099,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlansRequest request =
    *       ListBackupPlansRequest.newBuilder()
@@ -8124,7 +8133,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlansRequest request =
    *       ListBackupPlansRequest.newBuilder()
@@ -8159,7 +8168,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlansRequest request =
    *       ListBackupPlansRequest.newBuilder()
@@ -8200,7 +8209,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanName name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]");
    *   backupDRClient.deleteBackupPlanAsync(name).get();
@@ -8229,7 +8238,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]").toString();
    *   backupDRClient.deleteBackupPlanAsync(name).get();
@@ -8256,7 +8265,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupPlanRequest request =
    *       DeleteBackupPlanRequest.newBuilder()
@@ -8286,7 +8295,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupPlanRequest request =
    *       DeleteBackupPlanRequest.newBuilder()
@@ -8316,7 +8325,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupPlanRequest request =
    *       DeleteBackupPlanRequest.newBuilder()
@@ -8344,7 +8353,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanRevisionName name =
    *       BackupPlanRevisionName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]", "[REVISION]");
@@ -8376,7 +8385,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupPlanRevisionName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]", "[REVISION]")
@@ -8407,7 +8416,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupPlanRevisionRequest request =
    *       GetBackupPlanRevisionRequest.newBuilder()
@@ -8438,7 +8447,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupPlanRevisionRequest request =
    *       GetBackupPlanRevisionRequest.newBuilder()
@@ -8470,7 +8479,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanName parent = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]");
    *   for (BackupPlanRevision element :
@@ -8509,7 +8518,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = BackupPlanName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN]").toString();
    *   for (BackupPlanRevision element :
@@ -8545,7 +8554,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlanRevisionsRequest request =
    *       ListBackupPlanRevisionsRequest.newBuilder()
@@ -8579,7 +8588,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlanRevisionsRequest request =
    *       ListBackupPlanRevisionsRequest.newBuilder()
@@ -8612,7 +8621,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlanRevisionsRequest request =
    *       ListBackupPlanRevisionsRequest.newBuilder()
@@ -8652,7 +8661,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BackupPlanAssociation backupPlanAssociation = BackupPlanAssociation.newBuilder().build();
@@ -8698,7 +8707,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BackupPlanAssociation backupPlanAssociation = BackupPlanAssociation.newBuilder().build();
@@ -8744,7 +8753,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupPlanAssociationRequest request =
    *       CreateBackupPlanAssociationRequest.newBuilder()
@@ -8777,7 +8786,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupPlanAssociationRequest request =
    *       CreateBackupPlanAssociationRequest.newBuilder()
@@ -8810,7 +8819,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateBackupPlanAssociationRequest request =
    *       CreateBackupPlanAssociationRequest.newBuilder()
@@ -8842,7 +8851,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanAssociation backupPlanAssociation = BackupPlanAssociation.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8882,7 +8891,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupPlanAssociationRequest request =
    *       UpdateBackupPlanAssociationRequest.newBuilder()
@@ -8914,7 +8923,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupPlanAssociationRequest request =
    *       UpdateBackupPlanAssociationRequest.newBuilder()
@@ -8946,7 +8955,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateBackupPlanAssociationRequest request =
    *       UpdateBackupPlanAssociationRequest.newBuilder()
@@ -8977,7 +8986,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanAssociationName name =
    *       BackupPlanAssociationName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]");
@@ -9009,7 +9018,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupPlanAssociationName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]")
@@ -9039,7 +9048,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupPlanAssociationRequest request =
    *       GetBackupPlanAssociationRequest.newBuilder()
@@ -9071,7 +9080,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBackupPlanAssociationRequest request =
    *       GetBackupPlanAssociationRequest.newBuilder()
@@ -9103,7 +9112,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BackupPlanAssociation element :
@@ -9139,7 +9148,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BackupPlanAssociation element :
@@ -9172,7 +9181,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlanAssociationsRequest request =
    *       ListBackupPlanAssociationsRequest.newBuilder()
@@ -9207,7 +9216,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlanAssociationsRequest request =
    *       ListBackupPlanAssociationsRequest.newBuilder()
@@ -9242,7 +9251,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBackupPlanAssociationsRequest request =
    *       ListBackupPlanAssociationsRequest.newBuilder()
@@ -9283,7 +9292,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String resourceType = "resourceType-384364440";
@@ -9324,7 +9333,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String resourceType = "resourceType-384364440";
@@ -9364,7 +9373,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchBackupPlanAssociationsForResourceTypeRequest request =
    *       FetchBackupPlanAssociationsForResourceTypeRequest.newBuilder()
@@ -9402,7 +9411,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchBackupPlanAssociationsForResourceTypeRequest request =
    *       FetchBackupPlanAssociationsForResourceTypeRequest.newBuilder()
@@ -9442,7 +9451,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchBackupPlanAssociationsForResourceTypeRequest request =
    *       FetchBackupPlanAssociationsForResourceTypeRequest.newBuilder()
@@ -9487,7 +9496,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanAssociationName name =
    *       BackupPlanAssociationName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]");
@@ -9519,7 +9528,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupPlanAssociationName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]")
@@ -9550,7 +9559,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupPlanAssociationRequest request =
    *       DeleteBackupPlanAssociationRequest.newBuilder()
@@ -9587,7 +9596,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupPlanAssociationRequest request =
    *       DeleteBackupPlanAssociationRequest.newBuilder()
@@ -9624,7 +9633,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteBackupPlanAssociationRequest request =
    *       DeleteBackupPlanAssociationRequest.newBuilder()
@@ -9661,7 +9670,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BackupPlanAssociationName name =
    *       BackupPlanAssociationName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]");
@@ -9697,7 +9706,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BackupPlanAssociationName.of("[PROJECT]", "[LOCATION]", "[BACKUP_PLAN_ASSOCIATION]")
@@ -9731,7 +9740,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerBackupRequest request =
    *       TriggerBackupRequest.newBuilder()
@@ -9767,7 +9776,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerBackupRequest request =
    *       TriggerBackupRequest.newBuilder()
@@ -9803,7 +9812,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TriggerBackupRequest request =
    *       TriggerBackupRequest.newBuilder()
@@ -9837,7 +9846,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DataSourceReferenceName name =
    *       DataSourceReferenceName.of("[PROJECT]", "[LOCATION]", "[DATA_SOURCE_REFERENCE]");
@@ -9868,7 +9877,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       DataSourceReferenceName.of("[PROJECT]", "[LOCATION]", "[DATA_SOURCE_REFERENCE]")
@@ -9898,7 +9907,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetDataSourceReferenceRequest request =
    *       GetDataSourceReferenceRequest.newBuilder()
@@ -9928,7 +9937,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetDataSourceReferenceRequest request =
    *       GetDataSourceReferenceRequest.newBuilder()
@@ -9959,7 +9968,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DataSourceReference element :
@@ -9993,7 +10002,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DataSourceReference element :
@@ -10024,7 +10033,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListDataSourceReferencesRequest request =
    *       ListDataSourceReferencesRequest.newBuilder()
@@ -10060,7 +10069,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListDataSourceReferencesRequest request =
    *       ListDataSourceReferencesRequest.newBuilder()
@@ -10095,7 +10104,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListDataSourceReferencesRequest request =
    *       ListDataSourceReferencesRequest.newBuilder()
@@ -10137,7 +10146,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String resourceType = "resourceType-384364440";
@@ -10177,7 +10186,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String resourceType = "resourceType-384364440";
@@ -10217,7 +10226,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchDataSourceReferencesForResourceTypeRequest request =
    *       FetchDataSourceReferencesForResourceTypeRequest.newBuilder()
@@ -10255,7 +10264,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchDataSourceReferencesForResourceTypeRequest request =
    *       FetchDataSourceReferencesForResourceTypeRequest.newBuilder()
@@ -10295,7 +10304,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   FetchDataSourceReferencesForResourceTypeRequest request =
    *       FetchDataSourceReferencesForResourceTypeRequest.newBuilder()
@@ -10340,7 +10349,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   InitializeServiceRequest request =
    *       InitializeServiceRequest.newBuilder()
@@ -10373,7 +10382,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   InitializeServiceRequest request =
    *       InitializeServiceRequest.newBuilder()
@@ -10407,7 +10416,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   InitializeServiceRequest request =
    *       InitializeServiceRequest.newBuilder()
@@ -10438,7 +10447,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AutoProtectionPolicy autoProtectionPolicy = AutoProtectionPolicy.newBuilder().build();
@@ -10484,7 +10493,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AutoProtectionPolicy autoProtectionPolicy = AutoProtectionPolicy.newBuilder().build();
@@ -10528,7 +10537,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateAutoProtectionPolicyRequest request =
    *       CreateAutoProtectionPolicyRequest.newBuilder()
@@ -10560,7 +10569,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateAutoProtectionPolicyRequest request =
    *       CreateAutoProtectionPolicyRequest.newBuilder()
@@ -10593,7 +10602,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateAutoProtectionPolicyRequest request =
    *       CreateAutoProtectionPolicyRequest.newBuilder()
@@ -10625,7 +10634,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AutoProtectionPolicy element :
@@ -10659,7 +10668,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AutoProtectionPolicy element :
@@ -10690,7 +10699,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAutoProtectionPoliciesRequest request =
    *       ListAutoProtectionPoliciesRequest.newBuilder()
@@ -10726,7 +10735,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAutoProtectionPoliciesRequest request =
    *       ListAutoProtectionPoliciesRequest.newBuilder()
@@ -10762,7 +10771,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAutoProtectionPoliciesRequest request =
    *       ListAutoProtectionPoliciesRequest.newBuilder()
@@ -10804,7 +10813,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyName name =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]");
@@ -10836,7 +10845,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]")
@@ -10866,7 +10875,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetAutoProtectionPolicyRequest request =
    *       GetAutoProtectionPolicyRequest.newBuilder()
@@ -10897,7 +10906,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetAutoProtectionPolicyRequest request =
    *       GetAutoProtectionPolicyRequest.newBuilder()
@@ -10928,7 +10937,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicy autoProtectionPolicy = AutoProtectionPolicy.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10966,7 +10975,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateAutoProtectionPolicyRequest request =
    *       UpdateAutoProtectionPolicyRequest.newBuilder()
@@ -10997,7 +11006,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateAutoProtectionPolicyRequest request =
    *       UpdateAutoProtectionPolicyRequest.newBuilder()
@@ -11029,7 +11038,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   UpdateAutoProtectionPolicyRequest request =
    *       UpdateAutoProtectionPolicyRequest.newBuilder()
@@ -11060,7 +11069,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyName name =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]");
@@ -11092,7 +11101,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]")
@@ -11123,7 +11132,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteAutoProtectionPolicyRequest request =
    *       DeleteAutoProtectionPolicyRequest.newBuilder()
@@ -11156,7 +11165,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteAutoProtectionPolicyRequest request =
    *       DeleteAutoProtectionPolicyRequest.newBuilder()
@@ -11189,7 +11198,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   DeleteAutoProtectionPolicyRequest request =
    *       DeleteAutoProtectionPolicyRequest.newBuilder()
@@ -11222,7 +11231,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyName parent =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]");
@@ -11272,7 +11281,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]")
@@ -11323,7 +11332,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateAutoProtectionPolicyBindingRequest request =
    *       CreateAutoProtectionPolicyBindingRequest.newBuilder()
@@ -11358,7 +11367,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateAutoProtectionPolicyBindingRequest request =
    *       CreateAutoProtectionPolicyBindingRequest.newBuilder()
@@ -11393,7 +11402,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   CreateAutoProtectionPolicyBindingRequest request =
    *       CreateAutoProtectionPolicyBindingRequest.newBuilder()
@@ -11427,7 +11436,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyBindingName name =
    *       AutoProtectionPolicyBindingName.of(
@@ -11460,7 +11469,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       AutoProtectionPolicyBindingName.of(
@@ -11491,7 +11500,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetAutoProtectionPolicyBindingRequest request =
    *       GetAutoProtectionPolicyBindingRequest.newBuilder()
@@ -11523,7 +11532,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetAutoProtectionPolicyBindingRequest request =
    *       GetAutoProtectionPolicyBindingRequest.newBuilder()
@@ -11555,7 +11564,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyName parent =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]");
@@ -11590,7 +11599,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       AutoProtectionPolicyName.of("[PROJECT]", "[LOCATION]", "[AUTO_PROTECTION_POLICY]")
@@ -11624,7 +11633,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAutoProtectionPolicyBindingsRequest request =
    *       ListAutoProtectionPolicyBindingsRequest.newBuilder()
@@ -11662,7 +11671,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAutoProtectionPolicyBindingsRequest request =
    *       ListAutoProtectionPolicyBindingsRequest.newBuilder()
@@ -11700,7 +11709,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAutoProtectionPolicyBindingsRequest request =
    *       ListAutoProtectionPolicyBindingsRequest.newBuilder()
@@ -11745,7 +11754,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AppliedAutoProtectionPolicy element :
@@ -11779,7 +11788,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AppliedAutoProtectionPolicy element :
@@ -11811,7 +11820,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAppliedAutoProtectionPoliciesRequest request =
    *       ListAppliedAutoProtectionPoliciesRequest.newBuilder()
@@ -11847,7 +11856,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAppliedAutoProtectionPoliciesRequest request =
    *       ListAppliedAutoProtectionPoliciesRequest.newBuilder()
@@ -11883,7 +11892,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListAppliedAutoProtectionPoliciesRequest request =
    *       ListAppliedAutoProtectionPoliciesRequest.newBuilder()
@@ -11927,7 +11936,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyBindingName name =
    *       AutoProtectionPolicyBindingName.of(
@@ -11962,7 +11971,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       AutoProtectionPolicyBindingName.of(
@@ -11995,7 +12004,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   InitiateDeleteAutoProtectionPolicyBindingRequest request =
    *       InitiateDeleteAutoProtectionPolicyBindingRequest.newBuilder()
@@ -12031,7 +12040,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   InitiateDeleteAutoProtectionPolicyBindingRequest request =
    *       InitiateDeleteAutoProtectionPolicyBindingRequest.newBuilder()
@@ -12070,7 +12079,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   InitiateDeleteAutoProtectionPolicyBindingRequest request =
    *       InitiateDeleteAutoProtectionPolicyBindingRequest.newBuilder()
@@ -12104,7 +12113,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   BindingMatchingResourceName name =
    *       BindingMatchingResourceName.of(
@@ -12141,7 +12150,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String name =
    *       BindingMatchingResourceName.of(
@@ -12176,7 +12185,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBindingMatchingResourceRequest request =
    *       GetBindingMatchingResourceRequest.newBuilder()
@@ -12212,7 +12221,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetBindingMatchingResourceRequest request =
    *       GetBindingMatchingResourceRequest.newBuilder()
@@ -12248,7 +12257,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   AutoProtectionPolicyBindingName parent =
    *       AutoProtectionPolicyBindingName.of(
@@ -12287,7 +12296,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   String parent =
    *       AutoProtectionPolicyBindingName.of(
@@ -12325,7 +12334,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBindingMatchingResourcesRequest request =
    *       ListBindingMatchingResourcesRequest.newBuilder()
@@ -12364,7 +12373,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBindingMatchingResourcesRequest request =
    *       ListBindingMatchingResourcesRequest.newBuilder()
@@ -12403,7 +12412,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListBindingMatchingResourcesRequest request =
    *       ListBindingMatchingResourcesRequest.newBuilder()
@@ -12461,7 +12470,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -12506,7 +12515,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -12551,7 +12560,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -12590,7 +12599,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = backupDRClient.getLocation(request);
@@ -12615,7 +12624,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = backupDRClient.getLocationCallable().futureCall(request);
@@ -12641,7 +12650,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -12675,7 +12684,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -12707,7 +12716,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -12739,7 +12748,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -12774,7 +12783,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -12810,7 +12819,7 @@ public class BackupDRClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BackupDRClient backupDRClient = BackupDRClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()

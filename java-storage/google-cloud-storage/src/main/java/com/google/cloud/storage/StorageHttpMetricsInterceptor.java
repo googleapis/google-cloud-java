@@ -18,6 +18,7 @@ package com.google.cloud.storage;
 
 import static java.util.Objects.requireNonNull;
 
+import com.google.api.client.http.EmptyContent;
 import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpContent;
 import com.google.api.client.http.HttpEncoding;
@@ -59,13 +60,15 @@ import org.jspecify.annotations.Nullable;
  * <p>{@code gcp.storage.client.ttfb} is recorded here across all HTTP operations and response
  * status codes when response headers arrive, resolving {@code gcp.storage.operation} from {@link
  * StorageMetricsContext#current()} when active or falling back to route-based resolution. For media
- * uploads with request content, TTFB is measured from when writing (and encoding, if present) the
- * request body completes.
+ * uploads with non-empty bodies (excluding resumable session-open POSTs), TTFB is measured from
+ * when writing (and encoding, if present) the request body completes, and is skipped if the body
+ * write does not complete.
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
   private static final long STATUS_CODE_NO_RESPONSE = 0L;
+  private static final int NO_PENDING_RETRY = -1;
   private static final ImmutableSet<String> OBJECT_SUB_RESOURCES =
       ImmutableSet.of("acl", "compose", "restore");
 
@@ -121,9 +124,6 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           .put("GET /storage/v1/projects/{project}/serviceAccount", "GetServiceAccount")
           .build();
 
-  private static final int NO_PENDING_RETRY = -1;
-  private static final int NO_RESPONSE = 0;
-
   @Nullable private final HttpRequestInitializer delegate;
   private final StorageClientMetrics metrics;
   private final ApiClock clock;
@@ -133,11 +133,6 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     this.delegate = delegate;
     this.metrics = requireNonNull(metrics, "metrics cannot be null");
     this.clock = StorageClientMetrics.monotonicClock(requireNonNull(clock, "clock cannot be null"));
-  }
-
-  @VisibleForTesting
-  ApiClock getClock() {
-    return clock;
   }
 
   @Override
@@ -154,11 +149,12 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
     AtomicLong startTimeNanos = new AtomicLong();
     AtomicLong ttfbStartNanos = new AtomicLong();
+    AtomicBoolean bodyWritePending = new AtomicBoolean(false);
     AtomicBoolean recorded = new AtomicBoolean(true);
     AtomicReference<Context> activeOtelContext = new AtomicReference<>(Context.root());
     AtomicReference<String> activeOperationName = new AtomicReference<>("");
-    // HTTP status of a failed attempt that google-http-client is about to retry (NO_RESPONSE for
-    // an IOException), recorded once the next attempt starts.
+    // HTTP status of a failed attempt that google-http-client is about to retry
+    // (STATUS_CODE_NO_RESPONSE for an IOException), recorded once the next attempt starts.
     AtomicInteger pendingRetryStatusCode = new AtomicInteger(NO_PENDING_RETRY);
 
     request.setInterceptor(
@@ -170,14 +166,18 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           if (existingExec != null) {
             existingExec.intercept(req);
           }
-          HttpContent content = req.getContent();
-          if (content != null && isMediaUploadRequest(req)) {
+          boolean trackBodyWrite = shouldTrackBodyWrite(req);
+          bodyWritePending.set(trackBodyWrite);
+          if (trackBodyWrite) {
+            HttpContent content = req.getContent();
             if (!(content instanceof BodyWriteTrackingContent)) {
-              req.setContent(new BodyWriteTrackingContent(content, ttfbStartNanos, clock));
+              req.setContent(
+                  new BodyWriteTrackingContent(content, ttfbStartNanos, bodyWritePending, clock));
             }
             HttpEncoding encoding = req.getEncoding();
             if (encoding != null && !(encoding instanceof BodyWriteTrackingEncoding)) {
-              req.setEncoding(new BodyWriteTrackingEncoding(encoding, ttfbStartNanos, clock));
+              req.setEncoding(
+                  new BodyWriteTrackingEncoding(encoding, ttfbStartNanos, bodyWritePending, clock));
             }
           }
           long nowNanos = clock.nanoTime();
@@ -194,47 +194,47 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           }
         });
 
-    if (existingUnsuccessfulHandler != null) {
-      request.setUnsuccessfulResponseHandler(
-          new HttpUnsuccessfulResponseHandler() {
-            private HttpUnsuccessfulResponseHandler delegateHandler = existingUnsuccessfulHandler;
+    request.setUnsuccessfulResponseHandler(
+        new HttpUnsuccessfulResponseHandler() {
+          @Nullable
+          private HttpUnsuccessfulResponseHandler delegateHandler = existingUnsuccessfulHandler;
 
-            @Override
-            public boolean handleResponse(
-                HttpRequest req, HttpResponse response, boolean supportsRetry) throws IOException {
-              long endNanos = clock.nanoTime();
-              boolean handled = false;
-              boolean threw = true;
-              try {
-                handled = delegateHandler.handleResponse(req, response, supportsRetry);
-                threw = false;
-                return handled;
-              } finally {
-                // HttpCredentialsAdapter re-runs initialize(req) after a token refresh, which
-                // replaces this handler; adopt the new delegate and re-install this wrapper.
-                HttpUnsuccessfulResponseHandler current = req.getUnsuccessfulResponseHandler();
-                if (current != this && current != null) {
-                  delegateHandler = current;
-                  req.setUnsuccessfulResponseHandler(this);
-                }
-                boolean ownResponse = response.getRequest() == req;
-                if (handled && supportsRetry && ownResponse && response.getStatusCode() >= 400) {
-                  pendingRetryStatusCode.set(response.getStatusCode());
-                }
-                if ((handled || threw) && ownResponse && recorded.compareAndSet(false, true)) {
-                  metrics.recordRequestActive(
-                      activeOtelContext.get(), activeOperationName.get(), -1L);
-                  recordResponse(
-                      req,
-                      startTimeNanos.get(),
-                      ttfbStartNanos.get(),
-                      endNanos,
-                      response.getStatusCode());
-                }
+          @Override
+          public boolean handleResponse(
+              HttpRequest req, HttpResponse response, boolean supportsRetry) throws IOException {
+            long endNanos = clock.nanoTime();
+            boolean handled = false;
+            try {
+              handled =
+                  delegateHandler != null
+                      && delegateHandler.handleResponse(req, response, supportsRetry);
+              return handled;
+            } finally {
+              // HttpCredentialsAdapter re-runs initialize(req) after a token refresh, which
+              // replaces this handler; adopt the new delegate and re-install this wrapper.
+              HttpUnsuccessfulResponseHandler current = req.getUnsuccessfulResponseHandler();
+              if (current != this && current != null) {
+                delegateHandler = current;
+                req.setUnsuccessfulResponseHandler(this);
+              }
+              boolean ownResponse = response.getRequest() == req;
+              if (handled && supportsRetry && ownResponse && response.getStatusCode() >= 400) {
+                pendingRetryStatusCode.set(response.getStatusCode());
+              }
+              if (ownResponse && recorded.compareAndSet(false, true)) {
+                metrics.recordRequestActive(
+                    activeOtelContext.get(), activeOperationName.get(), -1L);
+                recordResponse(
+                    req,
+                    startTimeNanos.get(),
+                    ttfbStartNanos.get(),
+                    endNanos,
+                    response.getStatusCode(),
+                    bodyWritePending.get());
               }
             }
-          });
-    }
+          }
+        });
 
     request.setResponseInterceptor(
         response -> {
@@ -251,7 +251,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
                   startTimeNanos.get(),
                   ttfbStartNanos.get(),
                   endNanos,
-                  response.getStatusCode());
+                  response.getStatusCode(),
+                  bodyWritePending.get());
             }
           }
         });
@@ -275,7 +276,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           boolean handled =
               existingIoHandler != null && existingIoHandler.handleIOException(req, supportsRetry);
           if (handled && supportsRetry) {
-            pendingRetryStatusCode.set(NO_RESPONSE);
+            pendingRetryStatusCode.set((int) STATUS_CODE_NO_RESPONSE);
           }
           return handled;
         });
@@ -283,7 +284,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
   private void recordInternalRetry(HttpRequest request, int priorStatusCode) {
     String errorType =
-        priorStatusCode == NO_RESPONSE
+        priorStatusCode == (int) STATUS_CODE_NO_RESPONSE
             ? StorageErrorTypeMapper.STATUS_CONNECTION_ERROR
             : StorageErrorTypeMapper.mapHttpResponseCode(priorStatusCode);
     StorageMetricsContext ctx = StorageMetricsContext.current();
@@ -300,7 +301,12 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
   }
 
   private void recordResponse(
-      HttpRequest request, long startNanos, long ttfbStartNanos, long endNanos, int statusCode) {
+      HttpRequest request,
+      long startNanos,
+      long ttfbStartNanos,
+      long endNanos,
+      int statusCode,
+      boolean skipTtfb) {
     double durationSeconds = Math.max(0L, endNanos - startNanos) / 1_000_000_000.0;
     String urlTemplate = extractUrlTemplate(request.getUrl());
     String errorType =
@@ -309,6 +315,9 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             : StorageErrorTypeMapper.STATUS_OK;
     metrics.recordHttpRequestDuration(
         durationSeconds, request.getRequestMethod(), statusCode, urlTemplate, errorType);
+    if (skipTtfb) {
+      return;
+    }
     double ttfbSeconds = Math.max(0L, endNanos - ttfbStartNanos) / 1_000_000_000.0;
     StorageMetricsContext ctx = StorageMetricsContext.current();
     metrics.recordTtfb(
@@ -338,11 +347,17 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
   private static final class BodyWriteTrackingContent implements HttpContent {
     private final HttpContent delegate;
     private final AtomicLong ttfbStartNanos;
+    private final AtomicBoolean bodyWritePending;
     private final ApiClock clock;
 
-    BodyWriteTrackingContent(HttpContent delegate, AtomicLong ttfbStartNanos, ApiClock clock) {
+    BodyWriteTrackingContent(
+        HttpContent delegate,
+        AtomicLong ttfbStartNanos,
+        AtomicBoolean bodyWritePending,
+        ApiClock clock) {
       this.delegate = delegate;
       this.ttfbStartNanos = ttfbStartNanos;
+      this.bodyWritePending = bodyWritePending;
       this.clock = clock;
     }
 
@@ -365,17 +380,24 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     public void writeTo(OutputStream out) throws IOException {
       delegate.writeTo(out);
       ttfbStartNanos.set(clock.nanoTime());
+      bodyWritePending.set(false);
     }
   }
 
   private static final class BodyWriteTrackingEncoding implements HttpEncoding {
     private final HttpEncoding delegate;
     private final AtomicLong ttfbStartNanos;
+    private final AtomicBoolean bodyWritePending;
     private final ApiClock clock;
 
-    BodyWriteTrackingEncoding(HttpEncoding delegate, AtomicLong ttfbStartNanos, ApiClock clock) {
+    BodyWriteTrackingEncoding(
+        HttpEncoding delegate,
+        AtomicLong ttfbStartNanos,
+        AtomicBoolean bodyWritePending,
+        ApiClock clock) {
       this.delegate = delegate;
       this.ttfbStartNanos = ttfbStartNanos;
+      this.bodyWritePending = bodyWritePending;
       this.clock = clock;
     }
 
@@ -386,9 +408,26 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
     @Override
     public void encode(StreamingContent content, OutputStream out) throws IOException {
-      delegate.encode(content, out);
+      try {
+        delegate.encode(content, out);
+      } catch (Throwable t) {
+        bodyWritePending.set(true);
+        throw t;
+      }
       ttfbStartNanos.set(clock.nanoTime());
+      bodyWritePending.set(false);
     }
+  }
+
+  private static @Nullable String normalizedRawPath(GenericUrl url) {
+    String path = url.getRawPath();
+    if (path == null) {
+      return null;
+    }
+    while (path.startsWith("//")) {
+      path = path.substring(1);
+    }
+    return path;
   }
 
   @VisibleForTesting
@@ -397,7 +436,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       return false;
     }
     GenericUrl url = request.getUrl();
-    String path = url.getRawPath();
+    String path = normalizedRawPath(url);
     return (path != null && path.startsWith("/download/storage/v1/"))
         || "media".equals(url.getFirst("alt"));
   }
@@ -409,16 +448,38 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       return false;
     }
     GenericUrl url = request.getUrl();
-    String path = url.getRawPath();
+    String path = normalizedRawPath(url);
     return (path != null && path.startsWith("/upload/storage/v1/"))
         || url.getFirst("uploadType") != null
         || url.getFirst("upload_id") != null;
   }
 
   @VisibleForTesting
+  static boolean shouldTrackBodyWrite(HttpRequest request) {
+    if (!isMediaUploadRequest(request)) {
+      return false;
+    }
+    GenericUrl url = request.getUrl();
+    if ("POST".equalsIgnoreCase(effectiveMethod(request))
+        && "resumable".equals(url.getFirst("uploadType"))
+        && url.getFirst("upload_id") == null) {
+      return false;
+    }
+    HttpContent content = request.getContent();
+    if (content == null || content instanceof EmptyContent) {
+      return false;
+    }
+    try {
+      return content.getLength() != 0L;
+    } catch (IOException e) {
+      return true;
+    }
+  }
+
+  @VisibleForTesting
   static String extractUrlTemplate(GenericUrl url) {
-    String path = url.getRawPath();
-    if (path == null || path.isEmpty()) {
+    String rawPath = url.getRawPath();
+    if (rawPath == null || rawPath.isEmpty()) {
       return "/";
     }
     String host = url.getHost();
@@ -426,11 +487,9 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         && host.endsWith(".storage.googleapis.com")
         && !host.equals("storage.googleapis.com")) {
       // Retained for cross-SDK parity with Go's computeURLTemplate.
-      return "/".equals(path) ? "/" : "/{object}";
+      return "/".equals(rawPath) ? "/" : "/{object}";
     }
-    while (path.startsWith("//")) {
-      path = path.substring(1);
-    }
+    String path = requireNonNull(normalizedRawPath(url));
     if (path.length() > 1 && path.endsWith("/")) {
       path = path.substring(0, path.length() - 1);
     }

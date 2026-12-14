@@ -19,7 +19,9 @@ package com.google.cloud.spanner;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assert.assertNotNull;
+import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assume.assumeFalse;
@@ -39,20 +41,26 @@ import com.google.cloud.NoCredentials;
 import com.google.cloud.grpc.GrpcTransportOptions.ExecutorFactory;
 import com.google.cloud.spanner.SessionClient.SessionConsumer;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
+import com.google.common.util.concurrent.MoreExecutors;
 import java.io.PrintWriter;
 import java.io.StringWriter;
 import java.lang.reflect.Field;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
+import java.time.ZoneId;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.concurrent.locks.LockSupport;
 import org.junit.After;
 import org.junit.Test;
 import org.junit.runner.RunWith;
@@ -245,6 +253,202 @@ public class MultiplexedSessionDatabaseClientTest {
 
     // The refreshed session of the closed client is ignored.
     assertEquals(sessionReference1, client.getCurrentSessionReference());
+  }
+
+  @Test
+  public void testRetryOfInitialSessionIsInstalledBeforeFailureIsPropagated() throws Exception {
+    // Mockito dynamic mock creation is not supported in GraalVM native-image tests.
+    assumeFalse(isNativeImage());
+    Clock clock = mock(Clock.class);
+    when(clock.instant()).thenReturn(Instant.now());
+    SessionClient sessionClient = mock(SessionClient.class);
+    SpannerImpl spanner = mock(SpannerImpl.class);
+    SpannerOptions spannerOptions = mock(SpannerOptions.class);
+    SessionPoolOptions sessionPoolOptions = mock(SessionPoolOptions.class);
+    when(sessionClient.getSpanner()).thenReturn(spanner);
+    when(sessionClient.getDatabaseId()).thenReturn(TEST_DATABASE_ID);
+    when(spanner.getRpc()).thenReturn(mock(SpannerRpc.class));
+    when(spanner.getOptions()).thenReturn(spannerOptions);
+    when(spannerOptions.getSessionPoolOptions()).thenReturn(sessionPoolOptions);
+    when(sessionPoolOptions.getMultiplexedSessionMaintenanceDuration())
+        .thenReturn(Duration.ofDays(7));
+    when(sessionPoolOptions.getMultiplexedSessionMaintenanceLoopFrequency())
+        .thenReturn(Duration.ofMinutes(10));
+    SessionImpl session = mock(SessionImpl.class);
+    SessionReference sessionReference = mock(SessionReference.class);
+    when(session.getSessionReference()).thenReturn(sessionReference);
+
+    // Capture the consumers of the initial attempt and of the retry.
+    AtomicReference<SessionConsumer> initialConsumer = new AtomicReference<>();
+    AtomicReference<SessionConsumer> retryConsumer = new AtomicReference<>();
+    doAnswer(
+            (Answer<?>)
+                invocationOnMock -> {
+                  initialConsumer.set(invocationOnMock.getArgument(0));
+                  return null;
+                })
+        .doAnswer(
+            (Answer<?>)
+                invocationOnMock -> {
+                  retryConsumer.set(invocationOnMock.getArgument(0));
+                  return null;
+                })
+        .when(sessionClient)
+        .asyncCreateMultiplexedSession(any(SessionConsumer.class));
+    MultiplexedSessionDatabaseClient client =
+        new MultiplexedSessionDatabaseClient(sessionClient, clock);
+    try {
+      assertNotNull(initialConsumer.get());
+
+      ApiFuture<SessionReference> initialFuture = client.getMultiplexedSessionFuture();
+      // A transaction that waits for the initial attempt is woken up as soon as that attempt fails.
+      // At that moment, a new transaction must already see the pending retry instead of the failed
+      // initial attempt, as it would otherwise fail with the (retryable) error of that attempt.
+      AtomicReference<ApiFuture<SessionReference>> futureSeenByNewTransaction =
+          new AtomicReference<>();
+      initialFuture.addListener(
+          () -> futureSeenByNewTransaction.set(client.getMultiplexedSessionFuture()),
+          MoreExecutors.directExecutor());
+
+      initialConsumer
+          .get()
+          .onSessionCreateFailure(
+              SpannerExceptionFactory.newSpannerException(ErrorCode.DEADLINE_EXCEEDED, "test"), 1);
+
+      // 1. Waiters for the initial attempt receive the error of that attempt.
+      SpannerException exception =
+          assertThrows(SpannerException.class, () -> SpannerApiFutures.get(initialFuture));
+      assertEquals(ErrorCode.DEADLINE_EXCEEDED, exception.getErrorCode());
+
+      // 2. New transactions arriving after the failure observe the retry future.
+      assertNotNull(futureSeenByNewTransaction.get());
+      assertFalse(futureSeenByNewTransaction.get().isDone());
+      assertNotNull(retryConsumer.get());
+
+      // 3. Completing the retry succeeds the pending future.
+      retryConsumer.get().onSessionReady(session);
+      assertEquals(sessionReference, futureSeenByNewTransaction.get().get());
+      assertEquals(sessionReference, client.getCurrentSessionReference());
+    } finally {
+      client.close();
+    }
+  }
+
+  @Test
+  public void testCloseDuringFailureNotificationCancelsScheduledRetryWithoutDispatchingRpc() {
+    assumeFalse(isNativeImage());
+    Clock clock = mock(Clock.class);
+    when(clock.instant()).thenReturn(Instant.now());
+    SessionClient sessionClient = mock(SessionClient.class);
+    SpannerImpl spanner = mock(SpannerImpl.class);
+    SpannerOptions spannerOptions = mock(SpannerOptions.class);
+    SessionPoolOptions sessionPoolOptions = mock(SessionPoolOptions.class);
+    when(sessionClient.getSpanner()).thenReturn(spanner);
+    when(sessionClient.getDatabaseId()).thenReturn(TEST_DATABASE_ID);
+    when(spanner.getRpc()).thenReturn(mock(SpannerRpc.class));
+    when(spanner.getOptions()).thenReturn(spannerOptions);
+    when(spannerOptions.getSessionPoolOptions()).thenReturn(sessionPoolOptions);
+    when(sessionPoolOptions.getMultiplexedSessionMaintenanceDuration())
+        .thenReturn(Duration.ofDays(7));
+    when(sessionPoolOptions.getMultiplexedSessionMaintenanceLoopFrequency())
+        .thenReturn(Duration.ofMinutes(10));
+
+    AtomicReference<SessionConsumer> initialConsumer = new AtomicReference<>();
+    doAnswer(
+            (Answer<?>)
+                invocationOnMock -> {
+                  initialConsumer.set(invocationOnMock.getArgument(0));
+                  return null;
+                })
+        .when(sessionClient)
+        .asyncCreateMultiplexedSession(any(SessionConsumer.class));
+
+    MultiplexedSessionDatabaseClient client =
+        new MultiplexedSessionDatabaseClient(sessionClient, clock);
+    try {
+      assertNotNull(initialConsumer.get());
+      ApiFuture<SessionReference> initialFuture = client.getMultiplexedSessionFuture();
+
+      // Simulate a waiter/listener closing the client while initialFuture is failing.
+      AtomicReference<ApiFuture<SessionReference>> retryFutureRef = new AtomicReference<>();
+      initialFuture.addListener(
+          () -> {
+            retryFutureRef.set(client.getMultiplexedSessionFuture());
+            client.close();
+          },
+          MoreExecutors.directExecutor());
+
+      initialConsumer
+          .get()
+          .onSessionCreateFailure(
+              SpannerExceptionFactory.newSpannerException(ErrorCode.DEADLINE_EXCEEDED, "test"), 1);
+
+      SpannerException initialException =
+          assertThrows(SpannerException.class, () -> SpannerApiFutures.get(initialFuture));
+      assertEquals(ErrorCode.DEADLINE_EXCEEDED, initialException.getErrorCode());
+
+      ApiFuture<SessionReference> retryFuture = retryFutureRef.get();
+      assertNotNull(retryFuture);
+      SpannerException retryException =
+          assertThrows(SpannerException.class, () -> SpannerApiFutures.get(retryFuture));
+      assertEquals(ErrorCode.FAILED_PRECONDITION, retryException.getErrorCode());
+      assertTrue(retryException.getMessage().contains("This client has been closed"));
+
+      verify(sessionClient, times(1)).asyncCreateMultiplexedSession(any(SessionConsumer.class));
+    } finally {
+      client.close();
+    }
+  }
+
+  @Test
+  public void testFailureAfterCloseDoesNotScheduleRetry() {
+    assumeFalse(isNativeImage());
+    Clock clock = mock(Clock.class);
+    when(clock.instant()).thenReturn(Instant.now());
+    SessionClient sessionClient = mock(SessionClient.class);
+    SpannerImpl spanner = mock(SpannerImpl.class);
+    SpannerOptions spannerOptions = mock(SpannerOptions.class);
+    SessionPoolOptions sessionPoolOptions = mock(SessionPoolOptions.class);
+    when(sessionClient.getSpanner()).thenReturn(spanner);
+    when(sessionClient.getDatabaseId()).thenReturn(TEST_DATABASE_ID);
+    when(spanner.getRpc()).thenReturn(mock(SpannerRpc.class));
+    when(spanner.getOptions()).thenReturn(spannerOptions);
+    when(spannerOptions.getSessionPoolOptions()).thenReturn(sessionPoolOptions);
+    when(sessionPoolOptions.getMultiplexedSessionMaintenanceDuration())
+        .thenReturn(Duration.ofDays(7));
+    when(sessionPoolOptions.getMultiplexedSessionMaintenanceLoopFrequency())
+        .thenReturn(Duration.ofMinutes(10));
+
+    AtomicReference<SessionConsumer> initialConsumer = new AtomicReference<>();
+    doAnswer(
+            (Answer<?>)
+                invocationOnMock -> {
+                  initialConsumer.set(invocationOnMock.getArgument(0));
+                  return null;
+                })
+        .when(sessionClient)
+        .asyncCreateMultiplexedSession(any(SessionConsumer.class));
+
+    MultiplexedSessionDatabaseClient client =
+        new MultiplexedSessionDatabaseClient(sessionClient, clock);
+    try {
+      assertNotNull(initialConsumer.get());
+      ApiFuture<SessionReference> initialFuture = client.getMultiplexedSessionFuture();
+
+      client.close();
+      initialConsumer
+          .get()
+          .onSessionCreateFailure(
+              SpannerExceptionFactory.newSpannerException(ErrorCode.DEADLINE_EXCEEDED, "test"), 1);
+
+      assertEquals(initialFuture, client.getMultiplexedSessionFuture());
+      SpannerException exception =
+          assertThrows(SpannerException.class, () -> SpannerApiFutures.get(initialFuture));
+      assertEquals(ErrorCode.FAILED_PRECONDITION, exception.getErrorCode());
+      verify(sessionClient, times(1)).asyncCreateMultiplexedSession(any(SessionConsumer.class));
+    } finally {
+      client.close();
+    }
   }
 
   @Test
@@ -472,6 +676,168 @@ public class MultiplexedSessionDatabaseClientTest {
   }
 
   @Test
+  public void testMaintainerServiceConfiguration() {
+    ScheduledThreadPoolExecutor executor = MultiplexedSessionDatabaseClient.getMaintainerService();
+    assertEquals(1, executor.getCorePoolSize());
+    assertTrue(executor.getRemoveOnCancelPolicy());
+    assertTrue(executor.allowsCoreThreadTimeOut());
+    assertEquals(60L, executor.getKeepAliveTime(TimeUnit.SECONDS));
+    assertFalse(executor.isShutdown());
+    assertFalse(executor.isTerminated());
+  }
+
+  @Test
+  public void testCloseImmediatelyRemovesMaintainerTaskFromQueue() {
+    try (SpannerImpl spanner = createTestSpanner();
+        SessionClient sessionClient = new ImmediateMultiplexedSessionClient(spanner)) {
+      MultiplexedSessionDatabaseClient client =
+          new MultiplexedSessionDatabaseClient(sessionClient, Clock.systemUTC());
+      try {
+        ScheduledFuture<?> future = client.getMaintainer().getScheduledFuture();
+        assertNotNull(future);
+        assertTrue(
+            MultiplexedSessionDatabaseClient.getMaintainerService().getQueue().contains(future));
+
+        client.close();
+        assertTrue(future.isCancelled());
+        assertFalse(
+            MultiplexedSessionDatabaseClient.getMaintainerService().getQueue().contains(future));
+
+        // Repeat close must be an idempotent no-op.
+        client.close();
+        assertTrue(future.isCancelled());
+        assertFalse(
+            MultiplexedSessionDatabaseClient.getMaintainerService().getQueue().contains(future));
+      } finally {
+        client.close();
+      }
+    }
+  }
+
+  @Test
+  public void testCloseRemovesOnlyClosedClientMaintainerTask() {
+    AtomicReference<Instant> currentInstant = new AtomicReference<>(Instant.now());
+    Clock clock = createMutableClock(currentInstant);
+    try (SpannerImpl spanner = createTestSpanner();
+        SessionClient firstSessionClient = new ImmediateMultiplexedSessionClient(spanner);
+        SessionClient secondSessionClient = new ImmediateMultiplexedSessionClient(spanner)) {
+      MultiplexedSessionDatabaseClient firstClient =
+          new MultiplexedSessionDatabaseClient(firstSessionClient, clock);
+      MultiplexedSessionDatabaseClient secondClient =
+          new MultiplexedSessionDatabaseClient(secondSessionClient, clock);
+      try {
+        ScheduledFuture<?> firstFuture = firstClient.getMaintainer().getScheduledFuture();
+        ScheduledFuture<?> secondFuture = secondClient.getMaintainer().getScheduledFuture();
+        assertNotNull(firstFuture);
+        assertNotNull(secondFuture);
+        assertTrue(
+            MultiplexedSessionDatabaseClient.getMaintainerService()
+                .getQueue()
+                .contains(firstFuture));
+        assertTrue(
+            MultiplexedSessionDatabaseClient.getMaintainerService()
+                .getQueue()
+                .contains(secondFuture));
+
+        SessionReference initialSecondSession = secondClient.getCurrentSessionReference();
+        firstClient.close();
+        assertTrue(firstFuture.isCancelled());
+        assertFalse(
+            MultiplexedSessionDatabaseClient.getMaintainerService()
+                .getQueue()
+                .contains(firstFuture));
+        assertFalse(secondFuture.isCancelled());
+        assertTrue(
+            MultiplexedSessionDatabaseClient.getMaintainerService()
+                .getQueue()
+                .contains(secondFuture));
+
+        // Second client remains active and refreshes its session when expiration passes.
+        currentInstant.set(currentInstant.get().plus(Duration.ofDays(8)));
+        secondClient.getMaintainer().maintain();
+        assertNotEquals(initialSecondSession, secondClient.getCurrentSessionReference());
+
+        secondClient.close();
+        assertTrue(secondFuture.isCancelled());
+        assertFalse(
+            MultiplexedSessionDatabaseClient.getMaintainerService()
+                .getQueue()
+                .contains(secondFuture));
+      } finally {
+        firstClient.close();
+        secondClient.close();
+      }
+    }
+  }
+
+  @Test
+  public void testMaintainerExecutorIdleTimeoutRespawnAndValidation() throws Exception {
+    IllegalArgumentException zeroException =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> MultiplexedSessionDatabaseClient.createMaintainerService(0L, TimeUnit.SECONDS));
+    assertTrue(zeroException.getMessage().contains("keepAliveTime must be > 0"));
+    IllegalArgumentException negativeException =
+        assertThrows(
+            IllegalArgumentException.class,
+            () -> MultiplexedSessionDatabaseClient.createMaintainerService(-1L, TimeUnit.SECONDS));
+    assertTrue(negativeException.getMessage().contains("keepAliveTime must be > 0"));
+    NullPointerException nullUnitException =
+        assertThrows(
+            NullPointerException.class,
+            () -> MultiplexedSessionDatabaseClient.createMaintainerService(60L, null));
+    assertTrue(nullUnitException.getMessage().contains("timeUnit must not be null"));
+
+    ScheduledThreadPoolExecutor executor =
+        MultiplexedSessionDatabaseClient.createMaintainerService(1L, TimeUnit.NANOSECONDS);
+    try {
+      ScheduledFuture<?> future =
+          executor.scheduleAtFixedRate(() -> {}, 10L, 10L, TimeUnit.MINUTES);
+      assertEquals(1, executor.getPoolSize());
+      assertTrue(executor.getQueue().contains(future));
+
+      future.cancel(false);
+      assertFalse(executor.getQueue().contains(future));
+      awaitPoolSizeZero(executor);
+
+      CountDownLatch ran = new CountDownLatch(1);
+      AtomicInteger poolSizeDuringTask = new AtomicInteger();
+      executor.submit(
+          () -> {
+            poolSizeDuringTask.set(executor.getPoolSize());
+            ran.countDown();
+          });
+      assertTrue(ran.await(5L, TimeUnit.SECONDS));
+      assertEquals(1, poolSizeDuringTask.get());
+    } finally {
+      executor.shutdownNow();
+    }
+  }
+
+  @Test
+  public void testCloseBeforeSessionReadyDoesNotEnqueueMaintainerTask() {
+    try (SpannerImpl spanner = createTestSpanner();
+        DeferredMultiplexedSessionClient sessionClient =
+            new DeferredMultiplexedSessionClient(spanner)) {
+      MultiplexedSessionDatabaseClient client =
+          new MultiplexedSessionDatabaseClient(sessionClient, Clock.systemUTC());
+      try {
+        assertNull(client.getMaintainer().getScheduledFuture());
+
+        client.close();
+        sessionClient.deliverSession();
+
+        assertNull(client.getMaintainer().getScheduledFuture());
+        SpannerException exception =
+            assertThrows(SpannerException.class, client::getCurrentSessionReference);
+        assertEquals(ErrorCode.FAILED_PRECONDITION, exception.getErrorCode());
+      } finally {
+        client.close();
+      }
+    }
+  }
+
+  @Test
   public void testChannelPrimeSessionSourceLifecycleAndNonBlockingAccessor() throws Exception {
     assumeTrue(isJava8());
     Clock clock = mock(Clock.class);
@@ -591,6 +957,10 @@ public class MultiplexedSessionDatabaseClientTest {
     return JavaVersionUtil.getJavaMajorVersion() == 8;
   }
 
+  private boolean isNativeImage() {
+    return System.getProperty("org.graalvm.nativeimage.imagecode") != null;
+  }
+
   private boolean isWindows() {
     return System.getProperty("os.name").toLowerCase().contains("windows");
   }
@@ -623,5 +993,76 @@ public class MultiplexedSessionDatabaseClientTest {
       consumer.onSessionCreateFailure(
           SpannerExceptionFactory.newSpannerException(ErrorCode.UNAUTHENTICATED, "test"), 1);
     }
+  }
+
+  private static final class ImmediateMultiplexedSessionClient extends SessionClient {
+    private final AtomicInteger sessionCounter = new AtomicInteger();
+
+    private ImmediateMultiplexedSessionClient(SpannerImpl spanner) {
+      super(spanner, TEST_DATABASE_ID, new TestExecutorFactory());
+    }
+
+    @Override
+    void asyncCreateMultiplexedSession(SessionConsumer consumer) {
+      String name =
+          TEST_DATABASE_ID.getName() + "/sessions/mux-" + sessionCounter.incrementAndGet();
+      SessionReference reference =
+          new SessionReference(
+              name, null, com.google.protobuf.Timestamp.getDefaultInstance(), true, null);
+      consumer.onSessionReady(new SessionImpl(getSpanner(), reference));
+    }
+  }
+
+  private static final class DeferredMultiplexedSessionClient extends SessionClient {
+    private final AtomicReference<SessionConsumer> pendingConsumer = new AtomicReference<>();
+
+    private DeferredMultiplexedSessionClient(SpannerImpl spanner) {
+      super(spanner, TEST_DATABASE_ID, new TestExecutorFactory());
+    }
+
+    @Override
+    void asyncCreateMultiplexedSession(SessionConsumer consumer) {
+      pendingConsumer.set(consumer);
+    }
+
+    void deliverSession() {
+      SessionConsumer consumer = pendingConsumer.get();
+      assertNotNull(consumer);
+      SessionReference reference =
+          new SessionReference(
+              TEST_DATABASE_ID.getName() + "/sessions/mux-late",
+              null,
+              com.google.protobuf.Timestamp.getDefaultInstance(),
+              true,
+              null);
+      consumer.onSessionReady(new SessionImpl(getSpanner(), reference));
+    }
+  }
+
+  private static Clock createMutableClock(AtomicReference<Instant> currentInstant) {
+    return new Clock() {
+      @Override
+      public ZoneId getZone() {
+        return ZoneId.of("UTC");
+      }
+
+      @Override
+      public Clock withZone(ZoneId zone) {
+        return this;
+      }
+
+      @Override
+      public Instant instant() {
+        return currentInstant.get();
+      }
+    };
+  }
+
+  private static void awaitPoolSizeZero(ScheduledThreadPoolExecutor executor) {
+    long deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(5L);
+    while (executor.getPoolSize() > 0 && System.nanoTime() < deadlineNanos) {
+      LockSupport.parkNanos(TimeUnit.MILLISECONDS.toNanos(1L));
+    }
+    assertEquals(0, executor.getPoolSize());
   }
 }

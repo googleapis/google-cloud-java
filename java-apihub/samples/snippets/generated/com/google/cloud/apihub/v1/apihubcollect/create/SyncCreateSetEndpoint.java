@@ -19,7 +19,6 @@ package com.google.cloud.apihub.v1.samples;
 // [START apihub_v1_generated_ApiHubCollect_Create_SetEndpoint_sync]
 import com.google.cloud.apihub.v1.ApiHubCollectClient;
 import com.google.cloud.apihub.v1.ApiHubCollectSettings;
-import com.google.cloud.apihub.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ApiHubCollectSettings apiHubCollectSettings =
         ApiHubCollectSettings.newBuilder().setEndpoint(myEndpoint).build();
     ApiHubCollectClient apiHubCollectClient = ApiHubCollectClient.create(apiHubCollectSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    apiHubCollectClient.close();
   }
 }
 // [END apihub_v1_generated_ApiHubCollect_Create_SetEndpoint_sync]

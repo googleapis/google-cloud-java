@@ -20,14 +20,17 @@ package com.google.cloud.datastore;
  * An implementation of a Google Cloud Datastore entity query that can be constructed by providing
  * all the specific query elements.
  *
- * @see <a href="https://cloud.google.com/appengine/docs/java/datastore/queries">Datastore
+ * @see <a href="https://docs.cloud.google.com/datastore/docs/concepts/queries">Datastore
  *     queries</a>
  */
 public final class EntityQuery extends StructuredQuery<Entity> {
 
   private static final long serialVersionUID = -4748310327736758820L;
 
-  /** A {@code EntityQuery} builder for queries that return {@link Entity} results. */
+  /**
+   * A {@code EntityQuery} builder for queries that return {@link com.google.cloud.datastore.Entity
+   * Entity} results.
+   */
   public static final class Builder extends StructuredQuery.BuilderImpl<Entity, Builder> {
 
     Builder(EntityQuery query) {
