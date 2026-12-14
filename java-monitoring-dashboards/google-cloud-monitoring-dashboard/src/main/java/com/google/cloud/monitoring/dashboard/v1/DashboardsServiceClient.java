@@ -398,11 +398,17 @@ public class DashboardsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new custom dashboard. For examples on how you can use this API to create dashboards,
-   * see [Managing dashboards by API](https://cloud.google.com/monitoring/dashboards/api-dashboard).
-   * This method requires the `monitoring.dashboards.create` permission on the specified project.
-   * For more information about permissions, see [Cloud Identity and Access
-   * Management](https://cloud.google.com/iam).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDashboard(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DashboardsServiceSettings}.
+   *
+   * <p>Creates a new custom dashboard. For examples on how you can use this API to create
+   * dashboards, see [Managing dashboards by
+   * API](https://cloud.google.com/monitoring/dashboards/api-dashboard). This method requires the
+   * `monitoring.dashboards.create` permission on the specified project. For more information about
+   * permissions, see [Cloud Identity and Access Management](https://cloud.google.com/iam).
    *
    * <p>Sample code:
    *
@@ -570,7 +576,14 @@ public class DashboardsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the existing dashboards.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDashboards(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DashboardsServiceSettings}.
+   *
+   * <p>Lists the existing dashboards.
    *
    * <p>This method requires the `monitoring.dashboards.list` permission on the specified project.
    * For more information, see [Cloud Identity and Access Management](https://cloud.google.com/iam).
@@ -707,7 +720,13 @@ public class DashboardsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches a specific dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDashboard(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DashboardsServiceSettings}.
+   *
+   * <p>Fetches a specific dashboard.
    *
    * <p>This method requires the `monitoring.dashboards.get` permission on the specified dashboard.
    * For more information, see [Cloud Identity and Access Management](https://cloud.google.com/iam).
@@ -833,7 +852,13 @@ public class DashboardsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing custom dashboard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDashboard(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DashboardsServiceSettings}.
+   *
+   * <p>Deletes an existing custom dashboard.
    *
    * <p>This method requires the `monitoring.dashboards.delete` permission on the specified
    * dashboard. For more information, see [Cloud Identity and Access
@@ -898,7 +923,13 @@ public class DashboardsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Replaces an existing custom dashboard with a new definition.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDashboard(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DashboardsServiceSettings}.
+   *
+   * <p>Replaces an existing custom dashboard with a new definition.
    *
    * <p>This method requires the `monitoring.dashboards.update` permission on the specified
    * dashboard. For more information, see [Cloud Identity and Access

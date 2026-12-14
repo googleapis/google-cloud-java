@@ -290,7 +290,14 @@ public class RegionZonesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the list of Zone resources under the specific region available to the specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionZonesSettings}.
+   *
+   * <p>Retrieves the list of Zone resources under the specific region available to the specified
    * project.
    *
    * <p>Sample code:

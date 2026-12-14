@@ -1005,8 +1005,15 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new [Certificate][google.cloud.security.privateca.v1.Certificate] in a given Project,
-   * Location from a particular [CaPool][google.cloud.security.privateca.v1.CaPool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCertificate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Create a new [Certificate][google.cloud.security.privateca.v1.Certificate] in a given
+   * Project, Location from a particular [CaPool][google.cloud.security.privateca.v1.CaPool].
    *
    * <p>Sample code:
    *
@@ -1130,7 +1137,13 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a [Certificate][google.cloud.security.privateca.v1.Certificate].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCertificate(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Returns a [Certificate][google.cloud.security.privateca.v1.Certificate].
    *
    * <p>Sample code:
    *
@@ -1313,7 +1326,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [Certificates][google.cloud.security.privateca.v1.Certificate].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCertificates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Lists [Certificates][google.cloud.security.privateca.v1.Certificate].
    *
    * <p>Sample code:
    *
@@ -1452,7 +1472,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Revoke a [Certificate][google.cloud.security.privateca.v1.Certificate].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code revokeCertificate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Revoke a [Certificate][google.cloud.security.privateca.v1.Certificate].
    *
    * <p>Sample code:
    *
@@ -1555,7 +1582,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a [Certificate][google.cloud.security.privateca.v1.Certificate]. Currently, the only
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCertificate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Update a [Certificate][google.cloud.security.privateca.v1.Certificate]. Currently, the only
    * field you can update is the [labels][google.cloud.security.privateca.v1.Certificate.labels]
    * field.
    *
@@ -1597,6 +1631,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * [FetchCertificateAuthorityCsr][google.cloud.security.privateca.v1.CertificateAuthorityService.FetchCertificateAuthorityCsr],
    * this method can complete the activation process.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1618,7 +1662,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/caPools/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       activateCertificateAuthorityAsync(@Nullable CertificateAuthorityName name) {
@@ -1639,6 +1682,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * the parent Certificate Authority signs a certificate signing request from
    * [FetchCertificateAuthorityCsr][google.cloud.security.privateca.v1.CertificateAuthorityService.FetchCertificateAuthorityCsr],
    * this method can complete the activation process.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1662,7 +1715,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/caPools/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       activateCertificateAuthorityAsync(String name) {
@@ -1681,6 +1733,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * the parent Certificate Authority signs a certificate signing request from
    * [FetchCertificateAuthorityCsr][google.cloud.security.privateca.v1.CertificateAuthorityService.FetchCertificateAuthorityCsr],
    * this method can complete the activation process.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1708,7 +1770,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       activateCertificateAuthorityAsync(ActivateCertificateAuthorityRequest request) {
@@ -1717,8 +1778,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activate a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] that
-   * is in state
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code activateCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Activate a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority]
+   * that is in state
    * [AWAITING_USER_ACTIVATION][google.cloud.security.privateca.v1.CertificateAuthority.State.AWAITING_USER_ACTIVATION]
    * and is of type
    * [SUBORDINATE][google.cloud.security.privateca.v1.CertificateAuthority.Type.SUBORDINATE]. After
@@ -1763,8 +1833,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activate a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] that
-   * is in state
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code activateCertificateAuthorityAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Activate a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority]
+   * that is in state
    * [AWAITING_USER_ACTIVATION][google.cloud.security.privateca.v1.CertificateAuthority.State.AWAITING_USER_ACTIVATION]
    * and is of type
    * [SUBORDINATE][google.cloud.security.privateca.v1.CertificateAuthority.Type.SUBORDINATE]. After
@@ -1811,6 +1890,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * Create a new [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in
    * a given Project and Location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1840,7 +1929,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     initial field values.
    * @param certificateAuthorityId Required. It must be unique within a location and match the
    *     regular expression `[a-zA-Z0-9_-]{1,63}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       createCertificateAuthorityAsync(
@@ -1860,6 +1948,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Create a new [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in
    * a given Project and Location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1890,7 +1988,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     initial field values.
    * @param certificateAuthorityId Required. It must be unique within a location and match the
    *     regular expression `[a-zA-Z0-9_-]{1,63}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       createCertificateAuthorityAsync(
@@ -1908,6 +2005,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Create a new [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in
    * a given Project and Location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1932,7 +2039,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       createCertificateAuthorityAsync(CreateCertificateAuthorityRequest request) {
@@ -1941,8 +2047,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in
-   * a given Project and Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority]
+   * in a given Project and Location.
    *
    * <p>Sample code:
    *
@@ -1978,8 +2093,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in
-   * a given Project and Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCertificateAuthorityAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Create a new [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority]
+   * in a given Project and Location.
    *
    * <p>Sample code:
    *
@@ -2016,6 +2140,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Disable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2037,7 +2171,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/caPools/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       disableCertificateAuthorityAsync(@Nullable CertificateAuthorityName name) {
@@ -2051,6 +2184,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Disable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2074,7 +2217,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/caPools/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       disableCertificateAuthorityAsync(String name) {
@@ -2086,6 +2228,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Disable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2112,7 +2264,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       disableCertificateAuthorityAsync(DisableCertificateAuthorityRequest request) {
@@ -2121,7 +2272,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disableCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Disable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -2159,7 +2319,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disableCertificateAuthorityAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Disable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -2198,6 +2367,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Enable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2219,7 +2398,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/caPools/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       enableCertificateAuthorityAsync(@Nullable CertificateAuthorityName name) {
@@ -2233,6 +2411,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Enable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2256,7 +2444,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/caPools/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       enableCertificateAuthorityAsync(String name) {
@@ -2268,6 +2455,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Enable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2293,7 +2490,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       enableCertificateAuthorityAsync(EnableCertificateAuthorityRequest request) {
@@ -2302,7 +2498,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enableCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -2339,7 +2544,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enableCertificateAuthorityAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Enable a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -2506,7 +2720,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch a certificate signing request (CSR) from a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchCertificateAuthorityCsr(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Fetch a certificate signing request (CSR) from a
    * [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] that is in
    * state
    * [AWAITING_USER_ACTIVATION][google.cloud.security.privateca.v1.CertificateAuthority.State.AWAITING_USER_ACTIVATION]
@@ -2655,7 +2876,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCertificateAuthority(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Returns a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -2835,7 +3063,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [CertificateAuthorities][google.cloud.security.privateca.v1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCertificateAuthorities(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Lists [CertificateAuthorities][google.cloud.security.privateca.v1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -2881,6 +3116,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * Undelete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] that
    * has been deleted.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2902,7 +3147,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/caPools/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       undeleteCertificateAuthorityAsync(@Nullable CertificateAuthorityName name) {
@@ -2917,6 +3161,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Undelete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] that
    * has been deleted.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2940,7 +3194,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/caPools/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       undeleteCertificateAuthorityAsync(String name) {
@@ -2953,6 +3206,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Undelete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] that
    * has been deleted.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2978,7 +3241,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       undeleteCertificateAuthorityAsync(UndeleteCertificateAuthorityRequest request) {
@@ -2987,8 +3249,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undelete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] that
-   * has been deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code undeleteCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Undelete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority]
+   * that has been deleted.
    *
    * <p>Sample code:
    *
@@ -3025,8 +3296,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undelete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] that
-   * has been deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code undeleteCertificateAuthorityAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Undelete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority]
+   * that has been deleted.
    *
    * <p>Sample code:
    *
@@ -3064,6 +3344,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Delete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3085,7 +3375,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/caPools/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       deleteCertificateAuthorityAsync(@Nullable CertificateAuthorityName name) {
@@ -3099,6 +3388,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Delete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3122,7 +3421,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/caPools/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       deleteCertificateAuthorityAsync(String name) {
@@ -3134,6 +3432,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Delete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3162,7 +3470,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       deleteCertificateAuthorityAsync(DeleteCertificateAuthorityRequest request) {
@@ -3171,7 +3478,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -3211,7 +3527,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCertificateAuthorityAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Delete a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -3252,6 +3577,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Update a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3275,7 +3610,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority] with
    *     updated values.
    * @param updateMask Required. A list of fields to be updated in this request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       updateCertificateAuthorityAsync(
@@ -3291,6 +3625,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Update a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3314,7 +3658,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       updateCertificateAuthorityAsync(UpdateCertificateAuthorityRequest request) {
@@ -3323,7 +3666,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -3358,7 +3710,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCertificateAuthorityAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Update a [CertificateAuthority][google.cloud.security.privateca.v1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -3394,6 +3755,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Create a [CaPool][google.cloud.security.privateca.v1.CaPool].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3419,7 +3790,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     field values.
    * @param caPoolId Required. It must be unique within a location and match the regular expression
    *     `[a-zA-Z0-9_-]{1,63}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CaPool, OperationMetadata> createCaPoolAsync(
       @Nullable LocationName parent, CaPool caPool, String caPoolId) {
@@ -3435,6 +3805,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Create a [CaPool][google.cloud.security.privateca.v1.CaPool].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3461,7 +3841,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     field values.
    * @param caPoolId Required. It must be unique within a location and match the regular expression
    *     `[a-zA-Z0-9_-]{1,63}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CaPool, OperationMetadata> createCaPoolAsync(
       String parent, CaPool caPool, String caPoolId) {
@@ -3477,6 +3856,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Create a [CaPool][google.cloud.security.privateca.v1.CaPool].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3500,7 +3889,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CaPool, OperationMetadata> createCaPoolAsync(
       CreateCaPoolRequest request) {
@@ -3509,7 +3897,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a [CaPool][google.cloud.security.privateca.v1.CaPool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCaPoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a [CaPool][google.cloud.security.privateca.v1.CaPool].
    *
    * <p>Sample code:
    *
@@ -3542,7 +3939,15 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a [CaPool][google.cloud.security.privateca.v1.CaPool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCaPoolAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Create a [CaPool][google.cloud.security.privateca.v1.CaPool].
    *
    * <p>Sample code:
    *
@@ -3576,6 +3981,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Update a [CaPool][google.cloud.security.privateca.v1.CaPool].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3596,7 +4011,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param caPool Required. [CaPool][google.cloud.security.privateca.v1.CaPool] with updated
    *     values.
    * @param updateMask Required. A list of fields to be updated in this request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CaPool, OperationMetadata> updateCaPoolAsync(
       CaPool caPool, FieldMask updateMask) {
@@ -3608,6 +4022,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Update a [CaPool][google.cloud.security.privateca.v1.CaPool].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -3630,7 +4054,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CaPool, OperationMetadata> updateCaPoolAsync(
       UpdateCaPoolRequest request) {
@@ -3639,7 +4062,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a [CaPool][google.cloud.security.privateca.v1.CaPool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCaPoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a [CaPool][google.cloud.security.privateca.v1.CaPool].
    *
    * <p>Sample code:
    *
@@ -3671,7 +4103,15 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a [CaPool][google.cloud.security.privateca.v1.CaPool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCaPoolAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Update a [CaPool][google.cloud.security.privateca.v1.CaPool].
    *
    * <p>Sample code:
    *
@@ -3788,7 +4228,13 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a [CaPool][google.cloud.security.privateca.v1.CaPool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCaPool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Returns a [CaPool][google.cloud.security.privateca.v1.CaPool].
    *
    * <p>Sample code:
    *
@@ -3953,7 +4399,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [CaPools][google.cloud.security.privateca.v1.CaPool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCaPools(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Lists [CaPools][google.cloud.security.privateca.v1.CaPool].
    *
    * <p>Sample code:
    *
@@ -3997,6 +4450,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Delete a [CaPool][google.cloud.security.privateca.v1.CaPool].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4015,7 +4478,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CaPool][google.cloud.security.privateca.v1.CaPool] in the format
    *     `projects/&#42;/locations/&#42;/caPools/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCaPoolAsync(
       @Nullable CaPoolName name) {
@@ -4027,6 +4489,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Delete a [CaPool][google.cloud.security.privateca.v1.CaPool].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -4046,7 +4518,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CaPool][google.cloud.security.privateca.v1.CaPool] in the format
    *     `projects/&#42;/locations/&#42;/caPools/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCaPoolAsync(String name) {
     DeleteCaPoolRequest request = DeleteCaPoolRequest.newBuilder().setName(name).build();
@@ -4056,6 +4527,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Delete a [CaPool][google.cloud.security.privateca.v1.CaPool].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -4078,7 +4559,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCaPoolAsync(
       DeleteCaPoolRequest request) {
@@ -4087,7 +4567,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a [CaPool][google.cloud.security.privateca.v1.CaPool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCaPoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a [CaPool][google.cloud.security.privateca.v1.CaPool].
    *
    * <p>Sample code:
    *
@@ -4119,7 +4608,15 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a [CaPool][google.cloud.security.privateca.v1.CaPool].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCaPoolAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Delete a [CaPool][google.cloud.security.privateca.v1.CaPool].
    *
    * <p>Sample code:
    *
@@ -4247,7 +4744,13 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * FetchCaCerts returns the current trust anchor for the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchCaCerts(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>FetchCaCerts returns the current trust anchor for the
    * [CaPool][google.cloud.security.privateca.v1.CaPool]. This will include CA certificate chains
    * for all certificate authorities in the ENABLED, DISABLED, or STAGED states.
    *
@@ -4400,7 +4903,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getCertificateRevocationList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Returns a
    * [CertificateRevocationList][google.cloud.security.privateca.v1.CertificateRevocationList].
    *
    * <p>Sample code:
@@ -4601,7 +5111,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCertificateRevocationLists(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Lists
    * [CertificateRevocationLists][google.cloud.security.privateca.v1.CertificateRevocationList].
    *
    * <p>Sample code:
@@ -4654,6 +5171,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * Update a
    * [CertificateRevocationList][google.cloud.security.privateca.v1.CertificateRevocationList].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4678,7 +5205,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     [CertificateRevocationList][google.cloud.security.privateca.v1.CertificateRevocationList]
    *     with updated values.
    * @param updateMask Required. A list of fields to be updated in this request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateRevocationList, OperationMetadata>
       updateCertificateRevocationListAsync(
@@ -4695,6 +5221,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Update a
    * [CertificateRevocationList][google.cloud.security.privateca.v1.CertificateRevocationList].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -4718,7 +5254,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateRevocationList, OperationMetadata>
       updateCertificateRevocationListAsync(UpdateCertificateRevocationListRequest request) {
@@ -4727,7 +5262,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCertificateRevocationListAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a
    * [CertificateRevocationList][google.cloud.security.privateca.v1.CertificateRevocationList].
    *
    * <p>Sample code:
@@ -4763,7 +5307,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCertificateRevocationListAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Update a
    * [CertificateRevocationList][google.cloud.security.privateca.v1.CertificateRevocationList].
    *
    * <p>Sample code:
@@ -4801,6 +5354,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * Create a new [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate] in a
    * given Project and Location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4829,7 +5392,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     field values.
    * @param certificateTemplateId Required. It must be unique within a location and match the
    *     regular expression `[a-zA-Z0-9_-]{1,63}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateTemplate, OperationMetadata>
       createCertificateTemplateAsync(
@@ -4849,6 +5411,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Create a new [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate] in a
    * given Project and Location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -4878,7 +5450,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     field values.
    * @param certificateTemplateId Required. It must be unique within a location and match the
    *     regular expression `[a-zA-Z0-9_-]{1,63}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateTemplate, OperationMetadata>
       createCertificateTemplateAsync(
@@ -4896,6 +5467,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Create a new [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate] in a
    * given Project and Location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -4920,7 +5501,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateTemplate, OperationMetadata>
       createCertificateTemplateAsync(CreateCertificateTemplateRequest request) {
@@ -4929,8 +5509,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate] in a
-   * given Project and Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCertificateTemplateAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate]
+   * in a given Project and Location.
    *
    * <p>Sample code:
    *
@@ -4966,8 +5555,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate] in a
-   * given Project and Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCertificateTemplateAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Create a new [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate]
+   * in a given Project and Location.
    *
    * <p>Sample code:
    *
@@ -5003,6 +5601,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * DeleteCertificateTemplate deletes a
    * [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5022,7 +5630,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate] in the format
    *     `projects/&#42;/locations/&#42;/certificateTemplates/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateTemplateAsync(
       @Nullable CertificateTemplateName name) {
@@ -5037,6 +5644,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * DeleteCertificateTemplate deletes a
    * [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -5058,7 +5675,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate] in the format
    *     `projects/&#42;/locations/&#42;/certificateTemplates/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateTemplateAsync(
       String name) {
@@ -5071,6 +5687,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * DeleteCertificateTemplate deletes a
    * [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -5094,7 +5720,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCertificateTemplateAsync(
       DeleteCertificateTemplateRequest request) {
@@ -5103,7 +5728,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * DeleteCertificateTemplate deletes a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCertificateTemplateAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>DeleteCertificateTemplate deletes a
    * [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
    *
    * <p>Sample code:
@@ -5139,7 +5773,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * DeleteCertificateTemplate deletes a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCertificateTemplateAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>DeleteCertificateTemplate deletes a
    * [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
    *
    * <p>Sample code:
@@ -5270,7 +5913,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCertificateTemplate(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Returns a [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
    *
    * <p>Sample code:
    *
@@ -5446,7 +6096,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [CertificateTemplates][google.cloud.security.privateca.v1.CertificateTemplate].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCertificateTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Lists [CertificateTemplates][google.cloud.security.privateca.v1.CertificateTemplate].
    *
    * <p>Sample code:
    *
@@ -5491,6 +6148,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Update a [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5514,7 +6181,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate] with updated
    *     values.
    * @param updateMask Required. A list of fields to be updated in this request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateTemplate, OperationMetadata>
       updateCertificateTemplateAsync(
@@ -5530,6 +6196,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Update a [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -5553,7 +6229,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateTemplate, OperationMetadata>
       updateCertificateTemplateAsync(UpdateCertificateTemplateRequest request) {
@@ -5562,7 +6237,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCertificateTemplateAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
    *
    * <p>Sample code:
    *
@@ -5597,7 +6281,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCertificateTemplateAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Update a [CertificateTemplate][google.cloud.security.privateca.v1.CertificateTemplate].
    *
    * <p>Sample code:
    *
@@ -5723,7 +6416,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -5802,7 +6502,13 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -5861,7 +6567,13 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -5925,7 +6637,13 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -5992,8 +6710,15 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without

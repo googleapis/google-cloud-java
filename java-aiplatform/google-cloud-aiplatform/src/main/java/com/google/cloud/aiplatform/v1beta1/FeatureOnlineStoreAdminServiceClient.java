@@ -532,6 +532,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   /**
    * Creates a new FeatureOnlineStore in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -560,7 +570,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    *     <p>This value may be up to 60 characters, and valid characters are `[a-z0-9_]`. The first
    *     character cannot be a number.
    *     <p>The value must be unique within the project and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FeatureOnlineStore, CreateFeatureOnlineStoreOperationMetadata>
       createFeatureOnlineStoreAsync(
@@ -579,6 +588,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new FeatureOnlineStore in a given project and location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -608,7 +627,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    *     <p>This value may be up to 60 characters, and valid characters are `[a-z0-9_]`. The first
    *     character cannot be a number.
    *     <p>The value must be unique within the project and location.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FeatureOnlineStore, CreateFeatureOnlineStoreOperationMetadata>
       createFeatureOnlineStoreAsync(
@@ -625,6 +643,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new FeatureOnlineStore in a given project and location.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -648,7 +676,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FeatureOnlineStore, CreateFeatureOnlineStoreOperationMetadata>
       createFeatureOnlineStoreAsync(CreateFeatureOnlineStoreRequest request) {
@@ -657,7 +684,17 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new FeatureOnlineStore in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createFeatureOnlineStoreAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FeatureOnlineStoreAdminServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Creates a new FeatureOnlineStore in a given project and location.
    *
    * <p>Sample code:
    *
@@ -694,7 +731,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new FeatureOnlineStore in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createFeatureOnlineStoreAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Creates a new FeatureOnlineStore in a given project and location.
    *
    * <p>Sample code:
    *
@@ -822,7 +868,14 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single FeatureOnlineStore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFeatureOnlineStore(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Gets details of a single FeatureOnlineStore.
    *
    * <p>Sample code:
    *
@@ -996,7 +1049,14 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists FeatureOnlineStores in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeatureOnlineStores(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Lists FeatureOnlineStores in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1041,6 +1101,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   /**
    * Updates the parameters of a single FeatureOnlineStore.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1071,7 +1141,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    *     <p>Updatable fields:
    *     <p>&#42; `labels` &#42; `description` &#42; `bigtable` &#42; `bigtable.auto_scaling` &#42;
    *     `bigtable.enable_multi_region_replica`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FeatureOnlineStore, UpdateFeatureOnlineStoreOperationMetadata>
       updateFeatureOnlineStoreAsync(FeatureOnlineStore featureOnlineStore, FieldMask updateMask) {
@@ -1086,6 +1155,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates the parameters of a single FeatureOnlineStore.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1108,7 +1187,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FeatureOnlineStore, UpdateFeatureOnlineStoreOperationMetadata>
       updateFeatureOnlineStoreAsync(UpdateFeatureOnlineStoreRequest request) {
@@ -1117,7 +1195,17 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single FeatureOnlineStore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateFeatureOnlineStoreAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FeatureOnlineStoreAdminServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Updates the parameters of a single FeatureOnlineStore.
    *
    * <p>Sample code:
    *
@@ -1153,7 +1241,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single FeatureOnlineStore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateFeatureOnlineStoreAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Updates the parameters of a single FeatureOnlineStore.
    *
    * <p>Sample code:
    *
@@ -1188,6 +1285,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   /**
    * Deletes a single FeatureOnlineStore. The FeatureOnlineStore must not contain any FeatureViews.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1210,7 +1317,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    * @param force If set to true, any FeatureViews and Features for this FeatureOnlineStore will
    *     also be deleted. (Otherwise, the request will only work if the FeatureOnlineStore has no
    *     FeatureViews.)
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteFeatureOnlineStoreAsync(
       @Nullable FeatureOnlineStoreName name, boolean force) {
@@ -1225,6 +1331,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a single FeatureOnlineStore. The FeatureOnlineStore must not contain any FeatureViews.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1248,7 +1364,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    * @param force If set to true, any FeatureViews and Features for this FeatureOnlineStore will
    *     also be deleted. (Otherwise, the request will only work if the FeatureOnlineStore has no
    *     FeatureViews.)
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteFeatureOnlineStoreAsync(
       String name, boolean force) {
@@ -1260,6 +1375,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a single FeatureOnlineStore. The FeatureOnlineStore must not contain any FeatureViews.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1283,7 +1408,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteFeatureOnlineStoreAsync(
       DeleteFeatureOnlineStoreRequest request) {
@@ -1292,7 +1416,18 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single FeatureOnlineStore. The FeatureOnlineStore must not contain any FeatureViews.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteFeatureOnlineStoreAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FeatureOnlineStoreAdminServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes a single FeatureOnlineStore. The FeatureOnlineStore must not contain any
+   * FeatureViews.
    *
    * <p>Sample code:
    *
@@ -1327,7 +1462,17 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single FeatureOnlineStore. The FeatureOnlineStore must not contain any FeatureViews.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteFeatureOnlineStoreAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Deletes a single FeatureOnlineStore. The FeatureOnlineStore must not contain any
+   * FeatureViews.
    *
    * <p>Sample code:
    *
@@ -1364,6 +1509,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   /**
    * Creates a new FeatureView in a given FeatureOnlineStore.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1394,7 +1549,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    *     <p>This value may be up to 60 characters, and valid characters are `[a-z0-9_]`. The first
    *     character cannot be a number.
    *     <p>The value must be unique within a FeatureOnlineStore.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FeatureView, CreateFeatureViewOperationMetadata>
       createFeatureViewAsync(
@@ -1411,6 +1565,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new FeatureView in a given FeatureOnlineStore.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1442,7 +1606,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    *     <p>This value may be up to 60 characters, and valid characters are `[a-z0-9_]`. The first
    *     character cannot be a number.
    *     <p>The value must be unique within a FeatureOnlineStore.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FeatureView, CreateFeatureViewOperationMetadata>
       createFeatureViewAsync(String parent, FeatureView featureView, String featureViewId) {
@@ -1458,6 +1621,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Creates a new FeatureView in a given FeatureOnlineStore.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1484,7 +1657,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FeatureView, CreateFeatureViewOperationMetadata>
       createFeatureViewAsync(CreateFeatureViewRequest request) {
@@ -1493,7 +1665,17 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new FeatureView in a given FeatureOnlineStore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createFeatureViewAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FeatureOnlineStoreAdminServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Creates a new FeatureView in a given FeatureOnlineStore.
    *
    * <p>Sample code:
    *
@@ -1531,7 +1713,15 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new FeatureView in a given FeatureOnlineStore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createFeatureViewAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Creates a new FeatureView in a given FeatureOnlineStore.
    *
    * <p>Sample code:
    *
@@ -1657,7 +1847,13 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single FeatureView.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFeatureView(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Gets details of a single FeatureView.
    *
    * <p>Sample code:
    *
@@ -1836,7 +2032,14 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists FeatureViews in a given FeatureOnlineStore.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeatureViews(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Lists FeatureViews in a given FeatureOnlineStore.
    *
    * <p>Sample code:
    *
@@ -1883,6 +2086,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   /**
    * Updates the parameters of a single FeatureView.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1915,7 +2128,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    *     `big_query_source.uri` &#42; `big_query_source.entity_id_columns` &#42;
    *     `feature_registry_source` &#42; `feature_registry_source.feature_groups` &#42;
    *     `sync_config` &#42; `sync_config.cron`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FeatureView, UpdateFeatureViewOperationMetadata>
       updateFeatureViewAsync(FeatureView featureView, FieldMask updateMask) {
@@ -1930,6 +2142,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates the parameters of a single FeatureView.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1952,7 +2174,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<FeatureView, UpdateFeatureViewOperationMetadata>
       updateFeatureViewAsync(UpdateFeatureViewRequest request) {
@@ -1961,7 +2182,17 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single FeatureView.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateFeatureViewAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FeatureOnlineStoreAdminServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Updates the parameters of a single FeatureView.
    *
    * <p>Sample code:
    *
@@ -1995,7 +2226,15 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single FeatureView.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateFeatureViewAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Updates the parameters of a single FeatureView.
    *
    * <p>Sample code:
    *
@@ -2027,6 +2266,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   /**
    * Deletes a single FeatureView.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2045,7 +2294,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    *
    * @param name Required. The name of the FeatureView to be deleted. Format:
    *     `projects/{project}/locations/{location}/featureOnlineStores/{feature_online_store}/featureViews/{feature_view}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteFeatureViewAsync(
       @Nullable FeatureViewName name) {
@@ -2059,6 +2307,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a single FeatureView.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2079,7 +2337,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    *
    * @param name Required. The name of the FeatureView to be deleted. Format:
    *     `projects/{project}/locations/{location}/featureOnlineStores/{feature_online_store}/featureViews/{feature_view}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteFeatureViewAsync(String name) {
     DeleteFeatureViewRequest request = DeleteFeatureViewRequest.newBuilder().setName(name).build();
@@ -2089,6 +2346,16 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Deletes a single FeatureView.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2112,7 +2379,6 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteOperationMetadata> deleteFeatureViewAsync(
       DeleteFeatureViewRequest request) {
@@ -2121,7 +2387,17 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single FeatureView.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteFeatureViewAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FeatureOnlineStoreAdminServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes a single FeatureView.
    *
    * <p>Sample code:
    *
@@ -2156,7 +2432,15 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single FeatureView.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteFeatureViewAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Deletes a single FeatureView.
    *
    * <p>Sample code:
    *
@@ -2286,7 +2570,13 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Triggers on-demand sync for the FeatureView.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code syncFeatureView(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Triggers on-demand sync for the FeatureView.
    *
    * <p>Sample code:
    *
@@ -2416,7 +2706,14 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single FeatureViewSync.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFeatureViewSync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Gets details of a single FeatureViewSync.
    *
    * <p>Sample code:
    *
@@ -2600,7 +2897,14 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists FeatureViewSyncs in a given FeatureView.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeatureViewSyncs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Lists FeatureViewSyncs in a given FeatureView.
    *
    * <p>Sample code:
    *
@@ -2716,7 +3020,14 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -2783,7 +3094,13 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2845,7 +3162,13 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -2915,7 +3238,13 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -2988,8 +3317,15 @@ public class FeatureOnlineStoreAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeatureOnlineStoreAdminServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without

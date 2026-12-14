@@ -341,7 +341,14 @@ public class AgentRegistryEndpointClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an MCP server active within the localized dataplane of the AI Application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAiApplicationMcpServer(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentRegistryEndpointSettings}.
+   *
+   * <p>Gets an MCP server active within the localized dataplane of the AI Application.
    *
    * <p>Sample code:
    *
@@ -425,7 +432,14 @@ public class AgentRegistryEndpointClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an endpoint active within the localized dataplane of the AI Application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAiApplicationEndpoint(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentRegistryEndpointSettings}.
+   *
+   * <p>Gets an endpoint active within the localized dataplane of the AI Application.
    *
    * <p>Sample code:
    *
@@ -554,7 +568,14 @@ public class AgentRegistryEndpointClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists agents active within the localized dataplane of the AI Application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAiApplicationAgents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentRegistryEndpointSettings}.
+   *
+   * <p>Lists agents active within the localized dataplane of the AI Application.
    *
    * <p>Sample code:
    *
@@ -699,7 +720,14 @@ public class AgentRegistryEndpointClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists MCP servers active within the localized dataplane of the AI Application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAiApplicationMcpServers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentRegistryEndpointSettings}.
+   *
+   * <p>Lists MCP servers active within the localized dataplane of the AI Application.
    *
    * <p>Sample code:
    *
@@ -843,7 +871,14 @@ public class AgentRegistryEndpointClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists endpoints active within the localized dataplane of the AI Application.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAiApplicationEndpoints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentRegistryEndpointSettings}.
+   *
+   * <p>Lists endpoints active within the localized dataplane of the AI Application.
    *
    * <p>Sample code:
    *

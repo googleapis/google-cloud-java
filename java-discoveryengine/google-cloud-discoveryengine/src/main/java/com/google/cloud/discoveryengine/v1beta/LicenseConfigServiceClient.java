@@ -429,8 +429,15 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig] This method should
-   * only be used for creating NotebookLm licenses or Gemini Enterprise free trial licenses.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createLicenseConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseConfigServiceSettings}.
+   *
+   * <p>Creates a [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig] This method
+   * should only be used for creating NotebookLm licenses or Gemini Enterprise free trial licenses.
    *
    * <p>Sample code:
    *
@@ -530,7 +537,14 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig]
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateLicenseConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseConfigServiceSettings}.
+   *
+   * <p>Updates the [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig]
    *
    * <p>Sample code:
    *
@@ -660,7 +674,14 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLicenseConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseConfigServiceSettings}.
+   *
+   * <p>Gets a [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig].
    *
    * <p>Sample code:
    *
@@ -831,7 +852,14 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig]s associated
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLicenseConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseConfigServiceSettings}.
+   *
+   * <p>Lists all the [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig]s associated
    * with the project.
    *
    * <p>Sample code:
@@ -1031,8 +1059,15 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Distributes a [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig] from billing
-   * account level to project level.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code distributeLicenseConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseConfigServiceSettings}.
+   *
+   * <p>Distributes a [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig] from
+   * billing account level to project level.
    *
    * <p>Sample code:
    *
@@ -1341,7 +1376,14 @@ public class LicenseConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * This method is called from the billing account side to retract the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code retractLicenseConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LicenseConfigServiceSettings}.
+   *
+   * <p>This method is called from the billing account side to retract the
    * [LicenseConfig][google.cloud.discoveryengine.v1beta.LicenseConfig] from the given project back
    * to the billing account.
    *

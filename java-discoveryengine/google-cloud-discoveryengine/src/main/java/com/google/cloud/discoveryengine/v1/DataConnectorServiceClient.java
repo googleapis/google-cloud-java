@@ -271,6 +271,16 @@ public class DataConnectorServiceClient implements BackgroundResource {
    * [CollectionService.DeleteCollection][google.cloud.discoveryengine.v1.CollectionService.DeleteCollection]
    * method.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -312,7 +322,6 @@ public class DataConnectorServiceClient implements BackgroundResource {
    * @param dataConnector Required. The
    *     [DataConnector][google.cloud.discoveryengine.v1.DataConnector] to initialize in the newly
    *     created [Collection][google.cloud.discoveryengine.v1.Collection].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataConnector, SetUpDataConnectorMetadata> setUpDataConnectorAsync(
       @Nullable LocationName parent,
@@ -336,6 +345,16 @@ public class DataConnectorServiceClient implements BackgroundResource {
    * [DataConnector][google.cloud.discoveryengine.v1.DataConnector] after setup, use the
    * [CollectionService.DeleteCollection][google.cloud.discoveryengine.v1.CollectionService.DeleteCollection]
    * method.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -378,7 +397,6 @@ public class DataConnectorServiceClient implements BackgroundResource {
    * @param dataConnector Required. The
    *     [DataConnector][google.cloud.discoveryengine.v1.DataConnector] to initialize in the newly
    *     created [Collection][google.cloud.discoveryengine.v1.Collection].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataConnector, SetUpDataConnectorMetadata> setUpDataConnectorAsync(
       String parent,
@@ -403,6 +421,16 @@ public class DataConnectorServiceClient implements BackgroundResource {
    * [CollectionService.DeleteCollection][google.cloud.discoveryengine.v1.CollectionService.DeleteCollection]
    * method.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -425,7 +453,6 @@ public class DataConnectorServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataConnector, SetUpDataConnectorMetadata> setUpDataConnectorAsync(
       SetUpDataConnectorRequest request) {
@@ -434,7 +461,16 @@ public class DataConnectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Collection][google.cloud.discoveryengine.v1.Collection] and sets up the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setUpDataConnectorAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataConnectorServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a [Collection][google.cloud.discoveryengine.v1.Collection] and sets up the
    * [DataConnector][google.cloud.discoveryengine.v1.DataConnector] for it. To stop a
    * [DataConnector][google.cloud.discoveryengine.v1.DataConnector] after setup, use the
    * [CollectionService.DeleteCollection][google.cloud.discoveryengine.v1.CollectionService.DeleteCollection]
@@ -472,7 +508,15 @@ public class DataConnectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [Collection][google.cloud.discoveryengine.v1.Collection] and sets up the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setUpDataConnectorAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataConnectorServiceSettings}.
+   *
+   * <p>Creates a [Collection][google.cloud.discoveryengine.v1.Collection] and sets up the
    * [DataConnector][google.cloud.discoveryengine.v1.DataConnector] for it. To stop a
    * [DataConnector][google.cloud.discoveryengine.v1.DataConnector] after setup, use the
    * [CollectionService.DeleteCollection][google.cloud.discoveryengine.v1.CollectionService.DeleteCollection]
@@ -612,7 +656,14 @@ public class DataConnectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the [DataConnector][google.cloud.discoveryengine.v1.DataConnector].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataConnector(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataConnectorServiceSettings}.
+   *
+   * <p>Gets the [DataConnector][google.cloud.discoveryengine.v1.DataConnector].
    * [DataConnector][google.cloud.discoveryengine.v1.DataConnector] is a singleton resource for each
    * [Collection][google.cloud.discoveryengine.v1.Collection].
    *
@@ -724,7 +775,14 @@ public class DataConnectorServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [DataConnector][google.cloud.discoveryengine.v1.DataConnector].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataConnector(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataConnectorServiceSettings}.
+   *
+   * <p>Updates a [DataConnector][google.cloud.discoveryengine.v1.DataConnector].
    *
    * <p>Sample code:
    *

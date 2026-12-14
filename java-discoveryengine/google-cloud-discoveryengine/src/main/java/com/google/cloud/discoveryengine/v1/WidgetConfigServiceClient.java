@@ -313,7 +313,13 @@ public class WidgetConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [WidgetConfig][google.cloud.discoveryengine.v1.WidgetConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWidgetConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WidgetConfigServiceSettings}.
+   *
+   * <p>Gets a [WidgetConfig][google.cloud.discoveryengine.v1.WidgetConfig].
    *
    * <p>Sample code:
    *
@@ -423,7 +429,14 @@ public class WidgetConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a WidgetConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateWidgetConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WidgetConfigServiceSettings}.
+   *
+   * <p>Update a WidgetConfig.
    *
    * <p>Sample code:
    *

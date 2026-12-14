@@ -304,7 +304,14 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `RichMediaAdsCompany` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRichMediaAdsCompany(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RichMediaAdsCompanyServiceSettings}.
+   *
+   * <p>Retrieves a `RichMediaAdsCompany` object.
    *
    * <p>Sample code:
    *
@@ -481,7 +488,14 @@ public class RichMediaAdsCompanyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `RichMediaAdsCompany` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRichMediaAdsCompanies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RichMediaAdsCompanyServiceSettings}.
+   *
+   * <p>Lists `RichMediaAdsCompany` objects.
    *
    * <p>Sample code:
    *

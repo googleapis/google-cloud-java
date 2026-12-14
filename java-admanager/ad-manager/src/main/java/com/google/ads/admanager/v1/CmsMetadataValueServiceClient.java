@@ -335,7 +335,14 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `CmsMetadataValue` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCmsMetadataValue(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CmsMetadataValueServiceSettings}.
+   *
+   * <p>Retrieves a `CmsMetadataValue` object.
    *
    * <p>Sample code:
    *
@@ -507,7 +514,14 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `CmsMetadataValue` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCmsMetadataValues(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CmsMetadataValueServiceSettings}.
+   *
+   * <p>Lists `CmsMetadataValue` objects.
    *
    * <p>Sample code:
    *
@@ -657,7 +671,14 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a list of `CmsMetadataValue` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateCmsMetadataValues(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CmsMetadataValueServiceSettings}.
+   *
+   * <p>Activates a list of `CmsMetadataValue` objects.
    *
    * <p>Sample code:
    *
@@ -797,7 +818,14 @@ public class CmsMetadataValueServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `CmsMetadataValue` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateCmsMetadataValues(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CmsMetadataValueServiceSettings}.
+   *
+   * <p>Deactivates a list of `CmsMetadataValue` objects.
    *
    * <p>Sample code:
    *

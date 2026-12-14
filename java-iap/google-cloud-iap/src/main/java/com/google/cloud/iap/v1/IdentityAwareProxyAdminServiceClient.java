@@ -416,7 +416,13 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy for an Identity-Aware Proxy protected resource. Replaces any
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IdentityAwareProxyAdminServiceSettings}.
+   *
+   * <p>Sets the access control policy for an Identity-Aware Proxy protected resource. Replaces any
    * existing policy. More information about managing access via IAP can be found at:
    * https://cloud.google.com/iap/docs/managing-access#managing_access_via_the_api
    *
@@ -483,8 +489,14 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for an Identity-Aware Proxy protected resource. More information
-   * about managing access via IAP can be found at:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IdentityAwareProxyAdminServiceSettings}.
+   *
+   * <p>Gets the access control policy for an Identity-Aware Proxy protected resource. More
+   * information about managing access via IAP can be found at:
    * https://cloud.google.com/iap/docs/managing-access#managing_access_via_the_api
    *
    * <p>Sample code:
@@ -550,7 +562,14 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the Identity-Aware Proxy protected resource. More
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyAdminServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the Identity-Aware Proxy protected resource. More
    * information about managing access via IAP can be found at:
    * https://cloud.google.com/iap/docs/managing-access#managing_access_via_the_api
    *
@@ -611,7 +630,13 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the IAP settings on a particular IAP protected resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIapSettings(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IdentityAwareProxyAdminServiceSettings}.
+   *
+   * <p>Gets the IAP settings on a particular IAP protected resource.
    *
    * <p>Sample code:
    *
@@ -669,8 +694,15 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the IAP settings on a particular IAP protected resource. It replaces all fields unless
-   * the `update_mask` is set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateIapSettings(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyAdminServiceSettings}.
+   *
+   * <p>Updates the IAP settings on a particular IAP protected resource. It replaces all fields
+   * unless the `update_mask` is set.
    *
    * <p>Sample code:
    *
@@ -732,7 +764,14 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Validates that a given CEL expression conforms to IAP restrictions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * validateIapAttributeExpression(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyAdminServiceSettings}.
+   *
+   * <p>Validates that a given CEL expression conforms to IAP restrictions.
    *
    * <p>Sample code:
    *
@@ -910,8 +949,15 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the existing TunnelDestGroups. To group across all locations, use a `-` as the location
-   * ID. For example: `/v1/projects/123/iap_tunnel/locations/-/destGroups`
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTunnelDestGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyAdminServiceSettings}.
+   *
+   * <p>Lists the existing TunnelDestGroups. To group across all locations, use a `-` as the
+   * location ID. For example: `/v1/projects/123/iap_tunnel/locations/-/destGroups`
    *
    * <p>Sample code:
    *
@@ -1070,7 +1116,14 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new TunnelDestGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTunnelDestGroup(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyAdminServiceSettings}.
+   *
+   * <p>Creates a new TunnelDestGroup.
    *
    * <p>Sample code:
    *
@@ -1191,7 +1244,14 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an existing TunnelDestGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTunnelDestGroup(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyAdminServiceSettings}.
+   *
+   * <p>Retrieves an existing TunnelDestGroup.
    *
    * <p>Sample code:
    *
@@ -1310,7 +1370,14 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a TunnelDestGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTunnelDestGroup(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyAdminServiceSettings}.
+   *
+   * <p>Deletes a TunnelDestGroup.
    *
    * <p>Sample code:
    *
@@ -1407,7 +1474,14 @@ public class IdentityAwareProxyAdminServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a TunnelDestGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateTunnelDestGroup(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyAdminServiceSettings}.
+   *
+   * <p>Updates a TunnelDestGroup.
    *
    * <p>Sample code:
    *

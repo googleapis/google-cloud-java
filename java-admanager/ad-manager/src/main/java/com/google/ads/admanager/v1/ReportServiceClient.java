@@ -378,7 +378,13 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `Report` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReportServiceSettings}.
+   *
+   * <p>Retrieves a `Report` object.
    *
    * <p>Sample code:
    *
@@ -536,7 +542,14 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `Report` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReports(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReportServiceSettings}.
+   *
+   * <p>Lists `Report` objects.
    *
    * <p>Sample code:
    *
@@ -669,7 +682,13 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `Report` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReportServiceSettings}.
+   *
+   * <p>Creates a `Report` object.
    *
    * <p>Sample code:
    *
@@ -755,7 +774,13 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `Report` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateReport(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ReportServiceSettings}.
+   *
+   * <p>Updates a `Report` object.
    *
    * <p>Sample code:
    *
@@ -789,6 +814,16 @@ public class ReportServiceClient implements BackgroundResource {
    * `RunReportResponse` in its response field containing a report_result that can be passed to the
    * `FetchReportResultRows` method to retrieve the report data.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -804,7 +839,6 @@ public class ReportServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The report to run. Format: `networks/{network_code}/reports/{report_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RunReportResponse, RunReportMetadata> runReportAsync(
       @Nullable ReportName name) {
@@ -821,6 +855,16 @@ public class ReportServiceClient implements BackgroundResource {
    * `RunReportResponse` in its response field containing a report_result that can be passed to the
    * `FetchReportResultRows` method to retrieve the report data.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -836,7 +880,6 @@ public class ReportServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The report to run. Format: `networks/{network_code}/reports/{report_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RunReportResponse, RunReportMetadata> runReportAsync(String name) {
     RunReportRequest request = RunReportRequest.newBuilder().setName(name).build();
@@ -850,6 +893,16 @@ public class ReportServiceClient implements BackgroundResource {
    * with an exponential backoff. Once a report is complete, the operation will contain a
    * `RunReportResponse` in its response field containing a report_result that can be passed to the
    * `FetchReportResultRows` method to retrieve the report data.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -869,7 +922,6 @@ public class ReportServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RunReportResponse, RunReportMetadata> runReportAsync(
       RunReportRequest request) {
@@ -878,7 +930,16 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates the execution of an existing report asynchronously. Users can get the report by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code runReportAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReportServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initiates the execution of an existing report asynchronously. Users can get the report by
    * polling this operation using `OperationsService.GetOperation`. Poll every 5 seconds initially,
    * with an exponential backoff. Once a report is complete, the operation will contain a
    * `RunReportResponse` in its response field containing a report_result that can be passed to the
@@ -911,7 +972,15 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates the execution of an existing report asynchronously. Users can get the report by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code runReportAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ReportServiceSettings}.
+   *
+   * <p>Initiates the execution of an existing report asynchronously. Users can get the report by
    * polling this operation using `OperationsService.GetOperation`. Poll every 5 seconds initially,
    * with an exponential backoff. Once a report is complete, the operation will contain a
    * `RunReportResponse` in its response field containing a report_result that can be passed to the
@@ -1046,7 +1115,14 @@ public class ReportServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the result rows from a completed report. The caller must have previously called
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchReportResultRows(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReportServiceSettings}.
+   *
+   * <p>Returns the result rows from a completed report. The caller must have previously called
    * `RunReport` and waited for that operation to complete. The rows will be returned according to
    * the order specified by the `sorts` member of the report definition.
    *

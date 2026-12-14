@@ -425,7 +425,14 @@ public class ChildPublisherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a [ChildPublisher][google.ads.admanager.v1.ChildPublisher] object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getChildPublisher(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChildPublisherServiceSettings}.
+   *
+   * <p>Retrieves a [ChildPublisher][google.ads.admanager.v1.ChildPublisher] object.
    *
    * <p>Sample code:
    *
@@ -597,7 +604,14 @@ public class ChildPublisherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [ChildPublisher][google.ads.admanager.v1.ChildPublisher] objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listChildPublishers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChildPublisherServiceSettings}.
+   *
+   * <p>Lists [ChildPublisher][google.ads.admanager.v1.ChildPublisher] objects.
    *
    * <p>Sample code:
    *
@@ -746,7 +760,14 @@ public class ChildPublisherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a [ChildPublisher][google.ads.admanager.v1.ChildPublisher] object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createChildPublisher(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChildPublisherServiceSettings}.
+   *
+   * <p>Creates a [ChildPublisher][google.ads.admanager.v1.ChildPublisher] object.
    *
    * <p>Sample code:
    *
@@ -887,7 +908,14 @@ public class ChildPublisherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates [ChildPublisher][google.ads.admanager.v1.ChildPublisher] objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateChildPublishers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChildPublisherServiceSettings}.
+   *
+   * <p>Creates [ChildPublisher][google.ads.admanager.v1.ChildPublisher] objects.
    *
    * <p>Sample code:
    *
@@ -986,7 +1014,14 @@ public class ChildPublisherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a [ChildPublisher][google.ads.admanager.v1.ChildPublisher] object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateChildPublisher(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChildPublisherServiceSettings}.
+   *
+   * <p>Updates a [ChildPublisher][google.ads.admanager.v1.ChildPublisher] object.
    *
    * <p>Sample code:
    *
@@ -1127,7 +1162,14 @@ public class ChildPublisherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates [ChildPublisher][google.ads.admanager.v1.ChildPublisher] objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateChildPublishers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChildPublisherServiceSettings}.
+   *
+   * <p>Batch updates [ChildPublisher][google.ads.admanager.v1.ChildPublisher] objects.
    *
    * <p>Sample code:
    *
@@ -1277,7 +1319,15 @@ public class ChildPublisherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch resends invitation emails to [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchResendChildPublisherInvitationEmails(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChildPublisherServiceSettings}.
+   *
+   * <p>Batch resends invitation emails to
+   * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s.
    *
    * <p>Only expired and pending [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s can be
    * sent invitation emails. Rejected, withdrawn, and accepted
@@ -1441,8 +1491,15 @@ public class ChildPublisherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch renegotiates [ChildPublisher][google.ads.admanager.v1.ChildPublisher] agreements (i.e.,
-   * invite with updated terms).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchRenegotiateChildPublisherAgreements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChildPublisherServiceSettings}.
+   *
+   * <p>Batch renegotiates [ChildPublisher][google.ads.admanager.v1.ChildPublisher] agreements
+   * (i.e., invite with updated terms).
    *
    * <p>Only the agreements of rejected or withdrawn
    * [ChildPublisher][google.ads.admanager.v1.ChildPublisher]s can be renegotiated. Expired,
@@ -1600,7 +1657,14 @@ public class ChildPublisherServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch withdraws [ChildPublishers][google.ads.admanager.v1.ChildPublisher].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchWithdrawChildPublishers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ChildPublisherServiceSettings}.
+   *
+   * <p>Batch withdraws [ChildPublishers][google.ads.admanager.v1.ChildPublisher].
    *
    * <p>Only expired, pending, and accepted
    * [ChildPublishers][google.ads.admanager.v1.ChildPublisher] can be withdrawn. Rejected or

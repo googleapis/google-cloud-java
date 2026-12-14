@@ -321,10 +321,16 @@ public class PhishingProtectionServiceV1Beta1Client implements BackgroundResourc
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reports a URI suspected of containing phishing content to be reviewed. Once the report review
-   * is complete, its result can be found in the Cloud Security Command Center findings dashboard
-   * for Phishing Protection. If the result verifies the existence of malicious phishing content,
-   * the site will be added the to [Google's Social Engineering
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code reportPhishing(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link PhishingProtectionServiceV1Beta1Settings}.
+   *
+   * <p>Reports a URI suspected of containing phishing content to be reviewed. Once the report
+   * review is complete, its result can be found in the Cloud Security Command Center findings
+   * dashboard for Phishing Protection. If the result verifies the existence of malicious phishing
+   * content, the site will be added the to [Google's Social Engineering
    * lists](https://support.google.com/webmasters/answer/6350487/) in order to protect users that
    * could get exposed to this threat in the future.
    *

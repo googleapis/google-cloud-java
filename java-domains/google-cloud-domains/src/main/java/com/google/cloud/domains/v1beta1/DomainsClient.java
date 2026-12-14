@@ -626,7 +626,13 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches for available domain names similar to the provided query.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchDomains(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DomainsSettings}.
+   *
+   * <p>Searches for available domain names similar to the provided query.
    *
    * <p>Availability results from this method are approximate; call `RetrieveRegisterParameters` on
    * a domain before registering to confirm availability.
@@ -762,7 +768,14 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets parameters needed to register a new domain name, including price and up-to-date
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * retrieveRegisterParameters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DomainsSettings}.
+   *
+   * <p>Gets parameters needed to register a new domain name, including price and up-to-date
    * availability. Use the returned values to call `RegisterDomain`.
    *
    * <p>Sample code:
@@ -804,6 +817,16 @@ public class DomainsClient implements BackgroundResource {
    * domain was not registered successfully, and you can safely delete the resource and retry
    * registration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -826,7 +849,6 @@ public class DomainsClient implements BackgroundResource {
    * @param registration Required. The complete `Registration` resource to be created.
    * @param yearlyPrice Required. Yearly price to register or renew the domain. The value that
    *     should be put here can be obtained from RetrieveRegisterParameters or SearchDomains calls.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> registerDomainAsync(
       @Nullable LocationName parent, Registration registration, Money yearlyPrice) {
@@ -852,6 +874,16 @@ public class DomainsClient implements BackgroundResource {
    * domain was not registered successfully, and you can safely delete the resource and retry
    * registration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -874,7 +906,6 @@ public class DomainsClient implements BackgroundResource {
    * @param registration Required. The complete `Registration` resource to be created.
    * @param yearlyPrice Required. Yearly price to register or renew the domain. The value that
    *     should be put here can be obtained from RetrieveRegisterParameters or SearchDomains calls.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> registerDomainAsync(
       String parent, Registration registration, Money yearlyPrice) {
@@ -900,6 +931,16 @@ public class DomainsClient implements BackgroundResource {
    * domain was not registered successfully, and you can safely delete the resource and retry
    * registration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -923,7 +964,6 @@ public class DomainsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> registerDomainAsync(
       RegisterDomainRequest request) {
@@ -932,7 +972,16 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers a new domain name and creates a corresponding `Registration` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code registerDomainAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Registers a new domain name and creates a corresponding `Registration` resource.
    *
    * <p>Call `RetrieveRegisterParameters` first to check availability of the domain name and
    * determine parameters like price that are needed to build a call to this method.
@@ -975,7 +1024,15 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers a new domain name and creates a corresponding `Registration` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code registerDomainAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}.
+   *
+   * <p>Registers a new domain name and creates a corresponding `Registration` resource.
    *
    * <p>Call `RetrieveRegisterParameters` first to check availability of the domain name and
    * determine parameters like price that are needed to build a call to this method.
@@ -1126,8 +1183,15 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets parameters needed to transfer a domain name from another registrar to Cloud Domains. For
-   * domains managed by Google Domains, transferring to Cloud Domains is not supported.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * retrieveTransferParameters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DomainsSettings}.
+   *
+   * <p>Gets parameters needed to transfer a domain name from another registrar to Cloud Domains.
+   * For domains managed by Google Domains, transferring to Cloud Domains is not supported.
    *
    * <p>Use the returned values to call `TransferDomain`.
    *
@@ -1177,6 +1241,16 @@ public class DomainsClient implements BackgroundResource {
    * without being approved, the resource can end up in state `TRANSFER_FAILED`. If transfer fails,
    * you can safely delete the resource and retry the transfer.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1209,7 +1283,6 @@ public class DomainsClient implements BackgroundResource {
    *     acknowledge.
    * @param authorizationCode The domain's transfer authorization code. You can obtain this from the
    *     domain's current registrar.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> transferDomainAsync(
       @Nullable LocationName parent,
@@ -1246,6 +1319,16 @@ public class DomainsClient implements BackgroundResource {
    * without being approved, the resource can end up in state `TRANSFER_FAILED`. If transfer fails,
    * you can safely delete the resource and retry the transfer.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1278,7 +1361,6 @@ public class DomainsClient implements BackgroundResource {
    *     acknowledge.
    * @param authorizationCode The domain's transfer authorization code. You can obtain this from the
    *     domain's current registrar.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> transferDomainAsync(
       String parent,
@@ -1315,6 +1397,16 @@ public class DomainsClient implements BackgroundResource {
    * without being approved, the resource can end up in state `TRANSFER_FAILED`. If transfer fails,
    * you can safely delete the resource and retry the transfer.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1338,7 +1430,6 @@ public class DomainsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> transferDomainAsync(
       TransferDomainRequest request) {
@@ -1347,8 +1438,17 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Transfers a domain name from another registrar to Cloud Domains. For domains managed by Google
-   * Domains, transferring to Cloud Domains is not supported.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code transferDomainAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Transfers a domain name from another registrar to Cloud Domains. For domains managed by
+   * Google Domains, transferring to Cloud Domains is not supported.
    *
    * <p>Before calling this method, go to the domain's current registrar to unlock the domain for
    * transfer and retrieve the domain's transfer authorization code. Then call
@@ -1397,8 +1497,16 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Transfers a domain name from another registrar to Cloud Domains. For domains managed by Google
-   * Domains, transferring to Cloud Domains is not supported.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code transferDomainAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}.
+   *
+   * <p>Transfers a domain name from another registrar to Cloud Domains. For domains managed by
+   * Google Domains, transferring to Cloud Domains is not supported.
    *
    * <p>Before calling this method, go to the domain's current registrar to unlock the domain for
    * transfer and retrieve the domain's transfer authorization code. Then call
@@ -1574,7 +1682,14 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the `Registration` resources in a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRegistrations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DomainsSettings}.
+   *
+   * <p>Lists the `Registration` resources in a project.
    *
    * <p>Sample code:
    *
@@ -1698,7 +1813,13 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a `Registration` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRegistration(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DomainsSettings}.
+   *
+   * <p>Gets the details of a `Registration` resource.
    *
    * <p>Sample code:
    *
@@ -1734,6 +1855,16 @@ public class DomainsClient implements BackgroundResource {
    *   <li>To update contact information, see `ConfigureContactSettings`
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1753,7 +1884,6 @@ public class DomainsClient implements BackgroundResource {
    * @param updateMask Required. The field mask describing which fields to update as a
    *     comma-separated list. For example, if only the labels are being updated, the `update_mask`
    *     is `"labels"`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> updateRegistrationAsync(
       Registration registration, FieldMask updateMask) {
@@ -1776,6 +1906,16 @@ public class DomainsClient implements BackgroundResource {
    *   <li>To update contact information, see `ConfigureContactSettings`
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1795,7 +1935,6 @@ public class DomainsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> updateRegistrationAsync(
       UpdateRegistrationRequest request) {
@@ -1804,8 +1943,17 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates select fields of a `Registration` resource, notably `labels`. To update other fields,
-   * use the appropriate custom update method:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateRegistrationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates select fields of a `Registration` resource, notably `labels`. To update other
+   * fields, use the appropriate custom update method:
    *
    * <ul>
    *   <li>To update management settings, see `ConfigureManagementSettings`
@@ -1841,8 +1989,16 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates select fields of a `Registration` resource, notably `labels`. To update other fields,
-   * use the appropriate custom update method:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateRegistrationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}.
+   *
+   * <p>Updates select fields of a `Registration` resource, notably `labels`. To update other
+   * fields, use the appropriate custom update method:
    *
    * <ul>
    *   <li>To update management settings, see `ConfigureManagementSettings`
@@ -1878,6 +2034,16 @@ public class DomainsClient implements BackgroundResource {
   /**
    * Updates a `Registration`'s management settings.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1904,7 +2070,6 @@ public class DomainsClient implements BackgroundResource {
    * @param updateMask Required. The field mask describing which fields to update as a
    *     comma-separated list. For example, if only the transfer lock is being updated, the
    *     `update_mask` is `"transfer_lock_state"`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> configureManagementSettingsAsync(
       @Nullable RegistrationName registration,
@@ -1922,6 +2087,16 @@ public class DomainsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates a `Registration`'s management settings.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1949,7 +2124,6 @@ public class DomainsClient implements BackgroundResource {
    * @param updateMask Required. The field mask describing which fields to update as a
    *     comma-separated list. For example, if only the transfer lock is being updated, the
    *     `update_mask` is `"transfer_lock_state"`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> configureManagementSettingsAsync(
       String registration, ManagementSettings managementSettings, FieldMask updateMask) {
@@ -1965,6 +2139,16 @@ public class DomainsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates a `Registration`'s management settings.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1987,7 +2171,6 @@ public class DomainsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> configureManagementSettingsAsync(
       ConfigureManagementSettingsRequest request) {
@@ -1996,7 +2179,16 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `Registration`'s management settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code configureManagementSettingsAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a `Registration`'s management settings.
    *
    * <p>Sample code:
    *
@@ -2029,7 +2221,16 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `Registration`'s management settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code configureManagementSettingsAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}.
+   *
+   * <p>Updates a `Registration`'s management settings.
    *
    * <p>Sample code:
    *
@@ -2063,6 +2264,16 @@ public class DomainsClient implements BackgroundResource {
   /**
    * Updates a `Registration`'s DNS settings.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2090,7 +2301,6 @@ public class DomainsClient implements BackgroundResource {
    *     <p>When changing the DNS provider from one type to another, pass the new provider's field
    *     name as part of the field mask. For example, when changing from a Google Domains DNS
    *     configuration to a Custom DNS configuration, the `update_mask` is `"custom_dns"`. //
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> configureDnsSettingsAsync(
       @Nullable RegistrationName registration, DnsSettings dnsSettings, FieldMask updateMask) {
@@ -2106,6 +2316,16 @@ public class DomainsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates a `Registration`'s DNS settings.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2134,7 +2354,6 @@ public class DomainsClient implements BackgroundResource {
    *     <p>When changing the DNS provider from one type to another, pass the new provider's field
    *     name as part of the field mask. For example, when changing from a Google Domains DNS
    *     configuration to a Custom DNS configuration, the `update_mask` is `"custom_dns"`. //
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> configureDnsSettingsAsync(
       String registration, DnsSettings dnsSettings, FieldMask updateMask) {
@@ -2150,6 +2369,16 @@ public class DomainsClient implements BackgroundResource {
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Updates a `Registration`'s DNS settings.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2173,7 +2402,6 @@ public class DomainsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> configureDnsSettingsAsync(
       ConfigureDnsSettingsRequest request) {
@@ -2182,7 +2410,16 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `Registration`'s DNS settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code configureDnsSettingsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a `Registration`'s DNS settings.
    *
    * <p>Sample code:
    *
@@ -2215,7 +2452,15 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `Registration`'s DNS settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code configureDnsSettingsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}.
+   *
+   * <p>Updates a `Registration`'s DNS settings.
    *
    * <p>Sample code:
    *
@@ -2251,6 +2496,16 @@ public class DomainsClient implements BackgroundResource {
    * Updates a `Registration`'s contact settings. Some changes require confirmation by the domain's
    * registrant contact .
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2277,7 +2532,6 @@ public class DomainsClient implements BackgroundResource {
    * @param updateMask Required. The field mask describing which fields to update as a
    *     comma-separated list. For example, if only the registrant contact is being updated, the
    *     `update_mask` is `"registrant_contact"`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> configureContactSettingsAsync(
       @Nullable RegistrationName registration,
@@ -2296,6 +2550,16 @@ public class DomainsClient implements BackgroundResource {
   /**
    * Updates a `Registration`'s contact settings. Some changes require confirmation by the domain's
    * registrant contact .
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2323,7 +2587,6 @@ public class DomainsClient implements BackgroundResource {
    * @param updateMask Required. The field mask describing which fields to update as a
    *     comma-separated list. For example, if only the registrant contact is being updated, the
    *     `update_mask` is `"registrant_contact"`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> configureContactSettingsAsync(
       String registration, ContactSettings contactSettings, FieldMask updateMask) {
@@ -2340,6 +2603,16 @@ public class DomainsClient implements BackgroundResource {
   /**
    * Updates a `Registration`'s contact settings. Some changes require confirmation by the domain's
    * registrant contact .
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2364,7 +2637,6 @@ public class DomainsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> configureContactSettingsAsync(
       ConfigureContactSettingsRequest request) {
@@ -2373,8 +2645,17 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `Registration`'s contact settings. Some changes require confirmation by the domain's
-   * registrant contact .
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code configureContactSettingsAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a `Registration`'s contact settings. Some changes require confirmation by the
+   * domain's registrant contact .
    *
    * <p>Sample code:
    *
@@ -2408,8 +2689,17 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `Registration`'s contact settings. Some changes require confirmation by the domain's
-   * registrant contact .
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code configureContactSettingsAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}.
+   *
+   * <p>Updates a `Registration`'s contact settings. Some changes require confirmation by the
+   * domain's registrant contact .
    *
    * <p>Sample code:
    *
@@ -2451,6 +2741,16 @@ public class DomainsClient implements BackgroundResource {
    * there. The domain does not renew automatically unless the new owner sets up billing in Google
    * Domains.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2467,7 +2767,6 @@ public class DomainsClient implements BackgroundResource {
    *
    * @param name Required. The name of the `Registration` to export, in the format
    *     `projects/&#42;/locations/&#42;/registrations/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> exportRegistrationAsync(
       @Nullable RegistrationName name) {
@@ -2488,6 +2787,16 @@ public class DomainsClient implements BackgroundResource {
    * there. The domain does not renew automatically unless the new owner sets up billing in Google
    * Domains.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2504,7 +2813,6 @@ public class DomainsClient implements BackgroundResource {
    *
    * @param name Required. The name of the `Registration` to export, in the format
    *     `projects/&#42;/locations/&#42;/registrations/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> exportRegistrationAsync(
       String name) {
@@ -2522,6 +2830,16 @@ public class DomainsClient implements BackgroundResource {
    * domain's sole owner in Google Domains, and permissions for the domain are subsequently managed
    * there. The domain does not renew automatically unless the new owner sets up billing in Google
    * Domains.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -2541,7 +2859,6 @@ public class DomainsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Registration, OperationMetadata> exportRegistrationAsync(
       ExportRegistrationRequest request) {
@@ -2550,7 +2867,16 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports a `Registration` resource, such that it is no longer managed by Cloud Domains.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code exportRegistrationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Exports a `Registration` resource, such that it is no longer managed by Cloud Domains.
    *
    * <p>When an active domain is successfully exported, you can continue to use the domain in
    * [Google Domains](https://domains.google/) until it expires. The calling user becomes the
@@ -2585,7 +2911,15 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports a `Registration` resource, such that it is no longer managed by Cloud Domains.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code exportRegistrationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}.
+   *
+   * <p>Exports a `Registration` resource, such that it is no longer managed by Cloud Domains.
    *
    * <p>When an active domain is successfully exported, you can continue to use the domain in
    * [Google Domains](https://domains.google/) until it expires. The calling user becomes the
@@ -2639,6 +2973,16 @@ public class DomainsClient implements BackgroundResource {
    * there. The domain does not renew automatically unless the new owner sets up billing in Google
    * Domains.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2655,7 +2999,6 @@ public class DomainsClient implements BackgroundResource {
    *
    * @param name Required. The name of the `Registration` to delete, in the format
    *     `projects/&#42;/locations/&#42;/registrations/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRegistrationAsync(
       @Nullable RegistrationName name) {
@@ -2689,6 +3032,16 @@ public class DomainsClient implements BackgroundResource {
    * there. The domain does not renew automatically unless the new owner sets up billing in Google
    * Domains.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2705,7 +3058,6 @@ public class DomainsClient implements BackgroundResource {
    *
    * @param name Required. The name of the `Registration` to delete, in the format
    *     `projects/&#42;/locations/&#42;/registrations/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRegistrationAsync(String name) {
     DeleteRegistrationRequest request =
@@ -2736,6 +3088,16 @@ public class DomainsClient implements BackgroundResource {
    * there. The domain does not renew automatically unless the new owner sets up billing in Google
    * Domains.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2754,7 +3116,6 @@ public class DomainsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteRegistrationAsync(
       DeleteRegistrationRequest request) {
@@ -2763,7 +3124,16 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `Registration` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteRegistrationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a `Registration` resource.
    *
    * <p>This method works on any `Registration` resource using [Subscription or Commitment
    * billing](/domains/pricing#billing-models), provided that the resource was created at least 1
@@ -2811,7 +3181,15 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `Registration` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteRegistrationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DomainsSettings}.
+   *
+   * <p>Deletes a `Registration` resource.
    *
    * <p>This method works on any `Registration` resource using [Subscription or Commitment
    * billing](/domains/pricing#billing-models), provided that the resource was created at least 1
@@ -2960,8 +3338,15 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the authorization code of the `Registration` for the purpose of transferring the domain to
-   * another registrar.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * retrieveAuthorizationCode(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DomainsSettings}.
+   *
+   * <p>Gets the authorization code of the `Registration` for the purpose of transferring the domain
+   * to another registrar.
    *
    * <p>You can call this method only after 60 days have elapsed since the initial domain
    * registration.
@@ -3092,7 +3477,14 @@ public class DomainsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resets the authorization code of the `Registration` to a new random string.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resetAuthorizationCode(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DomainsSettings}.
+   *
+   * <p>Resets the authorization code of the `Registration` to a new random string.
    *
    * <p>You can call this method only after 60 days have elapsed since the initial domain
    * registration.

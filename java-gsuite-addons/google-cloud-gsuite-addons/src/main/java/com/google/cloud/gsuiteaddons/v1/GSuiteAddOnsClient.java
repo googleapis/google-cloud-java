@@ -475,7 +475,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the authorization information for deployments in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAuthorization(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Gets the authorization information for deployments in a given project.
    *
    * <p>Sample code:
    *
@@ -609,7 +616,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a deployment with the specified name and configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Creates a deployment with the specified name and configuration.
    *
    * <p>Sample code:
    *
@@ -694,7 +708,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates or replaces a deployment with the specified name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code replaceDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Creates or replaces a deployment with the specified name.
    *
    * <p>Sample code:
    *
@@ -805,7 +826,13 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the deployment with the specified name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeployment(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Gets the deployment with the specified name.
    *
    * <p>Sample code:
    *
@@ -958,7 +985,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all deployments in a particular project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeployments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Lists all deployments in a particular project.
    *
    * <p>Sample code:
    *
@@ -1082,7 +1116,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the deployment with the given name.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Deletes the deployment with the given name.
    *
    * <p>Sample code:
    *
@@ -1198,7 +1239,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Installs a deployment in developer mode. See:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code installDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Installs a deployment in developer mode. See:
    * https://developers.google.com/gsuite/add-ons/how-tos/testing-gsuite-addons.
    *
    * <p>Sample code:
@@ -1315,7 +1363,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uninstalls a developer mode deployment. See:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code uninstallDeployment(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Uninstalls a developer mode deployment. See:
    * https://developers.google.com/gsuite/add-ons/how-tos/testing-gsuite-addons.
    *
    * <p>Sample code:
@@ -1427,7 +1482,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches the install status of a developer mode deployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInstallStatus(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Fetches the install status of a developer mode deployment.
    *
    * <p>Sample code:
    *
@@ -1552,8 +1614,15 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the Chat app configuration of a project. Only Chat apps built as Google Workspace add-ons
-   * are supported. Each Google Cloud project has exactly one Chat app configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getChatAppConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Gets the Chat app configuration of a project. Only Chat apps built as Google Workspace
+   * add-ons are supported. Each Google Cloud project has exactly one Chat app configuration.
    *
    * <p>Requires authenticating and authorizing with user credentials and the
    * `gsuiteaddons.chatAppConfigs.get` and `chat.bots.get` IAM permissions on the project.
@@ -1658,7 +1727,14 @@ public class GSuiteAddOnsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Chat app configuration of a project. Only Chat apps built as Google Workspace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateChatAppConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GSuiteAddOnsSettings}.
+   *
+   * <p>Updates the Chat app configuration of a project. Only Chat apps built as Google Workspace
    * add-ons are supported. Each Google Cloud project has exactly one Chat app configuration.
    *
    * <p>Requires authenticating and authorizing with user credentials and the

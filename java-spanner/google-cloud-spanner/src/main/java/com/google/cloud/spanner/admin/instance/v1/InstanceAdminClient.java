@@ -881,7 +881,14 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the supported instance configurations for a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInstanceConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InstanceAdminSettings}.
+   *
+   * <p>Lists the supported instance configurations for a given project.
    *
    * <p>Returns both Google-managed configurations and user-managed configurations.
    *
@@ -1008,7 +1015,14 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a particular instance configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInstanceConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InstanceAdminSettings}.
+   *
+   * <p>Gets information about a particular instance configuration.
    *
    * <p>Sample code:
    *
@@ -1070,6 +1084,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * <p>Authorization requires `spanner.instanceConfigs.create` permission on the resource
    * [parent][google.spanner.admin.instance.v1.CreateInstanceConfigRequest.parent].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1099,7 +1123,6 @@ public class InstanceAdminClient implements BackgroundResource {
    *     identifiers are of the form `custom-[-a-z0-9]&#42;[a-z0-9]` and must be between 2 and 64
    *     characters in length. The `custom-` prefix is required to avoid name conflicts with
    *     Google-managed configurations.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InstanceConfig, CreateInstanceConfigMetadata>
       createInstanceConfigAsync(
@@ -1149,6 +1172,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * <p>Authorization requires `spanner.instanceConfigs.create` permission on the resource
    * [parent][google.spanner.admin.instance.v1.CreateInstanceConfigRequest.parent].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1178,7 +1211,6 @@ public class InstanceAdminClient implements BackgroundResource {
    *     identifiers are of the form `custom-[-a-z0-9]&#42;[a-z0-9]` and must be between 2 and 64
    *     characters in length. The `custom-` prefix is required to avoid name conflicts with
    *     Google-managed configurations.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InstanceConfig, CreateInstanceConfigMetadata>
       createInstanceConfigAsync(
@@ -1228,6 +1260,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * <p>Authorization requires `spanner.instanceConfigs.create` permission on the resource
    * [parent][google.spanner.admin.instance.v1.CreateInstanceConfigRequest.parent].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1249,7 +1291,6 @@ public class InstanceAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InstanceConfig, CreateInstanceConfigMetadata>
       createInstanceConfigAsync(CreateInstanceConfigRequest request) {
@@ -1258,10 +1299,19 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an instance configuration and begins preparing it to be used. The returned long-running
-   * operation can be used to track the progress of preparing the new instance configuration. The
-   * instance configuration name is assigned by the caller. If the named instance configuration
-   * already exists, `CreateInstanceConfig` returns `ALREADY_EXISTS`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createInstanceConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an instance configuration and begins preparing it to be used. The returned
+   * long-running operation can be used to track the progress of preparing the new instance
+   * configuration. The instance configuration name is assigned by the caller. If the named instance
+   * configuration already exists, `CreateInstanceConfig` returns `ALREADY_EXISTS`.
    *
    * <p>Immediately after the request returns:
    *
@@ -1323,10 +1373,18 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an instance configuration and begins preparing it to be used. The returned long-running
-   * operation can be used to track the progress of preparing the new instance configuration. The
-   * instance configuration name is assigned by the caller. If the named instance configuration
-   * already exists, `CreateInstanceConfig` returns `ALREADY_EXISTS`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createInstanceConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}.
+   *
+   * <p>Creates an instance configuration and begins preparing it to be used. The returned
+   * long-running operation can be used to track the progress of preparing the new instance
+   * configuration. The instance configuration name is assigned by the caller. If the named instance
+   * configuration already exists, `CreateInstanceConfig` returns `ALREADY_EXISTS`.
    *
    * <p>Immediately after the request returns:
    *
@@ -1425,6 +1483,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * <p>Authorization requires `spanner.instanceConfigs.update` permission on the resource
    * [name][google.spanner.admin.instance.v1.InstanceConfig.name].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1452,7 +1520,6 @@ public class InstanceAdminClient implements BackgroundResource {
    *     [InstanceConfig][google.spanner.admin.instance.v1.InstanceConfig] from being erased
    *     accidentally by clients that do not know about them. Only display_name and labels can be
    *     updated.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InstanceConfig, UpdateInstanceConfigMetadata>
       updateInstanceConfigAsync(InstanceConfig instanceConfig, FieldMask updateMask) {
@@ -1504,6 +1571,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * <p>Authorization requires `spanner.instanceConfigs.update` permission on the resource
    * [name][google.spanner.admin.instance.v1.InstanceConfig.name].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1524,7 +1601,6 @@ public class InstanceAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InstanceConfig, UpdateInstanceConfigMetadata>
       updateInstanceConfigAsync(UpdateInstanceConfigRequest request) {
@@ -1533,9 +1609,18 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an instance configuration. The returned long-running operation can be used to track the
-   * progress of updating the instance. If the named instance configuration does not exist, returns
-   * `NOT_FOUND`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateInstanceConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an instance configuration. The returned long-running operation can be used to track
+   * the progress of updating the instance. If the named instance configuration does not exist,
+   * returns `NOT_FOUND`.
    *
    * <p>Only user-managed configurations can be updated.
    *
@@ -1601,9 +1686,17 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an instance configuration. The returned long-running operation can be used to track the
-   * progress of updating the instance. If the named instance configuration does not exist, returns
-   * `NOT_FOUND`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateInstanceConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}.
+   *
+   * <p>Updates an instance configuration. The returned long-running operation can be used to track
+   * the progress of updating the instance. If the named instance configuration does not exist,
+   * returns `NOT_FOUND`.
    *
    * <p>Only user-managed configurations can be updated.
    *
@@ -1774,7 +1867,14 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the instance configuration. Deletion is only allowed when no instances are using the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteInstanceConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InstanceAdminSettings}.
+   *
+   * <p>Deletes the instance configuration. Deletion is only allowed when no instances are using the
    * configuration. If any instances are using the configuration, returns `FAILED_PRECONDITION`.
    *
    * <p>Only user-managed configurations can be deleted.
@@ -1974,8 +2074,15 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the user-managed instance configuration long-running operations in the given project. An
-   * instance configuration operation has a name of the form
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInstanceConfigOperations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InstanceAdminSettings}.
+   *
+   * <p>Lists the user-managed instance configuration long-running operations in the given project.
+   * An instance configuration operation has a name of the form
    * `projects/&lt;project&gt;/instanceConfigs/&lt;instance_config&gt;/operations/&lt;operation&gt;`.
    * The long-running operation metadata field type `metadata.type_url` describes the type of the
    * metadata. Operations returned include those that have completed/failed/canceled within the last
@@ -2153,7 +2260,14 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all instances in the given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInstances(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InstanceAdminSettings}.
+   *
+   * <p>Lists all instances in the given project.
    *
    * <p>Sample code:
    *
@@ -2331,7 +2445,14 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all instance partitions for the given instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInstancePartitions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InstanceAdminSettings}.
+   *
+   * <p>Lists all instance partitions for the given instance.
    *
    * <p>Sample code:
    *
@@ -2456,7 +2577,13 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a particular instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInstance(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InstanceAdminSettings}.
+   *
+   * <p>Gets information about a particular instance.
    *
    * <p>Sample code:
    *
@@ -2513,6 +2640,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * [CreateInstanceMetadata][google.spanner.admin.instance.v1.CreateInstanceMetadata]. The response
    * field type is [Instance][google.spanner.admin.instance.v1.Instance], if successful.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2536,7 +2673,6 @@ public class InstanceAdminClient implements BackgroundResource {
    *     `[a-z][-a-z0-9]&#42;[a-z0-9]` and must be between 2 and 64 characters in length.
    * @param instance Required. The instance to create. The name may be omitted, but if specified
    *     must be `&lt;parent&gt;/instances/&lt;instance_id&gt;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, CreateInstanceMetadata> createInstanceAsync(
       @Nullable ProjectName parent, String instanceId, Instance instance) {
@@ -2580,6 +2716,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * [CreateInstanceMetadata][google.spanner.admin.instance.v1.CreateInstanceMetadata]. The response
    * field type is [Instance][google.spanner.admin.instance.v1.Instance], if successful.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2603,7 +2749,6 @@ public class InstanceAdminClient implements BackgroundResource {
    *     `[a-z][-a-z0-9]&#42;[a-z0-9]` and must be between 2 and 64 characters in length.
    * @param instance Required. The instance to create. The name may be omitted, but if specified
    *     must be `&lt;parent&gt;/instances/&lt;instance_id&gt;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, CreateInstanceMetadata> createInstanceAsync(
       String parent, String instanceId, Instance instance) {
@@ -2647,6 +2792,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * [CreateInstanceMetadata][google.spanner.admin.instance.v1.CreateInstanceMetadata]. The response
    * field type is [Instance][google.spanner.admin.instance.v1.Instance], if successful.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2667,7 +2822,6 @@ public class InstanceAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, CreateInstanceMetadata> createInstanceAsync(
       CreateInstanceRequest request) {
@@ -2676,7 +2830,16 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an instance and begins preparing it to begin serving. The returned long-running
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an instance and begins preparing it to begin serving. The returned long-running
    * operation can be used to track the progress of preparing the new instance. The instance name is
    * assigned by the caller. If the named instance already exists, `CreateInstance` returns
    * `ALREADY_EXISTS`.
@@ -2734,7 +2897,15 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an instance and begins preparing it to begin serving. The returned long-running
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}.
+   *
+   * <p>Creates an instance and begins preparing it to begin serving. The returned long-running
    * operation can be used to track the progress of preparing the new instance. The instance name is
    * assigned by the caller. If the named instance already exists, `CreateInstance` returns
    * `ALREADY_EXISTS`.
@@ -2824,6 +2995,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * <p>Authorization requires `spanner.instances.update` permission on the resource
    * [name][google.spanner.admin.instance.v1.Instance.name].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2848,7 +3029,6 @@ public class InstanceAdminClient implements BackgroundResource {
    *     must always be specified; this prevents any future fields in
    *     [Instance][google.spanner.admin.instance.v1.Instance] from being erased accidentally by
    *     clients that do not know about them.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, UpdateInstanceMetadata> updateInstanceAsync(
       Instance instance, FieldMask fieldMask) {
@@ -2892,6 +3072,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * <p>Authorization requires `spanner.instances.update` permission on the resource
    * [name][google.spanner.admin.instance.v1.Instance.name].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2911,7 +3101,6 @@ public class InstanceAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Instance, UpdateInstanceMetadata> updateInstanceAsync(
       UpdateInstanceRequest request) {
@@ -2920,7 +3109,16 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an instance, and begins allocating or releasing resources as requested. The returned
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an instance, and begins allocating or releasing resources as requested. The returned
    * long-running operation can be used to track the progress of updating the instance. If the named
    * instance does not exist, returns `NOT_FOUND`.
    *
@@ -2981,7 +3179,15 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an instance, and begins allocating or releasing resources as requested. The returned
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateInstanceAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}.
+   *
+   * <p>Updates an instance, and begins allocating or releasing resources as requested. The returned
    * long-running operation can be used to track the progress of updating the instance. If the named
    * instance does not exist, returns `NOT_FOUND`.
    *
@@ -3151,7 +3357,13 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteInstance(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InstanceAdminSettings}.
+   *
+   * <p>Deletes an instance.
    *
    * <p>Immediately upon completion of the request:
    *
@@ -3293,7 +3505,13 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on an instance resource. Replaces any existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InstanceAdminSettings}.
+   *
+   * <p>Sets the access control policy on an instance resource. Replaces any existing policy.
    *
    * <p>Authorization requires `spanner.instances.setIamPolicy` on
    * [resource][google.iam.v1.SetIamPolicyRequest.resource].
@@ -3423,8 +3641,14 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for an instance resource. Returns an empty policy if an instance
-   * exists but does not have a policy set.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link InstanceAdminSettings}.
+   *
+   * <p>Gets the access control policy for an instance resource. Returns an empty policy if an
+   * instance exists but does not have a policy set.
    *
    * <p>Authorization requires `spanner.instances.getIamPolicy` on
    * [resource][google.iam.v1.GetIamPolicyRequest.resource].
@@ -3570,7 +3794,14 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that the caller has on the specified instance resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InstanceAdminSettings}.
+   *
+   * <p>Returns permissions that the caller has on the specified instance resource.
    *
    * <p>Attempting this RPC on a non-existent Cloud Spanner instance resource will result in a
    * NOT_FOUND error if the user has `spanner.instances.list` permission on the containing Google
@@ -3694,7 +3925,14 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a particular instance partition.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInstancePartition(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InstanceAdminSettings}.
+   *
+   * <p>Gets information about a particular instance partition.
    *
    * <p>Sample code:
    *
@@ -3755,6 +3993,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * The response field type is
    * [InstancePartition][google.spanner.admin.instance.v1.InstancePartition], if successful.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3782,7 +4030,6 @@ public class InstanceAdminClient implements BackgroundResource {
    * @param instancePartitionId Required. The ID of the instance partition to create. Valid
    *     identifiers are of the form `[a-z][-a-z0-9]&#42;[a-z0-9]` and must be between 2 and 64
    *     characters in length.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InstancePartition, CreateInstancePartitionMetadata>
       createInstancePartitionAsync(
@@ -3830,6 +4077,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * The response field type is
    * [InstancePartition][google.spanner.admin.instance.v1.InstancePartition], if successful.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3857,7 +4114,6 @@ public class InstanceAdminClient implements BackgroundResource {
    * @param instancePartitionId Required. The ID of the instance partition to create. Valid
    *     identifiers are of the form `[a-z][-a-z0-9]&#42;[a-z0-9]` and must be between 2 and 64
    *     characters in length.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InstancePartition, CreateInstancePartitionMetadata>
       createInstancePartitionAsync(
@@ -3903,6 +4159,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * The response field type is
    * [InstancePartition][google.spanner.admin.instance.v1.InstancePartition], if successful.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3923,7 +4189,6 @@ public class InstanceAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InstancePartition, CreateInstancePartitionMetadata>
       createInstancePartitionAsync(CreateInstancePartitionRequest request) {
@@ -3932,7 +4197,16 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an instance partition and begins preparing it to be used. The returned long-running
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createInstancePartitionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an instance partition and begins preparing it to be used. The returned long-running
    * operation can be used to track the progress of preparing the new instance partition. The
    * instance partition name is assigned by the caller. If the named instance partition already
    * exists, `CreateInstancePartition` returns `ALREADY_EXISTS`.
@@ -3992,7 +4266,16 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an instance partition and begins preparing it to be used. The returned long-running
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createInstancePartitionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}.
+   *
+   * <p>Creates an instance partition and begins preparing it to be used. The returned long-running
    * operation can be used to track the progress of preparing the new instance partition. The
    * instance partition name is assigned by the caller. If the named instance partition already
    * exists, `CreateInstancePartition` returns `ALREADY_EXISTS`.
@@ -4154,8 +4437,15 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an existing instance partition. Requires that the instance partition is not used by any
-   * database or backup and is not the default instance partition of an instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteInstancePartition(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InstanceAdminSettings}.
+   *
+   * <p>Deletes an existing instance partition. Requires that the instance partition is not used by
+   * any database or backup and is not the default instance partition of an instance.
    *
    * <p>Authorization requires `spanner.instancePartitions.delete` permission on the resource
    * [name][google.spanner.admin.instance.v1.InstancePartition.name].
@@ -4225,6 +4515,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * <p>Authorization requires `spanner.instancePartitions.update` permission on the resource
    * [name][google.spanner.admin.instance.v1.InstancePartition.name].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4250,7 +4550,6 @@ public class InstanceAdminClient implements BackgroundResource {
    *     The field mask must always be specified; this prevents any future fields in
    *     [InstancePartition][google.spanner.admin.instance.v1.InstancePartition] from being erased
    *     accidentally by clients that do not know about them.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InstancePartition, UpdateInstancePartitionMetadata>
       updateInstancePartitionAsync(InstancePartition instancePartition, FieldMask fieldMask) {
@@ -4299,6 +4598,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * <p>Authorization requires `spanner.instancePartitions.update` permission on the resource
    * [name][google.spanner.admin.instance.v1.InstancePartition.name].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4318,7 +4627,6 @@ public class InstanceAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InstancePartition, UpdateInstancePartitionMetadata>
       updateInstancePartitionAsync(UpdateInstancePartitionRequest request) {
@@ -4327,8 +4635,17 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an instance partition, and begins allocating or releasing resources as requested. The
-   * returned long-running operation can be used to track the progress of updating the instance
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateInstancePartitionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an instance partition, and begins allocating or releasing resources as requested.
+   * The returned long-running operation can be used to track the progress of updating the instance
    * partition. If the named instance partition does not exist, returns `NOT_FOUND`.
    *
    * <p>Immediately upon completion of this request:
@@ -4391,8 +4708,17 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an instance partition, and begins allocating or releasing resources as requested. The
-   * returned long-running operation can be used to track the progress of updating the instance
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateInstancePartitionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}.
+   *
+   * <p>Updates an instance partition, and begins allocating or releasing resources as requested.
+   * The returned long-running operation can be used to track the progress of updating the instance
    * partition. If the named instance partition does not exist, returns `NOT_FOUND`.
    *
    * <p>Immediately upon completion of this request:
@@ -4632,8 +4958,15 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists instance partition long-running operations in the given instance. An instance partition
-   * operation has a name of the form
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInstancePartitionOperations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link InstanceAdminSettings}.
+   *
+   * <p>Lists instance partition long-running operations in the given instance. An instance
+   * partition operation has a name of the form
    * `projects/&lt;project&gt;/instances/&lt;instance&gt;/instancePartitions/&lt;instance_partition&gt;/operations/&lt;operation&gt;`.
    * The long-running operation metadata field type `metadata.type_url` describes the type of the
    * metadata. Operations returned include those that have completed/failed/canceled within the last
@@ -4730,6 +5063,16 @@ public class InstanceAdminClient implements BackgroundResource {
    * <p>For more details, see [Move an
    * instance](https://cloud.google.com/spanner/docs/move-instance).
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4749,7 +5092,6 @@ public class InstanceAdminClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MoveInstanceResponse, MoveInstanceMetadata> moveInstanceAsync(
       MoveInstanceRequest request) {
@@ -4758,8 +5100,17 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves an instance to the target instance configuration. You can use the returned long-running
-   * operation to track the progress of moving the instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code moveInstanceAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Moves an instance to the target instance configuration. You can use the returned
+   * long-running operation to track the progress of moving the instance.
    *
    * <p>`MoveInstance` returns `FAILED_PRECONDITION` if the instance meets any of the following
    * criteria:
@@ -4831,8 +5182,16 @@ public class InstanceAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Moves an instance to the target instance configuration. You can use the returned long-running
-   * operation to track the progress of moving the instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code moveInstanceAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * InstanceAdminSettings}.
+   *
+   * <p>Moves an instance to the target instance configuration. You can use the returned
+   * long-running operation to track the progress of moving the instance.
    *
    * <p>`MoveInstance` returns `FAILED_PRECONDITION` if the instance meets any of the following
    * criteria:

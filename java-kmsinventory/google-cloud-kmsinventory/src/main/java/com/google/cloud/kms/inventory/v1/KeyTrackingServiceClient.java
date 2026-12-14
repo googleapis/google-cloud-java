@@ -354,7 +354,14 @@ public class KeyTrackingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns aggregate information about the resources protected by the given Cloud KMS
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getProtectedResourcesSummary(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyTrackingServiceSettings}.
+   *
+   * <p>Returns aggregate information about the resources protected by the given Cloud KMS
    * [CryptoKey][google.cloud.kms.v1.CryptoKey]. By default, summary of resources within the same
    * Cloud organization as the key will be returned, which requires the KMS organization service
    * account to be configured(refer
@@ -738,7 +745,14 @@ public class KeyTrackingServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns metadata about the resources protected by the given Cloud KMS
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchProtectedResources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link KeyTrackingServiceSettings}.
+   *
+   * <p>Returns metadata about the resources protected by the given Cloud KMS
    * [CryptoKey][google.cloud.kms.v1.CryptoKey] in the given Cloud organization/project.
    *
    * <p>Sample code:
