@@ -18,10 +18,13 @@ package com.google.cloud.bigtable.data.v2.internal.csm.attributes;
 
 import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 
 import com.google.api.gax.grpc.GrpcStatusCode;
 import com.google.api.gax.rpc.DeadlineExceededException;
+import com.google.api.pathtemplate.ValidationException;
 import com.google.bigtable.v2.PeerInfo.TransportType;
+import com.google.bigtable.v2.ReadRowsRequest;
 import io.grpc.Status;
 import io.opencensus.tags.TagValue;
 import org.junit.jupiter.api.Test;
@@ -49,5 +52,31 @@ class UtilTest {
             "Deadline exceeded", null, GrpcStatusCode.of(Status.Code.DEADLINE_EXCEEDED), true);
     TagValue tagValue = TagValue.create(Util.extractStatus(error).name());
     assertThat(tagValue.asString()).isEqualTo("DEADLINE_EXCEEDED");
+  }
+
+  @Test
+  void extractTableIdCachesValidNamesAndRejectsInvalidNames() {
+    ReadRowsRequest tableReq =
+        ReadRowsRequest.newBuilder().setTableName("projects/p/instances/i/tables/my-table").build();
+    assertThat(Util.extractTableId(tableReq)).isEqualTo("my-table");
+    assertThat(Util.extractTableId(tableReq)).isEqualTo("my-table");
+
+    ReadRowsRequest authViewReq =
+        ReadRowsRequest.newBuilder()
+            .setAuthorizedViewName("projects/p/instances/i/tables/my-table/authorizedViews/av1")
+            .build();
+    assertThat(Util.extractTableId(authViewReq)).isEqualTo("my-table");
+    assertThat(Util.extractTableId(authViewReq)).isEqualTo("my-table");
+
+    ReadRowsRequest matViewReq =
+        ReadRowsRequest.newBuilder()
+            .setMaterializedViewName("projects/p/instances/i/materializedViews/mv1")
+            .build();
+    assertThat(Util.extractTableId(matViewReq)).isEqualTo("mv1");
+    assertThat(Util.extractTableId(matViewReq)).isEqualTo("mv1");
+
+    ReadRowsRequest invalidReq =
+        ReadRowsRequest.newBuilder().setTableName("not-a-valid-table-name").build();
+    assertThrows(ValidationException.class, () -> Util.extractTableId(invalidReq));
   }
 }
