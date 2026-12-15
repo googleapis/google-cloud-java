@@ -85,6 +85,7 @@ import com.google.cloud.ServiceOptions;
 import com.google.cloud.Tuple;
 import com.google.cloud.http.CensusHttpModule;
 import com.google.cloud.http.HttpTransportOptions;
+import com.google.cloud.storage.HttpStorageOptions;
 import com.google.cloud.storage.HttpStorageRpcHasherHelper;
 import com.google.cloud.storage.StorageException;
 import com.google.cloud.storage.StorageOptions;
@@ -174,7 +175,14 @@ public class HttpStorageRpc implements StorageRpc {
     CensusHttpModule censusHttpModule = new CensusHttpModule(tracer, IS_RECORD_EVENTS);
     initializer = censusHttpModule.getHttpRequestInitializer(initializer);
     initializer = new InvocationIdInitializer(initializer, applicationName, tm);
-    batchRequestInitializer = censusHttpModule.getHttpRequestInitializer(null);
+    HttpStorageOptions httpOptions =
+        options instanceof HttpStorageOptions ? (HttpStorageOptions) options : null;
+    HttpRequestInitializer batchInitializer = censusHttpModule.getHttpRequestInitializer(null);
+    if (httpOptions != null) {
+      initializer = httpOptions.decorateWithMetrics(initializer);
+      batchInitializer = httpOptions.decorateWithMetrics(batchInitializer);
+    }
+    batchRequestInitializer = batchInitializer;
     String host = options.getHost();
     Storage.Builder storageBuilder =
         new Storage.Builder(transport, jsonFactory, initializer)
@@ -216,12 +224,13 @@ public class HttpStorageRpc implements StorageRpc {
             headers.set(e.getKey(), listValued ? ImmutableList.of(e.getValue()) : e.getValue());
           }
         };
-    signedUrlRequestFactory =
-        transport.createRequestFactory(
-            new InvocationIdInitializer(
-                censusHttpModule.getHttpRequestInitializer(signedUrlInitializer),
-                applicationName,
-                tm));
+    HttpRequestInitializer signedUrlFactoryInitializer =
+        new InvocationIdInitializer(
+            censusHttpModule.getHttpRequestInitializer(signedUrlInitializer), applicationName, tm);
+    if (httpOptions != null) {
+      signedUrlFactoryInitializer = httpOptions.decorateWithMetrics(signedUrlFactoryInitializer);
+    }
+    signedUrlRequestFactory = transport.createRequestFactory(signedUrlFactoryInitializer);
   }
 
   /**
@@ -349,7 +358,7 @@ public class HttpStorageRpc implements StorageRpc {
         StorageObject storageObject, RpcBatch.Callback<Void> callback, Map<Option, ?> options) {
       try {
         if (currentBatchSize == MAX_BATCH_SIZE) {
-          batches.add(storage.batch());
+          batches.add(storage.batch(batchRequestInitializer));
           currentBatchSize = 0;
         }
         Delete call = deleteCall(storageObject, options);
@@ -368,7 +377,7 @@ public class HttpStorageRpc implements StorageRpc {
         Map<Option, ?> options) {
       try {
         if (currentBatchSize == MAX_BATCH_SIZE) {
-          batches.add(storage.batch());
+          batches.add(storage.batch(batchRequestInitializer));
           currentBatchSize = 0;
         }
         Patch call = patchCall(storageObject, options);
@@ -387,7 +396,7 @@ public class HttpStorageRpc implements StorageRpc {
         Map<Option, ?> options) {
       try {
         if (currentBatchSize == MAX_BATCH_SIZE) {
-          batches.add(storage.batch());
+          batches.add(storage.batch(batchRequestInitializer));
           currentBatchSize = 0;
         }
         Get call = getCall(storageObject, options);
