@@ -26,6 +26,7 @@ import com.google.api.gax.paging.Page;
 import com.google.cloud.NoCredentials;
 import com.google.common.collect.ImmutableList;
 import com.google.protobuf.ByteString;
+import com.google.storage.v2.AppendObjectSpec;
 import com.google.storage.v2.BidiWriteObjectRequest;
 import com.google.storage.v2.BidiWriteObjectResponse;
 import com.google.storage.v2.ChecksummedData;
@@ -40,6 +41,7 @@ import com.google.storage.v2.StorageGrpc;
 import com.google.storage.v2.StorageGrpc.StorageImplBase;
 import com.google.storage.v2.WriteObjectRequest;
 import com.google.storage.v2.WriteObjectResponse;
+import com.google.storage.v2.WriteObjectSpec;
 import io.grpc.Attributes;
 import io.grpc.CallOptions;
 import io.grpc.Channel;
@@ -214,6 +216,24 @@ public final class StorageGrpcMetricsInterceptorTest {
             StorageGrpcMetricsInterceptor.requestsWriteResponse(
                 BidiWriteObjectRequest.newBuilder().setFinishWrite(true).build()))
         .isTrue();
+    assertThat(
+            StorageGrpcMetricsInterceptor.requestsWriteResponse(
+                BidiWriteObjectRequest.newBuilder()
+                    .setWriteObjectSpec(WriteObjectSpec.newBuilder().setAppendable(true))
+                    .build()))
+        .isTrue();
+    assertThat(
+            StorageGrpcMetricsInterceptor.requestsWriteResponse(
+                BidiWriteObjectRequest.newBuilder()
+                    .setAppendObjectSpec(AppendObjectSpec.getDefaultInstance())
+                    .build()))
+        .isTrue();
+    assertThat(
+            StorageGrpcMetricsInterceptor.requestsWriteResponse(
+                BidiWriteObjectRequest.newBuilder()
+                    .setWriteObjectSpec(WriteObjectSpec.getDefaultInstance())
+                    .build()))
+        .isFalse();
     assertThat(
             StorageGrpcMetricsInterceptor.requestsWriteResponse(
                 BidiWriteObjectRequest.getDefaultInstance()))
