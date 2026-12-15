@@ -75,6 +75,8 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
   private ScatteringByteChannel sbc;
   private boolean open;
   private boolean returnEOF;
+  // True while the open stream's attempt is unrecorded; single-threaded like sbc and open.
+  private boolean streamAttemptPending;
   private long totalBytesReadFromNetwork;
 
   // returned X-Goog-Generation header value
@@ -122,7 +124,9 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
     long totalRead = 0;
     do {
       if (sbc == null) {
-        sbc = retrier.run(resultRetryAlgorithm, this::open, Decoder.identity());
+        sbc =
+            retrier.runDeferredAttemptSuccess(resultRetryAlgorithm, this::open, Decoder.identity());
+        streamAttemptPending = true;
       }
 
       long totalRemaining = Buffers.totalRemaining(dsts, offset, length);
@@ -145,13 +149,13 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
 
             hasher.validate(expected, actual);
           }
+          recordStreamAttemptSuccess();
         } else {
           totalRead += read;
           totalBytesReadFromNetwork += read;
         }
         return totalRead;
       } catch (Exception t) {
-        recordHttpReadStall(t);
         if (resultRetryAlgorithm.shouldRetry(t, null)) {
           // if our retry algorithm COULD allow a retry, continue the loop and allow trying to
           // open the stream again.
@@ -205,6 +209,7 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
       }
     } finally {
       open = false;
+      recordStreamAttemptSuccess();
       if (sbc != null) {
         sbc.close();
       }
@@ -218,18 +223,25 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
     }
   }
 
-  private void recordHttpReadStall(Throwable error) {
-    StorageMetricsContext metricsContext = retrier.getMetricsContext();
-    if (metricsContext != null) {
-      metricsContext.recordHttpReadStallIfTimeout(error);
-    }
-  }
-
   private void recordMidStreamFailure(Throwable error, boolean retried) {
-    StorageMetricsContext metricsContext = retrier.getMetricsContext();
+    StorageMetricsContext metricsContext = takePendingStreamAttempt();
     if (metricsContext != null) {
       metricsContext.recordMidStreamFailure(error, retried);
     }
+  }
+
+  private void recordStreamAttemptSuccess() {
+    StorageMetricsContext metricsContext = takePendingStreamAttempt();
+    if (metricsContext != null) {
+      metricsContext.recordAttemptSuccess();
+    }
+  }
+
+  /** Returns the metrics context if the open stream's attempt is not yet recorded, at most once. */
+  private @Nullable StorageMetricsContext takePendingStreamAttempt() {
+    boolean pending = streamAttemptPending;
+    streamAttemptPending = false;
+    return pending ? retrier.getMetricsContext() : null;
   }
 
   private void setXGoogGeneration(long xGoogGeneration) {

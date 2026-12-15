@@ -138,7 +138,6 @@ public class HttpStorageRpc implements StorageRpc {
 
   private final StorageOptions options;
   private final Storage storage;
-  private final Storage batchPartStorage;
 
   /**
    * Eagerly constructed request factory for requests sent to a signed URL. Requests built from this
@@ -162,6 +161,11 @@ public class HttpStorageRpc implements StorageRpc {
   public HttpStorageRpc(StorageOptions options, JsonFactory jsonFactory) {
     HttpTransportOptions transportOptions = (HttpTransportOptions) options.getTransportOptions();
     HttpTransport transport = transportOptions.getHttpTransportFactory().create();
+    HttpStorageOptions httpOptions =
+        options instanceof HttpStorageOptions ? (HttpStorageOptions) options : null;
+    if (httpOptions != null) {
+      transport = httpOptions.decorateTransportWithMetrics(transport);
+    }
     HttpRequestInitializer initializer = transportOptions.getHttpRequestInitializer(options);
     this.options = options;
 
@@ -176,9 +180,6 @@ public class HttpStorageRpc implements StorageRpc {
     CensusHttpModule censusHttpModule = new CensusHttpModule(tracer, IS_RECORD_EVENTS);
     initializer = censusHttpModule.getHttpRequestInitializer(initializer);
     initializer = new InvocationIdInitializer(initializer, applicationName, tm);
-    HttpRequestInitializer batchPartInitializer = initializer;
-    HttpStorageOptions httpOptions =
-        options instanceof HttpStorageOptions ? (HttpStorageOptions) options : null;
     HttpRequestInitializer batchInitializer = censusHttpModule.getHttpRequestInitializer(null);
     if (httpOptions != null) {
       initializer = httpOptions.decorateWithMetrics(initializer);
@@ -209,14 +210,6 @@ public class HttpStorageRpc implements StorageRpc {
       storageBuilder.setRootUrl(host);
     }
     storage = storageBuilder.build();
-    // Batch parts skip decorateWithMetrics: they are serialized into the outer multipart request
-    // and never execute as their own HTTP exchange, so a metrics interceptor on them would
-    // increment gcp.storage.client.request.active without a matching response. The outer batch
-    // request (batchRequestInitializer) is instrumented instead.
-    batchPartStorage =
-        initializer == batchPartInitializer
-            ? storage
-            : storageBuilder.setHttpRequestInitializer(batchPartInitializer).build();
     Map<String, String> signedUrlHeaders = signedUrlHeaders(options);
     HttpRequestInitializer signedUrlInitializer =
         request -> {
@@ -371,7 +364,7 @@ public class HttpStorageRpc implements StorageRpc {
           batches.add(storage.batch(batchRequestInitializer));
           currentBatchSize = 0;
         }
-        Delete call = deleteCall(this.storage, storageObject, options);
+        Delete call = deleteCall(storageObject, options);
         addIdempotencyTokenToCall(call);
         call.queue(batches.getLast(), toJsonCallback(callback));
         currentBatchSize++;
@@ -390,7 +383,7 @@ public class HttpStorageRpc implements StorageRpc {
           batches.add(storage.batch(batchRequestInitializer));
           currentBatchSize = 0;
         }
-        Patch call = patchCall(this.storage, storageObject, options);
+        Patch call = patchCall(storageObject, options);
         addIdempotencyTokenToCall(call);
         call.queue(batches.getLast(), toJsonCallback(callback));
         currentBatchSize++;
@@ -409,7 +402,7 @@ public class HttpStorageRpc implements StorageRpc {
           batches.add(storage.batch(batchRequestInitializer));
           currentBatchSize = 0;
         }
-        Get call = getCall(this.storage, storageObject, options);
+        Get call = getCall(storageObject, options);
         addIdempotencyTokenToCall(call);
         call.queue(batches.getLast(), toJsonCallback(callback));
         currentBatchSize++;
@@ -690,9 +683,9 @@ public class HttpStorageRpc implements StorageRpc {
     }
   }
 
-  private Storage.Objects.Get getCall(Storage client, StorageObject object, Map<Option, ?> options)
+  private Storage.Objects.Get getCall(StorageObject object, Map<Option, ?> options)
       throws IOException {
-    Storage.Objects.Get get = client.objects().get(object.getBucket(), object.getName());
+    Storage.Objects.Get get = storage.objects().get(object.getBucket(), object.getName());
     setEncryptionHeaders(get.getRequestHeaders(), ENCRYPTION_KEY_PREFIX, options);
     setExtraHeaders(get, options);
     return get.setGeneration(object.getGeneration())
@@ -711,7 +704,7 @@ public class HttpStorageRpc implements StorageRpc {
     Span span = startSpan(HttpStorageRpcSpans.SPAN_NAME_GET_OBJECT);
     Scope scope = tracer.withSpan(span);
     try {
-      return getCall(storage, object, options).execute();
+      return getCall(object, options).execute();
     } catch (IOException ex) {
       span.setStatus(Status.UNKNOWN.withDescription(ex.getMessage()));
       StorageException serviceException = translate(ex);
@@ -809,10 +802,10 @@ public class HttpStorageRpc implements StorageRpc {
     }
   }
 
-  private Storage.Objects.Patch patchCall(
-      Storage client, StorageObject storageObject, Map<Option, ?> options) throws IOException {
+  private Storage.Objects.Patch patchCall(StorageObject storageObject, Map<Option, ?> options)
+      throws IOException {
     Storage.Objects.Patch patch =
-        client
+        storage
             .objects()
             .patch(storageObject.getBucket(), storageObject.getName(), storageObject)
             .setProjection(DEFAULT_PROJECTION)
@@ -832,7 +825,7 @@ public class HttpStorageRpc implements StorageRpc {
     Span span = startSpan(HttpStorageRpcSpans.SPAN_NAME_PATCH_OBJECT);
     Scope scope = tracer.withSpan(span);
     try {
-      return patchCall(storage, storageObject, options).execute();
+      return patchCall(storageObject, options).execute();
     } catch (IOException ex) {
       span.setStatus(Status.UNKNOWN.withDescription(ex.getMessage()));
       throw translate(ex);
@@ -870,10 +863,10 @@ public class HttpStorageRpc implements StorageRpc {
     }
   }
 
-  private Storage.Objects.Delete deleteCall(
-      Storage client, StorageObject blob, Map<Option, ?> options) throws IOException {
+  private Storage.Objects.Delete deleteCall(StorageObject blob, Map<Option, ?> options)
+      throws IOException {
     Storage.Objects.Delete delete =
-        client
+        storage
             .objects()
             .delete(blob.getBucket(), blob.getName())
             .setGeneration(blob.getGeneration())
@@ -891,7 +884,7 @@ public class HttpStorageRpc implements StorageRpc {
     Span span = startSpan(HttpStorageRpcSpans.SPAN_NAME_DELETE_OBJECT);
     Scope scope = tracer.withSpan(span);
     try {
-      deleteCall(storage, blob, options).execute();
+      deleteCall(blob, options).execute();
       return true;
     } catch (IOException ex) {
       span.setStatus(Status.UNKNOWN.withDescription(ex.getMessage()));
@@ -969,14 +962,8 @@ public class HttpStorageRpc implements StorageRpc {
       }
       HttpResponse response = getRequest.executeMedia();
       ByteArrayOutputStream out = new ByteArrayOutputStream();
-      OutputStream trackedOut = HttpStorageOptions.trackCurrentMetricsActivity(out);
-      boolean shouldValidate = HttpStorageRpcHasherHelper.INSTANCE.shouldValidate(response);
-      OutputStream activeStream =
-          HttpStorageRpcHasherHelper.INSTANCE.wrap(trackedOut, shouldValidate);
-      response.download(activeStream);
-      byte[] content = out.toByteArray();
-      HttpStorageRpcHasherHelper.INSTANCE.validate(response, activeStream);
-      return content;
+      downloadAndValidate(response, out);
+      return out.toByteArray();
     } catch (IOException ex) {
       span.setStatus(Status.UNKNOWN.withDescription(ex.getMessage()));
       throw translate(ex);
@@ -991,7 +978,7 @@ public class HttpStorageRpc implements StorageRpc {
     Span span = startSpan(HttpStorageRpcSpans.SPAN_NAME_CREATE_BATCH);
     Scope scope = tracer.withSpan(span);
     try {
-      return new DefaultRpcBatch(batchPartStorage);
+      return new DefaultRpcBatch(storage);
     } finally {
       scope.close();
       span.end(HttpStorageRpcSpans.END_SPAN_OPTIONS);
@@ -1012,6 +999,16 @@ public class HttpStorageRpc implements StorageRpc {
     setEncryptionHeaders(req.getRequestHeaders(), ENCRYPTION_KEY_PREFIX, options);
     setExtraHeaders(req, options);
     return req;
+  }
+
+  private static void downloadAndValidate(HttpResponse response, OutputStream outputStream)
+      throws IOException {
+    OutputStream trackedOut = HttpStorageOptions.trackCurrentMetricsActivity(outputStream);
+    boolean shouldValidate = HttpStorageRpcHasherHelper.INSTANCE.shouldValidate(response);
+    OutputStream activeStream =
+        HttpStorageRpcHasherHelper.INSTANCE.wrap(trackedOut, shouldValidate);
+    response.download(activeStream);
+    HttpStorageRpcHasherHelper.INSTANCE.validate(response, activeStream);
   }
 
   @Override
@@ -1035,13 +1032,7 @@ public class HttpStorageRpc implements StorageRpc {
       mediaHttpDownloader.setDirectDownloadEnabled(true);
 
       HttpResponse response = req.executeMedia();
-      OutputStream trackedOut = HttpStorageOptions.trackCurrentMetricsActivity(outputStream);
-      boolean shouldValidate = HttpStorageRpcHasherHelper.INSTANCE.shouldValidate(response);
-      OutputStream activeStream =
-          HttpStorageRpcHasherHelper.INSTANCE.wrap(trackedOut, shouldValidate);
-      response.download(activeStream);
-      // Validate checksum
-      HttpStorageRpcHasherHelper.INSTANCE.validate(response, activeStream);
+      downloadAndValidate(response, outputStream);
 
       return mediaHttpDownloader.getNumBytesDownloaded();
     } catch (IOException ex) {

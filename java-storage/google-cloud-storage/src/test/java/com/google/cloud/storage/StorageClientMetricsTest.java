@@ -216,7 +216,7 @@ public final class StorageClientMetricsTest {
 
     String retriesName = StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES.replace(".", "/");
     assertThat(metricsMap).containsKey(retriesName);
-    assertThat(metricsMap.get(retriesName).getUnit()).isEqualTo("{attempt}");
+    assertThat(metricsMap.get(retriesName).getUnit()).isEqualTo("{retry}");
 
     String errorsName = StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS.replace(".", "/");
     assertThat(metricsMap).containsKey(errorsName);

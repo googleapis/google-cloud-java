@@ -412,7 +412,7 @@ public final class TestUtils {
   static class NullStreamController implements StreamController {
     private static final NullStreamController INSTANCE = new NullStreamController();
 
-    private NullStreamController() {}
+    NullStreamController() {}
 
     @Override
     public void cancel() {}
