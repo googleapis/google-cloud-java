@@ -114,16 +114,15 @@ public abstract class ResumableUploadOptions {
     public abstract Builder setGlobalTimeout(@Nullable Duration globalTimeout);
 
     /**
-     * Returns the global upload timeout, or {@code null} if unset. See {@link
-     * #setGlobalTimeout(Duration)}.
+     * Returns the global upload timeout, or {@code null} if unset. See {@link #setGlobalTimeout}.
      */
     public abstract @Nullable Duration getGlobalTimeout();
 
     /**
      * Sets the listener notified of upload progress and state transitions. Updates are delivered in
-     * order, beginning with {@link ResumableUploadProgress#STATE_STARTING} for new uploads or
-     * {@link ResumableUploadProgress#STATE_RECOVERING} for resumed uploads. Callbacks are
-     * dispatched on the client's background executor.
+     * order, beginning with <code>{@link ResumableUploadProgress#STATE_STARTING "STARTING"}</code>
+     * for new uploads or <code>{@link ResumableUploadProgress#STATE_RECOVERING "RECOVERING"}</code>
+     * for resumed uploads. Callbacks are dispatched on the client's background executor.
      */
     public abstract Builder setProgressListener(
         @Nullable ResumableUploadProgressListener progressListener);

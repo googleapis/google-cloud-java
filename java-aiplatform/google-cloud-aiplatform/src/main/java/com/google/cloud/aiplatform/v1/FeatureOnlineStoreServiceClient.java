@@ -56,7 +56,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
  *     FeatureOnlineStoreServiceClient.create()) {
  *   FeatureViewName featureView =
@@ -213,8 +213,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * FeatureOnlineStoreServiceSettings to create(). For example:
@@ -226,13 +227,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * FeatureOnlineStoreServiceSettings featureOnlineStoreServiceSettings =
  *     FeatureOnlineStoreServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
  *     FeatureOnlineStoreServiceClient.create(featureOnlineStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * featureOnlineStoreServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -242,11 +246,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * FeatureOnlineStoreServiceSettings featureOnlineStoreServiceSettings =
  *     FeatureOnlineStoreServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
  *     FeatureOnlineStoreServiceClient.create(featureOnlineStoreServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * featureOnlineStoreServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -315,7 +322,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   FeatureViewName featureView =
@@ -352,7 +359,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   String featureView =
@@ -390,7 +397,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   FetchFeatureValuesRequest request =
@@ -416,7 +423,14 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch feature values under a FeatureView.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchFeatureValues(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeatureOnlineStoreServiceSettings}.
+   *
+   * <p>Fetch feature values under a FeatureView.
    *
    * <p>Sample code:
    *
@@ -425,7 +439,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   FetchFeatureValuesRequest request =
@@ -461,7 +475,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   SearchNearestEntitiesRequest request =
@@ -488,8 +502,15 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search the nearest entities under a FeatureView. Search only works for indexable feature view;
-   * if a feature view isn't indexable, returns Invalid argument response.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code searchNearestEntities(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeatureOnlineStoreServiceSettings}.
+   *
+   * <p>Search the nearest entities under a FeatureView. Search only works for indexable feature
+   * view; if a feature view isn't indexable, returns Invalid argument response.
    *
    * <p>Sample code:
    *
@@ -498,7 +519,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   SearchNearestEntitiesRequest request =
@@ -535,7 +556,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   BidiStream<FeatureViewDirectWriteRequest, FeatureViewDirectWriteResponse> bidiStream =
@@ -573,7 +594,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   GenerateFetchAccessTokenRequest request =
@@ -598,7 +619,14 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * RPC to generate an access token for the given feature view. FeatureViews under the same
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateFetchAccessToken(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeatureOnlineStoreServiceSettings}.
+   *
+   * <p>RPC to generate an access token for the given feature view. FeatureViews under the same
    * FeatureOnlineStore share the same access token.
    *
    * <p>Sample code:
@@ -608,7 +636,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   GenerateFetchAccessTokenRequest request =
@@ -641,7 +669,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -675,7 +703,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -701,7 +729,14 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeatureOnlineStoreServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -710,7 +745,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -751,7 +786,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -768,7 +803,13 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeatureOnlineStoreServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -777,7 +818,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -805,7 +846,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -830,7 +871,13 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeatureOnlineStoreServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -841,7 +888,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -876,7 +923,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -900,7 +947,13 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link FeatureOnlineStoreServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -910,7 +963,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -948,7 +1001,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -973,8 +1026,15 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link FeatureOnlineStoreServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -987,7 +1047,7 @@ public class FeatureOnlineStoreServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (FeatureOnlineStoreServiceClient featureOnlineStoreServiceClient =
    *     FeatureOnlineStoreServiceClient.create()) {
    *   TestIamPermissionsRequest request =

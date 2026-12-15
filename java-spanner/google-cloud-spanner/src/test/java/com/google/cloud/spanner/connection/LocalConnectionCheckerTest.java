@@ -18,14 +18,20 @@ package com.google.cloud.spanner.connection;
 import static com.google.cloud.spanner.MockSpannerTestUtil.SELECT1;
 import static com.google.cloud.spanner.MockSpannerTestUtil.SELECT1_RESULTSET;
 import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertThrows;
+import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
 
+import com.google.cloud.spanner.ErrorCode;
 import com.google.cloud.spanner.MockSpannerServiceImpl;
 import com.google.cloud.spanner.ResultSet;
 import com.google.cloud.spanner.SpannerException;
 import io.grpc.Server;
 import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
+import java.io.IOException;
 import java.net.InetSocketAddress;
+import java.net.ServerSocket;
 import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
@@ -49,6 +55,7 @@ public class LocalConnectionCheckerTest {
 
   @AfterClass
   public static void afterClass() throws Exception {
+    SpannerPool.closeSpannerPool();
     server.shutdown();
     server.awaitTermination();
   }
@@ -97,5 +104,47 @@ public class LocalConnectionCheckerTest {
               + "Please check the connection string and/or that the emulator is running.",
           e.getMessage());
     }
+  }
+
+  @Test
+  public void testNoRunningEmulatorRedactsUriSecrets() throws IOException {
+    int unusedPort;
+    try (ServerSocket socket = new ServerSocket(0)) {
+      unusedPort = socket.getLocalPort();
+    }
+
+    String oauthBaseUri =
+        String.format(
+            "cloudspanner://localhost:%d/projects/proj/instances/inst/databases/db?usePlainText=true",
+            unusedPort);
+    String oauthUri =
+        oauthBaseUri + ";oauthToken=super-secret-oauth-token;clientKey=/etc/certs/client.key";
+    String expectedOAuthUri = oauthBaseUri + ";oauthToken=REDACTED;clientKey=/etc/certs/client.key";
+    ConnectionOptions oauthOptions = ConnectionOptions.newBuilder().setUri(oauthUri).build();
+    SpannerException oauthException =
+        assertThrows(
+            SpannerException.class, () -> connectionChecker.checkLocalConnection(oauthOptions));
+    assertEquals(ErrorCode.UNAVAILABLE, oauthException.getErrorCode());
+    assertTrue(oauthException.getMessage(), oauthException.getMessage().contains(expectedOAuthUri));
+    assertFalse(
+        oauthException.getMessage(),
+        oauthException.getMessage().contains("super-secret-oauth-token"));
+
+    String omniBaseUri =
+        String.format(
+            "cloudspanner://localhost:%d/projects/proj/instances/inst/databases/db"
+                + "?usePlainText=true;type=omni;username=test-user",
+            unusedPort);
+    String omniUri = omniBaseUri + ";password=super-secret-omni-password";
+    String expectedOmniUri = omniBaseUri + ";password=REDACTED";
+    ConnectionOptions omniOptions = ConnectionOptions.newBuilder().setUri(omniUri).build();
+    SpannerException omniException =
+        assertThrows(
+            SpannerException.class, () -> connectionChecker.checkLocalConnection(omniOptions));
+    assertEquals(ErrorCode.UNAVAILABLE, omniException.getErrorCode());
+    assertTrue(omniException.getMessage(), omniException.getMessage().contains(expectedOmniUri));
+    assertFalse(
+        omniException.getMessage(),
+        omniException.getMessage().contains("super-secret-omni-password"));
   }
 }

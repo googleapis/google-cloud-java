@@ -185,6 +185,20 @@ public interface TextSearchOrBuilder
    * <pre>
    * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
    * represented as a `google.protobuf.Struct`.
+   *
+   * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+   * object in the filter must have exactly one key: either a field name mapped
+   * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+   * or `$or` with a list of filters, or `$not` with one filter. Field
+   * operators and their values: `$eq` and `$ne` take a string, number or bool;
+   * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+   * take a list of strings; `$exists` takes a bool. Several keys in one object
+   * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+   * use `$and` and `$eq` instead.
+   *
+   * Logical operators can be nested at most 2 levels deep, e.g.
+   * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+   * filters are rejected with `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -199,6 +213,20 @@ public interface TextSearchOrBuilder
    * <pre>
    * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
    * represented as a `google.protobuf.Struct`.
+   *
+   * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+   * object in the filter must have exactly one key: either a field name mapped
+   * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+   * or `$or` with a list of filters, or `$not` with one filter. Field
+   * operators and their values: `$eq` and `$ne` take a string, number or bool;
+   * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+   * take a list of strings; `$exists` takes a bool. Several keys in one object
+   * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+   * use `$and` and `$eq` instead.
+   *
+   * Logical operators can be nested at most 2 levels deep, e.g.
+   * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+   * filters are rejected with `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -213,6 +241,20 @@ public interface TextSearchOrBuilder
    * <pre>
    * Optional. A JSON filter expression, e.g. `{"genre": {"$eq": "sci-fi"}}`,
    * represented as a `google.protobuf.Struct`.
+   *
+   * An empty filter (`{}`) matches all data objects. Otherwise, each JSON
+   * object in the filter must have exactly one key: either a field name mapped
+   * to one operator (`{"price": {"$lt": 100}}`), or a logical operator: `$and`
+   * or `$or` with a list of filters, or `$not` with one filter. Field
+   * operators and their values: `$eq` and `$ne` take a string, number or bool;
+   * `$lt`, `$lte`, `$gt` and `$gte` take a number; `$in`, `$nin` and `$all`
+   * take a list of strings; `$exists` takes a bool. Several keys in one object
+   * (implicit AND) and implicit equality (`{"genre": "sci-fi"}`) are rejected;
+   * use `$and` and `$eq` instead.
+   *
+   * Logical operators can be nested at most 2 levels deep, e.g.
+   * `{"$and": [{"$or": [{"a": {"$eq": 1}}, {"b": {"$eq": 2}}]}]}`. Deeper
+   * filters are rejected with `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>.google.protobuf.Struct filter = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
@@ -273,4 +315,171 @@ public interface TextSearchOrBuilder
    * </code>
    */
   com.google.cloud.vectorsearch.v1beta.StructuredQueryOrBuilder getStructuredQueryOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The order in which to sort the search results. Each entry is
+   * applied as a successive tie-breaker. If empty, results are sorted by
+   * relevance score.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.List<com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec> getSortsList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The order in which to sort the search results. Each entry is
+   * applied as a successive tie-breaker. If empty, results are sorted by
+   * relevance score.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpec getSorts(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The order in which to sort the search results. Each entry is
+   * applied as a successive tie-breaker. If empty, results are sorted by
+   * relevance score.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  int getSortsCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The order in which to sort the search results. Each entry is
+   * applied as a successive tie-breaker. If empty, results are sorted by
+   * relevance score.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.List<? extends com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpecOrBuilder>
+      getSortsOrBuilderList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The order in which to sort the search results. Each entry is
+   * applied as a successive tie-breaker. If empty, results are sorted by
+   * relevance score.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.SortSpec sorts = 7 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloud.vectorsearch.v1beta.TextSearch.SortSpecOrBuilder getSortsOrBuilder(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The facets to compute over the matched results. Facets are
+   * computed over the full match set, independent of `top_k`. By default, at
+   * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.List<com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec> getFacetsList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The facets to compute over the matched results. Facets are
+   * computed over the full match set, independent of `top_k`. By default, at
+   * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec getFacets(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The facets to compute over the matched results. Facets are
+   * computed over the full match set, independent of `top_k`. By default, at
+   * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  int getFacetsCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The facets to compute over the matched results. Facets are
+   * computed over the full match set, independent of `top_k`. By default, at
+   * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  java.util.List<? extends com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpecOrBuilder>
+      getFacetsOrBuilderList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The facets to compute over the matched results. Facets are
+   * computed over the full match set, independent of `top_k`. By default, at
+   * most 10 facets are allowed per request; more returns `INVALID_ARGUMENT`.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.vectorsearch.v1beta.TextSearch.FacetSpec facets = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloud.vectorsearch.v1beta.TextSearch.FacetSpecOrBuilder getFacetsOrBuilder(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. If true, the total number of matched results is returned in
+   * `SearchDataObjectsResponse.total_count`, computed over the full match set,
+   * independent of `top_k`.
+   * </pre>
+   *
+   * <code>bool return_total_count = 9 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The returnTotalCount.
+   */
+  boolean getReturnTotalCount();
 }

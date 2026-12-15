@@ -75,6 +75,7 @@ public final class Elements extends com.google.protobuf.GeneratedMessage
             com.google.chat.v1.Elements.class, com.google.chat.v1.Elements.Builder.class);
   }
 
+  private int bitField0_;
   public static final int CITED_SOURCES_FIELD_NUMBER = 1;
 
   @SuppressWarnings("serial")
@@ -267,6 +268,58 @@ public final class Elements extends com.google.protobuf.GeneratedMessage
     return citations_.get(index);
   }
 
+  public static final int STEPS_FIELD_NUMBER = 5;
+  private com.google.chat.v1.Steps steps_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A component that displays the steps taken by a Chat app to
+   * generate the message.
+   * </pre>
+   *
+   * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return Whether the steps field is set.
+   */
+  @java.lang.Override
+  public boolean hasSteps() {
+    return ((bitField0_ & 0x00000001) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A component that displays the steps taken by a Chat app to
+   * generate the message.
+   * </pre>
+   *
+   * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The steps.
+   */
+  @java.lang.Override
+  public com.google.chat.v1.Steps getSteps() {
+    return steps_ == null ? com.google.chat.v1.Steps.getDefaultInstance() : steps_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. A component that displays the steps taken by a Chat app to
+   * generate the message.
+   * </pre>
+   *
+   * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+   */
+  @java.lang.Override
+  public com.google.chat.v1.StepsOrBuilder getStepsOrBuilder() {
+    return steps_ == null ? com.google.chat.v1.Steps.getDefaultInstance() : steps_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -287,6 +340,9 @@ public final class Elements extends com.google.protobuf.GeneratedMessage
     for (int i = 0; i < citations_.size(); i++) {
       output.writeMessage(2, citations_.get(i));
     }
+    if (((bitField0_ & 0x00000001) != 0)) {
+      output.writeMessage(5, getSteps());
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -301,6 +357,9 @@ public final class Elements extends com.google.protobuf.GeneratedMessage
     }
     for (int i = 0; i < citations_.size(); i++) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(2, citations_.get(i));
+    }
+    if (((bitField0_ & 0x00000001) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(5, getSteps());
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -319,6 +378,10 @@ public final class Elements extends com.google.protobuf.GeneratedMessage
 
     if (!getCitedSourcesList().equals(other.getCitedSourcesList())) return false;
     if (!getCitationsList().equals(other.getCitationsList())) return false;
+    if (hasSteps() != other.hasSteps()) return false;
+    if (hasSteps()) {
+      if (!getSteps().equals(other.getSteps())) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -337,6 +400,10 @@ public final class Elements extends com.google.protobuf.GeneratedMessage
     if (getCitationsCount() > 0) {
       hash = (37 * hash) + CITATIONS_FIELD_NUMBER;
       hash = (53 * hash) + getCitationsList().hashCode();
+    }
+    if (hasSteps()) {
+      hash = (37 * hash) + STEPS_FIELD_NUMBER;
+      hash = (53 * hash) + getSteps().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -471,10 +538,21 @@ public final class Elements extends com.google.protobuf.GeneratedMessage
     }
 
     // Construct using com.google.chat.v1.Elements.newBuilder()
-    private Builder() {}
+    private Builder() {
+      maybeForceBuilderInitialization();
+    }
 
     private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
       super(parent);
+      maybeForceBuilderInitialization();
+    }
+
+    private void maybeForceBuilderInitialization() {
+      if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        internalGetCitedSourcesFieldBuilder();
+        internalGetCitationsFieldBuilder();
+        internalGetStepsFieldBuilder();
+      }
     }
 
     @java.lang.Override
@@ -495,6 +573,11 @@ public final class Elements extends com.google.protobuf.GeneratedMessage
         citationsBuilder_.clear();
       }
       bitField0_ = (bitField0_ & ~0x00000002);
+      steps_ = null;
+      if (stepsBuilder_ != null) {
+        stepsBuilder_.dispose();
+        stepsBuilder_ = null;
+      }
       return this;
     }
 
@@ -551,6 +634,12 @@ public final class Elements extends com.google.protobuf.GeneratedMessage
 
     private void buildPartial0(com.google.chat.v1.Elements result) {
       int from_bitField0_ = bitField0_;
+      int to_bitField0_ = 0;
+      if (((from_bitField0_ & 0x00000004) != 0)) {
+        result.steps_ = stepsBuilder_ == null ? steps_ : stepsBuilder_.build();
+        to_bitField0_ |= 0x00000001;
+      }
+      result.bitField0_ |= to_bitField0_;
     }
 
     @java.lang.Override
@@ -619,6 +708,9 @@ public final class Elements extends com.google.protobuf.GeneratedMessage
           }
         }
       }
+      if (other.hasSteps()) {
+        mergeSteps(other.getSteps());
+      }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
@@ -669,6 +761,12 @@ public final class Elements extends com.google.protobuf.GeneratedMessage
                 }
                 break;
               } // case 18
+            case 42:
+              {
+                input.readMessage(internalGetStepsFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 42
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1558,6 +1656,204 @@ public final class Elements extends com.google.protobuf.GeneratedMessage
         citations_ = null;
       }
       return citationsBuilder_;
+    }
+
+    private com.google.chat.v1.Steps steps_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.chat.v1.Steps,
+            com.google.chat.v1.Steps.Builder,
+            com.google.chat.v1.StepsOrBuilder>
+        stepsBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A component that displays the steps taken by a Chat app to
+     * generate the message.
+     * </pre>
+     *
+     * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return Whether the steps field is set.
+     */
+    public boolean hasSteps() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A component that displays the steps taken by a Chat app to
+     * generate the message.
+     * </pre>
+     *
+     * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The steps.
+     */
+    public com.google.chat.v1.Steps getSteps() {
+      if (stepsBuilder_ == null) {
+        return steps_ == null ? com.google.chat.v1.Steps.getDefaultInstance() : steps_;
+      } else {
+        return stepsBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A component that displays the steps taken by a Chat app to
+     * generate the message.
+     * </pre>
+     *
+     * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+     */
+    public Builder setSteps(com.google.chat.v1.Steps value) {
+      if (stepsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        steps_ = value;
+      } else {
+        stepsBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A component that displays the steps taken by a Chat app to
+     * generate the message.
+     * </pre>
+     *
+     * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+     */
+    public Builder setSteps(com.google.chat.v1.Steps.Builder builderForValue) {
+      if (stepsBuilder_ == null) {
+        steps_ = builderForValue.build();
+      } else {
+        stepsBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A component that displays the steps taken by a Chat app to
+     * generate the message.
+     * </pre>
+     *
+     * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+     */
+    public Builder mergeSteps(com.google.chat.v1.Steps value) {
+      if (stepsBuilder_ == null) {
+        if (((bitField0_ & 0x00000004) != 0)
+            && steps_ != null
+            && steps_ != com.google.chat.v1.Steps.getDefaultInstance()) {
+          getStepsBuilder().mergeFrom(value);
+        } else {
+          steps_ = value;
+        }
+      } else {
+        stepsBuilder_.mergeFrom(value);
+      }
+      if (steps_ != null) {
+        bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A component that displays the steps taken by a Chat app to
+     * generate the message.
+     * </pre>
+     *
+     * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+     */
+    public Builder clearSteps() {
+      bitField0_ = (bitField0_ & ~0x00000004);
+      steps_ = null;
+      if (stepsBuilder_ != null) {
+        stepsBuilder_.dispose();
+        stepsBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A component that displays the steps taken by a Chat app to
+     * generate the message.
+     * </pre>
+     *
+     * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+     */
+    public com.google.chat.v1.Steps.Builder getStepsBuilder() {
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return internalGetStepsFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A component that displays the steps taken by a Chat app to
+     * generate the message.
+     * </pre>
+     *
+     * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+     */
+    public com.google.chat.v1.StepsOrBuilder getStepsOrBuilder() {
+      if (stepsBuilder_ != null) {
+        return stepsBuilder_.getMessageOrBuilder();
+      } else {
+        return steps_ == null ? com.google.chat.v1.Steps.getDefaultInstance() : steps_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. A component that displays the steps taken by a Chat app to
+     * generate the message.
+     * </pre>
+     *
+     * <code>.google.chat.v1.Steps steps = 5 [(.google.api.field_behavior) = OPTIONAL];</code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.chat.v1.Steps,
+            com.google.chat.v1.Steps.Builder,
+            com.google.chat.v1.StepsOrBuilder>
+        internalGetStepsFieldBuilder() {
+      if (stepsBuilder_ == null) {
+        stepsBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.chat.v1.Steps,
+                com.google.chat.v1.Steps.Builder,
+                com.google.chat.v1.StepsOrBuilder>(getSteps(), getParentForChildren(), isClean());
+        steps_ = null;
+      }
+      return stepsBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.chat.v1.Elements)

@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
  *     DaiEncodingProfileServiceClient.create()) {
  *   DaiEncodingProfileName name =
@@ -212,8 +212,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * DaiEncodingProfileServiceSettings to create(). For example:
@@ -225,13 +226,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DaiEncodingProfileServiceSettings daiEncodingProfileServiceSettings =
  *     DaiEncodingProfileServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
  *     DaiEncodingProfileServiceClient.create(daiEncodingProfileServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * daiEncodingProfileServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -241,11 +245,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DaiEncodingProfileServiceSettings daiEncodingProfileServiceSettings =
  *     DaiEncodingProfileServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
  *     DaiEncodingProfileServiceClient.create(daiEncodingProfileServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * daiEncodingProfileServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -314,7 +321,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   DaiEncodingProfileName name =
@@ -346,7 +353,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   String name =
@@ -376,7 +383,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   GetDaiEncodingProfileRequest request =
@@ -397,7 +404,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `DaiEncodingProfile` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDaiEncodingProfile(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Retrieves a `DaiEncodingProfile` object.
    *
    * <p>Sample code:
    *
@@ -406,7 +420,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   GetDaiEncodingProfileRequest request =
@@ -437,7 +451,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -472,7 +486,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -504,7 +518,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   ListDaiEncodingProfilesRequest request =
@@ -542,7 +556,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   ListDaiEncodingProfilesRequest request =
@@ -572,7 +586,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `DaiEncodingProfile` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDaiEncodingProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Lists `DaiEncodingProfile` objects.
    *
    * <p>Sample code:
    *
@@ -581,7 +602,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   ListDaiEncodingProfilesRequest request =
@@ -625,7 +646,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -661,7 +682,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -697,7 +718,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   CreateDaiEncodingProfileRequest request =
@@ -720,7 +741,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `DaiEncodingProfile` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createDaiEncodingProfile(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Creates a `DaiEncodingProfile` object.
    *
    * <p>Sample code:
    *
@@ -729,7 +757,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   CreateDaiEncodingProfileRequest request =
@@ -760,7 +788,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -798,7 +826,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -836,7 +864,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   BatchCreateDaiEncodingProfilesRequest request =
@@ -859,7 +887,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch creates `DaiEncodingProfile` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateDaiEncodingProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Batch creates `DaiEncodingProfile` objects.
    *
    * <p>Sample code:
    *
@@ -868,7 +903,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   BatchCreateDaiEncodingProfilesRequest request =
@@ -902,7 +937,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   DaiEncodingProfile daiEncodingProfile = DaiEncodingProfile.newBuilder().build();
@@ -939,7 +974,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   UpdateDaiEncodingProfileRequest request =
@@ -962,7 +997,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `DaiEncodingProfile` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateDaiEncodingProfile(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Updates a `DaiEncodingProfile` object.
    *
    * <p>Sample code:
    *
@@ -971,7 +1013,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   UpdateDaiEncodingProfileRequest request =
@@ -1002,7 +1044,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1040,7 +1082,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1078,7 +1120,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   BatchUpdateDaiEncodingProfilesRequest request =
@@ -1101,7 +1143,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `DaiEncodingProfile` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateDaiEncodingProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Batch updates `DaiEncodingProfile` objects.
    *
    * <p>Sample code:
    *
@@ -1110,7 +1159,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   BatchUpdateDaiEncodingProfilesRequest request =
@@ -1144,7 +1193,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1180,7 +1229,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1216,7 +1265,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   BatchActivateDaiEncodingProfilesRequest request =
@@ -1239,7 +1288,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a list of `DaiEncodingProfile` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateDaiEncodingProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Activates a list of `DaiEncodingProfile` objects.
    *
    * <p>Sample code:
    *
@@ -1248,7 +1304,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   BatchActivateDaiEncodingProfilesRequest request =
@@ -1282,7 +1338,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1318,7 +1374,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1354,7 +1410,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   BatchArchiveDaiEncodingProfilesRequest request =
@@ -1377,7 +1433,14 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Archives a list of `DaiEncodingProfile` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchArchiveDaiEncodingProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiEncodingProfileServiceSettings}.
+   *
+   * <p>Archives a list of `DaiEncodingProfile` objects.
    *
    * <p>Sample code:
    *
@@ -1386,7 +1449,7 @@ public class DaiEncodingProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiEncodingProfileServiceClient daiEncodingProfileServiceClient =
    *     DaiEncodingProfileServiceClient.create()) {
    *   BatchArchiveDaiEncodingProfilesRequest request =

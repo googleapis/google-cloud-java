@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
  *   NativeStyleName name = NativeStyleName.of("[NETWORK_CODE]", "[NATIVE_STYLE]");
  *   NativeStyle response = nativeStyleServiceClient.getNativeStyle(name);
@@ -235,8 +235,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of NativeStyleServiceSettings to
  * create(). For example:
@@ -248,13 +249,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NativeStyleServiceSettings nativeStyleServiceSettings =
  *     NativeStyleServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NativeStyleServiceClient nativeStyleServiceClient =
  *     NativeStyleServiceClient.create(nativeStyleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * nativeStyleServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -264,11 +268,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NativeStyleServiceSettings nativeStyleServiceSettings =
  *     NativeStyleServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NativeStyleServiceClient nativeStyleServiceClient =
  *     NativeStyleServiceClient.create(nativeStyleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * nativeStyleServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -335,7 +342,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   NativeStyleName name = NativeStyleName.of("[NETWORK_CODE]", "[NATIVE_STYLE]");
    *   NativeStyle response = nativeStyleServiceClient.getNativeStyle(name);
@@ -363,7 +370,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   String name = NativeStyleName.of("[NETWORK_CODE]", "[NATIVE_STYLE]").toString();
    *   NativeStyle response = nativeStyleServiceClient.getNativeStyle(name);
@@ -390,7 +397,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   GetNativeStyleRequest request =
    *       GetNativeStyleRequest.newBuilder()
@@ -409,7 +416,13 @@ public class NativeStyleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `NativeStyle` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getNativeStyle(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NativeStyleServiceSettings}.
+   *
+   * <p>Retrieves a `NativeStyle` object.
    *
    * <p>Sample code:
    *
@@ -418,7 +431,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   GetNativeStyleRequest request =
    *       GetNativeStyleRequest.newBuilder()
@@ -446,7 +459,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (NativeStyle element : nativeStyleServiceClient.listNativeStyles(parent).iterateAll()) {
@@ -478,7 +491,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (NativeStyle element : nativeStyleServiceClient.listNativeStyles(parent).iterateAll()) {
@@ -508,7 +521,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   ListNativeStylesRequest request =
    *       ListNativeStylesRequest.newBuilder()
@@ -543,7 +556,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   ListNativeStylesRequest request =
    *       ListNativeStylesRequest.newBuilder()
@@ -570,7 +583,14 @@ public class NativeStyleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `NativeStyle` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listNativeStyles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeStyleServiceSettings}.
+   *
+   * <p>Lists `NativeStyle` objects.
    *
    * <p>Sample code:
    *
@@ -579,7 +599,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   ListNativeStylesRequest request =
    *       ListNativeStylesRequest.newBuilder()
@@ -622,7 +642,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   NativeStyle nativeStyle = NativeStyle.newBuilder().build();
@@ -656,7 +676,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   NativeStyle nativeStyle = NativeStyle.newBuilder().build();
@@ -686,7 +706,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   CreateNativeStyleRequest request =
    *       CreateNativeStyleRequest.newBuilder()
@@ -706,7 +726,14 @@ public class NativeStyleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `NativeStyle` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createNativeStyle(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeStyleServiceSettings}.
+   *
+   * <p>Creates a `NativeStyle` object.
    *
    * <p>Sample code:
    *
@@ -715,7 +742,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   CreateNativeStyleRequest request =
    *       CreateNativeStyleRequest.newBuilder()
@@ -744,7 +771,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateNativeStyleRequest> requests = new ArrayList<>();
@@ -781,7 +808,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateNativeStyleRequest> requests = new ArrayList<>();
@@ -818,7 +845,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   BatchCreateNativeStylesRequest request =
    *       BatchCreateNativeStylesRequest.newBuilder()
@@ -840,7 +867,14 @@ public class NativeStyleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `NativeStyle` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateNativeStyles(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeStyleServiceSettings}.
+   *
+   * <p>Creates `NativeStyle` objects.
    *
    * <p>Sample code:
    *
@@ -849,7 +883,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   BatchCreateNativeStylesRequest request =
    *       BatchCreateNativeStylesRequest.newBuilder()
@@ -879,7 +913,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   NativeStyle nativeStyle = NativeStyle.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -912,7 +946,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   UpdateNativeStyleRequest request =
    *       UpdateNativeStyleRequest.newBuilder()
@@ -932,7 +966,14 @@ public class NativeStyleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `NativeStyle` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateNativeStyle(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeStyleServiceSettings}.
+   *
+   * <p>Updates a `NativeStyle` object.
    *
    * <p>Sample code:
    *
@@ -941,7 +982,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   UpdateNativeStyleRequest request =
    *       UpdateNativeStyleRequest.newBuilder()
@@ -970,7 +1011,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateNativeStyleRequest> requests = new ArrayList<>();
@@ -1007,7 +1048,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateNativeStyleRequest> requests = new ArrayList<>();
@@ -1044,7 +1085,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   BatchUpdateNativeStylesRequest request =
    *       BatchUpdateNativeStylesRequest.newBuilder()
@@ -1066,7 +1107,14 @@ public class NativeStyleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `NativeStyle` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateNativeStyles(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeStyleServiceSettings}.
+   *
+   * <p>Batch updates `NativeStyle` objects.
    *
    * <p>Sample code:
    *
@@ -1075,7 +1123,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   BatchUpdateNativeStylesRequest request =
    *       BatchUpdateNativeStylesRequest.newBuilder()
@@ -1105,7 +1153,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1140,7 +1188,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1172,7 +1220,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   BatchActivateNativeStylesRequest request =
    *       BatchActivateNativeStylesRequest.newBuilder()
@@ -1194,7 +1242,14 @@ public class NativeStyleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Beginning of non-CRUD Activates a list of `NativeStyle` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateNativeStyles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeStyleServiceSettings}.
+   *
+   * <p>Beginning of non-CRUD Activates a list of `NativeStyle` objects.
    *
    * <p>Sample code:
    *
@@ -1203,7 +1258,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   BatchActivateNativeStylesRequest request =
    *       BatchActivateNativeStylesRequest.newBuilder()
@@ -1233,7 +1288,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1268,7 +1323,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1303,7 +1358,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   BatchDeactivateNativeStylesRequest request =
    *       BatchDeactivateNativeStylesRequest.newBuilder()
@@ -1325,7 +1380,14 @@ public class NativeStyleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `NativeStyle` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateNativeStyles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeStyleServiceSettings}.
+   *
+   * <p>Deactivates a list of `NativeStyle` objects.
    *
    * <p>Sample code:
    *
@@ -1334,7 +1396,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   BatchDeactivateNativeStylesRequest request =
    *       BatchDeactivateNativeStylesRequest.newBuilder()
@@ -1365,7 +1427,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1400,7 +1462,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1432,7 +1494,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   BatchArchiveNativeStylesRequest request =
    *       BatchArchiveNativeStylesRequest.newBuilder()
@@ -1454,7 +1516,14 @@ public class NativeStyleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Archives a list of `NativeStyle` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchArchiveNativeStyles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link NativeStyleServiceSettings}.
+   *
+   * <p>Archives a list of `NativeStyle` objects.
    *
    * <p>Sample code:
    *
@@ -1463,7 +1532,7 @@ public class NativeStyleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NativeStyleServiceClient nativeStyleServiceClient = NativeStyleServiceClient.create()) {
    *   BatchArchiveNativeStylesRequest request =
    *       BatchArchiveNativeStylesRequest.newBuilder()

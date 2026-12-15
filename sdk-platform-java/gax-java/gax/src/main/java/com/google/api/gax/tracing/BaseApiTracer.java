@@ -106,8 +106,8 @@ public class BaseApiTracer implements ApiTracer {
   }
 
   /**
-   * This method is obsolete. Use {@link #attemptFailedDuration(Throwable, java.time.Duration)}
-   * instead.
+   * This method is obsolete. Use {@link
+   * ApiTracer#attemptFailedDuration(java.lang.Throwable,java.time.Duration)} instead.
    */
   @Override
   @ObsoleteApi("Use attemptFailedDuration(Throwable, java.time.Duration) instead")

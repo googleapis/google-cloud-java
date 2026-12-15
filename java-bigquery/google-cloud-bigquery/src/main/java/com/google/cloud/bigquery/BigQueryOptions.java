@@ -267,8 +267,8 @@ public class BigQueryOptions extends ServiceOptions<BigQuery, BigQueryOptions> {
 
   /**
    * This setter is marked as Obsolete. Prefer {@link
-   * Builder#setDataFormatOptions(DataFormatOptions)} to set the int64timestamp configuration
-   * instead.
+   * BigQueryOptions.Builder#setDataFormatOptions(DataFormatOptions)} to set the int64timestamp
+   * configuration instead.
    *
    * <p>If useInt64Timestamps is set via DataFormatOptions, then the value in DataFormatOptions will
    * be used. Otherwise, this value will be passed to DataFormatOptions.

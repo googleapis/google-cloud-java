@@ -16,6 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import com.google.common.annotations.VisibleForTesting;
 import com.google.common.base.Strings;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanContext;
@@ -33,7 +34,9 @@ import java.nio.file.Paths;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.locks.ReentrantLock;
@@ -358,10 +361,11 @@ class BigQueryJdbcRootLogger {
     if (connectionId == null || connectionId.isEmpty()) {
       return;
     }
+    List<String> reapedIds = null;
     HANDLER_LOCK.lock();
     try {
       captureExternalRootLevelLocked();
-      drainCleanupQueueLocked();
+      reapedIds = drainCleanupQueueLocked();
       Level connLevel =
           rawLogLevel != null
               ? BigQueryJdbcUrlUtility.parseLogLevel(rawLogLevel)
@@ -391,6 +395,7 @@ class BigQueryJdbcRootLogger {
       updateEffectiveRootLevelLocked();
     } finally {
       HANDLER_LOCK.unlock();
+      cleanupReapedTelemetry(reapedIds, 0L);
     }
   }
 
@@ -398,9 +403,10 @@ class BigQueryJdbcRootLogger {
     if (connection == null || connectionId == null) {
       return;
     }
+    List<String> reapedIds = null;
     HANDLER_LOCK.lock();
     try {
-      boolean reaped = drainCleanupQueueLocked();
+      reapedIds = drainCleanupQueueLocked();
       ConnectionLogConfig config = activeConnections.get(connectionId);
       if (config != null) {
         detachCleanableLocked(config);
@@ -408,11 +414,12 @@ class BigQueryJdbcRootLogger {
         trackedConnectionCount++;
         ensureCleanerRunningLocked();
       }
-      if (reaped) {
+      if (reapedIds != null) {
         updateEffectiveRootLevelLocked();
       }
     } finally {
       HANDLER_LOCK.unlock();
+      cleanupReapedTelemetry(reapedIds, 0L);
     }
   }
 
@@ -434,15 +441,21 @@ class BigQueryJdbcRootLogger {
     }
   }
 
-  private static boolean drainCleanupQueueLocked() {
-    boolean reapedAny = false;
+  private static List<String> drainCleanupQueueLocked() {
+    List<String> reapedIds = null;
     Reference<? extends BigQueryConnection> ref;
     while ((ref = CLEANUP_QUEUE.poll()) != null) {
-      if (ref instanceof ConnectionCleanable && reapSingleLocked((ConnectionCleanable) ref)) {
-        reapedAny = true;
+      if (ref instanceof ConnectionCleanable) {
+        ConnectionCleanable cleanable = (ConnectionCleanable) ref;
+        if (reapSingleLocked(cleanable)) {
+          if (reapedIds == null) {
+            reapedIds = new ArrayList<>();
+          }
+          reapedIds.add(cleanable.connectionId);
+        }
       }
     }
-    return reapedAny;
+    return reapedIds;
   }
 
   private static boolean reapSingleLocked(ConnectionCleanable ref) {
@@ -457,20 +470,35 @@ class BigQueryJdbcRootLogger {
     return true;
   }
 
+  @VisibleForTesting
+  static void cleanupReapedTelemetry(List<String> reapedIds, long flushTimeoutMillis) {
+    if (reapedIds == null || reapedIds.isEmpty()) {
+      return;
+    }
+    try (BigQueryJdbcMdc.MdcCloseable ignored = BigQueryJdbcMdc.withContext(null)) {
+      BigQueryJdbcOpenTelemetry.unregisterReapedConnections(reapedIds, flushTimeoutMillis);
+    } catch (Throwable ignored) {
+      // Best-effort cleanup of abandoned connections must not disrupt the caller or cleaner thread.
+    }
+  }
+
   private static void runConnectionCleanerLoop() {
     BigQueryJdbcMdc.clear();
     while (true) {
       try {
         boolean waitIndefinitely;
+        List<String> initialReapedIds = null;
         HANDLER_LOCK.lock();
         try {
-          if (drainCleanupQueueLocked()) {
+          initialReapedIds = drainCleanupQueueLocked();
+          if (initialReapedIds != null) {
             updateEffectiveRootLevelLocked();
           }
           waitIndefinitely = trackedConnectionCount > 0;
           Thread.interrupted();
         } finally {
           HANDLER_LOCK.unlock();
+          cleanupReapedTelemetry(initialReapedIds, GcpLogWriter.DEFAULT_FLUSH_TIMEOUT_MILLIS);
         }
 
         Reference<? extends BigQueryConnection> ref =
@@ -478,16 +506,28 @@ class BigQueryJdbcRootLogger {
                 ? CLEANUP_QUEUE.remove()
                 : CLEANUP_QUEUE.remove(CLEANER_IDLE_KEEPALIVE_MS);
 
+        List<String> reapedIds = null;
+        boolean shouldExit = false;
         HANDLER_LOCK.lock();
         try {
-          boolean reaped =
-              (ref instanceof ConnectionCleanable) && reapSingleLocked((ConnectionCleanable) ref);
+          if (ref instanceof ConnectionCleanable) {
+            ConnectionCleanable cleanable = (ConnectionCleanable) ref;
+            if (reapSingleLocked(cleanable)) {
+              reapedIds = new ArrayList<>();
+              reapedIds.add(cleanable.connectionId);
+            }
+          }
           try {
-            if (drainCleanupQueueLocked()) {
-              reaped = true;
+            List<String> drained = drainCleanupQueueLocked();
+            if (drained != null) {
+              if (reapedIds == null) {
+                reapedIds = drained;
+              } else {
+                reapedIds.addAll(drained);
+              }
             }
           } finally {
-            if (reaped) {
+            if (reapedIds != null) {
               updateEffectiveRootLevelLocked();
             }
           }
@@ -495,10 +535,14 @@ class BigQueryJdbcRootLogger {
             if (cleanerThread == Thread.currentThread()) {
               cleanerThread = null;
             }
-            return;
+            shouldExit = true;
           }
         } finally {
           HANDLER_LOCK.unlock();
+          cleanupReapedTelemetry(reapedIds, GcpLogWriter.DEFAULT_FLUSH_TIMEOUT_MILLIS);
+        }
+        if (shouldExit) {
+          return;
         }
       } catch (InterruptedException ignored) {
         // Woken when trackedConnectionCount reaches 0 to switch to the idle keep-alive window.
@@ -512,10 +556,11 @@ class BigQueryJdbcRootLogger {
     if (connectionId == null) {
       return;
     }
+    List<String> reapedIds = null;
     HANDLER_LOCK.lock();
     try {
       captureExternalRootLevelLocked();
-      drainCleanupQueueLocked();
+      reapedIds = drainCleanupQueueLocked();
       ConnectionLogConfig removed = activeConnections.remove(connectionId);
       if (removed != null) {
         closeConfigLocked(connectionId, removed);
@@ -523,7 +568,24 @@ class BigQueryJdbcRootLogger {
       updateEffectiveRootLevelLocked();
     } finally {
       HANDLER_LOCK.unlock();
+      cleanupReapedTelemetry(reapedIds, 0L);
     }
+  }
+
+  @VisibleForTesting
+  static boolean enqueueCleanableForTest(String connectionId) {
+    HANDLER_LOCK.lock();
+    try {
+      ConnectionLogConfig config = activeConnections.get(connectionId);
+      return config != null && config.cleanable != null && config.cleanable.enqueue();
+    } finally {
+      HANDLER_LOCK.unlock();
+    }
+  }
+
+  @VisibleForTesting
+  static boolean isHandlerLockHeldByCurrentThreadForTest() {
+    return HANDLER_LOCK.isHeldByCurrentThread();
   }
 
   static void resetForTest() {

@@ -384,7 +384,7 @@ public abstract class ConnectionSettings {
 
     /**
      * Sets a priority for the query. If not specified the priority is assumed to be {@link
-     * Priority#INTERACTIVE}.
+     * QueryJobConfiguration.Priority#INTERACTIVE}.
      */
     public abstract Builder setPriority(Priority priority);
 

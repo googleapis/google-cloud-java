@@ -35,7 +35,11 @@ import static org.mockito.Mockito.mock;
 import com.google.api.client.http.ByteArrayContent;
 import com.google.api.client.http.EmptyContent;
 import com.google.api.client.http.HttpRequest;
+import com.google.api.client.http.LowLevelHttpRequest;
+import com.google.api.client.http.LowLevelHttpResponse;
 import com.google.api.client.testing.http.MockHttpTransport;
+import com.google.api.client.testing.http.MockLowLevelHttpRequest;
+import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.gax.tracing.ApiTracer;
 import com.google.api.pathtemplate.PathTemplate;
 import com.google.common.truth.Truth;
@@ -46,14 +50,20 @@ import com.google.protobuf.util.JsonFormat;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.concurrent.atomic.AtomicReference;
+import java.util.stream.IntStream;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeAll;
+import org.junit.jupiter.api.DynamicTest;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.api.TestFactory;
 import org.mockito.Mockito;
 
 class HttpRequestRunnableTest {
@@ -481,5 +491,104 @@ class HttpRequestRunnableTest {
 
     HttpRequest httpRequest = httpRequestRunnable.createHttpRequest();
     Truth.assertThat(httpRequest.getUrl().build()).isEqualTo(absoluteUrl);
+  }
+
+  private static final int[] REDIRECT_STATUS_CODES = {301, 302, 303, 307, 308};
+  private static final String REDIRECT_ORIGIN = "https://origin.example";
+  private static final String REDIRECT_TARGET = "https://target.example/redirected?secret=token";
+
+  private static final class RedirectingTransport extends MockHttpTransport {
+    final List<String> requestedUrls = new ArrayList<>();
+    private final int statusCode;
+
+    RedirectingTransport(int statusCode) {
+      this.statusCode = statusCode;
+    }
+
+    @Override
+    public LowLevelHttpRequest buildRequest(String method, String url) {
+      requestedUrls.add(url);
+      return new MockLowLevelHttpRequest(url) {
+        @Override
+        public LowLevelHttpResponse execute() {
+          MockLowLevelHttpResponse response = new MockLowLevelHttpResponse();
+          response.setStatusCode(statusCode);
+          response.setContentType("application/json");
+          response.setContent("{}");
+          response.addHeader("Location", REDIRECT_TARGET);
+          return response;
+        }
+      };
+    }
+  }
+
+  private static HttpRequestRunnable.RunnableResult executeRedirectRequest(
+      String method, String body, RedirectingTransport transport) {
+    HttpRequestFormatter<Field> formatter =
+        ProtoMessageRequestFormatter.<Field>newBuilder()
+            .setPath("/v1/item", request -> Collections.emptyMap())
+            .setQueryParamsExtractor(request -> Collections.emptyMap())
+            .setRequestBodyExtractor(request -> body)
+            .build();
+    HttpResponseParser<Empty> parser =
+        ProtoMessageResponseParser.<Empty>newBuilder()
+            .setDefaultInstance(Empty.getDefaultInstance())
+            .build();
+    ApiMethodDescriptor<Field, Empty> descriptor =
+        ApiMethodDescriptor.<Field, Empty>newBuilder()
+            .setFullMethodName("test.Service.Call")
+            .setHttpMethod(method)
+            .setRequestFormatter(formatter)
+            .setResponseParser(parser)
+            .build();
+    AtomicReference<HttpRequestRunnable.RunnableResult> resultRef = new AtomicReference<>();
+    new HttpRequestRunnable<>(
+            Field.newBuilder().setName("a").build(),
+            descriptor,
+            REDIRECT_ORIGIN,
+            HttpJsonCallOptions.newBuilder().build(),
+            transport,
+            HttpJsonMetadata.newBuilder().build(),
+            resultRef::set)
+        .run();
+    return resultRef.get();
+  }
+
+  @TestFactory
+  Stream<DynamicTest> run_getDoesNotFollowRedirects() {
+    return IntStream.of(REDIRECT_STATUS_CODES)
+        .mapToObj(
+            statusCode ->
+                DynamicTest.dynamicTest(
+                    "status " + statusCode,
+                    () -> {
+                      RedirectingTransport transport = new RedirectingTransport(statusCode);
+                      HttpRequestRunnable.RunnableResult result =
+                          executeRedirectRequest("GET", "", transport);
+
+                      Truth.assertThat(result.getStatusCode()).isEqualTo(statusCode);
+                      Truth.assertThat(transport.requestedUrls)
+                          .containsExactly(REDIRECT_ORIGIN + "/v1/item");
+                      Truth.assertThat(result.getTrailers().getException().getMessage())
+                          .doesNotContain(REDIRECT_TARGET);
+                    }));
+  }
+
+  @TestFactory
+  Stream<DynamicTest> run_postDoesNotFollowRedirects() {
+    return IntStream.of(REDIRECT_STATUS_CODES)
+        .mapToObj(
+            statusCode ->
+                DynamicTest.dynamicTest(
+                    "status " + statusCode,
+                    () -> {
+                      RedirectingTransport transport = new RedirectingTransport(statusCode);
+                      HttpRequestRunnable.RunnableResult result =
+                          executeRedirectRequest("POST", "{\"name\":\"a\"}", transport);
+
+                      Truth.assertThat(result.getStatusCode()).isEqualTo(statusCode);
+                      Truth.assertThat(transport.requestedUrls)
+                          .containsExactly(REDIRECT_ORIGIN + "/v1/item");
+                    }));
   }
 }

@@ -44,6 +44,10 @@ public final class UserMessagesProto extends com.google.protobuf.GeneratedFile {
       internal_static_google_ads_admanager_v1_User_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_ads_admanager_v1_User_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_ads_admanager_v1_User_TeamAssociation_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_ads_admanager_v1_User_TeamAssociation_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor getDescriptor() {
     return descriptor;
@@ -55,24 +59,30 @@ public final class UserMessagesProto extends com.google.protobuf.GeneratedFile {
     java.lang.String[] descriptorData = {
       "\n"
           + "+google/ads/admanager/v1/user_messages."
-          + "proto\022\027google.ads.admanager.v1\032\037google/a"
-          + "pi/field_behavior.proto\032\031google/api/resource.proto\"\217\004\n"
+          + "proto\022\027google.ads.admanager.v1\032(google/a"
+          + "ds/admanager/v1/team_enums.proto\032\037google"
+          + "/api/field_behavior.proto\032\031google/api/resource.proto\"\231\006\n"
           + "\004User\022\022\n"
-          + "\004name\030\001 \001(\tB\004\342A\001\010\022\034\n"
-          + "\007user_id\030\n"
-          + " \001(\003B\006\030\001\342A\001\003H\000\210\001\001\022\037\n"
-          + "\014display_name\030\002 \001(\tB\004\342A\001\002H\001\210\001\001\022\030\n"
-          + "\005email\030\003 \001(\tB\004\342A\001\002H\002\210\001\001\0229\n"
+          + "\004name\030\001 \001(\tB\004\342A\001\010\022\037\n"
+          + "\014display_name\030\002 \001(\tB\004\342A\001\002H\000\210\001\001\022\030\n"
+          + "\005email\030\003 \001(\tB\004\342A\001\002H\001\210\001\001\0229\n"
           + "\004role\030\004 \001(\tB&\342A\001\002\372A\037\n"
-          + "\035admanager.googleapis.com/RoleH\003\210\001\001\022\031\n"
-          + "\006active\030\006 \001(\010B\004\342A\001\003H\004\210\001\001\022\036\n"
-          + "\013external_id\030\007 \001(\tB\004\342A\001\001H\005\210\001\001\022\"\n"
-          + "\017service_account\030\010 \001(\010B\004\342A\001\003H\006\210\001\001\022,\n"
-          + "\031orders_ui_local_time_zone\030\t \001("
-          + "\tB\004\342A\001\001H\007\210\001\001:U\352AR\n"
+          + "\035admanager.googleapis.com/RoleH\002\210\001\001\022\031\n"
+          + "\006active\030\006 \001(\010B\004\342A\001\003H\003\210\001\001\022\036\n"
+          + "\013external_id\030\007 \001(\tB\004\342A\001\001H\004\210\001\001\022\"\n"
+          + "\017service_account\030\010 \001(\010B\004\342A\001\003H\005\210\001\001\022,\n"
+          + "\031orders_ui_local_time_zone\030\t \001(\tB\004\342A\001\001H\006\210\001\001\022N\n"
+          + "\021team_associations\030\036"
+          + " \003(\0132-.google.ads.admanager.v1.User.TeamAssociationB\004\342A\001\001\032\341\001\n"
+          + "\017TeamAssociation\0229\n"
+          + "\004team\030\001 \001(\tB&\342A\001\002\372A\037\n"
+          + "\035admanager.googleapis.com/TeamH\000\210\001\001\022j\n"
+          + "\033overridden_team_access_type\030\002 \001(\0162:.google.ads.admanager."
+          + "v1.TeamAccessTypeEnum.TeamAccessTypeB\004\342A\001\001H\001\210\001\001B\007\n"
+          + "\005_teamB\036\n"
+          + "\034_overridden_team_access_type:U\352AR\n"
           + "\035admanager.googleapis.com/"
-          + "User\022$networks/{network_code}/users/{user}*\005users2\004userB\n\n"
-          + "\010_user_idB\017\n\r"
+          + "User\022$networks/{network_code}/users/{user}*\005users2\004userB\017\n\r"
           + "_display_nameB\010\n"
           + "\006_emailB\007\n"
           + "\005_roleB\t\n"
@@ -80,16 +90,16 @@ public final class UserMessagesProto extends com.google.protobuf.GeneratedFile {
           + "\014_external_idB\022\n"
           + "\020_service_accountB\034\n"
           + "\032_orders_ui_local_time_zoneB\305\001\n"
-          + "\033com.google.ads.admanager.v1B\021UserMessagesProtoP\001Z@googl"
-          + "e.golang.org/genproto/googleapis/ads/adm"
-          + "anager/v1;admanager\252\002\027Google.Ads.AdManag"
-          + "er.V1\312\002\027Google\\Ads\\AdManager\\V1\352\002\032Google"
-          + "::Ads::AdManager::V1b\006proto3"
+          + "\033com.google.ads.admanager.v1B\021UserMessagesProtoP\001Z@google.golang.org"
+          + "/genproto/googleapis/ads/admanager/v1;ad"
+          + "manager\252\002\027Google.Ads.AdManager.V1\312\002\027Goog"
+          + "le\\Ads\\AdManager\\V1\352\002\032Google::Ads::AdManager::V1b\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
             descriptorData,
             new com.google.protobuf.Descriptors.FileDescriptor[] {
+              com.google.ads.admanager.v1.TeamEnumsProto.getDescriptor(),
               com.google.api.FieldBehaviorProto.getDescriptor(),
               com.google.api.ResourceProto.getDescriptor(),
             });
@@ -99,7 +109,6 @@ public final class UserMessagesProto extends com.google.protobuf.GeneratedFile {
             internal_static_google_ads_admanager_v1_User_descriptor,
             new java.lang.String[] {
               "Name",
-              "UserId",
               "DisplayName",
               "Email",
               "Role",
@@ -107,8 +116,18 @@ public final class UserMessagesProto extends com.google.protobuf.GeneratedFile {
               "ExternalId",
               "ServiceAccount",
               "OrdersUiLocalTimeZone",
+              "TeamAssociations",
+            });
+    internal_static_google_ads_admanager_v1_User_TeamAssociation_descriptor =
+        internal_static_google_ads_admanager_v1_User_descriptor.getNestedType(0);
+    internal_static_google_ads_admanager_v1_User_TeamAssociation_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_ads_admanager_v1_User_TeamAssociation_descriptor,
+            new java.lang.String[] {
+              "Team", "OverriddenTeamAccessType",
             });
     descriptor.resolveAllFeaturesImmutable();
+    com.google.ads.admanager.v1.TeamEnumsProto.getDescriptor();
     com.google.api.FieldBehaviorProto.getDescriptor();
     com.google.api.ResourceProto.getDescriptor();
     com.google.protobuf.ExtensionRegistry registry =

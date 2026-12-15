@@ -130,10 +130,10 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
           .build();
 
   /**
-   * Default jwt audience is always the service name unless it's override to test / staging for
-   * testing.
+   * Default JWT audience template using the service name and resolved universe domain unless
+   * overridden for testing.
    */
-  private static final String DEFAULT_DATA_JWT_AUDIENCE = "https://bigtable.googleapis.com/";
+  private static final String DEFAULT_DATA_JWT_AUDIENCE_TEMPLATE = "https://%s.%s/";
 
   private final String projectId;
   private final String instanceId;
@@ -147,7 +147,7 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
   private final MetricsProvider metricsProvider;
   @Nullable private final String metricsEndpoint;
   private final boolean areInternalMetricsEnabled;
-  private final String jwtAudience;
+  @Nullable private final String jwtAudience;
 
   @InternalApi
   public enum DirectPathConfig {
@@ -231,6 +231,17 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
   @Deprecated
   public Map<String, String> getJwtAudienceMapping() {
     return ImmutableMap.of();
+  }
+
+  /**
+   * Returns the JWT audience for data plane requests, defaulting to {@code
+   * https://bigtable.<universeDomain>/} when not explicitly overridden.
+   */
+  String getJwtAudience() {
+    if (jwtAudience != null) {
+      return jwtAudience;
+    }
+    return String.format(DEFAULT_DATA_JWT_AUDIENCE_TEMPLATE, getServiceName(), getUniverseDomain());
   }
 
   /**
@@ -621,7 +632,7 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
     private String instanceId;
     private String appProfileId;
     private boolean isRefreshingChannel;
-    private String jwtAudience;
+    @Nullable private String jwtAudience;
     private boolean sessionsEnabled = true;
 
     private final ClientOperationSettings.Builder perOpSettings;
@@ -649,7 +660,6 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
       setCredentialsProvider(defaultCredentialsProviderBuilder().build());
       metricsProvider = DefaultMetricsProvider.INSTANCE;
       this.areInternalMetricsEnabled = true;
-      this.jwtAudience = DEFAULT_DATA_JWT_AUDIENCE;
       this.sessionsEnabled = !SESSIONS_DISABLE_ENV_VAR;
 
       // Defaults provider
@@ -819,7 +829,7 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
 
     /** Set the jwt audience override. */
     @InternalApi("Used for internal testing")
-    public Builder setJwtAudience(String audience) {
+    public Builder setJwtAudience(@Nullable String audience) {
       this.jwtAudience = audience;
       return this;
     }
@@ -919,7 +929,8 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
       return ImmutableMap.of();
     }
 
-    /** Return the jwt audience override. */
+    /** Return the jwt audience override, or null to derive from the universe domain. */
+    @Nullable
     String getJwtAudience() {
       return this.jwtAudience;
     }
@@ -1091,7 +1102,7 @@ public class EnhancedBigtableStubSettings extends StubSettings<EnhancedBigtableS
         .add("metricsProvider", metricsProvider)
         .add("metricsEndpoint", metricsEndpoint)
         .add("areInternalMetricsEnabled", areInternalMetricsEnabled)
-        .add("jwtAudience", jwtAudience)
+        .add("jwtAudience", getJwtAudience())
         .add("directPathConfig", getDirectPathConfig().toString())
         .add("sessionsEnabled", sessionsEnabled)
         .add("parent", super.toString())

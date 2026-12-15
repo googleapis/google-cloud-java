@@ -25,6 +25,7 @@ import com.google.cloud.spanner.connection.ConnectionOptions;
 import com.google.cloud.spanner.connection.ConnectionOptionsHelper;
 import com.google.cloud.spanner.connection.ConnectionProperty;
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.Ascii;
 import com.google.common.base.Strings;
 import com.google.common.base.Suppliers;
 import com.google.rpc.Code;
@@ -193,7 +194,8 @@ public class JdbcDriver implements Driver {
   static void deregister() throws SQLException {
     if (!isRegistered()) {
       throw new IllegalStateException(
-          "Driver is not registered (or it has not been registered using Driver.register() method)");
+          "Driver is not registered (or it has not been registered using Driver.register()"
+              + " method)");
     }
     ConnectionOptions.closeSpanner();
     DriverManager.deregisterDriver(registeredDriver);
@@ -239,7 +241,7 @@ public class JdbcDriver implements Driver {
           String extraPropertyWarnings =
               ConnectionOptionsHelper.applyProperties(builder, connectionUri, properties);
           ConnectionOptions options = buildConnectionOptions(builder, connectionUri, properties);
-          JdbcConnection connection = new JdbcConnection(url, options);
+          JdbcConnection connection = new JdbcConnection("jdbc:" + options.getUri(), options);
           if (hasMeaningfulWarning(options.getWarnings())) {
             connection.pushWarning(new SQLWarning(options.getWarnings()));
           }
@@ -255,7 +257,12 @@ public class JdbcDriver implements Driver {
       } catch (Exception e) {
         throw JdbcSqlExceptionFactory.of(e.getMessage(), Code.UNKNOWN, e);
       }
-      throw JdbcSqlExceptionFactory.of("invalid url: " + url, Code.INVALID_ARGUMENT);
+      throw JdbcSqlExceptionFactory.of(
+          "The specified URL is not a valid Cloud Spanner JDBC URL. Please specify a URL in the"
+              + " format \""
+              + ConnectionOptionsHelper.getJdbcUrlFormatDescription()
+              + "\"",
+          Code.INVALID_ARGUMENT);
     }
     return null;
   }
@@ -292,7 +299,7 @@ public class JdbcDriver implements Driver {
     }
     for (Map.Entry<Object, Object> entry : info.entrySet()) {
       if (entry.getKey() instanceof String
-          && OPEN_TELEMETRY_PROPERTY_KEY.equalsIgnoreCase((String) entry.getKey())
+          && Ascii.equalsIgnoreCase(OPEN_TELEMETRY_PROPERTY_KEY, (String) entry.getKey())
           && entry.getValue() instanceof OpenTelemetry) {
         return (OpenTelemetry) entry.getValue();
       }
@@ -322,8 +329,8 @@ public class JdbcDriver implements Driver {
         }
       }
       for (String stringName : info.stringPropertyNames()) {
-        if (USER_PROPERTY_NAME.equalsIgnoreCase(stringName)
-            || ConnectionOptions.USERNAME_PROPERTY_NAME.equalsIgnoreCase(stringName)) {
+        if (Ascii.equalsIgnoreCase(USER_PROPERTY_NAME, stringName)
+            || Ascii.equalsIgnoreCase(ConnectionOptions.USERNAME_PROPERTY_NAME, stringName)) {
           continue;
         }
         if (!containsKeyIgnoreCase(properties, stringName)) {
@@ -336,7 +343,7 @@ public class JdbcDriver implements Driver {
 
   private static @Nullable String findKeyIgnoreCase(Properties properties, String key) {
     for (String stringName : properties.stringPropertyNames()) {
-      if (stringName.equalsIgnoreCase(key)) {
+      if (Ascii.equalsIgnoreCase(stringName, key)) {
         return stringName;
       }
     }
@@ -354,7 +361,7 @@ public class JdbcDriver implements Driver {
 
   private static boolean containsKeyIgnoreCase(Properties properties, String key) {
     for (Object name : properties.keySet()) {
-      if (name instanceof String && ((String) name).equalsIgnoreCase(key)) {
+      if (name instanceof String && Ascii.equalsIgnoreCase((String) name, key)) {
         return true;
       }
     }

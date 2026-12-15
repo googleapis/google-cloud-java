@@ -49,7 +49,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BudgetServiceClient budgetServiceClient = BudgetServiceClient.create()) {
  *   CreateBudgetRequest request =
  *       CreateBudgetRequest.newBuilder()
@@ -149,8 +149,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BudgetServiceSettings to
  * create(). For example:
@@ -162,12 +163,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BudgetServiceSettings budgetServiceSettings =
  *     BudgetServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BudgetServiceClient budgetServiceClient = BudgetServiceClient.create(budgetServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * budgetServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -177,10 +181,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BudgetServiceSettings budgetServiceSettings =
  *     BudgetServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BudgetServiceClient budgetServiceClient = BudgetServiceClient.create(budgetServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * budgetServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -249,7 +256,7 @@ public class BudgetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BudgetServiceClient budgetServiceClient = BudgetServiceClient.create()) {
    *   CreateBudgetRequest request =
    *       CreateBudgetRequest.newBuilder()
@@ -269,8 +276,14 @@ public class BudgetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new budget. See [Quotas and limits](https://cloud.google.com/billing/quotas) for more
-   * information on the limits of the number of budgets you can create.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBudget(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BudgetServiceSettings}.
+   *
+   * <p>Creates a new budget. See [Quotas and limits](https://cloud.google.com/billing/quotas) for
+   * more information on the limits of the number of budgets you can create.
    *
    * <p>Sample code:
    *
@@ -279,7 +292,7 @@ public class BudgetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BudgetServiceClient budgetServiceClient = BudgetServiceClient.create()) {
    *   CreateBudgetRequest request =
    *       CreateBudgetRequest.newBuilder()
@@ -310,7 +323,7 @@ public class BudgetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BudgetServiceClient budgetServiceClient = BudgetServiceClient.create()) {
    *   UpdateBudgetRequest request =
    *       UpdateBudgetRequest.newBuilder()
@@ -330,7 +343,13 @@ public class BudgetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a budget and returns the updated budget.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBudget(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BudgetServiceSettings}.
+   *
+   * <p>Updates a budget and returns the updated budget.
    *
    * <p>WARNING: There are some fields exposed on the Google Cloud Console that aren't available on
    * this API. Budget fields that are not exposed in this API will not be changed by this method.
@@ -342,7 +361,7 @@ public class BudgetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BudgetServiceClient budgetServiceClient = BudgetServiceClient.create()) {
    *   UpdateBudgetRequest request =
    *       UpdateBudgetRequest.newBuilder()
@@ -374,7 +393,7 @@ public class BudgetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BudgetServiceClient budgetServiceClient = BudgetServiceClient.create()) {
    *   GetBudgetRequest request =
    *       GetBudgetRequest.newBuilder()
@@ -393,7 +412,13 @@ public class BudgetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a budget.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBudget(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BudgetServiceSettings}.
+   *
+   * <p>Returns a budget.
    *
    * <p>WARNING: There are some fields exposed on the Google Cloud Console that aren't available on
    * this API. When reading from the API, you will not see these fields in the return value, though
@@ -406,7 +431,7 @@ public class BudgetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BudgetServiceClient budgetServiceClient = BudgetServiceClient.create()) {
    *   GetBudgetRequest request =
    *       GetBudgetRequest.newBuilder()
@@ -437,7 +462,7 @@ public class BudgetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BudgetServiceClient budgetServiceClient = BudgetServiceClient.create()) {
    *   ListBudgetsRequest request =
    *       ListBudgetsRequest.newBuilder()
@@ -474,7 +499,7 @@ public class BudgetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BudgetServiceClient budgetServiceClient = BudgetServiceClient.create()) {
    *   ListBudgetsRequest request =
    *       ListBudgetsRequest.newBuilder()
@@ -498,7 +523,14 @@ public class BudgetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of budgets for a billing account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBudgets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BudgetServiceSettings}.
+   *
+   * <p>Returns a list of budgets for a billing account.
    *
    * <p>WARNING: There are some fields exposed on the Google Cloud Console that aren't available on
    * this API. When reading from the API, you will not see these fields in the return value, though
@@ -511,7 +543,7 @@ public class BudgetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BudgetServiceClient budgetServiceClient = BudgetServiceClient.create()) {
    *   ListBudgetsRequest request =
    *       ListBudgetsRequest.newBuilder()
@@ -550,7 +582,7 @@ public class BudgetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BudgetServiceClient budgetServiceClient = BudgetServiceClient.create()) {
    *   DeleteBudgetRequest request =
    *       DeleteBudgetRequest.newBuilder()
@@ -569,7 +601,13 @@ public class BudgetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a budget. Returns successfully if already deleted.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBudget(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BudgetServiceSettings}.
+   *
+   * <p>Deletes a budget. Returns successfully if already deleted.
    *
    * <p>Sample code:
    *
@@ -578,7 +616,7 @@ public class BudgetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BudgetServiceClient budgetServiceClient = BudgetServiceClient.create()) {
    *   DeleteBudgetRequest request =
    *       DeleteBudgetRequest.newBuilder()

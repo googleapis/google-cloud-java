@@ -57,8 +57,8 @@ public class JobStatus implements Serializable {
     public static final State RUNNING = type.createAndRegister("RUNNING");
 
     /**
-     * The BigQuery Job has completed either succeeding or failing. If failed {@link #getError()}
-     * will be non-null.
+     * The BigQuery Job has completed either succeeding or failing. If failed {@link
+     * JobStatus#getError()} will be non-null.
      */
     public static final State DONE = type.createAndRegister("DONE");
 
@@ -102,9 +102,9 @@ public class JobStatus implements Serializable {
   }
 
   /**
-   * Returns the state of the job. A {@link State#PENDING} job is waiting to be executed. A {@link
-   * State#RUNNING} is being executed. A {@link State#DONE} job has completed either succeeding or
-   * failing. If failed {@link #getError()} will be non-null.
+   * Returns the state of the job. A {@link JobStatus.State#PENDING} job is waiting to be executed.
+   * A {@link JobStatus.State#RUNNING} is being executed. A {@link JobStatus.State#DONE} job has
+   * completed either succeeding or failing. If failed {@link #getError()} will be non-null.
    */
   public State getState() {
     return state;

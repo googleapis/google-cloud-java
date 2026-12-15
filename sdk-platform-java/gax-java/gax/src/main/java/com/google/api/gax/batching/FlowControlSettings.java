@@ -29,7 +29,6 @@
  */
 package com.google.api.gax.batching;
 
-import com.google.api.gax.batching.FlowController.FlowControlException;
 import com.google.api.gax.batching.FlowController.LimitExceededBehavior;
 import com.google.auto.value.AutoValue;
 import com.google.common.base.Preconditions;
@@ -57,8 +56,8 @@ public abstract class FlowControlSettings {
    * <p>The expected behavior for each of these values is:
    *
    * <ul>
-   *   <li>ThrowException: the FlowController will throw a {@link FlowControlException} if any of
-   *       the limits are exceeded.
+   *   <li>ThrowException: the FlowController will throw a {@link
+   *       FlowController.FlowControlException} if any of the limits are exceeded.
    *   <li>Block: the reserve() method of FlowController will block until the quote is available to
    *       be reserved.
    *   <li>Ignore: all flow control limits will be ignored; the FlowController is disabled.

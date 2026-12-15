@@ -198,7 +198,8 @@ public class AsyncResultSetImplStreamingTest {
     final int maxBufferSize = 2;
     AtomicInteger producedRows = new AtomicInteger();
     CountDownLatch bufferFilledLatch = new CountDownLatch(maxBufferSize);
-    CountDownLatch pausedCallbackLatch = new CountDownLatch(1);
+    CountDownLatch callbackStartedLatch = new CountDownLatch(1);
+    CountDownLatch allowConsumeLatch = new CountDownLatch(1);
 
     ResultSet delegate = mock(ResultSet.class);
     when(delegate.next()).thenAnswer(invocation -> producedRows.incrementAndGet() <= totalRows);
@@ -210,7 +211,6 @@ public class AsyncResultSetImplStreamingTest {
               return Struct.newBuilder().set("id").to(id).build();
             });
 
-    AtomicBoolean pauseOnFirstCall = new AtomicBoolean(true);
     List<Long> receivedIds = Collections.synchronizedList(new ArrayList<>());
 
     try (AsyncResultSetImpl resultSet =
@@ -219,25 +219,31 @@ public class AsyncResultSetImplStreamingTest {
           resultSet.setCallback(
               callbackExecutor,
               cursor -> {
-                if (pauseOnFirstCall.compareAndSet(true, false)) {
-                  pausedCallbackLatch.countDown();
-                  return CallbackResponse.PAUSE;
+                callbackStartedLatch.countDown();
+                try {
+                  if (!allowConsumeLatch.await(5, TimeUnit.SECONDS)) {
+                    throw new IllegalStateException("Timeout waiting for allowConsumeLatch");
+                  }
+                } catch (InterruptedException interruptedException) {
+                  Thread.currentThread().interrupt();
+                  throw new IllegalStateException(
+                      "Interrupted waiting for allowConsumeLatch", interruptedException);
                 }
                 return drainLongIdsCallback(receivedIds).cursorReady(cursor);
               });
 
-      assertTrue(pausedCallbackLatch.await(5, TimeUnit.SECONDS));
-      callbackExecutor.submit(() -> {}).get(5, TimeUnit.SECONDS);
+      assertTrue(callbackStartedLatch.await(5, TimeUnit.SECONDS));
       assertTrue(bufferFilledLatch.await(5, TimeUnit.SECONDS));
 
       // With buffer at capacity (2 rows), ProduceRowsRunnable returns without pinning the thread.
       Future<Integer> probeFuture = simpleProvider.getExecutor().submit(producedRows::get);
       assertEquals(Integer.valueOf(maxBufferSize), probeFuture.get(5, TimeUnit.SECONDS));
 
-      resultSet.resume();
+      allowConsumeLatch.countDown();
       assertNull(resultFuture.get(5, TimeUnit.SECONDS));
       assertEquals(Arrays.asList(1L, 2L, 3L, 4L, 5L), receivedIds);
     } finally {
+      allowConsumeLatch.countDown();
       callbackExecutor.shutdownNow();
     }
   }

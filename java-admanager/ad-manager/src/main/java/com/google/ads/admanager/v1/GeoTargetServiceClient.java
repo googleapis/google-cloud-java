@@ -46,7 +46,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GeoTargetServiceClient geoTargetServiceClient = GeoTargetServiceClient.create()) {
  *   GeoTargetName name = GeoTargetName.of("[NETWORK_CODE]", "[GEO_TARGET]");
  *   GeoTarget response = geoTargetServiceClient.getGeoTarget(name);
@@ -108,8 +108,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GeoTargetServiceSettings to
  * create(). For example:
@@ -121,13 +122,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GeoTargetServiceSettings geoTargetServiceSettings =
  *     GeoTargetServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GeoTargetServiceClient geoTargetServiceClient =
  *     GeoTargetServiceClient.create(geoTargetServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * geoTargetServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -137,11 +141,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GeoTargetServiceSettings geoTargetServiceSettings =
  *     GeoTargetServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GeoTargetServiceClient geoTargetServiceClient =
  *     GeoTargetServiceClient.create(geoTargetServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * geoTargetServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -208,7 +215,7 @@ public class GeoTargetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeoTargetServiceClient geoTargetServiceClient = GeoTargetServiceClient.create()) {
    *   GeoTargetName name = GeoTargetName.of("[NETWORK_CODE]", "[GEO_TARGET]");
    *   GeoTarget response = geoTargetServiceClient.getGeoTarget(name);
@@ -236,7 +243,7 @@ public class GeoTargetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeoTargetServiceClient geoTargetServiceClient = GeoTargetServiceClient.create()) {
    *   String name = GeoTargetName.of("[NETWORK_CODE]", "[GEO_TARGET]").toString();
    *   GeoTarget response = geoTargetServiceClient.getGeoTarget(name);
@@ -263,7 +270,7 @@ public class GeoTargetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeoTargetServiceClient geoTargetServiceClient = GeoTargetServiceClient.create()) {
    *   GetGeoTargetRequest request =
    *       GetGeoTargetRequest.newBuilder()
@@ -282,7 +289,13 @@ public class GeoTargetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `GeoTarget` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGeoTarget(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link GeoTargetServiceSettings}.
+   *
+   * <p>Retrieves a `GeoTarget` object.
    *
    * <p>Sample code:
    *
@@ -291,7 +304,7 @@ public class GeoTargetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeoTargetServiceClient geoTargetServiceClient = GeoTargetServiceClient.create()) {
    *   GetGeoTargetRequest request =
    *       GetGeoTargetRequest.newBuilder()
@@ -319,7 +332,7 @@ public class GeoTargetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeoTargetServiceClient geoTargetServiceClient = GeoTargetServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (GeoTarget element : geoTargetServiceClient.listGeoTargets(parent).iterateAll()) {
@@ -351,7 +364,7 @@ public class GeoTargetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeoTargetServiceClient geoTargetServiceClient = GeoTargetServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (GeoTarget element : geoTargetServiceClient.listGeoTargets(parent).iterateAll()) {
@@ -380,7 +393,7 @@ public class GeoTargetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeoTargetServiceClient geoTargetServiceClient = GeoTargetServiceClient.create()) {
    *   ListGeoTargetsRequest request =
    *       ListGeoTargetsRequest.newBuilder()
@@ -415,7 +428,7 @@ public class GeoTargetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeoTargetServiceClient geoTargetServiceClient = GeoTargetServiceClient.create()) {
    *   ListGeoTargetsRequest request =
    *       ListGeoTargetsRequest.newBuilder()
@@ -442,7 +455,14 @@ public class GeoTargetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `GeoTarget` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGeoTargets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GeoTargetServiceSettings}.
+   *
+   * <p>Lists `GeoTarget` objects.
    *
    * <p>Sample code:
    *
@@ -451,7 +471,7 @@ public class GeoTargetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GeoTargetServiceClient geoTargetServiceClient = GeoTargetServiceClient.create()) {
    *   ListGeoTargetsRequest request =
    *       ListGeoTargetsRequest.newBuilder()

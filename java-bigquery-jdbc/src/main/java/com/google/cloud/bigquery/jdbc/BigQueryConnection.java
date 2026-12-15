@@ -52,7 +52,6 @@ import com.google.cloud.bigquery.storage.v1.BigQueryReadSettings;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteSettings;
 import com.google.cloud.http.HttpTransportOptions;
-import com.google.cloud.logging.Logging;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSortedSet;
@@ -154,6 +153,8 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               BigQueryJdbcUrlUtility.ENABLE_PROJECT_DISCOVERY_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.REQUEST_GOOGLE_DRIVE_SCOPE_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.SSL_TRUST_STORE_PROPERTY_NAME,
+              BigQueryJdbcUrlUtility.SSL_TRUST_STORE_TYPE_PROPERTY_NAME,
+              BigQueryJdbcUrlUtility.SSL_TRUST_STORE_PROVIDER_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.MAX_BYTES_BILLED_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.LABELS_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.REQUEST_REASON_PROPERTY_NAME,
@@ -171,6 +172,10 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               BigQueryJdbcUrlUtility.OAUTH_SA_EMAIL_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PATH_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.OAUTH_CLIENT_ID_PROPERTY_NAME,
+              BigQueryJdbcUrlUtility.GCP_TELEMETRY_PROJECT_ID_PROPERTY_NAME,
+              BigQueryJdbcUrlUtility.ENABLE_GCP_TRACE_EXPORTER_PROPERTY_NAME,
+              BigQueryJdbcUrlUtility.ENABLE_GCP_LOG_EXPORTER_PROPERTY_NAME,
+              BigQueryJdbcUrlUtility.USE_GLOBAL_OTEL_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.ENABLE_DIAGNOSTIC_TELEMETRY_PROPERTY_NAME,
               BigQueryJdbcUrlUtility.ENABLE_GRAPH_METADATA_PROPERTY_NAME)
           .build();
@@ -297,11 +302,19 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     return sb == null ? value : sb.toString();
   }
 
+  /**
+   * Returns whether {@code propertyName} is in the fail-closed {@link #SAFE_TO_LOG_PROPERTIES}
+   * allowlist. Any unknown or sensitive property returns {@code false}.
+   */
+  static boolean isSafeToLogProperty(String propertyName) {
+    return propertyName != null && SAFE_TO_LOG_PROPERTIES.contains(propertyName);
+  }
+
   static String maskPropertyValue(String key, Object value) {
     if (value == null) {
       return null;
     }
-    if (key == null || !SAFE_TO_LOG_PROPERTIES.contains(key)) {
+    if (!isSafeToLogProperty(key)) {
       return "*****";
     }
     return sanitizeForLog(String.valueOf(value));
@@ -332,15 +345,11 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     ExecutorService createdQueryExecutor = null;
     ExecutorService createdMetadataExecutor = null;
     try (BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(this.connectionId)) {
-      this.connectionUrl = url;
+      // DatabaseMetaData.getURL() exposes only the connection endpoint, never connection
+      // properties, whether the connection came from Driver, DataSource, or the constructor.
+      this.connectionUrl = BigQueryJdbcUrlUtility.sanitizeUrlForDisplay(url);
       if (LOG.isLoggable(Level.CONFIG)) {
-        Properties connectionProps = ds.createProperties();
-        Properties maskedProps = new Properties();
-        for (String name : connectionProps.stringPropertyNames()) {
-          maskedProps.setProperty(
-              sanitizeForLog(name), maskPropertyValue(name, connectionProps.getProperty(name)));
-        }
-        LOG.config("Connection properties: %s", maskedProps.toString());
+        LOG.config("Connection properties: %s", ds.toMaskedLogMap().toString());
       }
       this.openStatements = ConcurrentHashMap.newKeySet();
       this.autoCommit = true;
@@ -420,6 +429,7 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               this.reqGoogleDriveScope,
               httpTransportFactory,
               this.connectionClassName);
+      BigQueryJdbcDiagnosticTelemetry.disableIfSuppressedOrOptedOut(ds, this.credentials);
       this.defaultDataset = BigQueryJdbcUrlUtility.parseDefaultDataset(ds.getDefaultDataset());
       this.location = ds.getLocation();
       this.enableHighThroughputAPI = ds.getEnableHighThroughputAPI();
@@ -486,6 +496,8 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
               String.format("BQ-Metadata-%s", connectionId), this.metadataFetchThreadCount);
       this.metadataExecutor = createdMetadataExecutor;
       BigQueryJdbcRootLogger.trackConnectionLifecycle(this, this.connectionId);
+      BigQueryJdbcDiagnosticTelemetry.initializeOrDisable(
+          ds, this.proxyProperties, this.credentials);
       initialized = true;
     } finally {
       if (!initialized) {
@@ -495,10 +507,17 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
         if (createdMetadataExecutor != null) {
           createdMetadataExecutor.shutdownNow();
         }
-        BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
-        BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
-        BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
-        this.openTelemetry = null;
+        try (BigQueryJdbcMdc.MdcCloseable cleanupMdc =
+            BigQueryJdbcMdc.registerInstance(this.connectionId)) {
+          try {
+            BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
+          } finally {
+            BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
+            this.openTelemetry = null;
+          }
+        } finally {
+          BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
+        }
       }
     }
   }
@@ -1478,13 +1497,19 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
         if (callerInterrupted) {
           Thread.currentThread().interrupt();
         }
-        if (this.connectionId.equals(BigQueryJdbcMdc.getConnectionId())) {
-          BigQueryJdbcMdc.clear();
+        try {
+          try {
+            BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
+          } finally {
+            BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
+            this.openTelemetry = null;
+          }
+        } finally {
+          if (this.connectionId.equals(BigQueryJdbcMdc.getConnectionId())) {
+            BigQueryJdbcMdc.clear();
+          }
+          BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
         }
-        BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
-        BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
-        BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
-        this.openTelemetry = null;
       }
 
       if (exceptionToThrow != null) {
@@ -1574,17 +1599,41 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     this.openStatements.remove(statement);
   }
 
-  private OpenTelemetry getOpenTelemetryInstance() {
-    BigQueryJdbcOpenTelemetry.ensureGlobalHandlerAttached();
-
+  @VisibleForTesting
+  TelemetryTransportConfig createTelemetryTransportConfig() {
     String effectiveProjectId =
         (this.gcpTelemetryProjectId != null) ? this.gcpTelemetryProjectId : this.catalog;
+    return TelemetryTransportConfig.builder()
+        .setProjectId(effectiveProjectId)
+        .setTelemetryCredentials(this.gcpTelemetryCredentials)
+        .setFallbackCredentials(this.credentials)
+        .setUniverseDomain(this.universeDomain)
+        .setAuthProperties(this.authProperties)
+        .setOverrideProperties(this.overrideProperties)
+        .setProxyProperties(this.proxyProperties)
+        .setSslTrustStore(
+            this.sslTrustStorePath,
+            this.sslTrustStorePassword,
+            this.sslTrustStoreType,
+            this.sslTrustStoreProvider)
+        .setHttpTransportFactory(this.httpTransportOptions.getHttpTransportFactory())
+        .setTransportChannelProvider(this.transportChannelProvider)
+        .build();
+  }
 
-    validateTraceConfiguration(
-        this.enableGcpTraceExporter,
-        this.gcpTelemetryCredentials != null
-            ? this.gcpTelemetryCredentials
-            : resolveEffectiveCredentials());
+  private OpenTelemetry getOpenTelemetryInstance() throws SQLException {
+    BigQueryJdbcOpenTelemetry.ensureGlobalHandlerAttached();
+
+    boolean hasExternalOtel = this.customOpenTelemetry != null || this.useGlobalOpenTelemetry;
+    if (!hasExternalOtel) {
+      validateTraceConfiguration(
+          this.enableGcpTraceExporter,
+          this.gcpTelemetryCredentials != null
+              ? this.gcpTelemetryCredentials
+              : resolveEffectiveCredentials());
+    }
+
+    TelemetryTransportConfig transportConfig = createTelemetryTransportConfig();
 
     OpenTelemetry openTelemetry =
         BigQueryJdbcOpenTelemetry.getOpenTelemetry(
@@ -1592,31 +1641,19 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
             this.enableGcpTraceExporter,
             this.enableGcpLogExporter,
             this.customOpenTelemetry,
-            this.gcpTelemetryCredentials,
-            effectiveProjectId,
-            this.credentials,
-            this.proxyProperties);
+            transportConfig);
     this.openTelemetry = openTelemetry;
 
-    boolean hasExternalOtel = this.customOpenTelemetry != null || this.useGlobalOpenTelemetry;
-    Logging localLoggingClient = null;
+    GcpLogWriter localLogWriter = null;
     if (this.enableGcpLogExporter && !hasExternalOtel) {
-      localLoggingClient =
-          BigQueryJdbcOpenTelemetry.createLoggingClient(
-              true,
-              null,
-              this.gcpTelemetryCredentials,
-              effectiveProjectId,
-              this.credentials,
-              this.headerProvider,
-              this.universeDomain);
+      localLogWriter = GcpLogWriter.create(this.headerProvider, transportConfig);
     }
 
     if (this.enableGcpLogExporter || hasExternalOtel) {
       BigQueryJdbcOpenTelemetry.registerConnection(
           this.connectionId,
           openTelemetry,
-          localLoggingClient,
+          localLogWriter,
           this.enableGcpLogExporter && !hasExternalOtel);
     }
 
@@ -1641,15 +1678,18 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
     return this.authProperties.get(BigQueryJdbcUrlUtility.OAUTH_PVT_KEY_PATH_PROPERTY_NAME);
   }
 
-  private void validateTraceConfiguration(boolean isTraceEnabled, String effectiveCredentials) {
+  private void validateTraceConfiguration(boolean isTraceEnabled, String effectiveCredentials)
+      throws BigQueryJdbcException {
     if (isTraceEnabled && effectiveCredentials == null) {
       String authTypeStr = this.authProperties.get(BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME);
       if (!BigQueryJdbcOAuthUtility.AuthType.GOOGLE_SERVICE_ACCOUNT.name().equals(authTypeStr)
           && !BigQueryJdbcOAuthUtility.AuthType.APPLICATION_DEFAULT_CREDENTIALS
               .name()
-              .equals(authTypeStr)) {
-        throw new BigQueryJdbcRuntimeException(
-            "Exporting traces to Google Cloud is only supported when using Application Default Credentials (ADC) or Service Account authentication.");
+              .equals(authTypeStr)
+          && !BigQueryJdbcOAuthUtility.AuthType.EXTERNAL_ACCOUNT_AUTH.name().equals(authTypeStr)) {
+        throw new BigQueryJdbcException(
+            "Exporting traces to Google Cloud is only supported when using Application Default"
+                + " Credentials (ADC), Service Account, or External Account authentication.");
       }
     }
   }

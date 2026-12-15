@@ -16,6 +16,10 @@
 
 package com.google.cloud.datastore.spi.v1;
 
+import static com.google.cloud.datastore.DatastoreUtils.isDefaultHost;
+import static com.google.cloud.datastore.DatastoreUtils.isLocalHost;
+import static com.google.cloud.datastore.DatastoreUtils.removeScheme;
+
 import com.google.api.client.http.HttpRequest;
 import com.google.api.client.http.HttpRequestInitializer;
 import com.google.api.client.http.HttpTransport;
@@ -47,8 +51,6 @@ import com.google.datastore.v1.RunQueryResponse;
 import com.google.rpc.Code;
 import io.opencensus.trace.Tracing;
 import java.io.IOException;
-import java.net.InetAddress;
-import java.net.URL;
 import javax.annotation.Nullable;
 
 @InternalApi
@@ -115,9 +117,9 @@ public class HttpDatastoreRpc implements DatastoreRpc {
 
     if (isLocalHost(normalizedHost)) {
       clientBuilder = clientBuilder.localHost(removeScheme(normalizedHost));
-    } else if (!removeScheme(normalizedHost)
-            .equals(removeScheme(com.google.datastore.v1.client.DatastoreFactory.DEFAULT_HOST))
-        && !normalizedHost.isEmpty()) {
+    } else if (!isDefaultHost(normalizedHost) && !normalizedHost.isEmpty()) {
+      // Only treat non-default hosts as custom overrides; both HTTP and gRPC default hosts fall
+      // through to universe-domain host resolution below.
       // DatastoreFactory.create(...) automatically builds the valid endpoint URL using the host,
       // so we only need to set the host without any suffix.
       clientBuilder = clientBuilder.host(removeScheme(normalizedHost));
@@ -182,30 +184,6 @@ public class HttpDatastoreRpc implements DatastoreRpc {
         httpRequest.getHeaders().setUserAgent(applicationName);
       }
     };
-  }
-
-  private static boolean isLocalHost(String host) {
-    if (!host.isEmpty()) {
-      try {
-        String normalizedHost = "http://" + removeScheme(host);
-        InetAddress hostAddr = InetAddress.getByName(new URL(normalizedHost).getHost());
-        return hostAddr.isAnyLocalAddress() || hostAddr.isLoopbackAddress();
-      } catch (Exception e) {
-        // ignore
-      }
-    }
-    return false;
-  }
-
-  private static String removeScheme(String url) {
-    if (url != null) {
-      if (url.startsWith("https://")) {
-        return url.substring("https://".length());
-      } else if (url.startsWith("http://")) {
-        return url.substring("http://".length());
-      }
-    }
-    return url;
   }
 
   private static DatastoreException translate(

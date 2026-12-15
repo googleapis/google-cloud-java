@@ -192,6 +192,7 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
 
   @Override
   public String getURL() {
+    // Returns only the sanitized jdbc:bigquery: connection endpoint (no connection properties).
     return this.URL;
   }
 
@@ -966,7 +967,8 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       String catalog, String schemaPattern, String procedureNamePattern, String columnNamePattern)
       throws SQLException {
     LOG.info(
-        "getProcedureColumns called for catalog: %s, schemaPattern: %s, procedureNamePattern: %s, columnNamePattern: %s",
+        "getProcedureColumns called for catalog: %s, schemaPattern: %s, procedureNamePattern: %s,"
+            + " columnNamePattern: %s",
         catalog, schemaPattern, procedureNamePattern, columnNamePattern);
 
     final Schema resultSchema = defineGetProcedureColumnsSchema();
@@ -1700,7 +1702,8 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       String catalog, String schemaPattern, String tableNamePattern, String columnNamePattern)
       throws SQLException {
     LOG.info(
-        "getColumns called for catalog: %s, schemaPattern: %s, tableNamePattern: %s, columnNamePattern: %s",
+        "getColumns called for catalog: %s, schemaPattern: %s, tableNamePattern: %s,"
+            + " columnNamePattern: %s",
         catalog, schemaPattern, tableNamePattern, columnNamePattern);
 
     final Schema resultSchema = defineGetColumnsSchema();
@@ -2656,7 +2659,8 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       String foreignTable)
       throws SQLException {
     LOG.info(
-        "getCrossReference called for parentCatalog: %s, parentSchema: %s, parentTable: %s, foreignCatalog: %s, foreignSchema: %s, foreignTable: %s",
+        "getCrossReference called for parentCatalog: %s, parentSchema: %s, parentTable: %s,"
+            + " foreignCatalog: %s, foreignSchema: %s, foreignTable: %s",
         parentCatalog, parentSchema, parentTable, foreignCatalog, foreignSchema, foreignTable);
     final Schema resultSchema = defineForeignKeyResultSetSchema();
     if ((parentCatalog != null && parentCatalog.isEmpty())
@@ -3912,7 +3916,8 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
       String catalog, String schemaPattern, String functionNamePattern, String columnNamePattern)
       throws SQLException {
     LOG.info(
-        "getFunctionColumns called for catalog: %s, schemaPattern: %s, functionNamePattern: %s, columnNamePattern: %s",
+        "getFunctionColumns called for catalog: %s, schemaPattern: %s, functionNamePattern: %s,"
+            + " columnNamePattern: %s",
         catalog, schemaPattern, functionNamePattern, columnNamePattern);
 
     final Schema resultSchema = defineGetFunctionColumnsSchema();
@@ -4618,7 +4623,8 @@ class BigQueryDatabaseMetaData implements DatabaseMetaData {
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
       LOG.warning(
-          "Fetcher thread interrupted while waiting for tasks. Attempting to cancel remaining tasks.");
+          "Fetcher thread interrupted while waiting for tasks. Attempting to cancel remaining"
+              + " tasks.");
       throw new BigQueryJdbcException("Metadata fetch interrupted.", e);
     } finally {
       for (Future<?> future : taskFutures) {

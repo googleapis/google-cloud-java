@@ -21,7 +21,9 @@ import static com.google.common.truth.Truth.assertThat;
 import com.google.api.gax.grpc.GrpcStatusCode;
 import com.google.api.gax.rpc.ApiExceptionFactory;
 import com.google.cloud.spanner.SpannerException.ResourceNotFoundException;
+import com.google.protobuf.Any;
 import com.google.protobuf.Duration;
+import com.google.rpc.ErrorInfo;
 import com.google.rpc.ResourceInfo;
 import com.google.rpc.RetryInfo;
 import io.grpc.Context;
@@ -316,5 +318,239 @@ public class SpannerExceptionFactoryTest {
     assertThat(corruptAnyEx.getErrorCode()).isEqualTo(ErrorCode.RESOURCE_EXHAUSTED);
     assertThat(corruptAnyEx.isRetryable()).isFalse();
     assertThat(corruptAnyEx.getRetryDelayInMillis()).isEqualTo(-1L);
+  }
+
+  @Test
+  public void resourceExhaustedWithResourceInfoDoesNotReturnNotFound() {
+    String[][] resourceCases =
+        new String[][] {
+          {
+            SpannerExceptionFactory.SESSION_RESOURCE_TYPE,
+            "projects/p/instances/i/databases/d/sessions/s"
+          },
+          {SpannerExceptionFactory.DATABASE_RESOURCE_TYPE, "projects/p/instances/i/databases/d"},
+          {SpannerExceptionFactory.INSTANCE_RESOURCE_TYPE, "projects/p/instances/i"},
+        };
+
+    for (String[] resourceCase : resourceCases) {
+      Metadata trailers = createResourceTypeMetadata(resourceCase[0], resourceCase[1]);
+      SpannerException e =
+          SpannerExceptionFactory.newSpannerException(
+              Status.RESOURCE_EXHAUSTED
+                  .withDescription("Quota exceeded")
+                  .asRuntimeException(trailers));
+      assertThat(e).isNotInstanceOf(ResourceNotFoundException.class);
+      assertThat(e.getErrorCode()).isEqualTo(ErrorCode.RESOURCE_EXHAUSTED);
+      assertThat(e.isRetryable()).isFalse();
+      assertThat(e.getRetryDelayInMillis()).isEqualTo(-1L);
+    }
+  }
+
+  @Test
+  public void resourceExhaustedWithResourceInfoAndRetryInfoPreservesRetryability() {
+    ResourceInfo resourceInfo =
+        ResourceInfo.newBuilder()
+            .setResourceType(SpannerExceptionFactory.DATABASE_RESOURCE_TYPE)
+            .setResourceName("projects/p/instances/i/databases/d")
+            .build();
+    RetryInfo retryInfo =
+        RetryInfo.newBuilder()
+            .setRetryDelay(Duration.newBuilder().setSeconds(1L).setNanos(1_000_000))
+            .build();
+
+    // Carrier 1: grpc-status-details-bin containing both ResourceInfo and RetryInfo.
+    com.google.rpc.Status rpcStatus =
+        com.google.rpc.Status.newBuilder()
+            .setCode(com.google.rpc.Code.RESOURCE_EXHAUSTED_VALUE)
+            .setMessage("Memory pushback")
+            .addDetails(Any.pack(resourceInfo))
+            .addDetails(Any.pack(retryInfo))
+            .build();
+    Metadata detailsTrailers = new Metadata();
+    detailsTrailers.put(
+        Metadata.Key.of("grpc-status-details-bin", Metadata.BINARY_BYTE_MARSHALLER),
+        rpcStatus.toByteArray());
+    SpannerException detailsException =
+        SpannerExceptionFactory.newSpannerException(
+            Status.RESOURCE_EXHAUSTED
+                .withDescription("Memory pushback")
+                .asRuntimeException(detailsTrailers));
+    assertThat(detailsException).isNotInstanceOf(ResourceNotFoundException.class);
+    assertThat(detailsException.getErrorCode()).isEqualTo(ErrorCode.RESOURCE_EXHAUSTED);
+    assertThat(detailsException.isRetryable()).isTrue();
+    assertThat(detailsException.getRetryDelayInMillis()).isEqualTo(1001L);
+
+    // Carrier 2: GAX ApiException wrapping a StatusRuntimeException with both trailers.
+    Metadata metadataTrailers =
+        createResourceTypeMetadata(
+            SpannerExceptionFactory.DATABASE_RESOURCE_TYPE, "projects/p/instances/i/databases/d");
+    metadataTrailers.put(ProtoUtils.keyForProto(RetryInfo.getDefaultInstance()), retryInfo);
+    String message = "RESOURCE_EXHAUSTED: Memory pushback";
+    SpannerException apiException =
+        SpannerExceptionFactory.newSpannerException(
+            ApiExceptionFactory.createException(
+                message,
+                Status.RESOURCE_EXHAUSTED
+                    .withDescription(message)
+                    .asRuntimeException(metadataTrailers),
+                GrpcStatusCode.of(Code.RESOURCE_EXHAUSTED),
+                false));
+    assertThat(apiException).isNotInstanceOf(ResourceNotFoundException.class);
+    assertThat(apiException.getErrorCode()).isEqualTo(ErrorCode.RESOURCE_EXHAUSTED);
+    assertThat(apiException.isRetryable()).isTrue();
+    assertThat(apiException.getRetryDelayInMillis()).isEqualTo(1001L);
+  }
+
+  @Test
+  public void resourceExhaustedWithAdminQuotaErrorInfoReturnsAdminException() {
+    Metadata.Key<ErrorInfo> errorInfoKey = ProtoUtils.keyForProto(ErrorInfo.getDefaultInstance());
+
+    // Matching admin quota ErrorInfo (even when ResourceInfo is also attached) returns
+    // AdminRequestsPerMinuteExceededException.
+    Metadata matchingTrailers =
+        createResourceTypeMetadata(
+            SpannerExceptionFactory.DATABASE_RESOURCE_TYPE, "projects/p/instances/i/databases/d");
+    matchingTrailers.put(
+        errorInfoKey,
+        ErrorInfo.newBuilder()
+            .putMetadata(
+                AdminRequestsPerMinuteExceededException.ADMIN_REQUESTS_LIMIT_KEY,
+                AdminRequestsPerMinuteExceededException.ADMIN_REQUESTS_LIMIT_VALUE)
+            .build());
+    SpannerException adminException =
+        SpannerExceptionFactory.newSpannerException(
+            Status.RESOURCE_EXHAUSTED
+                .withDescription("Admin requests per minute exceeded")
+                .asRuntimeException(matchingTrailers));
+    assertThat(adminException).isInstanceOf(AdminRequestsPerMinuteExceededException.class);
+    assertThat(adminException.getErrorCode()).isEqualTo(ErrorCode.RESOURCE_EXHAUSTED);
+    assertThat(adminException.isRetryable()).isTrue();
+
+    // Non-matching ErrorInfo with ResourceInfo must return plain RESOURCE_EXHAUSTED, not NOT_FOUND.
+    Metadata nonMatchingTrailers =
+        createResourceTypeMetadata(
+            SpannerExceptionFactory.DATABASE_RESOURCE_TYPE, "projects/p/instances/i/databases/d");
+    nonMatchingTrailers.put(
+        errorInfoKey,
+        ErrorInfo.newBuilder()
+            .putMetadata(
+                AdminRequestsPerMinuteExceededException.ADMIN_REQUESTS_LIMIT_KEY, "OtherQuota")
+            .build());
+    SpannerException nonMatchingException =
+        SpannerExceptionFactory.newSpannerException(
+            Status.RESOURCE_EXHAUSTED
+                .withDescription("Other quota exceeded")
+                .asRuntimeException(nonMatchingTrailers));
+    assertThat(nonMatchingException).isNotInstanceOf(AdminRequestsPerMinuteExceededException.class);
+    assertThat(nonMatchingException).isNotInstanceOf(ResourceNotFoundException.class);
+    assertThat(nonMatchingException.getErrorCode()).isEqualTo(ErrorCode.RESOURCE_EXHAUSTED);
+  }
+
+  @Test
+  public void resourceExhaustedDoesNotFallThroughToInvalidArgument() {
+    Metadata retryTrailers = new Metadata();
+    retryTrailers.put(
+        ProtoUtils.keyForProto(RetryInfo.getDefaultInstance()),
+        RetryInfo.newBuilder()
+            .setRetryDelay(Duration.newBuilder().setSeconds(1L).setNanos(1_000_000))
+            .build());
+    SpannerException mutationLimitMsgException =
+        SpannerExceptionFactory.newSpannerException(
+            Status.RESOURCE_EXHAUSTED
+                .withDescription("Transaction resource limits exceeded")
+                .asRuntimeException(retryTrailers));
+    assertThat(mutationLimitMsgException)
+        .isNotInstanceOf(TransactionMutationLimitExceededException.class);
+    assertThat(mutationLimitMsgException.getErrorCode()).isEqualTo(ErrorCode.RESOURCE_EXHAUSTED);
+    assertThat(mutationLimitMsgException.isRetryable()).isTrue();
+    assertThat(mutationLimitMsgException.getRetryDelayInMillis()).isEqualTo(1001L);
+
+    String sequenceKindMessage =
+        "Please specify the sequence kind explicitly or set the database option"
+            + " `default_sequence_kind`.";
+    SpannerException sequenceKindException =
+        SpannerExceptionFactory.newSpannerException(
+            ApiExceptionFactory.createException(
+                sequenceKindMessage,
+                Status.RESOURCE_EXHAUSTED.withDescription(sequenceKindMessage).asRuntimeException(),
+                GrpcStatusCode.of(Code.RESOURCE_EXHAUSTED),
+                false));
+    assertThat(sequenceKindException).isNotInstanceOf(MissingDefaultSequenceKindException.class);
+    assertThat(sequenceKindException.getErrorCode()).isEqualTo(ErrorCode.RESOURCE_EXHAUSTED);
+  }
+
+  @Test
+  public void notFoundDoesNotFallThroughToInvalidArgument() {
+    // NOT_FOUND with no ResourceInfo and a mutation-limit message.
+    SpannerException noResourceInfoMutationLimit =
+        SpannerExceptionFactory.newSpannerException(
+            Status.NOT_FOUND
+                .withDescription("Transaction resource limits exceeded")
+                .asRuntimeException());
+    assertThat(noResourceInfoMutationLimit)
+        .isNotInstanceOf(TransactionMutationLimitExceededException.class);
+    assertThat(noResourceInfoMutationLimit.getErrorCode()).isEqualTo(ErrorCode.NOT_FOUND);
+
+    // NOT_FOUND with an unrecognized ResourceInfo type and a mutation-limit message.
+    Metadata unknownResourceTrailers =
+        createResourceTypeMetadata(
+            "type.googleapis.com/google.spanner.v1.Table",
+            "projects/p/instances/i/databases/d/tables/t");
+    SpannerException unknownResourceMutationLimit =
+        SpannerExceptionFactory.newSpannerException(
+            Status.NOT_FOUND
+                .withDescription("Transaction resource limits exceeded")
+                .asRuntimeException(unknownResourceTrailers));
+    assertThat(unknownResourceMutationLimit)
+        .isNotInstanceOf(TransactionMutationLimitExceededException.class);
+    assertThat(unknownResourceMutationLimit).isNotInstanceOf(ResourceNotFoundException.class);
+    assertThat(unknownResourceMutationLimit.getErrorCode()).isEqualTo(ErrorCode.NOT_FOUND);
+
+    // NOT_FOUND ApiException carrying the missing-default-sequence-kind message.
+    String sequenceKindMessage =
+        "Please specify the sequence kind explicitly or set the database option"
+            + " `default_sequence_kind`.";
+    SpannerException sequenceKindNotFound =
+        SpannerExceptionFactory.newSpannerException(
+            ApiExceptionFactory.createException(
+                sequenceKindMessage,
+                Status.NOT_FOUND.withDescription(sequenceKindMessage).asRuntimeException(),
+                GrpcStatusCode.of(Code.NOT_FOUND),
+                false));
+    assertThat(sequenceKindNotFound).isNotInstanceOf(MissingDefaultSequenceKindException.class);
+    assertThat(sequenceKindNotFound.getErrorCode()).isEqualTo(ErrorCode.NOT_FOUND);
+  }
+
+  @Test
+  public void invalidArgumentSubclassesAndFallback() {
+    SpannerException mutationLimitException =
+        SpannerExceptionFactory.newSpannerException(
+            Status.INVALID_ARGUMENT
+                .withDescription("Transaction resource limits exceeded")
+                .asRuntimeException());
+    assertThat(mutationLimitException)
+        .isInstanceOf(TransactionMutationLimitExceededException.class);
+    assertThat(mutationLimitException.getErrorCode()).isEqualTo(ErrorCode.INVALID_ARGUMENT);
+
+    String sequenceKindMessage =
+        "Please specify the sequence kind explicitly or set the database option"
+            + " `default_sequence_kind`.";
+    SpannerException sequenceKindException =
+        SpannerExceptionFactory.newSpannerException(
+            ApiExceptionFactory.createException(
+                sequenceKindMessage,
+                Status.INVALID_ARGUMENT.withDescription(sequenceKindMessage).asRuntimeException(),
+                GrpcStatusCode.of(Code.INVALID_ARGUMENT),
+                false));
+    assertThat(sequenceKindException).isInstanceOf(MissingDefaultSequenceKindException.class);
+    assertThat(sequenceKindException.getErrorCode()).isEqualTo(ErrorCode.INVALID_ARGUMENT);
+
+    SpannerException genericInvalidArgument =
+        SpannerExceptionFactory.newSpannerException(
+            Status.INVALID_ARGUMENT.withDescription("Bad query syntax").asRuntimeException());
+    assertThat(genericInvalidArgument)
+        .isNotInstanceOf(TransactionMutationLimitExceededException.class);
+    assertThat(genericInvalidArgument).isNotInstanceOf(MissingDefaultSequenceKindException.class);
+    assertThat(genericInvalidArgument.getErrorCode()).isEqualTo(ErrorCode.INVALID_ARGUMENT);
   }
 }

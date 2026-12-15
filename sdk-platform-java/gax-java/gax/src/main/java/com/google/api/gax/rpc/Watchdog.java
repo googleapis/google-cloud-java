@@ -80,10 +80,7 @@ public final class Watchdog implements Runnable, BackgroundResource {
   private final ScheduledExecutorService executor;
   private ScheduledFuture<?> future;
 
-  /**
-   * This method is obsolete. Use {@link #createDuration(ApiClock, java.time.Duration,
-   * ScheduledExecutorService)} instead.
-   */
+  /** This method is obsolete. Use {@link #createDuration} instead. */
   @ObsoleteApi("Use createDuration(ApiClock, java.time.Duration, ScheduledExecutorService) instead")
   public static Watchdog create(
       ApiClock clock,
@@ -114,8 +111,8 @@ public final class Watchdog implements Runnable, BackgroundResource {
   }
 
   /**
-   * This method is obsolete. Use {@link #watchDuration(ResponseObserver, java.time.Duration,
-   * java.time.Duration)} instead.
+   * This method is obsolete. Use the {@code java.time.Duration} overload {@link
+   * #watchDuration(ResponseObserver, java.time.Duration, java.time.Duration)} instead.
    */
   @ObsoleteApi(
       "Use watchDuration(ResponseObserver, java.time.Duration, java.time.Duration) instead")

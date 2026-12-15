@@ -42,10 +42,13 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
+import com.google.api.MonitoredResource;
+import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.paging.Page;
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.api.gax.rpc.TransportChannelProvider;
+import com.google.api.gax.rpc.UnaryCallable;
 import com.google.auth.Credentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
@@ -70,14 +73,19 @@ import com.google.cloud.bigquery.jdbc.telemetry.v1.FeatureUsage;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryManager;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPayload;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryTestUtils;
+import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import com.google.cloud.bigquery.storage.v1.BigQueryReadClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryReadSettings;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteClient;
 import com.google.cloud.bigquery.storage.v1.BigQueryWriteSettings;
-import com.google.cloud.logging.Logging;
+import com.google.cloud.logging.v2.LoggingClient;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
+import com.google.logging.type.LogSeverity;
+import com.google.logging.v2.WriteLogEntriesRequest;
+import com.google.logging.v2.WriteLogEntriesResponse;
+import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.Tracer;
@@ -87,6 +95,8 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.sql.Connection;
 import java.sql.DatabaseMetaData;
 import java.sql.PreparedStatement;
@@ -95,6 +105,7 @@ import java.sql.SQLException;
 import java.sql.SQLWarning;
 import java.sql.Statement;
 import java.time.Duration;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Base64;
@@ -117,9 +128,12 @@ import java.util.concurrent.locks.LockSupport;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.RegisterExtension;
+import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.mockito.ArgumentCaptor;
@@ -599,8 +613,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     try {
       String url =
           "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
-              + "OAuthType=2;ProjectId=MyTestProjectId;"
-              + "OAuthAccessToken=secretAccessToken;"
+              + "OAuthType=2;ProjectId=MyTestProjectId;OAuthAccessToken=secretAccessToken;"
               + "ProxyHost=proxy.example.com;ProxyPort=8080;ProxyUid=secretProxyUid;ProxyPwd=secretProxyPwd;"
               + "Location=US;";
       try (BigQueryConnection connection = new BigQueryConnection(url)) {
@@ -635,7 +648,8 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
 
   @ParameterizedTest(
       name =
-          "Case {index}: custom={0}, global={1}, trace={2}, log={3} -> expectTrace={4}, expectLog={5}")
+          "Case {index}: custom={0}, global={1}, trace={2}, log={3} -> expectTrace={4},"
+              + " expectLog={5}")
   @CsvSource({
     // hasCustom, useGlobal, enableTrace, enableLog, expectTrace,     expectLog
     "true,        true,      true,       true,      CUSTOM,         CUSTOM",
@@ -664,7 +678,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
     OpenTelemetry mockCustomOtel = mock(OpenTelemetry.class);
     OpenTelemetry mockGlobalOtel = mock(OpenTelemetry.class);
     OpenTelemetry mockDriverManagedOtel = mock(OpenTelemetry.class);
-    Logging mockLogging = mock(Logging.class);
+    GcpLogWriter mockLogWriter = mock(GcpLogWriter.class);
     when(mockCustomOtel.getTracer(anyString())).thenReturn(mock(Tracer.class));
     when(mockGlobalOtel.getTracer(anyString())).thenReturn(mock(Tracer.class));
     when(mockDriverManagedOtel.getTracer(anyString())).thenReturn(mock(Tracer.class));
@@ -675,6 +689,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
 
     try (MockedStatic<BigQueryJdbcOpenTelemetry> mockedOtel =
             mockStatic(BigQueryJdbcOpenTelemetry.class);
+        MockedStatic<GcpLogWriter> mockedLogWriter = mockStatic(GcpLogWriter.class);
         MockedStatic<BigQueryJdbcOAuthUtility> mockedAuth =
             mockStatic(BigQueryJdbcOAuthUtility.class);
         MockedStatic<GoogleCredentials> mockedCreds = mockStatic(GoogleCredentials.class)) {
@@ -699,12 +714,9 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
           .when(() -> BigQueryJdbcOAuthUtility.getCredentials(any(), any(), any(), any(), any()))
           .thenReturn(mock(GoogleCredentials.class));
 
-      mockedOtel
-          .when(
-              () ->
-                  BigQueryJdbcOpenTelemetry.createLoggingClient(
-                      anyBoolean(), any(), any(), any(), any(), any(), any()))
-          .thenReturn(mockLogging);
+      mockedLogWriter
+          .when(() -> GcpLogWriter.create(any(), any(TelemetryTransportConfig.class)))
+          .thenReturn(mockLogWriter);
 
       // Stub getOpenTelemetry to return the expected mock based on inputs
       mockedOtel
@@ -715,10 +727,7 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
                       eq(enableTrace),
                       eq(enableLog),
                       hasCustom ? eq(mockCustomOtel) : isNull(),
-                      any(),
-                      any(),
-                      any(),
-                      any()))
+                      any(TelemetryTransportConfig.class)))
           .thenAnswer(
               invocation -> {
                 if (hasCustom) return mockCustomOtel;
@@ -750,14 +759,14 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
           }
 
           boolean expectUseDirectGcp = "DRIVER_MANAGED".equals(expectLog);
-          Logging expectedLogClient = expectUseDirectGcp ? mockLogging : null;
+          GcpLogWriter expectedLogWriter = expectUseDirectGcp ? mockLogWriter : null;
 
           mockedOtel.verify(
               () ->
                   BigQueryJdbcOpenTelemetry.registerConnection(
                       anyString(),
                       eq(expectedOtelInstance),
-                      eq(expectedLogClient),
+                      eq(expectedLogWriter),
                       eq(expectUseDirectGcp)));
         }
       }
@@ -2085,6 +2094,328 @@ public class BigQueryConnectionTest extends BigQueryJdbcLoggingBaseTest {
       } finally {
         workers.shutdownNow();
       }
+    }
+  }
+
+  @Test
+  public void testDatabaseMetaDataGetUrl_omitsSecretsAcrossAllEntryPoints() throws SQLException {
+    // 1. Driver.connect with clean URL + out-of-band Properties secrets
+    String cleanConnectionUrl =
+        "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;ProjectId=proj-meta";
+    Properties credentialProperties = new Properties();
+    credentialProperties.setProperty("OAuthType", "2");
+    credentialProperties.setProperty("OAuthAccessToken", "live_oob_access_token");
+    credentialProperties.setProperty("ProxyHost", "proxy.internal");
+    credentialProperties.setProperty("ProxyPort", "8080");
+    credentialProperties.setProperty("ProxyUid", "live_proxy_user");
+    credentialProperties.setProperty("ProxyPwd", "live_proxy_pwd");
+    try (Connection connection =
+        BigQueryDriver.getRegisteredDriver().connect(cleanConnectionUrl, credentialProperties)) {
+      String metadataUrl = connection.getMetaData().getURL();
+      assertEquals("jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443", metadataUrl);
+      assertFalse(metadataUrl.contains("OAuthAccessToken"));
+      assertFalse(metadataUrl.contains("live_oob_access_token"));
+      assertFalse(metadataUrl.contains("ProxyPwd"));
+      assertFalse(metadataUrl.contains("live_proxy_pwd"));
+    }
+
+    // 2. DataSource.getConnection with inline URL secret + setter secret
+    DataSource dataSource = new DataSource();
+    dataSource.setURL(
+        "jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443;"
+            + "ProjectId=proj-ds;OAuthType=2;OAuthAccessToken=inline_ds_secret");
+    dataSource.setSSLTrustStorePassword("setter_ts_secret");
+    try (Connection connection = dataSource.getConnection()) {
+      String metadataUrl = connection.getMetaData().getURL();
+      assertEquals("jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443", metadataUrl);
+      assertFalse(metadataUrl.contains("inline_ds_secret"));
+      assertFalse(metadataUrl.contains("setter_ts_secret"));
+      assertFalse(metadataUrl.contains("OAuthAccessToken"));
+      assertFalse(metadataUrl.contains("SSLTrustStorePwd"));
+    }
+
+    // 3. Direct package-private BigQueryConnection(url) constructor also omits inline secrets
+    String directConnectionUrl =
+        "bigquery://https://www.googleapis.com/bigquery/v2:443;"
+            + "ProjectId=proj-direct;OAuthType=2;OAuthAccessToken=direct_inline_secret";
+    try (BigQueryConnection connection = new BigQueryConnection(directConnectionUrl)) {
+      String metadataUrl = connection.getMetaData().getURL();
+      assertEquals("jdbc:bigquery://https://www.googleapis.com/bigquery/v2:443", metadataUrl);
+      assertFalse(metadataUrl.contains("direct_inline_secret"));
+      assertFalse(metadataUrl.contains("OAuthAccessToken"));
+    }
+  }
+
+  @Test
+  public void testDataSourceToMaskedLogMap_includesSafeSecurityFieldsAndMasksSecrets() {
+    DataSource dataSource = new DataSource();
+    dataSource.setOAuthSAImpersonationEmail("impersonated@proj.iam.gserviceaccount.com");
+    dataSource.setPrivateServiceConnect("BIGQUERY=https://psc.internal");
+    dataSource.setGcpTelemetryProjectId("telemetry-proj");
+    dataSource.setGcpTelemetryCredentials("raw-telemetry-secret");
+    dataSource.setOAuthP12Password("raw-p12-secret");
+    dataSource.setOAuth2TokenUri("https://oauth2.internal/token");
+    dataSource.setByoidCredentialSource("{\"headers\":{\"Authorization\":\"Bearer secret\"}}");
+
+    Map<String, String> maskedProperties = dataSource.toMaskedLogMap();
+    assertEquals(
+        "impersonated@proj.iam.gserviceaccount.com",
+        maskedProperties.get(BigQueryJdbcUrlUtility.OAUTH_SA_IMPERSONATION_EMAIL_PROPERTY_NAME));
+    assertEquals(
+        "BIGQUERY=https://psc.internal",
+        maskedProperties.get(BigQueryJdbcUrlUtility.PRIVATE_SERVICE_CONNECT_PROPERTY_NAME));
+    assertEquals(
+        "telemetry-proj",
+        maskedProperties.get(BigQueryJdbcUrlUtility.GCP_TELEMETRY_PROJECT_ID_PROPERTY_NAME));
+    assertEquals(
+        "*****",
+        maskedProperties.get(BigQueryJdbcUrlUtility.GCP_TELEMETRY_CREDENTIALS_PROPERTY_NAME));
+    assertEquals(
+        "*****", maskedProperties.get(BigQueryJdbcUrlUtility.OAUTH_P12_PASSWORD_PROPERTY_NAME));
+    assertEquals(
+        "*****", maskedProperties.get(BigQueryJdbcUrlUtility.OAUTH2_TOKEN_URI_PROPERTY_NAME));
+    assertEquals(
+        "*****",
+        maskedProperties.get(BigQueryJdbcUrlUtility.BYOID_CREDENTIAL_SOURCE_PROPERTY_NAME));
+  }
+
+  @Test
+  public void testCreateTelemetryTransportConfig_propagatesConnectionTransportSettings()
+      throws Exception {
+    String trustStorePath = TestUtilities.getTestResourcePath("test_truststore_withpass.jks");
+    String url =
+        getUriOAuthToken()
+            .append("ProjectId", "test-project")
+            .append("universeDomain", "apis-tpczero.goog")
+            .append("EndpointOverrides", "OAUTH2=https://oauth.custom.test/token")
+            .append("ProxyHost", "127.0.0.1")
+            .append("ProxyPort", "8080")
+            .append("ProxyUid", "puser")
+            .append("ProxyPwd", "ppass")
+            .append("SSLTrustStore", trustStorePath)
+            .append("SSLTrustStorePwd", "testpassword")
+            .append("SSLTrustStoreType", "JKS")
+            .toString();
+
+    try (BigQueryConnection conn = new BigQueryConnection(url)) {
+      TelemetryTransportConfig config = conn.createTelemetryTransportConfig();
+      assertEquals("test-project", config.projectId);
+      assertNotNull(config.fallbackCredentials);
+      assertEquals("apis-tpczero.goog", config.universeDomain);
+      assertEquals("https://oauth.custom.test/token", config.overrideProperties.get("OAUTH2"));
+      assertEquals("apis-tpczero.goog", config.overrideProperties.get("universeDomain"));
+      assertEquals(
+          BigQueryJdbcOAuthUtility.AuthType.PRE_GENERATED_TOKEN.name(),
+          config.authProperties.get(BigQueryJdbcUrlUtility.OAUTH_TYPE_PROPERTY_NAME));
+      assertEquals("127.0.0.1", config.proxyProperties.get("ProxyHost"));
+      assertEquals("8080", config.proxyProperties.get("ProxyPort"));
+      assertEquals("puser", config.proxyProperties.get("ProxyUid"));
+      assertEquals("ppass", config.proxyProperties.get("ProxyPwd"));
+      assertEquals(trustStorePath, config.sslTrustStorePath);
+      assertEquals("testpassword", config.sslTrustStorePassword);
+      assertEquals("JKS", config.sslTrustStoreType);
+      assertNotNull(config.httpTransportFactory);
+      assertNotNull(config.transportChannelProvider);
+    }
+  }
+
+  private static DataSource serviceAccountDataSource(
+      String email, String projectId, String universeDomain) throws Exception {
+    String saJson = buildServiceAccountJson(email, projectId, universeDomain).toString();
+    DataSource ds = DataSource.fromUrl(BASE_URL);
+    ds.setOAuthType(0);
+    ds.setOAuthServiceAcctEmail(email);
+    ds.setOAuthPvtKey(saJson);
+    ds.setProjectId(projectId);
+    return ds;
+  }
+
+  @Test
+  public void testConnect_authenticatedProxyWithTraceExporterThrowsCheckedSqlException()
+      throws Exception {
+    DataSource ds =
+        serviceAccountDataSource("sa@test-proj.iam.gserviceaccount.com", "test-proj", null);
+    ds.setProxyHost("127.0.0.1");
+    ds.setProxyPort("8080");
+    ds.setProxyUid("proxy-user");
+    ds.setProxyPwd("proxy-pass");
+    ds.setEnableGcpTraceExporter(true);
+
+    BigQueryJdbcException ex =
+        assertThrows(BigQueryJdbcException.class, () -> new BigQueryConnection(BASE_URL, ds));
+    assertTrue(ex.getMessage().contains("authenticated HTTP proxies"));
+    assertTrue(ex.getMessage().contains("useGlobalOpenTelemetry=true"));
+  }
+
+  @Test
+  public void testConnect_universeDomainMismatchWithTraceExporterThrowsCheckedSqlException()
+      throws Exception {
+    DataSource ds =
+        serviceAccountDataSource(
+            "sa@tpc-proj.iam.gserviceaccount.com", "tpc-proj", "apis-tpczero.goog");
+    ds.setEnableGcpTraceExporter(true);
+
+    BigQueryJdbcException ex =
+        assertThrows(BigQueryJdbcException.class, () -> new BigQueryConnection(BASE_URL, ds));
+    assertTrue(ex.getMessage().contains("googleapis.com"));
+    assertTrue(ex.getMessage().contains("apis-tpczero.goog"));
+  }
+
+  @Test
+  public void testConnect_unsupportedAuthTypeWithTraceExporterThrowsCheckedSqlException()
+      throws Exception {
+    DataSource ds = DataSource.fromUrl(getUriOAuthToken().append("ProjectId", "p").toString());
+    ds.setEnableGcpTraceExporter(true);
+
+    BigQueryJdbcException ex =
+        assertThrows(BigQueryJdbcException.class, () -> new BigQueryConnection(BASE_URL, ds));
+    assertTrue(ex.getMessage().contains("Application Default Credentials"));
+  }
+
+  @Test
+  public void testConnect_externalOtelSkipsBuiltInTraceAuthValidation() throws Exception {
+    DataSource customDs =
+        DataSource.fromUrl(getUriOAuthToken().append("ProjectId", "p").toString());
+    customDs.setEnableGcpTraceExporter(true);
+    customDs.setCustomOpenTelemetry(otelTesting.getOpenTelemetry());
+
+    try (BigQueryConnection conn = new BigQueryConnection(BASE_URL, customDs)) {
+      assertSame(
+          otelTesting.getOpenTelemetry(),
+          BigQueryJdbcOpenTelemetry.getConnectionConfig(conn.getConnectionId()).openTelemetry);
+    }
+
+    DataSource globalDs =
+        DataSource.fromUrl(getUriOAuthToken().append("ProjectId", "p").toString());
+    globalDs.setEnableGcpTraceExporter(true);
+    globalDs.setUseGlobalOpenTelemetry(true);
+
+    try (BigQueryConnection conn = new BigQueryConnection(BASE_URL, globalDs)) {
+      assertSame(
+          GlobalOpenTelemetry.get(),
+          BigQueryJdbcOpenTelemetry.getConnectionConfig(conn.getConnectionId()).openTelemetry);
+    }
+  }
+
+  @Test
+  public void testConnect_externalAccountAuthAllowsBuiltInTraceExporter() throws Exception {
+    Path tokenFile = Files.createTempFile("jdbc-wif-token", ".txt");
+    try {
+      Files.write(tokenFile, "dummy-subject-token".getBytes(StandardCharsets.UTF_8));
+      String wifJson =
+          "{\"type\":\"external_account\","
+              + "\"audience\":\"//iam.googleapis.com/projects/1/locations/global/workloadIdentityPools/p/providers/pr\","
+              + "\"subject_token_type\":\"urn:ietf:params:oauth:token-type:jwt\","
+              + "\"token_url\":\"https://sts.googleapis.com/v1/token\","
+              + "\"credential_source\":{\"file\":\""
+              + tokenFile.toAbsolutePath().toString().replace("\\", "\\\\")
+              + "\"}}";
+      DataSource ds = DataSource.fromUrl(getUriOAuthExternal().append("ProjectId", "p").toString());
+      ds.setOAuthPvtKey(wifJson);
+      ds.setEnableGcpTraceExporter(true);
+
+      BigQueryJdbcOpenTelemetry.shutdownAllSdks();
+      try (BigQueryConnection conn = new BigQueryConnection(BASE_URL, ds)) {
+        assertEquals(1, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+      }
+      assertEquals(0, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+    } finally {
+      Files.deleteIfExists(tokenFile);
+    }
+  }
+
+  @Test
+  public void testConnect_releasesCachedSdkWhenLogWriterCreationFails() throws Exception {
+    BigQueryJdbcOpenTelemetry.shutdownAllSdks();
+    try {
+      DataSource ds =
+          serviceAccountDataSource("sa@cleanup-proj.iam.gserviceaccount.com", "cleanup-proj", null);
+      ds.setEnableGcpTraceExporter(true);
+      ds.setEnableGcpLogExporter(true);
+
+      try (MockedStatic<GcpLogWriter> mockedLogWriter = mockStatic(GcpLogWriter.class)) {
+        mockedLogWriter
+            .when(() -> GcpLogWriter.create(any(), any(TelemetryTransportConfig.class)))
+            .thenThrow(new BigQueryJdbcException("simulated log init failure"));
+
+        BigQueryJdbcException ex =
+            assertThrows(BigQueryJdbcException.class, () -> new BigQueryConnection(BASE_URL, ds));
+        assertTrue(ex.getMessage().contains("simulated log init failure"));
+      }
+      assertEquals(
+          0,
+          BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest(),
+          "Constructor finally must release the cached SDK when GcpLogWriter.create fails");
+    } finally {
+      BigQueryJdbcOpenTelemetry.shutdownAllSdks();
+    }
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  public void testClose_emitsGcpLogWriterAbortWarningBeforeClosingConnectionLogHandler(
+      @TempDir Path tempDir) throws Exception {
+    BigQueryJdbcOpenTelemetry.shutdownAllSdks();
+    try {
+      DataSource ds =
+          serviceAccountDataSource("sa@warn-proj.iam.gserviceaccount.com", "warn-proj", null);
+      ds.setEnableGcpLogExporter(true);
+      ds.setLogLevel("2");
+      ds.setLogPath(tempDir.toString());
+
+      UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable =
+          mock(UnaryCallable.class, withSettings().withoutAnnotations());
+      when(callable.futureCall(any())).thenReturn(SettableApiFuture.create());
+      LoggingClient mockLoggingClient =
+          mock(LoggingClient.class, withSettings().withoutAnnotations());
+      when(mockLoggingClient.writeLogEntriesCallable()).thenReturn(callable);
+      MonitoredResource resource =
+          MonitoredResource.newBuilder()
+              .setType("global")
+              .putLabels("project_id", "warn-proj")
+              .build();
+      GcpLogWriter logWriter = new GcpLogWriter(mockLoggingClient, "warn-proj", resource, 20L);
+
+      String connectionId;
+      BigQueryConnection conn;
+      try (MockedStatic<GcpLogWriter> mockedLogWriter = mockStatic(GcpLogWriter.class)) {
+        mockedLogWriter
+            .when(() -> GcpLogWriter.create(any(), any(TelemetryTransportConfig.class)))
+            .thenReturn(logWriter);
+        conn = new BigQueryConnection(BASE_URL, ds);
+      }
+      try (BigQueryConnection managedConn = conn) {
+        connectionId = managedConn.getConnectionId();
+        logWriter.write(
+            "test-log",
+            LogSeverity.WARNING,
+            Instant.now(),
+            "stuck-write",
+            null,
+            null,
+            false,
+            connectionId);
+      }
+
+      verify(mockLoggingClient, times(1)).shutdownNow();
+      String shortPrefix = connectionId.substring(0, 4);
+      List<Path> logFiles;
+      try (Stream<Path> files = Files.list(tempDir)) {
+        logFiles =
+            files
+                .filter(p -> p.getFileName().toString().endsWith("-" + shortPrefix + ".log"))
+                .collect(Collectors.toList());
+      }
+      assertEquals(1, logFiles.size(), "Expected per-connection log file for closed connection");
+      String logContents = new String(Files.readAllBytes(logFiles.get(0)), StandardCharsets.UTF_8);
+      assertTrue(
+          logContents.contains(
+              "Cloud Logging flush did not complete before close; aborting 1 pending write(s)."),
+          "Abort warning from GcpLogWriter.close() must be written before MDC/handler teardown;"
+              + " got:\n"
+              + logContents);
+    } finally {
+      BigQueryJdbcOpenTelemetry.shutdownAllSdks();
     }
   }
 }

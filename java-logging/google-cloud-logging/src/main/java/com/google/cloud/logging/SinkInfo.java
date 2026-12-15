@@ -32,10 +32,10 @@ import java.util.regex.Pattern;
  * project, a filter for choosing the log entries to export and a destination for the log entries.
  *
  * <p>Sink destination can be a Google Cloud Storage bucket (see {@link
- * Destination.BucketDestination}), a Google Cloud BigQuery dataset (see {@link
- * Destination.DatasetDestination}), a Google Cloud Pub/Sub topic (see {@link
- * Destination.TopicDestination}), or a Cloud Logging bucket (see {@link
- * Destination.LoggingBucketDestination}).
+ * SinkInfo.Destination.BucketDestination}), a Google Cloud BigQuery dataset (see {@link
+ * SinkInfo.Destination.DatasetDestination}), a Google Cloud Pub/Sub topic (see {@link
+ * SinkInfo.Destination.TopicDestination}), or a Cloud Logging bucket (see {@link
+ * SinkInfo.Destination.LoggingBucketDestination}).
  *
  * @see <a href="https://cloud.google.com/logging/docs/api/tasks/exporting-logs#about_sinks">About
  *     Sinks</a>
@@ -506,13 +506,13 @@ public class SinkInfo implements Serializable {
     public abstract Builder setName(String name);
 
     /**
-     * Sets the export destination. Use a {@link Destination.BucketDestination} object to create a
-     * sink that exports logs to a Google Cloud Storage bucket. Use a {@link
-     * Destination.DatasetDestination} object to create a sink that exports logs to a Google Cloud
-     * BigQuery dataset. Use a {@link Destination.TopicDestination} object to create a sink that
-     * exports logs to a Google Cloud Pub/Sub topic. Use a {@link
-     * Destination.LoggingBucketDestination} object to create a sink that exports logs to a Cloud
-     * Logging bucket.
+     * Sets the export destination. Use a {@link SinkInfo.Destination.BucketDestination} object to
+     * create a sink that exports logs to a Google Cloud Storage bucket. Use a {@link
+     * SinkInfo.Destination.DatasetDestination} object to create a sink that exports logs to a
+     * Google Cloud BigQuery dataset. Use a {@link SinkInfo.Destination.TopicDestination} object to
+     * create a sink that exports logs to a Google Cloud Pub/Sub topic. Use a {@link
+     * SinkInfo.Destination.LoggingBucketDestination} object to create a sink that exports logs to a
+     * Cloud Logging bucket.
      *
      * @see <a href="https://cloud.google.com/logging/docs/api/tasks/exporting-logs#about_sinks">
      *     Exporting Logs</a>
@@ -522,8 +522,8 @@ public class SinkInfo implements Serializable {
     /**
      * Sets an advanced logs filter. Only log entries matching that filter are exported. The filter
      * must be consistent with the log entry format specified with {@link
-     * #setVersionFormat(VersionFormat)}, regardless of the format of the log entry that was
-     * originally written to Cloud Logging. Example (V2 format): {@code
+     * #setVersionFormat(SinkInfo.VersionFormat)}, regardless of the format of the log entry that
+     * was originally written to Cloud Logging. Example (V2 format): {@code
      * logName=projects/my-projectid/logs/syslog AND severity>=ERROR}.
      *
      * @see <a href="https://cloud.google.com/logging/docs/view/advanced_filters">Advanced Log
@@ -612,12 +612,13 @@ public class SinkInfo implements Serializable {
   }
 
   /**
-   * Returns the export destination. This method returns a {@link Destination.BucketDestination} for
-   * sinks that export logs to Google Cloud Storage buckets. Returns {@link
-   * Destination.DatasetDestination} for sinks that export logs to Google Cloud BigQuery datasets.
-   * Returns {@link Destination.TopicDestination} for sinks that export logs to Google Cloud Pub/Sub
-   * topics. Returns {@link Destination.LoggingBucketDestination} for sinks that export logs to
-   * Cloud Logging buckets.
+   * Returns the export destination. This method returns a {@link
+   * SinkInfo.Destination.BucketDestination} for sinks that export logs to Google Cloud Storage
+   * buckets. Returns {@link SinkInfo.Destination.DatasetDestination} for sinks that export logs to
+   * Google Cloud BigQuery datasets. Returns {@link SinkInfo.Destination.TopicDestination} for sinks
+   * that export logs to Google Cloud Pub/Sub topics. Returns {@link
+   * SinkInfo.Destination.LoggingBucketDestination} for sinks that export logs to Cloud Logging
+   * buckets.
    *
    * @see <a href="https://cloud.google.com/logging/docs/api/tasks/exporting-logs#about_sinks">
    *     Exporting Logs</a>

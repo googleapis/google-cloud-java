@@ -52,6 +52,7 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.ObjectInputStream;
 import java.io.ObjectOutputStream;
+import java.lang.reflect.Field;
 import java.nio.charset.StandardCharsets;
 import java.util.Map;
 import java.util.Set;
@@ -313,12 +314,23 @@ class ServiceOptionsTest {
   }
 
   static class TestServiceOptions extends ServiceOptions<TestService, TestServiceOptions> {
-    private static class Builder
-        extends ServiceOptions.Builder<TestService, TestServiceOptions, Builder> {
-      private Builder() {}
+    private static final long serialVersionUID = 1L;
 
-      private Builder(TestServiceOptions options) {
+    private final String envUniverseDomain;
+
+    static class Builder extends ServiceOptions.Builder<TestService, TestServiceOptions, Builder> {
+      private String envUniverseDomain;
+
+      Builder() {}
+
+      Builder(TestServiceOptions options) {
         super(options);
+        this.envUniverseDomain = options.envUniverseDomain;
+      }
+
+      Builder setEnvUniverseDomain(String envUniverseDomain) {
+        this.envUniverseDomain = envUniverseDomain;
+        return this;
       }
 
       @Override
@@ -333,6 +345,12 @@ class ServiceOptionsTest {
           TestServiceRpcFactory.class,
           builder,
           new TestServiceDefaults());
+      this.envUniverseDomain = builder.envUniverseDomain;
+    }
+
+    @Override
+    String getUniverseDomainFromEnv() {
+      return envUniverseDomain;
     }
 
     private static class TestServiceDefaults
@@ -376,6 +394,77 @@ class ServiceOptionsTest {
     @Override
     public int hashCode() {
       return baseHashCode();
+    }
+  }
+
+  static class DynamicHostTestServiceOptions extends TestServiceOptions {
+    private static final long serialVersionUID = 1L;
+
+    private static class Builder extends TestServiceOptions.Builder {
+      private Builder() {}
+
+      private Builder(DynamicHostTestServiceOptions options) {
+        super(options);
+      }
+
+      @Override
+      protected DynamicHostTestServiceOptions build() {
+        return new DynamicHostTestServiceOptions(this);
+      }
+    }
+
+    private DynamicHostTestServiceOptions(Builder builder) {
+      super(builder);
+    }
+
+    @Override
+    protected String getDefaultHost() {
+      return getResolvedHost("dynamic");
+    }
+
+    @Override
+    public Builder toBuilder() {
+      return new Builder(this);
+    }
+
+    private static Builder newBuilder() {
+      return new Builder();
+    }
+  }
+
+  static class StaticDefaultHostTestServiceOptions extends TestServiceOptions {
+    private static final long serialVersionUID = 1L;
+    private static final String SERVICE_DEFAULT_HOST = "https://static-service.googleapis.com";
+
+    private static class Builder extends TestServiceOptions.Builder {
+      private Builder() {}
+
+      private Builder(StaticDefaultHostTestServiceOptions options) {
+        super(options);
+      }
+
+      @Override
+      protected StaticDefaultHostTestServiceOptions build() {
+        return new StaticDefaultHostTestServiceOptions(this);
+      }
+    }
+
+    private StaticDefaultHostTestServiceOptions(Builder builder) {
+      super(builder);
+    }
+
+    @Override
+    protected String getDefaultHost() {
+      return SERVICE_DEFAULT_HOST;
+    }
+
+    @Override
+    public Builder toBuilder() {
+      return new Builder(this);
+    }
+
+    private static Builder newBuilder() {
+      return new Builder();
     }
   }
 
@@ -721,6 +810,247 @@ class ServiceOptionsTest {
 
     assertThat(defaultOptions.hasValidUniverseDomain()).isTrue();
     assertThat(customOptions.hasValidUniverseDomain()).isFalse();
+  }
+
+  @Test
+  void testResolveUniverseDomain_unset_defaultsToGoogleDefaultUniverse() {
+    TestServiceOptions options = TestServiceOptions.newBuilder().setProjectId("project-id").build();
+
+    assertThat(options.resolveUniverseDomain()).isEqualTo("googleapis.com");
+  }
+
+  @Test
+  void testResolveUniverseDomain_envVarSet_returnsEnvVar() {
+    TestServiceOptions options =
+        TestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setEnvUniverseDomain("env.example.com")
+            .build();
+
+    assertThat(options.resolveUniverseDomain()).isEqualTo("env.example.com");
+  }
+
+  @Test
+  void testResolveUniverseDomain_explicitAndEnvVarSet_prefersExplicit() {
+    TestServiceOptions options =
+        TestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setUniverseDomain("explicit.example.com")
+            .setEnvUniverseDomain("env.example.com")
+            .build();
+
+    assertThat(options.resolveUniverseDomain()).isEqualTo("explicit.example.com");
+  }
+
+  @Test
+  void testResolveUniverseDomain_emptyExplicitWithEnvVar_throwsIllegalArgumentException() {
+    TestServiceOptions options =
+        TestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setUniverseDomain("")
+            .setEnvUniverseDomain("env.example.com")
+            .build();
+
+    IllegalArgumentException exception =
+        assertThrows(IllegalArgumentException.class, options::resolveUniverseDomain);
+    assertThat(exception.getMessage()).isEqualTo("The universe domain cannot be empty");
+  }
+
+  @Test
+  void testResolveUniverseDomain_emptyEnvVar_throwsIllegalArgumentException() {
+    TestServiceOptions options =
+        TestServiceOptions.newBuilder().setProjectId("project-id").setEnvUniverseDomain("").build();
+
+    IllegalArgumentException exception =
+        assertThrows(IllegalArgumentException.class, options::resolveUniverseDomain);
+    assertThat(exception.getMessage()).isEqualTo("The universe domain cannot be empty");
+  }
+
+  @Test
+  void testGetResolvedHost_usesEnvVar() {
+    TestServiceOptions options =
+        TestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setEnvUniverseDomain("env.example.com")
+            .build();
+
+    assertThat(options.getResolvedHost("service")).isEqualTo("https://service.env.example.com");
+  }
+
+  @Test
+  void testGetResolvedApiaryHost_usesEnvVar() {
+    TestServiceOptions options =
+        TestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setEnvUniverseDomain("env.example.com")
+            .build();
+
+    assertThat(options.getResolvedApiaryHost("service"))
+        .isEqualTo("https://service.env.example.com/");
+  }
+
+  @Test
+  void testGetResolvedHost_staticSubclassDefaultHost_resolvesFromUniverseDomain() {
+    TestServiceOptions options =
+        StaticDefaultHostTestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setEnvUniverseDomain("env.example.com")
+            .build();
+
+    assertThat(options.hasExplicitHost()).isFalse();
+    assertThat(options.getResolvedHost("static-service"))
+        .isEqualTo("https://static-service.env.example.com");
+  }
+
+  @Test
+  void testGetResolvedHost_explicitDefaultHost_resolvesFromUniverseDomain() {
+    TestServiceOptions options =
+        TestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setHost("https://www.googleapis.com")
+            .setUniverseDomain("custom.example.com")
+            .build();
+
+    assertThat(options.hasExplicitHost()).isTrue();
+    assertThat(options.getResolvedHost("service")).isEqualTo("https://service.custom.example.com");
+  }
+
+  @Test
+  void testGetResolvedApiaryHost_emptyEnvVarWithExplicitHost_throwsIllegalArgumentException() {
+    TestServiceOptions options =
+        TestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setHost("https://custom.example.com/")
+            .setEnvUniverseDomain("")
+            .build();
+
+    IllegalArgumentException exception =
+        assertThrows(
+            IllegalArgumentException.class, () -> options.getResolvedApiaryHost("service"));
+    assertThat(exception.getMessage()).isEqualTo("The universe domain cannot be empty");
+  }
+
+  @Test
+  void testHasValidUniverseDomain_envVarMatchesCredentials_returnsTrue() throws IOException {
+    TestServiceOptions options =
+        TestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setEnvUniverseDomain("random.com")
+            .setCredentials(credentialsNotInGDU)
+            .build();
+
+    assertThat(options.hasValidUniverseDomain()).isTrue();
+  }
+
+  @Test
+  void testHasValidUniverseDomain_envVarMismatchesCredentials_returnsFalse() throws IOException {
+    TestServiceOptions options =
+        TestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setEnvUniverseDomain("random.com")
+            .setCredentials(credentials)
+            .build();
+
+    assertThat(options.hasValidUniverseDomain()).isFalse();
+  }
+
+  @Test
+  void testHasValidUniverseDomain_emptyUniverseDomainWithApiKey_throwsIllegalArgumentException() {
+    TestServiceOptions options =
+        TestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setUniverseDomain("")
+            .setCredentials(ApiKeyCredentials.create("test-api-key"))
+            .build();
+
+    IllegalArgumentException exception =
+        assertThrows(IllegalArgumentException.class, options::hasValidUniverseDomain);
+    assertThat(exception.getMessage()).isEqualTo("The universe domain cannot be empty");
+  }
+
+  @Test
+  void testToBuilder_defaultHost_recomputesHostForNewUniverseDomain() {
+    TestServiceOptions original =
+        DynamicHostTestServiceOptions.newBuilder().setProjectId("project-id").build();
+
+    TestServiceOptions rebuilt =
+        original.toBuilder().setUniverseDomain("custom.example.com").build();
+
+    assertThat(rebuilt.hasExplicitHost()).isFalse();
+    assertThat(rebuilt.getHost()).isEqualTo("https://dynamic.custom.example.com");
+  }
+
+  @Test
+  void testToBuilder_explicitHost_preservesHostForNewUniverseDomain() {
+    TestServiceOptions original =
+        DynamicHostTestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setHost("https://override.example.com")
+            .build();
+
+    TestServiceOptions rebuilt =
+        original.toBuilder().setUniverseDomain("custom.example.com").build();
+
+    assertThat(rebuilt.hasExplicitHost()).isTrue();
+    assertThat(rebuilt.getHost()).isEqualTo("https://override.example.com");
+  }
+
+  @Test
+  void testSerialization_legacyStreamDefaultHost_infersNonExplicitHost() throws Exception {
+    TestServiceOptions original =
+        DynamicHostTestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setCredentials(NoCredentials.getInstance())
+            .setServiceFactory(new PublicTestServiceFactory())
+            .setServiceRpcFactory(new PublicTestServiceRpcFactory())
+            .setTransportOptions(new SerializableTransportOptions())
+            .build();
+
+    TestServiceOptions deserialized = roundTripLegacySerialize(original);
+
+    assertThat(deserialized.hasExplicitHost()).isFalse();
+    assertThat(deserialized.toBuilder().setUniverseDomain("custom.example.com").build().getHost())
+        .isEqualTo("https://dynamic.custom.example.com");
+  }
+
+  @Test
+  void testSerialization_legacyStreamExplicitHost_infersExplicitHost() throws Exception {
+    TestServiceOptions original =
+        DynamicHostTestServiceOptions.newBuilder()
+            .setProjectId("project-id")
+            .setHost("https://override.example.com")
+            .setCredentials(NoCredentials.getInstance())
+            .setServiceFactory(new PublicTestServiceFactory())
+            .setServiceRpcFactory(new PublicTestServiceRpcFactory())
+            .setTransportOptions(new SerializableTransportOptions())
+            .build();
+
+    TestServiceOptions deserialized = roundTripLegacySerialize(original);
+
+    assertThat(deserialized.hasExplicitHost()).isTrue();
+    assertThat(deserialized.toBuilder().setUniverseDomain("custom.example.com").build().getHost())
+        .isEqualTo("https://override.example.com");
+  }
+
+  private static TestServiceOptions roundTripLegacySerialize(TestServiceOptions options)
+      throws Exception {
+    // Simulate streams serialized before hasExplicitHost existed (deserialized as null).
+    Field hasExplicitHostField = ServiceOptions.class.getDeclaredField("hasExplicitHost");
+    hasExplicitHostField.setAccessible(true);
+    hasExplicitHostField.set(options, null);
+    return roundTripSerialize(options);
+  }
+
+  @SuppressWarnings("unchecked")
+  private static <T> T roundTripSerialize(T object) throws IOException, ClassNotFoundException {
+    ByteArrayOutputStream baos = new ByteArrayOutputStream();
+    try (ObjectOutputStream oos = new ObjectOutputStream(baos)) {
+      oos.writeObject(object);
+    }
+    try (ObjectInputStream ois =
+        new ObjectInputStream(new ByteArrayInputStream(baos.toByteArray()))) {
+      return (T) ois.readObject();
+    }
   }
 
   @Test

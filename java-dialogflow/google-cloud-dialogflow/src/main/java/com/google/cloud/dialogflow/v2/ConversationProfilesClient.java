@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ConversationProfilesClient conversationProfilesClient =
  *     ConversationProfilesClient.create()) {
  *   ConversationProfileName name =
@@ -189,7 +189,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> setSuggestionFeatureConfigAsync(SetSuggestionFeatureConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> setSuggestionFeatureConfigAsync(String conversationProfile)
  *           <li><p> setSuggestionFeatureConfigAsync(String conversationProfile, Participant.Role participantRole, HumanAgentAssistantConfig.SuggestionFeatureConfig suggestionFeatureConfig)
@@ -211,7 +211,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> clearSuggestionFeatureConfigAsync(ClearSuggestionFeatureConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> clearSuggestionFeatureConfigAsync(String conversationProfile)
  *           <li><p> clearSuggestionFeatureConfigAsync(String conversationProfile, Participant.Role participantRole, SuggestionFeature.Type suggestionFeatureType)
@@ -259,8 +259,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ConversationProfilesSettings
  * to create(). For example:
@@ -272,13 +273,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ConversationProfilesSettings conversationProfilesSettings =
  *     ConversationProfilesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ConversationProfilesClient conversationProfilesClient =
  *     ConversationProfilesClient.create(conversationProfilesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conversationProfilesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -288,11 +292,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ConversationProfilesSettings conversationProfilesSettings =
  *     ConversationProfilesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ConversationProfilesClient conversationProfilesClient =
  *     ConversationProfilesClient.create(conversationProfilesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conversationProfilesClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -303,11 +310,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ConversationProfilesSettings conversationProfilesSettings =
  *     ConversationProfilesSettings.newHttpJsonBuilder().build();
  * ConversationProfilesClient conversationProfilesClient =
  *     ConversationProfilesClient.create(conversationProfilesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conversationProfilesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -399,7 +408,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -434,7 +443,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -469,7 +478,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -501,7 +510,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ListConversationProfilesRequest request =
@@ -536,7 +545,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ListConversationProfilesRequest request =
@@ -561,7 +570,14 @@ public class ConversationProfilesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the list of all conversation profiles in the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConversationProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversationProfilesSettings}.
+   *
+   * <p>Returns the list of all conversation profiles in the specified project.
    *
    * <p>Sample code:
    *
@@ -570,7 +586,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ListConversationProfilesRequest request =
@@ -611,7 +627,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ConversationProfileName name =
@@ -645,7 +661,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   String name =
@@ -678,7 +694,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   GetConversationProfileRequest request =
@@ -701,7 +717,14 @@ public class ConversationProfilesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified conversation profile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConversationProfile(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversationProfilesSettings}.
+   *
+   * <p>Retrieves the specified conversation profile.
    *
    * <p>Sample code:
    *
@@ -710,7 +733,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   GetConversationProfileRequest request =
@@ -750,7 +773,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -793,7 +816,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -836,7 +859,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -879,7 +902,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   CreateConversationProfileRequest request =
@@ -901,7 +924,14 @@ public class ConversationProfilesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a conversation profile in the specified project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createConversationProfile(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversationProfilesSettings}.
+   *
+   * <p>Creates a conversation profile in the specified project.
    *
    * <p>[ConversationProfile.create_time][google.cloud.dialogflow.v2.ConversationProfile.create_time]
    * and
@@ -917,7 +947,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   CreateConversationProfileRequest request =
@@ -955,7 +985,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ConversationProfile conversationProfile = ConversationProfile.newBuilder().build();
@@ -997,7 +1027,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   UpdateConversationProfileRequest request =
@@ -1019,7 +1049,14 @@ public class ConversationProfilesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the specified conversation profile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateConversationProfile(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversationProfilesSettings}.
+   *
+   * <p>Updates the specified conversation profile.
    *
    * <p>[ConversationProfile.create_time][google.cloud.dialogflow.v2.ConversationProfile.create_time]
    * and
@@ -1035,7 +1072,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   UpdateConversationProfileRequest request =
@@ -1066,7 +1103,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ConversationProfileName name =
@@ -1100,7 +1137,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   String name =
@@ -1133,7 +1170,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   DeleteConversationProfileRequest request =
@@ -1156,7 +1193,14 @@ public class ConversationProfilesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified conversation profile.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteConversationProfile(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversationProfilesSettings}.
+   *
+   * <p>Deletes the specified conversation profile.
    *
    * <p>Sample code:
    *
@@ -1165,7 +1209,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   DeleteConversationProfileRequest request =
@@ -1206,6 +1250,16 @@ public class ConversationProfilesClient implements BackgroundResource {
    * existing long running operation before sending such request, otherwise the request will be
    * rejected.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1213,7 +1267,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   String conversationProfile = "conversationProfile1691597734";
@@ -1225,7 +1279,6 @@ public class ConversationProfilesClient implements BackgroundResource {
    * @param conversationProfile Required. The Conversation Profile to add or update the suggestion
    *     feature config. Format: `projects/&lt;Project ID&gt;/locations/&lt;Location
    *     ID&gt;/conversationProfiles/&lt;Conversation Profile ID&gt;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ConversationProfile, SetSuggestionFeatureConfigOperationMetadata>
       setSuggestionFeatureConfigAsync(String conversationProfile) {
@@ -1255,6 +1308,16 @@ public class ConversationProfilesClient implements BackgroundResource {
    * existing long running operation before sending such request, otherwise the request will be
    * rejected.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1262,7 +1325,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   String conversationProfile = "conversationProfile1691597734";
@@ -1283,7 +1346,6 @@ public class ConversationProfilesClient implements BackgroundResource {
    * @param participantRole Required. The participant role to add or update the suggestion feature
    *     config. Only HUMAN_AGENT or END_USER can be used.
    * @param suggestionFeatureConfig Required. The suggestion feature config to add or update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ConversationProfile, SetSuggestionFeatureConfigOperationMetadata>
       setSuggestionFeatureConfigAsync(
@@ -1318,6 +1380,16 @@ public class ConversationProfilesClient implements BackgroundResource {
    * existing long running operation before sending such request, otherwise the request will be
    * rejected.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1325,7 +1397,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   SetSuggestionFeatureConfigRequest request =
@@ -1340,7 +1412,6 @@ public class ConversationProfilesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ConversationProfile, SetSuggestionFeatureConfigOperationMetadata>
       setSuggestionFeatureConfigAsync(SetSuggestionFeatureConfigRequest request) {
@@ -1349,7 +1420,16 @@ public class ConversationProfilesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds or updates a suggestion feature in a conversation profile. If the conversation profile
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code setSuggestionFeatureConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConversationProfilesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Adds or updates a suggestion feature in a conversation profile. If the conversation profile
    * contains the type of suggestion feature for the participant role, it will update it. Otherwise
    * it will insert the suggestion feature.
    *
@@ -1373,7 +1453,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   SetSuggestionFeatureConfigRequest request =
@@ -1401,7 +1481,16 @@ public class ConversationProfilesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds or updates a suggestion feature in a conversation profile. If the conversation profile
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code setSuggestionFeatureConfigAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConversationProfilesSettings}.
+   *
+   * <p>Adds or updates a suggestion feature in a conversation profile. If the conversation profile
    * contains the type of suggestion feature for the participant role, it will update it. Otherwise
    * it will insert the suggestion feature.
    *
@@ -1425,7 +1514,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   SetSuggestionFeatureConfigRequest request =
@@ -1458,6 +1547,16 @@ public class ConversationProfilesClient implements BackgroundResource {
    * [ClearSuggestionFeatureConfigOperationMetadata][google.cloud.dialogflow.v2.ClearSuggestionFeatureConfigOperationMetadata]
    * - `response`: [ConversationProfile][google.cloud.dialogflow.v2.ConversationProfile]
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1465,7 +1564,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   String conversationProfile = "conversationProfile1691597734";
@@ -1477,7 +1576,6 @@ public class ConversationProfilesClient implements BackgroundResource {
    * @param conversationProfile Required. The Conversation Profile to add or update the suggestion
    *     feature config. Format: `projects/&lt;Project ID&gt;/locations/&lt;Location
    *     ID&gt;/conversationProfiles/&lt;Conversation Profile ID&gt;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ConversationProfile, ClearSuggestionFeatureConfigOperationMetadata>
       clearSuggestionFeatureConfigAsync(String conversationProfile) {
@@ -1500,6 +1598,16 @@ public class ConversationProfilesClient implements BackgroundResource {
    * [ClearSuggestionFeatureConfigOperationMetadata][google.cloud.dialogflow.v2.ClearSuggestionFeatureConfigOperationMetadata]
    * - `response`: [ConversationProfile][google.cloud.dialogflow.v2.ConversationProfile]
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1507,7 +1615,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   String conversationProfile = "conversationProfile1691597734";
@@ -1527,7 +1635,6 @@ public class ConversationProfilesClient implements BackgroundResource {
    * @param participantRole Required. The participant role to remove the suggestion feature config.
    *     Only HUMAN_AGENT or END_USER can be used.
    * @param suggestionFeatureType Required. The type of the suggestion feature to remove.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ConversationProfile, ClearSuggestionFeatureConfigOperationMetadata>
       clearSuggestionFeatureConfigAsync(
@@ -1555,6 +1662,16 @@ public class ConversationProfilesClient implements BackgroundResource {
    * [ClearSuggestionFeatureConfigOperationMetadata][google.cloud.dialogflow.v2.ClearSuggestionFeatureConfigOperationMetadata]
    * - `response`: [ConversationProfile][google.cloud.dialogflow.v2.ConversationProfile]
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1562,7 +1679,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ClearSuggestionFeatureConfigRequest request =
@@ -1575,7 +1692,6 @@ public class ConversationProfilesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ConversationProfile, ClearSuggestionFeatureConfigOperationMetadata>
       clearSuggestionFeatureConfigAsync(ClearSuggestionFeatureConfigRequest request) {
@@ -1584,7 +1700,16 @@ public class ConversationProfilesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Clears a suggestion feature from a conversation profile for the given participant role.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code clearSuggestionFeatureConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConversationProfilesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Clears a suggestion feature from a conversation profile for the given participant role.
    *
    * <p>This method is a [long-running
    * operation](https://cloud.google.com/dialogflow/es/docs/how/long-running-operations). The
@@ -1601,7 +1726,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ClearSuggestionFeatureConfigRequest request =
@@ -1627,7 +1752,16 @@ public class ConversationProfilesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Clears a suggestion feature from a conversation profile for the given participant role.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code clearSuggestionFeatureConfigAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ConversationProfilesSettings}.
+   *
+   * <p>Clears a suggestion feature from a conversation profile for the given participant role.
    *
    * <p>This method is a [long-running
    * operation](https://cloud.google.com/dialogflow/es/docs/how/long-running-operations). The
@@ -1644,7 +1778,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ClearSuggestionFeatureConfigRequest request =
@@ -1686,7 +1820,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ListLocationsRequest request =
@@ -1732,7 +1866,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ListLocationsRequest request =
@@ -1758,7 +1892,14 @@ public class ConversationProfilesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConversationProfilesSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1779,7 +1920,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   ListLocationsRequest request =
@@ -1820,7 +1961,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -1837,7 +1978,13 @@ public class ConversationProfilesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConversationProfilesSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1846,7 +1993,7 @@ public class ConversationProfilesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConversationProfilesClient conversationProfilesClient =
    *     ConversationProfilesClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();

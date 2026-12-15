@@ -38,7 +38,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (NavConnectServiceClient navConnectServiceClient = NavConnectServiceClient.create()) {
  *   String parent = "parent-995424086";
  *   Trip trip = Trip.newBuilder().build();
@@ -100,8 +100,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of NavConnectServiceSettings to
  * create(). For example:
@@ -113,13 +114,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * NavConnectServiceSettings navConnectServiceSettings =
  *     NavConnectServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * NavConnectServiceClient navConnectServiceClient =
  *     NavConnectServiceClient.create(navConnectServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * navConnectServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -129,11 +133,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * NavConnectServiceSettings navConnectServiceSettings =
  *     NavConnectServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * NavConnectServiceClient navConnectServiceClient =
  *     NavConnectServiceClient.create(navConnectServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * navConnectServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -144,11 +151,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * NavConnectServiceSettings navConnectServiceSettings =
  *     NavConnectServiceSettings.newHttpJsonBuilder().build();
  * NavConnectServiceClient navConnectServiceClient =
  *     NavConnectServiceClient.create(navConnectServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * navConnectServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -216,7 +225,7 @@ public class NavConnectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NavConnectServiceClient navConnectServiceClient = NavConnectServiceClient.create()) {
    *   String parent = "parent-995424086";
    *   Trip trip = Trip.newBuilder().build();
@@ -251,7 +260,7 @@ public class NavConnectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NavConnectServiceClient navConnectServiceClient = NavConnectServiceClient.create()) {
    *   CreateTripRequest request =
    *       CreateTripRequest.newBuilder()
@@ -272,7 +281,13 @@ public class NavConnectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a trip. This must be called before the mobile application can start the trip. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTrip(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link NavConnectServiceSettings}.
+   *
+   * <p>Creates a trip. This must be called before the mobile application can start the trip. The
    * returned trip will have the `auth_token` field set.
    *
    * <p>Sample code:
@@ -282,7 +297,7 @@ public class NavConnectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NavConnectServiceClient navConnectServiceClient = NavConnectServiceClient.create()) {
    *   CreateTripRequest request =
    *       CreateTripRequest.newBuilder()
@@ -311,7 +326,7 @@ public class NavConnectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NavConnectServiceClient navConnectServiceClient = NavConnectServiceClient.create()) {
    *   TripName name = TripName.of("[PROJECT]", "[TRIP]");
    *   Trip response = navConnectServiceClient.getTrip(name);
@@ -339,7 +354,7 @@ public class NavConnectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NavConnectServiceClient navConnectServiceClient = NavConnectServiceClient.create()) {
    *   String name = TripName.of("[PROJECT]", "[TRIP]").toString();
    *   Trip response = navConnectServiceClient.getTrip(name);
@@ -366,7 +381,7 @@ public class NavConnectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NavConnectServiceClient navConnectServiceClient = NavConnectServiceClient.create()) {
    *   GetTripRequest request =
    *       GetTripRequest.newBuilder()
@@ -385,7 +400,13 @@ public class NavConnectServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a trip.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTrip(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link NavConnectServiceSettings}.
+   *
+   * <p>Gets a trip.
    *
    * <p>Sample code:
    *
@@ -394,7 +415,7 @@ public class NavConnectServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (NavConnectServiceClient navConnectServiceClient = NavConnectServiceClient.create()) {
    *   GetTripRequest request =
    *       GetTripRequest.newBuilder()

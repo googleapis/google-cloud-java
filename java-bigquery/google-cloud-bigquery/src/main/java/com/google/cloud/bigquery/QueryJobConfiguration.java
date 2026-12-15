@@ -400,7 +400,8 @@ public final class QueryJobConfiguration extends JobConfiguration {
 
     /**
      * Sets the table where to put query results. If not provided a new table is created. This value
-     * is required if {@link Builder#setAllowLargeResults(Boolean)} is set to {@code true}.
+     * is required if {@link QueryJobConfiguration.Builder#setAllowLargeResults(Boolean)} is set to
+     * {@code true}.
      */
     public Builder setDestinationTable(TableId destinationTable) {
       this.destinationTable = destinationTable;
@@ -493,7 +494,7 @@ public final class QueryJobConfiguration extends JobConfiguration {
 
     /**
      * Sets a priority for the query. If not specified the priority is assumed to be {@link
-     * Priority#INTERACTIVE}.
+     * QueryJobConfiguration.Priority#INTERACTIVE}.
      */
     public Builder setPriority(Priority priority) {
       this.priority = priority;
@@ -513,7 +514,7 @@ public final class QueryJobConfiguration extends JobConfiguration {
     /**
      * Sets whether the job is enabled to create arbitrarily large results. If {@code true} the
      * query is allowed to create large results at a slight cost in performance. If {@code true}
-     * {@link Builder#setDestinationTable(TableId)} must be provided.
+     * {@link QueryJobConfiguration.Builder#setDestinationTable(TableId)} must be provided.
      *
      * @see <a
      *     href="https://docs.cloud.google.com/bigquery/docs/writing-results#large-results">Returning
@@ -527,7 +528,8 @@ public final class QueryJobConfiguration extends JobConfiguration {
     /**
      * Sets whether to look for the result in the query cache. The query cache is a best-effort
      * cache that will be flushed whenever tables in the query are modified. Moreover, the query
-     * cache is only available when {@link Builder#setDestinationTable(TableId)} is not set.
+     * cache is only available when {@link
+     * QueryJobConfiguration.Builder#setDestinationTable(TableId)} is not set.
      *
      * @see <a href="https://docs.cloud.google.com/bigquery/docs/cached-results">Query Caching</a>
      */
@@ -538,8 +540,8 @@ public final class QueryJobConfiguration extends JobConfiguration {
 
     /**
      * Sets whether nested and repeated fields should be flattened. If set to {@code false} {@link
-     * Builder#setAllowLargeResults(Boolean)} must be {@code true}. By default results are
-     * flattened.
+     * QueryJobConfiguration.Builder#setAllowLargeResults(Boolean)} must be {@code true}. By default
+     * results are flattened.
      *
      * @see <a
      *     href="https://docs.cloud.google.com/bigquery/docs/legacy-nested-repeated#flatten">Flatten</a>
@@ -690,7 +692,7 @@ public final class QueryJobConfiguration extends JobConfiguration {
 
     /**
      * Provides different options on job creation. If not specified the job creation mode is assumed
-     * to be {@link JobCreationMode#JOB_CREATION_REQUIRED}.
+     * to be {@link QueryJobConfiguration.JobCreationMode#JOB_CREATION_REQUIRED}.
      */
     public Builder setJobCreationMode(JobCreationMode jobCreationMode) {
       this.jobCreationMode = jobCreationMode;
@@ -855,7 +857,7 @@ public final class QueryJobConfiguration extends JobConfiguration {
 
   /**
    * Returns whether nested and repeated fields should be flattened. If set to {@code false} {@link
-   * Builder#setAllowLargeResults(Boolean)} must be {@code true}.
+   * QueryJobConfiguration.Builder#setAllowLargeResults(Boolean)} must be {@code true}.
    *
    * @see <a
    *     href="https://docs.cloud.google.com/bigquery/docs/legacy-nested-repeated#flatten">Flatten</a>
@@ -897,7 +899,8 @@ public final class QueryJobConfiguration extends JobConfiguration {
   /**
    * Returns whether to look for the result in the query cache. The query cache is a best-effort
    * cache that will be flushed whenever tables in the query are modified. Moreover, the query cache
-   * is only available when {@link Builder#setDestinationTable(TableId)} is not set.
+   * is only available when {@link QueryJobConfiguration.Builder#setDestinationTable(TableId)} is
+   * not set.
    *
    * @see <a href="https://docs.cloud.google.com/bigquery/docs/cached-results">Query Caching</a>
    */

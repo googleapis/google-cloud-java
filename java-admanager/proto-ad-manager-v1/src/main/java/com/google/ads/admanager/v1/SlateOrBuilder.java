@@ -196,6 +196,52 @@ public interface SlateOrBuilder
    *
    *
    * <pre>
+   * Output only. Server side HEVC transcoding status of the current slate.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus hevc_transcode_status = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the hevcTranscodeStatus field is set.
+   */
+  boolean hasHevcTranscodeStatus();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Server side HEVC transcoding status of the current slate.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus hevc_transcode_status = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for hevcTranscodeStatus.
+   */
+  int getHevcTranscodeStatusValue();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Server side HEVC transcoding status of the current slate.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus hevc_transcode_status = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The hevcTranscodeStatus.
+   */
+  com.google.ads.admanager.v1.VideoTranscodeStatusEnum.VideoTranscodeStatus
+      getHevcTranscodeStatus();
+
+  /**
+   *
+   *
+   * <pre>
    * Optional. The location of the original asset if publisher provided and
    * slate is externally hosted.
    * </pre>

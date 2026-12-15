@@ -322,9 +322,9 @@ public class Table extends TableInfo {
    *
    * <p>Streaming inserts reside temporarily in the streaming buffer, which has different
    * availability characteristics than managed storage. Certain operations do not interact with the
-   * streaming buffer, such as {@link #list(TableDataListOption...)} and {@link #copy(TableId,
-   * JobOption...)}. As such, recent streaming data will not be present in the destination table or
-   * output.
+   * streaming buffer, such as {@link #list(BigQuery.TableDataListOption[])}. You can also copy the
+   * table using {@link #copy(TableId, BigQuery.JobOption[])}. As such, recent streaming data will
+   * not be present in the destination table or output.
    *
    * <p>Example of inserting rows into the table.
    *
@@ -357,9 +357,9 @@ public class Table extends TableInfo {
    *
    * <p>Streaming inserts reside temporarily in the streaming buffer, which has different
    * availability characteristics than managed storage. Certain operations do not interact with the
-   * streaming buffer, such as {@link #list(TableDataListOption...)} and {@link #copy(TableId,
-   * JobOption...)}. As such, recent streaming data will not be present in the destination table or
-   * output.
+   * streaming buffer, such as {@link #list(BigQuery.TableDataListOption[])}. You can also copy the
+   * table using {@link #copy(TableId, BigQuery.JobOption[])}. As such, recent streaming data will
+   * not be present in the destination table or output.
    *
    * <p>Example of inserting rows into the table, ignoring invalid rows.
    *

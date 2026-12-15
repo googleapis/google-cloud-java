@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
  *   DataPointName name = DataPointName.of("[USER]", "[DATA_TYPE]", "[DATA_POINT]");
  *   DataPoint response = dataPointsServiceClient.getDataPoint(name);
@@ -117,7 +117,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDataPointAsync(CreateDataPointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDataPointAsync(DataTypeName parent, DataPoint dataPoint)
  *           <li><p> createDataPointAsync(String parent, DataPoint dataPoint)
@@ -137,7 +137,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDataPointAsync(UpdateDataPointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDataPointAsync(DataPoint dataPoint)
  *      </ul>
@@ -203,6 +203,7 @@ import org.jspecify.annotations.Nullable;
  *      </ul>
  *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
  *      <ul>
+ *           <li><p> dailyRollUpDataPointsPagedCallable()
  *           <li><p> dailyRollUpDataPointsCallable()
  *      </ul>
  *       </td>
@@ -211,7 +212,9 @@ import org.jspecify.annotations.Nullable;
  *      <td><p> ExportExerciseTcx</td>
  *      <td><p> Exports exercise data in TCX format.
  * <p>  &#42;&#42;IMPORTANT:&#42;&#42; HTTP clients must append `?alt=media` to the request URL to download the raw TCX file.
- * <p>  Example: `https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media`
+ * <p>  ## Examples:
+ * <p>  ## `https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media`
+ * <p>  `https://health.googleapis.com/v4/users/1234567890/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media`
  * <p>  Without `alt=media`, the server returns a JSON response (`ExportExerciseTcxResponse`) which is intended primarily for gRPC clients.
  * <p>  &#42;&#42;Note:&#42;&#42; While the Authorization section below states that any one of the listed scopes is accepted, this specific method requires the user to provide both one of the `activity_and_fitness` scopes (`normal` or `readonly`) AND one of the `location` scopes (`normal` or `readonly`) in their access token to succeed.</td>
  *      <td>
@@ -235,8 +238,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of DataPointsServiceSettings to
  * create(). For example:
@@ -248,13 +252,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataPointsServiceSettings dataPointsServiceSettings =
  *     DataPointsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataPointsServiceClient dataPointsServiceClient =
  *     DataPointsServiceClient.create(dataPointsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataPointsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -264,11 +271,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataPointsServiceSettings dataPointsServiceSettings =
  *     DataPointsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataPointsServiceClient dataPointsServiceClient =
  *     DataPointsServiceClient.create(dataPointsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataPointsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -279,11 +289,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataPointsServiceSettings dataPointsServiceSettings =
  *     DataPointsServiceSettings.newHttpJsonBuilder().build();
  * DataPointsServiceClient dataPointsServiceClient =
  *     DataPointsServiceClient.create(dataPointsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataPointsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -375,7 +387,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DataPointName name = DataPointName.of("[USER]", "[DATA_TYPE]", "[DATA_POINT]");
    *   DataPoint response = dataPointsServiceClient.getDataPoint(name);
@@ -384,6 +396,12 @@ public class DataPointsServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the data point to retrieve.
    *     <p>Format: `users/{user}/dataTypes/{data_type}/dataPoints/{data_point}`
+   *     <p>## Examples:
+   *     <p>## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef`
+   *     <p>`users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef`
+   *     <p>The `{user}` can be either the alias `me` or the authenticated user's numeric Health
+   *     User ID (retrieved via
+   *     [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
    *     <p>See [DataPoint.name][google.devicesandservices.health.v4.DataPoint.name] for examples
    *     and possible values.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
@@ -405,7 +423,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   String name = DataPointName.of("[USER]", "[DATA_TYPE]", "[DATA_POINT]").toString();
    *   DataPoint response = dataPointsServiceClient.getDataPoint(name);
@@ -414,6 +432,12 @@ public class DataPointsServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the data point to retrieve.
    *     <p>Format: `users/{user}/dataTypes/{data_type}/dataPoints/{data_point}`
+   *     <p>## Examples:
+   *     <p>## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef`
+   *     <p>`users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef`
+   *     <p>The `{user}` can be either the alias `me` or the authenticated user's numeric Health
+   *     User ID (retrieved via
+   *     [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
    *     <p>See [DataPoint.name][google.devicesandservices.health.v4.DataPoint.name] for examples
    *     and possible values.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
@@ -434,7 +458,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   GetDataPointRequest request =
    *       GetDataPointRequest.newBuilder()
@@ -453,7 +477,13 @@ public class DataPointsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a single identifyable data point.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataPoint(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DataPointsServiceSettings}.
+   *
+   * <p>Get a single identifyable data point.
    *
    * <p>Sample code:
    *
@@ -462,7 +492,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   GetDataPointRequest request =
    *       GetDataPointRequest.newBuilder()
@@ -490,7 +520,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DataTypeName parent = DataTypeName.of("[USER]", "[DATA_TYPE]");
    *   for (DataPoint element : dataPointsServiceClient.listDataPoints(parent).iterateAll()) {
@@ -500,8 +530,12 @@ public class DataPointsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Parent data type of the Data Point collection.
-   *     <p>Format: `users/me/dataTypes/{data_type}`, e.g.:
-   *     <p>- `users/me/dataTypes/steps` - `users/me/dataTypes/weight`
+   *     <p>Format: `users/{user}/dataTypes/{data_type}`, e.g.:
+   *     <p>- `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` -
+   *     `users/me/dataTypes/weight` - `users/1234567890/dataTypes/weight`
+   *     <p>The `{user}` can be either the alias `me` or the authenticated user's numeric Health
+   *     User ID (retrieved via
+   *     [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
    *     <p>For a list of the supported data types see the [DataPoint
    *     data][google.devicesandservices.health.v4.DataPoint] union field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
@@ -525,7 +559,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   String parent = DataTypeName.of("[USER]", "[DATA_TYPE]").toString();
    *   for (DataPoint element : dataPointsServiceClient.listDataPoints(parent).iterateAll()) {
@@ -535,8 +569,12 @@ public class DataPointsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. Parent data type of the Data Point collection.
-   *     <p>Format: `users/me/dataTypes/{data_type}`, e.g.:
-   *     <p>- `users/me/dataTypes/steps` - `users/me/dataTypes/weight`
+   *     <p>Format: `users/{user}/dataTypes/{data_type}`, e.g.:
+   *     <p>- `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps` -
+   *     `users/me/dataTypes/weight` - `users/1234567890/dataTypes/weight`
+   *     <p>The `{user}` can be either the alias `me` or the authenticated user's numeric Health
+   *     User ID (retrieved via
+   *     [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
    *     <p>For a list of the supported data types see the [DataPoint
    *     data][google.devicesandservices.health.v4.DataPoint] union field.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
@@ -557,7 +595,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ListDataPointsRequest request =
    *       ListDataPointsRequest.newBuilder()
@@ -565,6 +603,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .setFilter("filter-1274492040")
+   *           .setDataSourceFamily("dataSourceFamily586548265")
    *           .build();
    *   for (DataPoint element : dataPointsServiceClient.listDataPoints(request).iterateAll()) {
    *     // doThingsWith(element);
@@ -590,7 +629,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ListDataPointsRequest request =
    *       ListDataPointsRequest.newBuilder()
@@ -598,6 +637,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .setFilter("filter-1274492040")
+   *           .setDataSourceFamily("dataSourceFamily586548265")
    *           .build();
    *   ApiFuture<DataPoint> future =
    *       dataPointsServiceClient.listDataPointsPagedCallable().futureCall(request);
@@ -615,7 +655,14 @@ public class DataPointsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Query user health and fitness data points.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataPoints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataPointsServiceSettings}.
+   *
+   * <p>Query user health and fitness data points.
    *
    * <p>Sample code:
    *
@@ -624,7 +671,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ListDataPointsRequest request =
    *       ListDataPointsRequest.newBuilder()
@@ -632,6 +679,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    *           .setPageSize(883849137)
    *           .setPageToken("pageToken873572522")
    *           .setFilter("filter-1274492040")
+   *           .setDataSourceFamily("dataSourceFamily586548265")
    *           .build();
    *   while (true) {
    *     ListDataPointsResponse response =
@@ -658,6 +706,16 @@ public class DataPointsServiceClient implements BackgroundResource {
   /**
    * Creates a single identifiable data point.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -665,7 +723,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DataTypeName parent = DataTypeName.of("[USER]", "[DATA_TYPE]");
    *   DataPoint dataPoint = DataPoint.newBuilder().build();
@@ -673,10 +731,13 @@ public class DataPointsServiceClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. The parent resource name where the data point will be created. Format:
-   *     `users/{user}/dataTypes/{data_type}`
+   * @param parent Required. The parent resource name where the data point will be created.
+   *     <p>Format: `users/{user}/dataTypes/{data_type}`, e.g.:
+   *     <p>- `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps`
+   *     <p>The `{user}` can be either the alias `me` or the authenticated user's numeric Health
+   *     User ID (retrieved via
+   *     [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
    * @param dataPoint Required. The data point to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataPoint, CreateDataPointOperationMetadata> createDataPointAsync(
       @Nullable DataTypeName parent, DataPoint dataPoint) {
@@ -692,6 +753,16 @@ public class DataPointsServiceClient implements BackgroundResource {
   /**
    * Creates a single identifiable data point.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -699,7 +770,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   String parent = DataTypeName.of("[USER]", "[DATA_TYPE]").toString();
    *   DataPoint dataPoint = DataPoint.newBuilder().build();
@@ -707,10 +778,13 @@ public class DataPointsServiceClient implements BackgroundResource {
    * }
    * }</pre>
    *
-   * @param parent Required. The parent resource name where the data point will be created. Format:
-   *     `users/{user}/dataTypes/{data_type}`
+   * @param parent Required. The parent resource name where the data point will be created.
+   *     <p>Format: `users/{user}/dataTypes/{data_type}`, e.g.:
+   *     <p>- `users/me/dataTypes/steps` - `users/1234567890/dataTypes/steps`
+   *     <p>The `{user}` can be either the alias `me` or the authenticated user's numeric Health
+   *     User ID (retrieved via
+   *     [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
    * @param dataPoint Required. The data point to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataPoint, CreateDataPointOperationMetadata> createDataPointAsync(
       String parent, DataPoint dataPoint) {
@@ -723,6 +797,16 @@ public class DataPointsServiceClient implements BackgroundResource {
   /**
    * Creates a single identifiable data point.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -730,7 +814,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   CreateDataPointRequest request =
    *       CreateDataPointRequest.newBuilder()
@@ -742,7 +826,6 @@ public class DataPointsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataPoint, CreateDataPointOperationMetadata> createDataPointAsync(
       CreateDataPointRequest request) {
@@ -751,7 +834,16 @@ public class DataPointsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a single identifiable data point.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDataPointAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataPointsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a single identifiable data point.
    *
    * <p>Sample code:
    *
@@ -760,7 +852,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   CreateDataPointRequest request =
    *       CreateDataPointRequest.newBuilder()
@@ -782,7 +874,15 @@ public class DataPointsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a single identifiable data point.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDataPointAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataPointsServiceSettings}.
+   *
+   * <p>Creates a single identifiable data point.
    *
    * <p>Sample code:
    *
@@ -791,7 +891,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   CreateDataPointRequest request =
    *       CreateDataPointRequest.newBuilder()
@@ -814,6 +914,16 @@ public class DataPointsServiceClient implements BackgroundResource {
    * Updates a single identifiable data point. If a data point with the specified `name` is not
    * found, the request will fail.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -821,7 +931,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DataPoint dataPoint = DataPoint.newBuilder().build();
    *   DataPoint response = dataPointsServiceClient.updateDataPointAsync(dataPoint).get();
@@ -831,7 +941,12 @@ public class DataPointsServiceClient implements BackgroundResource {
    * @param dataPoint Required. The data point to update
    *     <p>The data point's `name` field is used to identify the data point to update.
    *     <p>Format: `users/{user}/dataTypes/{data_type}/dataPoints/{data_point}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
+   *     <p>## Examples:
+   *     <p>## `users/me/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef`
+   *     <p>`users/1234567890/dataTypes/sleep/dataPoints/a1b2c3d4-e5f6-7890-1234-567890abcdef`
+   *     <p>The `{user}` can be either the alias `me` or the authenticated user's numeric Health
+   *     User ID (retrieved via
+   *     [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]).
    */
   public final OperationFuture<DataPoint, UpdateDataPointOperationMetadata> updateDataPointAsync(
       DataPoint dataPoint) {
@@ -845,6 +960,16 @@ public class DataPointsServiceClient implements BackgroundResource {
    * Updates a single identifiable data point. If a data point with the specified `name` is not
    * found, the request will fail.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -852,7 +977,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   UpdateDataPointRequest request =
    *       UpdateDataPointRequest.newBuilder().setDataPoint(DataPoint.newBuilder().build()).build();
@@ -861,7 +986,6 @@ public class DataPointsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DataPoint, UpdateDataPointOperationMetadata> updateDataPointAsync(
       UpdateDataPointRequest request) {
@@ -870,7 +994,16 @@ public class DataPointsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a single identifiable data point. If a data point with the specified `name` is not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDataPointAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataPointsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a single identifiable data point. If a data point with the specified `name` is not
    * found, the request will fail.
    *
    * <p>Sample code:
@@ -880,7 +1013,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   UpdateDataPointRequest request =
    *       UpdateDataPointRequest.newBuilder().setDataPoint(DataPoint.newBuilder().build()).build();
@@ -899,7 +1032,15 @@ public class DataPointsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a single identifiable data point. If a data point with the specified `name` is not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDataPointAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataPointsServiceSettings}.
+   *
+   * <p>Updates a single identifiable data point. If a data point with the specified `name` is not
    * found, the request will fail.
    *
    * <p>Sample code:
@@ -909,7 +1050,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   UpdateDataPointRequest request =
    *       UpdateDataPointRequest.newBuilder().setDataPoint(DataPoint.newBuilder().build()).build();
@@ -928,6 +1069,16 @@ public class DataPointsServiceClient implements BackgroundResource {
   /**
    * Delete a batch of identifyable data points.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -935,7 +1086,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   BatchDeleteDataPointsRequest request =
    *       BatchDeleteDataPointsRequest.newBuilder()
@@ -948,7 +1099,6 @@ public class DataPointsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchDeleteDataPointsResponse, BatchDeleteDataPointsOperationMetadata>
@@ -958,7 +1108,16 @@ public class DataPointsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a batch of identifyable data points.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchDeleteDataPointsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataPointsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a batch of identifyable data points.
    *
    * <p>Sample code:
    *
@@ -967,7 +1126,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   BatchDeleteDataPointsRequest request =
    *       BatchDeleteDataPointsRequest.newBuilder()
@@ -992,7 +1151,15 @@ public class DataPointsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a batch of identifyable data points.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code batchDeleteDataPointsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataPointsServiceSettings}.
+   *
+   * <p>Delete a batch of identifyable data points.
    *
    * <p>Sample code:
    *
@@ -1001,7 +1168,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   BatchDeleteDataPointsRequest request =
    *       BatchDeleteDataPointsRequest.newBuilder()
@@ -1031,7 +1198,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ReconcileDataPointsRequest request =
    *       ReconcileDataPointsRequest.newBuilder()
@@ -1067,7 +1234,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ReconcileDataPointsRequest request =
    *       ReconcileDataPointsRequest.newBuilder()
@@ -1093,7 +1260,14 @@ public class DataPointsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reconcile data points from multiple data sources into a single data stream.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code reconcileDataPoints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataPointsServiceSettings}.
+   *
+   * <p>Reconcile data points from multiple data sources into a single data stream.
    *
    * <p>Sample code:
    *
@@ -1102,7 +1276,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ReconcileDataPointsRequest request =
    *       ReconcileDataPointsRequest.newBuilder()
@@ -1144,7 +1318,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   RollUpDataPointsRequest request =
    *       RollUpDataPointsRequest.newBuilder()
@@ -1180,7 +1354,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   RollUpDataPointsRequest request =
    *       RollUpDataPointsRequest.newBuilder()
@@ -1207,7 +1381,14 @@ public class DataPointsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Roll up data points over physical time intervals for supported data types.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code rollUpDataPoints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataPointsServiceSettings}.
+   *
+   * <p>Roll up data points over physical time intervals for supported data types.
    *
    * <p>Sample code:
    *
@@ -1216,7 +1397,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   RollUpDataPointsRequest request =
    *       RollUpDataPointsRequest.newBuilder()
@@ -1259,7 +1440,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DailyRollUpDataPointsRequest request =
    *       DailyRollUpDataPointsRequest.newBuilder()
@@ -1270,17 +1451,19 @@ public class DataPointsServiceClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setDataSourceFamily("dataSourceFamily586548265")
    *           .build();
-   *   DailyRollUpDataPointsResponse response =
-   *       dataPointsServiceClient.dailyRollUpDataPoints(request);
+   *   for (DailyRollupDataPoint element :
+   *       dataPointsServiceClient.dailyRollUpDataPoints(request).iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
    * }
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
-  public final DailyRollUpDataPointsResponse dailyRollUpDataPoints(
+  public final DailyRollUpDataPointsPagedResponse dailyRollUpDataPoints(
       DailyRollUpDataPointsRequest request) {
-    return dailyRollUpDataPointsCallable().call(request);
+    return dailyRollUpDataPointsPagedCallable().call(request);
   }
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
@@ -1294,7 +1477,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DailyRollUpDataPointsRequest request =
    *       DailyRollUpDataPointsRequest.newBuilder()
@@ -1305,10 +1488,62 @@ public class DataPointsServiceClient implements BackgroundResource {
    *           .setPageToken("pageToken873572522")
    *           .setDataSourceFamily("dataSourceFamily586548265")
    *           .build();
-   *   ApiFuture<DailyRollUpDataPointsResponse> future =
-   *       dataPointsServiceClient.dailyRollUpDataPointsCallable().futureCall(request);
+   *   ApiFuture<DailyRollupDataPoint> future =
+   *       dataPointsServiceClient.dailyRollUpDataPointsPagedCallable().futureCall(request);
    *   // Do something.
-   *   DailyRollUpDataPointsResponse response = future.get();
+   *   for (DailyRollupDataPoint element : future.get().iterateAll()) {
+   *     // doThingsWith(element);
+   *   }
+   * }
+   * }</pre>
+   */
+  public final UnaryCallable<DailyRollUpDataPointsRequest, DailyRollUpDataPointsPagedResponse>
+      dailyRollUpDataPointsPagedCallable() {
+    return stub.dailyRollUpDataPointsPagedCallable();
+  }
+
+  // AUTO-GENERATED DOCUMENTATION AND METHOD.
+  /**
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code dailyRollUpDataPoints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataPointsServiceSettings}.
+   *
+   * <p>Roll up data points over civil time intervals for supported data types.
+   *
+   * <p>Sample code:
+   *
+   * <pre>{@code
+   * // This snippet has been automatically generated and should be regarded as a code template only.
+   * // It will require modifications to work:
+   * // - It may require correct/in-range values for request initialization.
+   * // - It may require specifying regional endpoints when creating the service client as shown in
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
+   *   DailyRollUpDataPointsRequest request =
+   *       DailyRollUpDataPointsRequest.newBuilder()
+   *           .setParent(DataTypeName.of("[USER]", "[DATA_TYPE]").toString())
+   *           .setRange(CivilTimeInterval.newBuilder().build())
+   *           .setWindowSizeDays(1064520774)
+   *           .setPageSize(883849137)
+   *           .setPageToken("pageToken873572522")
+   *           .setDataSourceFamily("dataSourceFamily586548265")
+   *           .build();
+   *   while (true) {
+   *     DailyRollUpDataPointsResponse response =
+   *         dataPointsServiceClient.dailyRollUpDataPointsCallable().call(request);
+   *     for (DailyRollupDataPoint element : response.getRollupDataPointsList()) {
+   *       // doThingsWith(element);
+   *     }
+   *     String nextPageToken = response.getNextPageToken();
+   *     if (!Strings.isNullOrEmpty(nextPageToken)) {
+   *       request = request.toBuilder().setPageToken(nextPageToken).build();
+   *     } else {
+   *       break;
+   *     }
+   *   }
    * }
    * }</pre>
    */
@@ -1324,8 +1559,12 @@ public class DataPointsServiceClient implements BackgroundResource {
    * <p>&#42;&#42;IMPORTANT:&#42;&#42; HTTP clients must append `?alt=media` to the request URL to
    * download the raw TCX file.
    *
-   * <p>Example:
+   * <p>## Examples:
+   *
+   * <p>##
    * `https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media`
+   *
+   * <p>`https://health.googleapis.com/v4/users/1234567890/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media`
    *
    * <p>Without `alt=media`, the server returns a JSON response (`ExportExerciseTcxResponse`) which
    * is intended primarily for gRPC clients.
@@ -1342,7 +1581,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   DataPointName name = DataPointName.of("[USER]", "[DATA_TYPE]", "[DATA_POINT]");
    *   ExportExerciseTcxResponse response = dataPointsServiceClient.exportExerciseTcx(name);
@@ -1350,9 +1589,12 @@ public class DataPointsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The resource name of the exercise data point to export.
-   *     <p>Format: `users/{user}/dataTypes/exercise/dataPoints/{data_point}` Example:
-   *     `users/me/dataTypes/exercise/dataPoints/2026443605080188808`
-   *     <p>The `{user}` is the alias `"me"` currently. Future versions may support user IDs. The
+   *     <p>Format: `users/{user}/dataTypes/exercise/dataPoints/{data_point}`
+   *     <p>Examples: - `users/me/dataTypes/exercise/dataPoints/2026443605080188808` -
+   *     `users/1234567890/dataTypes/exercise/dataPoints/2026443605080188808`
+   *     <p>The `{user}` can be either the alias `me` or the authenticated user's numeric Health
+   *     User ID (retrieved via
+   *     [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]). The
    *     `{data_point}` ID maps to the exercise ID, which is a long integer.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
@@ -1371,8 +1613,12 @@ public class DataPointsServiceClient implements BackgroundResource {
    * <p>&#42;&#42;IMPORTANT:&#42;&#42; HTTP clients must append `?alt=media` to the request URL to
    * download the raw TCX file.
    *
-   * <p>Example:
+   * <p>## Examples:
+   *
+   * <p>##
    * `https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media`
+   *
+   * <p>`https://health.googleapis.com/v4/users/1234567890/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media`
    *
    * <p>Without `alt=media`, the server returns a JSON response (`ExportExerciseTcxResponse`) which
    * is intended primarily for gRPC clients.
@@ -1389,7 +1635,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   String name = DataPointName.of("[USER]", "[DATA_TYPE]", "[DATA_POINT]").toString();
    *   ExportExerciseTcxResponse response = dataPointsServiceClient.exportExerciseTcx(name);
@@ -1397,9 +1643,12 @@ public class DataPointsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The resource name of the exercise data point to export.
-   *     <p>Format: `users/{user}/dataTypes/exercise/dataPoints/{data_point}` Example:
-   *     `users/me/dataTypes/exercise/dataPoints/2026443605080188808`
-   *     <p>The `{user}` is the alias `"me"` currently. Future versions may support user IDs. The
+   *     <p>Format: `users/{user}/dataTypes/exercise/dataPoints/{data_point}`
+   *     <p>Examples: - `users/me/dataTypes/exercise/dataPoints/2026443605080188808` -
+   *     `users/1234567890/dataTypes/exercise/dataPoints/2026443605080188808`
+   *     <p>The `{user}` can be either the alias `me` or the authenticated user's numeric Health
+   *     User ID (retrieved via
+   *     [GetIdentity][google.devicesandservices.health.v4.HealthProfileService.GetIdentity]). The
    *     `{data_point}` ID maps to the exercise ID, which is a long integer.
    * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
@@ -1415,8 +1664,12 @@ public class DataPointsServiceClient implements BackgroundResource {
    * <p>&#42;&#42;IMPORTANT:&#42;&#42; HTTP clients must append `?alt=media` to the request URL to
    * download the raw TCX file.
    *
-   * <p>Example:
+   * <p>## Examples:
+   *
+   * <p>##
    * `https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media`
+   *
+   * <p>`https://health.googleapis.com/v4/users/1234567890/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media`
    *
    * <p>Without `alt=media`, the server returns a JSON response (`ExportExerciseTcxResponse`) which
    * is intended primarily for gRPC clients.
@@ -1433,7 +1686,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ExportExerciseTcxRequest request =
    *       ExportExerciseTcxRequest.newBuilder()
@@ -1453,13 +1706,24 @@ public class DataPointsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports exercise data in TCX format.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code exportExerciseTcx(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataPointsServiceSettings}.
+   *
+   * <p>Exports exercise data in TCX format.
    *
    * <p>&#42;&#42;IMPORTANT:&#42;&#42; HTTP clients must append `?alt=media` to the request URL to
    * download the raw TCX file.
    *
-   * <p>Example:
+   * <p>## Examples:
+   *
+   * <p>##
    * `https://health.googleapis.com/v4/users/me/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media`
+   *
+   * <p>`https://health.googleapis.com/v4/users/1234567890/dataTypes/exercise/dataPoints/EXERCISE_ID:exportExerciseTcx?alt=media`
    *
    * <p>Without `alt=media`, the server returns a JSON response (`ExportExerciseTcxResponse`) which
    * is intended primarily for gRPC clients.
@@ -1476,7 +1740,7 @@ public class DataPointsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataPointsServiceClient dataPointsServiceClient = DataPointsServiceClient.create()) {
    *   ExportExerciseTcxRequest request =
    *       ExportExerciseTcxRequest.newBuilder()
@@ -1772,6 +2036,97 @@ public class DataPointsServiceClient implements BackgroundResource {
     protected RollUpDataPointsFixedSizeCollection createCollection(
         @Nullable List<RollUpDataPointsPage> pages, int collectionSize) {
       return new RollUpDataPointsFixedSizeCollection(pages, collectionSize);
+    }
+  }
+
+  public static class DailyRollUpDataPointsPagedResponse
+      extends AbstractPagedListResponse<
+          DailyRollUpDataPointsRequest,
+          DailyRollUpDataPointsResponse,
+          DailyRollupDataPoint,
+          DailyRollUpDataPointsPage,
+          DailyRollUpDataPointsFixedSizeCollection> {
+
+    public static ApiFuture<DailyRollUpDataPointsPagedResponse> createAsync(
+        PageContext<
+                DailyRollUpDataPointsRequest, DailyRollUpDataPointsResponse, DailyRollupDataPoint>
+            context,
+        ApiFuture<DailyRollUpDataPointsResponse> futureResponse) {
+      ApiFuture<DailyRollUpDataPointsPage> futurePage =
+          DailyRollUpDataPointsPage.createEmptyPage().createPageAsync(context, futureResponse);
+      return ApiFutures.transform(
+          futurePage,
+          input -> new DailyRollUpDataPointsPagedResponse(input),
+          MoreExecutors.directExecutor());
+    }
+
+    private DailyRollUpDataPointsPagedResponse(DailyRollUpDataPointsPage page) {
+      super(page, DailyRollUpDataPointsFixedSizeCollection.createEmptyCollection());
+    }
+  }
+
+  public static class DailyRollUpDataPointsPage
+      extends AbstractPage<
+          DailyRollUpDataPointsRequest,
+          DailyRollUpDataPointsResponse,
+          DailyRollupDataPoint,
+          DailyRollUpDataPointsPage> {
+
+    private DailyRollUpDataPointsPage(
+        @Nullable
+            PageContext<
+                DailyRollUpDataPointsRequest, DailyRollUpDataPointsResponse, DailyRollupDataPoint>
+            context,
+        @Nullable DailyRollUpDataPointsResponse response) {
+      super(context, response);
+    }
+
+    private static DailyRollUpDataPointsPage createEmptyPage() {
+      return new DailyRollUpDataPointsPage(null, null);
+    }
+
+    @Override
+    protected DailyRollUpDataPointsPage createPage(
+        @Nullable
+            PageContext<
+                DailyRollUpDataPointsRequest, DailyRollUpDataPointsResponse, DailyRollupDataPoint>
+            context,
+        @Nullable DailyRollUpDataPointsResponse response) {
+      return new DailyRollUpDataPointsPage(context, response);
+    }
+
+    @Override
+    public ApiFuture<DailyRollUpDataPointsPage> createPageAsync(
+        @Nullable
+            PageContext<
+                DailyRollUpDataPointsRequest, DailyRollUpDataPointsResponse, DailyRollupDataPoint>
+            context,
+        ApiFuture<DailyRollUpDataPointsResponse> futureResponse) {
+      return super.createPageAsync(context, futureResponse);
+    }
+  }
+
+  public static class DailyRollUpDataPointsFixedSizeCollection
+      extends AbstractFixedSizeCollection<
+          DailyRollUpDataPointsRequest,
+          DailyRollUpDataPointsResponse,
+          DailyRollupDataPoint,
+          DailyRollUpDataPointsPage,
+          DailyRollUpDataPointsFixedSizeCollection> {
+
+    private DailyRollUpDataPointsFixedSizeCollection(
+        @Nullable List<DailyRollUpDataPointsPage> pages, int collectionSize) {
+      super(pages, collectionSize);
+    }
+
+    private static DailyRollUpDataPointsFixedSizeCollection createEmptyCollection() {
+      return new DailyRollUpDataPointsFixedSizeCollection(null, 0);
+    }
+
+    @Override
+    protected DailyRollUpDataPointsFixedSizeCollection createCollection(
+        @Nullable List<DailyRollUpDataPointsPage> pages, int collectionSize) {
+      return new DailyRollUpDataPointsFixedSizeCollection(pages, collectionSize);
     }
   }
 }

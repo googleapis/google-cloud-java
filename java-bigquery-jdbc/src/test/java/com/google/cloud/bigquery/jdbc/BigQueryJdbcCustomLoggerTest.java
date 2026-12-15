@@ -33,6 +33,9 @@ import com.google.cloud.bigquery.LegacySQLTypeName;
 import com.google.common.io.ByteStreams;
 import java.io.IOException;
 import java.io.InputStream;
+import java.lang.ref.ReferenceQueue;
+import java.lang.reflect.Constructor;
+import java.lang.reflect.Method;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
@@ -759,6 +762,24 @@ public class BigQueryJdbcCustomLoggerTest extends BigQueryJdbcLoggingBaseTest {
   }
 
   @Test
+  public void testArrowFinalizerRegistersLoggerOnConstruction() throws Exception {
+    assertFinalizerRegistersLoggerOnConstruction(
+        BigQueryResultSetFinalizers.ArrowResultSetFinalizer.class.getName(),
+        BigQueryArrowResultSet.class.getName(),
+        Future.class,
+        mock(Future.class));
+  }
+
+  @Test
+  public void testJsonFinalizerRegistersLoggerOnConstruction() throws Exception {
+    assertFinalizerRegistersLoggerOnConstruction(
+        BigQueryResultSetFinalizers.JsonResultSetFinalizer.class.getName(),
+        BigQueryJsonResultSet.class.getName(),
+        Future[].class,
+        new Future<?>[] {mock(Future.class)});
+  }
+
+  @Test
   public void testGate1ShortCircuitsDisabledAndHigherThresholdConnectionsWhileFinestIsActive(
       @TempDir Path tempDir) throws Exception {
     Logger rootLogger = BigQueryJdbcRootLogger.getRootLogger();
@@ -1095,6 +1116,41 @@ public class BigQueryJdbcCustomLoggerTest extends BigQueryJdbcLoggingBaseTest {
     }
     logger.setLevel(Level.ALL);
     rootLogger.setLevel(Level.ALL);
+  }
+
+  private static void assertFinalizerRegistersLoggerOnConstruction(
+      String finalizerClassName, String referentClassName, Class<?> taskParamType, Object taskArg)
+      throws ReflectiveOperationException {
+    Logger rootLogger = BigQueryJdbcRootLogger.getRootLogger();
+    ClassLoader loader =
+        new IsolatedJdbcClassLoader(BigQueryJdbcCustomLoggerTest.class.getClassLoader());
+    // Pre-initialize MDC as in a live JVM so only finalizer logger registration is measured.
+    Class.forName(BigQueryJdbcMdc.class.getName(), true, loader);
+
+    int beforeConstruction = childLoggerCount(rootLogger);
+    Class<?> finalizerClass = Class.forName(finalizerClassName, false, loader);
+    Class<?> referentClass = Class.forName(referentClassName, false, loader);
+    Constructor<?> constructor =
+        finalizerClass.getDeclaredConstructor(referentClass, ReferenceQueue.class, taskParamType);
+    constructor.setAccessible(true);
+    Object finalizer = constructor.newInstance(null, null, taskArg);
+
+    int afterConstruction = childLoggerCount(rootLogger);
+    assertEquals(
+        beforeConstruction + 1,
+        afterConstruction,
+        "Constructing " + finalizerClassName + " must register the shared finalizer logger");
+
+    Method finalizeResources =
+        Class.forName(BigQueryResultSetFinalizers.ResultSetFinalizer.class.getName(), false, loader)
+            .getDeclaredMethod("finalizeResources");
+    finalizeResources.setAccessible(true);
+    finalizeResources.invoke(finalizer);
+
+    assertEquals(
+        afterConstruction,
+        childLoggerCount(rootLogger),
+        "Finalizing " + finalizerClassName + " must not lazily register additional child loggers");
   }
 
   /**

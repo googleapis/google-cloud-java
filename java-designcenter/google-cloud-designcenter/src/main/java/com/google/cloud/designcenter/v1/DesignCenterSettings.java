@@ -79,8 +79,8 @@ import org.jspecify.annotations.Nullable;
  * <p>The builder of this class is recursive, so contained classes are themselves builders. When
  * build() is called, the tree of builders is called to create the complete settings object.
  *
- * <p>For example, to set the
- * [RetrySettings](https://cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings)
+ * <p>For example, to set the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
  * of getSpace:
  *
  * <pre>{@code
@@ -88,7 +88,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DesignCenterSettings.Builder designCenterSettingsBuilder = DesignCenterSettings.newBuilder();
  * designCenterSettingsBuilder
  *     .getSpaceSettings()
@@ -109,20 +109,22 @@ import org.jspecify.annotations.Nullable;
  * DesignCenterSettings designCenterSettings = designCenterSettingsBuilder.build();
  * }</pre>
  *
- * Please refer to the [Client Side Retry
- * Guide](https://docs.cloud.google.com/java/docs/client-retries) for additional support in setting
- * retries.
+ * <p>Please refer to the <a href="https://docs.cloud.google.com/java/docs/client-retries">Client
+ * Side Retry Guide</a> for additional support in setting retries.
  *
- * <p>To configure the RetrySettings of a Long Running Operation method, create an
- * OperationTimedPollAlgorithm object and update the RPC's polling algorithm. For example, to
- * configure the RetrySettings for snapshotApplicationTemplate:
+ * <p>To configure the <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.retrying.RetrySettings">RetrySettings</a>
+ * of a Long Running Operation method, create an <a
+ * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationTimedPollAlgorithm">OperationTimedPollAlgorithm</a>
+ * object and update the RPC's polling algorithm. For example, to configure the RetrySettings for
+ * snapshotApplicationTemplate:
  *
  * <pre>{@code
  * // This snippet has been automatically generated and should be regarded as a code template only.
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DesignCenterSettings.Builder designCenterSettingsBuilder = DesignCenterSettings.newBuilder();
  * TimedRetryAlgorithm timedRetryAlgorithm =
  *     OperationalTimedPollAlgorithm.create(
@@ -503,6 +505,18 @@ public class DesignCenterSettings extends ClientSettings<DesignCenterSettings> {
     return ((DesignCenterStubSettings) getStubSettings()).listSharedTemplateRevisionsSettings();
   }
 
+  /**
+   * Returns the object with the settings used for calls to
+   * fetchSharedTemplateRevisionAssessmentReport.
+   */
+  public UnaryCallSettings<
+          FetchSharedTemplateRevisionAssessmentReportRequest,
+          FetchSharedTemplateRevisionAssessmentReportResponse>
+      fetchSharedTemplateRevisionAssessmentReportSettings() {
+    return ((DesignCenterStubSettings) getStubSettings())
+        .fetchSharedTemplateRevisionAssessmentReportSettings();
+  }
+
   /** Returns the object with the settings used for calls to createCatalogTemplateRevision. */
   public UnaryCallSettings<CreateCatalogTemplateRevisionRequest, Operation>
       createCatalogTemplateRevisionSettings() {
@@ -530,6 +544,18 @@ public class DesignCenterSettings extends ClientSettings<DesignCenterSettings> {
           ListCatalogTemplateRevisionsPagedResponse>
       listCatalogTemplateRevisionsSettings() {
     return ((DesignCenterStubSettings) getStubSettings()).listCatalogTemplateRevisionsSettings();
+  }
+
+  /**
+   * Returns the object with the settings used for calls to
+   * fetchCatalogTemplateRevisionAssessmentReport.
+   */
+  public UnaryCallSettings<
+          FetchCatalogTemplateRevisionAssessmentReportRequest,
+          FetchCatalogTemplateRevisionAssessmentReportResponse>
+      fetchCatalogTemplateRevisionAssessmentReportSettings() {
+    return ((DesignCenterStubSettings) getStubSettings())
+        .fetchCatalogTemplateRevisionAssessmentReportSettings();
   }
 
   /** Returns the object with the settings used for calls to deleteCatalogTemplateRevision. */
@@ -1330,6 +1356,17 @@ public class DesignCenterSettings extends ClientSettings<DesignCenterSettings> {
       return getStubSettingsBuilder().listSharedTemplateRevisionsSettings();
     }
 
+    /**
+     * Returns the builder for the settings used for calls to
+     * fetchSharedTemplateRevisionAssessmentReport.
+     */
+    public UnaryCallSettings.Builder<
+            FetchSharedTemplateRevisionAssessmentReportRequest,
+            FetchSharedTemplateRevisionAssessmentReportResponse>
+        fetchSharedTemplateRevisionAssessmentReportSettings() {
+      return getStubSettingsBuilder().fetchSharedTemplateRevisionAssessmentReportSettings();
+    }
+
     /** Returns the builder for the settings used for calls to createCatalogTemplateRevision. */
     public UnaryCallSettings.Builder<CreateCatalogTemplateRevisionRequest, Operation>
         createCatalogTemplateRevisionSettings() {
@@ -1356,6 +1393,17 @@ public class DesignCenterSettings extends ClientSettings<DesignCenterSettings> {
             ListCatalogTemplateRevisionsPagedResponse>
         listCatalogTemplateRevisionsSettings() {
       return getStubSettingsBuilder().listCatalogTemplateRevisionsSettings();
+    }
+
+    /**
+     * Returns the builder for the settings used for calls to
+     * fetchCatalogTemplateRevisionAssessmentReport.
+     */
+    public UnaryCallSettings.Builder<
+            FetchCatalogTemplateRevisionAssessmentReportRequest,
+            FetchCatalogTemplateRevisionAssessmentReportResponse>
+        fetchCatalogTemplateRevisionAssessmentReportSettings() {
+      return getStubSettingsBuilder().fetchCatalogTemplateRevisionAssessmentReportSettings();
     }
 
     /** Returns the builder for the settings used for calls to deleteCatalogTemplateRevision. */

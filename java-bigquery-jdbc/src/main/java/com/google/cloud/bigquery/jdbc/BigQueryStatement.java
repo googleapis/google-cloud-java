@@ -72,6 +72,7 @@ import io.opentelemetry.api.trace.SpanContext;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.Scope;
 import java.lang.ref.ReferenceQueue;
+import java.net.HttpURLConnection;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -84,7 +85,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ExecutorService;
@@ -263,9 +263,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     }
     if (this.connection.getDestinationDataset() != null) {
       querySettings.setDestinationDataset(this.connection.getDestinationDataset());
-      querySettings.setDestinationDatasetExpirationTime(
-          this.connection.getDestinationDatasetExpirationTime());
     }
+    querySettings.setDestinationDatasetExpirationTime(
+        this.connection.getDestinationDatasetExpirationTime());
     // only create session if enable session and session info is null
     if (this.connection.isSessionEnabled()) {
       querySettings.setEnableSession(this.connection.isSessionEnabled());
@@ -902,7 +902,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
         String id =
             (results.getJobId() != null) ? results.getJobId().getJob() : results.getQueryId();
         LOG.warning(
-            "Encountered unmapped SQL statement type [Job/Query ID: %s]. Treating as update statement: %s",
+            "Encountered unmapped SQL statement type [Job/Query ID: %s]. Treating as update"
+                + " statement: %s",
             id, truncatedQuery);
         updateAffectedRowCount(results.getTotalRows());
         break;
@@ -1028,7 +1029,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       }
       if (ex instanceof OutOfMemoryError || ex instanceof RejectedExecutionException) {
         throw new BigQueryJdbcException(
-            "Failed to execute query: Unable to allocate background threads to process the query results. Connection-scoped thread pool limit of 100 threads was reached or system is out of memory.",
+            "Failed to execute query: Unable to allocate background threads to process the query"
+                + " results. Connection-scoped thread pool limit of 100 threads was reached or"
+                + " system is out of memory.",
             ex);
       }
       throw new BigQueryJdbcException(ex.getMessage(), ex);
@@ -1084,7 +1087,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
                         for (ReadRowsResponse response : stream) {
                           if (isWorkerShuttingDown()) {
                             throw new InterruptedException(
-                                "Arrow stream reading was interrupted or shut down before completion.");
+                                "Arrow stream reading was interrupted or shut down before"
+                                    + " completion.");
                           }
 
                           ArrowRecordBatch currentBatch = response.getArrowRecordBatch();
@@ -1094,7 +1098,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
                         }
                         if (isWorkerShuttingDown()) {
                           throw new InterruptedException(
-                              "Arrow stream reading was interrupted or shut down before completion.");
+                              "Arrow stream reading was interrupted or shut down before"
+                                  + " completion.");
                         }
                         streamCompleted = true;
                         break;
@@ -1116,7 +1121,8 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
                         }
                         retryCount++;
                         LOG.warning(
-                            "Connection interrupted during arrow stream read, retrying. attempt: %d",
+                            "Connection interrupted during arrow stream read, retrying. attempt:"
+                                + " %d",
                             retryCount);
                         Thread.sleep(RETRY_DELAY_MS);
                       } finally {
@@ -1313,7 +1319,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
       }
       if (e instanceof RejectedExecutionException || e instanceof OutOfMemoryError) {
         throw new BigQueryJdbcException(
-            "Failed to execute query: Unable to allocate background threads to process the query results. Connection-scoped thread pool limit of 100 threads was reached or system is out of memory.",
+            "Failed to execute query: Unable to allocate background threads to process the query"
+                + " results. Connection-scoped thread pool limit of 100 threads was reached or"
+                + " system is out of memory.",
             e);
       }
       if (e instanceof SQLException) {
@@ -1690,24 +1698,45 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   }
 
   private void checkIfDatasetExistElseCreate(String datasetName) throws BigQueryJdbcException {
-    Dataset dataset = bigQuery.getDataset(DatasetId.of(datasetName));
-    if (dataset == null) {
-      LOG.info("Creating a hidden dataset: %s ", datasetName);
-      DatasetInfo.Builder datasetInfoBuilder =
-          DatasetInfo.newBuilder(datasetName)
-              .setDefaultTableLifetime(this.querySettings.getDestinationDatasetExpirationTime());
-      String location = this.connection.getLocation();
-      if (location != null && !location.isEmpty()) {
-        datasetInfoBuilder.setLocation(location);
+    Dataset dataset;
+    try {
+      dataset = this.bigQuery.getDataset(DatasetId.of(datasetName));
+    } catch (BigQueryException ex) {
+      throw new BigQueryJdbcException("Failed to check destination dataset: " + datasetName, ex);
+    }
+    if (dataset != null) {
+      return;
+    }
+
+    String sanitizedDatasetName = BigQueryConnection.sanitizeForLog(datasetName);
+    LOG.info("Auto-creating destination dataset: %s", sanitizedDatasetName);
+    DatasetInfo.Builder datasetInfoBuilder =
+        DatasetInfo.newBuilder(datasetName)
+            .setDefaultTableLifetime(this.querySettings.getDestinationDatasetExpirationTime());
+    String location = this.connection.getLocation();
+    if (location != null && !location.isEmpty()) {
+      datasetInfoBuilder.setLocation(location);
+    }
+
+    try {
+      this.bigQuery.create(datasetInfoBuilder.build());
+    } catch (BigQueryException ex) {
+      if (ex.getCode() == HttpURLConnection.HTTP_CONFLICT
+          || "duplicate".equalsIgnoreCase(ex.getReason())) {
+        LOG.fine(
+            "Destination dataset %s already exists (concurrent creation race).",
+            sanitizedDatasetName);
+        return;
       }
-      bigQuery.create(datasetInfoBuilder.build());
+      throw new BigQueryJdbcException("Failed to create destination dataset: " + datasetName, ex);
     }
   }
 
   private String getDefaultDestinationTable() {
-    String timeOfCreation = String.valueOf(Instant.now().toEpochMilli());
-    String randomizedId = String.valueOf(new Random().nextInt(9999));
-    return DEFAULT_TABLE_NAME + timeOfCreation + randomizedId;
+    return DEFAULT_TABLE_NAME
+        + Instant.now().toEpochMilli()
+        + "_"
+        + UUID.randomUUID().toString().replace("-", "_");
   }
 
   @InternalApi

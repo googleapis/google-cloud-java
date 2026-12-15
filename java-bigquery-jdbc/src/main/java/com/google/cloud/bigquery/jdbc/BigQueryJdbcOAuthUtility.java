@@ -804,7 +804,8 @@ final class BigQueryJdbcOAuthUtility {
     } catch (NumberFormatException e) {
       IllegalArgumentException ex =
           new IllegalArgumentException(
-              "Invalid value for ServiceAccountImpersonationTokenLifetime: must be a positive integer.",
+              "Invalid value for ServiceAccountImpersonationTokenLifetime: must be a positive"
+                  + " integer.",
               e);
       LOG.severe(ex.getMessage(), ex);
       throw ex;
