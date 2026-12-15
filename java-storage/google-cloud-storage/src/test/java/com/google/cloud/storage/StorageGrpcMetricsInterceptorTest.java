@@ -820,7 +820,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         .start(new TestListener<>(), new Metadata());
     standardCall.close(Status.OK, new Metadata());
 
-    assertThat(standardChannel.lastCallOptions.getStreamTracerFactories()).isEmpty();
+    assertThat(standardChannel.lastCallOptions).isSameInstanceAs(CallOptions.DEFAULT);
     assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO)).isNull();
     assertThat(findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION)).isNotNull();
   }
@@ -829,23 +829,14 @@ public final class StorageGrpcMetricsInterceptorTest {
   public void interceptCall_networkIo_debugEnabled_accumulatesWireBytesWithinAndAcrossStreams()
       throws Exception {
     StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
-    Attributes directPathAttrs =
-        Attributes.newBuilder()
-            .set(
-                Grpc.TRANSPORT_ATTR_REMOTE_ADDR,
-                new InetSocketAddress(InetAddress.getByName("34.126.1.2"), 443))
-            .build();
+    Attributes directPathAttrs = remoteAddrAttributes("34.126.1.2");
     TestClientCall<Void, Void> testCall = new TestClientCall<>(directPathAttrs);
     TestChannel testChannel = new TestChannel(testCall);
 
     debugInterceptor
         .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel)
         .start(new TestListener<>(), new Metadata());
-    List<ClientStreamTracer.Factory> factories =
-        testChannel.lastCallOptions.getStreamTracerFactories();
-    assertThat(factories).hasSize(1);
-    ClientStreamTracer.StreamInfo streamInfo = ClientStreamTracer.StreamInfo.newBuilder().build();
-    ClientStreamTracer stream1 = factories.get(0).newClientStreamTracer(streamInfo, new Metadata());
+    ClientStreamTracer stream1 = newStreamTracer(testChannel);
     stream1.streamCreated(directPathAttrs, new Metadata());
     stream1.outboundWireSize(128L);
     stream1.outboundWireSize(64L);
@@ -856,7 +847,7 @@ public final class StorageGrpcMetricsInterceptorTest {
     stream1.inboundWireSize(0L);
     stream1.inboundWireSize(-10L);
     stream1.streamClosed(Status.OK);
-    ClientStreamTracer stream2 = factories.get(0).newClientStreamTracer(streamInfo, new Metadata());
+    ClientStreamTracer stream2 = newStreamTracer(testChannel);
     stream2.streamCreated(directPathAttrs, new Metadata());
     stream2.outboundWireSize(256L);
     stream2.inboundWireSize(1024L);
@@ -883,13 +874,7 @@ public final class StorageGrpcMetricsInterceptorTest {
     debugInterceptor
         .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, zeroChannel)
         .start(new TestListener<>(), new Metadata());
-    ClientStreamTracer zeroStream =
-        zeroChannel
-            .lastCallOptions
-            .getStreamTracerFactories()
-            .get(0)
-            .newClientStreamTracer(
-                ClientStreamTracer.StreamInfo.newBuilder().build(), new Metadata());
+    ClientStreamTracer zeroStream = newStreamTracer(zeroChannel);
     zeroStream.streamCreated(Attributes.EMPTY, new Metadata());
     zeroStream.streamClosed(Status.UNAVAILABLE);
     zeroCall.close(Status.UNAVAILABLE, new Metadata());
@@ -941,13 +926,7 @@ public final class StorageGrpcMetricsInterceptorTest {
         .start(listener, new Metadata());
     assertThat(activeCount.get()).isEqualTo(1L);
 
-    ClientStreamTracer tracer =
-        testChannel
-            .lastCallOptions
-            .getStreamTracerFactories()
-            .get(0)
-            .newClientStreamTracer(
-                ClientStreamTracer.StreamInfo.newBuilder().build(), new Metadata());
+    ClientStreamTracer tracer = newStreamTracer(testChannel);
     tracer.streamCreated(Attributes.EMPTY, new Metadata());
     tracer.outboundWireSize(128L);
     tracer.streamClosed(Status.OK);
@@ -955,47 +934,63 @@ public final class StorageGrpcMetricsInterceptorTest {
 
     assertThat(listener.closedStatus).isEqualTo(Status.OK);
     assertThat(activeCount.get()).isEqualTo(0L);
+    Mockito.verify(throwingCounter).add(Mockito.eq(128L), Mockito.any(), Mockito.any());
+  }
+
+  @Test
+  public void interceptCall_networkIo_streamClosedOutsideCallerScope_usesCallerSpanContext() {
+    StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
+    SpanContext callerSpan =
+        SpanContext.create(
+            "0123456789abcdef0123456789abcdef",
+            "0123456789abcdef",
+            TraceFlags.getSampled(),
+            TraceState.getDefault());
+    TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
+    TestChannel testChannel = new TestChannel(testCall);
+    Context callerContext = Context.root().with(Span.wrap(callerSpan));
+    try (Scope ignored = callerContext.makeCurrent()) {
+      debugInterceptor
+          .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel)
+          .start(new TestListener<>(), new Metadata());
+    }
+    ClientStreamTracer tracer = newStreamTracer(testChannel);
+    tracer.streamCreated(Attributes.EMPTY, new Metadata());
+    tracer.outboundWireSize(128L);
+    tracer.streamClosed(Status.OK);
+    testCall.close(Status.OK, new Metadata());
+
+    LongPointData point =
+        singleLongPoint(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_NETWORK_IO);
+    assertThat(point.getExemplars()).hasSize(1);
+    assertThat(point.getExemplars().get(0).getSpanContext()).isEqualTo(callerSpan);
   }
 
   @Test
   public void interceptCall_networkIo_attributesBytesPerStreamAcrossDirectPathAndCloudPath()
       throws Exception {
     StorageGrpcMetricsInterceptor debugInterceptor = createDebugInterceptor();
-    Attributes cloudPathAttrs =
-        Attributes.newBuilder()
-            .set(
-                Grpc.TRANSPORT_ATTR_REMOTE_ADDR,
-                new InetSocketAddress(InetAddress.getByName("142.250.1.1"), 443))
-            .build();
-    Attributes directPathAttrs =
-        Attributes.newBuilder()
-            .set(
-                Grpc.TRANSPORT_ATTR_REMOTE_ADDR,
-                new InetSocketAddress(InetAddress.getByName("34.126.1.2"), 443))
-            .build();
+    Attributes cloudPathAttrs = remoteAddrAttributes("142.250.1.1");
+    Attributes directPathAttrs = remoteAddrAttributes("34.126.1.2");
     // Call attributes differ from cloudStream's transportAttrs to prove per-stream attribution.
     TestClientCall<Void, Void> testCall = new TestClientCall<>(directPathAttrs);
     TestChannel testChannel = new TestChannel(testCall);
     debugInterceptor
         .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, testChannel)
         .start(new TestListener<>(), new Metadata());
-    ClientStreamTracer.Factory factory =
-        testChannel.lastCallOptions.getStreamTracerFactories().get(0);
-    ClientStreamTracer.StreamInfo streamInfo = ClientStreamTracer.StreamInfo.newBuilder().build();
-
-    ClientStreamTracer cloudStream = factory.newClientStreamTracer(streamInfo, new Metadata());
+    ClientStreamTracer cloudStream = newStreamTracer(testChannel);
     cloudStream.streamCreated(cloudPathAttrs, new Metadata());
     cloudStream.outboundWireSize(100L);
     cloudStream.inboundWireSize(200L);
     cloudStream.streamClosed(Status.UNAVAILABLE);
 
-    ClientStreamTracer directStream = factory.newClientStreamTracer(streamInfo, new Metadata());
+    ClientStreamTracer directStream = newStreamTracer(testChannel);
     directStream.streamCreated(directPathAttrs, new Metadata());
     directStream.outboundWireSize(300L);
     directStream.inboundWireSize(400L);
     directStream.streamClosed(Status.OK);
 
-    ClientStreamTracer lateStream = factory.newClientStreamTracer(streamInfo, new Metadata());
+    ClientStreamTracer lateStream = newStreamTracer(testChannel);
     lateStream.streamCreated(cloudPathAttrs, new Metadata());
     lateStream.outboundWireSize(50L);
     lateStream.inboundWireSize(75L);
@@ -1542,6 +1537,14 @@ public final class StorageGrpcMetricsInterceptorTest {
         .collect(Collectors.toMap(LongPointData::getAttributes, LongPointData::getValue));
   }
 
+  private static ClientStreamTracer newStreamTracer(TestChannel channel) {
+    List<ClientStreamTracer.Factory> factories = channel.lastCallOptions.getStreamTracerFactories();
+    assertThat(factories).hasSize(1);
+    return factories
+        .get(0)
+        .newClientStreamTracer(ClientStreamTracer.StreamInfo.newBuilder().build(), new Metadata());
+  }
+
   private static io.opentelemetry.api.common.Attributes networkIoAttrs(
       String networkPath, String direction) {
     return networkIoAttrs("storage.googleapis.com", networkPath, direction);
@@ -1926,7 +1929,7 @@ public final class StorageGrpcMetricsInterceptorTest {
 
   private static final class TestChannel extends Channel {
     private final TestClientCall<?, ?> call;
-    CallOptions lastCallOptions;
+    @Nullable CallOptions lastCallOptions;
 
     TestChannel(TestClientCall<?, ?> call) {
       this.call = call;

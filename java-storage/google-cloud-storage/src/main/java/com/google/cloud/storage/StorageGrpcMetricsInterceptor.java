@@ -69,9 +69,9 @@ import org.jspecify.annotations.Nullable;
  * server-reachability markers (CloudPath: client aborts excluded; DirectPath: pre-server failures
  * only).
  *
- * <p>{@code gcp.storage.client.network.io} (debug-only) records per-stream compressed gRPC message
- * payload bytes once on {@code streamClosed}, so long-lived streams report bytes on close rather
- * than incrementally.
+ * <p>When debug metrics are enabled, {@code gcp.storage.client.network.io} records per-stream
+ * compressed gRPC message payload bytes once on {@code streamClosed}, so long-lived streams report
+ * bytes on close rather than incrementally.
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {

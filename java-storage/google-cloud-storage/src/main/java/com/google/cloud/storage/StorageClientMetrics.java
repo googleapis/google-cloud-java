@@ -527,6 +527,16 @@ final class StorageClientMetrics implements AutoCloseable {
         serverUnreached, otelContext, operationName, networkPath, errorType);
   }
 
+  void recordNetworkIo(
+      Context otelContext, String networkPath, long transmitBytes, long receiveBytes) {
+    LongCounter counter = networkIo;
+    if (counter == null) {
+      return;
+    }
+    addNetworkIo(counter, otelContext, networkPath, NETWORK_IO_DIRECTION_TRANSMIT, transmitBytes);
+    addNetworkIo(counter, otelContext, networkPath, NETWORK_IO_DIRECTION_RECEIVE, receiveBytes);
+  }
+
   private void recordOperationLatency(
       @Nullable DoubleHistogram histogram,
       Context otelContext,
@@ -562,18 +572,10 @@ final class StorageClientMetrics implements AutoCloseable {
     counter.add(1L, attributes, otelContext);
   }
 
-  void recordNetworkIo(
-      Context otelContext, String networkPath, long transmitBytes, long receiveBytes) {
-    if (networkIo == null) {
-      return;
-    }
-    addNetworkIo(otelContext, networkPath, NETWORK_IO_DIRECTION_TRANSMIT, transmitBytes);
-    addNetworkIo(otelContext, networkPath, NETWORK_IO_DIRECTION_RECEIVE, receiveBytes);
-  }
-
-  private void addNetworkIo(Context otelContext, String networkPath, String direction, long bytes) {
+  private void addNetworkIo(
+      LongCounter counter, Context otelContext, String networkPath, String direction, long bytes) {
     if (bytes > 0) {
-      networkIo.add(
+      counter.add(
           bytes,
           baseAttributes.toBuilder()
               .put(KEY_NETWORK_PATH, networkPath)
