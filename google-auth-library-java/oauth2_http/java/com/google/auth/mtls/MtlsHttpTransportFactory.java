@@ -55,8 +55,10 @@ import org.jspecify.annotations.Nullable;
  * NetHttpTransport} so connections share the same {@link javax.net.ssl.SSLContext} and {@link
  * javax.net.ssl.SSLSocketFactory} for TLS session resumption and HTTP keep-alive reuse. Callers
  * rotating client certificates must construct a new {@link MtlsHttpTransportFactory} with the
- * updated {@link KeyStore}. The cached transport is {@code transient} and is lazily recreated after
- * deserialization.
+ * updated {@link KeyStore}. Both the {@link KeyStore} and cached transport are {@code transient},
+ * so calling {@link #create()} on a deserialized instance builds and caches a non-mTLS {@link
+ * NetHttpTransport} ({@code hasKeyStore() == false}); see {@link #MtlsHttpTransportFactory()} for
+ * how credentials replace the factory during deserialization.
  *
  * <p><b>Warning:</b> This class is considered internal and is not intended for direct use by
  * library consumers. Its API and behavior may change without notice.
