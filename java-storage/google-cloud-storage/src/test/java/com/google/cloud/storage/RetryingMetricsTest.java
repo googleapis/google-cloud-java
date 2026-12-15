@@ -33,6 +33,7 @@ import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_TIMEOUT;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_UNAVAILABLE;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_UNKNOWN;
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
 
 import com.google.api.core.NanoClock;
@@ -60,6 +61,7 @@ import java.net.UnknownHostException;
 import java.time.Duration;
 import java.util.Collection;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.UnaryOperator;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.Before;
@@ -365,43 +367,66 @@ public final class RetryingMetricsTest {
 
   @Test
   public void run_withCustomMetricsContext_propagatesOtelContextScope() {
+    Context initialContext = Context.current();
     ContextKey<String> key = ContextKey.named("retrying-scope-key");
     Context expectedOtelContext = Context.root().with(key, "expected");
 
     for (Retrier retrier : ImmutableList.of(baseRetrier, Retrier.attemptOnce())) {
       StorageMetricsContext customContext =
           StorageMetricsContext.create("GetObject", Attributes.empty(), expectedOtelContext);
-      Context[] observedContext = new Context[1];
-      StorageMetricsContext[] observedMetricsContext = new StorageMetricsContext[1];
+      AtomicReference<Context> observedContext = new AtomicReference<>();
 
       retrier.run(
           Retrying.neverRetry(),
           () -> {
-            observedContext[0] = Context.current();
-            observedMetricsContext[0] = StorageMetricsContext.current();
+            observedContext.set(Context.current());
             return "ok";
           },
           Decoder.identity(),
           customContext);
 
-      assertThat(observedContext[0]).isSameInstanceAs(customContext.getOtelContext());
-      assertThat(observedMetricsContext[0]).isSameInstanceAs(customContext);
-      assertThat(StorageMetricsContext.current()).isNull();
+      String label = retrier.getClass().getSimpleName();
+      assertWithMessage(label)
+          .that(observedContext.get())
+          .isSameInstanceAs(customContext.getOtelContext());
+      assertWithMessage(label)
+          .that(StorageMetricsContext.fromContext(observedContext.get()))
+          .isSameInstanceAs(customContext);
+      assertWithMessage(label).that(Context.current()).isSameInstanceAs(initialContext);
+    }
+  }
 
-      StorageMetricsContext[] observedOnFailure = new StorageMetricsContext[1];
+  @Test
+  public void run_withCustomMetricsContextOnFailure_restoresOtelContextScope() {
+    Context initialContext = Context.current();
+    ContextKey<String> key = ContextKey.named("retrying-scope-key");
+    Context expectedOtelContext = Context.root().with(key, "expected");
+
+    for (Retrier retrier : ImmutableList.of(baseRetrier, Retrier.attemptOnce())) {
+      StorageMetricsContext customContext =
+          StorageMetricsContext.create("GetObject", Attributes.empty(), expectedOtelContext);
+      AtomicReference<Context> observedOnFailure = new AtomicReference<>();
+
       assertThrows(
           StorageException.class,
           () ->
               retrier.run(
                   Retrying.neverRetry(),
                   () -> {
-                    observedOnFailure[0] = StorageMetricsContext.current();
+                    observedOnFailure.set(Context.current());
                     throw new StorageException(503, "Unavailable");
                   },
                   Decoder.identity(),
                   customContext));
-      assertThat(observedOnFailure[0]).isSameInstanceAs(customContext);
-      assertThat(StorageMetricsContext.current()).isNull();
+
+      String label = retrier.getClass().getSimpleName();
+      assertWithMessage(label)
+          .that(observedOnFailure.get())
+          .isSameInstanceAs(customContext.getOtelContext());
+      assertWithMessage(label)
+          .that(StorageMetricsContext.fromContext(observedOnFailure.get()))
+          .isSameInstanceAs(customContext);
+      assertWithMessage(label).that(Context.current()).isSameInstanceAs(initialContext);
     }
   }
 
