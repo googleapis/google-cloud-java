@@ -18,6 +18,7 @@ package com.google.cloud.storage;
 
 import static java.util.Objects.requireNonNull;
 
+import com.google.api.client.googleapis.MethodOverride;
 import com.google.api.client.http.EmptyContent;
 import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpContent;
@@ -47,14 +48,13 @@ import java.io.OutputStream;
 import java.lang.reflect.Method;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * {@link HttpRequestInitializer} that records {@code http.client.request.duration} for outgoing
- * HTTP requests.
+ * {@link HttpRequestInitializer} that records {@code http.client.request.duration}, {@code
+ * gcp.storage.client.ttfb}, and internal-retry metrics for outgoing HTTP requests.
  *
  * <p>Note: {@code google-http-client} invokes {@link HttpResponseInterceptor#interceptResponse}
  * inside {@link HttpRequest#execute()} when the HTTP response headers arrive, so download durations
@@ -65,11 +65,17 @@ import org.jspecify.annotations.Nullable;
  * execute-interceptor work.
  *
  * <p>{@code gcp.storage.client.ttfb} is recorded here across all HTTP operations and response
- * status codes when response headers arrive, resolving {@code gcp.storage.operation} from {@link
- * StorageMetricsContext#current()} when active or falling back to route-based resolution. For media
- * uploads with non-empty bodies (excluding resumable session-open POSTs), TTFB is measured from
- * when writing (and encoding, if present) the request body completes, and is skipped if the body
- * write does not complete.
+ * status codes when response headers arrive, resolving {@code gcp.storage.operation} via {@link
+ * StorageMetricsContext#fromContext(Context)} on {@code Context.current()} when active or falling
+ * back to route-based resolution. For media uploads with non-empty bodies (excluding resumable
+ * session-open POSTs), TTFB is measured from when writing (and encoding, if present) the request
+ * body completes, and is skipped if the body write does not complete.
+ *
+ * <p>When {@code google-http-client} retries a request internally (an {@code IOException} or a
+ * handled {@code 4xx}/{@code 5xx} response such as a {@code 401} credential refresh), the failed
+ * attempt is recorded on {@code gcp.storage.client.retries}, and on {@code
+ * gcp.storage.client.attempts} and {@code gcp.storage.client.errors} when a {@link
+ * StorageMetricsContext} is active. Handled {@code 3xx} redirects are not counted as retries.
  *
  * <p>When debug metrics are enabled, {@code gcp.storage.client.request.active} is tracked at the
  * {@link HttpTransport} layer, like the Go SDK's transport decorator: it increments before request
@@ -81,7 +87,7 @@ import org.jspecify.annotations.Nullable;
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
   private static final long STATUS_CODE_NO_RESPONSE = 0L;
-  private static final int NO_PENDING_RETRY = -1;
+  private static final long NO_PENDING_RETRY = -1L;
   private static final ImmutableSet<String> OBJECT_SUB_RESOURCES =
       ImmutableSet.of("acl", "compose", "restore");
 
@@ -166,11 +172,11 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     AtomicBoolean recorded = new AtomicBoolean(true);
     // HTTP status of a failed attempt that google-http-client is about to retry
     // (STATUS_CODE_NO_RESPONSE for an IOException), recorded once the next attempt starts.
-    AtomicInteger pendingRetryStatusCode = new AtomicInteger(NO_PENDING_RETRY);
+    AtomicLong pendingRetryStatusCode = new AtomicLong(NO_PENDING_RETRY);
 
     request.setInterceptor(
         req -> {
-          int priorStatusCode = pendingRetryStatusCode.getAndSet(NO_PENDING_RETRY);
+          long priorStatusCode = pendingRetryStatusCode.getAndSet(NO_PENDING_RETRY);
           if (priorStatusCode != NO_PENDING_RETRY) {
             recordInternalRetry(req, priorStatusCode);
           }
@@ -206,6 +212,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           public boolean handleResponse(
               HttpRequest req, HttpResponse response, boolean supportsRetry) throws IOException {
             long endNanos = clock.nanoTime();
+            HttpUnsuccessfulResponseHandler before = req.getUnsuccessfulResponseHandler();
             boolean handled = false;
             try {
               handled =
@@ -214,9 +221,10 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
               return handled;
             } finally {
               // HttpCredentialsAdapter re-runs initialize(req) after a token refresh, which
-              // replaces this handler; adopt the new delegate and re-install this wrapper.
+              // replaces this handler; adopt the new delegate and re-install this wrapper. Skip
+              // when an outer handler (e.g. MediaUploadErrorHandler) wraps us, to avoid a cycle.
               HttpUnsuccessfulResponseHandler current = req.getUnsuccessfulResponseHandler();
-              if (current != this && current != null) {
+              if (current != before && current != this && current != null) {
                 delegateHandler = current;
                 req.setUnsuccessfulResponseHandler(this);
               }
@@ -270,8 +278,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     request.setIOExceptionHandler(
         (req, supportsRetry) -> {
           if (recorded.compareAndSet(false, true)) {
-            double durationSeconds =
-                Math.max(0L, clock.nanoTime() - startTimeNanos.get()) / 1_000_000_000.0;
+            long startNanos = startTimeNanos.get();
+            double durationSeconds = (clock.nanoTime() - startNanos) / 1_000_000_000.0;
             metrics.recordHttpRequestDuration(
                 durationSeconds,
                 req.getRequestMethod(),
@@ -282,25 +290,26 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           boolean handled =
               existingIoHandler != null && existingIoHandler.handleIOException(req, supportsRetry);
           if (handled && supportsRetry) {
-            pendingRetryStatusCode.set((int) STATUS_CODE_NO_RESPONSE);
+            pendingRetryStatusCode.set(STATUS_CODE_NO_RESPONSE);
           }
           return handled;
         });
   }
 
-  private void recordInternalRetry(HttpRequest request, int priorStatusCode) {
+  private void recordInternalRetry(HttpRequest request, long priorStatusCode) {
     String errorType =
-        priorStatusCode == (int) STATUS_CODE_NO_RESPONSE
+        priorStatusCode == STATUS_CODE_NO_RESPONSE
             ? StorageErrorTypeMapper.STATUS_CONNECTION_ERROR
-            : StorageErrorTypeMapper.mapHttpResponseCode(priorStatusCode);
-    StorageMetricsContext ctx = StorageMetricsContext.current();
+            : StorageErrorTypeMapper.mapHttpResponseCode((int) priorStatusCode);
+    Context otelContext = Context.current();
+    StorageMetricsContext ctx = StorageMetricsContext.fromContext(otelContext);
     if (ctx != null) {
       // Retrying only sees the final outcome of HttpRequest.execute(), so the failed attempt that
       // google-http-client retried internally is recorded here.
       ctx.recordAttemptFailure(errorType, priorStatusCode);
     }
     metrics.recordRetry(
-        Context.current(),
+        otelContext,
         resolveOperationName(request, extractUrlTemplate(request.getUrl()), ctx),
         StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
         errorType);
@@ -313,7 +322,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       long endNanos,
       int statusCode,
       boolean skipTtfb) {
-    double durationSeconds = Math.max(0L, endNanos - startNanos) / 1_000_000_000.0;
+    double durationSeconds = (endNanos - startNanos) / 1_000_000_000.0;
     String urlTemplate = extractUrlTemplate(request.getUrl());
     String errorType =
         statusCode >= 400
@@ -325,9 +334,10 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       return;
     }
     double ttfbSeconds = Math.max(0L, endNanos - ttfbStartNanos) / 1_000_000_000.0;
-    StorageMetricsContext ctx = StorageMetricsContext.current();
+    Context otelContext = Context.current();
+    StorageMetricsContext ctx = StorageMetricsContext.fromContext(otelContext);
     metrics.recordTtfb(
-        Context.current(),
+        otelContext,
         resolveOperationName(request, urlTemplate, ctx),
         ttfbSeconds,
         StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
@@ -422,7 +432,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     }
 
     @Override
-    public String getName() {
+    public @Nullable String getName() {
       return delegate.getName();
     }
 
@@ -439,11 +449,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     }
   }
 
-  private static @Nullable String normalizedRawPath(GenericUrl url) {
-    String path = url.getRawPath();
-    if (path == null) {
-      return null;
-    }
+  private static String normalizedRawPath(String path) {
     while (path.startsWith("//")) {
       path = path.substring(1);
     }
@@ -459,8 +465,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     if (!"GET".equalsIgnoreCase(effectiveMethod)) {
       return false;
     }
-    String path = normalizedRawPath(url);
-    return (path != null && path.startsWith("/download/storage/v1/"))
+    String rawPath = url.getRawPath();
+    return (rawPath != null && normalizedRawPath(rawPath).startsWith("/download/storage/v1/"))
         || "media".equals(url.getFirst("alt"));
   }
 
@@ -473,8 +479,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     if (!"POST".equalsIgnoreCase(effectiveMethod) && !"PUT".equalsIgnoreCase(effectiveMethod)) {
       return false;
     }
-    String path = normalizedRawPath(url);
-    return (path != null && path.startsWith("/upload/storage/v1/"))
+    String rawPath = url.getRawPath();
+    return (rawPath != null && normalizedRawPath(rawPath).startsWith("/upload/storage/v1/"))
         || url.getFirst("uploadType") != null
         || url.getFirst("upload_id") != null;
   }
@@ -508,13 +514,11 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       return "/";
     }
     String host = url.getHost();
-    if (host != null
-        && host.endsWith(".storage.googleapis.com")
-        && !host.equals("storage.googleapis.com")) {
-      // Retained for cross-SDK parity with Go's computeURLTemplate.
+    if (host != null && host.endsWith(".storage.googleapis.com")) {
+      // Virtual-hosted-style URLs (e.g., signed URLs), matching Go's computeURLTemplate.
       return "/".equals(rawPath) ? "/" : "/{object}";
     }
-    String path = requireNonNull(normalizedRawPath(url));
+    String path = normalizedRawPath(rawPath);
     if (path.length() > 1 && path.endsWith("/")) {
       path = path.substring(0, path.length() - 1);
     }
@@ -539,7 +543,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
   }
 
   private static String effectiveMethod(HttpRequest request) {
-    String override = request.getHeaders().getFirstHeaderStringValue("X-HTTP-Method-Override");
+    String override = request.getHeaders().getFirstHeaderStringValue(MethodOverride.HEADER);
     return override != null ? override : request.getRequestMethod();
   }
 
@@ -587,7 +591,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     }
     String action = segments[4];
     if ("rewriteTo".equals(action)
-        && segments.length >= 8
+        && segments.length >= 9
         && "b".equals(segments[5])
         && "o".equals(segments[7])) {
       return "/storage/v1/b/{bucket}/o/{object}/rewriteTo/b/{bucket}/o/{object}";
@@ -708,8 +712,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         delegateRequest.setStreamingContent(getStreamingContent());
         String effectiveMethod = methodOverride != null ? methodOverride : method;
         GenericUrl genericUrl = new GenericUrl(url);
-        StorageMetricsContext ctx = StorageMetricsContext.current();
         otelContext = Context.current();
+        StorageMetricsContext ctx = StorageMetricsContext.fromContext(otelContext);
         operationName =
             resolveOperationName(effectiveMethod, genericUrl, extractUrlTemplate(genericUrl), ctx);
         metrics.recordRequestActive(otelContext, operationName, 1L);
