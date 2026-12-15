@@ -148,6 +148,10 @@ public final class GSuiteAddOnsProto extends com.google.protobuf.GeneratedFile {
       internal_static_google_cloud_gsuiteaddons_v1_UrlPattern_descriptor;
   static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
       internal_static_google_cloud_gsuiteaddons_v1_UrlPattern_fieldAccessorTable;
+  static final com.google.protobuf.Descriptors.Descriptor
+      internal_static_google_cloud_gsuiteaddons_v1_AgenticConfig_descriptor;
+  static final com.google.protobuf.GeneratedMessage.FieldAccessorTable
+      internal_static_google_cloud_gsuiteaddons_v1_AgenticConfig_fieldAccessorTable;
 
   public static com.google.protobuf.Descriptors.FileDescriptor getDescriptor() {
     return descriptor;
@@ -277,7 +281,7 @@ public final class GSuiteAddOnsProto extends com.google.protobuf.GeneratedFile {
           + "\013_avatar_uriB\010\n"
           + "\006_stateB\030\n"
           + "\026_error_logging_enabledB\020\n"
-          + "\016_markup_syntax\"\361\002\n"
+          + "\016_markup_syntax\"\274\003\n"
           + "\030InteractiveFeatureConfig\022,\n"
           + "\031supports_multiuser_spaces\030\001"
           + " \001(\010B\004\342A\001\001H\000\210\001\001\022O\n"
@@ -287,22 +291,24 @@ public final class GSuiteAddOnsProto extends com.google.protobuf.GeneratedFile {
           + " \003(\0132(.google.cloud.gsuiteaddons.v1.AppCommandB\004\342A\001\001\022D\n"
           + "\014url_patterns\030\004 \003"
           + "(\0132(.google.cloud.gsuiteaddons.v1.UrlPatternB\004\342A\001\001\022,\n"
-          + "\036allowlisted_testing_principals\030\005 \003(\tB\004\342A\001\001B\034\n"
+          + "\036allowlisted_testing_principals\030\005 \003(\tB\004\342A\001\001\022I\n"
+          + "\016agentic_config\030\006 \001(\013"
+          + "2+.google.cloud.gsuiteaddons.v1.AgenticConfigB\004\342A\001\001B\034\n"
           + "\032_supports_multiuser_spaces\"\215\003\n"
           + "\020ConnectionConfig\022P\n"
           + "\024http_endpoint_config\030\001"
           + " \001(\01320.google.cloud.gsuiteaddons.v1.HttpEndpointConfigH\000\022]\n"
-          + "\033apps_script_endpoint_config\030\002 \001(\01326.google.clou"
-          + "d.gsuiteaddons.v1.AppsScriptEndpointConfigH\000\022`\n"
-          + "\035cloud_pub_sub_endpoint_config\030\003 "
-          + "\001(\01327.google.cloud.gsuiteaddons.v1.CloudPubSubEndpointConfigH\000\022\\\n"
+          + "\033apps_script_endpoint_config\030\002 \001(\01326.google.cloud.gsu"
+          + "iteaddons.v1.AppsScriptEndpointConfigH\000\022`\n"
+          + "\035cloud_pub_sub_endpoint_config\030\003 \001(\01327"
+          + ".google.cloud.gsuiteaddons.v1.CloudPubSubEndpointConfigH\000\022\\\n"
           + "\032dialogflow_endpoint_config\030\004"
           + " \001(\01326.google.cloud.gsuiteaddons.v1.DialogflowEndpointConfigH\000B\010\n"
           + "\006config\"\237\001\n"
           + "\022HttpEndpointConfig\022\032\n\n"
           + "common_url\030\001 \001(\tB\004\342A\001\001H\000\022c\n"
-          + "\031per_event_endpoint_config\030\002 \001(\01328.google.cloud.gsuiteaddons"
-          + ".v1.HttpPerEventEndpointConfigB\004\342A\001\001H\000B\010\n"
+          + "\031per_event_endpoint_config\030\002"
+          + " \001(\01328.google.cloud.gsuiteaddons.v1.HttpPerEventEndpointConfigB\004\342A\001\001H\000B\010\n"
           + "\006config\"\262\001\n"
           + "\032HttpPerEventEndpointConfig\022\"\n"
           + "\024app_command_endpoint\030\001 \001(\tB\004\342A\001\002\022%\n"
@@ -311,8 +317,8 @@ public final class GSuiteAddOnsProto extends com.google.protobuf.GeneratedFile {
           + "\033removed_from_space_endpoint\030\004 \001(\tB\004\342A\001\002\"\240\001\n"
           + "\030AppsScriptEndpointConfig\022\033\n\r"
           + "deployment_id\030\001 \001(\tB\004\342A\001\002\022g\n"
-          + "\031per_event_endpoint_config\030\002 \001"
-          + "(\0132>.google.cloud.gsuiteaddons.v1.AppsScriptPerEventEndpointConfigB\004\342A\001\001\"\266\002\n"
+          + "\031per_event_endpoint_config\030\002 \001(\0132>."
+          + "google.cloud.gsuiteaddons.v1.AppsScriptPerEventEndpointConfigB\004\342A\001\001\"\266\002\n"
           + " AppsScriptPerEventEndpointConfig\022\'\n"
           + "\024app_command_endpoint\030\001 \001(\tB\004\342A\001\001H\000\210\001\001\022*\n"
           + "\027added_to_space_endpoint\030\002 \001(\tB\004\342A\001\001H\001\210\001\001\022#\n"
@@ -327,8 +333,8 @@ public final class GSuiteAddOnsProto extends com.google.protobuf.GeneratedFile {
           + "\005topic\030\001 \001(\tB$\342A\001\002\372A\035\n"
           + "\033pubsub.googleapis.com/Topic\"\363\001\n"
           + "\030DialogflowEndpointConfig\022j\n"
-          + "\022dialogflow_edition\030\001 \001(\0162H.google.cloud.gsuiteaddons.v1.Dial"
-          + "ogflowEndpointConfig.DialogflowEditionB\004\342A\001\002\022\030\n"
+          + "\022dialogflow_edition\030\001 \001(\0162H.google.cloud.gsuiteaddons.v1.Dialogflo"
+          + "wEndpointConfig.DialogflowEditionB\004\342A\001\002\022\030\n"
           + "\005agent\030\002 \001(\tB\004\342A\001\001H\000\210\001\001\"G\n"
           + "\021DialogflowEdition\022\"\n"
           + "\036DIALOGFLOW_EDITION_UNSPECIFIED\020\000\022\006\n"
@@ -336,8 +342,8 @@ public final class GSuiteAddOnsProto extends com.google.protobuf.GeneratedFile {
           + "\002CX\020\002B\010\n"
           + "\006_agent\"\367\002\n\n"
           + "AppCommand\022P\n"
-          + "\014command_type\030\001 \001(\01624.google."
-          + "cloud.gsuiteaddons.v1.AppCommand.CommandTypeB\004\342A\001\002\022\030\n\n"
+          + "\014command_type\030\001 \001(\01624.google.cloud"
+          + ".gsuiteaddons.v1.AppCommand.CommandTypeB\004\342A\001\002\022\030\n\n"
           + "command_id\030\002 \001(\005B\004\342A\001\002\022\025\n"
           + "\007command\030\003 \001(\tB\004\342A\001\001\022\032\n"
           + "\014display_name\030\004 \001(\tB\004\342A\001\001\022\031\n"
@@ -351,55 +357,58 @@ public final class GSuiteAddOnsProto extends com.google.protobuf.GeneratedFile {
           + "\016MESSAGE_ACTION\020\003\"C\n\n"
           + "UrlPattern\022\032\n"
           + "\014host_pattern\030\001 \001(\tB\004\342A\001\002\022\031\n"
-          + "\013path_prefix\030\002 \001(\tB\004\342A\001\0012\366\020\n"
+          + "\013path_prefix\030\002 \001(\tB\004\342A\001\001\")\n\r"
+          + "AgenticConfig\022\030\n\n"
+          + "is_agentic\030\001 \001(\010B\004\342A\001\0012\366\020\n"
           + "\014GSuiteAddOns\022\252\001\n"
-          + "\020GetAuthorization\0225.google.cloud.gsuiteaddons.v1.GetAuthori"
-          + "zationRequest\032+.google.cloud.gsuiteaddon"
-          + "s.v1.Authorization\"2\332A\004name\202\323\344\223\002%\022#/v1/{name=projects/*/authorization}\022\316\001\n"
-          + "\020CreateDeployment\0225.google.cloud.gsuiteaddons."
-          + "v1.CreateDeploymentRequest\032(.google.clou"
-          + "d.gsuiteaddons.v1.Deployment\"Y\332A\037parent,"
-          + "deployment,deployment_id\202\323\344\223\0021\"#/v1/{parent=projects/*}/deployments:\n"
+          + "\020GetAuthorization\0225.google.cloud.gsuiteaddons.v1.GetAuthoriza"
+          + "tionRequest\032+.google.cloud.gsuiteaddons."
+          + "v1.Authorization\"2\332A\004name\202\323\344\223\002%\022#/v1/{name=projects/*/authorization}\022\316\001\n"
+          + "\020CreateDeployment\0225.google.cloud.gsuiteaddons.v1"
+          + ".CreateDeploymentRequest\032(.google.cloud."
+          + "gsuiteaddons.v1.Deployment\"Y\332A\037parent,de"
+          + "ployment,deployment_id\202\323\344\223\0021\"#/v1/{parent=projects/*}/deployments:\n"
           + "deployment\022\306\001\n"
-          + "\021ReplaceDeployment\0226.google.cloud.gsuiteaddons.v1.ReplaceDeploymentRequest\032(."
-          + "google.cloud.gsuiteaddons.v1.Deployment\"O\332A\n"
+          + "\021ReplaceDeployment\0226.google.cloud.gsuit"
+          + "eaddons.v1.ReplaceDeploymentRequest\032(.go"
+          + "ogle.cloud.gsuiteaddons.v1.Deployment\"O\332A\n"
           + "deployment\202\323\344\223\002<\032./v1/{deployment.name=projects/*/deployments/*}:\n"
           + "deployment\022\241\001\n\r"
-          + "GetDeployment\0222.google.cloud.gsuiteaddons.v1.GetDeploymentRequest\032(.google."
-          + "cloud.gsuiteaddons.v1.Deployment\"2\332A\004nam"
-          + "e\202\323\344\223\002%\022#/v1/{name=projects/*/deployments/*}\022\264\001\n"
-          + "\017ListDeployments\0224.google.cloud.gsuiteaddons.v1.ListDeploymentsRequest\0325"
-          + ".google.cloud.gsuiteaddons.v1.ListDeploy"
-          + "mentsResponse\"4\332A\006parent\202\323\344\223\002%\022#/v1/{parent=projects/*}/deployments\022\225\001\n"
-          + "\020DeleteDeployment\0225.google.cloud.gsuiteaddons.v1."
-          + "DeleteDeploymentRequest\032\026.google.protobu"
-          + "f.Empty\"2\332A\004name\202\323\344\223\002%*#/v1/{name=projects/*/deployments/*}\022\242\001\n"
-          + "\021InstallDeployment\0226.google.cloud.gsuiteaddons.v1.Install"
-          + "DeploymentRequest\032\026.google.protobuf.Empt"
-          + "y\"=\332A\004name\202\323\344\223\0020\"+/v1/{name=projects/*/deployments/*}:install:\001*\022\250\001\n"
-          + "\023UninstallDeployment\0228.google.cloud.gsuiteaddons.v1."
-          + "UninstallDeploymentRequest\032\026.google.prot"
-          + "obuf.Empty\"?\332A\004name\202\323\344\223\0022\"-/v1/{name=projects/*/deployments/*}:uninstall:\001*\022\270\001\n"
-          + "\020GetInstallStatus\0225.google.cloud.gsuitead"
-          + "dons.v1.GetInstallStatusRequest\032+.google"
-          + ".cloud.gsuiteaddons.v1.InstallStatus\"@\332A"
-          + "\004name\202\323\344\223\0023\0221/v1/{name=projects/*/deployments/*/installStatus}\022\252\001\n"
-          + "\020GetChatAppConfig\0225.google.cloud.gsuiteaddons.v1.GetCh"
-          + "atAppConfigRequest\032+.google.cloud.gsuite"
-          + "addons.v1.ChatAppConfig\"2\332A\004name\202\323\344\223\002%\022#/v1/{name=projects/*/chatAppConfig}\022\350\001\n"
-          + "\023UpdateChatAppConfig\0228.google.cloud.gsuit"
-          + "eaddons.v1.UpdateChatAppConfigRequest\032+.google.cloud.gsuiteaddons.v1.ChatAppConf"
-          + "ig\"j\332A\033chat_app_config,update_mask\202\323\344\223\002F"
-          + "23/v1/{chat_app_config.name=projects/*/c"
-          + "hatAppConfig}:\017chat_app_config\032\210\001\312A\033gsui"
-          + "teaddons.googleapis.com\322Aghttps://www.googleapis.com/auth/cloud-platform,https:/"
-          + "/www.googleapis.com/auth/cloud-platform.read-onlyB\257\002\n"
-          + " com.google.cloud.gsuiteaddons.v1B\021GSuiteAddOnsProtoP\001ZDcloud.googl"
-          + "e.com/go/gsuiteaddons/apiv1/gsuiteaddons"
-          + "pb;gsuiteaddonspb\252\002\034Google.Cloud.GSuiteA"
-          + "ddOns.V1\312\002\034Google\\Cloud\\GSuiteAddOns\\V1\352\002\037Google::Cloud::GSuiteAddOns::V1\352AO\n"
-          + "\033pubsub.googleapis.com/Topic\022!projects/{pro"
-          + "ject}/topics/{topic}*\006topics2\005topicb\006proto3"
+          + "GetDeployment\0222.google.cloud.gsuiteaddons.v1.GetDeploymentRequest\032(.google.cl"
+          + "oud.gsuiteaddons.v1.Deployment\"2\332A\004name\202"
+          + "\323\344\223\002%\022#/v1/{name=projects/*/deployments/*}\022\264\001\n"
+          + "\017ListDeployments\0224.google.cloud.gsuiteaddons.v1.ListDeploymentsRequest\0325.g"
+          + "oogle.cloud.gsuiteaddons.v1.ListDeployme"
+          + "ntsResponse\"4\332A\006parent\202\323\344\223\002%\022#/v1/{parent=projects/*}/deployments\022\225\001\n"
+          + "\020DeleteDeployment\0225.google.cloud.gsuiteaddons.v1.De"
+          + "leteDeploymentRequest\032\026.google.protobuf."
+          + "Empty\"2\332A\004name\202\323\344\223\002%*#/v1/{name=projects/*/deployments/*}\022\242\001\n"
+          + "\021InstallDeployment\0226.google.cloud.gsuiteaddons.v1.InstallDe"
+          + "ploymentRequest\032\026.google.protobuf.Empty\""
+          + "=\332A\004name\202\323\344\223\0020\"+/v1/{name=projects/*/deployments/*}:install:\001*\022\250\001\n"
+          + "\023UninstallDeployment\0228.google.cloud.gsuiteaddons.v1.Un"
+          + "installDeploymentRequest\032\026.google.protob"
+          + "uf.Empty\"?\332A\004name\202\323\344\223\0022\"-/v1/{name=projects/*/deployments/*}:uninstall:\001*\022\270\001\n"
+          + "\020GetInstallStatus\0225.google.cloud.gsuiteaddo"
+          + "ns.v1.GetInstallStatusRequest\032+.google.c"
+          + "loud.gsuiteaddons.v1.InstallStatus\"@\332A\004n"
+          + "ame\202\323\344\223\0023\0221/v1/{name=projects/*/deployments/*/installStatus}\022\252\001\n"
+          + "\020GetChatAppConfig\0225.google.cloud.gsuiteaddons.v1.GetChat"
+          + "AppConfigRequest\032+.google.cloud.gsuitead"
+          + "dons.v1.ChatAppConfig\"2\332A\004name\202\323\344\223\002%\022#/v1/{name=projects/*/chatAppConfig}\022\350\001\n"
+          + "\023UpdateChatAppConfig\0228.google.cloud.gsuitea"
+          + "ddons.v1.UpdateChatAppConfigRequest\032+.google.cloud.gsuiteaddons.v1.ChatAppConfig"
+          + "\"j\332A\033chat_app_config,update_mask\202\323\344\223\002F23"
+          + "/v1/{chat_app_config.name=projects/*/cha"
+          + "tAppConfig}:\017chat_app_config\032\210\001\312A\033gsuite"
+          + "addons.googleapis.com\322Aghttps://www.googleapis.com/auth/cloud-platform,https://w"
+          + "ww.googleapis.com/auth/cloud-platform.read-onlyB\257\002\n"
+          + " com.google.cloud.gsuiteaddons.v1B\021GSuiteAddOnsProtoP\001ZDcloud.google."
+          + "com/go/gsuiteaddons/apiv1/gsuiteaddonspb"
+          + ";gsuiteaddonspb\252\002\034Google.Cloud.GSuiteAdd"
+          + "Ons.V1\312\002\034Google\\Cloud\\GSuiteAddOns\\V1\352\002\037Google::Cloud::GSuiteAddOns::V1\352AO\n"
+          + "\033pubsub.googleapis.com/Topic\022!projects/{proje"
+          + "ct}/topics/{topic}*\006topics2\005topicb\006proto3"
     };
     descriptor =
         com.google.protobuf.Descriptors.FileDescriptor.internalBuildGeneratedFileFrom(
@@ -574,6 +583,7 @@ public final class GSuiteAddOnsProto extends com.google.protobuf.GeneratedFile {
               "AppCommands",
               "UrlPatterns",
               "AllowlistedTestingPrincipals",
+              "AgenticConfig",
             });
     internal_static_google_cloud_gsuiteaddons_v1_ConnectionConfig_descriptor =
         getDescriptor().getMessageType(18);
@@ -662,6 +672,14 @@ public final class GSuiteAddOnsProto extends com.google.protobuf.GeneratedFile {
             internal_static_google_cloud_gsuiteaddons_v1_UrlPattern_descriptor,
             new java.lang.String[] {
               "HostPattern", "PathPrefix",
+            });
+    internal_static_google_cloud_gsuiteaddons_v1_AgenticConfig_descriptor =
+        getDescriptor().getMessageType(27);
+    internal_static_google_cloud_gsuiteaddons_v1_AgenticConfig_fieldAccessorTable =
+        new com.google.protobuf.GeneratedMessage.FieldAccessorTable(
+            internal_static_google_cloud_gsuiteaddons_v1_AgenticConfig_descriptor,
+            new java.lang.String[] {
+              "IsAgentic",
             });
     descriptor.resolveAllFeaturesImmutable();
     com.google.api.AnnotationsProto.getDescriptor();

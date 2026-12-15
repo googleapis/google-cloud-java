@@ -111,7 +111,7 @@ public interface TextQueryOrBuilder
    *
    * <pre>
    * Optional. The matching strategy to apply for this query. If unset, defaults
-   * to `STANDARD`.
+   * to `TEXT`.
    * </pre>
    *
    * <code>
@@ -127,7 +127,7 @@ public interface TextQueryOrBuilder
    *
    * <pre>
    * Optional. The matching strategy to apply for this query. If unset, defaults
-   * to `STANDARD`.
+   * to `TEXT`.
    * </pre>
    *
    * <code>

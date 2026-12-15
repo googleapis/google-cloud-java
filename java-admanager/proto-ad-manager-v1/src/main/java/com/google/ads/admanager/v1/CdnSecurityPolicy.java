@@ -628,15 +628,21 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-   * be used to validate signed requests from DAI to ingest content.
+   * Optional. Deprecated: Cloud Media CDN is no longer supported.
+   *
+   * The name of the EdgeCacheKeyset on the Media CDN config that will be used
+   * to validate signed requests from DAI to ingest content.
    * </pre>
    *
-   * <code>optional string keyset = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>optional string keyset = 10 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.keyset is deprecated. See
+   *     google/ads/admanager/v1/cdn_config_messages.proto;l=140
    * @return Whether the keyset field is set.
    */
   @java.lang.Override
+  @java.lang.Deprecated
   public boolean hasKeyset() {
     return ((bitField0_ & 0x00000080) != 0);
   }
@@ -645,15 +651,21 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-   * be used to validate signed requests from DAI to ingest content.
+   * Optional. Deprecated: Cloud Media CDN is no longer supported.
+   *
+   * The name of the EdgeCacheKeyset on the Media CDN config that will be used
+   * to validate signed requests from DAI to ingest content.
    * </pre>
    *
-   * <code>optional string keyset = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>optional string keyset = 10 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.keyset is deprecated. See
+   *     google/ads/admanager/v1/cdn_config_messages.proto;l=140
    * @return The keyset.
    */
   @java.lang.Override
+  @java.lang.Deprecated
   public java.lang.String getKeyset() {
     java.lang.Object ref = keyset_;
     if (ref instanceof java.lang.String) {
@@ -670,15 +682,21 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-   * be used to validate signed requests from DAI to ingest content.
+   * Optional. Deprecated: Cloud Media CDN is no longer supported.
+   *
+   * The name of the EdgeCacheKeyset on the Media CDN config that will be used
+   * to validate signed requests from DAI to ingest content.
    * </pre>
    *
-   * <code>optional string keyset = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>optional string keyset = 10 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.keyset is deprecated. See
+   *     google/ads/admanager/v1/cdn_config_messages.proto;l=140
    * @return The bytes for keyset.
    */
   @java.lang.Override
+  @java.lang.Deprecated
   public com.google.protobuf.ByteString getKeysetBytes() {
     java.lang.Object ref = keyset_;
     if (ref instanceof java.lang.String) {
@@ -698,18 +716,23 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Optional. The duration for which a request signed with a short token
+   * Optional. Deprecated: Cloud Media CDN is no longer supported.
+   *
+   * The duration for which a request signed with a short token
    * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
    * been set in the Media CDN config.
    * </pre>
    *
    * <code>
-   * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.signed_request_expiration_ttl is
+   *     deprecated. See google/ads/admanager/v1/cdn_config_messages.proto;l=148
    * @return Whether the signedRequestExpirationTtl field is set.
    */
   @java.lang.Override
+  @java.lang.Deprecated
   public boolean hasSignedRequestExpirationTtl() {
     return ((bitField0_ & 0x00000100) != 0);
   }
@@ -718,18 +741,23 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Optional. The duration for which a request signed with a short token
+   * Optional. Deprecated: Cloud Media CDN is no longer supported.
+   *
+   * The duration for which a request signed with a short token
    * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
    * been set in the Media CDN config.
    * </pre>
    *
    * <code>
-   * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.signed_request_expiration_ttl is
+   *     deprecated. See google/ads/admanager/v1/cdn_config_messages.proto;l=148
    * @return The signedRequestExpirationTtl.
    */
   @java.lang.Override
+  @java.lang.Deprecated
   public com.google.protobuf.Duration getSignedRequestExpirationTtl() {
     return signedRequestExpirationTtl_ == null
         ? com.google.protobuf.Duration.getDefaultInstance()
@@ -740,16 +768,19 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
    *
    *
    * <pre>
-   * Optional. The duration for which a request signed with a short token
+   * Optional. Deprecated: Cloud Media CDN is no longer supported.
+   *
+   * The duration for which a request signed with a short token
    * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
    * been set in the Media CDN config.
    * </pre>
    *
    * <code>
-   * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    */
   @java.lang.Override
+  @java.lang.Deprecated
   public com.google.protobuf.DurationOrBuilder getSignedRequestExpirationTtlOrBuilder() {
     return signedRequestExpirationTtl_ == null
         ? com.google.protobuf.Duration.getDefaultInstance()
@@ -2397,14 +2428,21 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-     * be used to validate signed requests from DAI to ingest content.
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The name of the EdgeCacheKeyset on the Media CDN config that will be used
+     * to validate signed requests from DAI to ingest content.
      * </pre>
      *
-     * <code>optional string keyset = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * optional string keyset = 10 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.keyset is deprecated. See
+     *     google/ads/admanager/v1/cdn_config_messages.proto;l=140
      * @return Whether the keyset field is set.
      */
+    @java.lang.Deprecated
     public boolean hasKeyset() {
       return ((bitField0_ & 0x00000080) != 0);
     }
@@ -2413,14 +2451,21 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-     * be used to validate signed requests from DAI to ingest content.
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The name of the EdgeCacheKeyset on the Media CDN config that will be used
+     * to validate signed requests from DAI to ingest content.
      * </pre>
      *
-     * <code>optional string keyset = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * optional string keyset = 10 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.keyset is deprecated. See
+     *     google/ads/admanager/v1/cdn_config_messages.proto;l=140
      * @return The keyset.
      */
+    @java.lang.Deprecated
     public java.lang.String getKeyset() {
       java.lang.Object ref = keyset_;
       if (!(ref instanceof java.lang.String)) {
@@ -2437,14 +2482,21 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-     * be used to validate signed requests from DAI to ingest content.
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The name of the EdgeCacheKeyset on the Media CDN config that will be used
+     * to validate signed requests from DAI to ingest content.
      * </pre>
      *
-     * <code>optional string keyset = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * optional string keyset = 10 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.keyset is deprecated. See
+     *     google/ads/admanager/v1/cdn_config_messages.proto;l=140
      * @return The bytes for keyset.
      */
+    @java.lang.Deprecated
     public com.google.protobuf.ByteString getKeysetBytes() {
       java.lang.Object ref = keyset_;
       if (ref instanceof String) {
@@ -2461,15 +2513,22 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-     * be used to validate signed requests from DAI to ingest content.
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The name of the EdgeCacheKeyset on the Media CDN config that will be used
+     * to validate signed requests from DAI to ingest content.
      * </pre>
      *
-     * <code>optional string keyset = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * optional string keyset = 10 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.keyset is deprecated. See
+     *     google/ads/admanager/v1/cdn_config_messages.proto;l=140
      * @param value The keyset to set.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder setKeyset(java.lang.String value) {
       if (value == null) {
         throw new NullPointerException();
@@ -2484,14 +2543,21 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-     * be used to validate signed requests from DAI to ingest content.
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The name of the EdgeCacheKeyset on the Media CDN config that will be used
+     * to validate signed requests from DAI to ingest content.
      * </pre>
      *
-     * <code>optional string keyset = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * optional string keyset = 10 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.keyset is deprecated. See
+     *     google/ads/admanager/v1/cdn_config_messages.proto;l=140
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder clearKeyset() {
       keyset_ = getDefaultInstance().getKeyset();
       bitField0_ = (bitField0_ & ~0x00000080);
@@ -2503,15 +2569,22 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-     * be used to validate signed requests from DAI to ingest content.
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The name of the EdgeCacheKeyset on the Media CDN config that will be used
+     * to validate signed requests from DAI to ingest content.
      * </pre>
      *
-     * <code>optional string keyset = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
+     * <code>
+     * optional string keyset = 10 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
+     * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.keyset is deprecated. See
+     *     google/ads/admanager/v1/cdn_config_messages.proto;l=140
      * @param value The bytes for keyset to set.
      * @return This builder for chaining.
      */
+    @java.lang.Deprecated
     public Builder setKeysetBytes(com.google.protobuf.ByteString value) {
       if (value == null) {
         throw new NullPointerException();
@@ -2534,17 +2607,22 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The duration for which a request signed with a short token
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The duration for which a request signed with a short token
      * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
      * been set in the Media CDN config.
      * </pre>
      *
      * <code>
-     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.signed_request_expiration_ttl is
+     *     deprecated. See google/ads/admanager/v1/cdn_config_messages.proto;l=148
      * @return Whether the signedRequestExpirationTtl field is set.
      */
+    @java.lang.Deprecated
     public boolean hasSignedRequestExpirationTtl() {
       return ((bitField0_ & 0x00000100) != 0);
     }
@@ -2553,17 +2631,22 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The duration for which a request signed with a short token
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The duration for which a request signed with a short token
      * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
      * been set in the Media CDN config.
      * </pre>
      *
      * <code>
-     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      *
+     * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.signed_request_expiration_ttl is
+     *     deprecated. See google/ads/admanager/v1/cdn_config_messages.proto;l=148
      * @return The signedRequestExpirationTtl.
      */
+    @java.lang.Deprecated
     public com.google.protobuf.Duration getSignedRequestExpirationTtl() {
       if (signedRequestExpirationTtlBuilder_ == null) {
         return signedRequestExpirationTtl_ == null
@@ -2578,15 +2661,18 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The duration for which a request signed with a short token
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The duration for which a request signed with a short token
      * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
      * been set in the Media CDN config.
      * </pre>
      *
      * <code>
-     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
+    @java.lang.Deprecated
     public Builder setSignedRequestExpirationTtl(com.google.protobuf.Duration value) {
       if (signedRequestExpirationTtlBuilder_ == null) {
         if (value == null) {
@@ -2605,15 +2691,18 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The duration for which a request signed with a short token
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The duration for which a request signed with a short token
      * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
      * been set in the Media CDN config.
      * </pre>
      *
      * <code>
-     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
+    @java.lang.Deprecated
     public Builder setSignedRequestExpirationTtl(
         com.google.protobuf.Duration.Builder builderForValue) {
       if (signedRequestExpirationTtlBuilder_ == null) {
@@ -2630,15 +2719,18 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The duration for which a request signed with a short token
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The duration for which a request signed with a short token
      * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
      * been set in the Media CDN config.
      * </pre>
      *
      * <code>
-     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
+    @java.lang.Deprecated
     public Builder mergeSignedRequestExpirationTtl(com.google.protobuf.Duration value) {
       if (signedRequestExpirationTtlBuilder_ == null) {
         if (((bitField0_ & 0x00000100) != 0)
@@ -2662,15 +2754,18 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The duration for which a request signed with a short token
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The duration for which a request signed with a short token
      * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
      * been set in the Media CDN config.
      * </pre>
      *
      * <code>
-     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
+    @java.lang.Deprecated
     public Builder clearSignedRequestExpirationTtl() {
       bitField0_ = (bitField0_ & ~0x00000100);
       signedRequestExpirationTtl_ = null;
@@ -2686,15 +2781,18 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The duration for which a request signed with a short token
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The duration for which a request signed with a short token
      * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
      * been set in the Media CDN config.
      * </pre>
      *
      * <code>
-     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
+    @java.lang.Deprecated
     public com.google.protobuf.Duration.Builder getSignedRequestExpirationTtlBuilder() {
       bitField0_ |= 0x00000100;
       onChanged();
@@ -2705,15 +2803,18 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The duration for which a request signed with a short token
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The duration for which a request signed with a short token
      * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
      * been set in the Media CDN config.
      * </pre>
      *
      * <code>
-     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
+    @java.lang.Deprecated
     public com.google.protobuf.DurationOrBuilder getSignedRequestExpirationTtlOrBuilder() {
       if (signedRequestExpirationTtlBuilder_ != null) {
         return signedRequestExpirationTtlBuilder_.getMessageOrBuilder();
@@ -2728,13 +2829,15 @@ public final class CdnSecurityPolicy extends com.google.protobuf.GeneratedMessag
      *
      *
      * <pre>
-     * Optional. The duration for which a request signed with a short token
+     * Optional. Deprecated: Cloud Media CDN is no longer supported.
+     *
+     * The duration for which a request signed with a short token
      * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
      * been set in the Media CDN config.
      * </pre>
      *
      * <code>
-     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+     * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
      * </code>
      */
     private com.google.protobuf.SingleFieldBuilder<
