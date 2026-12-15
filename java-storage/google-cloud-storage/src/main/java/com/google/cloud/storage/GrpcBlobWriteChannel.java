@@ -38,12 +38,11 @@ final class GrpcBlobWriteChannel extends BaseStorageWriteChannel<WriteObjectResp
       RetrierWithAlg retrier,
       Supplier<ApiFuture<ResumableWrite>> start,
       Hasher hasher,
-      @Nullable StorageMetricsContext metricsContext,
-      @Nullable StorageClientMetrics storageClientMetrics) {
+      @Nullable StorageMetricsContext metricsContext) {
     super(
         Conversions.grpc().blobInfo().compose(WriteObjectResponse::getResource),
         metricsContext,
-        storageClientMetrics);
+        metricsContext != null ? metricsContext.getMetrics() : null);
     this.write = write;
     this.retrier = retrier;
     this.start = start;
