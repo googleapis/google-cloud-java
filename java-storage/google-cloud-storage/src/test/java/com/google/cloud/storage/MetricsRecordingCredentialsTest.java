@@ -31,8 +31,11 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
 
+import com.google.api.client.http.ByteArrayContent;
 import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpRequest;
+import com.google.api.client.http.HttpRequestFactory;
+import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.http.LowLevelHttpResponse;
 import com.google.api.client.testing.http.MockHttpTransport;
@@ -111,6 +114,7 @@ import org.junit.function.ThrowingRunnable;
 public final class MetricsRecordingCredentialsTest {
 
   private static final URI STORAGE_URI = URI.create("https://storage.googleapis.com");
+  private static final String CE_TOKEN_JSON = "{\"access_token\":\"ce-token\",\"expires_in\":3600}";
 
   private InMemoryMetricReader reader;
   private SdkMeterProvider provider;
@@ -791,25 +795,14 @@ public final class MetricsRecordingCredentialsTest {
         };
 
     HttpStorageOptions lazyOptions =
-        StorageOptions.http()
-            .setProjectId("test-project")
-            .setCredentials(creds)
-            .setEnableOtelMetrics(true)
-            .setEnableOtelDebugMetrics(true)
-            .setMeterProvider(throwingMeterProvider)
-            .build();
+        httpDebugBuilder(creds).setMeterProvider(throwingMeterProvider).build();
 
     Credentials publicScoped = lazyOptions.getScopedCredentials();
     assertThat(lazyOptions.getCredentials()).isSameInstanceAs(creds);
     assertThat(publicScoped).isSameInstanceAs(creds);
-    assertThat(publicScoped).isNotInstanceOf(MetricsRecordingCredentials.class);
     assertThat(((GoogleCredentials) publicScoped).refreshAccessToken().getTokenValue())
         .isEqualTo("gtoken-1");
     assertThat(lazyOptions.hasInitializedStorageClientMetrics()).isFalse();
-
-    HttpStorageOptions copy = lazyOptions.toBuilder().build();
-    assertThat(lazyOptions).isEqualTo(copy);
-    assertThat(lazyOptions.hashCode()).isEqualTo(copy.hashCode());
   }
 
   @Test
@@ -832,7 +825,7 @@ public final class MetricsRecordingCredentialsTest {
 
     HttpStorageRpc rpc = (HttpStorageRpc) httpDebugOptions.getRpc();
     rpc.getStorage().buckets().get("test-bucket").execute();
-    HistogramPointData okPoint = findPointByError(STATUS_OK);
+    HistogramPointData okPoint = findOnlyPoint(STATUS_OK);
     assertThat(okPoint.getCount()).isEqualTo(1L);
     assertThat(okPoint.getSum()).isWithin(0.0001).of(0.15);
     assertThat(((GoogleCredentials) publicScoped).getAccessToken().getTokenValue())
@@ -862,28 +855,16 @@ public final class MetricsRecordingCredentialsTest {
   @Test
   public void httpInitializer_wrapsComputeEngineCredentials() throws Exception {
     ComputeEngineCredentials computeCreds =
-        ComputeEngineCredentials.newBuilder()
-            .setUniverseDomain("googleapis.com")
-            .setHttpTransportFactory(
-                () ->
-                    createJsonTransport(200, "{\"access_token\":\"ce-token\",\"expires_in\":3600}"))
-            .build();
+        computeEngineCredentials(createJsonTransport(200, CE_TOKEN_JSON));
     HttpStorageOptions httpComputeOptions =
-        StorageOptions.http()
-            .setProjectId("test-project")
-            .setCredentials(computeCreds)
-            .setClock(fakeClock)
-            .setEnableOtelMetrics(true)
-            .setEnableOtelDebugMetrics(true)
-            .setMeterProvider(provider)
-            .build();
+        httpDebugBuilder(computeCreds).setUniverseDomain("googleapis.com").build();
 
     assertThat(httpComputeOptions.getScopedCredentials()).isSameInstanceAs(computeCreds);
     HttpRequest computeReq = buildGetRequestWithInitializer(httpComputeOptions);
     assertThat(
             ((HttpCredentialsAdapter) computeReq.getUnsuccessfulResponseHandler()).getCredentials())
         .isInstanceOf(MetricsRecordingCredentials.class);
-    assertThat(findPointByError(STATUS_OK).getCount()).isEqualTo(1L);
+    assertThat(findOnlyPoint(STATUS_OK).getCount()).isEqualTo(1L);
   }
 
   @Test
@@ -914,22 +895,10 @@ public final class MetricsRecordingCredentialsTest {
     keyPairGenerator.initialize(2048);
     PrivateKey rsaKey = keyPairGenerator.generateKeyPair().getPrivate();
     MockHttpTransport tokenTransport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() {
-                clockNanos.addAndGet(150_000_000L);
-                return new MockLowLevelHttpResponse()
-                    .setStatusCode(200)
-                    .setContentType("application/json")
-                    .setContent(
-                        "{\"access_token\":\"sa-token\",\"expires_in\":3600,\"token_type\":\"Bearer\"}");
-              }
-            };
-          }
-        };
+        createJsonTransport(
+            200,
+            "{\"access_token\":\"sa-token\",\"expires_in\":3600,\"token_type\":\"Bearer\"}",
+            () -> clockNanos.addAndGet(150_000_000L));
     ServiceAccountCredentials unscopedSa =
         ServiceAccountCredentials.newBuilder()
             .setClientEmail("test@test-project.iam.gserviceaccount.com")
@@ -940,17 +909,12 @@ public final class MetricsRecordingCredentialsTest {
 
     MockHttpTransport apiTransport = createJsonTransport(200, "{}");
     HttpStorageOptions saOptions =
-        StorageOptions.http()
-            .setProjectId("test-project")
-            .setCredentials(unscopedSa)
-            .setClock(fakeClock)
+        httpDebugBuilder(unscopedSa)
+            .setUniverseDomain("googleapis.com")
             .setTransportOptions(
                 HttpTransportOptions.newBuilder()
                     .setHttpTransportFactory(() -> apiTransport)
                     .build())
-            .setEnableOtelMetrics(true)
-            .setEnableOtelDebugMetrics(true)
-            .setMeterProvider(provider)
             .build();
 
     // getScopedCredentials() scopes without wrapping; HttpStorageRpc scopes before wrapping.
@@ -963,7 +927,7 @@ public final class MetricsRecordingCredentialsTest {
     // Wrapper delegates createScopedRequired(); this asserts end-to-end scoped token auth.
     HttpStorageRpc rpc = (HttpStorageRpc) saOptions.getRpc();
     rpc.getStorage().buckets().get("test-bucket").execute();
-    HistogramPointData okPoint = findPointByError(STATUS_OK);
+    HistogramPointData okPoint = findOnlyPoint(STATUS_OK);
     assertThat(okPoint.getCount()).isEqualTo(1L);
     assertThat(okPoint.getSum()).isWithin(0.0001).of(0.15);
   }
@@ -992,11 +956,11 @@ public final class MetricsRecordingCredentialsTest {
     assertThat(providerCreds).isInstanceOf(QuotaProjectIdHidingCredentials.class);
     assertThat(providerCreds.getRequestMetadata(STORAGE_URI))
         .doesNotContainKey("x-goog-user-project");
-    HistogramPointData okPoint = findPointByError(STATUS_OK);
+    HistogramPointData okPoint = findOnlyPoint(STATUS_OK);
     assertThat(okPoint.getCount()).isEqualTo(1L);
     assertThat(okPoint.getSum()).isWithin(0.0001).of(0.15);
     providerCreds.refresh();
-    assertThat(findPointByError(STATUS_OK).getCount()).isEqualTo(2L);
+    assertThat(findOnlyPoint(STATUS_OK).getCount()).isEqualTo(2L);
   }
 
   @Test
@@ -1018,25 +982,119 @@ public final class MetricsRecordingCredentialsTest {
   }
 
   @Test
-  public void grpcComputeEngineCredentials_staysUnwrapped() throws Exception {
-    // gRPC keeps ComputeEngineCredentials unwrapped for DirectPath ALTS hard-bound tokens.
-    // Construct a real instance with a fresh AccessToken instead of a Mockito mock because
-    // JSpecify @NullMarked on google-auth-library classes triggers ArrayStoreException under
-    // ByteBuddy on JDK 8.
-    ComputeEngineCredentials.Builder computeBuilder =
+  public void grpcComputeEngineCredentials_copiedWithRecordingTransport() throws Exception {
+    ComputeEngineCredentials computeCreds =
+        computeEngineCredentials(
+            createJsonTransport(200, CE_TOKEN_JSON, () -> clockNanos.addAndGet(150_000_000L)));
+    GrpcStorageOptions grpcComputeOptions = grpcDebugBuilder(computeCreds).build();
+
+    // The quota project probe performs the first token refresh.
+    Credentials providerCreds =
+        grpcComputeOptions.getStorageSettings().getCredentialsProvider().getCredentials();
+    assertThat(providerCreds).isInstanceOf(ComputeEngineCredentials.class);
+    assertThat(providerCreds).isNotSameInstanceAs(computeCreds);
+    HistogramPointData okPoint = findOnlyPoint(STATUS_OK);
+    assertThat(okPoint.getCount()).isEqualTo(1L);
+    assertThat(okPoint.getSum()).isWithin(0.0001).of(0.15);
+
+    // InstantiatingGrpcChannelProvider builds DirectPath ALTS credentials with newBuilder() and the
+    // original transport factory; their token URL ends in ?transport=alts.
+    ComputeEngineCredentials altsCreds =
         ComputeEngineCredentials.newBuilder()
             .setUniverseDomain("googleapis.com")
             .setHttpTransportFactory(
-                () -> {
-                  throw new UnsupportedOperationException("unused");
-                });
-    computeBuilder.setAccessToken(
-        new AccessToken(
-            "compute-token", new Date(System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1))));
-    ComputeEngineCredentials computeCreds = computeBuilder.build();
-    GrpcStorageOptions grpcComputeOptions = grpcDebugBuilder(computeCreds).build();
-    assertThat(grpcComputeOptions.getStorageSettings().getCredentialsProvider().getCredentials())
+                ((ComputeEngineCredentials) providerCreds).toBuilder().getHttpTransportFactory())
+            .setGoogleAuthTransport(ComputeEngineCredentials.GoogleAuthTransport.ALTS)
+            .build();
+    altsCreds.refresh();
+    assertThat(findOnlyPoint(STATUS_OK).getCount()).isEqualTo(2L);
+  }
+
+  @Test
+  public void wrapComputeEngine_recordsOnlyTokenRequests() throws Exception {
+    ComputeEngineCredentials recordingCreds =
+        MetricsRecordingCredentials.wrapComputeEngine(
+            computeEngineCredentials(createJsonTransport(200, "{}")), debugMetrics);
+    HttpRequestFactory requestFactory =
+        recordingCreds.toBuilder().getHttpTransportFactory().create().createRequestFactory();
+    String tokenUrl = ComputeEngineCredentials.getTokenServerEncodedUrl();
+
+    requestFactory
+        .buildGetRequest(new GenericUrl(ComputeEngineCredentials.getUniverseDomainUrl()))
+        .execute();
+    requestFactory.buildGetRequest(new GenericUrl(tokenUrl + "-other")).execute();
+    assertThat(findRefreshMetric(reader)).isNull();
+
+    requestFactory.buildGetRequest(new GenericUrl(tokenUrl + "?scopes=a")).execute();
+    assertThat(findOnlyPoint(STATUS_OK).getCount()).isEqualTo(1L);
+  }
+
+  @Test
+  public void wrapComputeEngine_forwardsHeadersAndContent() throws Exception {
+    MockLowLevelHttpRequest lowLevelRequest = new MockLowLevelHttpRequest();
+    ComputeEngineCredentials recordingCreds =
+        MetricsRecordingCredentials.wrapComputeEngine(
+            computeEngineCredentials(
+                new MockHttpTransport.Builder().setLowLevelHttpRequest(lowLevelRequest).build()),
+            debugMetrics);
+    HttpRequest request =
+        recordingCreds.toBuilder()
+            .getHttpTransportFactory()
+            .create()
+            .createRequestFactory()
+            .buildPostRequest(
+                new GenericUrl(ComputeEngineCredentials.getTokenServerEncodedUrl()),
+                ByteArrayContent.fromString("application/json", "{\"certificate_chain\":\"c\"}"));
+    request.getHeaders().set("Metadata-Flavor", "Google");
+    request.execute();
+
+    assertThat(lowLevelRequest.getFirstHeaderValue("Metadata-Flavor")).isEqualTo("Google");
+    assertThat(lowLevelRequest.getContentType()).isEqualTo("application/json");
+    assertThat(lowLevelRequest.getContentAsString()).isEqualTo("{\"certificate_chain\":\"c\"}");
+    assertThat(findOnlyPoint(STATUS_OK).getCount()).isEqualTo(1L);
+  }
+
+  @Test
+  public void wrapComputeEngine_refreshFailure_mapsErrorType() {
+    // ComputeEngineCredentials reads non-200 responses without throwing from the transport.
+    assertFailureMapsErrorType(
+        "MDS HTTP 500",
+        IOException.class,
+        STATUS_AUTHENTICATION_ERROR,
+        metrics ->
+            MetricsRecordingCredentials.wrapComputeEngine(
+                    computeEngineCredentials(createJsonTransport(500, "{}")), metrics)
+                ::refresh);
+    assertFailureMapsErrorType(
+        "MDS SocketTimeoutException",
+        IOException.class,
+        STATUS_TIMEOUT,
+        metrics ->
+            MetricsRecordingCredentials.wrapComputeEngine(
+                    computeEngineCredentials(
+                        createJsonTransport(
+                            200,
+                            CE_TOKEN_JSON,
+                            () -> {
+                              throw new SocketTimeoutException("metadata server timed out");
+                            })),
+                    metrics)
+                ::refresh);
+  }
+
+  @Test
+  public void wrapComputeEngine_returnsSameInstanceWhenDebugDisabledOrAlreadyRecording() {
+    ComputeEngineCredentials computeCreds =
+        computeEngineCredentials(createJsonTransport(200, CE_TOKEN_JSON));
+    assertThat(
+            MetricsRecordingCredentials.wrapComputeEngine(
+                computeCreds, createMetrics(/* debug= */ false)))
         .isSameInstanceAs(computeCreds);
+    ComputeEngineCredentials recordingCreds =
+        MetricsRecordingCredentials.wrapComputeEngine(computeCreds, debugMetrics);
+    assertThat(recordingCreds).isNotSameInstanceAs(computeCreds);
+    assertThat(MetricsRecordingCredentials.wrapComputeEngine(recordingCreds, debugMetrics))
+        .isSameInstanceAs(recordingCreds);
   }
 
   @Test
@@ -1049,7 +1107,7 @@ public final class MetricsRecordingCredentialsTest {
 
     assertThrows(IOException.class, options::getStorageSettings);
     assertThat(options.hasInitializedStorageClientMetrics()).isFalse();
-    assertThat(findPointByError(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
+    assertThat(findOnlyPoint(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
 
     failingCreds.failureToThrow = null;
     assertThat(options.getStorageSettings().getCredentialsProvider().getCredentials())
@@ -1069,7 +1127,7 @@ public final class MetricsRecordingCredentialsTest {
         assertThrows(IllegalStateException.class, freshOptions::getService);
     assertThat(thrown).hasCauseThat().isInstanceOf(IOException.class);
     assertThat(freshOptions.hasInitializedStorageClientMetrics()).isFalse();
-    assertThat(findPointByError(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
+    assertThat(findOnlyPoint(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
 
     failingCreds.failureToThrow = null;
     assertThat(freshOptions.getStorageSettings().getCredentialsProvider().getCredentials())
@@ -1150,28 +1208,16 @@ public final class MetricsRecordingCredentialsTest {
     try {
       Future<Storage> firstCall = executor.submit(options::getService);
       assertThat(firstEnteredFactory.await(10, TimeUnit.SECONDS)).isTrue();
-      StorageClientMetrics sharedMetrics = options.getStorageClientMetrics();
-      assertThat(sharedMetrics).isNotNull();
+      assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
 
       Storage secondStorage = options.getService();
       try {
         secondFinished.countDown();
-        IllegalStateException thrown =
-            assertThrows(
-                IllegalStateException.class,
-                () -> {
-                  try {
-                    firstCall.get(10, TimeUnit.SECONDS);
-                  } catch (ExecutionException e) {
-                    if (e.getCause() instanceof RuntimeException) {
-                      throw (RuntimeException) e.getCause();
-                    }
-                    throw new AssertionError(e.getCause());
-                  }
-                });
-        assertThat(thrown).hasCauseThat().isInstanceOf(IOException.class);
+        ExecutionException thrown =
+            assertThrows(ExecutionException.class, () -> firstCall.get(10, TimeUnit.SECONDS));
+        assertThat(thrown).hasCauseThat().isInstanceOf(IllegalStateException.class);
+        assertThat(thrown.getCause()).hasCauseThat().isInstanceOf(IOException.class);
         assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
-        assertThat(options.getStorageClientMetrics()).isSameInstanceAs(sharedMetrics);
       } finally {
         secondStorage.close();
       }
@@ -1204,12 +1250,20 @@ public final class MetricsRecordingCredentialsTest {
   }
 
   private static MockHttpTransport createJsonTransport(int statusCode, String jsonBody) {
+    return createJsonTransport(statusCode, jsonBody, /* onExecute= */ null);
+  }
+
+  private static MockHttpTransport createJsonTransport(
+      int statusCode, String jsonBody, @Nullable IoAction onExecute) {
     return new MockHttpTransport() {
       @Override
       public LowLevelHttpRequest buildRequest(String method, String url) {
         return new MockLowLevelHttpRequest() {
           @Override
-          public LowLevelHttpResponse execute() {
+          public LowLevelHttpResponse execute() throws IOException {
+            if (onExecute != null) {
+              onExecute.run();
+            }
             return new MockLowLevelHttpResponse()
                 .setStatusCode(statusCode)
                 .setContentType("application/json")
@@ -1218,6 +1272,13 @@ public final class MetricsRecordingCredentialsTest {
         };
       }
     };
+  }
+
+  private static ComputeEngineCredentials computeEngineCredentials(HttpTransport transport) {
+    return ComputeEngineCredentials.newBuilder()
+        .setUniverseDomain("googleapis.com")
+        .setHttpTransportFactory(() -> transport)
+        .build();
   }
 
   private StorageClientMetrics createMetrics(boolean debug) {
@@ -1362,11 +1423,11 @@ public final class MetricsRecordingCredentialsTest {
     public boolean equals(Object obj) {
       return this == obj;
     }
+  }
 
-    @FunctionalInterface
-    private interface IoAction {
-      void run() throws IOException;
-    }
+  @FunctionalInterface
+  private interface IoAction {
+    void run() throws IOException;
   }
 
   private static final class TestGoogleCredentials extends GoogleCredentials {

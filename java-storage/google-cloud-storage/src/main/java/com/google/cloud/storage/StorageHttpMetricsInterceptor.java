@@ -403,28 +403,9 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         : transport;
   }
 
-  /** Returns whether {@link #invokeBuildRequest} can delegate to another {@link HttpTransport}. */
+  /** Returns whether a {@link ForwardingHttpTransport} can delegate to another transport. */
   static boolean canDelegateHttpTransport() {
-    return ActiveRequestHttpTransport.BUILD_REQUEST != null;
-  }
-
-  /**
-   * Invokes the protected {@code transport.buildRequest(method, url)}; callers must first check
-   * {@link #canDelegateHttpTransport()}.
-   */
-  static LowLevelHttpRequest invokeBuildRequest(HttpTransport transport, String method, String url)
-      throws IOException {
-    try {
-      return (LowLevelHttpRequest)
-          requireNonNull(ActiveRequestHttpTransport.BUILD_REQUEST).invoke(transport, method, url);
-    } catch (ReflectiveOperationException e) {
-      Throwable cause = e.getCause();
-      if (cause != null) {
-        Throwables.throwIfInstanceOf(cause, IOException.class);
-        Throwables.throwIfUnchecked(cause);
-      }
-      throw new IOException(cause != null ? cause : e);
-    }
+    return ForwardingHttpTransport.BUILD_REQUEST != null;
   }
 
   @VisibleForTesting
@@ -688,14 +669,17 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     return value != null && !value.isEmpty();
   }
 
-  private static final class ActiveRequestHttpTransport extends HttpTransport {
+  /**
+   * An {@link HttpTransport} that forwards every call to {@code delegate}; subclasses decorate the
+   * requests returned by {@link #buildRequest}. Callers must first check {@link
+   * #canDelegateHttpTransport()}.
+   */
+  abstract static class ForwardingHttpTransport extends HttpTransport {
     private static final @Nullable Method BUILD_REQUEST = initBuildRequestMethod();
     private final HttpTransport delegate;
-    private final StorageClientMetrics metrics;
 
-    ActiveRequestHttpTransport(HttpTransport delegate, StorageClientMetrics metrics) {
+    ForwardingHttpTransport(HttpTransport delegate) {
       this.delegate = requireNonNull(delegate, "delegate cannot be null");
-      this.metrics = requireNonNull(metrics, "metrics cannot be null");
     }
 
     // HttpTransport.buildRequest is protected and HttpRequest/HttpResponse are final, so a
@@ -707,12 +691,13 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         m.setAccessible(true);
         return m;
       } catch (ReflectiveOperationException | RuntimeException e) {
-        // request.active is best-effort; never break client construction.
+        // Metrics that decorate HttpTransport are best-effort; never break client construction.
         Logger.getLogger(StorageHttpMetricsInterceptor.class.getName())
             .log(
                 Level.WARNING,
                 "Unable to access HttpTransport.buildRequest; HTTP"
-                    + " gcp.storage.client.request.active will not be recorded.",
+                    + " gcp.storage.client.request.active and gRPC ComputeEngineCredentials"
+                    + " gcp.storage.client.auth.credential_refresh.duration will not be recorded.",
                 e);
         return null;
       }
@@ -740,11 +725,70 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
     @Override
     protected LowLevelHttpRequest buildRequest(String method, String url) throws IOException {
-      return new TrackingRequest(invokeBuildRequest(delegate, method, url), method, url);
+      try {
+        return (LowLevelHttpRequest) requireNonNull(BUILD_REQUEST).invoke(delegate, method, url);
+      } catch (ReflectiveOperationException e) {
+        Throwable cause = e.getCause();
+        if (cause != null) {
+          Throwables.throwIfInstanceOf(cause, IOException.class);
+          Throwables.throwIfUnchecked(cause);
+        }
+        throw new IOException(cause != null ? cause : e);
+      }
+    }
+  }
+
+  /**
+   * A {@link LowLevelHttpRequest} that forwards headers, timeouts, content and {@link #execute()}
+   * to {@code delegateRequest}.
+   */
+  abstract static class ForwardingLowLevelHttpRequest extends LowLevelHttpRequest {
+    private final LowLevelHttpRequest delegateRequest;
+
+    ForwardingLowLevelHttpRequest(LowLevelHttpRequest delegateRequest) {
+      this.delegateRequest = delegateRequest;
     }
 
-    private final class TrackingRequest extends LowLevelHttpRequest {
-      private final LowLevelHttpRequest delegateRequest;
+    @Override
+    public void addHeader(String name, String value) throws IOException {
+      delegateRequest.addHeader(name, value);
+    }
+
+    @Override
+    public void setTimeout(int connectTimeout, int readTimeout) throws IOException {
+      delegateRequest.setTimeout(connectTimeout, readTimeout);
+    }
+
+    @Override
+    public void setWriteTimeout(int writeTimeout) throws IOException {
+      delegateRequest.setWriteTimeout(writeTimeout);
+    }
+
+    // The content setters are final, so copy their values before executing the delegate.
+    @Override
+    public @Nullable LowLevelHttpResponse execute() throws IOException {
+      delegateRequest.setContentType(getContentType());
+      delegateRequest.setContentEncoding(getContentEncoding());
+      delegateRequest.setContentLength(getContentLength());
+      delegateRequest.setStreamingContent(getStreamingContent());
+      return delegateRequest.execute();
+    }
+  }
+
+  private static final class ActiveRequestHttpTransport extends ForwardingHttpTransport {
+    private final StorageClientMetrics metrics;
+
+    ActiveRequestHttpTransport(HttpTransport delegate, StorageClientMetrics metrics) {
+      super(delegate);
+      this.metrics = requireNonNull(metrics, "metrics cannot be null");
+    }
+
+    @Override
+    protected LowLevelHttpRequest buildRequest(String method, String url) throws IOException {
+      return new TrackingRequest(super.buildRequest(method, url), method, url);
+    }
+
+    private final class TrackingRequest extends ForwardingLowLevelHttpRequest {
       private final String method;
       private final String url;
       @Nullable private String methodOverride;
@@ -753,7 +797,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       private volatile String operationName = "";
 
       TrackingRequest(LowLevelHttpRequest delegateRequest, String method, String url) {
-        this.delegateRequest = delegateRequest;
+        super(delegateRequest);
         this.method = method;
         this.url = url;
       }
@@ -763,17 +807,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         if (methodOverride == null && MethodOverride.HEADER.equalsIgnoreCase(name)) {
           methodOverride = value;
         }
-        delegateRequest.addHeader(name, value);
-      }
-
-      @Override
-      public void setTimeout(int connectTimeout, int readTimeout) throws IOException {
-        delegateRequest.setTimeout(connectTimeout, readTimeout);
-      }
-
-      @Override
-      public void setWriteTimeout(int writeTimeout) throws IOException {
-        delegateRequest.setWriteTimeout(writeTimeout);
+        super.addHeader(name, value);
       }
 
       void release() {
@@ -792,10 +826,6 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
       @Override
       public @Nullable LowLevelHttpResponse execute() throws IOException {
-        delegateRequest.setContentType(getContentType());
-        delegateRequest.setContentEncoding(getContentEncoding());
-        delegateRequest.setContentLength(getContentLength());
-        delegateRequest.setStreamingContent(getStreamingContent());
         otelContext = Context.current();
         StorageMetricsContext ctx = StorageMetricsContext.fromContext(otelContext);
         if (ctx != null) {
@@ -809,7 +839,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         metrics.recordRequestActive(otelContext, operationName, 1L);
         LowLevelHttpResponse response = null;
         try {
-          response = delegateRequest.execute();
+          response = super.execute();
           // Only 2xx responses with a body hand off the release to the body stream; body framing
           // follows the wire method, so HEAD is checked against method rather than methodOverride.
           if (response != null) {

@@ -603,6 +603,25 @@ public final class StorageOptionsTest {
   }
 
   @Test
+  public void releaseStorageClientMetrics_keepsMetricsReturnedByGetStorageClientMetrics()
+      throws Exception {
+    forEachTransport(
+        builder -> {
+          StorageOptions options =
+              builder
+                  .setEnableOtelMetrics(true)
+                  .setMeterProvider(SdkMeterProvider.builder().build())
+                  .build();
+          StorageClientMetrics acquired = options.acquireStorageClientMetrics();
+          assertThat(options.getStorageClientMetrics()).isSameInstanceAs(acquired);
+
+          options.releaseStorageClientMetrics(acquired);
+
+          assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
+        });
+  }
+
+  @Test
   public void resolvesDefaultHostFromConfiguredUniverseDomain() throws Exception {
     Map<String, String> env = new HashMap<>();
     env.put(EndpointContext.GOOGLE_CLOUD_UNIVERSE_DOMAIN, "custom.example.com");

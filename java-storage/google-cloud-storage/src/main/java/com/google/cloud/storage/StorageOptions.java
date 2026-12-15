@@ -305,6 +305,7 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
   private transient boolean storageClientMetricsInitialized;
   private transient boolean storageClientMetricsClosed;
   private transient int storageClientMetricsUsers;
+  private transient boolean storageClientMetricsPinned;
 
   StorageOptions(Builder builder, StorageDefaults serviceDefaults) {
     super(StorageFactory.class, StorageRpcFactory.class, builder, serviceDefaults);
@@ -472,8 +473,13 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
 
   @Nullable
   synchronized StorageClientMetrics getStorageClientMetrics() {
-    // Lazy creation takes a lease that is never released, so a failing acquirer can't close it.
-    return storageClientMetricsInitialized ? storageClientMetrics : acquireStorageClientMetrics();
+    // Callers outside acquire/release hold no lease, so pin the instance to keep a failing
+    // acquirer from closing it.
+    StorageClientMetrics metrics = getOrInitStorageClientMetrics();
+    if (metrics != null) {
+      storageClientMetricsPinned = true;
+    }
+    return metrics;
   }
 
   /**
@@ -484,15 +490,21 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
    */
   @Nullable
   synchronized StorageClientMetrics acquireStorageClientMetrics() {
+    StorageClientMetrics metrics = getOrInitStorageClientMetrics();
+    if (metrics != null) {
+      storageClientMetricsUsers++;
+    }
+    return metrics;
+  }
+
+  @Nullable
+  private StorageClientMetrics getOrInitStorageClientMetrics() {
     if (!isEnableOtelMetrics() || storageClientMetricsClosed) {
       return null;
     }
     if (storageClientMetrics == null && !storageClientMetricsInitialized) {
       storageClientMetrics = StorageClientMetrics.fromOptions(this);
       storageClientMetricsInitialized = true;
-    }
-    if (storageClientMetrics != null) {
-      storageClientMetricsUsers++;
     }
     return storageClientMetrics;
   }
@@ -507,7 +519,7 @@ public abstract class StorageOptions extends ServiceOptions<Storage, StorageOpti
       return;
     }
     storageClientMetricsUsers--;
-    if (storageClientMetricsUsers > 0) {
+    if (storageClientMetricsPinned || storageClientMetricsUsers > 0) {
       return;
     }
     try {

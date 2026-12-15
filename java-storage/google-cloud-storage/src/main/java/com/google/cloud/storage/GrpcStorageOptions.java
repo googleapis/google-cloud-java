@@ -191,7 +191,7 @@ public final class GrpcStorageOptions extends StorageOptions
   StorageSettings getStorageSettings() throws IOException {
     StorageClientMetrics acquiredMetrics = acquireStorageClientMetrics();
     try {
-      return resolveSettingsAndOpts().x();
+      return resolveSettingsAndOpts(acquiredMetrics).x();
     } catch (IOException | RuntimeException | Error t) {
       releaseStorageClientMetrics(acquiredMetrics);
       throw t;
@@ -239,7 +239,8 @@ public final class GrpcStorageOptions extends StorageOptions
    *   <li>Any {@code x-goog-user-project} provided by {@link #credentials}
    * </ol>
    */
-  private Tuple<StorageSettings, Opts<UserProject>> resolveSettingsAndOpts() throws IOException {
+  private Tuple<StorageSettings, Opts<UserProject>> resolveSettingsAndOpts(
+      @Nullable StorageClientMetrics clientMetrics) throws IOException {
     String endpoint = getHost();
     URI uri = URI.create(endpoint);
     String scheme = uri.getScheme();
@@ -261,13 +262,14 @@ public final class GrpcStorageOptions extends StorageOptions
     if (credentials instanceof NoCredentials) {
       credentialsProvider = NoCredentialsProvider.create();
     } else {
-      // Keep ComputeEngineCredentials unwrapped on gRPC so InstantiatingGrpcChannelProvider
-      // preserves DirectPath ALTS hard-bound tokens and EndpointContext skips unnecessary MDS
-      // universe domain lookups.
+      // ComputeEngineCredentials are copied rather than wrapped so InstantiatingGrpcChannelProvider
+      // keeps DirectPath ALTS hard-bound tokens and EndpointContext skips MDS universe domain
+      // lookups.
       Credentials effectiveCredentials =
-          !isEnableOtelDebugMetrics() || credentials instanceof ComputeEngineCredentials
-              ? credentials
-              : MetricsRecordingCredentials.wrap(credentials, getStorageClientMetrics());
+          credentials instanceof ComputeEngineCredentials
+              ? MetricsRecordingCredentials.wrapComputeEngine(
+                  (ComputeEngineCredentials) credentials, clientMetrics)
+              : MetricsRecordingCredentials.wrap(credentials, clientMetrics);
       boolean foundQuotaProject = false;
       if (effectiveCredentials.hasRequestMetadata()) {
         try {
@@ -350,7 +352,6 @@ public final class GrpcStorageOptions extends StorageOptions
           Collections.singletonList(InstantiatingGrpcChannelProvider.HardBoundTokenTypes.ALTS));
     }
 
-    StorageClientMetrics clientMetrics = getStorageClientMetrics();
     if (clientMetrics != null) {
       StorageGrpcMetricsInterceptor metricsInterceptor =
           new StorageGrpcMetricsInterceptor(clientMetrics, getClock());
@@ -1039,7 +1040,8 @@ public final class GrpcStorageOptions extends StorageOptions
         GrpcStorageOptions grpcStorageOptions = (GrpcStorageOptions) options;
         StorageClientMetrics acquiredMetrics = grpcStorageOptions.acquireStorageClientMetrics();
         try {
-          Tuple<StorageSettings, Opts<UserProject>> t = grpcStorageOptions.resolveSettingsAndOpts();
+          Tuple<StorageSettings, Opts<UserProject>> t =
+              grpcStorageOptions.resolveSettingsAndOpts(acquiredMetrics);
           StorageSettings storageSettings = t.x();
           Opts<UserProject> defaultOpts = t.y();
 
@@ -1057,7 +1059,7 @@ public final class GrpcStorageOptions extends StorageOptions
               new DefaultRetrier(
                   OtelStorageDecorator.retryContextDecorator(otel),
                   grpcStorageOptions,
-                  grpcStorageOptions.getStorageClientMetrics());
+                  acquiredMetrics);
           if (ZeroCopyReadinessChecker.isReady()) {
             LOGGER.config("zero-copy protobuf deserialization available, using it");
             StorageStubSettings baseSettings =
