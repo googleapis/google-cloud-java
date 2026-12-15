@@ -48,9 +48,7 @@ import com.google.common.collect.ImmutableList;
 import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
 import io.opentelemetry.api.common.AttributeKey;
-import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.context.Context;
-import io.opentelemetry.context.ContextKey;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
@@ -368,12 +366,9 @@ public final class RetryingMetricsTest {
   @Test
   public void run_withCustomMetricsContext_propagatesOtelContextScope() {
     Context initialContext = Context.current();
-    ContextKey<String> key = ContextKey.named("retrying-scope-key");
-    Context expectedOtelContext = Context.root().with(key, "expected");
 
     for (Retrier retrier : ImmutableList.of(baseRetrier, Retrier.attemptOnce())) {
-      StorageMetricsContext customContext =
-          StorageMetricsContext.create("GetObject", Attributes.empty(), expectedOtelContext);
+      StorageMetricsContext customContext = StorageMetricsContext.create("GetObject");
       AtomicReference<Context> observedContext = new AtomicReference<>();
 
       retrier.run(
@@ -385,26 +380,16 @@ public final class RetryingMetricsTest {
           Decoder.identity(),
           customContext);
 
-      String label = retrier.getClass().getSimpleName();
-      assertWithMessage(label)
-          .that(observedContext.get())
-          .isSameInstanceAs(customContext.getOtelContext());
-      assertWithMessage(label)
-          .that(StorageMetricsContext.fromContext(observedContext.get()))
-          .isSameInstanceAs(customContext);
-      assertWithMessage(label).that(Context.current()).isSameInstanceAs(initialContext);
+      assertRanInScope(retrier, observedContext.get(), customContext, initialContext);
     }
   }
 
   @Test
   public void run_withCustomMetricsContextOnFailure_restoresOtelContextScope() {
     Context initialContext = Context.current();
-    ContextKey<String> key = ContextKey.named("retrying-scope-key");
-    Context expectedOtelContext = Context.root().with(key, "expected");
 
     for (Retrier retrier : ImmutableList.of(baseRetrier, Retrier.attemptOnce())) {
-      StorageMetricsContext customContext =
-          StorageMetricsContext.create("GetObject", Attributes.empty(), expectedOtelContext);
+      StorageMetricsContext customContext = StorageMetricsContext.create("GetObject");
       AtomicReference<Context> observedOnFailure = new AtomicReference<>();
 
       assertThrows(
@@ -419,14 +404,7 @@ public final class RetryingMetricsTest {
                   Decoder.identity(),
                   customContext));
 
-      String label = retrier.getClass().getSimpleName();
-      assertWithMessage(label)
-          .that(observedOnFailure.get())
-          .isSameInstanceAs(customContext.getOtelContext());
-      assertWithMessage(label)
-          .that(StorageMetricsContext.fromContext(observedOnFailure.get()))
-          .isSameInstanceAs(customContext);
-      assertWithMessage(label).that(Context.current()).isSameInstanceAs(initialContext);
+      assertRanInScope(retrier, observedOnFailure.get(), customContext, initialContext);
     }
   }
 
@@ -600,6 +578,16 @@ public final class RetryingMetricsTest {
     assertThat(point.getCount()).isEqualTo(1L);
     assertThat(point.getAttributes().get(KEY_ERROR_TYPE)).isEqualTo(expectedTerminalStatus);
     return point;
+  }
+
+  private static void assertRanInScope(
+      Retrier retrier, Context observed, StorageMetricsContext ctx, Context initial) {
+    String label = retrier.getClass().getSimpleName();
+    assertWithMessage(label).that(observed).isSameInstanceAs(ctx.getOtelContext());
+    assertWithMessage(label)
+        .that(StorageMetricsContext.fromContext(observed))
+        .isSameInstanceAs(ctx);
+    assertWithMessage(label).that(Context.current()).isSameInstanceAs(initial);
   }
 
   private static @Nullable MetricData findMetric(

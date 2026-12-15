@@ -360,8 +360,8 @@ public final class StorageHttpMetricsInterceptorTest {
     assertOp(factory, "DELETE", "/storage/v1/projects/my-p/hmacKeys/k1", "DeleteHMACKey");
     assertOp(factory, "GET", "/storage/v1/projects/my-p/serviceAccount", "GetServiceAccount");
     assertOp(factory, "POST", "/my-b/my-obj?uploadType=resumable", "WriteObject");
-    assertOp(factory, "GET", "/my-b/my-obj?uploadId=u1", "UNKNOWN");
-    assertOp(factory, "GET", "/", "UNKNOWN");
+    assertOp(factory, "GET", "/my-b/my-obj?uploadId=u1", StorageErrorTypeMapper.STATUS_UNKNOWN);
+    assertOp(factory, "GET", "/", StorageErrorTypeMapper.STATUS_UNKNOWN);
 
     // Verify X-HTTP-Method-Override (applied by MethodOverride on NetHttpTransport for PATCH and
     // >2048-char GET URLs) resolves to the logical HTTP method rather than wire POST.
@@ -879,7 +879,7 @@ public final class StorageHttpMetricsInterceptorTest {
 
       // http.client.request.duration includes the 0.05s body write per upload request.
       List<HistogramPointData> durations = durationPoints();
-      assertThat(findPointByStatus(durations, 308L).getSum()).isWithin(1e-6).of(0.15);
+      assertPoint(durations, 308L, 1L, 0.15, StorageErrorTypeMapper.STATUS_OK);
       double totalDuration = durations.stream().mapToDouble(HistogramPointData::getSum).sum();
       assertThat(totalDuration).isWithin(1e-6).of(0.70);
     }
@@ -1233,7 +1233,7 @@ public final class StorageHttpMetricsInterceptorTest {
     // http.client.request.duration includes body write + server wait (0.30 + 0.12 = 0.42s).
     List<HistogramPointData> durations = durationPoints();
     assertThat(durations).hasSize(1);
-    assertThat(durations.get(0).getSum()).isWithin(1e-6).of(0.42);
+    assertPoint(durations, 200L, 1L, 0.42, StorageErrorTypeMapper.STATUS_OK);
 
     // gcp.storage.client.ttfb excludes body write (0.12s).
     assertTtfb("WriteObject", 1L, 0.12);
@@ -1412,8 +1412,7 @@ public final class StorageHttpMetricsInterceptorTest {
       throws IOException {
     HttpRequestInitializer interceptor = httpOptions.decorateWithMetrics(null);
     byte[] payload = "{\"sourceObjects\":[]}".getBytes(StandardCharsets.UTF_8);
-    HttpContent content =
-        advancingContent(payload, () -> clock.advance(TestApiClock.addExact(200_000_000L)));
+    HttpContent content = advancingContent(payload, () -> clock.advance(200_000_000L));
     HttpTransport transport = createAdvancingTransport(200, 120_000_000L);
 
     HttpRequest request =
@@ -1427,7 +1426,7 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(request.getContent()).isSameInstanceAs(content);
     List<HistogramPointData> durations = durationPoints();
     assertThat(durations).hasSize(1);
-    assertThat(durations.get(0).getSum()).isWithin(1e-6).of(0.32);
+    assertPoint(durations, 200L, 1L, 0.32, StorageErrorTypeMapper.STATUS_OK);
     assertTtfb("ComposeObject", 1L, 0.32);
   }
 
@@ -1625,7 +1624,7 @@ public final class StorageHttpMetricsInterceptorTest {
     // Duration is from -1_000_000_000L to +120_000_000L = 1.12s.
     List<HistogramPointData> durations = durationPoints();
     assertThat(durations).hasSize(1);
-    assertThat(durations.get(0).getSum()).isWithin(1e-6).of(1.12);
+    assertPoint(durations, 200L, 1L, 1.12, StorageErrorTypeMapper.STATUS_OK);
 
     // TTFB is from 0L (body write completion) to +120_000_000L = 0.12s.
     assertTtfb("WriteObject", 1L, 0.12);

@@ -57,8 +57,8 @@ import org.jspecify.annotations.Nullable;
  * execute-interceptor work.
  *
  * <p>{@code gcp.storage.client.ttfb} is recorded here across all HTTP operations and response
- * status codes when response headers arrive, resolving {@code gcp.storage.operation} from {@link
- * StorageMetricsContext#fromContext(Context)} from {@code Context.current()} when active or falling
+ * status codes when response headers arrive, resolving {@code gcp.storage.operation} via {@link
+ * StorageMetricsContext#fromContext(Context)} on {@code Context.current()} when active or falling
  * back to route-based resolution. For media uploads with non-empty bodies (excluding resumable
  * session-open POSTs), TTFB is measured from when writing (and encoding, if present) the request
  * body completes, and is skipped if the body write does not complete.
