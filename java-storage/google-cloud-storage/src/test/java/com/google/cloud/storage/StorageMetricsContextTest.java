@@ -16,7 +16,9 @@
 
 package com.google.cloud.storage;
 
+import static com.google.common.collect.ImmutableMap.toImmutableMap;
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
 
 import com.google.api.client.http.HttpHeaders;
@@ -36,6 +38,7 @@ import com.google.cloud.storage.BufferedReadableByteChannelSession.BufferedReada
 import com.google.cloud.storage.BufferedWritableByteChannelSession.BufferedWritableByteChannel;
 import com.google.cloud.storage.Conversions.Decoder;
 import com.google.cloud.storage.ZeroCopySupport.DisposableByteString;
+import com.google.common.collect.ImmutableMap;
 import com.google.protobuf.ByteString;
 import io.grpc.CallOptions;
 import io.grpc.Status;
@@ -1422,6 +1425,82 @@ public final class StorageMetricsContextTest {
     assertThat(metric).isNotNull();
     assertThat(metric.getLongSumData().getPoints()).hasSize(1);
     return metric.getLongSumData().getPoints().iterator().next();
+  }
+
+  /** Maps each {@code gcp.storage.client.attempts} error type (recorded once) to its status. */
+  static <T> ImmutableMap<String, T> attemptStatusByErrorType(
+      Collection<MetricData> metrics, AttributeKey<T> statusKey) {
+    MetricData metric =
+        findMetric(metrics, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
+    assertThat(metric).isNotNull();
+    Collection<LongPointData> points = metric.getLongSumData().getPoints();
+    for (LongPointData point : points) {
+      assertWithMessage("attempts %s", point.getAttributes()).that(point.getValue()).isEqualTo(1L);
+    }
+    return points.stream()
+        .collect(
+            toImmutableMap(
+                p -> p.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE),
+                p -> p.getAttributes().get(statusKey)));
+  }
+
+  static <T> void assertRetriedThenOkAttempts(
+      Collection<MetricData> collected,
+      Attributes expectedRetry,
+      AttributeKey<T> statusKey,
+      T failedStatus,
+      T okStatus) {
+    LongPointData retryPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
+    assertThat(retryPoint.getValue()).isEqualTo(1L);
+    assertThat(retryPoint.getAttributes()).isEqualTo(expectedRetry);
+    String errorType = expectedRetry.get(StorageClientMetrics.KEY_ERROR_TYPE);
+    assertMidStreamErrorRecorded(collected, errorType);
+    assertThat(attemptStatusByErrorType(collected, statusKey))
+        .containsExactly(errorType, failedStatus, StorageErrorTypeMapper.STATUS_OK, okStatus);
+  }
+
+  static <T> void assertSingleOkAttempt(
+      Collection<MetricData> collected, AttributeKey<T> statusKey, T okStatus) {
+    assertThat(attemptStatusByErrorType(collected, statusKey))
+        .containsExactly(StorageErrorTypeMapper.STATUS_OK, okStatus);
+    assertThat(collected.stream().map(MetricData::getName))
+        .containsNoneOf(
+            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS,
+            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
+  }
+
+  static <T> void assertMidStreamTerminalErrorRecorded(
+      Collection<MetricData> collected, AttributeKey<T> statusKey, String errorType, T status) {
+    assertMidStreamErrorRecorded(collected, errorType);
+    assertThat(attemptStatusByErrorType(collected, statusKey)).containsExactly(errorType, status);
+    assertThat(collected.stream().map(MetricData::getName))
+        .doesNotContain(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
+  }
+
+  private static void assertMidStreamErrorRecorded(
+      Collection<MetricData> collected, String errorType) {
+    LongPointData errorPoint =
+        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
+    assertThat(errorPoint.getValue()).isEqualTo(1L);
+    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+        .isEqualTo(errorType);
+    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo("ReadObject");
+  }
+
+  static Attributes expectedRetryAttributes(
+      String rpcSystem, String networkPath, String operationName, String errorType) {
+    return Attributes.builder()
+        .put(StorageClientMetrics.KEY_GCP_CLIENT_SERVICE, StorageClientMetrics.SERVICE_STORAGE)
+        .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
+        .put(StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT, StorageClientMetrics.ARTIFACT_STORAGE)
+        .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, rpcSystem)
+        .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
+        .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, operationName)
+        .put(StorageClientMetrics.KEY_NETWORK_PATH, networkPath)
+        .put(StorageClientMetrics.KEY_ERROR_TYPE, errorType)
+        .build();
   }
 
   private static HistogramPointData getSingleHistogramPoint(

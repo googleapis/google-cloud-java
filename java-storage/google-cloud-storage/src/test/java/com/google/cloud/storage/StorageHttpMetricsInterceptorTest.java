@@ -767,50 +767,13 @@ public final class StorageHttpMetricsInterceptorTest {
   @Test
   public void initialize_handledIoExceptionRetriesExhausted_doesNotRecordRetry()
       throws IOException {
-    HttpRequestInitializer delegate =
-        request -> request.setIOExceptionHandler((req, supportsRetry) -> true);
-    StorageHttpMetricsInterceptor interceptor =
-        new StorageHttpMetricsInterceptor(delegate, metrics, clock);
-
-    HttpTransport ioTransport =
-        createTransport(
-            (method, url) -> {
-              clock.advance(50_000_000L);
-              throw new IOException("connection reset");
-            });
-    HttpRequest reqIo =
-        ioTransport
-            .createRequestFactory(interceptor)
-            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
-    reqIo.setNumberOfRetries(0);
-    assertThrows(IOException.class, reqIo::execute);
-    // Re-executing the same request verifies supportsRetry == false did not queue a pending retry.
-    assertThrows(IOException.class, reqIo::execute);
-
-    assertThat(durationPoints()).hasSize(1);
-    assertThat(durationPoints().get(0).getCount()).isEqualTo(2L);
-    assertThat(retriesPoints()).isEmpty();
+    assertIoExceptionNotRetried(
+        request -> request.setIOExceptionHandler((req, supportsRetry) -> true), 0);
   }
 
   @Test
   public void initialize_unhandledIoException_doesNotRecordRetry() throws IOException {
-    HttpTransport ioTransport =
-        createTransport(
-            (method, url) -> {
-              clock.advance(50_000_000L);
-              throw new IOException("connection reset");
-            });
-    HttpRequest reqUnhandled =
-        ioTransport
-            .createRequestFactory(new StorageHttpMetricsInterceptor(null, metrics, clock))
-            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
-    assertThrows(IOException.class, reqUnhandled::execute);
-    // Re-executing verifies handled == false did not queue a pending retry.
-    assertThrows(IOException.class, reqUnhandled::execute);
-
-    assertThat(durationPoints()).hasSize(1);
-    assertThat(durationPoints().get(0).getCount()).isEqualTo(2L);
-    assertThat(retriesPoints()).isEmpty();
+    assertIoExceptionNotRetried(null, 1);
   }
 
   @Test
@@ -1855,6 +1818,28 @@ public final class StorageHttpMetricsInterceptorTest {
 
   private List<HistogramPointData> ttfbPoints() {
     return histogramPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
+  }
+
+  private void assertIoExceptionNotRetried(
+      @Nullable HttpRequestInitializer delegate, int numberOfRetries) throws IOException {
+    HttpTransport ioTransport =
+        createTransport(
+            (method, url) -> {
+              clock.advance(50_000_000L);
+              throw new IOException("connection reset");
+            });
+    HttpRequest req =
+        ioTransport
+            .createRequestFactory(new StorageHttpMetricsInterceptor(delegate, metrics, clock))
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+    req.setNumberOfRetries(numberOfRetries);
+    assertThrows(IOException.class, req::execute);
+    // Re-executing the same request verifies the failed attempt did not queue a pending retry.
+    assertThrows(IOException.class, req::execute);
+
+    assertThat(durationPoints()).hasSize(1);
+    assertThat(durationPoints().get(0).getCount()).isEqualTo(2L);
+    assertThat(retriesPoints()).isEmpty();
   }
 
   private List<LongPointData> retriesPoints() {

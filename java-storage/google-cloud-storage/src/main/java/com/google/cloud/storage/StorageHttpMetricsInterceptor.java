@@ -40,14 +40,13 @@ import java.io.IOException;
 import java.io.OutputStream;
 import java.util.Locale;
 import java.util.concurrent.atomic.AtomicBoolean;
-import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * {@link HttpRequestInitializer} that records {@code http.client.request.duration} and {@code
- * gcp.storage.client.ttfb} for outgoing HTTP requests.
+ * {@link HttpRequestInitializer} that records {@code http.client.request.duration}, {@code
+ * gcp.storage.client.ttfb}, and internal-retry metrics for outgoing HTTP requests.
  *
  * <p>Note: {@code google-http-client} invokes {@link HttpResponseInterceptor#interceptResponse}
  * inside {@link HttpRequest#execute()} when the HTTP response headers arrive, so download durations
@@ -63,12 +62,18 @@ import org.jspecify.annotations.Nullable;
  * back to route-based resolution. For media uploads with non-empty bodies (excluding resumable
  * session-open POSTs), TTFB is measured from when writing (and encoding, if present) the request
  * body completes, and is skipped if the body write does not complete.
+ *
+ * <p>When {@code google-http-client} retries a request internally (an {@code IOException} or a
+ * handled {@code 4xx}/{@code 5xx} response such as a {@code 401} credential refresh), the failed
+ * attempt is recorded on {@code gcp.storage.client.retries}, and on {@code
+ * gcp.storage.client.attempts} and {@code gcp.storage.client.errors} when a {@link
+ * StorageMetricsContext} is active. Handled {@code 3xx} redirects are not counted as retries.
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
   private static final long STATUS_CODE_NO_RESPONSE = 0L;
-  private static final int NO_PENDING_RETRY = -1;
+  private static final long NO_PENDING_RETRY = -1L;
   private static final ImmutableSet<String> OBJECT_SUB_RESOURCES =
       ImmutableSet.of("acl", "compose", "restore");
 
@@ -153,11 +158,11 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     AtomicBoolean recorded = new AtomicBoolean(true);
     // HTTP status of a failed attempt that google-http-client is about to retry
     // (STATUS_CODE_NO_RESPONSE for an IOException), recorded once the next attempt starts.
-    AtomicInteger pendingRetryStatusCode = new AtomicInteger(NO_PENDING_RETRY);
+    AtomicLong pendingRetryStatusCode = new AtomicLong(NO_PENDING_RETRY);
 
     request.setInterceptor(
         req -> {
-          int priorStatusCode = pendingRetryStatusCode.getAndSet(NO_PENDING_RETRY);
+          long priorStatusCode = pendingRetryStatusCode.getAndSet(NO_PENDING_RETRY);
           if (priorStatusCode != NO_PENDING_RETRY) {
             recordInternalRetry(req, priorStatusCode);
           }
@@ -264,25 +269,26 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           boolean handled =
               existingIoHandler != null && existingIoHandler.handleIOException(req, supportsRetry);
           if (handled && supportsRetry) {
-            pendingRetryStatusCode.set((int) STATUS_CODE_NO_RESPONSE);
+            pendingRetryStatusCode.set(STATUS_CODE_NO_RESPONSE);
           }
           return handled;
         });
   }
 
-  private void recordInternalRetry(HttpRequest request, int priorStatusCode) {
+  private void recordInternalRetry(HttpRequest request, long priorStatusCode) {
     String errorType =
-        priorStatusCode == (int) STATUS_CODE_NO_RESPONSE
+        priorStatusCode == STATUS_CODE_NO_RESPONSE
             ? StorageErrorTypeMapper.STATUS_CONNECTION_ERROR
-            : StorageErrorTypeMapper.mapHttpResponseCode(priorStatusCode);
-    StorageMetricsContext ctx = StorageMetricsContext.current();
+            : StorageErrorTypeMapper.mapHttpResponseCode((int) priorStatusCode);
+    Context otelContext = Context.current();
+    StorageMetricsContext ctx = StorageMetricsContext.fromContext(otelContext);
     if (ctx != null) {
       // Retrying only sees the final outcome of HttpRequest.execute(), so the failed attempt that
       // google-http-client retried internally is recorded here.
       ctx.recordAttemptFailure(errorType, priorStatusCode);
     }
     metrics.recordRetry(
-        Context.current(),
+        otelContext,
         resolveOperationName(request, extractUrlTemplate(request.getUrl()), ctx),
         StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
         errorType);

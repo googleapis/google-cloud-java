@@ -55,6 +55,7 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
+import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -73,6 +74,8 @@ final class GapicUnbufferedReadableByteChannel
   private final SimpleBlockingQueue<java.lang.Object> queue;
 
   private final AtomicLong fetchOffset;
+  // True while the open stream's attempt is unrecorded; atomic since close() can race read().
+  private final AtomicBoolean streamAttemptPending = new AtomicBoolean();
   private volatile ReadObjectObserver readObjectObserver;
   private volatile boolean open = true;
   private volatile boolean complete = false;
@@ -158,7 +161,9 @@ final class GapicUnbufferedReadableByteChannel
         take = queue.poll();
       } catch (InterruptedException e) {
         Thread.currentThread().interrupt();
-        throw new InterruptedIOException();
+        InterruptedIOException ioe = new InterruptedIOException();
+        recordMidStreamFailure(ioe, false);
+        throw ioe;
       }
       if (take instanceof IOException) {
         IOException ioe = (IOException) take;
@@ -188,6 +193,7 @@ final class GapicUnbufferedReadableByteChannel
       if (take == EOF_MARKER) {
         complete = true;
         validateCumulativeChecksum();
+        recordStreamAttemptSuccess();
         break;
       }
 
@@ -226,6 +232,7 @@ final class GapicUnbufferedReadableByteChannel
       }
     } finally {
       open = false;
+      recordStreamAttemptSuccess();
       try {
         if (leftovers != null) {
           leftovers.close();
@@ -303,10 +310,22 @@ final class GapicUnbufferedReadableByteChannel
   }
 
   private void recordMidStreamFailure(Throwable error, boolean retried) {
-    StorageMetricsContext metricsContext = retrier.getMetricsContext();
+    StorageMetricsContext metricsContext = takePendingStreamAttempt();
     if (metricsContext != null) {
       metricsContext.recordMidStreamFailure(error, retried);
     }
+  }
+
+  private void recordStreamAttemptSuccess() {
+    StorageMetricsContext metricsContext = takePendingStreamAttempt();
+    if (metricsContext != null) {
+      metricsContext.recordAttemptSuccess();
+    }
+  }
+
+  /** Returns the metrics context if the open stream's attempt is not yet recorded, at most once. */
+  private @Nullable StorageMetricsContext takePendingStreamAttempt() {
+    return streamAttemptPending.getAndSet(false) ? retrier.getMetricsContext() : null;
   }
 
   private void cancelAndDrainCurrentObserver() {
@@ -334,7 +353,7 @@ final class GapicUnbufferedReadableByteChannel
         return;
       }
       readObjectObserver =
-          retrier.run(
+          retrier.runDeferredAttemptSuccess(
               alg,
               () -> {
                 ReadObjectObserver tmp = new ReadObjectObserver();
@@ -351,6 +370,7 @@ final class GapicUnbufferedReadableByteChannel
                 return tmp;
               },
               Decoder.identity());
+      streamAttemptPending.set(true);
     }
   }
 

@@ -283,7 +283,14 @@ final class StorageMetricsContext {
     try (Scope ignore = otelContext.makeCurrent()) {
       String networkPath = resolveNetworkPath();
       Attributes attemptBase = buildAttemptBaseAttributes(metrics);
-      recordErrorCounter(metrics, attemptBase, errorType, networkPath);
+      if (metrics.getErrors() != null) {
+        Attributes errorAttributes =
+            attemptBase.toBuilder()
+                .put(StorageClientMetrics.KEY_ERROR_TYPE, errorType)
+                .put(StorageClientMetrics.KEY_NETWORK_PATH, networkPath)
+                .build();
+        metrics.getErrors().add(1, errorAttributes);
+      }
       if (metrics.getAttempts() != null) {
         AttributesBuilder builder =
             attemptBase.toBuilder()
@@ -295,16 +302,18 @@ final class StorageMetricsContext {
     }
   }
 
-  /** Records a mid-stream read failure ({@code errors}, plus {@code retries} when retried). */
+  /**
+   * Records a mid-stream read failure ({@code gcp.storage.client.attempts} and {@code
+   * gcp.storage.client.errors}, plus {@code gcp.storage.client.retries} when retried).
+   */
   void recordMidStreamFailure(Throwable error, boolean retried) {
     if (metrics == null) {
       return;
     }
-    String errorType = StorageErrorTypeMapper.mapThrowable(StorageException.coalesce(error));
-    String networkPath = resolveNetworkPath();
-    recordErrorCounter(metrics, buildAttemptBaseAttributes(metrics), errorType, networkPath);
+    Throwable coalesced = StorageException.coalesce(error);
+    recordAttemptFailure(metrics, coalesced);
     if (retried) {
-      metrics.recordRetry(otelContext, operationName, networkPath, errorType);
+      recordRetry(metrics, coalesced);
     }
   }
 
@@ -317,18 +326,6 @@ final class StorageMetricsContext {
         operationName,
         resolveNetworkPath(),
         StorageErrorTypeMapper.mapThrowable(priorError));
-  }
-
-  private void recordErrorCounter(
-      StorageClientMetrics metrics, Attributes attemptBase, String errorType, String networkPath) {
-    if (metrics.getErrors() != null) {
-      Attributes errorAttributes =
-          attemptBase.toBuilder()
-              .put(StorageClientMetrics.KEY_ERROR_TYPE, errorType)
-              .put(StorageClientMetrics.KEY_NETWORK_PATH, networkPath)
-              .build();
-      metrics.getErrors().add(1, errorAttributes, otelContext);
-    }
   }
 
   void setNetworkPath(String networkPath) {

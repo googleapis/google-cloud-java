@@ -540,8 +540,40 @@ public final class RetryingMetricsTest {
   }
 
   @Test
-  public void
-      retriedCall_viaStorageOptions_recordsExactRetryAttributesAndDelegatesMetricsContext() {
+  public void getMetricsContext_delegatesThroughWrappedRetriers() {
+    StorageMetricsContext ctx = metrics.createContext("GetObject");
+    Retrier bound = baseRetrier.withMetricsContext(ctx);
+    assertThat(bound.getMetricsContext()).isSameInstanceAs(ctx);
+    assertThat(bound.withAlg(Retrying.alwaysRetry()).getMetricsContext()).isSameInstanceAs(ctx);
+    assertThat(new HttpRetrier(bound).getMetricsContext()).isSameInstanceAs(ctx);
+    assertThat(Retrier.attemptOnce().getMetricsContext()).isNull();
+  }
+
+  @Test
+  public void runDeferredAttemptSuccess_recordsFailedAttemptsButNotOkAttempt() {
+    AtomicInteger attemptCounter = new AtomicInteger(0);
+    Retrier retrier =
+        new HttpRetrier(baseRetrier).withMetricsContext(StorageMetricsContext.create("ReadObject"));
+    String result =
+        retrier.runDeferredAttemptSuccess(
+            Retrying.alwaysRetry(),
+            () -> {
+              if (attemptCounter.incrementAndGet() == 1) {
+                throw new StorageException(503, "Unavailable");
+              }
+              return "opened";
+            },
+            Decoder.identity());
+
+    assertThat(result).isEqualTo("opened");
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_ATTEMPTS, KEY_ERROR_TYPE, STATUS_UNAVAILABLE, 1L);
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_ATTEMPTS, KEY_ERROR_TYPE, STATUS_OK, 0L);
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_ERRORS, KEY_ERROR_TYPE, STATUS_UNAVAILABLE, 1L);
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_RETRIES, KEY_ERROR_TYPE, STATUS_UNAVAILABLE, 1L);
+  }
+
+  @Test
+  public void retriedCall_viaStorageOptions_recordsExactRetryAttributes() {
     GrpcStorageOptions options =
         StorageOptions.grpc()
             .setProjectId("test-project")
@@ -554,10 +586,6 @@ public final class RetryingMetricsTest {
     StorageMetricsContext ctx = options.getStorageClientMetrics().createContext("GetObject");
     ctx.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
     Retrier bound = options.createRetrier().withMetricsContext(ctx);
-    assertThat(bound.getMetricsContext()).isSameInstanceAs(ctx);
-    assertThat(bound.withAlg(Retrying.alwaysRetry()).getMetricsContext()).isSameInstanceAs(ctx);
-    assertThat(new HttpRetrier(bound).getMetricsContext()).isSameInstanceAs(ctx);
-    assertThat(Retrier.attemptOnce().getMetricsContext()).isNull();
 
     AtomicInteger attempts = new AtomicInteger(0);
     String result =
