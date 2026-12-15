@@ -407,7 +407,6 @@ public class GcpFallbackChannel extends ManagedChannel {
   }
 
   private void init() {
-    boolean registered = false;
     try {
       fallbackState.startPeriodicEvaluation(options);
 
@@ -437,7 +436,6 @@ public class GcpFallbackChannel extends ManagedChannel {
       // Register last so this channel is not published to fallbackState until scheduling succeeds.
       if (this.fallbackChannel != null && this.primaryChannel != null) {
         fallbackState.registerChannel(this);
-        registered = true;
       }
     } catch (RuntimeException e) {
       synchronized (this) {
@@ -446,9 +444,6 @@ public class GcpFallbackChannel extends ManagedChannel {
       cancelProbes(false);
       this.primaryProbeFuture = null;
       this.fallbackProbeFuture = null;
-      if (registered) {
-        fallbackState.unregisterChannel(this);
-      }
       if (ownsFallbackState) {
         fallbackState.shutdown();
       }
@@ -638,9 +633,19 @@ public class GcpFallbackChannel extends ManagedChannel {
           return;
         }
       }
-      if (watcher.addListener(source, onDelegateChange)) {
-        delegate.notifyWhenStateChanged(
-            source, () -> runStateChangeCallbacks(watcher.drain(source)));
+      boolean shouldRegisterDelegate = watcher.addListener(source, onDelegateChange);
+      if (callbackRef.get() == null) {
+        watcher.removeListener(source, onDelegateChange);
+      }
+      if (shouldRegisterDelegate) {
+        try {
+          delegate.notifyWhenStateChanged(
+              source, () -> runStateChangeCallbacks(watcher.drain(source)));
+        } catch (RuntimeException e) {
+          watcher.drain(source);
+          unregisterStateChangeCallback(once);
+          throw e;
+        }
       }
     } else if (source != ConnectivityState.SHUTDOWN) {
       once.run();

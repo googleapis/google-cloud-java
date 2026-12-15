@@ -86,7 +86,11 @@ public class GcpFallbackChannelE2ETest {
 
   private static String probeEcho(Channel channel) {
     try {
-      ClientCalls.blockingUnaryCall(channel, ECHO_METHOD, CallOptions.DEFAULT, "probe");
+      ClientCalls.blockingUnaryCall(
+          channel,
+          ECHO_METHOD,
+          CallOptions.DEFAULT.withDeadlineAfter(2, TimeUnit.SECONDS),
+          "probe");
       return "";
     } catch (StatusRuntimeException e) {
       return e.getStatus().getCode().name();
@@ -133,19 +137,26 @@ public class GcpFallbackChannelE2ETest {
             "primary",
             ClientCalls.blockingUnaryCall(channel2, ECHO_METHOD, CallOptions.DEFAULT, "hi"));
 
-        // Break primary and drive enough failed RPCs to trigger pool-wide failover.
+        // Break primary and drive failed RPCs until the periodic evaluator triggers failover.
         primaryHealthy.set(false);
-        for (int i = 0; i < 3; i++) {
-          try {
-            ClientCalls.blockingUnaryCall(channel1, ECHO_METHOD, CallOptions.DEFAULT, "hi");
-          } catch (StatusRuntimeException expected) {
-            assertEquals(Status.Code.UNAVAILABLE, expected.getStatus().getCode());
-          }
-        }
-
         await()
             .atMost(5, TimeUnit.SECONDS)
-            .until(() -> channel1.isInFallbackMode() && channel2.isInFallbackMode());
+            .pollInterval(Duration.ofMillis(10))
+            .until(
+                () -> {
+                  if (channel1.isInFallbackMode() && channel2.isInFallbackMode()) {
+                    return true;
+                  }
+                  for (int i = 0; i < 2; i++) {
+                    try {
+                      ClientCalls.blockingUnaryCall(
+                          channel1, ECHO_METHOD, CallOptions.DEFAULT, "hi");
+                    } catch (StatusRuntimeException expected) {
+                      assertEquals(Status.Code.UNAVAILABLE, expected.getStatus().getCode());
+                    }
+                  }
+                  return channel1.isInFallbackMode() && channel2.isInFallbackMode();
+                });
 
         // Both channels route real RPCs to the fallback server.
         assertEquals(
@@ -258,22 +269,27 @@ public class GcpFallbackChannelE2ETest {
         assertEquals(
             "primary", ClientCalls.blockingUnaryCall(pool, ECHO_METHOD, CallOptions.DEFAULT, "hi"));
 
-        // Fail primary -> pool fails over all slots together.
+        // Fail primary -> drive failed RPCs until the pool fails over all slots together.
         primaryHealthy.set(false);
-        for (int i = 0; i < 4; i++) {
-          try {
-            ClientCalls.blockingUnaryCall(pool, ECHO_METHOD, CallOptions.DEFAULT, "hi");
-          } catch (StatusRuntimeException expected) {
-            assertEquals(Status.Code.UNAVAILABLE, expected.getStatus().getCode());
-          }
-        }
-
         await()
             .atMost(5, TimeUnit.SECONDS)
+            .pollInterval(Duration.ofMillis(10))
             .until(
-                () ->
-                    createdSlots.get(0).isInFallbackMode()
-                        && createdSlots.get(1).isInFallbackMode());
+                () -> {
+                  if (createdSlots.get(0).isInFallbackMode()
+                      && createdSlots.get(1).isInFallbackMode()) {
+                    return true;
+                  }
+                  for (int i = 0; i < 2; i++) {
+                    try {
+                      ClientCalls.blockingUnaryCall(pool, ECHO_METHOD, CallOptions.DEFAULT, "hi");
+                    } catch (StatusRuntimeException expected) {
+                      assertEquals(Status.Code.UNAVAILABLE, expected.getStatus().getCode());
+                    }
+                  }
+                  return createdSlots.get(0).isInFallbackMode()
+                      && createdSlots.get(1).isInFallbackMode();
+                });
         assertTrue(sharedState.isInFallbackMode());
         assertEquals(
             "fallback",
