@@ -50,6 +50,7 @@ import com.google.common.collect.ImmutableList;
 import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
 import io.opentelemetry.api.common.AttributeKey;
+import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.HistogramPointData;
@@ -182,14 +183,15 @@ public final class RetryingMetricsTest {
     assertRetriedCallRecordsNoMetrics(
         new DefaultRetrier(
                 UnaryOperator.identity(), deps, StorageClientMetrics.create(provider, false, false))
-            .withAlg(Retrying.alwaysRetry()),
+            .withAlg(Retrying.alwaysRetry(), StorageMetricsContext.create("GetObject")),
         "no-op metrics");
   }
 
   @Test
   public void nullMetrics_executesWithoutRecording() {
     assertRetriedCallRecordsNoMetrics(
-        new DefaultRetrier(UnaryOperator.identity(), deps, null).withAlg(Retrying.alwaysRetry()),
+        new DefaultRetrier(UnaryOperator.identity(), deps, null)
+            .withAlg(Retrying.alwaysRetry(), StorageMetricsContext.create("GetObject")),
         "null-metrics");
   }
 
@@ -566,7 +568,7 @@ public final class RetryingMetricsTest {
 
     MetricData retriesMetric = findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_RETRIES);
     assertThat(retriesMetric).isNotNull();
-    assertThat(retriesMetric.getUnit()).isEqualTo("{attempt}");
+    assertThat(retriesMetric.getUnit()).isEqualTo("{retry}");
     assertThat(retriesMetric.getLongSumData().getPoints()).hasSize(1);
     LongPointData point = retriesMetric.getLongSumData().getPoints().iterator().next();
     assertThat(point.getValue()).isEqualTo(1L);
