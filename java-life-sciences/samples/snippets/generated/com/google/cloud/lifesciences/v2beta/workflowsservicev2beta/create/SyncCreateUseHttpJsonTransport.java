@@ -31,11 +31,13 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     WorkflowsServiceV2BetaSettings workflowsServiceV2BetaSettings =
         WorkflowsServiceV2BetaSettings.newHttpJsonBuilder().build();
     WorkflowsServiceV2BetaClient workflowsServiceV2BetaClient =
         WorkflowsServiceV2BetaClient.create(workflowsServiceV2BetaSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    workflowsServiceV2BetaClient.close();
   }
 }
 // [END lifesciences_v2beta_generated_WorkflowsServiceV2Beta_Create_UseHttpJsonTransport_sync]

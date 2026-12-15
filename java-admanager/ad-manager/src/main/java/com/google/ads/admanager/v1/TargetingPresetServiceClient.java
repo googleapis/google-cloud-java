@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TargetingPresetServiceClient targetingPresetServiceClient =
  *     TargetingPresetServiceClient.create()) {
  *   TargetingPresetName name = TargetingPresetName.of("[NETWORK_CODE]", "[TARGETING_PRESET]");
@@ -195,8 +195,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of TargetingPresetServiceSettings
  * to create(). For example:
@@ -208,13 +209,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TargetingPresetServiceSettings targetingPresetServiceSettings =
  *     TargetingPresetServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TargetingPresetServiceClient targetingPresetServiceClient =
  *     TargetingPresetServiceClient.create(targetingPresetServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * targetingPresetServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -224,11 +228,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TargetingPresetServiceSettings targetingPresetServiceSettings =
  *     TargetingPresetServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TargetingPresetServiceClient targetingPresetServiceClient =
  *     TargetingPresetServiceClient.create(targetingPresetServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * targetingPresetServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -298,7 +305,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   TargetingPresetName name = TargetingPresetName.of("[NETWORK_CODE]", "[TARGETING_PRESET]");
@@ -331,7 +338,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   String name = TargetingPresetName.of("[NETWORK_CODE]", "[TARGETING_PRESET]").toString();
@@ -362,7 +369,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   GetTargetingPresetRequest request =
@@ -382,7 +389,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `TargetingPreset` object. Note: Deactivated targeting presets are "logically
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTargetingPreset(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Retrieves a `TargetingPreset` object. Note: Deactivated targeting presets are "logically
    * deleted" (filtered out) by the get logic in the manager layer, so they will not be returned by
    * the `GetTargetingPreset` RPC.
    *
@@ -393,7 +407,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   GetTargetingPresetRequest request =
@@ -423,7 +437,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -458,7 +472,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -490,7 +504,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   ListTargetingPresetsRequest request =
@@ -528,7 +542,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   ListTargetingPresetsRequest request =
@@ -556,7 +570,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `TargetingPreset` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTargetingPresets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Lists `TargetingPreset` objects.
    *
    * <p>Sample code:
    *
@@ -565,7 +586,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   ListTargetingPresetsRequest request =
@@ -609,7 +630,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -645,7 +666,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -681,7 +702,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   CreateTargetingPresetRequest request =
@@ -702,7 +723,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `TargetingPreset` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTargetingPreset(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Creates a `TargetingPreset` object.
    *
    * <p>Sample code:
    *
@@ -711,7 +739,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   CreateTargetingPresetRequest request =
@@ -742,7 +770,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -780,7 +808,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -818,7 +846,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   BatchCreateTargetingPresetsRequest request =
@@ -841,7 +869,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `TargetingPreset` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateTargetingPresets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Creates `TargetingPreset` objects.
    *
    * <p>Sample code:
    *
@@ -850,7 +885,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   BatchCreateTargetingPresetsRequest request =
@@ -882,7 +917,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   TargetingPreset targetingPreset = TargetingPreset.newBuilder().build();
@@ -918,7 +953,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   UpdateTargetingPresetRequest request =
@@ -939,7 +974,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `TargetingPreset` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateTargetingPreset(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Updates a `TargetingPreset` object.
    *
    * <p>Sample code:
    *
@@ -948,7 +990,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   UpdateTargetingPresetRequest request =
@@ -979,7 +1021,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1017,7 +1059,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1055,7 +1097,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   BatchUpdateTargetingPresetsRequest request =
@@ -1078,7 +1120,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `TargetingPreset` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateTargetingPresets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Batch updates `TargetingPreset` objects.
    *
    * <p>Sample code:
    *
@@ -1087,7 +1136,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   BatchUpdateTargetingPresetsRequest request =
@@ -1119,7 +1168,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1154,7 +1203,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1189,7 +1238,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   BatchDeactivateTargetingPresetsRequest request =
@@ -1212,7 +1261,14 @@ public class TargetingPresetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch deactivates `TargetingPreset` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateTargetingPresets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TargetingPresetServiceSettings}.
+   *
+   * <p>Batch deactivates `TargetingPreset` objects.
    *
    * <p>Sample code:
    *
@@ -1221,7 +1277,7 @@ public class TargetingPresetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TargetingPresetServiceClient targetingPresetServiceClient =
    *     TargetingPresetServiceClient.create()) {
    *   BatchDeactivateTargetingPresetsRequest request =

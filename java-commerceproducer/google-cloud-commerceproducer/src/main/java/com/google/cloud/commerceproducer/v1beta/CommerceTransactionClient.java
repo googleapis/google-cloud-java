@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
  *   ServiceName name = ServiceName.of("[PROJECT]", "[LOCATION]", "[SERVICE]");
  *   Service response = commerceTransactionClient.getService(name);
@@ -506,8 +506,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CommerceTransactionSettings to
  * create(). For example:
@@ -519,13 +520,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CommerceTransactionSettings commerceTransactionSettings =
  *     CommerceTransactionSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CommerceTransactionClient commerceTransactionClient =
  *     CommerceTransactionClient.create(commerceTransactionSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * commerceTransactionClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -535,11 +539,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CommerceTransactionSettings commerceTransactionSettings =
  *     CommerceTransactionSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CommerceTransactionClient commerceTransactionClient =
  *     CommerceTransactionClient.create(commerceTransactionSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * commerceTransactionClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -550,11 +557,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CommerceTransactionSettings commerceTransactionSettings =
  *     CommerceTransactionSettings.newHttpJsonBuilder().build();
  * CommerceTransactionClient commerceTransactionClient =
  *     CommerceTransactionClient.create(commerceTransactionSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * commerceTransactionClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -622,7 +631,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Service element : commerceTransactionClient.listServices(parent).iterateAll()) {
@@ -653,7 +662,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Service element : commerceTransactionClient.listServices(parent).iterateAll()) {
@@ -681,7 +690,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListServicesRequest request =
    *       ListServicesRequest.newBuilder()
@@ -713,7 +722,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListServicesRequest request =
    *       ListServicesRequest.newBuilder()
@@ -737,7 +746,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Services in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServices(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Lists Services in a given project and location.
    *
    * <p>Sample code:
    *
@@ -746,7 +762,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListServicesRequest request =
    *       ListServicesRequest.newBuilder()
@@ -785,7 +801,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ServiceName name = ServiceName.of("[PROJECT]", "[LOCATION]", "[SERVICE]");
    *   Service response = commerceTransactionClient.getService(name);
@@ -812,7 +828,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String name = ServiceName.of("[PROJECT]", "[LOCATION]", "[SERVICE]").toString();
    *   Service response = commerceTransactionClient.getService(name);
@@ -838,7 +854,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetServiceRequest request =
    *       GetServiceRequest.newBuilder()
@@ -858,7 +874,13 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getService(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CommerceTransactionSettings}.
+   *
+   * <p>Gets details of a single Service.
    *
    * <p>Sample code:
    *
@@ -867,7 +889,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetServiceRequest request =
    *       GetServiceRequest.newBuilder()
@@ -896,7 +918,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PrivateOffer element :
@@ -928,7 +950,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PrivateOffer element :
@@ -958,7 +980,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListPrivateOffersRequest request =
    *       ListPrivateOffersRequest.newBuilder()
@@ -993,7 +1015,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListPrivateOffersRequest request =
    *       ListPrivateOffersRequest.newBuilder()
@@ -1019,7 +1041,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists PrivateOffers for the given parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPrivateOffers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Lists PrivateOffers for the given parent.
    *
    * <p>Sample code:
    *
@@ -1028,7 +1057,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListPrivateOffersRequest request =
    *       ListPrivateOffersRequest.newBuilder()
@@ -1070,7 +1099,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   PrivateOfferName name = PrivateOfferName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]");
    *   PrivateOffer response = commerceTransactionClient.getPrivateOffer(name);
@@ -1097,7 +1126,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String name = PrivateOfferName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]").toString();
    *   PrivateOffer response = commerceTransactionClient.getPrivateOffer(name);
@@ -1123,7 +1152,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetPrivateOfferRequest request =
    *       GetPrivateOfferRequest.newBuilder()
@@ -1143,7 +1172,13 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single PrivateOffer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPrivateOffer(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CommerceTransactionSettings}.
+   *
+   * <p>Gets details of a single PrivateOffer.
    *
    * <p>Sample code:
    *
@@ -1152,7 +1187,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetPrivateOfferRequest request =
    *       GetPrivateOfferRequest.newBuilder()
@@ -1182,7 +1217,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BillingAccountName targetBillingAccount = BillingAccountName.of("[BILLING_ACCOUNT]");
@@ -1229,7 +1264,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BillingAccountName targetBillingAccount = BillingAccountName.of("[BILLING_ACCOUNT]");
@@ -1277,7 +1312,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String targetBillingAccount = BillingAccountName.of("[BILLING_ACCOUNT]").toString();
@@ -1323,7 +1358,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   String targetBillingAccount = BillingAccountName.of("[BILLING_ACCOUNT]").toString();
@@ -1368,7 +1403,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BillingAccountName targetBillingAccount = BillingAccountName.of("[BILLING_ACCOUNT]");
@@ -1415,7 +1450,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BillingAccountName targetBillingAccount = BillingAccountName.of("[BILLING_ACCOUNT]");
@@ -1461,7 +1496,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String targetBillingAccount = BillingAccountName.of("[BILLING_ACCOUNT]").toString();
@@ -1505,7 +1540,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   String targetBillingAccount = BillingAccountName.of("[BILLING_ACCOUNT]").toString();
@@ -1550,7 +1585,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ResolveAmendmentTargetRequest request =
    *       ResolveAmendmentTargetRequest.newBuilder()
@@ -1575,7 +1610,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resolves the existing offer that must be amended when creating a new PrivateOffer. Use this
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resolveAmendmentTarget(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Resolves the existing offer that must be amended when creating a new PrivateOffer. Use this
    * method to determine the correct amendment target before creating or publishing an offer.
    *
    * <p>Sample code:
@@ -1585,7 +1627,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ResolveAmendmentTargetRequest request =
    *       ResolveAmendmentTargetRequest.newBuilder()
@@ -1618,7 +1660,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   CreatePrivateOfferRequest request =
    *       CreatePrivateOfferRequest.newBuilder()
@@ -1638,7 +1680,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new PrivateOffer in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPrivateOffer(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Creates a new PrivateOffer in a given project and location.
    *
    * <p>Sample code:
    *
@@ -1647,7 +1696,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   CreatePrivateOfferRequest request =
    *       CreatePrivateOfferRequest.newBuilder()
@@ -1676,7 +1725,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   PrivateOffer privateOffer = PrivateOffer.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1712,7 +1761,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   UpdatePrivateOfferRequest request =
    *       UpdatePrivateOfferRequest.newBuilder()
@@ -1732,7 +1781,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the target PrivateOffer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePrivateOffer(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Updates the target PrivateOffer.
    *
    * <p>Sample code:
    *
@@ -1741,7 +1797,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   UpdatePrivateOfferRequest request =
    *       UpdatePrivateOfferRequest.newBuilder()
@@ -1770,7 +1826,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   PrivateOfferName name = PrivateOfferName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]");
    *   PrivateOffer response = commerceTransactionClient.publishPrivateOffer(name);
@@ -1799,7 +1855,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String name = PrivateOfferName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]").toString();
    *   PrivateOffer response = commerceTransactionClient.publishPrivateOffer(name);
@@ -1826,7 +1882,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   PublishPrivateOfferRequest request =
    *       PublishPrivateOfferRequest.newBuilder()
@@ -1846,7 +1902,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Publishes the target PrivateOffer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code publishPrivateOffer(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Publishes the target PrivateOffer.
    *
    * <p>Sample code:
    *
@@ -1855,7 +1918,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   PublishPrivateOfferRequest request =
    *       PublishPrivateOfferRequest.newBuilder()
@@ -1885,7 +1948,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   PrivateOfferName name = PrivateOfferName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]");
    *   PrivateOffer response = commerceTransactionClient.cancelPrivateOffer(name);
@@ -1914,7 +1977,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String name = PrivateOfferName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]").toString();
    *   PrivateOffer response = commerceTransactionClient.cancelPrivateOffer(name);
@@ -1941,7 +2004,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   CancelPrivateOfferRequest request =
    *       CancelPrivateOfferRequest.newBuilder()
@@ -1961,7 +2024,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels the target PrivateOffer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelPrivateOffer(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Cancels the target PrivateOffer.
    *
    * <p>Sample code:
    *
@@ -1970,7 +2040,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   CancelPrivateOfferRequest request =
    *       CancelPrivateOfferRequest.newBuilder()
@@ -1999,7 +2069,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   PrivateOfferName name = PrivateOfferName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]");
    *   commerceTransactionClient.deletePrivateOffer(name);
@@ -2028,7 +2098,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String name = PrivateOfferName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]").toString();
    *   commerceTransactionClient.deletePrivateOffer(name);
@@ -2055,7 +2125,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   DeletePrivateOfferRequest request =
    *       DeletePrivateOfferRequest.newBuilder()
@@ -2075,7 +2145,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the target PrivateOffer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deletePrivateOffer(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Deletes the target PrivateOffer.
    *
    * <p>Sample code:
    *
@@ -2084,7 +2161,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   DeletePrivateOfferRequest request =
    *       DeletePrivateOfferRequest.newBuilder()
@@ -2113,7 +2190,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   PrivateOfferName parent = PrivateOfferName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]");
    *   for (PrivateOfferDocument element :
@@ -2146,7 +2223,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String parent = PrivateOfferName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]").toString();
    *   for (PrivateOfferDocument element :
@@ -2176,7 +2253,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListPrivateOfferDocumentsRequest request =
    *       ListPrivateOfferDocumentsRequest.newBuilder()
@@ -2211,7 +2288,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListPrivateOfferDocumentsRequest request =
    *       ListPrivateOfferDocumentsRequest.newBuilder()
@@ -2237,7 +2314,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists PrivateOfferDocuments for the given parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPrivateOfferDocuments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Lists PrivateOfferDocuments for the given parent.
    *
    * <p>Sample code:
    *
@@ -2246,7 +2330,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListPrivateOfferDocumentsRequest request =
    *       ListPrivateOfferDocumentsRequest.newBuilder()
@@ -2287,7 +2371,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   PrivateOfferDocumentName name =
    *       PrivateOfferDocumentName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]", "[DOCUMENT]");
@@ -2318,7 +2402,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String name =
    *       PrivateOfferDocumentName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]", "[DOCUMENT]")
@@ -2347,7 +2431,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetPrivateOfferDocumentRequest request =
    *       GetPrivateOfferDocumentRequest.newBuilder()
@@ -2370,7 +2454,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single PrivateOfferDocument.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPrivateOfferDocument(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Gets details of a single PrivateOfferDocument.
    *
    * <p>Sample code:
    *
@@ -2379,7 +2470,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetPrivateOfferDocumentRequest request =
    *       GetPrivateOfferDocumentRequest.newBuilder()
@@ -2411,7 +2502,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   CreatePrivateOfferDocumentRequest request =
    *       CreatePrivateOfferDocumentRequest.newBuilder()
@@ -2433,7 +2524,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new PrivateOfferDocument in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createPrivateOfferDocument(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Creates a new PrivateOfferDocument in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2442,7 +2540,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   CreatePrivateOfferDocumentRequest request =
    *       CreatePrivateOfferDocumentRequest.newBuilder()
@@ -2473,7 +2571,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   PrivateOfferDocument privateOfferDocument = PrivateOfferDocument.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2510,7 +2608,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   UpdatePrivateOfferDocumentRequest request =
    *       UpdatePrivateOfferDocumentRequest.newBuilder()
@@ -2531,7 +2629,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the target PrivateOfferDocument.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updatePrivateOfferDocument(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Updates the target PrivateOfferDocument.
    *
    * <p>Sample code:
    *
@@ -2540,7 +2645,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   UpdatePrivateOfferDocumentRequest request =
    *       UpdatePrivateOfferDocumentRequest.newBuilder()
@@ -2570,7 +2675,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   PrivateOfferDocumentName name =
    *       PrivateOfferDocumentName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]", "[DOCUMENT]");
@@ -2600,7 +2705,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String name =
    *       PrivateOfferDocumentName.of("[PROJECT]", "[LOCATION]", "[PRIVATE_OFFER]", "[DOCUMENT]")
@@ -2629,7 +2734,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   DeletePrivateOfferDocumentRequest request =
    *       DeletePrivateOfferDocumentRequest.newBuilder()
@@ -2651,7 +2756,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the target PrivateOfferDocument.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deletePrivateOfferDocument(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Deletes the target PrivateOfferDocument.
    *
    * <p>Sample code:
    *
@@ -2660,7 +2772,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   DeletePrivateOfferDocumentRequest request =
    *       DeletePrivateOfferDocumentRequest.newBuilder()
@@ -2692,7 +2804,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ServiceName parent = ServiceName.of("[PROJECT]", "[LOCATION]", "[SERVICE]");
    *   for (StandardOffer element :
@@ -2724,7 +2836,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String parent = ServiceName.of("[PROJECT]", "[LOCATION]", "[SERVICE]").toString();
    *   for (StandardOffer element :
@@ -2754,7 +2866,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListStandardOffersRequest request =
    *       ListStandardOffersRequest.newBuilder()
@@ -2790,7 +2902,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListStandardOffersRequest request =
    *       ListStandardOffersRequest.newBuilder()
@@ -2816,7 +2928,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists StandardOffers for the given parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listStandardOffers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Lists StandardOffers for the given parent.
    *
    * <p>Sample code:
    *
@@ -2825,7 +2944,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListStandardOffersRequest request =
    *       ListStandardOffersRequest.newBuilder()
@@ -2867,7 +2986,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   StandardOfferName name =
    *       StandardOfferName.of("[PROJECT]", "[LOCATION]", "[SERVICE]", "[STANDARD_OFFER]");
@@ -2895,7 +3014,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String name =
    *       StandardOfferName.of("[PROJECT]", "[LOCATION]", "[SERVICE]", "[STANDARD_OFFER]")
@@ -2923,7 +3042,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetStandardOfferRequest request =
    *       GetStandardOfferRequest.newBuilder()
@@ -2945,7 +3064,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single StandardOffer.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getStandardOffer(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Gets details of a single StandardOffer.
    *
    * <p>Sample code:
    *
@@ -2954,7 +3080,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetStandardOfferRequest request =
    *       GetStandardOfferRequest.newBuilder()
@@ -2985,7 +3111,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   SkuName name = SkuName.of("[PROJECT]", "[LOCATION]", "[SERVICE]", "[SKU]");
    *   Sku response = commerceTransactionClient.getSku(name);
@@ -3012,7 +3138,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String name = SkuName.of("[PROJECT]", "[LOCATION]", "[SERVICE]", "[SKU]").toString();
    *   Sku response = commerceTransactionClient.getSku(name);
@@ -3038,7 +3164,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetSkuRequest request =
    *       GetSkuRequest.newBuilder()
@@ -3057,7 +3183,13 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Sku.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSku(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link CommerceTransactionSettings}.
+   *
+   * <p>Gets details of a single Sku.
    *
    * <p>Sample code:
    *
@@ -3066,7 +3198,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetSkuRequest request =
    *       GetSkuRequest.newBuilder()
@@ -3093,7 +3225,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ServiceName parent = ServiceName.of("[PROJECT]", "[LOCATION]", "[SERVICE]");
    *   for (Sku element : commerceTransactionClient.listSkus(parent).iterateAll()) {
@@ -3122,7 +3254,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String parent = ServiceName.of("[PROJECT]", "[LOCATION]", "[SERVICE]").toString();
    *   for (Sku element : commerceTransactionClient.listSkus(parent).iterateAll()) {
@@ -3150,7 +3282,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListSkusRequest request =
    *       ListSkusRequest.newBuilder()
@@ -3182,7 +3314,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListSkusRequest request =
    *       ListSkusRequest.newBuilder()
@@ -3204,7 +3336,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Skus for the given parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSkus(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Lists Skus for the given parent.
    *
    * <p>Sample code:
    *
@@ -3213,7 +3352,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListSkusRequest request =
    *       ListSkusRequest.newBuilder()
@@ -3251,7 +3390,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   SkuGroupName name = SkuGroupName.of("[PROJECT]", "[LOCATION]", "[SKU_GROUP]");
    *   SkuGroup response = commerceTransactionClient.getSkuGroup(name);
@@ -3278,7 +3417,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String name = SkuGroupName.of("[PROJECT]", "[LOCATION]", "[SKU_GROUP]").toString();
    *   SkuGroup response = commerceTransactionClient.getSkuGroup(name);
@@ -3304,7 +3443,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetSkuGroupRequest request =
    *       GetSkuGroupRequest.newBuilder()
@@ -3323,7 +3462,13 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single SkuGroup.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSkuGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CommerceTransactionSettings}.
+   *
+   * <p>Gets details of a single SkuGroup.
    *
    * <p>Sample code:
    *
@@ -3332,7 +3477,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetSkuGroupRequest request =
    *       GetSkuGroupRequest.newBuilder()
@@ -3360,7 +3505,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (SkuGroup element : commerceTransactionClient.listSkuGroups(parent).iterateAll()) {
@@ -3391,7 +3536,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (SkuGroup element : commerceTransactionClient.listSkuGroups(parent).iterateAll()) {
@@ -3419,7 +3564,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListSkuGroupsRequest request =
    *       ListSkuGroupsRequest.newBuilder()
@@ -3451,7 +3596,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListSkuGroupsRequest request =
    *       ListSkuGroupsRequest.newBuilder()
@@ -3475,7 +3620,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists SkuGroups for the given parent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSkuGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Lists SkuGroups for the given parent.
    *
    * <p>Sample code:
    *
@@ -3484,7 +3636,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListSkuGroupsRequest request =
    *       ListSkuGroupsRequest.newBuilder()
@@ -3535,7 +3687,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3580,7 +3732,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3605,7 +3757,14 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CommerceTransactionSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -3626,7 +3785,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -3666,7 +3825,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = commerceTransactionClient.getLocation(request);
@@ -3682,7 +3841,13 @@ public class CommerceTransactionClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CommerceTransactionSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -3691,7 +3856,7 @@ public class CommerceTransactionClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CommerceTransactionClient commerceTransactionClient = CommerceTransactionClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future =

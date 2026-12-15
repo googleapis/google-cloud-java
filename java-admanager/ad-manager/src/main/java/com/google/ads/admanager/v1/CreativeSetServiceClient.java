@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
  *   CreativeSetName name = CreativeSetName.of("[NETWORK_CODE]", "[CREATIVE_SET]");
  *   CreativeSet response = creativeSetServiceClient.getCreativeSet(name);
@@ -146,8 +146,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CreativeSetServiceSettings to
  * create(). For example:
@@ -159,13 +160,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CreativeSetServiceSettings creativeSetServiceSettings =
  *     CreativeSetServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CreativeSetServiceClient creativeSetServiceClient =
  *     CreativeSetServiceClient.create(creativeSetServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * creativeSetServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -175,11 +179,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CreativeSetServiceSettings creativeSetServiceSettings =
  *     CreativeSetServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CreativeSetServiceClient creativeSetServiceClient =
  *     CreativeSetServiceClient.create(creativeSetServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * creativeSetServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -246,7 +253,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   CreativeSetName name = CreativeSetName.of("[NETWORK_CODE]", "[CREATIVE_SET]");
    *   CreativeSet response = creativeSetServiceClient.getCreativeSet(name);
@@ -274,7 +281,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   String name = CreativeSetName.of("[NETWORK_CODE]", "[CREATIVE_SET]").toString();
    *   CreativeSet response = creativeSetServiceClient.getCreativeSet(name);
@@ -301,7 +308,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   GetCreativeSetRequest request =
    *       GetCreativeSetRequest.newBuilder()
@@ -320,7 +327,13 @@ public class CreativeSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `CreativeSet` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCreativeSet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CreativeSetServiceSettings}.
+   *
+   * <p>Retrieves a `CreativeSet` object.
    *
    * <p>Sample code:
    *
@@ -329,7 +342,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   GetCreativeSetRequest request =
    *       GetCreativeSetRequest.newBuilder()
@@ -357,7 +370,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (CreativeSet element : creativeSetServiceClient.listCreativeSets(parent).iterateAll()) {
@@ -389,7 +402,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (CreativeSet element : creativeSetServiceClient.listCreativeSets(parent).iterateAll()) {
@@ -419,7 +432,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   ListCreativeSetsRequest request =
    *       ListCreativeSetsRequest.newBuilder()
@@ -454,7 +467,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   ListCreativeSetsRequest request =
    *       ListCreativeSetsRequest.newBuilder()
@@ -481,7 +494,14 @@ public class CreativeSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `CreativeSet` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCreativeSets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeSetServiceSettings}.
+   *
+   * <p>Lists `CreativeSet` objects.
    *
    * <p>Sample code:
    *
@@ -490,7 +510,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   ListCreativeSetsRequest request =
    *       ListCreativeSetsRequest.newBuilder()
@@ -533,7 +553,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   CreativeSet creativeSet = CreativeSet.newBuilder().build();
@@ -567,7 +587,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   CreativeSet creativeSet = CreativeSet.newBuilder().build();
@@ -597,7 +617,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   CreateCreativeSetRequest request =
    *       CreateCreativeSetRequest.newBuilder()
@@ -617,7 +637,14 @@ public class CreativeSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `CreativeSet` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCreativeSet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeSetServiceSettings}.
+   *
+   * <p>Creates a `CreativeSet` object.
    *
    * <p>Sample code:
    *
@@ -626,7 +653,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   CreateCreativeSetRequest request =
    *       CreateCreativeSetRequest.newBuilder()
@@ -655,7 +682,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   CreativeSet creativeSet = CreativeSet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -688,7 +715,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   UpdateCreativeSetRequest request =
    *       UpdateCreativeSetRequest.newBuilder()
@@ -708,7 +735,14 @@ public class CreativeSetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `CreativeSet` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCreativeSet(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CreativeSetServiceSettings}.
+   *
+   * <p>Updates a `CreativeSet` object.
    *
    * <p>Sample code:
    *
@@ -717,7 +751,7 @@ public class CreativeSetServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CreativeSetServiceClient creativeSetServiceClient = CreativeSetServiceClient.create()) {
    *   UpdateCreativeSetRequest request =
    *       UpdateCreativeSetRequest.newBuilder()

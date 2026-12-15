@@ -19,7 +19,6 @@ package com.google.maps.fleetengine.v1.samples;
 // [START fleetengine_v1_generated_VehicleService_Create_SetEndpoint_sync]
 import com.google.maps.fleetengine.v1.VehicleServiceClient;
 import com.google.maps.fleetengine.v1.VehicleServiceSettings;
-import com.google.maps.fleetengine.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     VehicleServiceSettings vehicleServiceSettings =
         VehicleServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     VehicleServiceClient vehicleServiceClient = VehicleServiceClient.create(vehicleServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    vehicleServiceClient.close();
   }
 }
 // [END fleetengine_v1_generated_VehicleService_Create_SetEndpoint_sync]

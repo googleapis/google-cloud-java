@@ -19,7 +19,6 @@ package com.google.cloud.run.v2.samples;
 // [START run_v2_generated_Services_Create_SetEndpoint_sync]
 import com.google.cloud.run.v2.ServicesClient;
 import com.google.cloud.run.v2.ServicesSettings;
-import com.google.cloud.run.v2.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ServicesSettings servicesSettings =
         ServicesSettings.newBuilder().setEndpoint(myEndpoint).build();
     ServicesClient servicesClient = ServicesClient.create(servicesSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    servicesClient.close();
   }
 }
 // [END run_v2_generated_Services_Create_SetEndpoint_sync]

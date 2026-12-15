@@ -1939,7 +1939,8 @@ public class ITDatabaseMetadataTest extends ITBase {
     Statement statement = connection.createStatement();
     statement.execute(
         String.format(
-            "create or replace table `%s.%s.%s` (INTCOLUMN int, STRINGCOLUMN string, TIMECOLUMN timestamp);",
+            "create or replace table `%s.%s.%s` (INTCOLUMN int, STRINGCOLUMN string, TIMECOLUMN"
+                + " timestamp);",
             ITBase.DEFAULT_CATALOG, dataset, jdbctesttable));
 
     ResultSet resultSet =
@@ -2021,7 +2022,8 @@ public class ITDatabaseMetadataTest extends ITBase {
     Statement statement = connection.createStatement();
     statement.execute(
         String.format(
-            "create or replace table `%s.%s.%s` (INTCOLUMN int, STRINGCOLUMN string, TIMECOLUMN timestamp);",
+            "create or replace table `%s.%s.%s` (INTCOLUMN int, STRINGCOLUMN string, TIMECOLUMN"
+                + " timestamp);",
             ITBase.DEFAULT_CATALOG, dataset, jdbctesttable));
     ResultSet resultSet =
         metaData.getColumns(ITBase.DEFAULT_CATALOG, dataset, jdbctesttable, "%COLUMN");

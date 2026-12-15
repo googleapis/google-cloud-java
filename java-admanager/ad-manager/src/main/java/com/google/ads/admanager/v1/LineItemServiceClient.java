@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
  *   LineItemName name = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]");
  *   LineItem response = lineItemServiceClient.getLineItem(name);
@@ -232,25 +232,6 @@ import org.jspecify.annotations.Nullable;
  *       </td>
  *    </tr>
  *    <tr>
- *      <td><p> BatchResumeAndOverbookLineItems</td>
- *      <td><p> Batch resumes and overbooks `LineItem` objects.</td>
- *      <td>
- *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
- *      <ul>
- *           <li><p> batchResumeAndOverbookLineItems(BatchResumeAndOverbookLineItemsRequest request)
- *      </ul>
- *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
- *      <ul>
- *           <li><p> batchResumeAndOverbookLineItems(NetworkName parent, List&lt;String&gt; names)
- *           <li><p> batchResumeAndOverbookLineItems(String parent, List&lt;String&gt; names)
- *      </ul>
- *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
- *      <ul>
- *           <li><p> batchResumeAndOverbookLineItemsCallable()
- *      </ul>
- *       </td>
- *    </tr>
- *    <tr>
  *      <td><p> BatchDeleteLineItems</td>
  *      <td><p> Batch deletes `LineItem` objects.</td>
  *      <td>
@@ -285,25 +266,6 @@ import org.jspecify.annotations.Nullable;
  *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
  *      <ul>
  *           <li><p> batchReserveLineItemsCallable()
- *      </ul>
- *       </td>
- *    </tr>
- *    <tr>
- *      <td><p> BatchReserveAndOverbookLineItems</td>
- *      <td><p> Batch reserves and overbooks `LineItem` objects.</td>
- *      <td>
- *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
- *      <ul>
- *           <li><p> batchReserveAndOverbookLineItems(BatchReserveAndOverbookLineItemsRequest request)
- *      </ul>
- *      <p>"Flattened" method variants have converted the fields of the request object into function parameters to enable multiple ways to call the same method.</p>
- *      <ul>
- *           <li><p> batchReserveAndOverbookLineItems(NetworkName parent, List&lt;String&gt; names)
- *           <li><p> batchReserveAndOverbookLineItems(String parent, List&lt;String&gt; names)
- *      </ul>
- *      <p>Callable method variants take no parameters and return an immutable API callable object, which can be used to initiate calls to the service.</p>
- *      <ul>
- *           <li><p> batchReserveAndOverbookLineItemsCallable()
  *      </ul>
  *       </td>
  *    </tr>
@@ -369,8 +331,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of LineItemServiceSettings to
  * create(). For example:
@@ -382,13 +345,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * LineItemServiceSettings lineItemServiceSettings =
  *     LineItemServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * LineItemServiceClient lineItemServiceClient =
  *     LineItemServiceClient.create(lineItemServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lineItemServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -398,11 +364,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * LineItemServiceSettings lineItemServiceSettings =
  *     LineItemServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * LineItemServiceClient lineItemServiceClient =
  *     LineItemServiceClient.create(lineItemServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * lineItemServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -469,7 +438,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   LineItemName name = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]");
    *   LineItem response = lineItemServiceClient.getLineItem(name);
@@ -497,7 +466,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String name = LineItemName.of("[NETWORK_CODE]", "[LINE_ITEM]").toString();
    *   LineItem response = lineItemServiceClient.getLineItem(name);
@@ -524,7 +493,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   GetLineItemRequest request =
    *       GetLineItemRequest.newBuilder()
@@ -543,7 +512,13 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `LineItem` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLineItem(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LineItemServiceSettings}.
+   *
+   * <p>Retrieves a `LineItem` object.
    *
    * <p>Sample code:
    *
@@ -552,7 +527,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   GetLineItemRequest request =
    *       GetLineItemRequest.newBuilder()
@@ -579,7 +554,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (LineItem element : lineItemServiceClient.listLineItems(parent).iterateAll()) {
@@ -611,7 +586,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (LineItem element : lineItemServiceClient.listLineItems(parent).iterateAll()) {
@@ -640,7 +615,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   ListLineItemsRequest request =
    *       ListLineItemsRequest.newBuilder()
@@ -675,7 +650,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   ListLineItemsRequest request =
    *       ListLineItemsRequest.newBuilder()
@@ -702,7 +677,14 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `LineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLineItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemServiceSettings}.
+   *
+   * <p>Lists `LineItem` objects.
    *
    * <p>Sample code:
    *
@@ -711,7 +693,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   ListLineItemsRequest request =
    *       ListLineItemsRequest.newBuilder()
@@ -753,7 +735,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   LineItem lineItem = LineItem.newBuilder().build();
@@ -786,7 +768,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   LineItem lineItem = LineItem.newBuilder().build();
@@ -816,7 +798,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   CreateLineItemRequest request =
    *       CreateLineItemRequest.newBuilder()
@@ -836,7 +818,13 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `LineItem` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createLineItem(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LineItemServiceSettings}.
+   *
+   * <p>Creates a `LineItem` object.
    *
    * <p>Sample code:
    *
@@ -845,7 +833,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   CreateLineItemRequest request =
    *       CreateLineItemRequest.newBuilder()
@@ -874,7 +862,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateLineItemRequest> requests = new ArrayList<>();
@@ -911,7 +899,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateLineItemRequest> requests = new ArrayList<>();
@@ -945,7 +933,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchCreateLineItemsRequest request =
    *       BatchCreateLineItemsRequest.newBuilder()
@@ -966,7 +954,14 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `LineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateLineItems(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemServiceSettings}.
+   *
+   * <p>Creates `LineItem` objects.
    *
    * <p>Sample code:
    *
@@ -975,7 +970,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchCreateLineItemsRequest request =
    *       BatchCreateLineItemsRequest.newBuilder()
@@ -1005,7 +1000,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   LineItem lineItem = LineItem.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1035,7 +1030,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   UpdateLineItemRequest request =
    *       UpdateLineItemRequest.newBuilder()
@@ -1055,7 +1050,13 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `LineItem` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateLineItem(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LineItemServiceSettings}.
+   *
+   * <p>Updates a `LineItem` object.
    *
    * <p>Sample code:
    *
@@ -1064,7 +1065,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   UpdateLineItemRequest request =
    *       UpdateLineItemRequest.newBuilder()
@@ -1093,7 +1094,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateLineItemRequest> requests = new ArrayList<>();
@@ -1130,7 +1131,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateLineItemRequest> requests = new ArrayList<>();
@@ -1164,7 +1165,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchUpdateLineItemsRequest request =
    *       BatchUpdateLineItemsRequest.newBuilder()
@@ -1185,7 +1186,14 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `LineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateLineItems(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemServiceSettings}.
+   *
+   * <p>Batch updates `LineItem` objects.
    *
    * <p>Sample code:
    *
@@ -1194,7 +1202,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchUpdateLineItemsRequest request =
    *       BatchUpdateLineItemsRequest.newBuilder()
@@ -1224,7 +1232,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1260,7 +1268,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1293,7 +1301,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchActivateLineItemsRequest request =
    *       BatchActivateLineItemsRequest.newBuilder()
@@ -1315,7 +1323,14 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch activates `LineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchActivateLineItems(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemServiceSettings}.
+   *
+   * <p>Batch activates `LineItem` objects.
    *
    * <p>Sample code:
    *
@@ -1324,7 +1339,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchActivateLineItemsRequest request =
    *       BatchActivateLineItemsRequest.newBuilder()
@@ -1354,7 +1369,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1390,7 +1405,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1422,7 +1437,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchPauseLineItemsRequest request =
    *       BatchPauseLineItemsRequest.newBuilder()
@@ -1442,7 +1457,14 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch pauses `LineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchPauseLineItems(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemServiceSettings}.
+   *
+   * <p>Batch pauses `LineItem` objects.
    *
    * <p>Sample code:
    *
@@ -1451,7 +1473,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchPauseLineItemsRequest request =
    *       BatchPauseLineItemsRequest.newBuilder()
@@ -1481,7 +1503,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1517,7 +1539,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1550,12 +1572,13 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchResumeLineItemsRequest request =
    *       BatchResumeLineItemsRequest.newBuilder()
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
+   *           .setAllowOverbook(true)
    *           .build();
    *   BatchResumeLineItemsResponse response = lineItemServiceClient.batchResumeLineItems(request);
    * }
@@ -1571,7 +1594,14 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch resumes `LineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchResumeLineItems(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemServiceSettings}.
+   *
+   * <p>Batch resumes `LineItem` objects.
    *
    * <p>Sample code:
    *
@@ -1580,12 +1610,13 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchResumeLineItemsRequest request =
    *       BatchResumeLineItemsRequest.newBuilder()
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
+   *           .setAllowOverbook(true)
    *           .build();
    *   ApiFuture<BatchResumeLineItemsResponse> future =
    *       lineItemServiceClient.batchResumeLineItemsCallable().futureCall(request);
@@ -1601,140 +1632,6 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch resumes and overbooks `LineItem` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
-   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
-   *   List<String> names = new ArrayList<>();
-   *   BatchResumeAndOverbookLineItemsResponse response =
-   *       lineItemServiceClient.batchResumeAndOverbookLineItems(parent, names);
-   * }
-   * }</pre>
-   *
-   * @param parent Required. The parent resource where `LineItems` will be updated. Format:
-   *     `networks/{network_code}`
-   * @param names Required. The names of the `LineItem` objects to resume and overbook. Format:
-   *     `networks/{network_code}/lineItems/{line_item}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchResumeAndOverbookLineItemsResponse batchResumeAndOverbookLineItems(
-      @Nullable NetworkName parent, List<String> names) {
-    BatchResumeAndOverbookLineItemsRequest request =
-        BatchResumeAndOverbookLineItemsRequest.newBuilder()
-            .setParent(parent == null ? null : parent.toString())
-            .addAllNames(names)
-            .build();
-    return batchResumeAndOverbookLineItems(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Batch resumes and overbooks `LineItem` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
-   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
-   *   List<String> names = new ArrayList<>();
-   *   BatchResumeAndOverbookLineItemsResponse response =
-   *       lineItemServiceClient.batchResumeAndOverbookLineItems(parent, names);
-   * }
-   * }</pre>
-   *
-   * @param parent Required. The parent resource where `LineItems` will be updated. Format:
-   *     `networks/{network_code}`
-   * @param names Required. The names of the `LineItem` objects to resume and overbook. Format:
-   *     `networks/{network_code}/lineItems/{line_item}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchResumeAndOverbookLineItemsResponse batchResumeAndOverbookLineItems(
-      String parent, List<String> names) {
-    BatchResumeAndOverbookLineItemsRequest request =
-        BatchResumeAndOverbookLineItemsRequest.newBuilder()
-            .setParent(parent)
-            .addAllNames(names)
-            .build();
-    return batchResumeAndOverbookLineItems(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Batch resumes and overbooks `LineItem` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
-   *   BatchResumeAndOverbookLineItemsRequest request =
-   *       BatchResumeAndOverbookLineItemsRequest.newBuilder()
-   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
-   *           .addAllNames(new ArrayList<String>())
-   *           .build();
-   *   BatchResumeAndOverbookLineItemsResponse response =
-   *       lineItemServiceClient.batchResumeAndOverbookLineItems(request);
-   * }
-   * }</pre>
-   *
-   * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchResumeAndOverbookLineItemsResponse batchResumeAndOverbookLineItems(
-      BatchResumeAndOverbookLineItemsRequest request) {
-    return batchResumeAndOverbookLineItemsCallable().call(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Batch resumes and overbooks `LineItem` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
-   *   BatchResumeAndOverbookLineItemsRequest request =
-   *       BatchResumeAndOverbookLineItemsRequest.newBuilder()
-   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
-   *           .addAllNames(new ArrayList<String>())
-   *           .build();
-   *   ApiFuture<BatchResumeAndOverbookLineItemsResponse> future =
-   *       lineItemServiceClient.batchResumeAndOverbookLineItemsCallable().futureCall(request);
-   *   // Do something.
-   *   BatchResumeAndOverbookLineItemsResponse response = future.get();
-   * }
-   * }</pre>
-   */
-  public final UnaryCallable<
-          BatchResumeAndOverbookLineItemsRequest, BatchResumeAndOverbookLineItemsResponse>
-      batchResumeAndOverbookLineItemsCallable() {
-    return stub.batchResumeAndOverbookLineItemsCallable();
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
    * Batch deletes `LineItem` objects.
    *
    * <p>Sample code:
@@ -1744,7 +1641,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1778,7 +1675,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1809,7 +1706,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchDeleteLineItemsRequest request =
    *       BatchDeleteLineItemsRequest.newBuilder()
@@ -1829,7 +1726,14 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch deletes `LineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchDeleteLineItems(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemServiceSettings}.
+   *
+   * <p>Batch deletes `LineItem` objects.
    *
    * <p>Sample code:
    *
@@ -1838,7 +1742,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchDeleteLineItemsRequest request =
    *       BatchDeleteLineItemsRequest.newBuilder()
@@ -1867,7 +1771,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1903,7 +1807,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1936,12 +1840,13 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchReserveLineItemsRequest request =
    *       BatchReserveLineItemsRequest.newBuilder()
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
+   *           .setAllowOverbook(true)
    *           .build();
    *   BatchReserveLineItemsResponse response = lineItemServiceClient.batchReserveLineItems(request);
    * }
@@ -1957,7 +1862,14 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch reserves `LineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchReserveLineItems(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemServiceSettings}.
+   *
+   * <p>Batch reserves `LineItem` objects.
    *
    * <p>Sample code:
    *
@@ -1966,12 +1878,13 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchReserveLineItemsRequest request =
    *       BatchReserveLineItemsRequest.newBuilder()
    *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
    *           .addAllNames(new ArrayList<String>())
+   *           .setAllowOverbook(true)
    *           .build();
    *   ApiFuture<BatchReserveLineItemsResponse> future =
    *       lineItemServiceClient.batchReserveLineItemsCallable().futureCall(request);
@@ -1987,140 +1900,6 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch reserves and overbooks `LineItem` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
-   *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
-   *   List<String> names = new ArrayList<>();
-   *   BatchReserveAndOverbookLineItemsResponse response =
-   *       lineItemServiceClient.batchReserveAndOverbookLineItems(parent, names);
-   * }
-   * }</pre>
-   *
-   * @param parent Required. The parent resource where `LineItems` will be updated. Format:
-   *     `networks/{network_code}`
-   * @param names Required. The names of the `LineItem` objects to reserve and overbook. Format:
-   *     `networks/{network_code}/lineItems/{line_item}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchReserveAndOverbookLineItemsResponse batchReserveAndOverbookLineItems(
-      @Nullable NetworkName parent, List<String> names) {
-    BatchReserveAndOverbookLineItemsRequest request =
-        BatchReserveAndOverbookLineItemsRequest.newBuilder()
-            .setParent(parent == null ? null : parent.toString())
-            .addAllNames(names)
-            .build();
-    return batchReserveAndOverbookLineItems(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Batch reserves and overbooks `LineItem` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
-   *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
-   *   List<String> names = new ArrayList<>();
-   *   BatchReserveAndOverbookLineItemsResponse response =
-   *       lineItemServiceClient.batchReserveAndOverbookLineItems(parent, names);
-   * }
-   * }</pre>
-   *
-   * @param parent Required. The parent resource where `LineItems` will be updated. Format:
-   *     `networks/{network_code}`
-   * @param names Required. The names of the `LineItem` objects to reserve and overbook. Format:
-   *     `networks/{network_code}/lineItems/{line_item}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchReserveAndOverbookLineItemsResponse batchReserveAndOverbookLineItems(
-      String parent, List<String> names) {
-    BatchReserveAndOverbookLineItemsRequest request =
-        BatchReserveAndOverbookLineItemsRequest.newBuilder()
-            .setParent(parent)
-            .addAllNames(names)
-            .build();
-    return batchReserveAndOverbookLineItems(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Batch reserves and overbooks `LineItem` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
-   *   BatchReserveAndOverbookLineItemsRequest request =
-   *       BatchReserveAndOverbookLineItemsRequest.newBuilder()
-   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
-   *           .addAllNames(new ArrayList<String>())
-   *           .build();
-   *   BatchReserveAndOverbookLineItemsResponse response =
-   *       lineItemServiceClient.batchReserveAndOverbookLineItems(request);
-   * }
-   * }</pre>
-   *
-   * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
-   */
-  public final BatchReserveAndOverbookLineItemsResponse batchReserveAndOverbookLineItems(
-      BatchReserveAndOverbookLineItemsRequest request) {
-    return batchReserveAndOverbookLineItemsCallable().call(request);
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
-   * Batch reserves and overbooks `LineItem` objects.
-   *
-   * <p>Sample code:
-   *
-   * <pre>{@code
-   * // This snippet has been automatically generated and should be regarded as a code template only.
-   * // It will require modifications to work:
-   * // - It may require correct/in-range values for request initialization.
-   * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
-   * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
-   *   BatchReserveAndOverbookLineItemsRequest request =
-   *       BatchReserveAndOverbookLineItemsRequest.newBuilder()
-   *           .setParent(NetworkName.of("[NETWORK_CODE]").toString())
-   *           .addAllNames(new ArrayList<String>())
-   *           .build();
-   *   ApiFuture<BatchReserveAndOverbookLineItemsResponse> future =
-   *       lineItemServiceClient.batchReserveAndOverbookLineItemsCallable().futureCall(request);
-   *   // Do something.
-   *   BatchReserveAndOverbookLineItemsResponse response = future.get();
-   * }
-   * }</pre>
-   */
-  public final UnaryCallable<
-          BatchReserveAndOverbookLineItemsRequest, BatchReserveAndOverbookLineItemsResponse>
-      batchReserveAndOverbookLineItemsCallable() {
-    return stub.batchReserveAndOverbookLineItemsCallable();
-  }
-
-  // AUTO-GENERATED DOCUMENTATION AND METHOD.
-  /**
    * Batch releases `LineItem` objects.
    *
    * <p>Sample code:
@@ -2130,7 +1909,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -2166,7 +1945,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -2199,7 +1978,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchReleaseLineItemsRequest request =
    *       BatchReleaseLineItemsRequest.newBuilder()
@@ -2220,7 +1999,14 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch releases `LineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchReleaseLineItems(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemServiceSettings}.
+   *
+   * <p>Batch releases `LineItem` objects.
    *
    * <p>Sample code:
    *
@@ -2229,7 +2015,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchReleaseLineItemsRequest request =
    *       BatchReleaseLineItemsRequest.newBuilder()
@@ -2259,7 +2045,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -2295,7 +2081,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -2328,7 +2114,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchArchiveLineItemsRequest request =
    *       BatchArchiveLineItemsRequest.newBuilder()
@@ -2349,7 +2135,14 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch archives `LineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchArchiveLineItems(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemServiceSettings}.
+   *
+   * <p>Batch archives `LineItem` objects.
    *
    * <p>Sample code:
    *
@@ -2358,7 +2151,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchArchiveLineItemsRequest request =
    *       BatchArchiveLineItemsRequest.newBuilder()
@@ -2388,7 +2181,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -2424,7 +2217,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -2457,7 +2250,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchUnarchiveLineItemsRequest request =
    *       BatchUnarchiveLineItemsRequest.newBuilder()
@@ -2479,7 +2272,14 @@ public class LineItemServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch unarchives `LineItem` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUnarchiveLineItems(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemServiceSettings}.
+   *
+   * <p>Batch unarchives `LineItem` objects.
    *
    * <p>Sample code:
    *
@@ -2488,7 +2288,7 @@ public class LineItemServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (LineItemServiceClient lineItemServiceClient = LineItemServiceClient.create()) {
    *   BatchUnarchiveLineItemsRequest request =
    *       BatchUnarchiveLineItemsRequest.newBuilder()

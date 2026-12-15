@@ -16,9 +16,7 @@
 
 package com.google.cloud.bigquery.jdbc;
 
-import com.google.cloud.logging.LogEntry;
-import com.google.cloud.logging.Logging;
-import com.google.cloud.logging.Payload;
+import com.google.logging.type.LogSeverity;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.baggage.Baggage;
 import io.opentelemetry.api.common.AttributeKey;
@@ -28,8 +26,11 @@ import io.opentelemetry.api.logs.Severity;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanContext;
 import io.opentelemetry.context.Context;
+import java.text.MessageFormat;
 import java.time.Instant;
-import java.util.Collections;
+import java.util.ArrayList;
+import java.util.Arrays;
+import java.util.List;
 import java.util.logging.ErrorManager;
 import java.util.logging.Handler;
 import java.util.logging.Level;
@@ -41,7 +42,7 @@ import java.util.regex.Pattern;
  * Logging. Extracts TraceId, SpanId, and Connection UUID from context.
  */
 public class OpenTelemetryJulHandler extends Handler {
-  private static final Pattern UNSAFE_LOG_CHARACTERS = Pattern.compile("[^a-zA-Z0-9./_-]");
+  private static final Pattern UNSAFE_LOG_CHARACTERS = Pattern.compile("[^a-zA-Z0-9._-]");
 
   public OpenTelemetryJulHandler() {
     setLevel(Level.ALL);
@@ -54,16 +55,29 @@ public class OpenTelemetryJulHandler extends Handler {
     }
 
     try {
-      // Extract connection ID from baggage
+      ConnectionLogContext logContext = ConnectionLogContext.extractFromParameters(record);
+      if (logContext == null) {
+        logContext = BigQueryJdbcMdc.getConnectionContext();
+      }
+
+      // Extract connection ID from baggage, falling back to ConnectionLogContext
       String connectionId =
           Baggage.fromContext(Context.current())
               .getEntryValue(BigQueryJdbcOpenTelemetry.CONNECTION_ID_BAGGAGE_KEY);
-
       if (connectionId == null || connectionId.isEmpty()) {
-        connectionId = BigQueryJdbcMdc.getConnectionId();
+        connectionId = logContext != null ? logContext.connectionId() : null;
       }
 
       if (connectionId == null || connectionId.isEmpty()) {
+        return;
+      }
+
+      if (logContext == null || !connectionId.equals(logContext.connectionId())) {
+        logContext = BigQueryJdbcRootLogger.getConnectionContext(connectionId);
+      }
+      if (logContext != null
+          && logContext.hasExplicitLevel()
+          && !logContext.isLoggable(record.getLevel())) {
         return;
       }
 
@@ -73,8 +87,8 @@ public class OpenTelemetryJulHandler extends Handler {
         return;
       }
 
-      if (config.useDirectGcpLogging && config.loggingClient != null) {
-        publishToGcp(record, connectionId, config.loggingClient);
+      if (config.useDirectGcpLogging && config.gcpLogWriter != null) {
+        publishToGcp(record, connectionId, config.gcpLogWriter);
       } else if (config.openTelemetry != null) {
         publishToOTel(record, connectionId, config.openTelemetry);
       }
@@ -84,11 +98,12 @@ public class OpenTelemetryJulHandler extends Handler {
     }
   }
 
-  private void publishToGcp(LogRecord record, String connectionId, Logging loggingClient) {
+  private void publishToGcp(LogRecord record, String connectionId, GcpLogWriter logWriter) {
     Context context = Context.current();
     SpanContext spanContext = Span.fromContext(context).getSpanContext();
     String traceId = spanContext.isValid() ? spanContext.getTraceId() : null;
     String spanId = spanContext.isValid() ? spanContext.getSpanId() : null;
+    boolean traceSampled = spanContext.isValid() && spanContext.isSampled();
 
     String logId = record.getLoggerName();
     if (logId == null) {
@@ -97,32 +112,29 @@ public class OpenTelemetryJulHandler extends Handler {
       logId = UNSAFE_LOG_CHARACTERS.matcher(logId).replaceAll("_");
     }
 
-    LogEntry.Builder builder =
-        LogEntry.newBuilder(Payload.StringPayload.of(formatMessage(record)))
-            .setSeverity(mapGcpSeverity(record.getLevel()))
-            .setTimestamp(Instant.ofEpochMilli(record.getMillis()))
-            .setLogName(logId);
-
-    if (traceId != null) {
-      builder.setTrace(traceId);
-    }
-    if (spanId != null) {
-      builder.setSpanId(spanId);
-    }
-    if (connectionId != null) {
-      builder.addLabel(BigQueryJdbcOpenTelemetry.CONNECTION_ID_BAGGAGE_KEY, connectionId);
-    }
-
-    loggingClient.write(Collections.singleton(builder.build()));
+    String formatted = formatMessage(record);
+    logWriter.write(
+        logId,
+        mapGcpSeverity(record.getLevel()),
+        Instant.ofEpochMilli(record.getMillis()),
+        formatted != null ? formatted : "",
+        traceId,
+        spanId,
+        traceSampled,
+        connectionId);
   }
 
-  private com.google.cloud.logging.Severity mapGcpSeverity(Level level) {
-    if (level == Level.SEVERE) return com.google.cloud.logging.Severity.ERROR;
-    if (level == Level.WARNING) return com.google.cloud.logging.Severity.WARNING;
-    if (level == Level.INFO) return com.google.cloud.logging.Severity.INFO;
-    if (level == Level.CONFIG) return com.google.cloud.logging.Severity.INFO;
-    if (level == Level.FINE) return com.google.cloud.logging.Severity.DEBUG;
-    return com.google.cloud.logging.Severity.DEBUG;
+  private LogSeverity mapGcpSeverity(Level level) {
+    if (level == Level.SEVERE) {
+      return LogSeverity.ERROR;
+    }
+    if (level == Level.WARNING) {
+      return LogSeverity.WARNING;
+    }
+    if (level == Level.INFO || level == Level.CONFIG) {
+      return LogSeverity.INFO;
+    }
+    return LogSeverity.DEBUG;
   }
 
   private void publishToOTel(LogRecord record, String connectionId, OpenTelemetry openTelemetry) {
@@ -135,13 +147,16 @@ public class OpenTelemetryJulHandler extends Handler {
                     ? loggerName
                     : BigQueryJdbcOpenTelemetry.INSTRUMENTATION_SCOPE_NAME);
 
+    String formatted = formatMessage(record);
     LogRecordBuilder builder =
         logger
             .logRecordBuilder()
-            .setBody(formatMessage(record))
             .setSeverity(mapSeverity(record.getLevel()))
             .setTimestamp(Instant.ofEpochMilli(record.getMillis()))
             .setContext(Context.current());
+    if (formatted != null) {
+      builder.setBody(formatted);
+    }
 
     if (connectionId != null) {
       builder.setAttribute(
@@ -165,28 +180,49 @@ public class OpenTelemetryJulHandler extends Handler {
 
   private String formatMessage(LogRecord record) {
     String message = record.getMessage();
+    if (message == null) {
+      return null;
+    }
     Object[] params = record.getParameters();
-    if (params != null && params.length > 0) {
-      try {
-        return java.text.MessageFormat.format(message, params);
-      } catch (IllegalArgumentException e) {
-        return message;
+    if (params == null || params.length == 0) {
+      return message;
+    }
+    int startIndex = (params[0] instanceof ConnectionLogContext) ? 1 : 0;
+    if (params.length <= startIndex || !hasPositionalPlaceholder(message)) {
+      return message;
+    }
+    Object[] messageParams =
+        startIndex == 0 ? params : Arrays.copyOfRange(params, startIndex, params.length);
+    try {
+      return MessageFormat.format(message, messageParams);
+    } catch (IllegalArgumentException e) {
+      return message;
+    }
+  }
+
+  private static boolean hasPositionalPlaceholder(String message) {
+    for (int i = 0; i <= 9; i++) {
+      if (message.indexOf("{" + i) >= 0) {
+        return true;
       }
     }
-    return message;
+    return false;
   }
 
   @Override
   public void flush() {
+    List<GcpLogWriter> activeWriters = new ArrayList<>();
     for (BigQueryJdbcOpenTelemetry.TelemetryConfig config :
         BigQueryJdbcOpenTelemetry.getRegisteredConfigs()) {
-      if (config.useDirectGcpLogging && config.loggingClient != null) {
-        try {
-          config.loggingClient.flush();
-        } catch (Exception e) {
-          reportError("Error flushing log to OpenTelemetry/GCP", e, ErrorManager.FLUSH_FAILURE);
-        }
+      if (config.useDirectGcpLogging && config.gcpLogWriter != null) {
+        activeWriters.add(config.gcpLogWriter);
       }
+    }
+    if (activeWriters.isEmpty()) {
+      return;
+    }
+    if (!GcpLogWriter.flushAll(activeWriters)) {
+      reportError("Timed out flushing logs to Cloud Logging", null, ErrorManager.FLUSH_FAILURE);
     }
   }
 

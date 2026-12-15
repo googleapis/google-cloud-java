@@ -455,10 +455,11 @@ public class DatasetInfo implements Serializable {
    * <p>Each {@link Acl} entry is immutable. Calling {@code acls.add(...)} appends a new entry to
    * the dataset's access list; to modify an existing {@link Acl} (for example, to change its {@link
    * Acl.Role} or {@link Acl.Expr} condition), remove the existing entry from the copied list and
-   * add a new {@link Acl} before calling {@link BigQuery#update(DatasetInfo,
-   * BigQuery.DatasetOption...)}. When reading or updating conditional ACLs ({@link Acl.Expr}), pass
-   * {@link BigQuery.DatasetOption#accessPolicyVersion(Integer)
-   * DatasetOption.accessPolicyVersion(3)} to {@code getDataset} and {@code update}.
+   * add a new {@link Acl}.
+   *
+   * <p>Apply the updated list via {@link BigQuery#update(DatasetInfo, BigQuery.DatasetOption[])}.
+   * When reading or updating conditional ACLs ({@link Acl.Expr}), pass {@link
+   * BigQuery.DatasetOption#accessPolicyVersion(Integer)} to {@code getDataset} and {@code update}.
    *
    * <p>Append a new ACL entry to a dataset:
    *

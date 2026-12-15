@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
  *     CertificateAuthorityServiceClient.create()) {
  *   CertificateAuthorityName parent =
@@ -180,7 +180,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> activateCertificateAuthorityAsync(ActivateCertificateAuthorityRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> activateCertificateAuthorityAsync(CertificateAuthorityName name)
  *           <li><p> activateCertificateAuthorityAsync(String name)
@@ -200,7 +200,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCertificateAuthorityAsync(CreateCertificateAuthorityRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCertificateAuthorityAsync(LocationName parent, CertificateAuthority certificateAuthority, String certificateAuthorityId)
  *           <li><p> createCertificateAuthorityAsync(String parent, CertificateAuthority certificateAuthority, String certificateAuthorityId)
@@ -220,7 +220,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> disableCertificateAuthorityAsync(DisableCertificateAuthorityRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableCertificateAuthorityAsync(CertificateAuthorityName name)
  *           <li><p> disableCertificateAuthorityAsync(String name)
@@ -240,7 +240,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> enableCertificateAuthorityAsync(EnableCertificateAuthorityRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enableCertificateAuthorityAsync(CertificateAuthorityName name)
  *           <li><p> enableCertificateAuthorityAsync(String name)
@@ -318,7 +318,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> restoreCertificateAuthorityAsync(RestoreCertificateAuthorityRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> restoreCertificateAuthorityAsync(CertificateAuthorityName name)
  *           <li><p> restoreCertificateAuthorityAsync(String name)
@@ -338,7 +338,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> scheduleDeleteCertificateAuthorityAsync(ScheduleDeleteCertificateAuthorityRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> scheduleDeleteCertificateAuthorityAsync(CertificateAuthorityName name)
  *           <li><p> scheduleDeleteCertificateAuthorityAsync(String name)
@@ -358,7 +358,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateCertificateAuthorityAsync(UpdateCertificateAuthorityRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCertificateAuthorityAsync(CertificateAuthority certificateAuthority, FieldMask updateMask)
  *      </ul>
@@ -416,7 +416,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateCertificateRevocationListAsync(UpdateCertificateRevocationListRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCertificateRevocationListAsync(CertificateRevocationList certificateRevocationList, FieldMask updateMask)
  *      </ul>
@@ -471,8 +471,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * CertificateAuthorityServiceSettings to create(). For example:
@@ -484,13 +485,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CertificateAuthorityServiceSettings certificateAuthorityServiceSettings =
  *     CertificateAuthorityServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CertificateAuthorityServiceClient certificateAuthorityServiceClient =
  *     CertificateAuthorityServiceClient.create(certificateAuthorityServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * certificateAuthorityServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -500,11 +504,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CertificateAuthorityServiceSettings certificateAuthorityServiceSettings =
  *     CertificateAuthorityServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CertificateAuthorityServiceClient certificateAuthorityServiceClient =
  *     CertificateAuthorityServiceClient.create(certificateAuthorityServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * certificateAuthorityServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -515,11 +522,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CertificateAuthorityServiceSettings certificateAuthorityServiceSettings =
  *     CertificateAuthorityServiceSettings.newHttpJsonBuilder().build();
  * CertificateAuthorityServiceClient certificateAuthorityServiceClient =
  *     CertificateAuthorityServiceClient.create(certificateAuthorityServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * certificateAuthorityServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -617,7 +626,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateAuthorityName parent =
@@ -668,7 +677,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String parent =
@@ -720,7 +729,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CreateCertificateRequest request =
@@ -745,7 +754,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new [Certificate][google.cloud.security.privateca.v1beta1.Certificate] in a given
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCertificate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Create a new [Certificate][google.cloud.security.privateca.v1beta1.Certificate] in a given
    * Project, Location from a particular
    * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
@@ -756,7 +772,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CreateCertificateRequest request =
@@ -790,7 +806,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateName name =
@@ -820,7 +836,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String name =
@@ -850,7 +866,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   GetCertificateRequest request =
@@ -873,7 +889,13 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a [Certificate][google.cloud.security.privateca.v1beta1.Certificate].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCertificate(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Returns a [Certificate][google.cloud.security.privateca.v1beta1.Certificate].
    *
    * <p>Sample code:
    *
@@ -882,7 +904,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   GetCertificateRequest request =
@@ -914,7 +936,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateAuthorityName parent =
@@ -951,7 +973,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String parent =
@@ -986,7 +1008,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ListCertificatesRequest request =
@@ -1024,7 +1046,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ListCertificatesRequest request =
@@ -1053,7 +1075,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [Certificates][google.cloud.security.privateca.v1beta1.Certificate].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCertificates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Lists [Certificates][google.cloud.security.privateca.v1beta1.Certificate].
    *
    * <p>Sample code:
    *
@@ -1062,7 +1091,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ListCertificatesRequest request =
@@ -1107,7 +1136,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateName name =
@@ -1140,7 +1169,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String name =
@@ -1171,7 +1200,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   RevokeCertificateRequest request =
@@ -1196,7 +1225,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Revoke a [Certificate][google.cloud.security.privateca.v1beta1.Certificate].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code revokeCertificate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Revoke a [Certificate][google.cloud.security.privateca.v1beta1.Certificate].
    *
    * <p>Sample code:
    *
@@ -1205,7 +1241,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   RevokeCertificateRequest request =
@@ -1241,7 +1277,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   Certificate certificate = Certificate.newBuilder().build();
@@ -1278,7 +1314,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   UpdateCertificateRequest request =
@@ -1300,7 +1336,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a [Certificate][google.cloud.security.privateca.v1beta1.Certificate]. Currently, the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCertificate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Update a [Certificate][google.cloud.security.privateca.v1beta1.Certificate]. Currently, the
    * only field you can update is the
    * [labels][google.cloud.security.privateca.v1beta1.Certificate.labels] field.
    *
@@ -1311,7 +1354,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   UpdateCertificateRequest request =
@@ -1342,6 +1385,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * [FetchCertificateAuthorityCsr][google.cloud.security.privateca.v1beta1.CertificateAuthorityService.FetchCertificateAuthorityCsr],
    * this method can complete the activation process.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1349,7 +1402,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateAuthorityName name =
@@ -1362,7 +1415,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       activateCertificateAuthorityAsync(@Nullable CertificateAuthorityName name) {
@@ -1384,6 +1436,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * [FetchCertificateAuthorityCsr][google.cloud.security.privateca.v1beta1.CertificateAuthorityService.FetchCertificateAuthorityCsr],
    * this method can complete the activation process.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1391,7 +1453,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String name =
@@ -1405,7 +1467,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       activateCertificateAuthorityAsync(String name) {
@@ -1425,6 +1486,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * [FetchCertificateAuthorityCsr][google.cloud.security.privateca.v1beta1.CertificateAuthorityService.FetchCertificateAuthorityCsr],
    * this method can complete the activation process.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1432,7 +1503,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ActivateCertificateAuthorityRequest request =
@@ -1450,7 +1521,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       activateCertificateAuthorityAsync(ActivateCertificateAuthorityRequest request) {
@@ -1459,8 +1529,18 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activate a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority]
-   * that is in state
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code activateCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Activate a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] that is in
+   * state
    * [PENDING_ACTIVATION][google.cloud.security.privateca.v1beta1.CertificateAuthority.State.PENDING_ACTIVATION]
    * and is of type
    * [SUBORDINATE][google.cloud.security.privateca.v1beta1.CertificateAuthority.Type.SUBORDINATE].
@@ -1475,7 +1555,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ActivateCertificateAuthorityRequest request =
@@ -1504,8 +1584,18 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activate a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority]
-   * that is in state
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code activateCertificateAuthorityAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Activate a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] that is in
+   * state
    * [PENDING_ACTIVATION][google.cloud.security.privateca.v1beta1.CertificateAuthority.State.PENDING_ACTIVATION]
    * and is of type
    * [SUBORDINATE][google.cloud.security.privateca.v1beta1.CertificateAuthority.Type.SUBORDINATE].
@@ -1520,7 +1610,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ActivateCertificateAuthorityRequest request =
@@ -1552,6 +1642,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in a given
    * Project and Location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1559,7 +1659,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1580,7 +1680,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     initial field values.
    * @param certificateAuthorityId Required. It must be unique within a location and match the
    *     regular expression `[a-zA-Z0-9_-]{1,63}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       createCertificateAuthorityAsync(
@@ -1602,6 +1701,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in a given
    * Project and Location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1609,7 +1718,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1630,7 +1739,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     initial field values.
    * @param certificateAuthorityId Required. It must be unique within a location and match the
    *     regular expression `[a-zA-Z0-9_-]{1,63}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       createCertificateAuthorityAsync(
@@ -1650,6 +1758,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in a given
    * Project and Location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1657,7 +1775,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CreateCertificateAuthorityRequest request =
@@ -1673,7 +1791,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       createCertificateAuthorityAsync(CreateCertificateAuthorityRequest request) {
@@ -1682,7 +1799,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a new
    * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in a given
    * Project and Location.
    *
@@ -1693,7 +1819,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CreateCertificateAuthorityRequest request =
@@ -1720,7 +1846,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a new
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCertificateAuthorityAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Create a new
    * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in a given
    * Project and Location.
    *
@@ -1731,7 +1866,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CreateCertificateAuthorityRequest request =
@@ -1759,6 +1894,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Disable a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1766,7 +1911,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateAuthorityName name =
@@ -1779,7 +1924,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       disableCertificateAuthorityAsync(@Nullable CertificateAuthorityName name) {
@@ -1794,6 +1938,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Disable a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1801,7 +1955,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String name =
@@ -1815,7 +1969,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       disableCertificateAuthorityAsync(String name) {
@@ -1828,6 +1981,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Disable a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1835,7 +1998,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   DisableCertificateAuthorityRequest request =
@@ -1851,7 +2014,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       disableCertificateAuthorityAsync(DisableCertificateAuthorityRequest request) {
@@ -1860,7 +2022,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disableCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Disable a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -1869,7 +2041,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   DisableCertificateAuthorityRequest request =
@@ -1896,7 +2068,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disable a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disableCertificateAuthorityAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Disable a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -1905,7 +2087,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   DisableCertificateAuthorityRequest request =
@@ -1933,6 +2115,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Enable a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1940,7 +2132,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateAuthorityName name =
@@ -1953,7 +2145,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       enableCertificateAuthorityAsync(@Nullable CertificateAuthorityName name) {
@@ -1968,6 +2159,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Enable a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1975,7 +2176,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String name =
@@ -1989,7 +2190,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       enableCertificateAuthorityAsync(String name) {
@@ -2002,6 +2202,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Enable a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2009,7 +2219,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   EnableCertificateAuthorityRequest request =
@@ -2025,7 +2235,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       enableCertificateAuthorityAsync(EnableCertificateAuthorityRequest request) {
@@ -2034,7 +2243,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enableCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enable a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -2043,7 +2262,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   EnableCertificateAuthorityRequest request =
@@ -2070,7 +2289,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enable a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enableCertificateAuthorityAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Enable a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -2079,7 +2308,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   EnableCertificateAuthorityRequest request =
@@ -2123,7 +2352,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateAuthorityName name =
@@ -2167,7 +2396,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String name =
@@ -2209,7 +2438,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   FetchCertificateAuthorityCsrRequest request =
@@ -2233,7 +2462,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch a certificate signing request (CSR) from a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * fetchCertificateAuthorityCsr(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Fetch a certificate signing request (CSR) from a
    * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] that is in
    * state
    * [PENDING_ACTIVATION][google.cloud.security.privateca.v1beta1.CertificateAuthority.State.PENDING_ACTIVATION]
@@ -2251,7 +2487,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   FetchCertificateAuthorityCsrRequest request =
@@ -2286,7 +2522,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateAuthorityName name =
@@ -2322,7 +2558,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String name =
@@ -2356,7 +2592,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   GetCertificateAuthorityRequest request =
@@ -2380,7 +2616,15 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCertificateAuthority(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Returns a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -2389,7 +2633,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   GetCertificateAuthorityRequest request =
@@ -2421,7 +2665,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2457,7 +2701,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2490,7 +2734,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ListCertificateAuthoritiesRequest request =
@@ -2527,7 +2771,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ListCertificateAuthoritiesRequest request =
@@ -2557,7 +2801,15 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [CertificateAuthorities][google.cloud.security.privateca.v1beta1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCertificateAuthorities(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Lists
+   * [CertificateAuthorities][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -2566,7 +2818,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ListCertificateAuthoritiesRequest request =
@@ -2603,6 +2855,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * Restore a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority]
    * that is scheduled for deletion.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2610,7 +2872,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateAuthorityName name =
@@ -2623,7 +2885,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       restoreCertificateAuthorityAsync(@Nullable CertificateAuthorityName name) {
@@ -2639,6 +2900,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * Restore a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority]
    * that is scheduled for deletion.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2646,7 +2917,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String name =
@@ -2660,7 +2931,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       restoreCertificateAuthorityAsync(String name) {
@@ -2674,6 +2944,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * Restore a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority]
    * that is scheduled for deletion.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2681,7 +2961,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   RestoreCertificateAuthorityRequest request =
@@ -2697,7 +2977,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       restoreCertificateAuthorityAsync(RestoreCertificateAuthorityRequest request) {
@@ -2706,8 +2985,18 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restore a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority]
-   * that is scheduled for deletion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code restoreCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Restore a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] that is
+   * scheduled for deletion.
    *
    * <p>Sample code:
    *
@@ -2716,7 +3005,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   RestoreCertificateAuthorityRequest request =
@@ -2743,8 +3032,18 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restore a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority]
-   * that is scheduled for deletion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code restoreCertificateAuthorityAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Restore a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] that is
+   * scheduled for deletion.
    *
    * <p>Sample code:
    *
@@ -2753,7 +3052,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   RestoreCertificateAuthorityRequest request =
@@ -2782,6 +3081,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * Schedule a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority]
    * for deletion.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2789,7 +3098,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateAuthorityName name =
@@ -2802,7 +3111,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       scheduleDeleteCertificateAuthorityAsync(@Nullable CertificateAuthorityName name) {
@@ -2818,6 +3126,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * Schedule a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority]
    * for deletion.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2825,7 +3143,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String name =
@@ -2839,7 +3157,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * @param name Required. The resource name for this
    *     [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] in the
    *     format `projects/&#42;/locations/&#42;/certificateAuthorities/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       scheduleDeleteCertificateAuthorityAsync(String name) {
@@ -2853,6 +3170,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * Schedule a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority]
    * for deletion.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2860,7 +3187,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ScheduleDeleteCertificateAuthorityRequest request =
@@ -2876,7 +3203,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       scheduleDeleteCertificateAuthorityAsync(ScheduleDeleteCertificateAuthorityRequest request) {
@@ -2885,8 +3211,18 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Schedule a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority]
-   * for deletion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code scheduleDeleteCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Schedule a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] for
+   * deletion.
    *
    * <p>Sample code:
    *
@@ -2895,7 +3231,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ScheduleDeleteCertificateAuthorityRequest request =
@@ -2922,8 +3258,18 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Schedule a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority]
-   * for deletion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code scheduleDeleteCertificateAuthorityAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Schedule a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] for
+   * deletion.
    *
    * <p>Sample code:
    *
@@ -2932,7 +3278,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ScheduleDeleteCertificateAuthorityRequest request =
@@ -2960,6 +3306,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Update a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2967,7 +3323,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateAuthority certificateAuthority = CertificateAuthority.newBuilder().build();
@@ -2983,7 +3339,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority] with
    *     updated values.
    * @param updateMask Required. A list of fields to be updated in this request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       updateCertificateAuthorityAsync(
@@ -3000,6 +3355,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
   /**
    * Update a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3007,7 +3372,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   UpdateCertificateAuthorityRequest request =
@@ -3022,7 +3387,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateAuthority, OperationMetadata>
       updateCertificateAuthorityAsync(UpdateCertificateAuthorityRequest request) {
@@ -3031,7 +3395,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCertificateAuthorityAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -3040,7 +3414,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   UpdateCertificateAuthorityRequest request =
@@ -3066,7 +3440,17 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCertificateAuthorityAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Update a
+   * [CertificateAuthority][google.cloud.security.privateca.v1beta1.CertificateAuthority].
    *
    * <p>Sample code:
    *
@@ -3075,7 +3459,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   UpdateCertificateAuthorityRequest request =
@@ -3110,7 +3494,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateRevocationListName name =
@@ -3151,7 +3535,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String name =
@@ -3190,7 +3574,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   GetCertificateRevocationListRequest request =
@@ -3218,7 +3602,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getCertificateRevocationList(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Returns a
    * [CertificateRevocationList][google.cloud.security.privateca.v1beta1.CertificateRevocationList].
    *
    * <p>Sample code:
@@ -3228,7 +3619,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   GetCertificateRevocationListRequest request =
@@ -3267,7 +3658,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateAuthorityName parent =
@@ -3305,7 +3696,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String parent =
@@ -3342,7 +3733,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ListCertificateRevocationListsRequest request =
@@ -3382,7 +3773,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ListCertificateRevocationListsRequest request =
@@ -3414,7 +3805,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCertificateRevocationLists(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Lists
    * [CertificateRevocationLists][google.cloud.security.privateca.v1beta1.CertificateRevocationList].
    *
    * <p>Sample code:
@@ -3424,7 +3822,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ListCertificateRevocationListsRequest request =
@@ -3466,6 +3864,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * Update a
    * [CertificateRevocationList][google.cloud.security.privateca.v1beta1.CertificateRevocationList].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3473,7 +3881,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   CertificateRevocationList certificateRevocationList =
@@ -3490,7 +3898,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    *     [CertificateRevocationList][google.cloud.security.privateca.v1beta1.CertificateRevocationList]
    *     with updated values.
    * @param updateMask Required. A list of fields to be updated in this request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateRevocationList, OperationMetadata>
       updateCertificateRevocationListAsync(
@@ -3508,6 +3915,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * Update a
    * [CertificateRevocationList][google.cloud.security.privateca.v1beta1.CertificateRevocationList].
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3515,7 +3932,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   UpdateCertificateRevocationListRequest request =
@@ -3530,7 +3947,6 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CertificateRevocationList, OperationMetadata>
       updateCertificateRevocationListAsync(UpdateCertificateRevocationListRequest request) {
@@ -3539,7 +3955,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCertificateRevocationListAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update a
    * [CertificateRevocationList][google.cloud.security.privateca.v1beta1.CertificateRevocationList].
    *
    * <p>Sample code:
@@ -3549,7 +3974,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   UpdateCertificateRevocationListRequest request =
@@ -3575,7 +4000,16 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCertificateRevocationListAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CertificateAuthorityServiceSettings}.
+   *
+   * <p>Update a
    * [CertificateRevocationList][google.cloud.security.privateca.v1beta1.CertificateRevocationList].
    *
    * <p>Sample code:
@@ -3585,7 +4019,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   UpdateCertificateRevocationListRequest request =
@@ -3619,7 +4053,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ReusableConfigName name =
@@ -3650,7 +4084,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String name =
@@ -3678,7 +4112,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   GetReusableConfigRequest request =
@@ -3699,7 +4133,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a [ReusableConfig][google.cloud.security.privateca.v1beta1.ReusableConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReusableConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Returns a [ReusableConfig][google.cloud.security.privateca.v1beta1.ReusableConfig].
    *
    * <p>Sample code:
    *
@@ -3708,7 +4149,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   GetReusableConfigRequest request =
@@ -3738,7 +4179,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3773,7 +4214,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3806,7 +4247,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ListReusableConfigsRequest request =
@@ -3843,7 +4284,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ListReusableConfigsRequest request =
@@ -3870,7 +4311,14 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists [ReusableConfigs][google.cloud.security.privateca.v1beta1.ReusableConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReusableConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CertificateAuthorityServiceSettings}.
+   *
+   * <p>Lists [ReusableConfigs][google.cloud.security.privateca.v1beta1.ReusableConfig].
    *
    * <p>Sample code:
    *
@@ -3879,7 +4327,7 @@ public class CertificateAuthorityServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CertificateAuthorityServiceClient certificateAuthorityServiceClient =
    *     CertificateAuthorityServiceClient.create()) {
    *   ListReusableConfigsRequest request =

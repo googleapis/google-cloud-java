@@ -214,6 +214,8 @@ public class HttpTransportOptions implements TransportOptions {
           delegate.initialize(httpRequest);
         }
 
+        httpRequest.setFollowRedirects(false);
+
         if (connectTimeout >= 0) {
           httpRequest.setConnectTimeout(connectTimeout);
         }
@@ -277,7 +279,8 @@ public class HttpTransportOptions implements TransportOptions {
 
   private void readObject(ObjectInputStream input) throws IOException, ClassNotFoundException {
     input.defaultReadObject();
-    httpTransportFactory = ServiceOptions.newInstance(httpTransportFactoryClassName);
+    httpTransportFactory =
+        ServiceOptions.newInstance(httpTransportFactoryClassName, HttpTransportFactory.class);
   }
 
   public static Builder newBuilder() {

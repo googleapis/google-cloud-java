@@ -43,7 +43,8 @@ import org.apache.arrow.vector.util.Text;
 public class BigQueryResultImpl<T> implements BigQueryResult<T> {
 
   private static final String NULL_CURSOR_MSG =
-      "Error occurred while reading the cursor. This could happen if getters are called after we are done reading all the records";
+      "Error occurred while reading the cursor. This could happen if getters are called after we"
+          + " are done reading all the records";
 
   // This class represents a row of records, the columns are represented as a map
   // (columnName:columnValue pair)
@@ -220,7 +221,8 @@ public class BigQueryResultImpl<T> implements BigQueryResult<T> {
         }
       } catch (InterruptedException e) {
         throw new SQLException(
-            "Error occurred while advancing the cursor. This could happen when connection is closed while we call the next method");
+            "Error occurred while advancing the cursor. This could happen when connection is closed"
+                + " while we call the next method");
       }
     }
 

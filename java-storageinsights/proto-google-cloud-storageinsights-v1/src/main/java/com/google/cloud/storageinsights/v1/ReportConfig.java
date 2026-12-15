@@ -24,12 +24,10 @@ package com.google.cloud.storageinsights.v1;
  *
  *
  * <pre>
- * Message describing ReportConfig object. ReportConfig is the configuration to
- * generate reports.
- * See
- * https://cloud.google.com/storage/docs/insights/using-inventory-reports#create-config-rest
- * for more details on how to set various fields.
- * Next ID: 12
+ * Message describing the `ReportConfig` object. `ReportConfig` is the
+ * configuration used to generate inventory reports. For information about
+ * how to set various fields, see [Create an inventory report
+ * configuration](https://cloud.google.com/storage/docs/insights/using-inventory-reports#create-report-config).
  * </pre>
  *
  * Protobuf type {@code google.cloud.storageinsights.v1.ReportConfig}
@@ -195,11 +193,13 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * name of resource. It will be of form
-   * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;.
+   * Identifier. Name of resource.
+   *
+   * Format:
+   * `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`.
    * </pre>
    *
-   * <code>string name = 1;</code>
+   * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
    *
    * @return The name.
    */
@@ -220,11 +220,13 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * name of resource. It will be of form
-   * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;.
+   * Identifier. Name of resource.
+   *
+   * Format:
+   * `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`.
    * </pre>
    *
-   * <code>string name = 1;</code>
+   * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
    *
    * @return The bytes for name.
    */
@@ -248,7 +250,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Output only. [Output only] Create time stamp
+   * Output only. The UTC time at which the inventory report configuration was
+   * created. This is auto-populated.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp create_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -265,7 +268,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Output only. [Output only] Create time stamp
+   * Output only. The UTC time at which the inventory report configuration was
+   * created. This is auto-populated.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp create_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -282,7 +286,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Output only. [Output only] Create time stamp
+   * Output only. The UTC time at which the inventory report configuration was
+   * created. This is auto-populated.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp create_time = 2 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -300,7 +305,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Output only. [Output only] Update time stamp
+   * Output only. The UTC time at which the inventory report configuration was
+   * updated. This is auto-populated.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp update_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -317,7 +323,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Output only. [Output only] Update time stamp
+   * Output only. The UTC time at which the inventory report configuration was
+   * updated. This is auto-populated.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp update_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -334,7 +341,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Output only. [Output only] Update time stamp
+   * Output only. The UTC time at which the inventory report configuration was
+   * updated. This is auto-populated.
    * </pre>
    *
    * <code>.google.protobuf.Timestamp update_time = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];
@@ -352,10 +360,12 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The frequency of report generation.
+   * Optional. The frequency of the inventory report generation.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return Whether the frequencyOptions field is set.
    */
@@ -368,10 +378,12 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The frequency of report generation.
+   * Optional. The frequency of the inventory report generation.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
    * @return The frequencyOptions.
    */
@@ -386,10 +398,12 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The frequency of report generation.
+   * Optional. The frequency of the inventory report generation.
    * </pre>
    *
-   * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+   * <code>
+   * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
    */
   @java.lang.Override
   public com.google.cloud.storageinsights.v1.FrequencyOptionsOrBuilder
@@ -513,7 +527,7 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Report for exporting object metadata.
+   * Options for including object metadata in an inventory report.
    * </pre>
    *
    * <code>
@@ -531,7 +545,7 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Report for exporting object metadata.
+   * Options for including object metadata in an inventory report.
    * </pre>
    *
    * <code>
@@ -553,7 +567,7 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Report for exporting object metadata.
+   * Options for including object metadata in an inventory report.
    * </pre>
    *
    * <code>
@@ -600,10 +614,10 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 10;</code>
+   * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   @java.lang.Override
   public boolean containsLabels(java.lang.String key) {
@@ -624,10 +638,10 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 10;</code>
+   * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   @java.lang.Override
   public java.util.Map<java.lang.String, java.lang.String> getLabelsMap() {
@@ -638,10 +652,10 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 10;</code>
+   * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   @java.lang.Override
   public /* nullable */ java.lang.String getLabelsOrDefault(
@@ -659,10 +673,10 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Labels as key value pairs
+   * Optional. Labels as key value pairs
    * </pre>
    *
-   * <code>map&lt;string, string&gt; labels = 10;</code>
+   * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
    */
   @java.lang.Override
   public java.lang.String getLabelsOrThrow(java.lang.String key) {
@@ -685,11 +699,11 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * User provided display name which can be empty and limited to 256 characters
-   * that is editable.
+   * Optional. User provided display name that can be empty and limited to 256
+   * characters that is editable..
    * </pre>
    *
-   * <code>string display_name = 11;</code>
+   * <code>string display_name = 11 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The displayName.
    */
@@ -710,11 +724,11 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * User provided display name which can be empty and limited to 256 characters
-   * that is editable.
+   * Optional. User provided display name that can be empty and limited to 256
+   * characters that is editable..
    * </pre>
    *
-   * <code>string display_name = 11;</code>
+   * <code>string display_name = 11 [(.google.api.field_behavior) = OPTIONAL];</code>
    *
    * @return The bytes for displayName.
    */
@@ -1028,12 +1042,10 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * Message describing ReportConfig object. ReportConfig is the configuration to
-   * generate reports.
-   * See
-   * https://cloud.google.com/storage/docs/insights/using-inventory-reports#create-config-rest
-   * for more details on how to set various fields.
-   * Next ID: 12
+   * Message describing the `ReportConfig` object. `ReportConfig` is the
+   * configuration used to generate inventory reports. For information about
+   * how to set various fields, see [Create an inventory report
+   * configuration](https://cloud.google.com/storage/docs/insights/using-inventory-reports#create-report-config).
    * </pre>
    *
    * Protobuf type {@code google.cloud.storageinsights.v1.ReportConfig}
@@ -1419,11 +1431,13 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * name of resource. It will be of form
-     * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;.
+     * Identifier. Name of resource.
+     *
+     * Format:
+     * `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`.
      * </pre>
      *
-     * <code>string name = 1;</code>
+     * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @return The name.
      */
@@ -1443,11 +1457,13 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * name of resource. It will be of form
-     * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;.
+     * Identifier. Name of resource.
+     *
+     * Format:
+     * `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`.
      * </pre>
      *
-     * <code>string name = 1;</code>
+     * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @return The bytes for name.
      */
@@ -1467,11 +1483,13 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * name of resource. It will be of form
-     * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;.
+     * Identifier. Name of resource.
+     *
+     * Format:
+     * `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`.
      * </pre>
      *
-     * <code>string name = 1;</code>
+     * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @param value The name to set.
      * @return This builder for chaining.
@@ -1490,11 +1508,13 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * name of resource. It will be of form
-     * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;.
+     * Identifier. Name of resource.
+     *
+     * Format:
+     * `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`.
      * </pre>
      *
-     * <code>string name = 1;</code>
+     * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @return This builder for chaining.
      */
@@ -1509,11 +1529,13 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * name of resource. It will be of form
-     * projects/&lt;project&gt;/locations/&lt;location&gt;/reportConfigs/&lt;report-config-id&gt;.
+     * Identifier. Name of resource.
+     *
+     * Format:
+     * `projects/{project_id}/locations/{location}/reportConfigs/{report-config-id}`.
      * </pre>
      *
-     * <code>string name = 1;</code>
+     * <code>string name = 1 [(.google.api.field_behavior) = IDENTIFIER];</code>
      *
      * @param value The bytes for name to set.
      * @return This builder for chaining.
@@ -1540,7 +1562,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Create time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * created. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1557,7 +1580,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Create time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * created. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1580,7 +1604,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Create time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * created. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1605,7 +1630,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Create time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * created. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1627,7 +1653,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Create time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * created. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1657,7 +1684,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Create time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * created. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1679,7 +1707,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Create time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * created. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1696,7 +1725,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Create time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * created. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1717,7 +1747,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Create time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * created. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1752,7 +1783,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Update time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * updated. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1769,7 +1801,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Update time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * updated. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1792,7 +1825,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Update time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * updated. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1817,7 +1851,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Update time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * updated. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1839,7 +1874,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Update time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * updated. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1869,7 +1905,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Update time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * updated. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1891,7 +1928,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Update time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * updated. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1908,7 +1946,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Update time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * updated. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1929,7 +1968,8 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Output only. [Output only] Update time stamp
+     * Output only. The UTC time at which the inventory report configuration was
+     * updated. This is auto-populated.
      * </pre>
      *
      * <code>
@@ -1964,10 +2004,12 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The frequency of report generation.
+     * Optional. The frequency of the inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
      * @return Whether the frequencyOptions field is set.
      */
@@ -1979,10 +2021,12 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The frequency of report generation.
+     * Optional. The frequency of the inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      *
      * @return The frequencyOptions.
      */
@@ -2000,10 +2044,12 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The frequency of report generation.
+     * Optional. The frequency of the inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     public Builder setFrequencyOptions(com.google.cloud.storageinsights.v1.FrequencyOptions value) {
       if (frequencyOptionsBuilder_ == null) {
@@ -2023,10 +2069,12 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The frequency of report generation.
+     * Optional. The frequency of the inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     public Builder setFrequencyOptions(
         com.google.cloud.storageinsights.v1.FrequencyOptions.Builder builderForValue) {
@@ -2044,10 +2092,12 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The frequency of report generation.
+     * Optional. The frequency of the inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     public Builder mergeFrequencyOptions(
         com.google.cloud.storageinsights.v1.FrequencyOptions value) {
@@ -2074,10 +2124,12 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The frequency of report generation.
+     * Optional. The frequency of the inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     public Builder clearFrequencyOptions() {
       bitField0_ = (bitField0_ & ~0x00000008);
@@ -2094,10 +2146,12 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The frequency of report generation.
+     * Optional. The frequency of the inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     public com.google.cloud.storageinsights.v1.FrequencyOptions.Builder
         getFrequencyOptionsBuilder() {
@@ -2110,10 +2164,12 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The frequency of report generation.
+     * Optional. The frequency of the inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     public com.google.cloud.storageinsights.v1.FrequencyOptionsOrBuilder
         getFrequencyOptionsOrBuilder() {
@@ -2130,10 +2186,12 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * The frequency of report generation.
+     * Optional. The frequency of the inventory report generation.
      * </pre>
      *
-     * <code>.google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5;</code>
+     * <code>
+     * .google.cloud.storageinsights.v1.FrequencyOptions frequency_options = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
      */
     private com.google.protobuf.SingleFieldBuilder<
             com.google.cloud.storageinsights.v1.FrequencyOptions,
@@ -2601,7 +2659,7 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report for exporting object metadata.
+     * Options for including object metadata in an inventory report.
      * </pre>
      *
      * <code>
@@ -2619,7 +2677,7 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report for exporting object metadata.
+     * Options for including object metadata in an inventory report.
      * </pre>
      *
      * <code>
@@ -2648,7 +2706,7 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report for exporting object metadata.
+     * Options for including object metadata in an inventory report.
      * </pre>
      *
      * <code>
@@ -2674,7 +2732,7 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report for exporting object metadata.
+     * Options for including object metadata in an inventory report.
      * </pre>
      *
      * <code>
@@ -2697,7 +2755,7 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report for exporting object metadata.
+     * Options for including object metadata in an inventory report.
      * </pre>
      *
      * <code>
@@ -2735,7 +2793,7 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report for exporting object metadata.
+     * Options for including object metadata in an inventory report.
      * </pre>
      *
      * <code>
@@ -2763,7 +2821,7 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report for exporting object metadata.
+     * Options for including object metadata in an inventory report.
      * </pre>
      *
      * <code>
@@ -2779,7 +2837,7 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report for exporting object metadata.
+     * Options for including object metadata in an inventory report.
      * </pre>
      *
      * <code>
@@ -2803,7 +2861,7 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Report for exporting object metadata.
+     * Options for including object metadata in an inventory report.
      * </pre>
      *
      * <code>
@@ -2865,10 +2923,10 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 10;</code>
+     * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     @java.lang.Override
     public boolean containsLabels(java.lang.String key) {
@@ -2889,10 +2947,10 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 10;</code>
+     * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     @java.lang.Override
     public java.util.Map<java.lang.String, java.lang.String> getLabelsMap() {
@@ -2903,10 +2961,10 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 10;</code>
+     * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     @java.lang.Override
     public /* nullable */ java.lang.String getLabelsOrDefault(
@@ -2924,10 +2982,10 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 10;</code>
+     * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     @java.lang.Override
     public java.lang.String getLabelsOrThrow(java.lang.String key) {
@@ -2951,10 +3009,10 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 10;</code>
+     * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder removeLabels(java.lang.String key) {
       if (key == null) {
@@ -2975,10 +3033,10 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 10;</code>
+     * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder putLabels(java.lang.String key, java.lang.String value) {
       if (key == null) {
@@ -2996,10 +3054,10 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * Labels as key value pairs
+     * Optional. Labels as key value pairs
      * </pre>
      *
-     * <code>map&lt;string, string&gt; labels = 10;</code>
+     * <code>map&lt;string, string&gt; labels = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
      */
     public Builder putAllLabels(java.util.Map<java.lang.String, java.lang.String> values) {
       internalGetMutableLabels().getMutableMap().putAll(values);
@@ -3013,11 +3071,11 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * User provided display name which can be empty and limited to 256 characters
-     * that is editable.
+     * Optional. User provided display name that can be empty and limited to 256
+     * characters that is editable..
      * </pre>
      *
-     * <code>string display_name = 11;</code>
+     * <code>string display_name = 11 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The displayName.
      */
@@ -3037,11 +3095,11 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * User provided display name which can be empty and limited to 256 characters
-     * that is editable.
+     * Optional. User provided display name that can be empty and limited to 256
+     * characters that is editable..
      * </pre>
      *
-     * <code>string display_name = 11;</code>
+     * <code>string display_name = 11 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return The bytes for displayName.
      */
@@ -3061,11 +3119,11 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * User provided display name which can be empty and limited to 256 characters
-     * that is editable.
+     * Optional. User provided display name that can be empty and limited to 256
+     * characters that is editable..
      * </pre>
      *
-     * <code>string display_name = 11;</code>
+     * <code>string display_name = 11 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The displayName to set.
      * @return This builder for chaining.
@@ -3084,11 +3142,11 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * User provided display name which can be empty and limited to 256 characters
-     * that is editable.
+     * Optional. User provided display name that can be empty and limited to 256
+     * characters that is editable..
      * </pre>
      *
-     * <code>string display_name = 11;</code>
+     * <code>string display_name = 11 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @return This builder for chaining.
      */
@@ -3103,11 +3161,11 @@ public final class ReportConfig extends com.google.protobuf.GeneratedMessage
      *
      *
      * <pre>
-     * User provided display name which can be empty and limited to 256 characters
-     * that is editable.
+     * Optional. User provided display name that can be empty and limited to 256
+     * characters that is editable..
      * </pre>
      *
-     * <code>string display_name = 11;</code>
+     * <code>string display_name = 11 [(.google.api.field_behavior) = OPTIONAL];</code>
      *
      * @param value The bytes for displayName to set.
      * @return This builder for chaining.

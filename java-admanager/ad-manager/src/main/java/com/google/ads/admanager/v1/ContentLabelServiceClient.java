@@ -46,7 +46,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ContentLabelServiceClient contentLabelServiceClient = ContentLabelServiceClient.create()) {
  *   ContentLabelName name = ContentLabelName.of("[NETWORK_CODE]", "[CONTENT_LABEL]");
  *   ContentLabel response = contentLabelServiceClient.getContentLabel(name);
@@ -108,8 +108,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ContentLabelServiceSettings to
  * create(). For example:
@@ -121,13 +122,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ContentLabelServiceSettings contentLabelServiceSettings =
  *     ContentLabelServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ContentLabelServiceClient contentLabelServiceClient =
  *     ContentLabelServiceClient.create(contentLabelServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contentLabelServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -137,11 +141,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ContentLabelServiceSettings contentLabelServiceSettings =
  *     ContentLabelServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ContentLabelServiceClient contentLabelServiceClient =
  *     ContentLabelServiceClient.create(contentLabelServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contentLabelServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -208,7 +215,7 @@ public class ContentLabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentLabelServiceClient contentLabelServiceClient = ContentLabelServiceClient.create()) {
    *   ContentLabelName name = ContentLabelName.of("[NETWORK_CODE]", "[CONTENT_LABEL]");
    *   ContentLabel response = contentLabelServiceClient.getContentLabel(name);
@@ -236,7 +243,7 @@ public class ContentLabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentLabelServiceClient contentLabelServiceClient = ContentLabelServiceClient.create()) {
    *   String name = ContentLabelName.of("[NETWORK_CODE]", "[CONTENT_LABEL]").toString();
    *   ContentLabel response = contentLabelServiceClient.getContentLabel(name);
@@ -263,7 +270,7 @@ public class ContentLabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentLabelServiceClient contentLabelServiceClient = ContentLabelServiceClient.create()) {
    *   GetContentLabelRequest request =
    *       GetContentLabelRequest.newBuilder()
@@ -282,7 +289,13 @@ public class ContentLabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `ContentLabel` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getContentLabel(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContentLabelServiceSettings}.
+   *
+   * <p>Retrieves a `ContentLabel` object.
    *
    * <p>Sample code:
    *
@@ -291,7 +304,7 @@ public class ContentLabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentLabelServiceClient contentLabelServiceClient = ContentLabelServiceClient.create()) {
    *   GetContentLabelRequest request =
    *       GetContentLabelRequest.newBuilder()
@@ -319,7 +332,7 @@ public class ContentLabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentLabelServiceClient contentLabelServiceClient = ContentLabelServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (ContentLabel element :
@@ -352,7 +365,7 @@ public class ContentLabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentLabelServiceClient contentLabelServiceClient = ContentLabelServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (ContentLabel element :
@@ -383,7 +396,7 @@ public class ContentLabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentLabelServiceClient contentLabelServiceClient = ContentLabelServiceClient.create()) {
    *   ListContentLabelsRequest request =
    *       ListContentLabelsRequest.newBuilder()
@@ -419,7 +432,7 @@ public class ContentLabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentLabelServiceClient contentLabelServiceClient = ContentLabelServiceClient.create()) {
    *   ListContentLabelsRequest request =
    *       ListContentLabelsRequest.newBuilder()
@@ -446,7 +459,14 @@ public class ContentLabelServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `ContentLabel` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listContentLabels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContentLabelServiceSettings}.
+   *
+   * <p>Lists `ContentLabel` objects.
    *
    * <p>Sample code:
    *
@@ -455,7 +475,7 @@ public class ContentLabelServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContentLabelServiceClient contentLabelServiceClient = ContentLabelServiceClient.create()) {
    *   ListContentLabelsRequest request =
    *       ListContentLabelsRequest.newBuilder()

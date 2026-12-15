@@ -22,7 +22,7 @@ import com.google.protobuf.ByteString;
 /**
  * A projection entity is a result of a Google Cloud Datastore projection query. A projection entity
  * holds one or more properties, represented by a name (as {@link String}) and a value (as {@link
- * Value}), and may have a {@link Key}.
+ * com.google.cloud.datastore.Value Value}), and may have a {@link Key}.
  *
  * @see <a
  *     href="https://docs.cloud.google.com/datastore/docs/concepts/queries#projection_queries">Google

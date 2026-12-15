@@ -53,6 +53,10 @@ public final class AdCategory extends com.google.protobuf.GeneratedMessage
 
   private AdCategory() {
     name_ = "";
+    displayName_ = "";
+    parent_ = "";
+    children_ = com.google.protobuf.LazyStringArrayList.emptyList();
+    type_ = 0;
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -70,6 +74,7 @@ public final class AdCategory extends com.google.protobuf.GeneratedMessage
             com.google.ads.admanager.v1.AdCategory.Builder.class);
   }
 
+  private int bitField0_;
   public static final int NAME_FIELD_NUMBER = 1;
 
   @SuppressWarnings("serial")
@@ -125,6 +130,294 @@ public final class AdCategory extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int DISPLAY_NAME_FIELD_NUMBER = 3;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object displayName_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Display name of the AdCategory.
+   * </pre>
+   *
+   * <code>optional string display_name = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return Whether the displayName field is set.
+   */
+  @java.lang.Override
+  public boolean hasDisplayName() {
+    return ((bitField0_ & 0x00000001) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Display name of the AdCategory.
+   * </pre>
+   *
+   * <code>optional string display_name = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The displayName.
+   */
+  @java.lang.Override
+  public java.lang.String getDisplayName() {
+    java.lang.Object ref = displayName_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      displayName_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Display name of the AdCategory.
+   * </pre>
+   *
+   * <code>optional string display_name = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The bytes for displayName.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getDisplayNameBytes() {
+    java.lang.Object ref = displayName_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      displayName_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int PARENT_FIELD_NUMBER = 5;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object parent_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource name of the `AdCategory` parent.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string parent = 5 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return Whether the parent field is set.
+   */
+  @java.lang.Override
+  public boolean hasParent() {
+    return ((bitField0_ & 0x00000002) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource name of the `AdCategory` parent.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string parent = 5 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The parent.
+   */
+  @java.lang.Override
+  public java.lang.String getParent() {
+    java.lang.Object ref = parent_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      parent_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource name of the `AdCategory` parent.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string parent = 5 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for parent.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getParentBytes() {
+    java.lang.Object ref = parent_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      parent_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int CHILDREN_FIELD_NUMBER = 6;
+
+  @SuppressWarnings("serial")
+  private com.google.protobuf.LazyStringArrayList children_ =
+      com.google.protobuf.LazyStringArrayList.emptyList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the `AdCategory` children.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return A list containing the children.
+   */
+  public com.google.protobuf.ProtocolStringList getChildrenList() {
+    return children_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the `AdCategory` children.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The count of children.
+   */
+  public int getChildrenCount() {
+    return children_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the `AdCategory` children.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the element to return.
+   * @return The children at the given index.
+   */
+  public java.lang.String getChildren(int index) {
+    return children_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The resource names of the `AdCategory` children.
+   * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+   * </pre>
+   *
+   * <code>
+   * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @param index The index of the value to return.
+   * @return The bytes of the children at the given index.
+   */
+  public com.google.protobuf.ByteString getChildrenBytes(int index) {
+    return children_.getByteString(index);
+  }
+
+  public static final int TYPE_FIELD_NUMBER = 7;
+  private int type_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The type of the AdCategory.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType type = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the type field is set.
+   */
+  @java.lang.Override
+  public boolean hasType() {
+    return ((bitField0_ & 0x00000004) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The type of the AdCategory.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType type = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for type.
+   */
+  @java.lang.Override
+  public int getTypeValue() {
+    return type_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The type of the AdCategory.
+   * </pre>
+   *
+   * <code>
+   * optional .google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType type = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The type.
+   */
+  @java.lang.Override
+  public com.google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType getType() {
+    com.google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType result =
+        com.google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType.forNumber(type_);
+    return result == null
+        ? com.google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType.UNRECOGNIZED
+        : result;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -142,6 +435,18 @@ public final class AdCategory extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 1, name_);
     }
+    if (((bitField0_ & 0x00000001) != 0)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 3, displayName_);
+    }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 5, parent_);
+    }
+    for (int i = 0; i < children_.size(); i++) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 6, children_.getRaw(i));
+    }
+    if (((bitField0_ & 0x00000004) != 0)) {
+      output.writeEnum(7, type_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -153,6 +458,23 @@ public final class AdCategory extends com.google.protobuf.GeneratedMessage
     size = 0;
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(name_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(1, name_);
+    }
+    if (((bitField0_ & 0x00000001) != 0)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(3, displayName_);
+    }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(5, parent_);
+    }
+    {
+      int dataSize = 0;
+      for (int i = 0; i < children_.size(); i++) {
+        dataSize += computeStringSizeNoTag(children_.getRaw(i));
+      }
+      size += dataSize;
+      size += 1 * getChildrenList().size();
+    }
+    if (((bitField0_ & 0x00000004) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeEnumSize(7, type_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -170,6 +492,19 @@ public final class AdCategory extends com.google.protobuf.GeneratedMessage
     com.google.ads.admanager.v1.AdCategory other = (com.google.ads.admanager.v1.AdCategory) obj;
 
     if (!getName().equals(other.getName())) return false;
+    if (hasDisplayName() != other.hasDisplayName()) return false;
+    if (hasDisplayName()) {
+      if (!getDisplayName().equals(other.getDisplayName())) return false;
+    }
+    if (hasParent() != other.hasParent()) return false;
+    if (hasParent()) {
+      if (!getParent().equals(other.getParent())) return false;
+    }
+    if (!getChildrenList().equals(other.getChildrenList())) return false;
+    if (hasType() != other.hasType()) return false;
+    if (hasType()) {
+      if (type_ != other.type_) return false;
+    }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -183,6 +518,22 @@ public final class AdCategory extends com.google.protobuf.GeneratedMessage
     hash = (19 * hash) + getDescriptor().hashCode();
     hash = (37 * hash) + NAME_FIELD_NUMBER;
     hash = (53 * hash) + getName().hashCode();
+    if (hasDisplayName()) {
+      hash = (37 * hash) + DISPLAY_NAME_FIELD_NUMBER;
+      hash = (53 * hash) + getDisplayName().hashCode();
+    }
+    if (hasParent()) {
+      hash = (37 * hash) + PARENT_FIELD_NUMBER;
+      hash = (53 * hash) + getParent().hashCode();
+    }
+    if (getChildrenCount() > 0) {
+      hash = (37 * hash) + CHILDREN_FIELD_NUMBER;
+      hash = (53 * hash) + getChildrenList().hashCode();
+    }
+    if (hasType()) {
+      hash = (37 * hash) + TYPE_FIELD_NUMBER;
+      hash = (53 * hash) + type_;
+    }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -324,6 +675,10 @@ public final class AdCategory extends com.google.protobuf.GeneratedMessage
       super.clear();
       bitField0_ = 0;
       name_ = "";
+      displayName_ = "";
+      parent_ = "";
+      children_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      type_ = 0;
       return this;
     }
 
@@ -363,6 +718,24 @@ public final class AdCategory extends com.google.protobuf.GeneratedMessage
       if (((from_bitField0_ & 0x00000001) != 0)) {
         result.name_ = name_;
       }
+      int to_bitField0_ = 0;
+      if (((from_bitField0_ & 0x00000002) != 0)) {
+        result.displayName_ = displayName_;
+        to_bitField0_ |= 0x00000001;
+      }
+      if (((from_bitField0_ & 0x00000004) != 0)) {
+        result.parent_ = parent_;
+        to_bitField0_ |= 0x00000002;
+      }
+      if (((from_bitField0_ & 0x00000008) != 0)) {
+        children_.makeImmutable();
+        result.children_ = children_;
+      }
+      if (((from_bitField0_ & 0x00000010) != 0)) {
+        result.type_ = type_;
+        to_bitField0_ |= 0x00000004;
+      }
+      result.bitField0_ |= to_bitField0_;
     }
 
     @java.lang.Override
@@ -381,6 +754,29 @@ public final class AdCategory extends com.google.protobuf.GeneratedMessage
         name_ = other.name_;
         bitField0_ |= 0x00000001;
         onChanged();
+      }
+      if (other.hasDisplayName()) {
+        displayName_ = other.displayName_;
+        bitField0_ |= 0x00000002;
+        onChanged();
+      }
+      if (other.hasParent()) {
+        parent_ = other.parent_;
+        bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      if (!other.children_.isEmpty()) {
+        if (children_.isEmpty()) {
+          children_ = other.children_;
+          bitField0_ |= 0x00000008;
+        } else {
+          ensureChildrenIsMutable();
+          children_.addAll(other.children_);
+        }
+        onChanged();
+      }
+      if (other.hasType()) {
+        setTypeValue(other.getTypeValue());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -414,6 +810,31 @@ public final class AdCategory extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000001;
                 break;
               } // case 10
+            case 26:
+              {
+                displayName_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 26
+            case 42:
+              {
+                parent_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 42
+            case 50:
+              {
+                java.lang.String s = input.readStringRequireUtf8();
+                ensureChildrenIsMutable();
+                children_.add(s);
+                break;
+              } // case 50
+            case 56:
+              {
+                type_ = input.readEnum();
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 56
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -545,6 +966,611 @@ public final class AdCategory extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       name_ = value;
       bitField0_ |= 0x00000001;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object displayName_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Display name of the AdCategory.
+     * </pre>
+     *
+     * <code>optional string display_name = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return Whether the displayName field is set.
+     */
+    public boolean hasDisplayName() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Display name of the AdCategory.
+     * </pre>
+     *
+     * <code>optional string display_name = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return The displayName.
+     */
+    public java.lang.String getDisplayName() {
+      java.lang.Object ref = displayName_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        displayName_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Display name of the AdCategory.
+     * </pre>
+     *
+     * <code>optional string display_name = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return The bytes for displayName.
+     */
+    public com.google.protobuf.ByteString getDisplayNameBytes() {
+      java.lang.Object ref = displayName_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        displayName_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Display name of the AdCategory.
+     * </pre>
+     *
+     * <code>optional string display_name = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @param value The displayName to set.
+     * @return This builder for chaining.
+     */
+    public Builder setDisplayName(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      displayName_ = value;
+      bitField0_ |= 0x00000002;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Display name of the AdCategory.
+     * </pre>
+     *
+     * <code>optional string display_name = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearDisplayName() {
+      displayName_ = getDefaultInstance().getDisplayName();
+      bitField0_ = (bitField0_ & ~0x00000002);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. Display name of the AdCategory.
+     * </pre>
+     *
+     * <code>optional string display_name = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @param value The bytes for displayName to set.
+     * @return This builder for chaining.
+     */
+    public Builder setDisplayNameBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      displayName_ = value;
+      bitField0_ |= 0x00000002;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object parent_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource name of the `AdCategory` parent.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string parent = 5 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return Whether the parent field is set.
+     */
+    public boolean hasParent() {
+      return ((bitField0_ & 0x00000004) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource name of the `AdCategory` parent.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string parent = 5 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The parent.
+     */
+    public java.lang.String getParent() {
+      java.lang.Object ref = parent_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        parent_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource name of the `AdCategory` parent.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string parent = 5 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The bytes for parent.
+     */
+    public com.google.protobuf.ByteString getParentBytes() {
+      java.lang.Object ref = parent_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        parent_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource name of the `AdCategory` parent.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string parent = 5 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The parent to set.
+     * @return This builder for chaining.
+     */
+    public Builder setParent(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      parent_ = value;
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource name of the `AdCategory` parent.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string parent = 5 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearParent() {
+      parent_ = getDefaultInstance().getParent();
+      bitField0_ = (bitField0_ & ~0x00000004);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource name of the `AdCategory` parent.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * optional string parent = 5 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The bytes for parent to set.
+     * @return This builder for chaining.
+     */
+    public Builder setParentBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      parent_ = value;
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    private com.google.protobuf.LazyStringArrayList children_ =
+        com.google.protobuf.LazyStringArrayList.emptyList();
+
+    private void ensureChildrenIsMutable() {
+      if (!children_.isModifiable()) {
+        children_ = new com.google.protobuf.LazyStringArrayList(children_);
+      }
+      bitField0_ |= 0x00000008;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the `AdCategory` children.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return A list containing the children.
+     */
+    public com.google.protobuf.ProtocolStringList getChildrenList() {
+      children_.makeImmutable();
+      return children_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the `AdCategory` children.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The count of children.
+     */
+    public int getChildrenCount() {
+      return children_.size();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the `AdCategory` children.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index of the element to return.
+     * @return The children at the given index.
+     */
+    public java.lang.String getChildren(int index) {
+      return children_.get(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the `AdCategory` children.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index of the value to return.
+     * @return The bytes of the children at the given index.
+     */
+    public com.google.protobuf.ByteString getChildrenBytes(int index) {
+      return children_.getByteString(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the `AdCategory` children.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param index The index to set the value at.
+     * @param value The children to set.
+     * @return This builder for chaining.
+     */
+    public Builder setChildren(int index, java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureChildrenIsMutable();
+      children_.set(index, value);
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the `AdCategory` children.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The children to add.
+     * @return This builder for chaining.
+     */
+    public Builder addChildren(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      ensureChildrenIsMutable();
+      children_.add(value);
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the `AdCategory` children.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param values The children to add.
+     * @return This builder for chaining.
+     */
+    public Builder addAllChildren(java.lang.Iterable<java.lang.String> values) {
+      ensureChildrenIsMutable();
+      com.google.protobuf.AbstractMessageLite.Builder.addAll(values, children_);
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the `AdCategory` children.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearChildren() {
+      children_ = com.google.protobuf.LazyStringArrayList.emptyList();
+      bitField0_ = (bitField0_ & ~0x00000008);
+      ;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The resource names of the `AdCategory` children.
+     * Format: `networks/{network_code}/adCategories/{ad_category_id}`
+     * </pre>
+     *
+     * <code>
+     * repeated string children = 6 [(.google.api.field_behavior) = OUTPUT_ONLY, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The bytes of the children to add.
+     * @return This builder for chaining.
+     */
+    public Builder addChildrenBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      ensureChildrenIsMutable();
+      children_.add(value);
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    private int type_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The type of the AdCategory.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType type = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return Whether the type field is set.
+     */
+    @java.lang.Override
+    public boolean hasType() {
+      return ((bitField0_ & 0x00000010) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The type of the AdCategory.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType type = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for type.
+     */
+    @java.lang.Override
+    public int getTypeValue() {
+      return type_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The type of the AdCategory.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType type = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The enum numeric value on the wire for type to set.
+     * @return This builder for chaining.
+     */
+    public Builder setTypeValue(int value) {
+      type_ = value;
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The type of the AdCategory.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType type = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return The type.
+     */
+    @java.lang.Override
+    public com.google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType getType() {
+      com.google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType result =
+          com.google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType.forNumber(type_);
+      return result == null
+          ? com.google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType.UNRECOGNIZED
+          : result;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The type of the AdCategory.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType type = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @param value The type to set.
+     * @return This builder for chaining.
+     */
+    public Builder setType(com.google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00000010;
+      type_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The type of the AdCategory.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.AdCategoryTypeEnum.AdCategoryType type = 7 [(.google.api.field_behavior) = OUTPUT_ONLY];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearType() {
+      bitField0_ = (bitField0_ & ~0x00000010);
+      type_ = 0;
       onChanged();
       return this;
     }

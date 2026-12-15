@@ -185,7 +185,7 @@ public interface Transaction extends DatastoreBatchWriter, DatastoreReaderWriter
 
   /**
    * Datastore add operation. This method will also allocate id for any entity with an incomplete
-   * key. As opposed to {@link #add(FullEntity)} and {@link #add(FullEntity...)}, this method will
+   * key. As opposed to {@link #add(FullEntity)} and {@link #add(FullEntity[])}, this method will
    * defer any necessary id allocation to commit time.
    *
    * <p>Example of adding multiple entities with deferred id allocation.
@@ -312,7 +312,7 @@ public interface Transaction extends DatastoreBatchWriter, DatastoreReaderWriter
 
   /**
    * Datastore put operation. This method will also allocate id for any entity with an incomplete
-   * key. As opposed to {@link #put(FullEntity)} and {@link #put(FullEntity...)}, this method will
+   * key. As opposed to {@link #put(FullEntity)} and {@link #put(FullEntity[])}, this method will
    * defer any necessary id allocation to commit time.
    *
    * <p>Example of putting multiple entities with deferred id allocation.

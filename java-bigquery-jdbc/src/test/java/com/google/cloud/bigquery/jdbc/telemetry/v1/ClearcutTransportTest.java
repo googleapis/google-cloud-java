@@ -19,7 +19,11 @@ package com.google.cloud.bigquery.jdbc.telemetry.v1;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
 
+import com.google.api.client.http.HttpTransport;
 import com.google.api.client.http.LowLevelHttpRequest;
 import com.google.api.client.http.LowLevelHttpResponse;
 import com.google.api.client.testing.http.MockHttpTransport;
@@ -27,6 +31,8 @@ import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import java.io.ByteArrayOutputStream;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
 import org.junit.jupiter.api.AfterEach;
@@ -259,5 +265,52 @@ public class ClearcutTransportTest {
     assertEquals("42000", error.getErrorSqlState());
     assertEquals("executeQuery", error.getMethodName());
     assertEquals(1, error.getCount());
+  }
+
+  @Test
+  void testSendDoesNotFollowRedirects() {
+    List<String> requestedUrls = new ArrayList<>();
+    MockHttpTransport mockTransport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            requestedUrls.add(url);
+            return new MockLowLevelHttpRequest(url) {
+              @Override
+              public LowLevelHttpResponse execute() {
+                MockLowLevelHttpResponse response = new MockLowLevelHttpResponse();
+                response.setStatusCode(302);
+                response.addHeader("Location", "https://target.example/redirected");
+                return response;
+              }
+            };
+          }
+        };
+
+    TelemetryConfiguration config = TelemetryConfiguration.newBuilder().setEnabled(true).build();
+    ClearcutTransport transport = new ClearcutTransport(mockTransport, config);
+
+    TransportResult result = transport.send(TelemetryPayload.getDefaultInstance());
+    assertFalse(result.isSuccess());
+    assertEquals(1, requestedUrls.size());
+    assertEquals(TelemetryConfiguration.DEFAULT_ENDPOINT_URL, requestedUrls.get(0));
+  }
+
+  @Test
+  public void testClose_shutsDownTransportAndSwallowsErrors() throws Exception {
+    TelemetryConfiguration config = TelemetryConfiguration.newBuilder().setEnabled(true).build();
+
+    HttpTransport transport = mock(HttpTransport.class);
+    try (ClearcutTransport ignored = new ClearcutTransport(transport, config)) {
+      // Closed automatically at block exit
+    }
+    verify(transport).shutdown();
+
+    HttpTransport failingShutdown = mock(HttpTransport.class);
+    doThrow(new IOException("shutdown error")).when(failingShutdown).shutdown();
+    try (ClearcutTransport ignored = new ClearcutTransport(failingShutdown, config)) {
+      // Shutdown exception must be swallowed
+    }
+    verify(failingShutdown).shutdown();
   }
 }

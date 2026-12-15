@@ -15,6 +15,8 @@
  */
 package com.google.cloud.bigtable.data.v2.it;
 
+import static com.google.cloud.bigtable.data.v2.models.Filters.FILTERS;
+import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 import static com.google.common.truth.TruthJUnit.assume;
 
@@ -23,7 +25,10 @@ import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.bigtable.v2.PeerInfo;
 import com.google.bigtable.v2.PeerInfo.TransportType;
 import com.google.bigtable.v2.SessionRequest;
+import com.google.cloud.bigtable.data.v2.models.ConditionalRowMutation;
+import com.google.cloud.bigtable.data.v2.models.Mutation;
 import com.google.cloud.bigtable.data.v2.models.Query;
+import com.google.cloud.bigtable.data.v2.models.ReadModifyWriteRow;
 import com.google.cloud.bigtable.data.v2.models.Row;
 import com.google.cloud.bigtable.data.v2.models.RowMutation;
 import com.google.cloud.bigtable.data.v2.models.TableId;
@@ -34,6 +39,7 @@ import com.google.cloud.bigtable.test_helpers.env.CloudEnv;
 import com.google.cloud.bigtable.test_helpers.env.PrefixGenerator;
 import com.google.cloud.bigtable.test_helpers.env.TestEnvRule;
 import com.google.common.collect.ImmutableSet;
+import com.google.protobuf.ByteString;
 import io.grpc.CallOptions;
 import io.grpc.Channel;
 import io.grpc.ClientCall;
@@ -159,16 +165,88 @@ public class SessionIT {
         .that(row)
         .isNotNull();
 
+    assertSessionTraffic("mutateRow and readRow", 2);
+  }
+
+  @Test
+  public void testCheckAndMutateOverSession() {
+    TableId tableId = testEnvRule.env().getTableId();
+    String familyId = testEnvRule.env().getFamilyId();
+    String rowKey = PrefixGenerator.newPrefix("SessionIT#checkAndMutate");
+
+    stub.mutateRowCallable()
+        .call(RowMutation.create(tableId, rowKey).setCell(familyId, "q1", "val1"));
+
+    Boolean matched =
+        stub.checkAndMutateRowCallable()
+            .call(
+                ConditionalRowMutation.create(tableId, rowKey)
+                    .condition(FILTERS.qualifier().exactMatch("q1"))
+                    .then(Mutation.create().setCell(familyId, "q2", "matched")));
+    assertWithMessage("Conditional mutation predicate should match existing cell")
+        .that(matched)
+        .isTrue();
+
+    Boolean notMatched =
+        stub.checkAndMutateRowCallable()
+            .call(
+                ConditionalRowMutation.create(tableId, rowKey)
+                    .condition(FILTERS.qualifier().exactMatch("missing"))
+                    .otherwise(Mutation.create().setCell(familyId, "q3", "not-matched")));
+    assertWithMessage("Conditional mutation predicate should not match missing cell")
+        .that(notMatched)
+        .isFalse();
+
+    Row row = stub.readRowCallable().call(Query.create(tableId).rowKey(rowKey));
+    assertWithMessage("Conditionally mutated row should be readable through the session path")
+        .that(row)
+        .isNotNull();
+    assertThat(row.getCells(familyId, "q2")).hasSize(1);
+    assertThat(row.getCells(familyId, "q2").get(0).getValue())
+        .isEqualTo(ByteString.copyFromUtf8("matched"));
+    assertThat(row.getCells(familyId, "q3")).hasSize(1);
+    assertThat(row.getCells(familyId, "q3").get(0).getValue())
+        .isEqualTo(ByteString.copyFromUtf8("not-matched"));
+
+    assertSessionTraffic("mutateRow, checkAndMutateRow, and readRow", 4);
+  }
+
+  @Test
+  public void testReadModifyWriteOverSession() {
+    TableId tableId = testEnvRule.env().getTableId();
+    String familyId = testEnvRule.env().getFamilyId();
+    String rowKey = PrefixGenerator.newPrefix("SessionIT#readModifyWrite");
+
+    Row row =
+        stub.readModifyWriteRowCallable()
+            .call(
+                ReadModifyWriteRow.create(tableId, rowKey)
+                    .append(familyId, "q1", "a")
+                    .increment(familyId, "q2", 3));
+    assertWithMessage("readModifyWriteRow should return updated row through the session path")
+        .that(row)
+        .isNotNull();
+    assertThat(row.getCells(familyId, "q1")).hasSize(1);
+    assertThat(row.getCells(familyId, "q1").get(0).getValue())
+        .isEqualTo(ByteString.copyFromUtf8("a"));
+    assertThat(row.getCells(familyId, "q2")).hasSize(1);
+    assertThat(row.getCells(familyId, "q2").get(0).getValue())
+        .isEqualTo(ByteString.copyFrom(new byte[] {0, 0, 0, 0, 0, 0, 0, 3}));
+
+    assertSessionTraffic("readModifyWriteRow", 1);
+  }
+
+  private void assertSessionTraffic(String operations, int minVirtualRpcs) {
     assertWithMessage(
-            "Expected mutateRow and readRow to execute as session VirtualRpcs without falling back"
+            "Expected %s to execute as session VirtualRpcs without falling back"
                 + " to classic RPCs, but classic RPCs were: %s",
-            classicDataRpcs)
+            operations, classicDataRpcs)
         .that(classicDataRpcs)
         .isEmpty();
 
-    assertWithMessage("Expected at least 2 session VirtualRpcs (mutateRow + readRow)")
+    assertWithMessage("Expected at least %s session VirtualRpcs (%s)", minVirtualRpcs, operations)
         .that(virtualRpcCount.get())
-        .isAtLeast(2);
+        .isAtLeast(minVirtualRpcs);
 
     assertWithMessage(
             "Sessions should have a known transport type, not SESSION_UNKNOWN. Observed: %s",

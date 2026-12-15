@@ -41,7 +41,7 @@ public abstract class ViewDefinition extends TableDefinition {
     public abstract Builder setQuery(String query);
 
     /**
-     * Sets user defined functions that can be used by {@link #getQuery()}.
+     * Sets user defined functions that can be used by {@link ViewDefinition#getQuery()}.
      *
      * @see <a
      *     href="https://docs.cloud.google.com/bigquery/docs/user-defined-functions">User-Defined
@@ -52,7 +52,7 @@ public abstract class ViewDefinition extends TableDefinition {
     }
 
     /**
-     * Sets user defined functions that can be used by {@link #getQuery()}.
+     * Sets user defined functions that can be used by {@link ViewDefinition#getQuery()}.
      *
      * @see <a
      *     href="https://docs.cloud.google.com/bigquery/docs/user-defined-functions">User-Defined

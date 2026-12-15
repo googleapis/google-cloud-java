@@ -267,10 +267,8 @@ public class ITPSCBigQueryTest {
             + PROJECT_ID
             + ";OAUTHTYPE=4;"
             + "BYOID_AudienceUri=//iam.googleapis.com/projects/<project>/locations/<location>/workloadIdentityPools/<pool>/providers/<provider>;"
-            + "BYOID_SubjectTokenType=<type>;"
-            + "BYOID_CredentialSource={\"file\":\"/path/to/file\"};"
-            + "BYOID_SA_Impersonation_Uri=<sa>;"
-            + "BYOID_TokenUri=<uri>;"
+            + "BYOID_SubjectTokenType=<type>;BYOID_CredentialSource={\"file\":\"/path/to/file\"};"
+            + "BYOID_SA_Impersonation_Uri=<sa>;BYOID_TokenUri=<uri>;"
             + "EndpointOverrides=BIGQUERY=https://bigquery-privateendpoint.p.googleapis.com,"
             + "OAuth2=https://oauth2-privateendpoint.p.googleapis.com/token;";
 

@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ContactCenterInsightsClient contactCenterInsightsClient =
  *     ContactCenterInsightsClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -193,7 +193,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAnalysisAsync(CreateAnalysisRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAnalysisAsync(ConversationName parent, Analysis analysis)
  *           <li><p> createAnalysisAsync(String parent, Analysis analysis)
@@ -271,7 +271,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> bulkAnalyzeConversationsAsync(BulkAnalyzeConversationsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkAnalyzeConversationsAsync(LocationName parent, String filter, float analysisPercentage)
  *           <li><p> bulkAnalyzeConversationsAsync(String parent, String filter, float analysisPercentage)
@@ -291,7 +291,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> bulkDeleteConversationsAsync(BulkDeleteConversationsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkDeleteConversationsAsync(LocationName parent, String filter)
  *           <li><p> bulkDeleteConversationsAsync(String parent, String filter)
@@ -311,7 +311,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> ingestConversationsAsync(IngestConversationsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> ingestConversationsAsync(LocationName parent)
  *           <li><p> ingestConversationsAsync(String parent)
@@ -331,7 +331,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportInsightsDataAsync(ExportInsightsDataRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportInsightsDataAsync(LocationName parent)
  *           <li><p> exportInsightsDataAsync(String parent)
@@ -351,7 +351,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createIssueModelAsync(CreateIssueModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createIssueModelAsync(LocationName parent, IssueModel issueModel)
  *           <li><p> createIssueModelAsync(String parent, IssueModel issueModel)
@@ -427,7 +427,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteIssueModelAsync(DeleteIssueModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteIssueModelAsync(IssueModelName name)
  *           <li><p> deleteIssueModelAsync(String name)
@@ -447,7 +447,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deployIssueModelAsync(DeployIssueModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deployIssueModelAsync(IssueModelName name)
  *           <li><p> deployIssueModelAsync(String name)
@@ -467,7 +467,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> undeployIssueModelAsync(UndeployIssueModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> undeployIssueModelAsync(IssueModelName name)
  *           <li><p> undeployIssueModelAsync(String name)
@@ -487,7 +487,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> exportIssueModelAsync(ExportIssueModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> exportIssueModelAsync(IssueModelName name)
  *           <li><p> exportIssueModelAsync(String name)
@@ -507,7 +507,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> importIssueModelAsync(ImportIssueModelRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> importIssueModelAsync(LocationName parent)
  *           <li><p> importIssueModelAsync(String parent)
@@ -886,7 +886,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> initializeEncryptionSpecAsync(InitializeEncryptionSpecRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> initializeEncryptionSpecAsync(EncryptionSpec encryptionSpec)
  *      </ul>
@@ -1243,7 +1243,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> tuneQaScorecardRevisionAsync(TuneQaScorecardRevisionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> tuneQaScorecardRevisionAsync(QaScorecardRevisionName parent, String filter, boolean validateOnly)
  *           <li><p> tuneQaScorecardRevisionAsync(String parent, String filter, boolean validateOnly)
@@ -1445,7 +1445,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> bulkUploadFeedbackLabelsAsync(BulkUploadFeedbackLabelsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkUploadFeedbackLabelsAsync(LocationName parent)
  *           <li><p> bulkUploadFeedbackLabelsAsync(String parent)
@@ -1465,7 +1465,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> bulkDownloadFeedbackLabelsAsync(BulkDownloadFeedbackLabelsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> bulkDownloadFeedbackLabelsAsync(LocationName parent)
  *           <li><p> bulkDownloadFeedbackLabelsAsync(String parent)
@@ -1482,8 +1482,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ContactCenterInsightsSettings
  * to create(). For example:
@@ -1495,13 +1496,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ContactCenterInsightsSettings contactCenterInsightsSettings =
  *     ContactCenterInsightsSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ContactCenterInsightsClient contactCenterInsightsClient =
  *     ContactCenterInsightsClient.create(contactCenterInsightsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contactCenterInsightsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1511,11 +1515,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ContactCenterInsightsSettings contactCenterInsightsSettings =
  *     ContactCenterInsightsSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ContactCenterInsightsClient contactCenterInsightsClient =
  *     ContactCenterInsightsClient.create(contactCenterInsightsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contactCenterInsightsClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1526,11 +1533,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ContactCenterInsightsSettings contactCenterInsightsSettings =
  *     ContactCenterInsightsSettings.newHttpJsonBuilder().build();
  * ContactCenterInsightsClient contactCenterInsightsClient =
  *     ContactCenterInsightsClient.create(contactCenterInsightsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * contactCenterInsightsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1623,7 +1632,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1666,7 +1675,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1709,7 +1718,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateConversationRequest request =
@@ -1731,7 +1740,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a conversation. Note that this method does not support audio transcription or
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createConversation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Creates a conversation. Note that this method does not support audio transcription or
    * redaction. Use `conversations.upload` instead.
    *
    * <p>Sample code:
@@ -1741,7 +1757,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateConversationRequest request =
@@ -1766,6 +1782,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * Create a long-running conversation upload operation. This method differs from
    * `CreateConversation` by allowing audio transcription and optional DLP redaction.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1773,7 +1799,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UploadConversationRequest request =
@@ -1789,7 +1815,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Conversation, UploadConversationMetadata> uploadConversationAsync(
       UploadConversationRequest request) {
@@ -1798,7 +1823,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a long-running conversation upload operation. This method differs from
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code uploadConversationAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create a long-running conversation upload operation. This method differs from
    * `CreateConversation` by allowing audio transcription and optional DLP redaction.
    *
    * <p>Sample code:
@@ -1808,7 +1842,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UploadConversationRequest request =
@@ -1834,7 +1868,15 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a long-running conversation upload operation. This method differs from
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code uploadConversationAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Create a long-running conversation upload operation. This method differs from
    * `CreateConversation` by allowing audio transcription and optional DLP redaction.
    *
    * <p>Sample code:
@@ -1844,7 +1886,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UploadConversationRequest request =
@@ -1877,7 +1919,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   Conversation conversation = Conversation.newBuilder().build();
@@ -1924,7 +1966,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateConversationRequest request =
@@ -1945,7 +1987,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a conversation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateConversation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Updates a conversation.
    *
    * <p>Sample code:
    *
@@ -1954,7 +2003,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateConversationRequest request =
@@ -1984,7 +2033,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ConversationName name =
@@ -2014,7 +2063,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -2044,7 +2093,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetConversationRequest request =
@@ -2068,7 +2117,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a conversation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConversation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets a conversation.
    *
    * <p>Sample code:
    *
@@ -2077,7 +2132,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetConversationRequest request =
@@ -2110,7 +2165,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -2143,7 +2198,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -2174,7 +2229,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListConversationsRequest request =
@@ -2211,7 +2266,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListConversationsRequest request =
@@ -2239,7 +2294,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists conversations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConversations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Lists conversations.
    *
    * <p>Sample code:
    *
@@ -2248,7 +2310,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListConversationsRequest request =
@@ -2292,7 +2354,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ConversationName name =
@@ -2324,7 +2386,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -2355,7 +2417,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteConversationRequest request =
@@ -2379,7 +2441,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a conversation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteConversation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Deletes a conversation.
    *
    * <p>Sample code:
    *
@@ -2388,7 +2457,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteConversationRequest request =
@@ -2414,6 +2483,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Creates an analysis. The long running operation is done when the analysis has completed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2421,7 +2500,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ConversationName parent =
@@ -2434,7 +2513,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    *
    * @param parent Required. The parent resource of the analysis.
    * @param analysis Required. The analysis to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Analysis, CreateAnalysisOperationMetadata> createAnalysisAsync(
       @Nullable ConversationName parent, Analysis analysis) {
@@ -2450,6 +2528,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Creates an analysis. The long running operation is done when the analysis has completed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2457,7 +2545,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -2471,7 +2559,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    *
    * @param parent Required. The parent resource of the analysis.
    * @param analysis Required. The analysis to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Analysis, CreateAnalysisOperationMetadata> createAnalysisAsync(
       String parent, Analysis analysis) {
@@ -2484,6 +2571,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Creates an analysis. The long running operation is done when the analysis has completed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2491,7 +2588,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateAnalysisRequest request =
@@ -2507,7 +2604,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Analysis, CreateAnalysisOperationMetadata> createAnalysisAsync(
       CreateAnalysisRequest request) {
@@ -2516,7 +2612,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an analysis. The long running operation is done when the analysis has completed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAnalysisAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an analysis. The long running operation is done when the analysis has completed.
    *
    * <p>Sample code:
    *
@@ -2525,7 +2630,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateAnalysisRequest request =
@@ -2550,7 +2655,15 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an analysis. The long running operation is done when the analysis has completed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAnalysisAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Creates an analysis. The long running operation is done when the analysis has completed.
    *
    * <p>Sample code:
    *
@@ -2559,7 +2672,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateAnalysisRequest request =
@@ -2592,7 +2705,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   AnalysisName name =
@@ -2622,7 +2735,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -2652,7 +2765,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetAnalysisRequest request =
@@ -2675,7 +2788,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an analysis.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAnalysis(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets an analysis.
    *
    * <p>Sample code:
    *
@@ -2684,7 +2803,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetAnalysisRequest request =
@@ -2716,7 +2835,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ConversationName parent =
@@ -2750,7 +2869,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -2782,7 +2901,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAnalysesRequest request =
@@ -2819,7 +2938,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAnalysesRequest request =
@@ -2848,7 +2967,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists analyses.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAnalyses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Lists analyses.
    *
    * <p>Sample code:
    *
@@ -2857,7 +2983,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAnalysesRequest request =
@@ -2901,7 +3027,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   AnalysisName name =
@@ -2931,7 +3057,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -2961,7 +3087,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteAnalysisRequest request =
@@ -2984,7 +3110,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an analysis.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAnalysis(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Deletes an analysis.
    *
    * <p>Sample code:
    *
@@ -2993,7 +3125,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteAnalysisRequest request =
@@ -3018,6 +3150,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Analyzes multiple conversations in a single request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3025,7 +3167,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3042,7 +3184,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * @param filter Required. Filter used to select the subset of conversations to analyze.
    * @param analysisPercentage Required. Percentage of selected conversation to analyze, between [0,
    *     100].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkAnalyzeConversationsResponse, BulkAnalyzeConversationsMetadata>
       bulkAnalyzeConversationsAsync(
@@ -3060,6 +3201,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Analyzes multiple conversations in a single request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3067,7 +3218,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3084,7 +3235,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * @param filter Required. Filter used to select the subset of conversations to analyze.
    * @param analysisPercentage Required. Percentage of selected conversation to analyze, between [0,
    *     100].
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkAnalyzeConversationsResponse, BulkAnalyzeConversationsMetadata>
       bulkAnalyzeConversationsAsync(String parent, String filter, float analysisPercentage) {
@@ -3101,6 +3251,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Analyzes multiple conversations in a single request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3108,7 +3268,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkAnalyzeConversationsRequest request =
@@ -3124,7 +3284,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkAnalyzeConversationsResponse, BulkAnalyzeConversationsMetadata>
       bulkAnalyzeConversationsAsync(BulkAnalyzeConversationsRequest request) {
@@ -3133,7 +3292,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Analyzes multiple conversations in a single request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code bulkAnalyzeConversationsAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Analyzes multiple conversations in a single request.
    *
    * <p>Sample code:
    *
@@ -3142,7 +3310,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkAnalyzeConversationsRequest request =
@@ -3171,7 +3339,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Analyzes multiple conversations in a single request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code bulkAnalyzeConversationsAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Analyzes multiple conversations in a single request.
    *
    * <p>Sample code:
    *
@@ -3180,7 +3357,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkAnalyzeConversationsRequest request =
@@ -3206,6 +3383,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Deletes multiple conversations in a single request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3213,7 +3400,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3226,7 +3413,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * @param parent Required. The parent resource to delete conversations from. Format:
    *     projects/{project}/locations/{location}
    * @param filter Filter used to select the subset of conversations to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkDeleteConversationsResponse, BulkDeleteConversationsMetadata>
       bulkDeleteConversationsAsync(@Nullable LocationName parent, String filter) {
@@ -3242,6 +3428,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Deletes multiple conversations in a single request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3249,7 +3445,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3262,7 +3458,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * @param parent Required. The parent resource to delete conversations from. Format:
    *     projects/{project}/locations/{location}
    * @param filter Filter used to select the subset of conversations to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkDeleteConversationsResponse, BulkDeleteConversationsMetadata>
       bulkDeleteConversationsAsync(String parent, String filter) {
@@ -3275,6 +3470,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Deletes multiple conversations in a single request.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3282,7 +3487,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkDeleteConversationsRequest request =
@@ -3298,7 +3503,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkDeleteConversationsResponse, BulkDeleteConversationsMetadata>
       bulkDeleteConversationsAsync(BulkDeleteConversationsRequest request) {
@@ -3307,7 +3511,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes multiple conversations in a single request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code bulkDeleteConversationsAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes multiple conversations in a single request.
    *
    * <p>Sample code:
    *
@@ -3316,7 +3529,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkDeleteConversationsRequest request =
@@ -3345,7 +3558,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes multiple conversations in a single request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code bulkDeleteConversationsAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Deletes multiple conversations in a single request.
    *
    * <p>Sample code:
    *
@@ -3354,7 +3576,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkDeleteConversationsRequest request =
@@ -3380,6 +3602,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Imports conversations and processes them according to the user's configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3387,7 +3619,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3397,7 +3629,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. The parent resource for new conversations.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IngestConversationsResponse, IngestConversationsMetadata>
       ingestConversationsAsync(@Nullable LocationName parent) {
@@ -3412,6 +3643,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Imports conversations and processes them according to the user's configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3419,7 +3660,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3429,7 +3670,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. The parent resource for new conversations.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IngestConversationsResponse, IngestConversationsMetadata>
       ingestConversationsAsync(String parent) {
@@ -3442,6 +3682,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Imports conversations and processes them according to the user's configuration.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3449,7 +3699,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IngestConversationsRequest request =
@@ -3467,7 +3717,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IngestConversationsResponse, IngestConversationsMetadata>
       ingestConversationsAsync(IngestConversationsRequest request) {
@@ -3476,7 +3725,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports conversations and processes them according to the user's configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code ingestConversationsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Imports conversations and processes them according to the user's configuration.
    *
    * <p>Sample code:
    *
@@ -3485,7 +3743,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IngestConversationsRequest request =
@@ -3512,7 +3770,15 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports conversations and processes them according to the user's configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code ingestConversationsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Imports conversations and processes them according to the user's configuration.
    *
    * <p>Sample code:
    *
@@ -3521,7 +3787,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IngestConversationsRequest request =
@@ -3548,6 +3814,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Export insights data to a destination defined in the request body.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3555,7 +3831,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3565,7 +3841,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. The parent resource to export data from.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportInsightsDataResponse, ExportInsightsDataMetadata>
       exportInsightsDataAsync(@Nullable LocationName parent) {
@@ -3580,6 +3855,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Export insights data to a destination defined in the request body.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3587,7 +3872,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3597,7 +3882,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. The parent resource to export data from.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportInsightsDataResponse, ExportInsightsDataMetadata>
       exportInsightsDataAsync(String parent) {
@@ -3610,6 +3894,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Export insights data to a destination defined in the request body.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3617,7 +3911,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ExportInsightsDataRequest request =
@@ -3632,7 +3926,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportInsightsDataResponse, ExportInsightsDataMetadata>
       exportInsightsDataAsync(ExportInsightsDataRequest request) {
@@ -3641,7 +3934,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Export insights data to a destination defined in the request body.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code exportInsightsDataAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Export insights data to a destination defined in the request body.
    *
    * <p>Sample code:
    *
@@ -3650,7 +3952,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ExportInsightsDataRequest request =
@@ -3674,7 +3976,15 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Export insights data to a destination defined in the request body.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code exportInsightsDataAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Export insights data to a destination defined in the request body.
    *
    * <p>Sample code:
    *
@@ -3683,7 +3993,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ExportInsightsDataRequest request =
@@ -3707,6 +4017,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Creates an issue model.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3714,7 +4034,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -3726,7 +4046,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    *
    * @param parent Required. The parent resource of the issue model.
    * @param issueModel Required. The issue model to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IssueModel, CreateIssueModelMetadata> createIssueModelAsync(
       @Nullable LocationName parent, IssueModel issueModel) {
@@ -3742,6 +4061,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Creates an issue model.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3749,7 +4078,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -3761,7 +4090,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    *
    * @param parent Required. The parent resource of the issue model.
    * @param issueModel Required. The issue model to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IssueModel, CreateIssueModelMetadata> createIssueModelAsync(
       String parent, IssueModel issueModel) {
@@ -3774,6 +4102,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Creates an issue model.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3781,7 +4119,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateIssueModelRequest request =
@@ -3794,7 +4132,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IssueModel, CreateIssueModelMetadata> createIssueModelAsync(
       CreateIssueModelRequest request) {
@@ -3803,7 +4140,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an issue model.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createIssueModelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an issue model.
    *
    * <p>Sample code:
    *
@@ -3812,7 +4158,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateIssueModelRequest request =
@@ -3834,7 +4180,15 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an issue model.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createIssueModelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Creates an issue model.
    *
    * <p>Sample code:
    *
@@ -3843,7 +4197,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateIssueModelRequest request =
@@ -3873,7 +4227,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModel issueModel = IssueModel.newBuilder().build();
@@ -3906,7 +4260,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateIssueModelRequest request =
@@ -3927,7 +4281,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an issue model.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateIssueModel(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Updates an issue model.
    *
    * <p>Sample code:
    *
@@ -3936,7 +4297,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateIssueModelRequest request =
@@ -3966,7 +4327,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -3994,7 +4355,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -4021,7 +4382,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetIssueModelRequest request =
@@ -4041,7 +4402,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an issue model.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIssueModel(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets an issue model.
    *
    * <p>Sample code:
    *
@@ -4050,7 +4417,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetIssueModelRequest request =
@@ -4079,7 +4446,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -4109,7 +4476,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -4136,7 +4503,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListIssueModelsRequest request =
@@ -4156,7 +4523,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists issue models.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listIssueModels(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Lists issue models.
    *
    * <p>Sample code:
    *
@@ -4165,7 +4538,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListIssueModelsRequest request =
@@ -4188,6 +4561,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Deletes an issue model.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4195,7 +4578,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -4204,7 +4587,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the issue model to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteIssueModelMetadata> deleteIssueModelAsync(
       @Nullable IssueModelName name) {
@@ -4217,6 +4599,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Deletes an issue model.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4224,7 +4616,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -4233,7 +4625,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The name of the issue model to delete.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteIssueModelMetadata> deleteIssueModelAsync(String name) {
     DeleteIssueModelRequest request = DeleteIssueModelRequest.newBuilder().setName(name).build();
@@ -4244,6 +4635,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Deletes an issue model.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4251,7 +4652,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteIssueModelRequest request =
@@ -4263,7 +4664,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteIssueModelMetadata> deleteIssueModelAsync(
       DeleteIssueModelRequest request) {
@@ -4272,7 +4672,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an issue model.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteIssueModelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an issue model.
    *
    * <p>Sample code:
    *
@@ -4281,7 +4690,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteIssueModelRequest request =
@@ -4302,7 +4711,15 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an issue model.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteIssueModelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Deletes an issue model.
    *
    * <p>Sample code:
    *
@@ -4311,7 +4728,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteIssueModelRequest request =
@@ -4334,6 +4751,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * Deploys an issue model. Returns an error if a model is already deployed. An issue model can
    * only be used in analysis after it has been deployed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4341,7 +4768,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -4351,7 +4778,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The issue model to deploy.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeployIssueModelResponse, DeployIssueModelMetadata>
       deployIssueModelAsync(@Nullable IssueModelName name) {
@@ -4365,6 +4791,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * Deploys an issue model. Returns an error if a model is already deployed. An issue model can
    * only be used in analysis after it has been deployed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4372,7 +4808,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -4382,7 +4818,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The issue model to deploy.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeployIssueModelResponse, DeployIssueModelMetadata>
       deployIssueModelAsync(String name) {
@@ -4395,6 +4830,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * Deploys an issue model. Returns an error if a model is already deployed. An issue model can
    * only be used in analysis after it has been deployed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4402,7 +4847,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeployIssueModelRequest request =
@@ -4415,7 +4860,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeployIssueModelResponse, DeployIssueModelMetadata>
       deployIssueModelAsync(DeployIssueModelRequest request) {
@@ -4424,7 +4868,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deploys an issue model. Returns an error if a model is already deployed. An issue model can
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deployIssueModelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deploys an issue model. Returns an error if a model is already deployed. An issue model can
    * only be used in analysis after it has been deployed.
    *
    * <p>Sample code:
@@ -4434,7 +4887,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeployIssueModelRequest request =
@@ -4456,7 +4909,15 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deploys an issue model. Returns an error if a model is already deployed. An issue model can
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deployIssueModelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Deploys an issue model. Returns an error if a model is already deployed. An issue model can
    * only be used in analysis after it has been deployed.
    *
    * <p>Sample code:
@@ -4466,7 +4927,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeployIssueModelRequest request =
@@ -4489,6 +4950,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * Undeploys an issue model. An issue model can not be used in analysis after it has been
    * undeployed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4496,7 +4967,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -4506,7 +4977,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The issue model to undeploy.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UndeployIssueModelResponse, UndeployIssueModelMetadata>
       undeployIssueModelAsync(@Nullable IssueModelName name) {
@@ -4522,6 +4992,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * Undeploys an issue model. An issue model can not be used in analysis after it has been
    * undeployed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4529,7 +5009,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -4539,7 +5019,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The issue model to undeploy.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UndeployIssueModelResponse, UndeployIssueModelMetadata>
       undeployIssueModelAsync(String name) {
@@ -4553,6 +5032,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * Undeploys an issue model. An issue model can not be used in analysis after it has been
    * undeployed.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4560,7 +5049,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UndeployIssueModelRequest request =
@@ -4573,7 +5062,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UndeployIssueModelResponse, UndeployIssueModelMetadata>
       undeployIssueModelAsync(UndeployIssueModelRequest request) {
@@ -4582,7 +5070,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeploys an issue model. An issue model can not be used in analysis after it has been
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code undeployIssueModelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Undeploys an issue model. An issue model can not be used in analysis after it has been
    * undeployed.
    *
    * <p>Sample code:
@@ -4592,7 +5089,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UndeployIssueModelRequest request =
@@ -4614,7 +5111,15 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeploys an issue model. An issue model can not be used in analysis after it has been
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code undeployIssueModelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Undeploys an issue model. An issue model can not be used in analysis after it has been
    * undeployed.
    *
    * <p>Sample code:
@@ -4624,7 +5129,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UndeployIssueModelRequest request =
@@ -4646,6 +5151,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Exports an issue model to the provided destination.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4653,7 +5168,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -4663,7 +5178,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The issue model to export.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportIssueModelResponse, ExportIssueModelMetadata>
       exportIssueModelAsync(@Nullable IssueModelName name) {
@@ -4676,6 +5190,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Exports an issue model to the provided destination.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4683,7 +5207,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -4693,7 +5217,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The issue model to export.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportIssueModelResponse, ExportIssueModelMetadata>
       exportIssueModelAsync(String name) {
@@ -4705,6 +5228,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Exports an issue model to the provided destination.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4712,7 +5245,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ExportIssueModelRequest request =
@@ -4725,7 +5258,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExportIssueModelResponse, ExportIssueModelMetadata>
       exportIssueModelAsync(ExportIssueModelRequest request) {
@@ -4734,7 +5266,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports an issue model to the provided destination.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code exportIssueModelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Exports an issue model to the provided destination.
    *
    * <p>Sample code:
    *
@@ -4743,7 +5284,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ExportIssueModelRequest request =
@@ -4765,7 +5306,15 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Exports an issue model to the provided destination.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code exportIssueModelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Exports an issue model to the provided destination.
    *
    * <p>Sample code:
    *
@@ -4774,7 +5323,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ExportIssueModelRequest request =
@@ -4796,6 +5345,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Imports an issue model from a Cloud Storage bucket.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4803,7 +5362,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -4813,7 +5372,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. The parent resource of the issue model.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportIssueModelResponse, ImportIssueModelMetadata>
       importIssueModelAsync(@Nullable LocationName parent) {
@@ -4828,6 +5386,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Imports an issue model from a Cloud Storage bucket.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4835,7 +5403,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -4845,7 +5413,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. The parent resource of the issue model.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportIssueModelResponse, ImportIssueModelMetadata>
       importIssueModelAsync(String parent) {
@@ -4858,6 +5425,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Imports an issue model from a Cloud Storage bucket.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4865,7 +5442,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ImportIssueModelRequest request =
@@ -4879,7 +5456,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportIssueModelResponse, ImportIssueModelMetadata>
       importIssueModelAsync(ImportIssueModelRequest request) {
@@ -4888,7 +5464,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports an issue model from a Cloud Storage bucket.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importIssueModelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Imports an issue model from a Cloud Storage bucket.
    *
    * <p>Sample code:
    *
@@ -4897,7 +5482,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ImportIssueModelRequest request =
@@ -4920,7 +5505,15 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports an issue model from a Cloud Storage bucket.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importIssueModelAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Imports an issue model from a Cloud Storage bucket.
    *
    * <p>Sample code:
    *
@@ -4929,7 +5522,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ImportIssueModelRequest request =
@@ -4959,7 +5552,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueName name = IssueName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]", "[ISSUE]");
@@ -4987,7 +5580,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]", "[ISSUE]").toString();
@@ -5014,7 +5607,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetIssueRequest request =
@@ -5035,7 +5628,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIssue(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets an issue.
    *
    * <p>Sample code:
    *
@@ -5044,7 +5643,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetIssueRequest request =
@@ -5073,7 +5672,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName parent = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -5101,7 +5700,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -5128,7 +5727,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListIssuesRequest request =
@@ -5148,7 +5747,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists issues.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listIssues(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Lists issues.
    *
    * <p>Sample code:
    *
@@ -5157,7 +5762,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListIssuesRequest request =
@@ -5186,7 +5791,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   Issue issue = Issue.newBuilder().build();
@@ -5216,7 +5821,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateIssueRequest request =
@@ -5237,7 +5842,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateIssue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Updates an issue.
    *
    * <p>Sample code:
    *
@@ -5246,7 +5857,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateIssueRequest request =
@@ -5276,7 +5887,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueName name = IssueName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]", "[ISSUE]");
@@ -5304,7 +5915,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = IssueName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]", "[ISSUE]").toString();
@@ -5331,7 +5942,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteIssueRequest request =
@@ -5352,7 +5963,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an issue.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteIssue(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Deletes an issue.
    *
    * <p>Sample code:
    *
@@ -5361,7 +5978,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteIssueRequest request =
@@ -5391,7 +6008,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   IssueModelName issueModel = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]");
@@ -5423,7 +6040,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String issueModel = IssueModelName.of("[PROJECT]", "[LOCATION]", "[ISSUE_MODEL]").toString();
@@ -5452,7 +6069,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CalculateIssueModelStatsRequest request =
@@ -5475,7 +6092,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an issue model's statistics.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * calculateIssueModelStats(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets an issue model's statistics.
    *
    * <p>Sample code:
    *
@@ -5484,7 +6108,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CalculateIssueModelStatsRequest request =
@@ -5515,7 +6139,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -5552,7 +6176,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -5588,7 +6212,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreatePhraseMatcherRequest request =
@@ -5609,7 +6233,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a phrase matcher.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createPhraseMatcher(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Creates a phrase matcher.
    *
    * <p>Sample code:
    *
@@ -5618,7 +6249,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreatePhraseMatcherRequest request =
@@ -5649,7 +6280,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   PhraseMatcherName name = PhraseMatcherName.of("[PROJECT]", "[LOCATION]", "[PHRASE_MATCHER]");
@@ -5677,7 +6308,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = PhraseMatcherName.of("[PROJECT]", "[LOCATION]", "[PHRASE_MATCHER]").toString();
@@ -5704,7 +6335,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetPhraseMatcherRequest request =
@@ -5725,7 +6356,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a phrase matcher.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPhraseMatcher(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets a phrase matcher.
    *
    * <p>Sample code:
    *
@@ -5734,7 +6372,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetPhraseMatcherRequest request =
@@ -5764,7 +6402,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -5797,7 +6435,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -5828,7 +6466,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListPhraseMatchersRequest request =
@@ -5864,7 +6502,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListPhraseMatchersRequest request =
@@ -5890,7 +6528,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists phrase matchers.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPhraseMatchers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Lists phrase matchers.
    *
    * <p>Sample code:
    *
@@ -5899,7 +6544,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListPhraseMatchersRequest request =
@@ -5941,7 +6586,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   PhraseMatcherName name = PhraseMatcherName.of("[PROJECT]", "[LOCATION]", "[PHRASE_MATCHER]");
@@ -5971,7 +6616,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = PhraseMatcherName.of("[PROJECT]", "[LOCATION]", "[PHRASE_MATCHER]").toString();
@@ -5999,7 +6644,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeletePhraseMatcherRequest request =
@@ -6020,7 +6665,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a phrase matcher.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deletePhraseMatcher(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Deletes a phrase matcher.
    *
    * <p>Sample code:
    *
@@ -6029,7 +6681,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeletePhraseMatcherRequest request =
@@ -6059,7 +6711,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   PhraseMatcher phraseMatcher = PhraseMatcher.newBuilder().build();
@@ -6094,7 +6746,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdatePhraseMatcherRequest request =
@@ -6115,7 +6767,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a phrase matcher.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updatePhraseMatcher(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Updates a phrase matcher.
    *
    * <p>Sample code:
    *
@@ -6124,7 +6783,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdatePhraseMatcherRequest request =
@@ -6155,7 +6814,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName location = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -6185,7 +6844,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String location = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -6213,7 +6872,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CalculateStatsRequest request =
@@ -6234,7 +6893,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets conversation statistics.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code calculateStats(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets conversation statistics.
    *
    * <p>Sample code:
    *
@@ -6243,7 +6908,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CalculateStatsRequest request =
@@ -6274,7 +6939,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   SettingsName name = SettingsName.of("[PROJECT]", "[LOCATION]");
@@ -6302,7 +6967,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = SettingsName.of("[PROJECT]", "[LOCATION]").toString();
@@ -6329,7 +6994,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetSettingsRequest request =
@@ -6349,7 +7014,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets project-level settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSettings(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets project-level settings.
    *
    * <p>Sample code:
    *
@@ -6358,7 +7029,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetSettingsRequest request =
@@ -6387,7 +7058,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   Settings settings = Settings.newBuilder().build();
@@ -6417,7 +7088,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateSettingsRequest request =
@@ -6438,7 +7109,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates project-level settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSettings(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Updates project-level settings.
    *
    * <p>Sample code:
    *
@@ -6447,7 +7124,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateSettingsRequest request =
@@ -6477,7 +7154,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -6513,7 +7190,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -6548,7 +7225,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateAnalysisRuleRequest request =
@@ -6569,7 +7246,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a analysis rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAnalysisRule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Creates a analysis rule.
    *
    * <p>Sample code:
    *
@@ -6578,7 +7262,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateAnalysisRuleRequest request =
@@ -6608,7 +7292,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   AnalysisRuleName name = AnalysisRuleName.of("[PROJECT]", "[LOCATION]", "[ANALYSIS_RULE]");
@@ -6636,7 +7320,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = AnalysisRuleName.of("[PROJECT]", "[LOCATION]", "[ANALYSIS_RULE]").toString();
@@ -6663,7 +7347,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetAnalysisRuleRequest request =
@@ -6683,7 +7367,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a analysis rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAnalysisRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Get a analysis rule.
    *
    * <p>Sample code:
    *
@@ -6692,7 +7382,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetAnalysisRuleRequest request =
@@ -6721,7 +7411,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -6754,7 +7444,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -6785,7 +7475,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAnalysisRulesRequest request =
@@ -6819,7 +7509,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAnalysisRulesRequest request =
@@ -6844,7 +7534,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists analysis rules.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAnalysisRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Lists analysis rules.
    *
    * <p>Sample code:
    *
@@ -6853,7 +7550,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAnalysisRulesRequest request =
@@ -6894,7 +7591,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   AnalysisRule analysisRule = AnalysisRule.newBuilder().build();
@@ -6929,7 +7626,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateAnalysisRuleRequest request =
@@ -6950,7 +7647,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a analysis rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAnalysisRule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Updates a analysis rule.
    *
    * <p>Sample code:
    *
@@ -6959,7 +7663,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateAnalysisRuleRequest request =
@@ -6989,7 +7693,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   AnalysisRuleName name = AnalysisRuleName.of("[PROJECT]", "[LOCATION]", "[ANALYSIS_RULE]");
@@ -7019,7 +7723,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = AnalysisRuleName.of("[PROJECT]", "[LOCATION]", "[ANALYSIS_RULE]").toString();
@@ -7047,7 +7751,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteAnalysisRuleRequest request =
@@ -7067,7 +7771,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a analysis rule.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAnalysisRule(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Deletes a analysis rule.
    *
    * <p>Sample code:
    *
@@ -7076,7 +7787,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteAnalysisRuleRequest request =
@@ -7105,7 +7816,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   EncryptionSpecName name = EncryptionSpecName.of("[PROJECT]", "[LOCATION]");
@@ -7135,7 +7846,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = EncryptionSpecName.of("[PROJECT]", "[LOCATION]").toString();
@@ -7162,7 +7873,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetEncryptionSpecRequest request =
@@ -7182,7 +7893,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets location-level encryption key specification.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getEncryptionSpec(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets location-level encryption key specification.
    *
    * <p>Sample code:
    *
@@ -7191,7 +7909,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetEncryptionSpecRequest request =
@@ -7216,6 +7934,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * initialized at a location, it is immutable and all newly created resources under the location
    * will be encrypted with the existing specification.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7223,7 +7951,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   EncryptionSpec encryptionSpec = EncryptionSpec.newBuilder().build();
@@ -7236,7 +7964,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    *     that the kms key is in the same region as the endpoint. The same key will be used for all
    *     provisioned resources, if encryption is available. If the `kms_key_name` field is left
    *     empty, no encryption will be enforced.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InitializeEncryptionSpecResponse, InitializeEncryptionSpecMetadata>
       initializeEncryptionSpecAsync(EncryptionSpec encryptionSpec) {
@@ -7252,6 +7979,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * initialized at a location, it is immutable and all newly created resources under the location
    * will be encrypted with the existing specification.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7259,7 +7996,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   InitializeEncryptionSpecRequest request =
@@ -7272,7 +8009,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<InitializeEncryptionSpecResponse, InitializeEncryptionSpecMetadata>
       initializeEncryptionSpecAsync(InitializeEncryptionSpecRequest request) {
@@ -7281,10 +8017,19 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initializes a location-level encryption key specification. An error will result if the location
-   * has resources already created before the initialization. After the encryption specification is
-   * initialized at a location, it is immutable and all newly created resources under the location
-   * will be encrypted with the existing specification.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code initializeEncryptionSpecAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initializes a location-level encryption key specification. An error will result if the
+   * location has resources already created before the initialization. After the encryption
+   * specification is initialized at a location, it is immutable and all newly created resources
+   * under the location will be encrypted with the existing specification.
    *
    * <p>Sample code:
    *
@@ -7293,7 +8038,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   InitializeEncryptionSpecRequest request =
@@ -7319,10 +8064,19 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initializes a location-level encryption key specification. An error will result if the location
-   * has resources already created before the initialization. After the encryption specification is
-   * initialized at a location, it is immutable and all newly created resources under the location
-   * will be encrypted with the existing specification.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code initializeEncryptionSpecAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Initializes a location-level encryption key specification. An error will result if the
+   * location has resources already created before the initialization. After the encryption
+   * specification is initialized at a location, it is immutable and all newly created resources
+   * under the location will be encrypted with the existing specification.
    *
    * <p>Sample code:
    *
@@ -7331,7 +8085,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   InitializeEncryptionSpecRequest request =
@@ -7361,7 +8115,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -7396,7 +8150,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -7428,7 +8182,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateViewRequest request =
@@ -7449,7 +8203,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a view.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createView(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Creates a view.
    *
    * <p>Sample code:
    *
@@ -7458,7 +8218,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateViewRequest request =
@@ -7487,7 +8247,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ViewName name = ViewName.of("[PROJECT]", "[LOCATION]", "[VIEW]");
@@ -7515,7 +8275,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = ViewName.of("[PROJECT]", "[LOCATION]", "[VIEW]").toString();
@@ -7542,7 +8302,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetViewRequest request =
@@ -7562,7 +8322,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a view.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getView(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets a view.
    *
    * <p>Sample code:
    *
@@ -7571,7 +8337,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetViewRequest request =
@@ -7599,7 +8365,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -7629,7 +8395,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -7658,7 +8424,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListViewsRequest request =
@@ -7691,7 +8457,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListViewsRequest request =
@@ -7715,7 +8481,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists views.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listViews(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Lists views.
    *
    * <p>Sample code:
    *
@@ -7724,7 +8497,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListViewsRequest request =
@@ -7763,7 +8536,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   View view = View.newBuilder().build();
@@ -7793,7 +8566,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateViewRequest request =
@@ -7814,7 +8587,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a view.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateView(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Updates a view.
    *
    * <p>Sample code:
    *
@@ -7823,7 +8602,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateViewRequest request =
@@ -7852,7 +8631,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ViewName name = ViewName.of("[PROJECT]", "[LOCATION]", "[VIEW]");
@@ -7880,7 +8659,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = ViewName.of("[PROJECT]", "[LOCATION]", "[VIEW]").toString();
@@ -7907,7 +8686,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteViewRequest request =
@@ -7927,7 +8706,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a view.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteView(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Deletes a view.
    *
    * <p>Sample code:
    *
@@ -7936,7 +8721,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteViewRequest request =
@@ -7958,6 +8743,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Query metrics.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7965,7 +8760,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QueryMetricsRequest request =
@@ -7980,7 +8775,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<QueryMetricsResponse, QueryMetricsMetadata> queryMetricsAsync(
       QueryMetricsRequest request) {
@@ -7989,7 +8783,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Query metrics.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code queryMetricsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Query metrics.
    *
    * <p>Sample code:
    *
@@ -7998,7 +8801,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QueryMetricsRequest request =
@@ -8022,7 +8825,15 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Query metrics.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code queryMetricsAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Query metrics.
    *
    * <p>Sample code:
    *
@@ -8031,7 +8842,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QueryMetricsRequest request =
@@ -8063,7 +8874,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardRevisionName parent =
@@ -8106,7 +8917,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -8150,7 +8961,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateQaQuestionRequest request =
@@ -8175,7 +8986,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a QaQuestion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createQaQuestion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Create a QaQuestion.
    *
    * <p>Sample code:
    *
@@ -8184,7 +9002,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateQaQuestionRequest request =
@@ -8218,7 +9036,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaQuestionName name =
@@ -8248,7 +9066,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -8278,7 +9096,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetQaQuestionRequest request =
@@ -8305,7 +9123,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a QaQuestion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getQaQuestion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets a QaQuestion.
    *
    * <p>Sample code:
    *
@@ -8314,7 +9138,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetQaQuestionRequest request =
@@ -8350,7 +9174,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaQuestion qaQuestion = QaQuestion.newBuilder().build();
@@ -8393,7 +9217,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateQaQuestionRequest request =
@@ -8414,7 +9238,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a QaQuestion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateQaQuestion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Updates a QaQuestion.
    *
    * <p>Sample code:
    *
@@ -8423,7 +9254,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateQaQuestionRequest request =
@@ -8453,7 +9284,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaQuestionName name =
@@ -8483,7 +9314,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -8513,7 +9344,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteQaQuestionRequest request =
@@ -8540,7 +9371,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a QaQuestion.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteQaQuestion(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Deletes a QaQuestion.
    *
    * <p>Sample code:
    *
@@ -8549,7 +9387,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteQaQuestionRequest request =
@@ -8585,7 +9423,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardRevisionName parent =
@@ -8619,7 +9457,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -8650,7 +9488,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaQuestionsRequest request =
@@ -8686,7 +9524,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaQuestionsRequest request =
@@ -8714,7 +9552,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists QaQuestions.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listQaQuestions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Lists QaQuestions.
    *
    * <p>Sample code:
    *
@@ -8723,7 +9568,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaQuestionsRequest request =
@@ -8767,7 +9612,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -8809,7 +9654,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -8851,7 +9696,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateQaScorecardRequest request =
@@ -8873,7 +9718,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a QaScorecard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createQaScorecard(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Create a QaScorecard.
    *
    * <p>Sample code:
    *
@@ -8882,7 +9734,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateQaScorecardRequest request =
@@ -8913,7 +9765,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardName name = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]");
@@ -8941,7 +9793,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]").toString();
@@ -8968,7 +9820,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetQaScorecardRequest request =
@@ -8988,7 +9840,13 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a QaScorecard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getQaScorecard(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets a QaScorecard.
    *
    * <p>Sample code:
    *
@@ -8997,7 +9855,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetQaScorecardRequest request =
@@ -9026,7 +9884,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecard qaScorecard = QaScorecard.newBuilder().build();
@@ -9065,7 +9923,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateQaScorecardRequest request =
@@ -9086,7 +9944,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a QaScorecard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateQaScorecard(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Updates a QaScorecard.
    *
    * <p>Sample code:
    *
@@ -9095,7 +9960,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateQaScorecardRequest request =
@@ -9125,7 +9990,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardName name = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]");
@@ -9155,7 +10020,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]").toString();
@@ -9182,7 +10047,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteQaScorecardRequest request =
@@ -9203,7 +10068,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a QaScorecard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteQaScorecard(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Deletes a QaScorecard.
    *
    * <p>Sample code:
    *
@@ -9212,7 +10084,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteQaScorecardRequest request =
@@ -9242,7 +10114,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -9275,7 +10147,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -9306,7 +10178,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaScorecardsRequest request =
@@ -9340,7 +10212,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaScorecardsRequest request =
@@ -9365,7 +10237,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists QaScorecards.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listQaScorecards(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Lists QaScorecards.
    *
    * <p>Sample code:
    *
@@ -9374,7 +10253,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaScorecardsRequest request =
@@ -9415,7 +10294,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardName parent = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]");
@@ -9460,7 +10339,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]").toString();
@@ -9503,7 +10382,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateQaScorecardRevisionRequest request =
@@ -9526,7 +10405,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a QaScorecardRevision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createQaScorecardRevision(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Creates a QaScorecardRevision.
    *
    * <p>Sample code:
    *
@@ -9535,7 +10421,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateQaScorecardRevisionRequest request =
@@ -9567,7 +10453,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardRevisionName name =
@@ -9598,7 +10484,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -9628,7 +10514,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetQaScorecardRevisionRequest request =
@@ -9651,7 +10537,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a QaScorecardRevision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getQaScorecardRevision(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Gets a QaScorecardRevision.
    *
    * <p>Sample code:
    *
@@ -9660,7 +10553,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetQaScorecardRevisionRequest request =
@@ -9686,6 +10579,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Fine tune one or more QaModels.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9693,7 +10596,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardRevisionName parent =
@@ -9715,7 +10618,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    *     quality validations like training data distributions will run. Even when set to false, the
    *     data quality validations will still run but once the validations complete we will proceed
    *     with the fine tune, if applicable.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TuneQaScorecardRevisionResponse, TuneQaScorecardRevisionMetadata>
       tuneQaScorecardRevisionAsync(
@@ -9733,6 +10635,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Fine tune one or more QaModels.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9740,7 +10652,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -9763,7 +10675,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    *     quality validations like training data distributions will run. Even when set to false, the
    *     data quality validations will still run but once the validations complete we will proceed
    *     with the fine tune, if applicable.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TuneQaScorecardRevisionResponse, TuneQaScorecardRevisionMetadata>
       tuneQaScorecardRevisionAsync(String parent, String filter, boolean validateOnly) {
@@ -9780,6 +10691,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Fine tune one or more QaModels.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9787,7 +10708,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   TuneQaScorecardRevisionRequest request =
@@ -9805,7 +10726,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<TuneQaScorecardRevisionResponse, TuneQaScorecardRevisionMetadata>
       tuneQaScorecardRevisionAsync(TuneQaScorecardRevisionRequest request) {
@@ -9814,7 +10734,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fine tune one or more QaModels.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code tuneQaScorecardRevisionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Fine tune one or more QaModels.
    *
    * <p>Sample code:
    *
@@ -9823,7 +10752,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   TuneQaScorecardRevisionRequest request =
@@ -9854,7 +10783,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fine tune one or more QaModels.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code tuneQaScorecardRevisionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Fine tune one or more QaModels.
    *
    * <p>Sample code:
    *
@@ -9863,7 +10801,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   TuneQaScorecardRevisionRequest request =
@@ -9898,7 +10836,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeployQaScorecardRevisionRequest request =
@@ -9922,7 +10860,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deploy a QaScorecardRevision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deployQaScorecardRevision(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Deploy a QaScorecardRevision.
    *
    * <p>Sample code:
    *
@@ -9931,7 +10876,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeployQaScorecardRevisionRequest request =
@@ -9964,7 +10909,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UndeployQaScorecardRevisionRequest request =
@@ -9989,7 +10934,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeploy a QaScorecardRevision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * undeployQaScorecardRevision(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Undeploy a QaScorecardRevision.
    *
    * <p>Sample code:
    *
@@ -9998,7 +10950,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UndeployQaScorecardRevisionRequest request =
@@ -10031,7 +10983,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardRevisionName name =
@@ -10062,7 +11014,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -10092,7 +11044,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteQaScorecardRevisionRequest request =
@@ -10116,7 +11068,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a QaScorecardRevision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteQaScorecardRevision(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Deletes a QaScorecardRevision.
    *
    * <p>Sample code:
    *
@@ -10125,7 +11084,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteQaScorecardRevisionRequest request =
@@ -10159,7 +11118,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   QaScorecardName parent = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]");
@@ -10194,7 +11153,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = QaScorecardName.of("[PROJECT]", "[LOCATION]", "[QA_SCORECARD]").toString();
@@ -10226,7 +11185,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaScorecardRevisionsRequest request =
@@ -10262,7 +11221,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaScorecardRevisionsRequest request =
@@ -10288,7 +11247,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all revisions under the parent QaScorecard.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listQaScorecardRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Lists all revisions under the parent QaScorecard.
    *
    * <p>Sample code:
    *
@@ -10297,7 +11263,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListQaScorecardRevisionsRequest request =
@@ -10339,7 +11305,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ConversationName parent =
@@ -10380,7 +11346,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -10422,7 +11388,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateFeedbackLabelRequest request =
@@ -10447,7 +11413,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create feedback label.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createFeedbackLabel(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Create feedback label.
    *
    * <p>Sample code:
    *
@@ -10456,7 +11429,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   CreateFeedbackLabelRequest request =
@@ -10491,7 +11464,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ConversationName parent =
@@ -10527,7 +11500,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent =
@@ -10561,7 +11534,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListFeedbackLabelsRequest request =
@@ -10600,7 +11573,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListFeedbackLabelsRequest request =
@@ -10629,7 +11602,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List feedback labels.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFeedbackLabels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>List feedback labels.
    *
    * <p>Sample code:
    *
@@ -10638,7 +11618,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListFeedbackLabelsRequest request =
@@ -10683,7 +11663,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   FeedbackLabelName name =
@@ -10713,7 +11693,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -10743,7 +11723,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetFeedbackLabelRequest request =
@@ -10766,7 +11746,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get feedback label.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFeedbackLabel(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Get feedback label.
    *
    * <p>Sample code:
    *
@@ -10775,7 +11762,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   GetFeedbackLabelRequest request =
@@ -10807,7 +11794,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   FeedbackLabel feedbackLabel = FeedbackLabel.newBuilder().build();
@@ -10842,7 +11829,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateFeedbackLabelRequest request =
@@ -10863,7 +11850,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update feedback label.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateFeedbackLabel(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Update feedback label.
    *
    * <p>Sample code:
    *
@@ -10872,7 +11866,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   UpdateFeedbackLabelRequest request =
@@ -10903,7 +11897,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   FeedbackLabelName name =
@@ -10935,7 +11929,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String name =
@@ -10966,7 +11960,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteFeedbackLabelRequest request =
@@ -10989,7 +11983,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete feedback label.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteFeedbackLabel(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>Delete feedback label.
    *
    * <p>Sample code:
    *
@@ -10998,7 +11999,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   DeleteFeedbackLabelRequest request =
@@ -11030,7 +12031,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -11064,7 +12065,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -11095,7 +12096,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAllFeedbackLabelsRequest request =
@@ -11131,7 +12132,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAllFeedbackLabelsRequest request =
@@ -11157,7 +12158,14 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all feedback labels by project number.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAllFeedbackLabels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ContactCenterInsightsSettings}.
+   *
+   * <p>List all feedback labels by project number.
    *
    * <p>Sample code:
    *
@@ -11166,7 +12174,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   ListAllFeedbackLabelsRequest request =
@@ -11201,6 +12209,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Upload feedback labels in bulk.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11208,7 +12226,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -11218,7 +12236,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. The parent resource for new feedback labels.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkUploadFeedbackLabelsResponse, BulkUploadFeedbackLabelsMetadata>
       bulkUploadFeedbackLabelsAsync(@Nullable LocationName parent) {
@@ -11233,6 +12250,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Upload feedback labels in bulk.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11240,7 +12267,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -11250,7 +12277,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. The parent resource for new feedback labels.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkUploadFeedbackLabelsResponse, BulkUploadFeedbackLabelsMetadata>
       bulkUploadFeedbackLabelsAsync(String parent) {
@@ -11263,6 +12289,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Upload feedback labels in bulk.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11270,7 +12306,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkUploadFeedbackLabelsRequest request =
@@ -11284,7 +12320,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BulkUploadFeedbackLabelsResponse, BulkUploadFeedbackLabelsMetadata>
       bulkUploadFeedbackLabelsAsync(BulkUploadFeedbackLabelsRequest request) {
@@ -11293,7 +12328,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Upload feedback labels in bulk.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code bulkUploadFeedbackLabelsAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Upload feedback labels in bulk.
    *
    * <p>Sample code:
    *
@@ -11302,7 +12346,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkUploadFeedbackLabelsRequest request =
@@ -11329,7 +12373,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Upload feedback labels in bulk.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code bulkUploadFeedbackLabelsAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Upload feedback labels in bulk.
    *
    * <p>Sample code:
    *
@@ -11338,7 +12391,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkUploadFeedbackLabelsRequest request =
@@ -11362,6 +12415,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Download feedback labels in bulk.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11369,7 +12432,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -11379,7 +12442,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. The parent resource for new feedback labels.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BulkDownloadFeedbackLabelsResponse, BulkDownloadFeedbackLabelsMetadata>
@@ -11395,6 +12457,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Download feedback labels in bulk.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11402,7 +12474,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -11412,7 +12484,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param parent Required. The parent resource for new feedback labels.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BulkDownloadFeedbackLabelsResponse, BulkDownloadFeedbackLabelsMetadata>
@@ -11426,6 +12497,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
   /**
    * Download feedback labels in bulk.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11433,7 +12514,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkDownloadFeedbackLabelsRequest request =
@@ -11450,7 +12531,6 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BulkDownloadFeedbackLabelsResponse, BulkDownloadFeedbackLabelsMetadata>
@@ -11460,7 +12540,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Download feedback labels in bulk.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code bulkDownloadFeedbackLabelsAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Download feedback labels in bulk.
    *
    * <p>Sample code:
    *
@@ -11469,7 +12558,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkDownloadFeedbackLabelsRequest request =
@@ -11500,7 +12589,16 @@ public class ContactCenterInsightsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Download feedback labels in bulk.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code bulkDownloadFeedbackLabelsAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ContactCenterInsightsSettings}.
+   *
+   * <p>Download feedback labels in bulk.
    *
    * <p>Sample code:
    *
@@ -11509,7 +12607,7 @@ public class ContactCenterInsightsClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ContactCenterInsightsClient contactCenterInsightsClient =
    *     ContactCenterInsightsClient.create()) {
    *   BulkDownloadFeedbackLabelsRequest request =

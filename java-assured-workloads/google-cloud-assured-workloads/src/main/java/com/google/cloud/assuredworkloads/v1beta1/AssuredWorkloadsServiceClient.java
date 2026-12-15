@@ -53,7 +53,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
  *     AssuredWorkloadsServiceClient.create()) {
  *   Workload workload = Workload.newBuilder().build();
@@ -81,7 +81,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createWorkloadAsync(CreateWorkloadRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWorkloadAsync(LocationName parent, Workload workload)
  *           <li><p> createWorkloadAsync(String parent, Workload workload)
@@ -206,8 +206,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * AssuredWorkloadsServiceSettings to create(). For example:
@@ -219,13 +220,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AssuredWorkloadsServiceSettings assuredWorkloadsServiceSettings =
  *     AssuredWorkloadsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
  *     AssuredWorkloadsServiceClient.create(assuredWorkloadsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * assuredWorkloadsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -235,11 +239,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AssuredWorkloadsServiceSettings assuredWorkloadsServiceSettings =
  *     AssuredWorkloadsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
  *     AssuredWorkloadsServiceClient.create(assuredWorkloadsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * assuredWorkloadsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -250,11 +257,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AssuredWorkloadsServiceSettings assuredWorkloadsServiceSettings =
  *     AssuredWorkloadsServiceSettings.newHttpJsonBuilder().build();
  * AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
  *     AssuredWorkloadsServiceClient.create(assuredWorkloadsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * assuredWorkloadsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -341,6 +350,16 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
   /**
    * Creates Assured Workload.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -348,7 +367,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   LocationName parent = LocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -360,7 +379,6 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * @param parent Required. The resource name of the new Workload's parent. Must be of the form
    *     `organizations/{org_id}/locations/{location_id}`.
    * @param workload Required. Assured Workload to create
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workload, CreateWorkloadOperationMetadata> createWorkloadAsync(
       @Nullable LocationName parent, Workload workload) {
@@ -376,6 +394,16 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
   /**
    * Creates Assured Workload.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -383,7 +411,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   String parent = LocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -395,7 +423,6 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * @param parent Required. The resource name of the new Workload's parent. Must be of the form
    *     `organizations/{org_id}/locations/{location_id}`.
    * @param workload Required. Assured Workload to create
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workload, CreateWorkloadOperationMetadata> createWorkloadAsync(
       String parent, Workload workload) {
@@ -408,6 +435,16 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
   /**
    * Creates Assured Workload.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -415,7 +452,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   CreateWorkloadRequest request =
@@ -429,7 +466,6 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Workload, CreateWorkloadOperationMetadata> createWorkloadAsync(
       CreateWorkloadRequest request) {
@@ -438,7 +474,16 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates Assured Workload.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createWorkloadAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AssuredWorkloadsServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates Assured Workload.
    *
    * <p>Sample code:
    *
@@ -447,7 +492,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   CreateWorkloadRequest request =
@@ -470,7 +515,15 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates Assured Workload.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createWorkloadAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Creates Assured Workload.
    *
    * <p>Sample code:
    *
@@ -479,7 +532,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   CreateWorkloadRequest request =
@@ -512,7 +565,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   Workload workload = Workload.newBuilder().build();
@@ -546,7 +599,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   UpdateWorkloadRequest request =
@@ -567,7 +620,13 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing workload. Currently allows updating of workload display_name and labels.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateWorkload(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Updates an existing workload. Currently allows updating of workload display_name and labels.
    * For force updates don't set etag field in the Workload. Only one update operation per workload
    * can be in progress.
    *
@@ -578,7 +637,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   UpdateWorkloadRequest request =
@@ -611,7 +670,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   RestrictAllowedResourcesRequest request =
@@ -631,10 +690,18 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restrict the list of resources allowed in the Workload environment. The current list of allowed
-   * products can be found at https://cloud.google.com/assured-workloads/docs/supported-products In
-   * addition to assuredworkloads.workload.update permission, the user should also have
-   * orgpolicy.policy.set permission on the folder resource to use this functionality.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * restrictAllowedResources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Restrict the list of resources allowed in the Workload environment. The current list of
+   * allowed products can be found at
+   * https://cloud.google.com/assured-workloads/docs/supported-products In addition to
+   * assuredworkloads.workload.update permission, the user should also have orgpolicy.policy.set
+   * permission on the folder resource to use this functionality.
    *
    * <p>Sample code:
    *
@@ -643,7 +710,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   RestrictAllowedResourcesRequest request =
@@ -674,7 +741,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   WorkloadName name = WorkloadName.of("[ORGANIZATION]", "[LOCATION]", "[WORKLOAD]");
@@ -706,7 +773,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   String name = WorkloadName.of("[ORGANIZATION]", "[LOCATION]", "[WORKLOAD]").toString();
@@ -737,7 +804,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   DeleteWorkloadRequest request =
@@ -758,8 +825,14 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the workload. Make sure that workload's direct children are already in a deleted state,
-   * otherwise the request will fail with a FAILED_PRECONDITION error. In addition to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteWorkload(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Deletes the workload. Make sure that workload's direct children are already in a deleted
+   * state, otherwise the request will fail with a FAILED_PRECONDITION error. In addition to
    * assuredworkloads.workload.delete permission, the user should also have orgpolicy.policy.set
    * permission on the deleted folder to remove Assured Workloads OrgPolicies.
    *
@@ -770,7 +843,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   DeleteWorkloadRequest request =
@@ -800,7 +873,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   WorkloadName name = WorkloadName.of("[ORGANIZATION]", "[LOCATION]", "[WORKLOAD]");
@@ -831,7 +904,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   String name = WorkloadName.of("[ORGANIZATION]", "[LOCATION]", "[WORKLOAD]").toString();
@@ -861,7 +934,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   GetWorkloadRequest request =
@@ -881,7 +954,13 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets Assured Workload associated with a CRM Node
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWorkload(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Gets Assured Workload associated with a CRM Node
    *
    * <p>Sample code:
    *
@@ -890,7 +969,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   GetWorkloadRequest request =
@@ -919,7 +998,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   String project = "project-309310695";
@@ -957,7 +1036,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   AnalyzeWorkloadMoveRequest request =
@@ -976,7 +1055,14 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Analyze if the source Assured Workloads can be moved to the target Assured Workload
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code analyzeWorkloadMove(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Analyze if the source Assured Workloads can be moved to the target Assured Workload
    *
    * <p>Sample code:
    *
@@ -985,7 +1071,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   AnalyzeWorkloadMoveRequest request =
@@ -1013,7 +1099,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   LocationName parent = LocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -1046,7 +1132,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   String parent = LocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
@@ -1076,7 +1162,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   ListWorkloadsRequest request =
@@ -1110,7 +1196,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   ListWorkloadsRequest request =
@@ -1136,7 +1222,14 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Assured Workloads under a CRM Node.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWorkloads(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AssuredWorkloadsServiceSettings}.
+   *
+   * <p>Lists Assured Workloads under a CRM Node.
    *
    * <p>Sample code:
    *
@@ -1145,7 +1238,7 @@ public class AssuredWorkloadsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AssuredWorkloadsServiceClient assuredWorkloadsServiceClient =
    *     AssuredWorkloadsServiceClient.create()) {
    *   ListWorkloadsRequest request =

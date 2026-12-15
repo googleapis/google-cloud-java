@@ -84,7 +84,8 @@ class ConnectionImplTest {
   private static final String SQL_QUERY =
       "SELECT  county, state_name FROM bigquery_test_dataset.large_data_testing_table limit 2";
   private static final String DRY_RUN_SQL =
-      "SELECT  county, state_name FROM bigquery_test_dataset.large_data_testing_table where country = ?";
+      "SELECT  county, state_name FROM bigquery_test_dataset.large_data_testing_table where country"
+          + " = ?";
   private static final int DEFAULT_PAGE_SIZE = 10000;
   private ConnectionSettings connectionSettings;
   private static final Schema QUERY_SCHEMA =

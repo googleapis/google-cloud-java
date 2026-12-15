@@ -35,22 +35,151 @@ import java.util.Objects;
 import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
-/** A failure code specific to an HTTP call. */
+/**
+ * {@link StatusCode} implementation for HTTP/JSON calls.
+ *
+ * <p>For HTTP error responses, GAX derives {@link #getCode()} from the numeric HTTP status code via
+ * {@link #of(int)} rather than from the JSON error body's {@code status} string. Because multiple
+ * canonical codes share the same HTTP status, mapping from an HTTP status code always picks one
+ * canonical code:
+ *
+ * <table>
+ *   <caption>HTTP status code to {@link StatusCode.Code} mapping</caption>
+ *   <thead>
+ *     <tr>
+ *       <th>HTTP status code</th>
+ *       <th>Mapped {@link StatusCode.Code}</th>
+ *       <th>Notes</th>
+ *     </tr>
+ *   </thead>
+ *   <tbody>
+ *     <tr>
+ *       <td>200-299</td>
+ *       <td>{@link StatusCode.Code#OK}</td>
+ *       <td>Success responses</td>
+ *     </tr>
+ *     <tr>
+ *       <td>400</td>
+ *       <td>{@link StatusCode.Code#INVALID_ARGUMENT}</td>
+ *       <td>Also used by {@link StatusCode.Code#FAILED_PRECONDITION} and {@link
+ *           StatusCode.Code#OUT_OF_RANGE}.</td>
+ *     </tr>
+ *     <tr>
+ *       <td>401</td>
+ *       <td>{@link StatusCode.Code#UNAUTHENTICATED}</td>
+ *       <td></td>
+ *     </tr>
+ *     <tr>
+ *       <td>403</td>
+ *       <td>{@link StatusCode.Code#PERMISSION_DENIED}</td>
+ *       <td></td>
+ *     </tr>
+ *     <tr>
+ *       <td>404</td>
+ *       <td>{@link StatusCode.Code#NOT_FOUND}</td>
+ *       <td></td>
+ *     </tr>
+ *     <tr>
+ *       <td>409</td>
+ *       <td>{@link StatusCode.Code#ABORTED}</td>
+ *       <td>Also used by {@link StatusCode.Code#ALREADY_EXISTS}.</td>
+ *     </tr>
+ *     <tr>
+ *       <td>416</td>
+ *       <td>{@link StatusCode.Code#OUT_OF_RANGE}</td>
+ *       <td></td>
+ *     </tr>
+ *     <tr>
+ *       <td>429</td>
+ *       <td>{@link StatusCode.Code#RESOURCE_EXHAUSTED}</td>
+ *       <td></td>
+ *     </tr>
+ *     <tr>
+ *       <td>499</td>
+ *       <td>{@link StatusCode.Code#CANCELLED}</td>
+ *       <td></td>
+ *     </tr>
+ *     <tr>
+ *       <td>Other 4xx (such as 405 or 412)</td>
+ *       <td>{@link StatusCode.Code#FAILED_PRECONDITION}</td>
+ *       <td>All other 400-499 codes</td>
+ *     </tr>
+ *     <tr>
+ *       <td>501</td>
+ *       <td>{@link StatusCode.Code#UNIMPLEMENTED}</td>
+ *       <td></td>
+ *     </tr>
+ *     <tr>
+ *       <td>503</td>
+ *       <td>{@link StatusCode.Code#UNAVAILABLE}</td>
+ *       <td></td>
+ *     </tr>
+ *     <tr>
+ *       <td>504</td>
+ *       <td>{@link StatusCode.Code#DEADLINE_EXCEEDED}</td>
+ *       <td></td>
+ *     </tr>
+ *     <tr>
+ *       <td>500, 502, and other 5xx</td>
+ *       <td>{@link StatusCode.Code#INTERNAL}</td>
+ *       <td>Also used by {@link StatusCode.Code#UNKNOWN} and {@link
+ *           StatusCode.Code#DATA_LOSS}. HTTP 502 maps to {@code INTERNAL} rather than {@link
+ *           StatusCode.Code#UNAVAILABLE}, so it is typically not retried by default.</td>
+ *     </tr>
+ *     <tr>
+ *       <td>All other codes (such as 3xx redirects)</td>
+ *       <td>{@link StatusCode.Code#UNKNOWN}</td>
+ *       <td>Codes outside 2xx, 4xx, and 5xx</td>
+ *     </tr>
+ *   </tbody>
+ * </table>
+ *
+ * <p>For HTTP error responses, call {@link #getTransportCode()} to inspect the raw numeric HTTP
+ * status returned by the server, and inspect {@link
+ * com.google.api.gax.rpc.ApiException#getErrorDetails() ApiException.getErrorDetails()} or {@code
+ * ApiException.getMessage()} to distinguish errors that share an HTTP status.
+ *
+ * <p>For failures without an HTTP response (such as a network {@code IOException} or local
+ * cancellation), GAX creates {@code HttpJsonStatusCode} from a canonical {@link StatusCode.Code}
+ * (for example, non-retryable {@link StatusCode.Code#UNKNOWN} for {@code IOException}), so {@link
+ * #getTransportCode()} returns that code's default HTTP status (such as {@code 500}) rather than a
+ * server response. Check {@code ApiException.getCause()} to tell network errors apart from server
+ * HTTP 500 responses.
+ *
+ * <p>For the JSON error response format and canonical HTTP status mappings, see <a
+ * href="https://google.aip.dev/193#http11json-representation">AIP-193: HTTP/1.1+JSON
+ * representation</a> and <a
+ * href="https://docs.cloud.google.com/java/docs/reference/proto-google-common-protos/latest/com.google.rpc.Code">google.rpc.Code</a>.
+ */
 @NullMarked
 @InternalExtensionOnly
 public class HttpJsonStatusCode implements StatusCode {
   private final int httpStatus;
   private final Code statusCode;
 
-  /** Creates a new instance with the given status code. */
+  /**
+   * Creates a new instance from a numeric HTTP status code, mapping it to the corresponding {@link
+   * StatusCode.Code} using the rules described in the class documentation.
+   */
   public static HttpJsonStatusCode of(int httpStatus) {
     return new HttpJsonStatusCode(httpStatus, httpStatusToStatusCode(httpStatus));
   }
 
+  /**
+   * Creates a new instance from a canonical {@link StatusCode.Code} using its default HTTP status
+   * code from {@link StatusCode.Code#getHttpStatusCode()}.
+   */
   public static HttpJsonStatusCode of(Code statusCode) {
     return new HttpJsonStatusCode(statusCode.getHttpStatusCode(), statusCode);
   }
 
+  /**
+   * Creates a new instance from a {@code com.google.rpc.Code} value using its canonical {@link
+   * StatusCode.Code} and default HTTP status code.
+   *
+   * @throws IllegalArgumentException if {@code rpcCode} is unrecognized (such as {@code
+   *     Code.UNRECOGNIZED})
+   */
   public static HttpJsonStatusCode of(com.google.rpc.Code rpcCode) {
     return HttpJsonStatusCode.of(rpcCodeToStatusCode(rpcCode));
   }
@@ -140,7 +269,10 @@ public class HttpJsonStatusCode implements StatusCode {
     return statusCode;
   }
 
-  /** Returns the status code from the http call. */
+  /**
+   * Returns the numeric HTTP status code from the HTTP response, or the default HTTP status for the
+   * canonical {@link StatusCode.Code} when created without an HTTP response.
+   */
   @Override
   public Integer getTransportCode() {
     return httpStatus;

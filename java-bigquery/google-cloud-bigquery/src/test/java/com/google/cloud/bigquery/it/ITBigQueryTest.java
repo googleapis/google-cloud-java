@@ -33,6 +33,7 @@ import static org.junit.jupiter.api.Assertions.fail;
 
 import com.google.api.client.util.IOUtils;
 import com.google.api.gax.paging.Page;
+import com.google.auth.Credentials;
 import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.Date;
@@ -208,7 +209,6 @@ import java.util.logging.Logger;
 import org.apache.arrow.vector.VectorSchemaRoot;
 import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeAll;
-import org.junit.jupiter.api.Disabled;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.Timeout;
 import org.threeten.extra.PeriodDuration;
@@ -1079,6 +1079,14 @@ class ITBigQueryTest {
     return prefix + UUID.randomUUID().toString().substring(0, 8);
   }
 
+  private static Identity getTestIamIdentity() {
+    Credentials credentials = bigquery.getOptions().getCredentials();
+    if (credentials instanceof ServiceAccountCredentials) {
+      return Identity.serviceAccount(((ServiceAccountCredentials) credentials).getClientEmail());
+    }
+    return Identity.projectViewer(PROJECT_ID);
+  }
+
   @BeforeAll
   static void beforeClass() throws InterruptedException, IOException {
     RemoteBigQueryHelper bigqueryHelper = RemoteBigQueryHelper.create();
@@ -1361,7 +1369,7 @@ class ITBigQueryTest {
         ImmutableList.of(
             Acl.of(new Acl.Group("projectOwners"), Acl.Role.OWNER),
             Acl.of(new Acl.User(credentials.getClientEmail()), Acl.Role.OWNER),
-            Acl.of(new Acl.IamMember("allUsers"), Acl.Role.READER));
+            Acl.of(Acl.Group.ofProjectReaders(), Acl.Role.READER));
     Dataset remoteDataset = dataset.toBuilder().setAcl(acl).build().update();
     assertNotNull(remoteDataset);
     assertEquals(3, remoteDataset.getAcl().size());
@@ -2605,25 +2613,28 @@ class ITBigQueryTest {
         StandardTableDefinition.newBuilder().setSchema(TABLE_SCHEMA).build();
 
     bigquery.create(TableInfo.of(tableId, tableDefinition));
+    try {
+      // Check we have some of the expected default permissions as we created the table.
+      List<String> checkedPerms =
+          ImmutableList.<String>of(
+              "bigquery.tables.get", "bigquery.tables.getData", "bigquery.tables.update");
+      List<String> grantedPerms = bigquery.testIamPermissions(tableId, checkedPerms);
+      assertEquals(checkedPerms, grantedPerms);
 
-    // Check we have some of the expected default permissions as we created the table.
-    List<String> checkedPerms =
-        ImmutableList.<String>of(
-            "bigquery.tables.get", "bigquery.tables.getData", "bigquery.tables.update");
-    List<String> grantedPerms = bigquery.testIamPermissions(tableId, checkedPerms);
-    assertEquals(checkedPerms, grantedPerms);
-
-    // get and modify policy
-    Policy policy = bigquery.getIamPolicy(tableId);
-    Policy editedPolicy =
-        policy.toBuilder()
-            .addIdentity(Role.of("roles/bigquery.dataViewer"), Identity.allUsers())
-            .build();
-    Policy updatedPolicy = bigquery.setIamPolicy(tableId, editedPolicy);
-    // We should have a different etag, so the policies aren't strictly equal
-    assertNotEquals(updatedPolicy, editedPolicy);
-    // However, the bindings should be.
-    assertEquals(updatedPolicy.getBindingsList(), editedPolicy.getBindingsList());
+      // get and modify policy
+      Policy policy = bigquery.getIamPolicy(tableId);
+      Policy editedPolicy =
+          policy.toBuilder()
+              .addIdentity(Role.of("roles/bigquery.dataViewer"), getTestIamIdentity())
+              .build();
+      Policy updatedPolicy = bigquery.setIamPolicy(tableId, editedPolicy);
+      // We should have a different etag, so the policies aren't strictly equal
+      assertNotEquals(updatedPolicy, editedPolicy);
+      // However, the bindings should be.
+      assertEquals(updatedPolicy.getBindingsList(), editedPolicy.getBindingsList());
+    } finally {
+      bigquery.delete(tableId);
+    }
   }
 
   @Test
@@ -3419,44 +3430,47 @@ class ITBigQueryTest {
   void testAuthorizeDataset() {
     String datasetName = RemoteBigQueryHelper.generateDatasetName();
     DatasetId datasetId = DatasetId.of(PROJECT_ID, datasetName);
+    String authorizedDatasetName = RemoteBigQueryHelper.generateDatasetName();
+    DatasetId authorizedDatasetId = DatasetId.of(PROJECT_ID, authorizedDatasetName);
     List<String> targetTypes = ImmutableList.of("VIEWS");
     // Specify the acl which will be shared to the authorized dataset
     List<Acl> acl =
         ImmutableList.of(
             Acl.of(new Acl.Group("projectOwners"), Acl.Role.OWNER),
-            Acl.of(new Acl.IamMember("allUsers"), Acl.Role.READER));
-    DatasetInfo datasetInfo =
-        DatasetInfo.newBuilder(datasetId).setAcl(acl).setDescription("shared Dataset").build();
-    Dataset sharedDataset = bigquery.create(datasetInfo);
-    assertNotNull(sharedDataset);
-    assertEquals("shared Dataset", sharedDataset.getDescription());
-    // Get the current metadata for the dataset you want to share by calling the datasets.get method
-    List<Acl> sharedDatasetAcl = new ArrayList<>(sharedDataset.getAcl());
+            Acl.of(Acl.Group.ofProjectReaders(), Acl.Role.READER));
+    try {
+      DatasetInfo datasetInfo =
+          DatasetInfo.newBuilder(datasetId).setAcl(acl).setDescription("shared Dataset").build();
+      Dataset sharedDataset = bigquery.create(datasetInfo);
+      assertNotNull(sharedDataset);
+      assertEquals("shared Dataset", sharedDataset.getDescription());
+      // Get the current metadata for the dataset you want to share by calling the datasets.get
+      // method
+      List<Acl> sharedDatasetAcl = new ArrayList<>(sharedDataset.getAcl());
 
-    // Create a new dataset to be authorized
-    String authorizedDatasetName = RemoteBigQueryHelper.generateDatasetName();
-    DatasetId authorizedDatasetId = DatasetId.of(PROJECT_ID, authorizedDatasetName);
-    DatasetInfo authorizedDatasetInfo =
-        DatasetInfo.newBuilder(authorizedDatasetId)
-            .setDescription("new Dataset to be authorized by the sharedDataset")
-            .build();
-    Dataset authorizedDataset = bigquery.create(authorizedDatasetInfo);
-    assertNotNull(authorizedDataset);
-    assertEquals(
-        "new Dataset to be authorized by the sharedDataset", authorizedDataset.getDescription());
+      // Create a new dataset to be authorized
+      DatasetInfo authorizedDatasetInfo =
+          DatasetInfo.newBuilder(authorizedDatasetId)
+              .setDescription("new Dataset to be authorized by the sharedDataset")
+              .build();
+      Dataset authorizedDataset = bigquery.create(authorizedDatasetInfo);
+      assertNotNull(authorizedDataset);
+      assertEquals(
+          "new Dataset to be authorized by the sharedDataset", authorizedDataset.getDescription());
 
-    // Add the new DatasetAccessEntry object to the existing sharedDatasetAcl list
-    DatasetAclEntity datasetEntity = new DatasetAclEntity(authorizedDatasetId, targetTypes);
-    sharedDatasetAcl.add(Acl.of(datasetEntity));
+      // Add the new DatasetAccessEntry object to the existing sharedDatasetAcl list
+      DatasetAclEntity datasetEntity = new DatasetAclEntity(authorizedDatasetId, targetTypes);
+      sharedDatasetAcl.add(Acl.of(datasetEntity));
 
-    // Update the dataset with the added authorization
-    Dataset updatedDataset = sharedDataset.toBuilder().setAcl(sharedDatasetAcl).build().update();
+      // Update the dataset with the added authorization
+      Dataset updatedDataset = sharedDataset.toBuilder().setAcl(sharedDatasetAcl).build().update();
 
-    // Verify that the authorized dataset has been added
-    assertEquals(sharedDatasetAcl, updatedDataset.getAcl());
-
-    RemoteBigQueryHelper.forceDelete(bigquery, datasetName);
-    RemoteBigQueryHelper.forceDelete(bigquery, authorizedDatasetName);
+      // Verify that the authorized dataset has been added
+      assertEquals(sharedDatasetAcl, updatedDataset.getAcl());
+    } finally {
+      RemoteBigQueryHelper.forceDelete(bigquery, datasetName);
+      RemoteBigQueryHelper.forceDelete(bigquery, authorizedDatasetName);
+    }
   }
 
   /* TODO(prasmish): replicate the entire test case for executeSelect */
@@ -3594,11 +3608,13 @@ class ITBigQueryTest {
     assertNotNull(statistics.getQueryPlan());
   }
 
-  @Disabled("Flaky test: b/574587826")
   @Test
   void testQueryStatistics() throws InterruptedException {
-    // Use CURRENT_TIMESTAMP to avoid potential caching.
-    String query = "SELECT CURRENT_TIMESTAMP() AS ts";
+    // Run a lightweight, self-contained 0-byte compute query with caching disabled so BigQuery
+    // executes real slot work. A scalar-only query such as SELECT CURRENT_TIMESTAMP() can finish
+    // in under 1 ms of slot time on BigQuery's short-query path and legitimately report 0
+    // totalSlotMs.
+    String query = "SELECT SUM(x) AS total FROM UNNEST(GENERATE_ARRAY(1, 1000000)) AS x";
     QueryJobConfiguration config =
         QueryJobConfiguration.newBuilder(query)
             .setDefaultDataset(DatasetId.of(DATASET))

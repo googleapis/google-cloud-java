@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
  *     HostProjectRegistrationServiceClient.create()) {
  *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -76,7 +76,7 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> CreateHostProjectRegistration</td>
- *      <td><p> Create a host project registration. A Google cloud project can be registered as a host project if it is not attached as a runtime project to another host project. A project can be registered as a host project only once. Subsequent register calls for the same project will fail.</td>
+ *      <td><p> Create a host project registration. A Google cloud project can be registered as a host project if it is not attached as a runtime project to another host project. A project can have only one host project registration at a time. Subsequent register calls for the same project will fail until the existing registration is deleted.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -134,7 +134,9 @@ import org.jspecify.annotations.Nullable;
  *    </tr>
  *    <tr>
  *      <td><p> ListLocations</td>
- *      <td><p> Lists information about the supported locations for this service.</td>
+ *      <td><p> Lists information about the supported locations for this service.
+ * <p> This method lists locations based on the resource scope provided inthe [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field: &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If `name` follows the format`projects/{project}`, the method lists locations visible to thatspecific project. This includes public, private, or otherproject-specific locations enabled for the project.
+ * <p> For gRPC and client library implementations, the resource name ispassed as the `name` field. For direct service calls, the resourcename isincorporated into the request path based on the specific serviceimplementation and version.</td>
  *      <td>
  *      <p>Request object method variants only take one parameter, a request object, which must be constructed before the call.</p>
  *      <ul>
@@ -166,8 +168,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * HostProjectRegistrationServiceSettings to create(). For example:
@@ -179,13 +182,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * HostProjectRegistrationServiceSettings hostProjectRegistrationServiceSettings =
  *     HostProjectRegistrationServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
  *     HostProjectRegistrationServiceClient.create(hostProjectRegistrationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * hostProjectRegistrationServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -195,11 +201,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * HostProjectRegistrationServiceSettings hostProjectRegistrationServiceSettings =
  *     HostProjectRegistrationServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
  *     HostProjectRegistrationServiceClient.create(hostProjectRegistrationServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * hostProjectRegistrationServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -263,8 +272,9 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Create a host project registration. A Google cloud project can be registered as a host project
-   * if it is not attached as a runtime project to another host project. A project can be registered
-   * as a host project only once. Subsequent register calls for the same project will fail.
+   * if it is not attached as a runtime project to another host project. A project can have only one
+   * host project registration at a time. Subsequent register calls for the same project will fail
+   * until the existing registration is deleted.
    *
    * <p>Sample code:
    *
@@ -273,7 +283,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -311,8 +321,9 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Create a host project registration. A Google cloud project can be registered as a host project
-   * if it is not attached as a runtime project to another host project. A project can be registered
-   * as a host project only once. Subsequent register calls for the same project will fail.
+   * if it is not attached as a runtime project to another host project. A project can have only one
+   * host project registration at a time. Subsequent register calls for the same project will fail
+   * until the existing registration is deleted.
    *
    * <p>Sample code:
    *
@@ -321,7 +332,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -359,8 +370,9 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
    * Create a host project registration. A Google cloud project can be registered as a host project
-   * if it is not attached as a runtime project to another host project. A project can be registered
-   * as a host project only once. Subsequent register calls for the same project will fail.
+   * if it is not attached as a runtime project to another host project. A project can have only one
+   * host project registration at a time. Subsequent register calls for the same project will fail
+   * until the existing registration is deleted.
    *
    * <p>Sample code:
    *
@@ -369,7 +381,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   CreateHostProjectRegistrationRequest request =
@@ -393,9 +405,17 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create a host project registration. A Google cloud project can be registered as a host project
-   * if it is not attached as a runtime project to another host project. A project can be registered
-   * as a host project only once. Subsequent register calls for the same project will fail.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createHostProjectRegistration(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link HostProjectRegistrationServiceSettings}.
+   *
+   * <p>Create a host project registration. A Google cloud project can be registered as a host
+   * project if it is not attached as a runtime project to another host project. A project can have
+   * only one host project registration at a time. Subsequent register calls for the same project
+   * will fail until the existing registration is deleted.
    *
    * <p>Sample code:
    *
@@ -404,7 +424,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   CreateHostProjectRegistrationRequest request =
@@ -438,7 +458,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   HostProjectRegistrationName name =
@@ -472,7 +492,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   String name =
@@ -504,7 +524,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   GetHostProjectRegistrationRequest request =
@@ -529,7 +549,14 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a host project registration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getHostProjectRegistration(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link HostProjectRegistrationServiceSettings}.
+   *
+   * <p>Get a host project registration.
    *
    * <p>Sample code:
    *
@@ -538,7 +565,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   GetHostProjectRegistrationRequest request =
@@ -573,7 +600,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -608,7 +635,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -641,7 +668,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   ListHostProjectRegistrationsRequest request =
@@ -678,7 +705,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   ListHostProjectRegistrationsRequest request =
@@ -708,7 +735,14 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists host project registrations.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listHostProjectRegistrations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link HostProjectRegistrationServiceSettings}.
+   *
+   * <p>Lists host project registrations.
    *
    * <p>Sample code:
    *
@@ -717,7 +751,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   ListHostProjectRegistrationsRequest request =
@@ -756,6 +790,18 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -763,7 +809,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -791,6 +837,18 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
   /**
    * Lists information about the supported locations for this service.
    *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -798,7 +856,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -824,7 +882,26 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link HostProjectRegistrationServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
+   *
+   * <p>This method lists locations based on the resource scope provided inthe
+   * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
+   * &#42;&#42;&#42;Global locations&#42;&#42;: If `name` is empty, the method lists thepublic
+   * locations available to all projects. &#42; &#42;&#42;Project-specificlocations&#42;&#42;: If
+   * `name` follows the format`projects/{project}`, the method lists locations visible to
+   * thatspecific project. This includes public, private, or otherproject-specific locations enabled
+   * for the project.
+   *
+   * <p>For gRPC and client library implementations, the resource name ispassed as the `name` field.
+   * For direct service calls, the resourcename isincorporated into the request path based on the
+   * specific serviceimplementation and version.
    *
    * <p>Sample code:
    *
@@ -833,7 +910,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -874,7 +951,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -891,7 +968,13 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HostProjectRegistrationServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -900,7 +983,7 @@ public class HostProjectRegistrationServiceClient implements BackgroundResource 
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HostProjectRegistrationServiceClient hostProjectRegistrationServiceClient =
    *     HostProjectRegistrationServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();

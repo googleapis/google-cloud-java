@@ -63,7 +63,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
  *     OrganizationAddressGroupServiceClient.create()) {
  *   AddressGroupName name =
@@ -131,7 +131,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAddressGroupAsync(CreateAddressGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAddressGroupAsync(LocationName parent, AddressGroup addressGroup, String addressGroupId)
  *           <li><p> createAddressGroupAsync(OrganizationLocationName parent, AddressGroup addressGroup, String addressGroupId)
@@ -152,7 +152,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAddressGroupAsync(UpdateAddressGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAddressGroupAsync(AddressGroup addressGroup, FieldMask updateMask)
  *      </ul>
@@ -171,7 +171,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> addAddressGroupItemsAsync(AddAddressGroupItemsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> addAddressGroupItemsAsync(AddressGroupName addressGroup, List&lt;String&gt; items)
  *           <li><p> addAddressGroupItemsAsync(String addressGroup, List&lt;String&gt; items)
@@ -191,7 +191,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeAddressGroupItemsAsync(RemoveAddressGroupItemsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeAddressGroupItemsAsync(AddressGroupName addressGroup, List&lt;String&gt; items)
  *           <li><p> removeAddressGroupItemsAsync(String addressGroup, List&lt;String&gt; items)
@@ -211,7 +211,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> cloneAddressGroupItemsAsync(CloneAddressGroupItemsRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cloneAddressGroupItemsAsync(AddressGroupName addressGroup, AddressGroupName sourceAddressGroup)
  *           <li><p> cloneAddressGroupItemsAsync(AddressGroupName addressGroup, String sourceAddressGroup)
@@ -233,7 +233,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAddressGroupAsync(DeleteAddressGroupRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAddressGroupAsync(AddressGroupName name)
  *           <li><p> deleteAddressGroupAsync(String name)
@@ -345,8 +345,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * OrganizationAddressGroupServiceSettings to create(). For example:
@@ -358,13 +359,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OrganizationAddressGroupServiceSettings organizationAddressGroupServiceSettings =
  *     OrganizationAddressGroupServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
  *     OrganizationAddressGroupServiceClient.create(organizationAddressGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationAddressGroupServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -374,11 +378,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OrganizationAddressGroupServiceSettings organizationAddressGroupServiceSettings =
  *     OrganizationAddressGroupServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
  *     OrganizationAddressGroupServiceClient.create(organizationAddressGroupServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * organizationAddressGroupServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -461,7 +468,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -495,7 +502,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -527,7 +534,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListAddressGroupsRequest request =
@@ -562,7 +569,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListAddressGroupsRequest request =
@@ -590,7 +597,14 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists address groups in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAddressGroups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Lists address groups in a given project and location.
    *
    * <p>Sample code:
    *
@@ -599,7 +613,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListAddressGroupsRequest request =
@@ -641,7 +655,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName name =
@@ -672,7 +686,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String name =
@@ -703,7 +717,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   GetAddressGroupRequest request =
@@ -726,7 +740,13 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single address group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAddressGroup(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Gets details of a single address group.
    *
    * <p>Sample code:
    *
@@ -735,7 +755,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   GetAddressGroupRequest request =
@@ -760,6 +780,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Creates a new address group in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -767,7 +797,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -786,7 +816,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * @param addressGroupId Required. Short name of the AddressGroup resource to be created. This
    *     value should be 1-63 characters long, containing only letters, numbers, hyphens, and
    *     underscores, and should not start with a number. E.g. "authz_policy".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> createAddressGroupAsync(
       @Nullable LocationName parent, AddressGroup addressGroup, String addressGroupId) {
@@ -803,6 +832,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Creates a new address group in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -810,7 +849,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
@@ -829,7 +868,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * @param addressGroupId Required. Short name of the AddressGroup resource to be created. This
    *     value should be 1-63 characters long, containing only letters, numbers, hyphens, and
    *     underscores, and should not start with a number. E.g. "authz_policy".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> createAddressGroupAsync(
       @Nullable OrganizationLocationName parent, AddressGroup addressGroup, String addressGroupId) {
@@ -846,6 +884,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Creates a new address group in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -853,7 +901,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -872,7 +920,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * @param addressGroupId Required. Short name of the AddressGroup resource to be created. This
    *     value should be 1-63 characters long, containing only letters, numbers, hyphens, and
    *     underscores, and should not start with a number. E.g. "authz_policy".
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> createAddressGroupAsync(
       String parent, AddressGroup addressGroup, String addressGroupId) {
@@ -889,6 +936,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Creates a new address group in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -896,7 +953,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   CreateAddressGroupRequest request =
@@ -912,7 +969,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> createAddressGroupAsync(
       CreateAddressGroupRequest request) {
@@ -921,7 +977,17 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new address group in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAddressGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationAddressGroupServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Creates a new address group in a given project and location.
    *
    * <p>Sample code:
    *
@@ -930,7 +996,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   CreateAddressGroupRequest request =
@@ -956,7 +1022,15 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new address group in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAddressGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Creates a new address group in a given project and location.
    *
    * <p>Sample code:
    *
@@ -965,7 +1039,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   CreateAddressGroupRequest request =
@@ -990,6 +1064,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Updates parameters of an address group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -997,7 +1081,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroup addressGroup = AddressGroup.newBuilder().build();
@@ -1014,7 +1098,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    *     AddressGroup resource by the update. The fields specified in the update_mask are relative
    *     to the resource, not the full request. A field will be overwritten if it is in the mask. If
    *     the user does not provide a mask then all fields will be overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> updateAddressGroupAsync(
       AddressGroup addressGroup, FieldMask updateMask) {
@@ -1030,6 +1113,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Updates parameters of an address group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1037,7 +1130,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   UpdateAddressGroupRequest request =
@@ -1052,7 +1145,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> updateAddressGroupAsync(
       UpdateAddressGroupRequest request) {
@@ -1061,7 +1153,17 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates parameters of an address group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAddressGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationAddressGroupServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Updates parameters of an address group.
    *
    * <p>Sample code:
    *
@@ -1070,7 +1172,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   UpdateAddressGroupRequest request =
@@ -1095,7 +1197,15 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates parameters of an address group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAddressGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Updates parameters of an address group.
    *
    * <p>Sample code:
    *
@@ -1104,7 +1214,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   UpdateAddressGroupRequest request =
@@ -1128,6 +1238,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Adds items to an address group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1135,7 +1255,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
@@ -1152,7 +1272,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * @param addressGroup Required. A name of the AddressGroup to add items to. Must be in the format
    *     `projects|organization/&#42;/locations/{location}/addressGroups/&#42;`.
    * @param items Required. List of items to add.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> addAddressGroupItemsAsync(
       @Nullable AddressGroupName addressGroup, List<String> items) {
@@ -1168,6 +1287,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Adds items to an address group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1175,7 +1304,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String addressGroup =
@@ -1193,7 +1322,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * @param addressGroup Required. A name of the AddressGroup to add items to. Must be in the format
    *     `projects|organization/&#42;/locations/{location}/addressGroups/&#42;`.
    * @param items Required. List of items to add.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> addAddressGroupItemsAsync(
       String addressGroup, List<String> items) {
@@ -1209,6 +1337,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Adds items to an address group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1216,7 +1354,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddAddressGroupItemsRequest request =
@@ -1234,7 +1372,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> addAddressGroupItemsAsync(
       AddAddressGroupItemsRequest request) {
@@ -1243,7 +1380,17 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds items to an address group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code addAddressGroupItemsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationAddressGroupServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Adds items to an address group.
    *
    * <p>Sample code:
    *
@@ -1252,7 +1399,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddAddressGroupItemsRequest request =
@@ -1280,7 +1427,15 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds items to an address group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code addAddressGroupItemsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Adds items to an address group.
    *
    * <p>Sample code:
    *
@@ -1289,7 +1444,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddAddressGroupItemsRequest request =
@@ -1317,6 +1472,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Removes items from an address group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1324,7 +1489,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
@@ -1341,7 +1506,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * @param addressGroup Required. A name of the AddressGroup to remove items from. Must be in the
    *     format `projects|organization/&#42;/locations/{location}/addressGroups/&#42;`.
    * @param items Required. List of items to remove.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> removeAddressGroupItemsAsync(
       @Nullable AddressGroupName addressGroup, List<String> items) {
@@ -1357,6 +1521,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Removes items from an address group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1364,7 +1538,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String addressGroup =
@@ -1382,7 +1556,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * @param addressGroup Required. A name of the AddressGroup to remove items from. Must be in the
    *     format `projects|organization/&#42;/locations/{location}/addressGroups/&#42;`.
    * @param items Required. List of items to remove.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> removeAddressGroupItemsAsync(
       String addressGroup, List<String> items) {
@@ -1398,6 +1571,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Removes items from an address group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1405,7 +1588,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   RemoveAddressGroupItemsRequest request =
@@ -1423,7 +1606,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> removeAddressGroupItemsAsync(
       RemoveAddressGroupItemsRequest request) {
@@ -1432,7 +1614,17 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes items from an address group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code removeAddressGroupItemsAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationAddressGroupServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Removes items from an address group.
    *
    * <p>Sample code:
    *
@@ -1441,7 +1633,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   RemoveAddressGroupItemsRequest request =
@@ -1469,7 +1661,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes items from an address group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code removeAddressGroupItemsAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Removes items from an address group.
    *
    * <p>Sample code:
    *
@@ -1478,7 +1679,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   RemoveAddressGroupItemsRequest request =
@@ -1508,6 +1709,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Clones items from one address group to another.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1515,7 +1726,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
@@ -1534,7 +1745,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * @param addressGroup Required. A name of the AddressGroup to clone items to. Must be in the
    *     format `projects|organization/&#42;/locations/{location}/addressGroups/&#42;`.
    * @param sourceAddressGroup Required. Source address group to clone items from.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> cloneAddressGroupItemsAsync(
       @Nullable AddressGroupName addressGroup, @Nullable AddressGroupName sourceAddressGroup) {
@@ -1551,6 +1761,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Clones items from one address group to another.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1558,7 +1778,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
@@ -1578,7 +1798,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * @param addressGroup Required. A name of the AddressGroup to clone items to. Must be in the
    *     format `projects|organization/&#42;/locations/{location}/addressGroups/&#42;`.
    * @param sourceAddressGroup Required. Source address group to clone items from.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> cloneAddressGroupItemsAsync(
       @Nullable AddressGroupName addressGroup, String sourceAddressGroup) {
@@ -1594,6 +1813,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Clones items from one address group to another.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1601,7 +1830,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String addressGroup =
@@ -1621,7 +1850,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * @param addressGroup Required. A name of the AddressGroup to clone items to. Must be in the
    *     format `projects|organization/&#42;/locations/{location}/addressGroups/&#42;`.
    * @param sourceAddressGroup Required. Source address group to clone items from.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> cloneAddressGroupItemsAsync(
       String addressGroup, @Nullable AddressGroupName sourceAddressGroup) {
@@ -1638,6 +1866,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Clones items from one address group to another.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1645,7 +1883,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String addressGroup =
@@ -1666,7 +1904,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * @param addressGroup Required. A name of the AddressGroup to clone items to. Must be in the
    *     format `projects|organization/&#42;/locations/{location}/addressGroups/&#42;`.
    * @param sourceAddressGroup Required. Source address group to clone items from.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> cloneAddressGroupItemsAsync(
       String addressGroup, String sourceAddressGroup) {
@@ -1682,6 +1919,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Clones items from one address group to another.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1689,7 +1936,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   CloneAddressGroupItemsRequest request =
@@ -1710,7 +1957,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AddressGroup, OperationMetadata> cloneAddressGroupItemsAsync(
       CloneAddressGroupItemsRequest request) {
@@ -1719,7 +1965,17 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Clones items from one address group to another.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code cloneAddressGroupItemsAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationAddressGroupServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Clones items from one address group to another.
    *
    * <p>Sample code:
    *
@@ -1728,7 +1984,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   CloneAddressGroupItemsRequest request =
@@ -1759,7 +2015,15 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Clones items from one address group to another.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code cloneAddressGroupItemsAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Clones items from one address group to another.
    *
    * <p>Sample code:
    *
@@ -1768,7 +2032,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   CloneAddressGroupItemsRequest request =
@@ -1801,6 +2065,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Deletes an address group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1808,7 +2082,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName name =
@@ -1820,7 +2094,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    *
    * @param name Required. A name of the AddressGroup to delete. Must be in the format
    *     `projects/&#42;/locations/{location}/addressGroups/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAddressGroupAsync(
       @Nullable AddressGroupName name) {
@@ -1835,6 +2108,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Deletes an address group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1842,7 +2125,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String name =
@@ -1855,7 +2138,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    *
    * @param name Required. A name of the AddressGroup to delete. Must be in the format
    *     `projects/&#42;/locations/{location}/addressGroups/&#42;`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAddressGroupAsync(String name) {
     DeleteAddressGroupRequest request =
@@ -1867,6 +2149,16 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
   /**
    * Deletes an address group.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1874,7 +2166,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   DeleteAddressGroupRequest request =
@@ -1890,7 +2182,6 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAddressGroupAsync(
       DeleteAddressGroupRequest request) {
@@ -1899,7 +2190,17 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an address group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAddressGroupAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationAddressGroupServiceSettings}, and keep this client open until the operation
+   * completes.
+   *
+   * <p>Deletes an address group.
    *
    * <p>Sample code:
    *
@@ -1908,7 +2209,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   DeleteAddressGroupRequest request =
@@ -1935,7 +2236,15 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an address group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAddressGroupAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Deletes an address group.
    *
    * <p>Sample code:
    *
@@ -1944,7 +2253,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   DeleteAddressGroupRequest request =
@@ -1977,7 +2286,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   AddressGroupName addressGroup =
@@ -2016,7 +2325,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   String addressGroup =
@@ -2054,7 +2363,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListAddressGroupReferencesRequest request =
@@ -2092,7 +2401,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListAddressGroupReferencesRequest request =
@@ -2124,7 +2433,14 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists references of an address group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAddressGroupReferences(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Lists references of an address group.
    *
    * <p>Sample code:
    *
@@ -2133,7 +2449,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListAddressGroupReferencesRequest request =
@@ -2192,7 +2508,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2239,7 +2555,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2265,7 +2581,14 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -2286,7 +2609,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2327,7 +2650,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2344,7 +2667,13 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -2353,7 +2682,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -2381,7 +2710,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -2406,7 +2735,13 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -2417,7 +2752,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -2452,7 +2787,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -2476,7 +2811,13 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -2486,7 +2827,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -2524,7 +2865,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -2549,8 +2890,15 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OrganizationAddressGroupServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -2563,7 +2911,7 @@ public class OrganizationAddressGroupServiceClient implements BackgroundResource
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OrganizationAddressGroupServiceClient organizationAddressGroupServiceClient =
    *     OrganizationAddressGroupServiceClient.create()) {
    *   TestIamPermissionsRequest request =

@@ -225,7 +225,7 @@ public class DatastoreCloudMonitoringExporterTest {
 
   @Test
   public void testCreateMetricServiceSettings_propagatesUniverseDomain() throws IOException {
-    String customUniverseDomain = "s3nsapis.fr";
+    String customUniverseDomain = "custom.example.com";
     MetricServiceSettings settings =
         DatastoreCloudMonitoringExporter.createMetricServiceSettings(
             NoCredentials.getInstance(), customUniverseDomain);

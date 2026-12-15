@@ -39,7 +39,9 @@ import com.google.api.gax.tracing.OpencensusTracerFactory;
 import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
 import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.ServiceDefaults;
 import com.google.cloud.ServiceOptions;
@@ -65,6 +67,7 @@ import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.cloud.spanner.v1.SpannerSettings;
 import com.google.cloud.spanner.v1.stub.SpannerStubSettings;
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.Ascii;
 import com.google.common.base.MoreObjects;
 import com.google.common.base.Preconditions;
 import com.google.common.base.Strings;
@@ -94,9 +97,11 @@ import io.opencensus.trace.Tracing;
 import io.opentelemetry.api.GlobalOpenTelemetry;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.trace.TracerProvider;
 import io.opentelemetry.sdk.OpenTelemetrySdk;
 import java.io.File;
 import java.io.IOException;
+import java.io.Serializable;
 import java.net.MalformedURLException;
 import java.net.URL;
 import java.nio.file.Files;
@@ -120,6 +125,7 @@ import java.util.logging.Level;
 import java.util.logging.Logger;
 import java.util.regex.Pattern;
 import javax.annotation.Nonnull;
+import javax.annotation.concurrent.GuardedBy;
 import org.jspecify.annotations.Nullable;
 
 /** Options for the Cloud Spanner service. */
@@ -146,6 +152,12 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
               + "(?:\\.[a-zA-Z0-9](?:[a-zA-Z0-9-]{0,61}[a-zA-Z0-9])?)*$");
   public static final String SPANNER_OMNI_PROJECT_ID = "default";
   public static final String DEFAULT_SPANNER_OMNI_INSTANCE_ID = "default";
+
+  /** Returns {@code true} if an emulator host is configured for a non-Omni Spanner instance. */
+  private static boolean isEmulatorConfigured(
+      @Nullable String emulatorHost, InstanceType instanceType) {
+    return !Strings.isNullOrEmpty(emulatorHost) && instanceType != InstanceType.OMNI;
+  }
 
   static final ImmutableSet<String> SCOPES =
       ImmutableSet.of(
@@ -327,9 +339,8 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   private final boolean enableGrpcGcpOtelMetrics;
   private final boolean enableChannelPoolBuiltInMetrics;
 
-  // Non-final so tests can observe the arguments passed to the process-wide metrics provider.
-  @VisibleForTesting
-  BuiltInMetricsProvider builtInMetricsProvider = BuiltInMetricsProvider.INSTANCE;
+  // Per-options metrics provider; non-final so tests can inject doubles or observe arguments.
+  @VisibleForTesting BuiltInMetricsProvider builtInMetricsProvider = new BuiltInMetricsProvider();
 
   /**
    * These are the default {@link QueryOptions} defined by the user on this {@link SpannerOptions}.
@@ -368,6 +379,31 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   private final boolean enableLocationApi;
   private final boolean enableExtendedTracing;
   private final boolean enableEndToEndTracing;
+  private final boolean enableBuiltInTracing;
+  private final double builtInTracingSamplingRate;
+  @Nullable private final String builtInTracingNotUsedReason;
+
+  private enum BuiltInTracingState {
+    NOT_CREATED,
+    IN_USE,
+    FAILED,
+    CLOSED
+  }
+
+  private static final class BuiltInTracingLock implements Serializable {
+    private static final long serialVersionUID = 1L;
+  }
+
+  private final Object builtInTracingLock = new BuiltInTracingLock();
+
+  @GuardedBy("builtInTracingLock")
+  @Nullable
+  private transient BuiltInTracingState builtInTracingState = BuiltInTracingState.NOT_CREATED;
+
+  @GuardedBy("builtInTracingLock")
+  @Nullable
+  private transient OpenTelemetrySdk builtInTracing;
+
   private final String monitoringHost;
   private final TransactionOptions defaultTransactionOptions;
   private final RequestOptions.ClientContext clientContext;
@@ -397,6 +433,33 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   private static final Object lock = new Object();
 
   private static volatile TracingFramework activeTracingFramework;
+
+  static final double DEFAULT_BUILT_IN_TRACING_SAMPLING_RATE = 0.01;
+
+  @Nullable
+  static Double parseBuiltInTracingSamplingRate(@Nullable String value) {
+    if (Strings.isNullOrEmpty(value)) {
+      return null;
+    }
+    try {
+      double samplingRate = Double.parseDouble(value);
+      return samplingRate >= 0.0 && samplingRate <= 1.0 ? samplingRate : null;
+    } catch (NumberFormatException exception) {
+      return null;
+    }
+  }
+
+  private static double getEnvironmentBuiltInTracingSamplingRate(boolean enableBuiltInTracing) {
+    String value = environment.getBuiltInTracingSamplingRate();
+    Double samplingRate = parseBuiltInTracingSamplingRate(value);
+    if (samplingRate != null) {
+      return samplingRate;
+    }
+    if (enableBuiltInTracing && !Strings.isNullOrEmpty(value)) {
+      BuiltInTracingProvider.INSTANCE.logInvalidSamplingRateOnce(value);
+    }
+    return DEFAULT_BUILT_IN_TRACING_SAMPLING_RATE;
+  }
 
   /** Interface that can be used to provide {@link CallCredentials} to {@link SpannerOptions}. */
   public interface CallCredentialsProvider {
@@ -854,7 +917,12 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
     @Override
     public Spanner create(SpannerOptions serviceOptions) {
-      return new SpannerImpl(serviceOptions);
+      try {
+        return new SpannerImpl(serviceOptions);
+      } catch (RuntimeException exception) {
+        serviceOptions.closeBuiltInTracing();
+        throw exception;
+      }
     }
   }
 
@@ -1002,6 +1070,9 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     while (baseConfigurator instanceof OmniSslChannelConfigurator) {
       baseConfigurator = ((OmniSslChannelConfigurator) baseConfigurator).getUserConfigurator();
     }
+    if (builder.usePlainText && !(baseConfigurator instanceof PlainTextChannelConfigurator)) {
+      baseConfigurator = new PlainTextChannelConfigurator(baseConfigurator);
+    }
     if (builder.omniSslContext != null) {
       this.channelConfigurator =
           new OmniSslChannelConfigurator(baseConfigurator, builder.omniSslContext);
@@ -1087,7 +1158,10 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       }
       this.mergedQueryOptions = ImmutableMap.copyOf(merged);
     }
-    callCredentialsProvider = builder.callCredentialsProvider;
+    // Always clear per-call credentials when usePlainText() is active, regardless of builder call
+    // order, to avoid sending credentials in cleartext. Emulator mode clears
+    // callCredentialsProvider in Builder.build(boolean) alongside plaintext transport.
+    callCredentialsProvider = builder.usePlainText ? null : builder.callCredentialsProvider;
     callContextConfigurator = builder.callContextConfigurator;
     asyncExecutorProvider = builder.asyncExecutorProvider;
     compressorName = builder.compressorName;
@@ -1118,8 +1192,12 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
         resolved = NoopMetricsProvider.INSTANCE;
       }
       enableBuiltInMetrics = false;
+    } else if (isEmulatorEnabled()) {
+      // The emulator has no Cloud Monitoring sink; report GCM as off so isEnableBuiltInMetrics()
+      // is truthful.
+      enableBuiltInMetrics = false;
     } else {
-      enableBuiltInMetrics = builder.enableBuiltInMetrics;
+      enableBuiltInMetrics = resolveBuiltInMetricsEnabled(builder);
     }
     resolvedMetricsProvider = resolved;
     // Enable location API when InstanceType is OMNI, unless explicitly disabled
@@ -1131,6 +1209,22 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       enableLocationApi = builder.enableLocationApi;
     }
     enableEndToEndTracing = builder.enableEndToEndTracing;
+    enableBuiltInTracing = builder.enableBuiltInTracing;
+    builtInTracingSamplingRate =
+        builder.builtInTracingSamplingRate == null
+            ? getEnvironmentBuiltInTracingSamplingRate(enableBuiltInTracing)
+            : builder.builtInTracingSamplingRate;
+    builtInTracingNotUsedReason = enableBuiltInTracing ? getBuiltInTracingNotUsedReason() : null;
+    if (enableBuiltInTracing) {
+      synchronized (lock) {
+        if (activeTracingFramework == null) {
+          activeTracingFramework =
+              builtInTracingNotUsedReason == null
+                  ? TracingFramework.OPEN_TELEMETRY
+                  : TracingFramework.OPEN_CENSUS;
+        }
+      }
+    }
     monitoringHost = builder.monitoringHost;
     defaultTransactionOptions = builder.defaultTransactionOptions;
     clientContext = builder.clientContext;
@@ -1141,6 +1235,92 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     }
     autoTaggingPackages = builder.autoTaggingPackages;
     autoTaggingTracerLimit = builder.autoTaggingTracerLimit;
+  }
+
+  /**
+   * Resolves whether built-in Cloud Monitoring metrics should be enabled for non-Omni, non-emulator
+   * clients. Precedence mirrors runtime channel selection in {@link GapicSpannerRpc} and GAX {@code
+   * ClientContext}: an opaque {@link TransportChannelProvider} or an {@link
+   * InstantiatingGrpcChannelProvider} with an explicit endpoint overrides {@code setHost(...)}; an
+   * endpoint-less {@link InstantiatingGrpcChannelProvider} checks {@code
+   * spannerStubSettings.getEndpoint()} (used by GAX {@code ClientContext} at runtime) and falls
+   * through to the resolved {@link #getHost()}. Any non-standard endpoint (anything other than
+   * {@code spanner.<resolvedUniverseDomain>[:443]}, including regional, private/restricted,
+   * custom-port, or opaque providers) disables built-in Cloud Monitoring metrics unless an explicit
+   * {@code monitoringHost} is configured.
+   */
+  private boolean resolveBuiltInMetricsEnabled(Builder builder) {
+    if (!builder.enableBuiltInMetrics) {
+      return false;
+    }
+    if (!isBlank(builder.monitoringHost)) {
+      return true;
+    }
+    if (channelProvider instanceof InstantiatingGrpcChannelProvider) {
+      String endpoint = ((InstantiatingGrpcChannelProvider) channelProvider).getEndpoint();
+      if (endpoint != null) {
+        if (isStandardSpannerEndpoint(endpoint, /* requireHttpsScheme= */ false)) {
+          return true;
+        }
+        warnBuiltInMetricsDisabled(builder, "TransportChannelProvider", endpoint);
+        return false;
+      }
+      String stubEndpoint = spannerStubSettings.getEndpoint();
+      if (stubEndpoint != null
+          && !isStandardSpannerEndpoint(stubEndpoint, /* requireHttpsScheme= */ false)) {
+        warnBuiltInMetricsDisabled(builder, "TransportChannelProvider", stubEndpoint);
+        return false;
+      }
+    } else if (channelProvider != null) {
+      warnBuiltInMetricsDisabled(
+          builder, "TransportChannelProvider", channelProvider.getClass().getName());
+      return false;
+    }
+    String host = getHost();
+    if (Strings.isNullOrEmpty(host)
+        || isStandardSpannerEndpoint(host, /* requireHttpsScheme= */ true)) {
+      return true;
+    }
+    warnBuiltInMetricsDisabled(builder, "host", host);
+    return false;
+  }
+
+  private void warnBuiltInMetricsDisabled(Builder builder, String targetType, String target) {
+    if (!builder.usePlainText && !usesNoCredentials()) {
+      logger.log(
+          Level.WARNING,
+          "Disabling built-in Cloud Monitoring metrics because custom {0} ({1}) is configured"
+              + " without an explicit monitoringHost.",
+          new Object[] {targetType, target});
+    }
+  }
+
+  /**
+   * Returns {@code true} if {@code endpoint} matches the standard Spanner endpoint for the resolved
+   * universe domain (case-insensitive): {@code https://spanner.<universeDomain>[:443][/]} when
+   * {@code requireHttpsScheme} is {@code true} (for {@link Builder#setHost(String)}), or {@code
+   * spanner.<universeDomain>:443} when {@code requireHttpsScheme} is {@code false} (for {@link
+   * InstantiatingGrpcChannelProvider#getEndpoint()}). Regional, private/restricted, custom-port,
+   * non-HTTPS, and malformed values return {@code false}.
+   */
+  private boolean isStandardSpannerEndpoint(String endpoint, boolean requireHttpsScheme) {
+    String expected =
+        Ascii.toLowerCase(
+            String.format("%s.%s", SPANNER_SERVICE_NAME, getResolvedUniverseDomain()));
+    String normalized = Ascii.toLowerCase(endpoint);
+    if (!requireHttpsScheme) {
+      return normalized.equals(expected + ":443");
+    }
+    if (normalized.endsWith("/")) {
+      normalized = normalized.substring(0, normalized.length() - 1);
+    }
+    return normalized.equals("https://" + expected)
+        || normalized.equals("https://" + expected + ":443");
+  }
+
+  /** Returns {@code true} if {@code value} is null or contains only whitespace characters. */
+  private static boolean isBlank(@Nullable String value) {
+    return value == null || value.trim().isEmpty();
   }
 
   /**
@@ -1275,6 +1455,20 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       return false;
     }
 
+    default boolean isEnableBuiltInTracing() {
+      return false;
+    }
+
+    @Nullable
+    default String getBuiltInTracingSamplingRate() {
+      return null;
+    }
+
+    @Nullable
+    default String getOtelServiceName() {
+      return null;
+    }
+
     default boolean isEnableLocationApi() {
       return false;
     }
@@ -1329,6 +1523,10 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
         "GOOGLE_SPANNER_EXPERIMENTAL_GCP_FALLBACK_RECOVERY";
     private static final String SPANNER_ENABLE_END_TO_END_TRACING =
         "SPANNER_ENABLE_END_TO_END_TRACING";
+    private static final String SPANNER_ENABLE_BUILTIN_TRACING = "SPANNER_ENABLE_BUILTIN_TRACING";
+    private static final String SPANNER_BUILTIN_TRACING_SAMPLING_RATE =
+        "SPANNER_BUILTIN_TRACING_SAMPLING_RATE";
+    private static final String OTEL_SERVICE_NAME = "OTEL_SERVICE_NAME";
     private static final String SPANNER_DISABLE_BUILTIN_METRICS = "SPANNER_DISABLE_BUILTIN_METRICS";
     private static final String SPANNER_DISABLE_DIRECT_ACCESS_GRPC_BUILTIN_METRICS =
         "SPANNER_DISABLE_DIRECT_ACCESS_GRPC_BUILTIN_METRICS";
@@ -1407,6 +1605,21 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     @Override
     public boolean isEnableEndToEndTracing() {
       return Boolean.parseBoolean(System.getenv(SPANNER_ENABLE_END_TO_END_TRACING));
+    }
+
+    @Override
+    public boolean isEnableBuiltInTracing() {
+      return Boolean.parseBoolean(System.getenv(SPANNER_ENABLE_BUILTIN_TRACING));
+    }
+
+    @Override
+    public String getBuiltInTracingSamplingRate() {
+      return System.getenv(SPANNER_BUILTIN_TRACING_SAMPLING_RATE);
+    }
+
+    @Override
+    public String getOtelServiceName() {
+      return System.getenv(OTEL_SERVICE_NAME);
     }
 
     @Override
@@ -1576,6 +1789,8 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     private boolean enableApiTracing = SpannerOptions.environment.isEnableApiTracing();
     private boolean enableExtendedTracing = SpannerOptions.environment.isEnableExtendedTracing();
     private boolean enableEndToEndTracing = SpannerOptions.environment.isEnableEndToEndTracing();
+    private boolean enableBuiltInTracing = SpannerOptions.environment.isEnableBuiltInTracing();
+    @Nullable private Double builtInTracingSamplingRate;
     private boolean enableBuiltInMetrics = SpannerOptions.environment.isEnableBuiltInMetrics();
     private MetricsProvider metricsProvider = DefaultMetricsProvider.INSTANCE;
     private boolean enableLocationApi = SpannerOptions.environment.isEnableLocationApi();
@@ -1696,7 +1911,10 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       this.compressorName = options.compressorName;
       this.channelProvider = options.channelProvider;
       this.channelEndpointCacheFactory = options.channelEndpointCacheFactory;
-      this.channelConfigurator = options.channelConfigurator;
+      this.channelConfigurator =
+          options.channelConfigurator instanceof PlainTextChannelConfigurator
+              ? ((PlainTextChannelConfigurator) options.channelConfigurator).getUserConfigurator()
+              : options.channelConfigurator;
       this.interceptorProvider = options.interceptorProvider;
       this.enableDirectAccess = options.enableDirectAccess;
       this.enableGcpFallback = options.enableGcpFallback;
@@ -1709,6 +1927,8 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
       this.metricsProvider = options.metricsProvider;
       this.enableLocationApi = options.enableLocationApi;
       this.enableEndToEndTracing = options.enableEndToEndTracing;
+      this.enableBuiltInTracing = options.enableBuiltInTracing;
+      this.builtInTracingSamplingRate = options.builtInTracingSamplingRate;
       this.monitoringHost = options.monitoringHost;
       this.defaultTransactionOptions = options.defaultTransactionOptions;
       this.clientContext = options.clientContext;
@@ -2085,6 +2305,14 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     /**
      * Sets a {@link CallCredentialsProvider} that can deliver {@link CallCredentials} to use on a
      * per-gRPC basis.
+     *
+     * <p>Per-call credentials configured here are automatically cleared regardless of builder call
+     * order when {@link #usePlainText()} or emulator mode ({@link #setEmulatorHost(String)} or
+     * {@code SPANNER_EMULATOR_HOST}) is active to avoid transmitting credentials in cleartext.
+     * Callers that intentionally pair plaintext transport with per-call credentials (for example,
+     * against a local TLS-terminating proxy) can configure {@link
+     * #setChannelConfigurator(ApiFunction)} with {@code ManagedChannelBuilder::usePlaintext}
+     * directly.
      */
     public Builder setCallCredentialsProvider(CallCredentialsProvider callCredentialsProvider) {
       this.callCredentialsProvider = callCredentialsProvider;
@@ -2474,14 +2702,13 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     }
 
     /**
-     * {@code usePlainText} will configure the transport to use plaintext (no TLS) and will set
-     * credentials to {@link com.google.cloud.NoCredentials} to avoid sending authentication over an
-     * unsecured channel.
+     * {@code usePlainText} will configure the transport to use plaintext (no TLS), set credentials
+     * to {@link com.google.cloud.NoCredentials}, and clear any {@link CallCredentialsProvider}
+     * (regardless of builder call order) to avoid sending authentication over an unsecured channel.
      */
     public Builder usePlainText() {
       this.usePlainText = true;
-      this.setChannelConfigurator(ManagedChannelBuilder::usePlaintext)
-          .setCredentials(NoCredentials.getInstance());
+      this.setCredentials(NoCredentials.getInstance());
       if (this.instanceType == InstanceType.OMNI) {
         // Re-apply host settings to ensure http:// is prepended.
         configureOmniHost();
@@ -2628,6 +2855,45 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     }
 
     /**
+     * Sets whether to enable built-in tracing. When enabled, the client exports traces to Cloud
+     * Trace in the project of the client and enables end to end tracing, without the need to set up
+     * OpenTelemetry. If OpenTelemetry tracing has already been configured for the client or the
+     * application, then that configuration is used instead, and only end to end tracing is enabled.
+     * Built-in tracing is disabled by default, and can also be enabled by setting the environment
+     * variable SPANNER_ENABLE_BUILTIN_TRACING to true. Cloud Trace charges for the spans that are
+     * exported.
+     *
+     * <p>Built-in tracing requires the Telemetry API and the Cloud Trace API to be enabled in the
+     * project of the client, and the credentials of the client need the telemetry.traces.write
+     * permission, for example through the roles/cloudtrace.agent role. User credentials also need a
+     * quota project. The credentials need the trace.append or cloud-platform scope. On Compute
+     * Engine, the access scopes of the VM must include one of them.
+     *
+     * <p>Built-in tracing is not used with the emulator, Spanner Omni, a custom host or channel
+     * provider (for example a Private Service Connect endpoint), a client without credentials, or a
+     * universe domain other than googleapis.com. If the client or the application has an
+     * OpenTelemetry instance that only has metrics, OpenTelemetry 1.67 or later is needed for the
+     * client to detect this and use built-in tracing.
+     */
+    public Builder setEnableBuiltInTracing(boolean enableBuiltInTracing) {
+      this.enableBuiltInTracing = enableBuiltInTracing;
+      return this;
+    }
+
+    /**
+     * Sets the fraction of requests that are traced by built-in tracing. The value must be between
+     * 0.0 and 1.0. The default is the value of the environment variable
+     * SPANNER_BUILTIN_TRACING_SAMPLING_RATE if that is set, and otherwise 0.01.
+     */
+    public Builder setBuiltInTracingSamplingRate(double builtInTracingSamplingRate) {
+      Preconditions.checkArgument(
+          builtInTracingSamplingRate >= 0.0 && builtInTracingSamplingRate <= 1.0,
+          "The sampling rate must be between 0.0 and 1.0");
+      this.builtInTracingSamplingRate = builtInTracingSamplingRate;
+      return this;
+    }
+
+    /**
      * Provides the default read-write transaction options for all databases. These defaults are
      * overridden by any explicit {@link com.google.cloud.spanner.Options.TransactionOption}
      * provided through {@link DatabaseClient}.
@@ -2728,17 +2994,24 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     @SuppressWarnings("rawtypes")
     @VisibleForTesting
     SpannerOptions build(boolean clearConfiguredHost) {
-      // Set the host if emulator has been set.
-      if (emulatorHost != null && this.instanceType != InstanceType.OMNI) {
-        if (!emulatorHost.startsWith("http")) {
-          emulatorHost = "http://" + emulatorHost;
-        }
-        super.setHost(emulatorHost);
-        // Channels are secure by default (via SSL/TLS). For the example we disable TLS to avoid
-        // needing certificates.
-        this.setChannelConfigurator(ManagedChannelBuilder::usePlaintext);
+      // Apply emulator host, plaintext configurator, NoCredentials, and cleared
+      // callCredentialsProvider for this build only; all four are restored in finally so builder
+      // reuse (including via subclass constructors) preserves TLS and original settings.
+      boolean isEmulator = isEmulatorConfigured(this.emulatorHost, this.instanceType);
+      Credentials originalCredentials = this.credentials;
+      ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> originalChannelConfigurator =
+          this.channelConfigurator;
+      CallCredentialsProvider originalCallCredentialsProvider = this.callCredentialsProvider;
+      if (isEmulator) {
+        String effectiveEmulatorHost =
+            emulatorHost.startsWith("http") ? emulatorHost : "http://" + emulatorHost;
+        super.setHost(effectiveEmulatorHost);
+        // Channels are secure by default (via SSL/TLS). Wrap any user channelConfigurator so custom
+        // channel settings are preserved while usePlaintext() is always applied last.
+        this.setChannelConfigurator(new PlainTextChannelConfigurator(originalChannelConfigurator));
         // As we are using plain text, we should never send any credentials.
         this.setCredentials(NoCredentials.getInstance());
+        this.setCallCredentialsProvider(null);
       } else {
         super.setHost(this.host);
       }
@@ -2747,12 +3020,25 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
             this.grpcGcpExtensionEnabled ? GRPC_GCP_ENABLED_DEFAULT_CHANNELS : DEFAULT_CHANNELS;
       }
 
-      synchronized (lock) {
-        if (activeTracingFramework == null) {
-          activeTracingFramework = TracingFramework.OPEN_CENSUS;
+      if (!enableBuiltInTracing) {
+        synchronized (lock) {
+          if (activeTracingFramework == null) {
+            activeTracingFramework = TracingFramework.OPEN_CENSUS;
+          }
         }
       }
-      return new SpannerOptions(this, clearConfiguredHost);
+      try {
+        return new SpannerOptions(this, clearConfiguredHost);
+      } finally {
+        if (isEmulator) {
+          super.setHost(this.host);
+          // Restore protected field directly because ServiceOptions.Builder.setCredentials rejects
+          // null.
+          this.credentials = originalCredentials;
+          this.channelConfigurator = originalChannelConfigurator;
+          this.callCredentialsProvider = originalCallCredentialsProvider;
+        }
+      }
     }
   }
 
@@ -2926,6 +3212,34 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     }
   }
 
+  /**
+   * Wraps an optional user-provided {@code channelConfigurator} so {@code usePlainText()} and
+   * emulator builds preserve custom channel settings while always applying {@link
+   * ManagedChannelBuilder#usePlaintext()} last.
+   */
+  @SuppressWarnings("rawtypes")
+  private static class PlainTextChannelConfigurator
+      implements ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> {
+    private final ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> userConfigurator;
+
+    PlainTextChannelConfigurator(
+        ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> userConfigurator) {
+      this.userConfigurator = userConfigurator;
+    }
+
+    ApiFunction<ManagedChannelBuilder, ManagedChannelBuilder> getUserConfigurator() {
+      return userConfigurator;
+    }
+
+    @Override
+    public ManagedChannelBuilder apply(ManagedChannelBuilder channelBuilder) {
+      if (userConfigurator != null) {
+        channelBuilder = userConfigurator.apply(channelBuilder);
+      }
+      return channelBuilder.usePlaintext();
+    }
+  }
+
   public GrpcInterceptorProvider getInterceptorProvider() {
     return interceptorProvider;
   }
@@ -3046,7 +3360,8 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
         && System.getProperty("jmh.enabled").equals("true")) {
       return false;
     }
-    return Objects.equals(getCredentials(), NoCredentials.getInstance());
+    Credentials credentials = getCredentials();
+    return credentials == null || credentials instanceof NoCredentials;
   }
 
   public String getCompressorName() {
@@ -3098,14 +3413,140 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     }
   }
 
+  /**
+   * Returns the OpenTelemetry instance that is used for tracing. This is the built-in tracing
+   * instance if built-in tracing is enabled and no OpenTelemetry tracing has been configured for
+   * the client or the application, and otherwise the same as {@link #getOpenTelemetry()}.
+   */
+  @InternalApi
+  public OpenTelemetry getTracingOpenTelemetry() {
+    if (!enableBuiltInTracing) {
+      return getOpenTelemetry();
+    }
+    if (builtInTracingNotUsedReason != null) {
+      BuiltInTracingProvider.INSTANCE.logNotUsedOnce(builtInTracingNotUsedReason);
+      return getOpenTelemetry();
+    }
+    if (activeTracingFramework != TracingFramework.OPEN_TELEMETRY) {
+      BuiltInTracingProvider.INSTANCE.logOpenCensusWarningOnce();
+      return getOpenTelemetry();
+    }
+    OpenTelemetry openTelemetry = getOpenTelemetry();
+    if (isTracingEnabled(openTelemetry)) {
+      BuiltInTracingProvider.INSTANCE.logCustomTracingInfoOnce(this.openTelemetry != null);
+      return openTelemetry;
+    }
+    return getOrCreateBuiltInTracing(openTelemetry);
+  }
+
+  private OpenTelemetry getOrCreateBuiltInTracing(OpenTelemetry fallback) {
+    synchronized (builtInTracingLock) {
+      if (builtInTracingState == null || builtInTracingState == BuiltInTracingState.NOT_CREATED) {
+        builtInTracing =
+            BuiltInTracingProvider.INSTANCE.create(
+                getProjectId(),
+                getCredentials(),
+                builtInTracingSamplingRate,
+                environment.getOtelServiceName());
+        builtInTracingState =
+            builtInTracing == null ? BuiltInTracingState.FAILED : BuiltInTracingState.IN_USE;
+      }
+      return builtInTracingState == BuiltInTracingState.IN_USE ? builtInTracing : fallback;
+    }
+  }
+
+  void closeBuiltInTracing() {
+    synchronized (builtInTracingLock) {
+      if (builtInTracing != null) {
+        BuiltInTracingProvider.INSTANCE.close(builtInTracing);
+        builtInTracing = null;
+      }
+      builtInTracingState = BuiltInTracingState.CLOSED;
+    }
+  }
+
+  private void reopenBuiltInTracing() {
+    synchronized (builtInTracingLock) {
+      if (builtInTracingState != BuiltInTracingState.IN_USE) {
+        builtInTracingState = BuiltInTracingState.NOT_CREATED;
+      }
+    }
+  }
+
+  @Nullable
+  private String getBuiltInTracingNotUsedReason() {
+    if (emulatorHost != null) {
+      return "the emulator";
+    }
+    if (instanceType == InstanceType.OMNI) {
+      return "Spanner Omni";
+    }
+    if (getChannelProvider() != null) {
+      return "a custom channel provider";
+    }
+    if (!Objects.equals(getHost(), getDefaultHost())
+        && !BuiltInTracingProvider.INSTANCE.isHostAllowedForTesting(getHost())) {
+      return "a custom host";
+    }
+    Credentials credentials = getCredentials();
+    if (credentials == null || credentials instanceof NoCredentials) {
+      return "a client without credentials";
+    }
+    String universeDomain = getResolvedUniverseDomain();
+    if (!GOOGLE_DEFAULT_UNIVERSE.equals(universeDomain)) {
+      return "universe domain " + universeDomain;
+    }
+    return getBuiltInTracingCredentialsNotUsedReason(credentials);
+  }
+
+  @Nullable
+  private static String getBuiltInTracingCredentialsNotUsedReason(Credentials credentials) {
+    Credentials sourceCredentials = credentials;
+    while (sourceCredentials instanceof ImpersonatedCredentials) {
+      sourceCredentials = ((ImpersonatedCredentials) sourceCredentials).getSourceCredentials();
+    }
+    // Skip Compute Engine credentials to avoid a metadata server request, the same as GAX.
+    if (sourceCredentials instanceof ComputeEngineCredentials) {
+      return null;
+    }
+    try {
+      return GOOGLE_DEFAULT_UNIVERSE.equals(credentials.getUniverseDomain())
+          ? null
+          : "credentials of another universe domain";
+    } catch (IOException | RuntimeException exception) {
+      return "credentials of an unknown universe domain";
+    }
+  }
+
+  private boolean isTracingEnabled(OpenTelemetry openTelemetry) {
+    try {
+      return openTelemetry
+          .getTracer(
+              MetricRegistryConstants.INSTRUMENTATION_SCOPE,
+              GaxProperties.getLibraryVersion(getClass()))
+          .isEnabled();
+    } catch (Throwable throwable) {
+      return this.openTelemetry != null
+          || openTelemetry.getTracerProvider() != TracerProvider.noop();
+    }
+  }
+
   @Override
   public ApiTracerFactory getApiTracerFactory() {
     return createApiTracerFactory(false, false);
   }
 
-  /** Returns the internal OpenTelemetry instance used for built-in metrics. */
+  /**
+   * Returns the internal OpenTelemetry instance used for built-in metrics, or {@code null} when
+   * Cloud Monitoring built-in metrics are disabled, no credentials are configured, or it could not
+   * be initialized.
+   */
   @InternalApi
+  @Nullable
   public OpenTelemetry getBuiltInOpenTelemetry() {
+    if (!isEnableBuiltInMetrics() || usesNoCredentials()) {
+      return null;
+    }
     return this.builtInMetricsProvider.getOrCreateOpenTelemetry(
         this.getProjectId(), getCredentials(), this.monitoringHost, getResolvedUniverseDomain());
   }
@@ -3125,10 +3566,10 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
   /**
    * Wires gRPC-layer built-in metrics into the given channel provider builder for each active
-   * metrics sink: the Cloud Monitoring (GCM) sink when {@link #isEnableBuiltInMetrics()} is true,
-   * and the caller-owned OpenTelemetry sink when a {@link CustomOpenTelemetryMetricsProvider} is
-   * configured. Does nothing when {@code isEmulatorEnabled} is true or gRPC built-in metrics are
-   * disabled via the environment.
+   * metrics sink: the Cloud Monitoring (GCM) sink when {@link #isEnableBuiltInMetrics()} is true
+   * and credentials are configured, and the caller-owned OpenTelemetry sink when a {@link
+   * CustomOpenTelemetryMetricsProvider} is configured. Does nothing when {@code isEmulatorEnabled}
+   * is true or gRPC built-in metrics are disabled via the environment.
    */
   @InternalApi
   public void enablegRPCMetrics(
@@ -3141,7 +3582,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     // records each instrument once per GrpcOpenTelemetry instance, so wiring two instances onto one
     // channel does not double-count attempt/operation metrics (verified by
     // GrpcMetricsDualWireTest).
-    if (isEnableBuiltInMetrics()) {
+    if (isEnableBuiltInMetrics() && !usesNoCredentials()) {
       this.builtInMetricsProvider.enableGrpcMetrics(
           channelProviderBuilder,
           this.getProjectId(),
@@ -3168,6 +3609,16 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     if (isEnableBuiltInMetrics() && !usesNoCredentials()) {
       this.builtInMetricsProvider.setProjectIdIfAbsent(databaseId.getInstanceId().getProject());
     }
+  }
+
+  /** Closes the built-in metrics provider with the default bounded shutdown timeout. */
+  void closeBuiltInMetrics() {
+    this.builtInMetricsProvider.close();
+  }
+
+  /** Closes the built-in metrics provider, waiting at most {@code timeout} for the final flush. */
+  void closeBuiltInMetrics(long timeout, TimeUnit unit) {
+    this.builtInMetricsProvider.close(timeout, unit);
   }
 
   public ApiTracerFactory getApiTracerFactory(boolean isAdminClient, boolean isEmulatorEnabled) {
@@ -3207,7 +3658,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     if (isEnableApiTracing()) {
       if (activeTracingFramework == TracingFramework.OPEN_TELEMETRY) {
         return new OpenTelemetryApiTracerFactory(
-            getOpenTelemetry()
+            getTracingOpenTelemetry()
                 .getTracer(
                     MetricRegistryConstants.INSTRUMENTATION_SCOPE,
                     GaxProperties.getLibraryVersion(getClass())),
@@ -3221,9 +3672,8 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
   /**
    * Records client metrics on the caller-provided OpenTelemetry with the custom-export namespace.
-   * This deliberately does not touch the process-wide BuiltInMetricsProvider singleton, so a client
-   * with a client-metrics sink can coexist with clients that export to Cloud Monitoring in the same
-   * JVM.
+   * Only reads this client's {@code client_name}/{@code client_uid} from its own {@link
+   * BuiltInMetricsProvider}, so it never creates the Cloud Monitoring exporter.
    */
   private ApiTracerFactory createCustomMetricsTracerFactory() {
     OpenTelemetry customOpenTelemetry =
@@ -3239,9 +3689,9 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
   }
 
   /**
-   * Records built-in metrics on the process-wide Cloud Monitoring OpenTelemetry with the reserved
-   * {@code spanner.googleapis.com} namespace. Returns {@code null} when the Cloud Monitoring
-   * OpenTelemetry could not be created.
+   * Records built-in metrics on this client's Cloud Monitoring OpenTelemetry (owned by its {@link
+   * BuiltInMetricsProvider}) with the reserved {@code spanner.googleapis.com} namespace. Returns
+   * {@code null} when the Cloud Monitoring OpenTelemetry could not be created.
    */
   private ApiTracerFactory createCloudMonitoringMetricsTracerFactory() {
     OpenTelemetry openTelemetry =
@@ -3281,9 +3731,28 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
   /**
    * Returns true if built-in metrics are exported to the default Cloud Monitoring (GCM)
-   * destination. Always false for {@link InstanceType#OMNI} clients, where the GCM sink is
-   * unavailable. This flag does not affect a caller-owned client-metrics destination configured
-   * with {@link Builder#setClientMetricsProvider(MetricsProvider)}.
+   * destination. Always false for {@link InstanceType#OMNI} clients and when the emulator is
+   * enabled, where the GCM sink is unavailable. Automatically disabled when:
+   *
+   * <ul>
+   *   <li>A non-standard host is configured via {@link Builder#setHost(String)} — anything other
+   *       than {@code https://spanner.<universeDomain>[:443]} for the resolved universe domain
+   *       (including regional, private/restricted, custom-port, or scheme-less hosts) — unless an
+   *       explicit {@code monitoringHost} is configured via {@link
+   *       Builder#setMonitoringHost(String)} or {@code SPANNER_MONITORING_HOST}.
+   *   <li>A custom {@link TransportChannelProvider} is configured via {@link
+   *       Builder#setChannelProvider(TransportChannelProvider)} — either an {@link
+   *       InstantiatingGrpcChannelProvider} whose endpoint does not match {@code
+   *       spanner.<universeDomain>:443} (including regional, private/restricted, or custom-port
+   *       endpoints) or an arbitrary {@link TransportChannelProvider} whose endpoint cannot be
+   *       inspected — unless an explicit {@code monitoringHost} is configured via {@link
+   *       Builder#setMonitoringHost(String)} or {@code SPANNER_MONITORING_HOST} (note that {@code
+   *       setMonitoringHost} is currently deprecated/{@code @ObsoleteApi} and remains the explicit
+   *       opt-in for non-standard endpoints and custom channel providers).
+   * </ul>
+   *
+   * <p>This flag does not affect a caller-owned client-metrics destination configured with {@link
+   * Builder#setClientMetricsProvider(MetricsProvider)}.
    */
   public boolean isEnableBuiltInMetrics() {
     return enableBuiltInMetrics;
@@ -3355,10 +3824,31 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
   /**
    * Returns whether end to end tracing is enabled. If this option is enabled then trace spans will
-   * be created at the Spanner layer.
+   * be created at the Spanner layer. End to end tracing is also enabled when built-in tracing is
+   * enabled and OpenTelemetry tracing is used, unless built-in tracing could not be created.
    */
   public boolean isEndToEndTracingEnabled() {
-    return enableEndToEndTracing;
+    if (enableEndToEndTracing) {
+      return true;
+    }
+    if (!enableBuiltInTracing
+        || builtInTracingNotUsedReason != null
+        || activeTracingFramework != TracingFramework.OPEN_TELEMETRY) {
+      return false;
+    }
+    synchronized (builtInTracingLock) {
+      return builtInTracingState != BuiltInTracingState.FAILED;
+    }
+  }
+
+  /** Returns whether built-in tracing is enabled. */
+  public boolean isEnableBuiltInTracing() {
+    return enableBuiltInTracing;
+  }
+
+  /** Returns the fraction of requests that are traced by built-in tracing. */
+  public double getBuiltInTracingSamplingRate() {
+    return builtInTracingSamplingRate;
   }
 
   /** Returns the default query options to use for the specific database. */
@@ -3429,7 +3919,11 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
    */
   @Override
   protected boolean shouldRefreshService(Spanner cachedService) {
-    return cachedService == null || cachedService.isClosed();
+    boolean refresh = cachedService == null || cachedService.isClosed();
+    if (refresh) {
+      reopenBuiltInTracing();
+    }
+    return refresh;
   }
 
   /**
@@ -3484,7 +3978,7 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
 
   @InternalApi
   public boolean isEmulatorEnabled() {
-    if (getChannelProvider() != null || emulatorHost == null || getHost() == null) {
+    if (getChannelProvider() != null || Strings.isNullOrEmpty(emulatorHost) || getHost() == null) {
       return false;
     }
     // The builder prepends a scheme to the host when the emulator is configured, while the

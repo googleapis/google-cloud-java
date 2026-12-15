@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
  *     DaiAuthenticationKeyServiceClient.create()) {
  *   DaiAuthenticationKeyName name =
@@ -219,8 +219,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * DaiAuthenticationKeyServiceSettings to create(). For example:
@@ -232,13 +233,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DaiAuthenticationKeyServiceSettings daiAuthenticationKeyServiceSettings =
  *     DaiAuthenticationKeyServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
  *     DaiAuthenticationKeyServiceClient.create(daiAuthenticationKeyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * daiAuthenticationKeyServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -248,11 +252,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DaiAuthenticationKeyServiceSettings daiAuthenticationKeyServiceSettings =
  *     DaiAuthenticationKeyServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
  *     DaiAuthenticationKeyServiceClient.create(daiAuthenticationKeyServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * daiAuthenticationKeyServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -322,7 +329,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   DaiAuthenticationKeyName name =
@@ -356,7 +363,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   String name =
@@ -387,7 +394,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   GetDaiAuthenticationKeyRequest request =
@@ -411,7 +418,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `DaiAuthenticationKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDaiAuthenticationKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Retrieves a `DaiAuthenticationKey` object.
    *
    * <p>Sample code:
    *
@@ -420,7 +434,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   GetDaiAuthenticationKeyRequest request =
@@ -452,7 +466,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -487,7 +501,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -519,7 +533,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   ListDaiAuthenticationKeysRequest request =
@@ -557,7 +571,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   ListDaiAuthenticationKeysRequest request =
@@ -588,7 +602,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `DaiAuthenticationKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDaiAuthenticationKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Lists `DaiAuthenticationKey` objects.
    *
    * <p>Sample code:
    *
@@ -597,7 +618,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   ListDaiAuthenticationKeysRequest request =
@@ -641,7 +662,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -678,7 +699,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -715,7 +736,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   CreateDaiAuthenticationKeyRequest request =
@@ -738,7 +759,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `DaiAuthenticationKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createDaiAuthenticationKey(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Creates a `DaiAuthenticationKey` object.
    *
    * <p>Sample code:
    *
@@ -747,7 +775,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   CreateDaiAuthenticationKeyRequest request =
@@ -780,7 +808,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -818,7 +846,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -856,7 +884,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   BatchCreateDaiAuthenticationKeysRequest request =
@@ -879,7 +907,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch creates `DaiAuthenticationKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateDaiAuthenticationKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Batch creates `DaiAuthenticationKey` objects.
    *
    * <p>Sample code:
    *
@@ -888,7 +923,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   BatchCreateDaiAuthenticationKeysRequest request =
@@ -922,7 +957,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   DaiAuthenticationKey daiAuthenticationKey = DaiAuthenticationKey.newBuilder().build();
@@ -960,7 +995,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   UpdateDaiAuthenticationKeyRequest request =
@@ -983,7 +1018,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `DaiAuthenticationKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateDaiAuthenticationKey(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Updates a `DaiAuthenticationKey` object.
    *
    * <p>Sample code:
    *
@@ -992,7 +1034,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   UpdateDaiAuthenticationKeyRequest request =
@@ -1025,7 +1067,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1063,7 +1105,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1101,7 +1143,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   BatchUpdateDaiAuthenticationKeysRequest request =
@@ -1124,7 +1166,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `DaiAuthenticationKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateDaiAuthenticationKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Batch updates `DaiAuthenticationKey` objects.
    *
    * <p>Sample code:
    *
@@ -1133,7 +1182,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   BatchUpdateDaiAuthenticationKeysRequest request =
@@ -1167,7 +1216,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1203,7 +1252,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1239,7 +1288,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   BatchActivateDaiAuthenticationKeysRequest request =
@@ -1262,7 +1311,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a list of `DaiAuthenticationKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateDaiAuthenticationKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Activates a list of `DaiAuthenticationKey` objects.
    *
    * <p>Sample code:
    *
@@ -1271,7 +1327,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   BatchActivateDaiAuthenticationKeysRequest request =
@@ -1305,7 +1361,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -1341,7 +1397,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1377,7 +1433,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   BatchDeactivateDaiAuthenticationKeysRequest request =
@@ -1400,7 +1456,14 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `DaiAuthenticationKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateDaiAuthenticationKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DaiAuthenticationKeyServiceSettings}.
+   *
+   * <p>Deactivates a list of `DaiAuthenticationKey` objects.
    *
    * <p>Sample code:
    *
@@ -1409,7 +1472,7 @@ public class DaiAuthenticationKeyServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DaiAuthenticationKeyServiceClient daiAuthenticationKeyServiceClient =
    *     DaiAuthenticationKeyServiceClient.create()) {
    *   BatchDeactivateDaiAuthenticationKeysRequest request =

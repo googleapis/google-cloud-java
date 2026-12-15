@@ -38,7 +38,7 @@ import org.junit.runners.JUnit4;
 public class GrpcLoggingRpcTest {
 
   private static final String PROJECT_ID = "test-project";
-  private static final String CUSTOM_UNIVERSE = "s3nsapis.fr";
+  private static final String CUSTOM_UNIVERSE = "custom.example.com";
   private static final String CUSTOM_HOST = "custom-logging.example.com:443";
 
   /** Creates a dummy {@link GoogleCredentials} instance for testing. */

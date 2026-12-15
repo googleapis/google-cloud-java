@@ -19,7 +19,6 @@ package com.google.api.cloudquotas.v1beta.samples;
 // [START cloudquotas_v1beta_generated_CloudQuotas_Create_SetEndpoint_sync]
 import com.google.api.cloudquotas.v1beta.CloudQuotasClient;
 import com.google.api.cloudquotas.v1beta.CloudQuotasSettings;
-import com.google.api.cloudquotas.v1beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     CloudQuotasSettings cloudQuotasSettings =
         CloudQuotasSettings.newBuilder().setEndpoint(myEndpoint).build();
     CloudQuotasClient cloudQuotasClient = CloudQuotasClient.create(cloudQuotasSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    cloudQuotasClient.close();
   }
 }
 // [END cloudquotas_v1beta_generated_CloudQuotas_Create_SetEndpoint_sync]
