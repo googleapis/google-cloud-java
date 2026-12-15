@@ -18,6 +18,7 @@ package com.google.cloud.storage;
 
 import static java.util.Objects.requireNonNull;
 
+import com.google.api.client.googleapis.MethodOverride;
 import com.google.api.client.http.EmptyContent;
 import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpContent;
@@ -45,8 +46,8 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * {@link HttpRequestInitializer} that records {@code http.client.request.duration} for outgoing
- * HTTP requests.
+ * {@link HttpRequestInitializer} that records {@code http.client.request.duration} and {@code
+ * gcp.storage.client.ttfb} for outgoing HTTP requests.
  *
  * <p>Note: {@code google-http-client} invokes {@link HttpResponseInterceptor#interceptResponse}
  * inside {@link HttpRequest#execute()} when the HTTP response headers arrive, so download durations
@@ -57,11 +58,11 @@ import org.jspecify.annotations.Nullable;
  * execute-interceptor work.
  *
  * <p>{@code gcp.storage.client.ttfb} is recorded here across all HTTP operations and response
- * status codes when response headers arrive, resolving {@code gcp.storage.operation} from {@link
- * StorageMetricsContext#current()} when active or falling back to route-based resolution. For media
- * uploads with non-empty bodies (excluding resumable session-open POSTs), TTFB is measured from
- * when writing (and encoding, if present) the request body completes, and is skipped if the body
- * write does not complete.
+ * status codes when response headers arrive, resolving {@code gcp.storage.operation} via {@link
+ * StorageMetricsContext#fromContext(Context)} on {@code Context.current()} when active or falling
+ * back to route-based resolution. For media uploads with non-empty bodies (excluding resumable
+ * session-open POSTs), TTFB is measured from when writing (and encoding, if present) the request
+ * body completes, and is skipped if the body write does not complete.
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
@@ -192,6 +193,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           public boolean handleResponse(
               HttpRequest req, HttpResponse response, boolean supportsRetry) throws IOException {
             long endNanos = clock.nanoTime();
+            HttpUnsuccessfulResponseHandler before = req.getUnsuccessfulResponseHandler();
             boolean handled = false;
             try {
               handled =
@@ -200,9 +202,10 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
               return handled;
             } finally {
               // HttpCredentialsAdapter re-runs initialize(req) after a token refresh, which
-              // replaces this handler; adopt the new delegate and re-install this wrapper.
+              // replaces this handler; adopt the new delegate and re-install this wrapper. Skip
+              // when an outer handler (e.g. MediaUploadErrorHandler) wraps us, to avoid a cycle.
               HttpUnsuccessfulResponseHandler current = req.getUnsuccessfulResponseHandler();
-              if (current != this && current != null) {
+              if (current != before && current != this && current != null) {
                 delegateHandler = current;
                 req.setUnsuccessfulResponseHandler(this);
               }
@@ -249,8 +252,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     request.setIOExceptionHandler(
         (req, supportsRetry) -> {
           if (recorded.compareAndSet(false, true)) {
-            double durationSeconds =
-                Math.max(0L, clock.nanoTime() - startTimeNanos.get()) / 1_000_000_000.0;
+            long startNanos = startTimeNanos.get();
+            double durationSeconds = (clock.nanoTime() - startNanos) / 1_000_000_000.0;
             metrics.recordHttpRequestDuration(
                 durationSeconds,
                 req.getRequestMethod(),
@@ -292,7 +295,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       long endNanos,
       int statusCode,
       boolean skipTtfb) {
-    double durationSeconds = Math.max(0L, endNanos - startNanos) / 1_000_000_000.0;
+    double durationSeconds = (endNanos - startNanos) / 1_000_000_000.0;
     String urlTemplate = extractUrlTemplate(request.getUrl());
     String errorType =
         statusCode >= 400
@@ -304,9 +307,10 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       return;
     }
     double ttfbSeconds = Math.max(0L, endNanos - ttfbStartNanos) / 1_000_000_000.0;
-    StorageMetricsContext ctx = StorageMetricsContext.current();
+    Context otelContext = Context.current();
+    StorageMetricsContext ctx = StorageMetricsContext.fromContext(otelContext);
     metrics.recordTtfb(
-        Context.current(),
+        otelContext,
         resolveOperationName(request, urlTemplate, ctx),
         ttfbSeconds,
         StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
@@ -387,7 +391,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     }
 
     @Override
-    public String getName() {
+    public @Nullable String getName() {
       return delegate.getName();
     }
 
@@ -404,11 +408,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     }
   }
 
-  private static @Nullable String normalizedRawPath(GenericUrl url) {
-    String path = url.getRawPath();
-    if (path == null) {
-      return null;
-    }
+  private static String normalizedRawPath(String path) {
     while (path.startsWith("//")) {
       path = path.substring(1);
     }
@@ -421,8 +421,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       return false;
     }
     GenericUrl url = request.getUrl();
-    String path = normalizedRawPath(url);
-    return (path != null && path.startsWith("/download/storage/v1/"))
+    String rawPath = url.getRawPath();
+    return (rawPath != null && normalizedRawPath(rawPath).startsWith("/download/storage/v1/"))
         || "media".equals(url.getFirst("alt"));
   }
 
@@ -433,8 +433,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       return false;
     }
     GenericUrl url = request.getUrl();
-    String path = normalizedRawPath(url);
-    return (path != null && path.startsWith("/upload/storage/v1/"))
+    String rawPath = url.getRawPath();
+    return (rawPath != null && normalizedRawPath(rawPath).startsWith("/upload/storage/v1/"))
         || url.getFirst("uploadType") != null
         || url.getFirst("upload_id") != null;
   }
@@ -468,13 +468,11 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       return "/";
     }
     String host = url.getHost();
-    if (host != null
-        && host.endsWith(".storage.googleapis.com")
-        && !host.equals("storage.googleapis.com")) {
-      // Retained for cross-SDK parity with Go's computeURLTemplate.
+    if (host != null && host.endsWith(".storage.googleapis.com")) {
+      // Virtual-hosted-style URLs (e.g., signed URLs), matching Go's computeURLTemplate.
       return "/".equals(rawPath) ? "/" : "/{object}";
     }
-    String path = requireNonNull(normalizedRawPath(url));
+    String path = normalizedRawPath(rawPath);
     if (path.length() > 1 && path.endsWith("/")) {
       path = path.substring(0, path.length() - 1);
     }
@@ -499,7 +497,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
   }
 
   private static String effectiveMethod(HttpRequest request) {
-    String override = request.getHeaders().getFirstHeaderStringValue("X-HTTP-Method-Override");
+    String override = request.getHeaders().getFirstHeaderStringValue(MethodOverride.HEADER);
     return override != null ? override : request.getRequestMethod();
   }
 
@@ -547,7 +545,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     }
     String action = segments[4];
     if ("rewriteTo".equals(action)
-        && segments.length >= 8
+        && segments.length >= 9
         && "b".equals(segments[5])
         && "o".equals(segments[7])) {
       return "/storage/v1/b/{bucket}/o/{object}/rewriteTo/b/{bucket}/o/{object}";
