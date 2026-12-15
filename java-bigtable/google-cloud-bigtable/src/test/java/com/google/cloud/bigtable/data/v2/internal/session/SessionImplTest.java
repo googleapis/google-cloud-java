@@ -1035,7 +1035,7 @@ public class SessionImplTest {
         stream.sentRequests.stream()
             .filter(SessionRequest::hasVirtualRpc)
             .findFirst()
-            .orElseThrow()
+            .orElseThrow(() -> new AssertionError("expected virtualRpc request"))
             .getVirtualRpc()
             .getRpcId();
     assertThat(session.getNextHeartbeat())
