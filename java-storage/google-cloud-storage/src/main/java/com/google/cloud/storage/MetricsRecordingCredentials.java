@@ -24,10 +24,11 @@ import com.google.auth.RequestMetadataCallback;
 import com.google.auth.oauth2.AccessToken;
 import com.google.auth.oauth2.GdchCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.OAuth2Credentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
+import com.google.cloud.NoCredentials;
 import io.opentelemetry.context.Context;
 import java.io.IOException;
-import java.io.ObjectInputStream;
 import java.net.URI;
 import java.util.Collection;
 import java.util.List;
@@ -41,12 +42,15 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * Package-private {@link GoogleCredentials} decorator that records {@code
+ * Package-private credentials decorators that record {@code
  * gcp.storage.client.auth.credential_refresh.duration} for blocking token acquisitions and
- * refreshes while preserving {@code instanceof GoogleCredentials} (for gRPC {@code
- * PRIVACY_AND_INTEGRITY}) and {@code QuotaProjectIdProvider}. Cached and non-blocking {@code STALE}
+ * refreshes. {@link GoogleCredentials} delegates are wrapped in this class, preserving {@code
+ * instanceof GoogleCredentials} (for gRPC {@code PRIVACY_AND_INTEGRITY}) and {@code
+ * QuotaProjectIdProvider}; other {@link OAuth2Credentials} delegates are wrapped in a plain {@code
+ * OAuth2Credentials} subclass so neither type check changes. Cached and non-blocking {@code STALE}
  * async lookups are skipped; concurrent coalesced refreshes (both successes and failures) are
- * deduplicated.
+ * deduplicated, and a coalesced refresh is attributed to the first caller that observes the new
+ * token.
  */
 @NullMarked
 final class MetricsRecordingCredentials extends GoogleCredentials {
@@ -58,41 +62,51 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
       "com.google.auth.oauth2.AppEngineCredentials";
 
   private final GoogleCredentials delegate;
-  private final transient @Nullable StorageClientMetrics metrics;
-  private transient AtomicReference<@Nullable AccessToken> lastObservedToken;
-  private transient AtomicReference<@Nullable Throwable> lastRecordedFailure;
+  // Transient: a deserialized wrapper passes every call through to the delegate.
+  private final transient @Nullable RefreshRecorder recorder;
 
   private MetricsRecordingCredentials(GoogleCredentials delegate, StorageClientMetrics metrics) {
-    this.delegate = requireNonNull(delegate, "delegate cannot be null");
-    this.metrics = requireNonNull(metrics, "metrics cannot be null");
-    this.lastObservedToken = new AtomicReference<>(delegate.getAccessToken());
-    this.lastRecordedFailure = new AtomicReference<>();
+    this.delegate = delegate;
+    this.recorder = new RefreshRecorder(delegate, metrics);
   }
 
   static @Nullable Credentials wrap(
       @Nullable Credentials credentials, @Nullable StorageClientMetrics metrics) {
-    // Leave these types unwrapped because transports detect them by concrete type:
+    // Leave these types unwrapped:
+    // - NoCredentials: transports compare it by identity to skip authentication.
     // - GdchCredentials: gax ClientContext rebuilds them with the GDC-H API audience.
     // - ServiceAccountCredentials without explicit scopes (including defaultScopes-only): gRPC
     //   swaps them for self-signed JWT credentials.
-    // - AppEngineCredentials: gRPC must call them on the request thread
+    // - AppEngineCredentials (and subclasses): gRPC must call them on the request thread
     //   (InternalMayRequireSpecificExecutor). Matched by class name to avoid an appengine
     //   dependency.
-    if (!(credentials instanceof GoogleCredentials)
+    if (metrics == null
+        || metrics.getCredentialRefreshDuration() == null
+        || !(credentials instanceof OAuth2Credentials)
+        || credentials instanceof NoCredentials
         || credentials instanceof GdchCredentials
         || (credentials instanceof ServiceAccountCredentials
             && ((ServiceAccountCredentials) credentials).getScopes().isEmpty())
         || credentials instanceof MetricsRecordingCredentials
-        || metrics == null
-        || metrics.getCredentialRefreshDuration() == null) {
+        || credentials instanceof RecordingOAuth2Credentials
+        || isAppEngineCredentials(credentials)) {
       return credentials;
     }
-    String className = credentials.getClass().getName();
-    if (APP_ENGINE_CREDENTIALS_CLASS.equals(className)
-        || LEGACY_APP_ENGINE_CREDENTIALS_CLASS.equals(className)) {
-      return credentials;
+    if (credentials instanceof GoogleCredentials) {
+      return new MetricsRecordingCredentials((GoogleCredentials) credentials, metrics);
     }
-    return new MetricsRecordingCredentials((GoogleCredentials) credentials, metrics);
+    return new RecordingOAuth2Credentials((OAuth2Credentials) credentials, metrics);
+  }
+
+  private static boolean isAppEngineCredentials(Credentials credentials) {
+    for (Class<?> cls = credentials.getClass(); cls != null; cls = cls.getSuperclass()) {
+      String className = cls.getName();
+      if (APP_ENGINE_CREDENTIALS_CLASS.equals(className)
+          || LEGACY_APP_ENGINE_CREDENTIALS_CLASS.equals(className)) {
+        return true;
+      }
+    }
+    return false;
   }
 
   @Override
@@ -164,7 +178,7 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
   }
 
   @Override
-  public GoogleCredentials createWithQuotaProject(String quotaProject) {
+  public GoogleCredentials createWithQuotaProject(@Nullable String quotaProject) {
     return rewrap(delegate.createWithQuotaProject(quotaProject));
   }
 
@@ -190,97 +204,242 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
 
   @Override
   public Map<String, List<String>> getRequestMetadata(@Nullable URI uri) throws IOException {
-    return runRecorded(() -> delegate.getRequestMetadata(uri));
+    return RefreshRecorder.call(recorder, () -> delegate.getRequestMetadata(uri));
   }
 
   @Override
   public void getRequestMetadata(
       @Nullable URI uri, Executor executor, RequestMetadataCallback callback) {
-    StorageClientMetrics m = this.metrics;
-    if (m == null) {
-      delegate.getRequestMetadata(uri, executor, callback);
-      return;
-    }
-    Context otelContext = Context.current();
-    AccessToken before = delegate.getAccessToken();
-    long startNanos = m.getClock().nanoTime();
-    AtomicBoolean callbackInvoked = new AtomicBoolean(false);
-    try {
-      delegate.getRequestMetadata(
-          uri,
-          executor,
-          new RequestMetadataCallback() {
-            @Override
-            public void onSuccess(Map<String, List<String>> metadata) {
-              callbackInvoked.set(true);
-              maybeRecordTokenChange(m, otelContext, startNanos, before);
-              callback.onSuccess(metadata);
-            }
-
-            @Override
-            public void onFailure(Throwable exception) {
-              callbackInvoked.set(true);
-              maybeRecordFailure(m, otelContext, startNanos, exception);
-              callback.onFailure(exception);
-            }
-          });
-    } catch (RuntimeException e) {
-      if (!callbackInvoked.get()) {
-        maybeRecordFailure(m, otelContext, startNanos, e);
-      }
-      throw e;
-    }
+    RefreshRecorder.getRequestMetadata(recorder, delegate, uri, executor, callback);
   }
 
   @Override
   public void refresh() throws IOException {
-    runRecorded(delegate::refresh);
+    RefreshRecorder.run(recorder, delegate::refresh);
   }
 
   @Override
   public void refreshIfExpired() throws IOException {
-    runRecorded(delegate::refreshIfExpired);
+    RefreshRecorder.run(recorder, delegate::refreshIfExpired);
   }
 
-  private void runRecorded(IoAction action) throws IOException {
-    runRecorded(
-        () -> {
-          action.run();
-          return null;
-        });
+  private GoogleCredentials rewrap(GoogleCredentials updated) {
+    if (updated == delegate) {
+      return this;
+    }
+    RefreshRecorder r = recorder;
+    if (r == null) {
+      return updated;
+    }
+    return (GoogleCredentials) requireNonNull(wrap(updated, r.metrics));
   }
 
-  private <T extends @Nullable Object> T runRecorded(IoSupplier<T> supplier) throws IOException {
-    StorageClientMetrics m = this.metrics;
-    if (m == null) {
-      return supplier.get();
+  /** Records refreshes of a plain {@link OAuth2Credentials} delegate. */
+  private static final class RecordingOAuth2Credentials extends OAuth2Credentials {
+
+    private static final long serialVersionUID = 1L;
+
+    private final OAuth2Credentials delegate;
+    private final transient @Nullable RefreshRecorder recorder;
+
+    private RecordingOAuth2Credentials(OAuth2Credentials delegate, StorageClientMetrics metrics) {
+      this.delegate = delegate;
+      this.recorder = new RefreshRecorder(delegate, metrics);
     }
-    Context otelContext = Context.current();
-    AccessToken before = delegate.getAccessToken();
-    long startNanos = m.getClock().nanoTime();
-    try {
-      T result = supplier.get();
-      maybeRecordTokenChange(m, otelContext, startNanos, before);
-      return result;
-    } catch (IOException | RuntimeException e) {
-      maybeRecordFailure(m, otelContext, startNanos, e);
-      throw e;
+
+    @Override
+    public boolean equals(@Nullable Object obj) {
+      if (this == obj) {
+        return true;
+      }
+      if (!(obj instanceof RecordingOAuth2Credentials)) {
+        return false;
+      }
+      return Objects.equals(delegate, ((RecordingOAuth2Credentials) obj).delegate);
+    }
+
+    @Override
+    public int hashCode() {
+      return Objects.hashCode(delegate);
+    }
+
+    @Override
+    public String getAuthenticationType() {
+      return delegate.getAuthenticationType();
+    }
+
+    @Override
+    public String getUniverseDomain() throws IOException {
+      return delegate.getUniverseDomain();
+    }
+
+    @Override
+    public CredentialTypeForMetrics getMetricsCredentialType() {
+      return delegate.getMetricsCredentialType();
+    }
+
+    @Override
+    public boolean hasRequestMetadata() {
+      return delegate.hasRequestMetadata();
+    }
+
+    @Override
+    public boolean hasRequestMetadataOnly() {
+      return delegate.hasRequestMetadataOnly();
+    }
+
+    @Override
+    public OAuth2Credentials.Builder toBuilder() {
+      return delegate.toBuilder();
+    }
+
+    @Override
+    public Map<String, List<String>> getRequestMetadata(@Nullable URI uri) throws IOException {
+      return RefreshRecorder.call(recorder, () -> delegate.getRequestMetadata(uri));
+    }
+
+    @Override
+    public void getRequestMetadata(
+        @Nullable URI uri, Executor executor, RequestMetadataCallback callback) {
+      RefreshRecorder.getRequestMetadata(recorder, delegate, uri, executor, callback);
+    }
+
+    @Override
+    public void refresh() throws IOException {
+      RefreshRecorder.run(recorder, delegate::refresh);
+    }
+
+    @Override
+    public void refreshIfExpired() throws IOException {
+      RefreshRecorder.run(recorder, delegate::refreshIfExpired);
     }
   }
 
-  // Static non-refreshable credentials (e.g., GoogleCredentials.create(null)) throw
-  // IllegalStateException on probes and must not emit spurious AUTHENTICATION_ERROR metrics.
-  // CancellationException extends IllegalStateException and must still be recorded.
-  private void maybeRecordFailure(
-      StorageClientMetrics m, Context otelContext, long startNanos, Throwable t) {
-    if (t instanceof IllegalStateException && !(t instanceof CancellationException)) {
-      return;
+  /**
+   * Times calls on an {@link OAuth2Credentials} delegate and records them only when they install a
+   * new access token or fail. A {@code null} recorder (after deserialization) passes calls through.
+   */
+  private static final class RefreshRecorder {
+    private final OAuth2Credentials delegate;
+    private final StorageClientMetrics metrics;
+    private final AtomicReference<@Nullable AccessToken> lastObservedToken;
+    private final AtomicReference<@Nullable Throwable> lastRecordedFailure =
+        new AtomicReference<>();
+
+    private RefreshRecorder(OAuth2Credentials delegate, StorageClientMetrics metrics) {
+      this.delegate = delegate;
+      this.metrics = metrics;
+      this.lastObservedToken = new AtomicReference<>(delegate.getAccessToken());
     }
-    // Coalesced waiters of one OAuth2Credentials refresh task all receive the same Throwable.
-    if (lastRecordedFailure.getAndSet(t) == t) {
-      return;
+
+    private static void run(@Nullable RefreshRecorder recorder, IoAction action)
+        throws IOException {
+      call(
+          recorder,
+          () -> {
+            action.run();
+            return null;
+          });
     }
-    record(m, otelContext, startNanos, StorageErrorTypeMapper.mapAuthErrorType(t));
+
+    private static <T extends @Nullable Object> T call(
+        @Nullable RefreshRecorder recorder, IoSupplier<T> supplier) throws IOException {
+      if (recorder == null) {
+        return supplier.get();
+      }
+      Context otelContext = Context.current();
+      AccessToken before = recorder.delegate.getAccessToken();
+      long startNanos = recorder.metrics.getClock().nanoTime();
+      try {
+        T result = supplier.get();
+        recorder.maybeRecordTokenChange(otelContext, startNanos, before);
+        return result;
+      } catch (IOException | RuntimeException e) {
+        recorder.maybeRecordFailure(otelContext, startNanos, e);
+        throw e;
+      }
+    }
+
+    private static void getRequestMetadata(
+        @Nullable RefreshRecorder recorder,
+        OAuth2Credentials delegate,
+        @Nullable URI uri,
+        Executor executor,
+        RequestMetadataCallback callback) {
+      if (recorder == null) {
+        delegate.getRequestMetadata(uri, executor, callback);
+        return;
+      }
+      Context otelContext = Context.current();
+      AccessToken before = recorder.delegate.getAccessToken();
+      long startNanos = recorder.metrics.getClock().nanoTime();
+      AtomicBoolean callbackInvoked = new AtomicBoolean(false);
+      try {
+        recorder.delegate.getRequestMetadata(
+            uri,
+            executor,
+            new RequestMetadataCallback() {
+              @Override
+              public void onSuccess(Map<String, List<String>> metadata) {
+                callbackInvoked.set(true);
+                recorder.maybeRecordTokenChange(otelContext, startNanos, before);
+                callback.onSuccess(metadata);
+              }
+
+              @Override
+              public void onFailure(Throwable exception) {
+                callbackInvoked.set(true);
+                recorder.maybeRecordFailure(otelContext, startNanos, exception);
+                callback.onFailure(exception);
+              }
+            });
+      } catch (RuntimeException e) {
+        if (!callbackInvoked.get()) {
+          recorder.maybeRecordFailure(otelContext, startNanos, e);
+        }
+        throw e;
+      }
+    }
+
+    // Reference equality matches compareAndSet: every refresh installs a new AccessToken instance,
+    // even when its value and expiration equal the previous token's.
+    private void maybeRecordTokenChange(
+        Context otelContext, long startNanos, @Nullable AccessToken before) {
+      AccessToken after = delegate.getAccessToken();
+      if (after == null || before == after) {
+        return;
+      }
+      while (true) {
+        AccessToken prev = lastObservedToken.get();
+        if (prev == after || delegate.getAccessToken() != after) {
+          return;
+        }
+        if (lastObservedToken.compareAndSet(prev, after)) {
+          record(otelContext, startNanos, StorageErrorTypeMapper.STATUS_OK);
+          return;
+        }
+      }
+    }
+
+    // Static non-refreshable credentials (e.g., GoogleCredentials.create(null)) throw
+    // IllegalStateException on probes and must not emit spurious AUTHENTICATION_ERROR metrics.
+    // CancellationException extends IllegalStateException and must still be recorded.
+    private void maybeRecordFailure(Context otelContext, long startNanos, Throwable t) {
+      if (t instanceof IllegalStateException && !(t instanceof CancellationException)) {
+        return;
+      }
+      // Coalesced waiters of one OAuth2Credentials refresh task all receive the same Throwable;
+      // each failed refresh throws a new one, so the last failure is never cleared.
+      if (lastRecordedFailure.getAndSet(t) == t) {
+        return;
+      }
+      record(otelContext, startNanos, StorageErrorTypeMapper.mapAuthErrorType(t));
+    }
+
+    private void record(Context otelContext, long startNanos, String errorType) {
+      double durationSeconds = (metrics.getClock().nanoTime() - startNanos) / 1_000_000_000.0;
+      metrics.recordCredentialRefreshDuration(otelContext, durationSeconds, errorType);
+    }
   }
 
   @FunctionalInterface
@@ -291,47 +450,5 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
   @FunctionalInterface
   private interface IoAction {
     void run() throws IOException;
-  }
-
-  private GoogleCredentials rewrap(GoogleCredentials updated) {
-    if (updated == delegate) {
-      return this;
-    }
-    StorageClientMetrics m = this.metrics;
-    if (m == null) {
-      return updated;
-    }
-    return (GoogleCredentials) requireNonNull(wrap(updated, m));
-  }
-
-  private void maybeRecordTokenChange(
-      StorageClientMetrics m, Context otelContext, long startNanos, @Nullable AccessToken before) {
-    AccessToken after = delegate.getAccessToken();
-    if (after == null || Objects.equals(before, after)) {
-      return;
-    }
-    while (true) {
-      AccessToken prev = lastObservedToken.get();
-      if (Objects.equals(prev, after) || !Objects.equals(delegate.getAccessToken(), after)) {
-        return;
-      }
-      if (lastObservedToken.compareAndSet(prev, after)) {
-        lastRecordedFailure.set(null);
-        record(m, otelContext, startNanos, StorageErrorTypeMapper.STATUS_OK);
-        return;
-      }
-    }
-  }
-
-  private static void record(
-      StorageClientMetrics m, Context otelContext, long startNanos, String errorType) {
-    double durationSeconds = Math.max(0L, m.getClock().nanoTime() - startNanos) / 1_000_000_000.0;
-    m.recordCredentialRefreshDuration(otelContext, durationSeconds, errorType);
-  }
-
-  private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException {
-    in.defaultReadObject();
-    this.lastObservedToken = new AtomicReference<>(delegate.getAccessToken());
-    this.lastRecordedFailure = new AtomicReference<>();
   }
 }
