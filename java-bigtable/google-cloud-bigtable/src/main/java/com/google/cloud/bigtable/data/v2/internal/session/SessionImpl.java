@@ -39,6 +39,8 @@ import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc;
 import com.google.cloud.bigtable.data.v2.internal.middleware.VRpc.VRpcResult;
 import com.google.cloud.bigtable.data.v2.internal.session.VRpcImpl.VRpcSessionApi;
 import com.google.common.annotations.VisibleForTesting;
+import com.google.common.base.Preconditions;
+import com.google.common.util.concurrent.MoreExecutors;
 import com.google.protobuf.Message;
 import com.google.protobuf.TextFormat;
 import com.google.protobuf.util.Durations;
@@ -66,7 +68,8 @@ public class SessionImpl implements Session, VRpcSessionApi {
   private static final SessionParametersResponse DEFAULT_SESSION_PARAMS =
       SessionParametersResponse.newBuilder().setKeepAlive(Durations.fromMillis(100)).build();
 
-  static final Duration HEARTBEAT_CHECK_INTERVAL =
+  @VisibleForTesting
+  static final Duration DEFAULT_HEARTBEAT_INTERVAL =
       Duration.ofMillis(Durations.toMillis(DEFAULT_SESSION_PARAMS.getKeepAlive()));
 
   @VisibleForTesting
@@ -101,9 +104,12 @@ public class SessionImpl implements Session, VRpcSessionApi {
 
   private final Clock clock;
   private final BigtableTimer timer;
-  @Nullable private final Executor timeoutExecutor;
-  // Serializes all session state mutations. Stream callbacks and the heartbeat tick dispatch
-  // onto it; every handler below runs inside a syncContext task.
+  // Executor used to hop timer callbacks off the shared wheel thread before draining
+  // sessionSyncContext, preventing poolLock contention during forceClose from stalling sibling
+  // sessions on the wheel.
+  private final Executor backgroundExecutor;
+  // Serializes all session state mutations. Stream callbacks and timer callbacks dispatch onto it;
+  // every handler below runs inside a syncContext task.
   private final SynchronizationContext sessionSyncContext;
 
   private final SessionTracer tracer;
@@ -143,14 +149,18 @@ public class SessionImpl implements Session, VRpcSessionApi {
 
   private SessionParametersResponse sessionParameters = DEFAULT_SESSION_PARAMS;
 
-  private Duration heartbeatInterval =
-      Duration.ofMillis(Durations.toMillis(sessionParameters.getKeepAlive()));
+  private Duration heartbeatInterval = DEFAULT_HEARTBEAT_INTERVAL;
 
   private Instant nextHeartbeat;
 
   // Handle for the in-flight heartbeat tick (one outstanding at a time). Cancelled on terminal
   // transitions so the wheel doesn't carry a no-op entry until the next fire.
   @Nullable private BigtableTimer.Timeout heartbeatTimeout;
+
+  // Monotonic generation incremented whenever a heartbeat timeout is scheduled or cancelled, so a
+  // previously hopped tick racing on backgroundExecutor with vRPC completion or a new startRpc is
+  // ignored. Owned by sessionSyncContext.
+  private long heartbeatGeneration = 0;
 
   // Handle for the open-handshake deadline (armed while STARTING). Cancelled the moment the
   // session leaves STARTING so a session that opens normally never trips it.
@@ -170,7 +180,14 @@ public class SessionImpl implements Session, VRpcSessionApi {
       long sessionNum,
       SessionStream stream,
       BigtableTimer timer) {
-    this(metrics, Clock.systemUTC(), poolInfo, sessionNum, stream, timer, null);
+    this(
+        metrics,
+        Clock.systemUTC(),
+        poolInfo,
+        sessionNum,
+        stream,
+        timer,
+        MoreExecutors.directExecutor());
   }
 
   public SessionImpl(
@@ -179,8 +196,8 @@ public class SessionImpl implements Session, VRpcSessionApi {
       long sessionNum,
       SessionStream stream,
       BigtableTimer timer,
-      Executor timeoutExecutor) {
-    this(metrics, Clock.systemUTC(), poolInfo, sessionNum, stream, timer, timeoutExecutor);
+      Executor backgroundExecutor) {
+    this(metrics, Clock.systemUTC(), poolInfo, sessionNum, stream, timer, backgroundExecutor);
   }
 
   SessionImpl(
@@ -190,7 +207,7 @@ public class SessionImpl implements Session, VRpcSessionApi {
       long sessionNum,
       SessionStream stream,
       BigtableTimer timer) {
-    this(metrics, clock, poolInfo, sessionNum, stream, timer, null);
+    this(metrics, clock, poolInfo, sessionNum, stream, timer, MoreExecutors.directExecutor());
   }
 
   SessionImpl(
@@ -200,10 +217,11 @@ public class SessionImpl implements Session, VRpcSessionApi {
       long sessionNum,
       SessionStream stream,
       BigtableTimer timer,
-      @Nullable Executor timeoutExecutor) {
+      Executor backgroundExecutor) {
     this.clock = clock;
     this.timer = timer;
-    this.timeoutExecutor = timeoutExecutor;
+    this.backgroundExecutor =
+        Preconditions.checkNotNull(backgroundExecutor, "backgroundExecutor must not be null");
     this.info = SessionInfo.create(poolInfo, sessionNum);
     this.stream = stream;
     this.tracer = metrics.newSessionTracer(poolInfo);
@@ -541,19 +559,13 @@ public class SessionImpl implements Session, VRpcSessionApi {
         });
   }
 
-  private BigtableTimer.Timeout scheduleTimeout(Runnable task, long delayMs) {
-    // Hop through timeoutExecutor when provided so HashedWheelTimer's worker thread never runs
-    // SynchronizationContext.drain() (and forceClose / poolLock callbacks) inline on the shared
-    // tick thread.
-    if (timeoutExecutor != null) {
-      return timer.newTimeout(
-          () -> sessionSyncContext.execute(task), timeoutExecutor, delayMs, TimeUnit.MILLISECONDS);
-    }
-    return timer.newTimeout(task, sessionSyncContext, delayMs, TimeUnit.MILLISECONDS);
-  }
-
   private void scheduleOpenTimeoutCheck() {
-    openTimeout = scheduleTimeout(this::checkOpenTimeout, OPEN_SESSION_TIMEOUT.toMillis());
+    openTimeout =
+        timer.newTimeout(
+            () -> sessionSyncContext.execute(this::checkOpenTimeout),
+            backgroundExecutor,
+            OPEN_SESSION_TIMEOUT.toMillis(),
+            TimeUnit.MILLISECONDS);
   }
 
   private void cancelOpenTimeout() {
@@ -563,8 +575,8 @@ public class SessionImpl implements Session, VRpcSessionApi {
     }
   }
 
-  // Runs on sessionSyncContext (dispatched from the wheel-timer tick body). If the session is
-  // still STARTING, the open handshake never completed; force-close so the reserved
+  // Runs on sessionSyncContext (dispatched via backgroundExecutor from the wheel-timer tick). If
+  // the session is still STARTING, the open handshake never completed; force-close so the reserved
   // session-creation-budget slot is released via the STARTING -> WAIT_SERVER_CLOSE ->
   // onSessionClose
   // path. Any transition out of STARTING cancels this timer, so reaching here in another state is a
@@ -583,7 +595,12 @@ public class SessionImpl implements Session, VRpcSessionApi {
   }
 
   private void scheduleCloseTimeoutCheck() {
-    closeTimeout = scheduleTimeout(this::checkCloseTimeout, CLOSE_SESSION_TIMEOUT.toMillis());
+    closeTimeout =
+        timer.newTimeout(
+            () -> sessionSyncContext.execute(this::checkCloseTimeout),
+            backgroundExecutor,
+            CLOSE_SESSION_TIMEOUT.toMillis(),
+            TimeUnit.MILLISECONDS);
   }
 
   private void cancelCloseTimeout() {
@@ -593,9 +610,9 @@ public class SessionImpl implements Session, VRpcSessionApi {
     }
   }
 
-  // Runs on sessionSyncContext (dispatched from the wheel-timer tick body). If the session is
-  // still in WAIT_SERVER_CLOSE, the server never closed the stream after CloseSessionRequest;
-  // force-close so the session reaches CLOSED.
+  // Runs on sessionSyncContext (dispatched via backgroundExecutor from the wheel-timer tick). If
+  // the session is still in WAIT_SERVER_CLOSE, the server never closed the stream after
+  // CloseSessionRequest; force-close so the session reaches CLOSED.
   //
   // Why this only covers WAIT_SERVER_CLOSE and not CLOSING:
   //   - A session only stays in CLOSING while currentRpc != null (an active vRPC is on the wire).
@@ -628,37 +645,40 @@ public class SessionImpl implements Session, VRpcSessionApi {
   }
 
   private void scheduleHeartbeatCheck() {
-    long remainingMs = Duration.between(clock.instant(), nextHeartbeat).toMillis();
-    long delayMs = remainingMs > 0 ? remainingMs + 1 : HEARTBEAT_CHECK_INTERVAL.toMillis();
-    heartbeatTimeout = scheduleTimeout(this::checkHeartbeat, delayMs);
+    cancelHeartbeatTimeout();
+    long generation = heartbeatGeneration;
+    long delayMs = Math.max(1L, Duration.between(clock.instant(), nextHeartbeat).toMillis());
+    heartbeatTimeout =
+        timer.newTimeout(
+            () -> sessionSyncContext.execute(() -> checkHeartbeat(generation)),
+            backgroundExecutor,
+            delayMs,
+            TimeUnit.MILLISECONDS);
   }
 
   private void cancelHeartbeatTimeout() {
+    heartbeatGeneration++;
     if (heartbeatTimeout != null) {
       heartbeatTimeout.cancel();
       heartbeatTimeout = null;
     }
   }
 
-  // Runs on sessionSyncContext (dispatched from the wheel-timer tick body). Checks if the
-  // heartbeat deadline has passed and force-closes on miss; otherwise re-schedules.
-  private void checkHeartbeat() {
+  // Runs on sessionSyncContext (dispatched via backgroundExecutor from the wheel-timer tick).
+  // Checks if the heartbeat deadline has elapsed and force-closes on miss; otherwise re-schedules
+  // for the remaining time until nextHeartbeat.
+  private void checkHeartbeat(long generation) {
     sessionSyncContext.throwIfNotInThisSynchronizationContext();
-    if (state.phase >= SessionState.WAIT_SERVER_CLOSE.phase || currentRpc == null) {
+    if (generation != heartbeatGeneration
+        || state.phase >= SessionState.WAIT_SERVER_CLOSE.phase
+        || currentRpc == null) {
       return;
     }
-    if (clock.instant().isAfter(nextHeartbeat)) {
+    if (!clock.instant().isBefore(nextHeartbeat)) {
       forceClose(MISSED_HEARTBEAT_CLOSE_REQUEST);
       return;
     }
     scheduleHeartbeatCheck();
-  }
-
-  private void resetHeartbeatDeadline() {
-    this.nextHeartbeat =
-        currentRpc != null
-            ? clock.instant().plus(heartbeatInterval)
-            : clock.instant().plus(FUTURE_TIME);
   }
 
   // region SessionStream event handlers
@@ -667,21 +687,26 @@ public class SessionImpl implements Session, VRpcSessionApi {
     switch (message.getPayloadCase()) {
       case OPEN_SESSION:
         handleOpenSessionResponse(message.getOpenSession());
+        resetHeartbeatDeadlineIfActive(false);
         break;
       case SESSION_PARAMETERS:
         handleSessionParamsResponse(message.getSessionParameters());
+        resetHeartbeatDeadlineIfActive(true);
         break;
       case GO_AWAY:
         handleGoAwayResponse(message.getGoAway());
+        resetHeartbeatDeadlineIfActive(false);
         break;
       case VIRTUAL_RPC:
         handleVRpcResponse(message.getVirtualRpc());
         break;
       case HEARTBEAT:
         handleHeartBeatResponse(message.getHeartbeat());
+        resetHeartbeatDeadlineIfActive(false);
         break;
       case SESSION_REFRESH_CONFIG:
         handleSessionRefreshConfigResponse(message.getSessionRefreshConfig());
+        resetHeartbeatDeadlineIfActive(false);
         break;
       case ERROR:
         handleVRpcErrorResponse(message.getError());
@@ -692,9 +717,21 @@ public class SessionImpl implements Session, VRpcSessionApi {
     }
   }
 
+  private void resetHeartbeatDeadlineIfActive(boolean rescheduleIfEarlier) {
+    sessionSyncContext.throwIfNotInThisSynchronizationContext();
+    if (currentRpc == null || state.phase >= SessionState.WAIT_SERVER_CLOSE.phase) {
+      return;
+    }
+    Instant previousDeadline = this.nextHeartbeat;
+    Instant newDeadline = clock.instant().plus(heartbeatInterval);
+    this.nextHeartbeat = newDeadline;
+    if (rescheduleIfEarlier && newDeadline.isBefore(previousDeadline)) {
+      scheduleHeartbeatCheck();
+    }
+  }
+
   private void handleOpenSessionResponse(OpenSessionResponse openSession) {
     sessionSyncContext.throwIfNotInThisSynchronizationContext();
-    resetHeartbeatDeadline();
     logger.fine(String.format("%s Session is ready", info.getLogName()));
 
     debugTagTracer.checkPrecondition(
@@ -720,15 +757,19 @@ public class SessionImpl implements Session, VRpcSessionApi {
   private void handleSessionParamsResponse(SessionParametersResponse resp) {
     sessionSyncContext.throwIfNotInThisSynchronizationContext();
     if (state.phase >= SessionState.CLOSING.phase) {
-      resetHeartbeatDeadline();
       logger.fine(String.format("Stream was already %s when session params were received", state));
       return;
     }
 
     if (!sessionParameters.equals(resp)) {
       this.sessionParameters = resp;
-      this.heartbeatInterval =
-          Duration.ofMillis(Durations.toMillis(sessionParameters.getKeepAlive()));
+      if (resp.hasKeepAlive()) {
+        Duration keepAlive =
+            Duration.ofSeconds(resp.getKeepAlive().getSeconds(), resp.getKeepAlive().getNanos());
+        if (keepAlive.compareTo(Duration.ZERO) > 0) {
+          this.heartbeatInterval = keepAlive;
+        }
+      }
       logger.log(
           Level.CONFIG,
           () ->
@@ -737,7 +778,6 @@ public class SessionImpl implements Session, VRpcSessionApi {
                   info.getLogName(),
                   TextFormat.printer().emittingSingleLine(true).printToString(resp)));
     }
-    resetHeartbeatDeadline();
   }
 
   private void handleVRpcResponse(VirtualRpcResponse vrpc) {
@@ -794,12 +834,12 @@ public class SessionImpl implements Session, VRpcSessionApi {
 
   private void handleHeartBeatResponse(HeartbeatResponse ignored) {
     sessionSyncContext.throwIfNotInThisSynchronizationContext();
-    resetHeartbeatDeadline();
+    // Heartbeat deadline reset for active vRPCs is handled centrally in dispatchResponseMessage
+    // via resetHeartbeatDeadlineIfActive.
   }
 
   private void handleSessionRefreshConfigResponse(SessionRefreshConfig config) {
     sessionSyncContext.throwIfNotInThisSynchronizationContext();
-    resetHeartbeatDeadline();
     Metadata grpcMetadata = new Metadata();
     config
         .getMetadataList()
@@ -865,7 +905,6 @@ public class SessionImpl implements Session, VRpcSessionApi {
 
   private void handleGoAwayResponse(GoAwayResponse goAwayResponse) {
     sessionSyncContext.throwIfNotInThisSynchronizationContext();
-    resetHeartbeatDeadline();
     if (state.phase >= SessionState.CLOSING.phase) {
       debugTagTracer.record(TelemetryConfiguration.Level.WARN, "session_go_away_ignored");
       logger.warning(
