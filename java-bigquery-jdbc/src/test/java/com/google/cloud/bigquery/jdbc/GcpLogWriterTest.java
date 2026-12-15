@@ -29,6 +29,7 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.Mockito.atLeastOnce;
 import static org.mockito.Mockito.doAnswer;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
@@ -40,6 +41,7 @@ import com.google.api.MonitoredResource;
 import com.google.api.core.ApiFutures;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.batching.FlowController;
+import com.google.api.gax.core.ExecutorProvider;
 import com.google.api.gax.rpc.FixedHeaderProvider;
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.api.gax.rpc.TransportChannelProvider;
@@ -54,6 +56,7 @@ import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.logging.v2.LoggingClient;
+import com.google.cloud.logging.v2.LoggingSettings;
 import com.google.logging.type.LogSeverity;
 import com.google.logging.v2.LogEntry;
 import com.google.logging.v2.WriteLogEntriesRequest;
@@ -81,6 +84,8 @@ import java.util.Map;
 import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.RejectedExecutionException;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
@@ -1041,6 +1046,135 @@ public class GcpLogWriterTest extends BigQueryJdbcLoggingBaseTest {
       verify(defaultUniverseGce, never()).getRequestMetadata(any(), any(), any());
       verify(defaultUniverseGce, never()).getRequestMetadata(any());
     }
+  }
+
+  @Test
+  public void testCreate_disablesStreamWatchdogAndCapsBackgroundExecutorToOneExpiringDaemonThread()
+      throws Exception {
+    TelemetryTransportConfig config =
+        TelemetryTransportConfig.builder()
+            .setProjectId("exec-test-proj")
+            .setFallbackCredentials(TestUtilities.createTokenCredentials("tok"))
+            .build();
+    ScheduledThreadPoolExecutor executor;
+    try (GcpLogWriter writer =
+        GcpLogWriter.create(null, config, GcpLogWriterTest::testResource, 500L)) {
+      LoggingSettings settings = writer.getLoggingClient().getSettings();
+      assertNull(settings.getWatchdogProvider(), "Stream watchdog must be disabled");
+
+      ExecutorProvider executorProvider = settings.getBackgroundExecutorProvider();
+      assertNotNull(executorProvider);
+      assertTrue(
+          executorProvider.shouldAutoClose(),
+          "Per-writer background executor must auto-close with LoggingClient");
+      ScheduledExecutorService scheduled = executorProvider.getExecutor();
+      assertTrue(scheduled instanceof ScheduledThreadPoolExecutor);
+      executor = (ScheduledThreadPoolExecutor) scheduled;
+      assertEquals(1, executor.getCorePoolSize());
+      assertTrue(executor.allowsCoreThreadTimeOut());
+      assertTrue(executor.getRemoveOnCancelPolicy());
+      assertEquals(
+          0,
+          executor.getPoolSize(),
+          "Disabling the stream watchdog should avoid spawning background threads while idle");
+
+      AtomicReference<String> workerMdc = new AtomicReference<>("unset");
+      Thread workerThread;
+      try (BigQueryJdbcMdc.MdcCloseable ignored =
+          BigQueryJdbcMdc.registerInstance("caller-conn-mdc")) {
+        workerThread =
+            executor
+                .submit(
+                    () -> {
+                      workerMdc.set(BigQueryJdbcMdc.getConnectionId());
+                      return Thread.currentThread();
+                    })
+                .get(5, TimeUnit.SECONDS);
+      }
+      assertTrue(workerThread.isDaemon(), "Background executor thread must be a daemon");
+      assertThat(workerThread.getName()).startsWith("bigquery-jdbc-gcp-logging-");
+      assertNull(
+          workerMdc.get(), "Background executor thread must not inherit caller connection MDC");
+    }
+    assertTrue(
+        executor.isShutdown(),
+        "Closing GcpLogWriter must shut down its per-writer background executor");
+  }
+
+  @Test
+  public void testCloseAll_isolatesPerWriterCloseException() {
+    LoggingClient failingClient = mockClient(mockCallable());
+    doThrow(new RuntimeException("simulated close failure")).when(failingClient).close();
+    LoggingClient healthyClient = mockClient(mockCallable());
+
+    GcpLogWriter failingWriter = newWriter(failingClient, 500L);
+    GcpLogWriter healthyWriter = newWriter(healthyClient, 500L);
+
+    GcpLogWriter.closeAll(Arrays.asList(failingWriter, healthyWriter), 500L);
+
+    verify(failingClient, times(1)).close();
+    verify(healthyClient, times(1)).close();
+    assertThat(warnings()).hasSize(1);
+    assertThat(warnings().get(0)).contains("simulated close failure");
+  }
+
+  @Test
+  public void testCloseAll_sharesSingleBoundedDeadlineAndClosesFlushedWritersCleanly() {
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> doneCallable = mockCallable();
+    when(doneCallable.futureCall(any()))
+        .thenReturn(ApiFutures.immediateFuture(WriteLogEntriesResponse.getDefaultInstance()));
+    LoggingClient doneClient = mockClient(doneCallable);
+
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> stuckCallable1 = mockCallable();
+    when(stuckCallable1.futureCall(any())).thenReturn(SettableApiFuture.create());
+    LoggingClient stuckClient1 = mockClient(stuckCallable1);
+
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> stuckCallable2 = mockCallable();
+    when(stuckCallable2.futureCall(any())).thenReturn(SettableApiFuture.create());
+    LoggingClient stuckClient2 = mockClient(stuckCallable2);
+
+    GcpLogWriter doneWriter = newWriter(doneClient, 5_000L);
+    GcpLogWriter stuckWriter1 = newWriter(stuckClient1, 5_000L);
+    GcpLogWriter stuckWriter2 = newWriter(stuckClient2, 5_000L);
+    doneWriter.write("log-a", LogSeverity.INFO, Instant.now(), "done", null, null, false, "c1");
+    stuckWriter1.write("log-a", LogSeverity.INFO, Instant.now(), "stuck1", null, null, false, "c2");
+    stuckWriter2.write("log-a", LogSeverity.INFO, Instant.now(), "stuck2", null, null, false, "c3");
+
+    long startNanos = System.nanoTime();
+    GcpLogWriter.closeAll(Arrays.asList(doneWriter, stuckWriter1, stuckWriter2), 80L);
+    long elapsedMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startNanos);
+
+    assertTrue(
+        elapsedMillis < 2_000L,
+        "closeAll must share a single bounded deadline instead of waiting per writer; elapsed="
+            + elapsedMillis
+            + "ms");
+    verify(doneClient, times(1)).close();
+    verify(doneClient, never()).shutdownNow();
+    verify(stuckClient1, times(1)).shutdownNow();
+    verify(stuckClient1, never()).close();
+    verify(stuckClient2, times(1)).shutdownNow();
+    verify(stuckClient2, never()).close();
+
+    // Zero-timeout closeAll closes idle writers cleanly and aborts stuck writers immediately.
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> idleCallable = mockCallable();
+    LoggingClient idleClient = mockClient(idleCallable);
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> zeroStuckCallable =
+        mockCallable();
+    when(zeroStuckCallable.futureCall(any())).thenReturn(SettableApiFuture.create());
+    LoggingClient zeroStuckClient = mockClient(zeroStuckCallable);
+
+    GcpLogWriter idleWriter = newWriter(idleClient, 5_000L);
+    GcpLogWriter zeroStuckWriter = newWriter(zeroStuckClient, 5_000L);
+    zeroStuckWriter.write(
+        "log-a", LogSeverity.INFO, Instant.now(), "stuck-zero", null, null, false, "c4");
+
+    GcpLogWriter.closeAll(Arrays.asList(idleWriter, zeroStuckWriter), 0L);
+
+    verify(idleClient, times(1)).close();
+    verify(idleClient, never()).shutdownNow();
+    verify(zeroStuckClient, times(1)).shutdownNow();
+    verify(zeroStuckClient, never()).close();
   }
 
   private static ComputeEngineCredentials mockComputeEngineCredentials(String bearerToken)

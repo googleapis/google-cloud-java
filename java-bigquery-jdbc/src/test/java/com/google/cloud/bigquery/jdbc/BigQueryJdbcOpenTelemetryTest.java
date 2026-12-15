@@ -21,9 +21,11 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNotSame;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertSame;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.never;
@@ -33,6 +35,9 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.mockito.Mockito.withSettings;
 
+import com.google.api.MonitoredResource;
+import com.google.api.core.SettableApiFuture;
+import com.google.api.gax.rpc.UnaryCallable;
 import com.google.auth.Credentials;
 import com.google.auth.http.HttpTransportFactory;
 import com.google.auth.oauth2.ComputeEngineCredentials;
@@ -43,6 +48,10 @@ import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
+import com.google.cloud.logging.v2.LoggingClient;
+import com.google.logging.type.LogSeverity;
+import com.google.logging.v2.WriteLogEntriesRequest;
+import com.google.logging.v2.WriteLogEntriesResponse;
 import com.sun.net.httpserver.HttpsConfigurator;
 import com.sun.net.httpserver.HttpsServer;
 import io.grpc.MethodDescriptor;
@@ -62,13 +71,17 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
 import java.net.URI;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.attribute.FileTime;
 import java.security.KeyStore;
+import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.HashMap;
@@ -1400,6 +1413,155 @@ public class BigQueryJdbcOpenTelemetryTest {
       }
     } finally {
       System.clearProperty(PROTOCOL_SYSPROP);
+    }
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  public void testShutdownAllSdks_closesActiveGcpLogWritersAndClearsConnectionConfigs()
+      throws Exception {
+    TelemetryTransportConfig logOnlyConfig =
+        TelemetryTransportConfig.builder().setProjectId("shutdown-proj").build();
+    OpenTelemetry sdk =
+        BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, false, true, null, logOnlyConfig);
+    assertEquals(1, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable1 =
+        mock(UnaryCallable.class, withSettings().withoutAnnotations());
+    LoggingClient client1 = mock(LoggingClient.class, withSettings().withoutAnnotations());
+    when(client1.writeLogEntriesCallable()).thenReturn(callable1);
+
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> callable2 =
+        mock(UnaryCallable.class, withSettings().withoutAnnotations());
+    LoggingClient client2 = mock(LoggingClient.class, withSettings().withoutAnnotations());
+    when(client2.writeLogEntriesCallable()).thenReturn(callable2);
+
+    MonitoredResource resource =
+        MonitoredResource.newBuilder()
+            .setType("global")
+            .putLabels("project_id", "shutdown-proj")
+            .build();
+    GcpLogWriter writer1 = new GcpLogWriter(client1, "shutdown-proj", resource, 5_000L);
+    GcpLogWriter writer2 = new GcpLogWriter(client2, "shutdown-proj", resource, 5_000L);
+
+    BigQueryJdbcOpenTelemetry.registerConnection("shutdown-conn-1", sdk, writer1, true);
+    BigQueryJdbcOpenTelemetry.registerConnection("shutdown-conn-2", sdk, writer2, true);
+
+    BigQueryJdbcOpenTelemetry.shutdownAllSdks();
+
+    assertEquals(0, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+    assertNull(BigQueryJdbcOpenTelemetry.getConnectionConfig("shutdown-conn-1"));
+    assertNull(BigQueryJdbcOpenTelemetry.getConnectionConfig("shutdown-conn-2"));
+    assertTrue(BigQueryJdbcOpenTelemetry.getRegisteredConfigs().isEmpty());
+    verify(client1, times(1)).close();
+    verify(client2, times(1)).close();
+  }
+
+  @Test
+  @SuppressWarnings("unchecked")
+  public void testUnregisterReapedConnections_zeroTimeoutAbortsStuckWriterAndReleasesSdk()
+      throws Exception {
+    TelemetryTransportConfig logOnlyConfig =
+        TelemetryTransportConfig.builder().setProjectId("reap-proj").build();
+    OpenTelemetry sdk =
+        BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, false, true, null, logOnlyConfig);
+    assertEquals(1, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+
+    UnaryCallable<WriteLogEntriesRequest, WriteLogEntriesResponse> stuckCallable =
+        mock(UnaryCallable.class, withSettings().withoutAnnotations());
+    when(stuckCallable.futureCall(any())).thenReturn(SettableApiFuture.create());
+    LoggingClient stuckClient = mock(LoggingClient.class, withSettings().withoutAnnotations());
+    when(stuckClient.writeLogEntriesCallable()).thenReturn(stuckCallable);
+
+    MonitoredResource resource =
+        MonitoredResource.newBuilder()
+            .setType("global")
+            .putLabels("project_id", "reap-proj")
+            .build();
+    GcpLogWriter stuckWriter = new GcpLogWriter(stuckClient, "reap-proj", resource, 5_000L);
+    stuckWriter.write(
+        "reap-log", LogSeverity.INFO, Instant.now(), "stuck", null, null, false, "reap-conn-1");
+    BigQueryJdbcOpenTelemetry.registerConnection("reap-conn-1", sdk, stuckWriter, true);
+
+    long startNanos = System.nanoTime();
+    BigQueryJdbcOpenTelemetry.unregisterReapedConnections(
+        Collections.singletonList("reap-conn-1"), 0L);
+    long elapsedMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startNanos);
+
+    assertTrue(
+        elapsedMillis < 1_000L,
+        "Zero-timeout reap cleanup must not block waiting for stuck writes; elapsed="
+            + elapsedMillis
+            + "ms");
+    assertNull(BigQueryJdbcOpenTelemetry.getConnectionConfig("reap-conn-1"));
+    assertEquals(0, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+    verify(stuckClient, times(1)).shutdownNow();
+    verify(stuckClient, never()).close();
+  }
+
+  @Test
+  public void testUnregisterReapedConnections_zeroTimeoutDoesNotBlockOnStalledTraceSdkShutdown()
+      throws Exception {
+    List<Socket> acceptedSockets = Collections.synchronizedList(new ArrayList<>());
+    try (ServerSocket blackholeProxy =
+        new ServerSocket(0, 50, InetAddress.getByName("127.0.0.1"))) {
+      Thread acceptor =
+          new Thread(
+              () -> {
+                while (!blackholeProxy.isClosed()) {
+                  try {
+                    acceptedSockets.add(blackholeProxy.accept());
+                  } catch (IOException ignored) {
+                    break;
+                  }
+                }
+              },
+              "test-blackhole-proxy");
+      acceptor.setDaemon(true);
+      acceptor.start();
+
+      Map<String, String> proxyProps = new HashMap<>();
+      proxyProps.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, "127.0.0.1");
+      proxyProps.put(
+          BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME,
+          String.valueOf(blackholeProxy.getLocalPort()));
+      TelemetryTransportConfig traceConfig =
+          traceConfigBuilder("reap-trace-proj", TestUtilities.createTokenCredentials("tok"))
+              .setProxyProperties(proxyProps)
+              .build();
+      OpenTelemetry sdk =
+          BigQueryJdbcOpenTelemetry.getOpenTelemetry(false, true, true, null, traceConfig);
+      assertEquals(1, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+      // Emit a span so BatchSpanProcessor attempts an OTLP HTTP export through the silent proxy.
+      sdk.getTracer(BigQueryJdbcOpenTelemetry.INSTRUMENTATION_SCOPE_NAME)
+          .spanBuilder("stalled-reap-span")
+          .startSpan()
+          .end();
+
+      BigQueryJdbcOpenTelemetry.registerConnection("reap-trace-conn", sdk, null, false);
+
+      long startNanos = System.nanoTime();
+      BigQueryJdbcOpenTelemetry.unregisterReapedConnections(
+          Collections.singletonList("reap-trace-conn"), 0L);
+      long elapsedMillis = TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - startNanos);
+
+      assertTrue(
+          elapsedMillis < 2_000L,
+          "Zero-timeout reap cleanup must not block waiting on stalled trace SDK shutdown;"
+              + " elapsed="
+              + elapsedMillis
+              + "ms");
+      assertNull(BigQueryJdbcOpenTelemetry.getConnectionConfig("reap-trace-conn"));
+      assertEquals(0, BigQueryJdbcOpenTelemetry.getSdkCacheSizeForTest());
+    } finally {
+      synchronized (acceptedSockets) {
+        for (Socket socket : acceptedSockets) {
+          try {
+            socket.close();
+          } catch (IOException ignored) {
+          }
+        }
+      }
     }
   }
 }

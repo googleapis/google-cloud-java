@@ -131,7 +131,7 @@ class BigQueryJdbcOpenTelemetry {
     if (!shutdownHookRegistered.compareAndSet(false, true)) {
       return;
     }
-    try {
+    try (BigQueryJdbcMdc.MdcCloseable ignored = BigQueryJdbcMdc.withContext(null)) {
       Runtime.getRuntime()
           .addShutdownHook(
               new Thread(
@@ -144,22 +144,42 @@ class BigQueryJdbcOpenTelemetry {
 
   @VisibleForTesting
   static void shutdownAllSdks() {
-    unrecognizedProtocolWarningLogged.set(false);
-    List<CompletableResultCode> shutdownResults = new ArrayList<>();
-    for (TelemetrySdkCacheKey cacheKey : new ArrayList<>(sdkCache.keySet())) {
-      CachedSdk removed = sdkCache.remove(cacheKey);
-      if (removed != null) {
-        shutdownResults.add(removed.sdk.shutdown());
+    try (BigQueryJdbcMdc.MdcCloseable ignored = BigQueryJdbcMdc.withContext(null)) {
+      unrecognizedProtocolWarningLogged.set(false);
+      long deadlineNanos = System.nanoTime() + TimeUnit.SECONDS.toNanos(SHUTDOWN_TIMEOUT_SECONDS);
+      List<CompletableResultCode> shutdownResults = new ArrayList<>();
+      for (TelemetrySdkCacheKey cacheKey : new ArrayList<>(sdkCache.keySet())) {
+        CachedSdk removed = sdkCache.remove(cacheKey);
+        if (removed != null) {
+          shutdownResults.add(removed.sdk.shutdown());
+        }
       }
-    }
-    if (shutdownResults.isEmpty()) {
-      return;
-    }
-    CompletableResultCode combined =
-        CompletableResultCode.ofAll(shutdownResults)
-            .join(SHUTDOWN_TIMEOUT_SECONDS, TimeUnit.SECONDS);
-    if (!combined.isSuccess()) {
-      LOG.warning("OpenTelemetry SDK shutdown did not complete cleanly.");
+
+      List<GcpLogWriter> activeWriters = new ArrayList<>();
+      for (String connectionId : new ArrayList<>(connectionConfigs.keySet())) {
+        TelemetryConfig removed = connectionConfigs.remove(connectionId);
+        if (removed != null && removed.gcpLogWriter != null) {
+          activeWriters.add(removed.gcpLogWriter);
+        }
+      }
+      if (!activeWriters.isEmpty()) {
+        long logBudgetMillis =
+            Math.min(
+                GcpLogWriter.DEFAULT_FLUSH_TIMEOUT_MILLIS,
+                Math.max(0L, TimeUnit.NANOSECONDS.toMillis(deadlineNanos - System.nanoTime())));
+        GcpLogWriter.closeAll(activeWriters, logBudgetMillis);
+      }
+
+      if (shutdownResults.isEmpty()) {
+        return;
+      }
+      long remainingMillis =
+          Math.max(0L, TimeUnit.NANOSECONDS.toMillis(deadlineNanos - System.nanoTime()));
+      CompletableResultCode combined =
+          CompletableResultCode.ofAll(shutdownResults).join(remainingMillis, TimeUnit.MILLISECONDS);
+      if (!combined.isSuccess()) {
+        LOG.warning("OpenTelemetry SDK shutdown did not complete cleanly.");
+      }
     }
   }
 
@@ -189,22 +209,72 @@ class BigQueryJdbcOpenTelemetry {
       Boolean useDirectGcpLogging) {
     connectionConfigs.put(
         connectionId, new TelemetryConfig(openTelemetry, gcpLogWriter, useDirectGcpLogging));
+    if (gcpLogWriter != null) {
+      ensureShutdownHookRegistered();
+    }
   }
 
   public static void unregisterConnection(String connectionId) {
     TelemetryConfig config = connectionConfigs.remove(connectionId);
     if (config != null && config.gcpLogWriter != null) {
+      config.gcpLogWriter.close();
+    }
+  }
+
+  static void unregisterReapedConnections(
+      Collection<String> connectionIds, long flushTimeoutMillis) {
+    if (connectionIds == null || connectionIds.isEmpty()) {
+      return;
+    }
+    long boundedTimeoutMillis = Math.max(0L, flushTimeoutMillis);
+    long deadlineNanos = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(boundedTimeoutMillis);
+    List<GcpLogWriter> writersToClose = new ArrayList<>();
+    List<OpenTelemetrySdk> sdksToShutdown = new ArrayList<>();
+    for (String connectionId : connectionIds) {
+      TelemetryConfig config = connectionConfigs.remove(connectionId);
+      if (config != null) {
+        if (config.gcpLogWriter != null) {
+          writersToClose.add(config.gcpLogWriter);
+        }
+        OpenTelemetrySdk evicted = evictSdkIfUnreferenced(config.openTelemetry);
+        if (evicted != null) {
+          sdksToShutdown.add(evicted);
+        }
+      }
+    }
+
+    List<CompletableResultCode> shutdownResults = new ArrayList<>(sdksToShutdown.size());
+    for (OpenTelemetrySdk sdk : sdksToShutdown) {
       try {
-        config.gcpLogWriter.close();
+        shutdownResults.add(sdk.shutdown());
       } catch (Exception e) {
-        LOG.warning("Failed to close Logging client during unregister: %s", e.getMessage());
+        LOG.warning("Failed to initiate OpenTelemetry SDK shutdown: %s", e.getMessage());
+      }
+    }
+
+    GcpLogWriter.closeAll(writersToClose, boundedTimeoutMillis);
+
+    if (boundedTimeoutMillis > 0L && !shutdownResults.isEmpty()) {
+      long remainingMillis =
+          Math.max(0L, TimeUnit.NANOSECONDS.toMillis(deadlineNanos - System.nanoTime()));
+      CompletableResultCode combined =
+          CompletableResultCode.ofAll(shutdownResults).join(remainingMillis, TimeUnit.MILLISECONDS);
+      if (!combined.isSuccess()) {
+        LOG.warning("OpenTelemetry SDK shutdown did not complete cleanly.");
       }
     }
   }
 
   public static void releaseSdk(OpenTelemetry openTelemetry) {
+    OpenTelemetrySdk evicted = evictSdkIfUnreferenced(openTelemetry);
+    if (evicted != null) {
+      closeSdkQuietly(evicted);
+    }
+  }
+
+  private static OpenTelemetrySdk evictSdkIfUnreferenced(OpenTelemetry openTelemetry) {
     if (openTelemetry == null || openTelemetry == OpenTelemetry.noop()) {
-      return;
+      return null;
     }
 
     AtomicBoolean shouldClose = new AtomicBoolean(false);
@@ -227,8 +297,9 @@ class BigQueryJdbcOpenTelemetry {
     }
 
     if (shouldClose.get() && openTelemetry instanceof OpenTelemetrySdk) {
-      closeSdkQuietly((OpenTelemetrySdk) openTelemetry);
+      return (OpenTelemetrySdk) openTelemetry;
     }
+    return null;
   }
 
   private static void closeSdkQuietly(OpenTelemetrySdk sdk) {

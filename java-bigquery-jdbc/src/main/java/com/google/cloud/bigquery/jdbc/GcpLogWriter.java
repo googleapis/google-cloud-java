@@ -22,6 +22,7 @@ import com.google.api.core.ApiFutureCallback;
 import com.google.api.core.ApiFutures;
 import com.google.api.gax.batching.FlowController;
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.api.gax.core.FixedExecutorProvider;
 import com.google.api.gax.rpc.HeaderProvider;
 import com.google.auth.CredentialTypeForMetrics;
 import com.google.auth.Credentials;
@@ -45,12 +46,16 @@ import java.net.URI;
 import java.time.Instant;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.Executor;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledThreadPoolExecutor;
+import java.util.concurrent.ThreadFactory;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -69,7 +74,23 @@ import java.util.function.Supplier;
 class GcpLogWriter implements AutoCloseable {
 
   static final String LOGGING_WRITE_SCOPE = "https://www.googleapis.com/auth/logging.write";
-  private static final long DEFAULT_FLUSH_TIMEOUT_MILLIS = 6_000L;
+  static final long DEFAULT_FLUSH_TIMEOUT_MILLIS = 6_000L;
+  private static final long EXECUTOR_KEEP_ALIVE_SECONDS = 60L;
+  private static final AtomicInteger EXECUTOR_THREAD_COUNTER = new AtomicInteger(1);
+  private static final ThreadFactory LOGGING_EXECUTOR_THREAD_FACTORY =
+      runnable -> {
+        try (BigQueryJdbcMdc.MdcCloseable ignored = BigQueryJdbcMdc.withContext(null)) {
+          Thread thread =
+              new Thread(
+                  () -> {
+                    BigQueryJdbcMdc.clear();
+                    runnable.run();
+                  },
+                  "bigquery-jdbc-gcp-logging-" + EXECUTOR_THREAD_COUNTER.getAndIncrement());
+          thread.setDaemon(true);
+          return thread;
+        }
+      };
   private static final BigQueryJdbcCustomLogger LOG =
       new BigQueryJdbcCustomLogger(GcpLogWriter.class.getName());
   private static final AtomicBoolean DETECTION_STARTED = new AtomicBoolean(false);
@@ -129,6 +150,8 @@ class GcpLogWriter implements AutoCloseable {
       Function<String, MonitoredResource> monitoredResourceProvider,
       long flushTimeoutMillis)
       throws BigQueryJdbcException {
+    ScheduledExecutorService backgroundExecutor = null;
+    boolean clientCreated = false;
     try {
       String targetUniverseDomain = transportConfig.targetUniverseDomain();
       Credentials credentials = transportConfig.resolveCredentials(LOGGING_WRITE_SCOPE);
@@ -156,8 +179,12 @@ class GcpLogWriter implements AutoCloseable {
         effectiveCredentials = deferredUniverseValidator;
       }
 
+      backgroundExecutor = createBackgroundExecutor();
       LoggingSettings.Builder settingsBuilder =
-          LoggingSettings.newBuilder().setUniverseDomain(targetUniverseDomain);
+          LoggingSettings.newBuilder()
+              .setUniverseDomain(targetUniverseDomain)
+              .setBackgroundExecutorProvider(FixedExecutorProvider.create(backgroundExecutor, true))
+              .setWatchdogProvider(null);
       if (effectiveCredentials != null) {
         settingsBuilder.setCredentialsProvider(
             FixedCredentialsProvider.create(effectiveCredentials));
@@ -170,6 +197,7 @@ class GcpLogWriter implements AutoCloseable {
       }
 
       LoggingClient loggingClient = LoggingClient.create(settingsBuilder.build());
+      clientCreated = true;
       return new GcpLogWriter(
           loggingClient,
           resolvedProjectId,
@@ -180,7 +208,20 @@ class GcpLogWriter implements AutoCloseable {
       throw e;
     } catch (Exception e) {
       throw new BigQueryJdbcException("Failed to initialize Logging client", e);
+    } finally {
+      if (!clientCreated && backgroundExecutor != null) {
+        backgroundExecutor.shutdownNow();
+      }
     }
+  }
+
+  private static ScheduledExecutorService createBackgroundExecutor() {
+    ScheduledThreadPoolExecutor executor =
+        new ScheduledThreadPoolExecutor(1, LOGGING_EXECUTOR_THREAD_FACTORY);
+    executor.setKeepAliveTime(EXECUTOR_KEEP_ALIVE_SECONDS, TimeUnit.SECONDS);
+    executor.allowCoreThreadTimeOut(true);
+    executor.setRemoveOnCancelPolicy(true);
+    return executor;
   }
 
   @VisibleForTesting
@@ -355,14 +396,20 @@ class GcpLogWriter implements AutoCloseable {
 
   private static boolean awaitWrites(
       List<ApiFuture<WriteLogEntriesResponse>> writesToFlush, long timeoutMillis) {
+    return awaitWritesNanos(
+        writesToFlush, TimeUnit.MILLISECONDS.toNanos(Math.max(0L, timeoutMillis)));
+  }
+
+  private static boolean awaitWritesNanos(
+      List<ApiFuture<WriteLogEntriesResponse>> writesToFlush, long timeoutNanos) {
     if (writesToFlush.isEmpty()) {
       return true;
     }
-    if (timeoutMillis <= 0L) {
+    if (timeoutNanos <= 0L) {
       return false;
     }
     try {
-      ApiFutures.successfulAsList(writesToFlush).get(timeoutMillis, TimeUnit.MILLISECONDS);
+      ApiFutures.successfulAsList(writesToFlush).get(timeoutNanos, TimeUnit.NANOSECONDS);
       return true;
     } catch (InterruptedException e) {
       Thread.currentThread().interrupt();
@@ -372,26 +419,74 @@ class GcpLogWriter implements AutoCloseable {
     }
   }
 
-  @Override
-  public void close() {
-    if (!closed.compareAndSet(false, true)) {
+  static void closeAll(Collection<GcpLogWriter> writers, long totalTimeoutMillis) {
+    if (writers.isEmpty()) {
       return;
     }
-    long deadlineNanos = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(flushTimeoutMillis);
-    boolean barrierAcquired = false;
-    try {
-      barrierAcquired = closeLock.writeLock().tryLock(flushTimeoutMillis, TimeUnit.MILLISECONDS);
-    } catch (InterruptedException e) {
-      Thread.currentThread().interrupt();
+    List<GcpLogWriter> claimed = new ArrayList<>();
+    for (GcpLogWriter writer : writers) {
+      if (writer.closed.compareAndSet(false, true)) {
+        claimed.add(writer);
+      }
     }
-    if (barrierAcquired) {
-      closeLock.writeLock().unlock();
+    if (claimed.isEmpty()) {
+      return;
     }
 
-    List<ApiFuture<WriteLogEntriesResponse>> writesToFlush = new ArrayList<>(pendingWrites);
-    long remainingMillis =
-        Math.max(0L, TimeUnit.NANOSECONDS.toMillis(deadlineNanos - System.nanoTime()));
-    boolean flushed = barrierAcquired && awaitWrites(writesToFlush, remainingMillis);
+    long boundedTimeoutMillis = Math.max(0L, totalTimeoutMillis);
+    long deadlineNanos = System.nanoTime() + TimeUnit.MILLISECONDS.toNanos(boundedTimeoutMillis);
+    List<PendingClose> pendingCloses = new ArrayList<>(claimed.size());
+    List<ApiFuture<WriteLogEntriesResponse>> allPending = new ArrayList<>();
+    for (GcpLogWriter writer : claimed) {
+      long remainingNanos = Math.max(0L, deadlineNanos - System.nanoTime());
+      boolean barrierAcquired = false;
+      if (!Thread.currentThread().isInterrupted()) {
+        try {
+          barrierAcquired =
+              writer.closeLock.writeLock().tryLock(remainingNanos, TimeUnit.NANOSECONDS);
+        } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+        }
+      }
+      if (barrierAcquired) {
+        writer.closeLock.writeLock().unlock();
+      }
+      List<ApiFuture<WriteLogEntriesResponse>> writesToFlush =
+          new ArrayList<>(writer.pendingWrites);
+      pendingCloses.add(new PendingClose(writer, barrierAcquired, writesToFlush));
+      if (barrierAcquired) {
+        allPending.addAll(writesToFlush);
+      }
+    }
+
+    long remainingNanos = Math.max(0L, deadlineNanos - System.nanoTime());
+    boolean allFlushed = awaitWritesNanos(allPending, remainingNanos);
+    for (PendingClose pending : pendingCloses) {
+      boolean flushed =
+          pending.barrierAcquired && (allFlushed || areAllDone(pending.writesToFlush));
+      try {
+        pending.writer.finishClose(flushed);
+      } catch (Exception e) {
+        LOG.warning("Failed to close Logging client: %s", e.getMessage());
+      }
+    }
+  }
+
+  private static boolean areAllDone(List<ApiFuture<WriteLogEntriesResponse>> futures) {
+    for (ApiFuture<WriteLogEntriesResponse> future : futures) {
+      if (!future.isDone()) {
+        return false;
+      }
+    }
+    return true;
+  }
+
+  @Override
+  public void close() {
+    closeAll(Collections.singletonList(this), flushTimeoutMillis);
+  }
+
+  private void finishClose(boolean flushed) {
     int remainingPending = pendingWrites.size();
     pendingWrites.clear();
     if (flushed) {
@@ -408,6 +503,21 @@ class GcpLogWriter implements AutoCloseable {
             "Cloud Logging flush did not complete before close; aborting %d pending write(s).",
             remainingPending);
       }
+    }
+  }
+
+  private static final class PendingClose {
+    final GcpLogWriter writer;
+    final boolean barrierAcquired;
+    final List<ApiFuture<WriteLogEntriesResponse>> writesToFlush;
+
+    PendingClose(
+        GcpLogWriter writer,
+        boolean barrierAcquired,
+        List<ApiFuture<WriteLogEntriesResponse>> writesToFlush) {
+      this.writer = writer;
+      this.barrierAcquired = barrierAcquired;
+      this.writesToFlush = writesToFlush;
     }
   }
 

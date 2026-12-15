@@ -507,10 +507,17 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
         if (createdMetadataExecutor != null) {
           createdMetadataExecutor.shutdownNow();
         }
-        BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
-        BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
-        BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
-        this.openTelemetry = null;
+        try (BigQueryJdbcMdc.MdcCloseable cleanupMdc =
+            BigQueryJdbcMdc.registerInstance(this.connectionId)) {
+          try {
+            BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
+          } finally {
+            BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
+            this.openTelemetry = null;
+          }
+        } finally {
+          BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
+        }
       }
     }
   }
@@ -1490,13 +1497,19 @@ public class BigQueryConnection extends BigQueryNoOpsConnection {
         if (callerInterrupted) {
           Thread.currentThread().interrupt();
         }
-        if (this.connectionId.equals(BigQueryJdbcMdc.getConnectionId())) {
-          BigQueryJdbcMdc.clear();
+        try {
+          try {
+            BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
+          } finally {
+            BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
+            this.openTelemetry = null;
+          }
+        } finally {
+          if (this.connectionId.equals(BigQueryJdbcMdc.getConnectionId())) {
+            BigQueryJdbcMdc.clear();
+          }
+          BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
         }
-        BigQueryJdbcRootLogger.closeConnectionHandler(this.connectionId);
-        BigQueryJdbcOpenTelemetry.unregisterConnection(this.connectionId);
-        BigQueryJdbcOpenTelemetry.releaseSdk(this.openTelemetry);
-        this.openTelemetry = null;
       }
 
       if (exceptionToThrow != null) {
