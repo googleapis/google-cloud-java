@@ -34,6 +34,7 @@ import com.google.cloud.storage.ParallelCompositeUploadBlobWriteSessionConfig.Pa
 import com.google.cloud.storage.ParallelCompositeUploadBlobWriteSessionConfig.PartMetadataFieldDecoratorInstance;
 import com.google.cloud.storage.ParallelCompositeUploadBlobWriteSessionConfig.PartNamingStrategy;
 import com.google.cloud.storage.ParallelCompositeUploadWritableByteChannel.BufferHandleReleaser;
+import com.google.cloud.storage.Storage.BlobField;
 import com.google.cloud.storage.Storage.ComposeRequest;
 import com.google.cloud.storage.Storage.PredefinedAcl;
 import com.google.cloud.storage.UnifiedOpts.EncryptionKey;
@@ -939,6 +940,18 @@ public final class ParallelCompositeUploadWritableByteChannelTest {
             assertThat(
                     partTargets.stream()
                         .filter(p -> p.getEventBasedHold() != null)
+                        .collect(ImmutableList.toImmutableList()))
+                .isEmpty(),
+        // clearing (rather than setting null) must not mark these fields as modified, otherwise
+        // an explicit null retention would be encoded in the json request
+        () ->
+            assertThat(
+                    partTargets.stream()
+                        .filter(
+                            p ->
+                                p.getModifiedFields().contains(BlobField.RETENTION)
+                                    || p.getModifiedFields().contains(BlobField.TEMPORARY_HOLD)
+                                    || p.getModifiedFields().contains(BlobField.EVENT_BASED_HOLD))
                         .collect(ImmutableList.toImmutableList()))
                 .isEmpty(),
         () -> assertThat(finalTarget.get().getRetention()).isEqualTo(retention),

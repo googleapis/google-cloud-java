@@ -443,9 +443,9 @@ final class ParallelCompositeUploadWritableByteChannel implements BufferedWritab
     b.setKmsKeyName(null);
     // parts are transient and must remain deletable. Retention and holds only belong on the
     // ultimate object, which the final compose applies from ultimateObject.
-    b.setRetention(null);
-    b.setTemporaryHold(null);
-    b.setEventBasedHold(null);
+    // Use clear* rather than set*(null) so these fields are not marked as modified, which would
+    // otherwise cause an explicit null retention to be encoded in the request.
+    b.clearRetention().clearTemporaryHold().clearEventBasedHold();
     b = partMetadataFieldDecorator.apply(b);
     return b.build();
   }
