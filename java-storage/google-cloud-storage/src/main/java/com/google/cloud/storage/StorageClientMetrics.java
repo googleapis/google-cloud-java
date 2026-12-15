@@ -261,7 +261,7 @@ final class StorageClientMetrics implements AutoCloseable {
           meter
               .counterBuilder(METRIC_GCP_STORAGE_CLIENT_RETRIES)
               .setDescription("Number of GCS client retry attempts")
-              .setUnit("{attempt}")
+              .setUnit("{retry}")
               .build();
       this.errors =
           meter
@@ -498,29 +498,12 @@ final class StorageClientMetrics implements AutoCloseable {
 
   void recordTtfb(
       Context otelContext, String operationName, double ttfbSeconds, String networkPath) {
-    if (ttfb == null) {
-      return;
-    }
-    Attributes attributes =
-        baseAttributes.toBuilder()
-            .put(KEY_GCP_STORAGE_OPERATION, operationName)
-            .put(KEY_NETWORK_PATH, networkPath)
-            .build();
-    ttfb.record(ttfbSeconds, attributes, otelContext);
+    recordOperationLatency(ttfb, otelContext, operationName, ttfbSeconds, networkPath);
   }
 
   void recordRetry(
       Context otelContext, String operationName, String networkPath, String errorType) {
-    if (retries == null) {
-      return;
-    }
-    Attributes attributes =
-        baseAttributes.toBuilder()
-            .put(KEY_GCP_STORAGE_OPERATION, operationName)
-            .put(KEY_NETWORK_PATH, networkPath)
-            .put(KEY_ERROR_TYPE, errorType)
-            .build();
-    retries.add(1L, attributes, otelContext);
+    recordOperationErrorCounter(retries, otelContext, operationName, networkPath, errorType);
   }
 
   void recordRequestActive(Context otelContext, String operationName, long delta) {
@@ -534,50 +517,24 @@ final class StorageClientMetrics implements AutoCloseable {
 
   void recordServerDuration(
       Context otelContext, String operationName, double durationSeconds, String networkPath) {
-    if (serverDuration == null) {
-      return;
-    }
-    Attributes attributes =
-        baseAttributes.toBuilder()
-            .put(KEY_GCP_STORAGE_OPERATION, operationName)
-            .put(KEY_NETWORK_PATH, networkPath)
-            .build();
-    serverDuration.record(durationSeconds, attributes, otelContext);
+    recordOperationLatency(
+        serverDuration, otelContext, operationName, durationSeconds, networkPath);
   }
 
   void recordServerUnreached(
       Context otelContext, String operationName, String networkPath, String errorType) {
-    if (serverUnreached == null) {
-      return;
-    }
-    Attributes attributes =
-        baseAttributes.toBuilder()
-            .put(KEY_GCP_STORAGE_OPERATION, operationName)
-            .put(KEY_NETWORK_PATH, networkPath)
-            .put(KEY_ERROR_TYPE, errorType)
-            .build();
-    serverUnreached.add(1L, attributes, otelContext);
+    recordOperationErrorCounter(
+        serverUnreached, otelContext, operationName, networkPath, errorType);
   }
 
   void recordNetworkIo(
       Context otelContext, String networkPath, long transmitBytes, long receiveBytes) {
-    if (networkIo == null) {
+    LongCounter counter = networkIo;
+    if (counter == null) {
       return;
     }
-    addNetworkIo(otelContext, networkPath, NETWORK_IO_DIRECTION_TRANSMIT, transmitBytes);
-    addNetworkIo(otelContext, networkPath, NETWORK_IO_DIRECTION_RECEIVE, receiveBytes);
-  }
-
-  private void addNetworkIo(Context otelContext, String networkPath, String direction, long bytes) {
-    if (bytes > 0) {
-      networkIo.add(
-          bytes,
-          baseAttributes.toBuilder()
-              .put(KEY_NETWORK_PATH, networkPath)
-              .put(KEY_NETWORK_IO_DIRECTION, direction)
-              .build(),
-          otelContext);
-    }
+    addNetworkIo(counter, otelContext, networkPath, NETWORK_IO_DIRECTION_TRANSMIT, transmitBytes);
+    addNetworkIo(counter, otelContext, networkPath, NETWORK_IO_DIRECTION_RECEIVE, receiveBytes);
   }
 
   void recordStallDuration(
@@ -596,6 +553,54 @@ final class StorageClientMetrics implements AutoCloseable {
             .put(KEY_NETWORK_PATH, networkPath)
             .build();
     stallDuration.record(durationSeconds, attributes, otelContext);
+  }
+
+  private void recordOperationLatency(
+      @Nullable DoubleHistogram histogram,
+      Context otelContext,
+      String operationName,
+      double seconds,
+      String networkPath) {
+    if (histogram == null) {
+      return;
+    }
+    Attributes attributes =
+        baseAttributes.toBuilder()
+            .put(KEY_GCP_STORAGE_OPERATION, operationName)
+            .put(KEY_NETWORK_PATH, networkPath)
+            .build();
+    histogram.record(seconds, attributes, otelContext);
+  }
+
+  private void recordOperationErrorCounter(
+      @Nullable LongCounter counter,
+      Context otelContext,
+      String operationName,
+      String networkPath,
+      String errorType) {
+    if (counter == null) {
+      return;
+    }
+    Attributes attributes =
+        baseAttributes.toBuilder()
+            .put(KEY_GCP_STORAGE_OPERATION, operationName)
+            .put(KEY_NETWORK_PATH, networkPath)
+            .put(KEY_ERROR_TYPE, errorType)
+            .build();
+    counter.add(1L, attributes, otelContext);
+  }
+
+  private void addNetworkIo(
+      LongCounter counter, Context otelContext, String networkPath, String direction, long bytes) {
+    if (bytes > 0) {
+      counter.add(
+          bytes,
+          baseAttributes.toBuilder()
+              .put(KEY_NETWORK_PATH, networkPath)
+              .put(KEY_NETWORK_IO_DIRECTION, direction)
+              .build(),
+          otelContext);
+    }
   }
 
   StorageMetricsContext createContext(String operationName) {

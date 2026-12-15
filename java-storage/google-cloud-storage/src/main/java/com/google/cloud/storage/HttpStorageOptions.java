@@ -20,6 +20,7 @@ import static com.google.common.base.Preconditions.checkArgument;
 import static java.util.Objects.requireNonNull;
 
 import com.google.api.client.http.HttpRequestInitializer;
+import com.google.api.client.http.HttpTransport;
 import com.google.api.core.ApiClock;
 import com.google.api.core.BetaApi;
 import com.google.api.core.InternalApi;
@@ -185,6 +186,19 @@ public class HttpStorageOptions extends StorageOptions {
       return initializer;
     }
     return new StorageHttpMetricsInterceptor(initializer, metrics, getClock());
+  }
+
+  /**
+   * Wraps {@code transport} to track {@code gcp.storage.client.request.active} when debug metrics
+   * are enabled, or returns it unchanged otherwise.
+   */
+  @InternalApi
+  public HttpTransport decorateTransportWithMetrics(HttpTransport transport) {
+    StorageClientMetrics metrics = getStorageClientMetrics();
+    if (metrics == null || metrics.getRequestActive() == null) {
+      return transport;
+    }
+    return StorageHttpMetricsInterceptor.decorateTransport(transport, metrics);
   }
 
   public static class Builder extends StorageOptions.Builder {

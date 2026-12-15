@@ -29,6 +29,7 @@ import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.retrying.BasicResultRetryAlgorithm;
+import com.google.api.gax.retrying.ResultRetryAlgorithm;
 import com.google.api.services.storage.Storage;
 import com.google.api.services.storage.model.StorageObject;
 import com.google.cloud.NoCredentials;
@@ -37,10 +38,9 @@ import com.google.cloud.storage.Retrying.Retrier;
 import com.google.cloud.storage.Retrying.RetrierWithAlg;
 import com.google.cloud.storage.UnbufferedReadableByteChannelSession.UnbufferedReadableByteChannel;
 import com.google.cloud.storage.spi.v1.AuditingHttpTransport;
+import com.google.common.base.Throwables;
 import com.google.common.collect.ImmutableMap;
-import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
-import io.opentelemetry.sdk.metrics.data.LongPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.ByteArrayInputStream;
@@ -58,6 +58,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.function.IntFunction;
 import java.util.function.Predicate;
 import java.util.logging.Handler;
 import java.util.logging.LogRecord;
@@ -427,191 +428,186 @@ public final class ApiaryUnbufferedReadableByteChannelTest {
   @Test
   public void midStreamIoException_retried_recordsRetryAndErrorMetrics() throws IOException {
     // Not retryable as-is; retried once translated to a StorageException.
-    assertMidStreamRetryRecorded(
-        readWithMidStreamIoException(retryIf(t -> t instanceof StorageException), true));
+    assertRetriedThenOkAttempts(
+        readWithMidStreamException(
+            new IOException("connection reset"), retryIf(t -> t instanceof StorageException), true),
+        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR,
+        0L);
   }
 
   @Test
   public void midStreamIoException_directlyRetryable_recordsRetryAndErrorMetrics()
       throws IOException {
-    assertMidStreamRetryRecorded(readWithMidStreamIoException(retryIf(t -> true), true));
+    assertRetriedThenOkAttempts(
+        readWithMidStreamException(new IOException("connection reset"), retryIf(t -> true), true),
+        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR,
+        0L);
+  }
+
+  @Test
+  public void streamOpenError_retried_recordsFailedAndOkAttempts() throws IOException {
+    Collection<MetricData> collected =
+        readWithMetrics(
+            mockStorageClient(
+                call ->
+                    call == 1
+                        ? new MockLowLevelHttpResponse().setStatusCode(503)
+                        : okResponse(new ByteArrayInputStream(CONTENT_BYTES))),
+            retryIf(t -> t instanceof StorageException),
+            Hasher.noop(),
+            c -> assertThat(c.read(new ByteBuffer[] {ByteBuffer.allocate(5)}, 0, 1)).isEqualTo(5));
+    assertRetriedThenOkAttempts(collected, StorageErrorTypeMapper.STATUS_UNAVAILABLE, 503L);
+  }
+
+  @Test
+  public void partialReadClosedBeforeEof_recordsSingleOkAttempt() throws IOException {
+    Collection<MetricData> collected =
+        readWithMetrics(
+            mockStorageClient(call -> okResponse(new ByteArrayInputStream(CONTENT_BYTES))),
+            Retrying.neverRetry(),
+            Hasher.noop(),
+            c -> assertThat(c.read(new ByteBuffer[] {ByteBuffer.allocate(5)}, 0, 1)).isEqualTo(5));
+    StorageMetricsContextTest.assertSingleOkAttempt(
+        collected, StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE, 200L);
   }
 
   @Test
   public void midStreamIoException_notRetryable_recordsErrorWithoutRetry() throws IOException {
-    Collection<MetricData> collected = readWithMidStreamIoException(retryIf(t -> false), false);
-    LongPointData errorPoint =
-        StorageMetricsContextTest.getSinglePoint(
-            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
-    assertThat(errorPoint.getValue()).isEqualTo(1L);
-    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-        .isEqualTo(StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
-    assertThat(collected.stream().map(MetricData::getName))
-        .doesNotContain(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
+    assertMidStreamTerminalErrorRecorded(
+        readWithMidStreamException(new IOException("connection reset"), retryIf(t -> false), false),
+        StorageErrorTypeMapper.STATUS_CONNECTION_ERROR,
+        0L);
+  }
+
+  @Test
+  public void midStreamRuntimeException_notRetryable_recordsErrorWithoutRetry() throws IOException {
+    assertMidStreamTerminalErrorRecorded(
+        readWithMidStreamException(
+            new IllegalStateException("unexpected"), retryIf(t -> false), false),
+        StorageErrorTypeMapper.STATUS_UNKNOWN,
+        0L);
   }
 
   @Test
   public void eofChecksumMismatch_recordsErrorWithoutRetry() throws IOException {
-    InMemoryMetricReader reader = InMemoryMetricReader.create();
-    try (SdkMeterProvider provider =
-        SdkMeterProvider.builder().registerMetricReader(reader).build()) {
-      HttpStorageOptions options = createMetricsOptions(provider);
-      StorageMetricsContext ctx =
-          options.getStorageClientMetrics().createMultiStepContext("ReadObject");
-      Storage storageClient = createMockStorageClient("crc32c=" + WRONG_CRC32C_BASE64);
-      ApiaryReadRequest req =
-          new ApiaryReadRequest(
-              new StorageObject().setBucket("bucket").setName("blob"),
-              ImmutableMap.of(),
-              ByteRangeSpec.nullRange());
-
-      try (ApiaryUnbufferedReadableByteChannel channel =
-          new ApiaryUnbufferedReadableByteChannel(
-              req,
-              storageClient,
-              SettableApiFuture.create(),
-              options.createRetrier().withMetricsContext(ctx),
-              Retrying.neverRetry(),
-              Hasher.defaultHasher())) {
-        ByteBuffer buf = ByteBuffer.allocate(4096);
-        assertThrows(
-            Hasher.ChecksumMismatchException.class,
-            () -> {
-              while (channel.read(new ByteBuffer[] {buf}, 0, 1) != -1) {
-                buf.clear();
-              }
+    Collection<MetricData> collected =
+        readWithMetrics(
+            createMockStorageClient("crc32c=" + WRONG_CRC32C_BASE64),
+            Retrying.neverRetry(),
+            Hasher.defaultHasher(),
+            c -> {
+              ByteBuffer[] bufs = {ByteBuffer.allocate(4096)};
+              assertThat(c.read(bufs, 0, 1)).isEqualTo(CONTENT_BYTES.length);
+              assertThrows(Hasher.ChecksumMismatchException.class, () -> c.read(bufs, 0, 1));
             });
-      }
-      Collection<MetricData> collected = reader.collectAllMetrics();
-      LongPointData errorPoint =
-          StorageMetricsContextTest.getSinglePoint(
-              collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
-      assertThat(errorPoint.getValue()).isEqualTo(1L);
-      assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-          .isEqualTo(StorageErrorTypeMapper.STATUS_CHECKSUM_MISMATCH);
-      assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-          .isEqualTo("ReadObject");
-      assertThat(collected.stream().map(MetricData::getName))
-          .doesNotContain(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
-    }
+    assertMidStreamTerminalErrorRecorded(
+        collected, StorageErrorTypeMapper.STATUS_CHECKSUM_MISMATCH, 0L);
   }
 
-  private static Collection<MetricData> readWithMidStreamIoException(
-      BasicResultRetryAlgorithm<Object> alg, boolean expectSuccess) throws IOException {
+  /** Reads from a stream whose first body throws {@code firstError} and second succeeds. */
+  private static Collection<MetricData> readWithMidStreamException(
+      Exception firstError, BasicResultRetryAlgorithm<Object> alg, boolean expectSuccess)
+      throws IOException {
+    InputStream failing =
+        new InputStream() {
+          @Override
+          public int read() throws IOException {
+            Throwables.throwIfInstanceOf(firstError, IOException.class);
+            Throwables.throwIfUnchecked(firstError);
+            throw new AssertionError(firstError);
+          }
+        };
+    return readWithMetrics(
+        mockStorageClient(
+            call -> okResponse(call == 1 ? failing : new ByteArrayInputStream(CONTENT_BYTES))),
+        alg,
+        Hasher.noop(),
+        c -> {
+          ByteBuffer[] bufs = {ByteBuffer.allocate(CONTENT_BYTES.length)};
+          if (expectSuccess) {
+            assertThat(c.read(bufs, 0, 1)).isEqualTo(CONTENT_BYTES.length);
+            bufs[0].clear();
+            assertThat(c.read(bufs, 0, 1)).isEqualTo(0); // EOF
+          } else {
+            assertThrows(IOException.class, () -> c.read(bufs, 0, 1));
+          }
+        });
+  }
+
+  private static Collection<MetricData> readWithMetrics(
+      Storage storageClient, ResultRetryAlgorithm<?> alg, Hasher hasher, ChannelRead read)
+      throws IOException {
     InMemoryMetricReader reader = InMemoryMetricReader.create();
-    AtomicInteger calls = new AtomicInteger(0);
     try (SdkMeterProvider provider =
         SdkMeterProvider.builder().registerMetricReader(reader).build()) {
-      HttpStorageOptions options = createMetricsOptions(provider);
+      HttpStorageOptions options =
+          StorageOptions.http()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setEnableOtelMetrics(true)
+              .setMeterProvider(provider)
+              .build();
       StorageMetricsContext ctx =
           options.getStorageClientMetrics().createMultiStepContext("ReadObject");
-
-      HttpTransport transport =
-          new HttpTransport() {
-            @Override
-            protected LowLevelHttpRequest buildRequest(String method, String url) {
-              return new MockLowLevelHttpRequest() {
-                @Override
-                public LowLevelHttpResponse execute() {
-                  InputStream body =
-                      calls.incrementAndGet() == 1
-                          ? new InputStream() {
-                            @Override
-                            public int read() throws IOException {
-                              throw new IOException("connection reset mid-stream");
-                            }
-                          }
-                          : new ByteArrayInputStream(CONTENT_BYTES);
-                  return new MockLowLevelHttpResponse()
-                      .setStatusCode(200)
-                      .setContent(body)
-                      .addHeader("x-goog-generation", "12345");
-                }
-              };
-            }
-          };
-      Storage storageClient =
-          new Storage.Builder(transport, GsonFactory.getDefaultInstance(), null)
-              .setApplicationName("test")
-              .build();
-      ApiaryReadRequest req =
-          new ApiaryReadRequest(
-              new StorageObject().setBucket("bucket").setName("blob"),
-              ImmutableMap.of(),
-              ByteRangeSpec.nullRange());
-
       try (ApiaryUnbufferedReadableByteChannel channel =
           new ApiaryUnbufferedReadableByteChannel(
-              req,
+              new ApiaryReadRequest(
+                  new StorageObject().setBucket("bucket").setName("blob"),
+                  ImmutableMap.of(),
+                  ByteRangeSpec.nullRange()),
               storageClient,
               SettableApiFuture.create(),
               options.createRetrier().withMetricsContext(ctx),
               alg,
-              Hasher.noop())) {
-        ByteBuffer[] bufs = {ByteBuffer.allocate(CONTENT_BYTES.length)};
-        if (expectSuccess) {
-          assertThat(channel.read(bufs, 0, 1)).isEqualTo(CONTENT_BYTES.length);
-        } else {
-          assertThrows(IOException.class, () -> channel.read(bufs, 0, 1));
-        }
+              hasher)) {
+        read.accept(channel);
       }
-      assertThat(calls.get()).isEqualTo(expectSuccess ? 2 : 1);
       return reader.collectAllMetrics();
     }
   }
 
-  private static void assertMidStreamRetryRecorded(Collection<MetricData> collected) {
-    LongPointData retryPoint =
-        StorageMetricsContextTest.getSinglePoint(
-            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
-    assertThat(retryPoint.getValue()).isEqualTo(1L);
-    assertThat(retryPoint.getAttributes())
-        .isEqualTo(
-            Attributes.builder()
-                .put(
-                    StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
-                    StorageClientMetrics.SERVICE_STORAGE)
-                .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
-                .put(
-                    StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
-                    StorageClientMetrics.ARTIFACT_STORAGE)
-                .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http")
-                .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
-                .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, "ReadObject")
-                .put(
-                    StorageClientMetrics.KEY_NETWORK_PATH,
-                    StorageClientMetrics.NETWORK_PATH_CLOUDPATH)
-                .put(
-                    StorageClientMetrics.KEY_ERROR_TYPE,
-                    StorageErrorTypeMapper.STATUS_CONNECTION_ERROR)
-                .build());
-
-    LongPointData errorPoint =
-        StorageMetricsContextTest.getSinglePoint(
-            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS);
-    assertThat(errorPoint.getValue()).isEqualTo(1L);
-    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-        .isEqualTo(StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
-    assertThat(errorPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("ReadObject");
-
-    long attemptsTotal =
-        collected.stream()
-            .filter(
-                m -> m.getName().equals(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS))
-            .flatMap(m -> m.getLongSumData().getPoints().stream())
-            .mapToLong(LongPointData::getValue)
-            .sum();
-    assertThat(attemptsTotal).isEqualTo(2L);
+  /** Returns a client whose n-th (1-based) HTTP request receives {@code responseForCall}. */
+  static Storage mockStorageClient(IntFunction<MockLowLevelHttpResponse> responseForCall) {
+    AtomicInteger calls = new AtomicInteger(0);
+    HttpTransport transport =
+        new HttpTransport() {
+          @Override
+          protected LowLevelHttpRequest buildRequest(String method, String url) {
+            return new MockLowLevelHttpRequest() {
+              @Override
+              public LowLevelHttpResponse execute() {
+                return responseForCall.apply(calls.incrementAndGet());
+              }
+            };
+          }
+        };
+    return new Storage.Builder(transport, GsonFactory.getDefaultInstance(), null)
+        .setApplicationName("test")
+        .build();
   }
 
-  private static HttpStorageOptions createMetricsOptions(SdkMeterProvider provider) {
-    return StorageOptions.http()
-        .setProjectId("test-project")
-        .setCredentials(NoCredentials.getInstance())
-        .setEnableOtelMetrics(true)
-        .setMeterProvider(provider)
-        .build();
+  static MockLowLevelHttpResponse okResponse(InputStream body) {
+    return new MockLowLevelHttpResponse()
+        .setStatusCode(200)
+        .setContent(body)
+        .addHeader("x-goog-generation", "12345");
+  }
+
+  private static void assertRetriedThenOkAttempts(
+      Collection<MetricData> collected, String errorType, long httpStatus) {
+    StorageMetricsContextTest.assertRetriedThenOkAttempts(
+        collected,
+        StorageMetricsContextTest.expectedRetryAttributes(
+            "http", StorageClientMetrics.NETWORK_PATH_CLOUDPATH, "ReadObject", errorType),
+        StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE,
+        httpStatus,
+        200L);
+  }
+
+  private static void assertMidStreamTerminalErrorRecorded(
+      Collection<MetricData> collected, String errorType, long httpStatus) {
+    StorageMetricsContextTest.assertMidStreamTerminalErrorRecorded(
+        collected, StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE, errorType, httpStatus);
   }
 
   private static BasicResultRetryAlgorithm<Object> retryIf(Predicate<Throwable> shouldRetry) {
@@ -621,5 +617,9 @@ public final class ApiaryUnbufferedReadableByteChannelTest {
         return shouldRetry.test(previousThrowable);
       }
     };
+  }
+
+  private interface ChannelRead {
+    void accept(ApiaryUnbufferedReadableByteChannel c) throws IOException;
   }
 }

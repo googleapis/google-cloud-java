@@ -48,11 +48,12 @@ final class StorageMetricsContext {
   private static final ContextKey<StorageMetricsContext> CONTEXT_KEY =
       ContextKey.named("gcp-storage-metrics-context");
 
-  private static final ThreadLocal<StorageMetricsContext> CURRENT = new ThreadLocal<>();
   private static final ThreadLocal<Consumer<Boolean>> WATCHDOG_RESULT_CALLBACK =
       new ThreadLocal<>();
   private static final long HTTP_STATUS_OK = 200L;
   private static final long HTTP_STATUS_UNSET = 0L;
+  private static final String WRITE_OBJECT_OPERATION = "WriteObject";
+  private static final String READ_OBJECT_OPERATION = "ReadObject";
 
   @Nullable private final StorageClientMetrics metrics;
   private final String operationName;
@@ -185,10 +186,6 @@ final class StorageMetricsContext {
         metrics, operationName, baseAttributes, clock, clock.nanoTime(), otelContext, false);
   }
 
-  static @Nullable StorageMetricsContext current() {
-    return CURRENT.get();
-  }
-
   /**
    * Installs {@code onWatchdogResult} for the current thread while a server-streaming {@code
    * CANCELLED} close is delivered. Observers must invoke {@link #notifyWatchdogResult(boolean)}
@@ -213,23 +210,6 @@ final class StorageMetricsContext {
     }
   }
 
-  Scope makeCurrent() {
-    Scope otelScope = otelContext.makeCurrent();
-    StorageMetricsContext prev = CURRENT.get();
-    CURRENT.set(this);
-    return () -> {
-      try {
-        otelScope.close();
-      } finally {
-        if (prev == null) {
-          CURRENT.remove();
-        } else {
-          CURRENT.set(prev);
-        }
-      }
-    };
-  }
-
   boolean shouldRecordOperationOnRetrierExit() {
     return recordOperationOnRetrierExit;
   }
@@ -250,12 +230,9 @@ final class StorageMetricsContext {
         clientMethod = operationName;
       }
 
-      Attributes bodySizeAttributes =
+      Attributes operationAttributes =
           buildAttemptBaseAttributes(metrics).toBuilder()
               .put(StorageClientMetrics.KEY_GCP_CLIENT_METHOD, clientMethod)
-              .build();
-      Attributes operationAttributes =
-          bodySizeAttributes.toBuilder()
               .put(StorageClientMetrics.KEY_ERROR_TYPE, terminalErrorType)
               .build();
 
@@ -275,8 +252,16 @@ final class StorageMetricsContext {
         metrics.getGcpClientRequestDuration().record(getElapsedSeconds(), durationAttributes);
       }
 
-      recordRequestBodySize(metrics, bodySizeAttributes);
-      recordResponseBodySize(metrics, bodySizeAttributes);
+      recordBodySize(
+          metrics.getRequestBodySize(),
+          WRITE_OBJECT_OPERATION,
+          requestBytes.get(),
+          operationAttributes);
+      recordBodySize(
+          metrics.getResponseBodySize(),
+          READ_OBJECT_OPERATION,
+          responseBytes.get(),
+          operationAttributes);
     }
   }
 
@@ -304,7 +289,12 @@ final class StorageMetricsContext {
   }
 
   void recordAttemptFailure(@Nullable StorageClientMetrics metrics, Throwable e) {
-    recordAttemptFailure(metrics, StorageErrorTypeMapper.mapThrowable(e), e, HTTP_STATUS_UNSET);
+    recordAttemptFailure(
+        metrics,
+        StorageErrorTypeMapper.mapThrowable(e),
+        e,
+        HTTP_STATUS_UNSET,
+        /* checkServerUnreached= */ true);
   }
 
   /**
@@ -312,21 +302,30 @@ final class StorageMetricsContext {
    * credential refresh or an {@code IOException}), which {@link Retrying} never observes.
    */
   void recordAttemptFailure(String errorType, long httpStatusCode) {
-    recordAttemptFailure(this.metrics, errorType, null, httpStatusCode);
+    recordAttemptFailure(
+        this.metrics, errorType, null, httpStatusCode, /* checkServerUnreached= */ false);
   }
 
   private void recordAttemptFailure(
       @Nullable StorageClientMetrics metrics,
       String errorType,
       @Nullable Throwable e,
-      long defaultHttpStatus) {
+      long defaultHttpStatus,
+      boolean checkServerUnreached) {
     if (metrics == null) {
       return;
     }
     try (Scope ignore = otelContext.makeCurrent()) {
       String networkPath = resolveNetworkPath();
       Attributes attemptBase = buildAttemptBaseAttributes(metrics);
-      recordErrorCounter(metrics, attemptBase, errorType, networkPath);
+      if (metrics.getErrors() != null) {
+        Attributes errorAttributes =
+            attemptBase.toBuilder()
+                .put(StorageClientMetrics.KEY_ERROR_TYPE, errorType)
+                .put(StorageClientMetrics.KEY_NETWORK_PATH, networkPath)
+                .build();
+        metrics.getErrors().add(1, errorAttributes);
+      }
       if (metrics.getAttempts() != null) {
         AttributesBuilder builder =
             attemptBase.toBuilder()
@@ -335,7 +334,8 @@ final class StorageMetricsContext {
         putAttemptStatusCodes(builder, e, StorageErrorTypeMapper.STATUS_UNKNOWN, defaultHttpStatus);
         metrics.getAttempts().add(1, builder.build());
       }
-      if (e != null
+      if (checkServerUnreached
+          && e != null
           && "http".equals(baseAttributes.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
           && !httpResponseReceived.get()
           && StorageErrorTypeMapper.extractHttpStatusCode(e) == null
@@ -345,16 +345,24 @@ final class StorageMetricsContext {
     }
   }
 
-  /** Records a mid-stream read failure ({@code errors}, plus {@code retries} when retried). */
+  /**
+   * Records a mid-stream read failure ({@code gcp.storage.client.attempts} and {@code
+   * gcp.storage.client.errors}, plus {@code gcp.storage.client.retries} when retried).
+   */
   void recordMidStreamFailure(Throwable error, boolean retried) {
     if (metrics == null) {
       return;
     }
-    String errorType = StorageErrorTypeMapper.mapThrowable(StorageException.coalesce(error));
-    String networkPath = resolveNetworkPath();
-    recordErrorCounter(metrics, buildAttemptBaseAttributes(metrics), errorType, networkPath);
+    Throwable coalesced = StorageException.coalesce(error);
+    // The stream was already open, so a mid-stream failure never counts as server.unreached.
+    recordAttemptFailure(
+        metrics,
+        StorageErrorTypeMapper.mapThrowable(coalesced),
+        coalesced,
+        HTTP_STATUS_UNSET,
+        /* checkServerUnreached= */ false);
     if (retried) {
-      metrics.recordRetry(otelContext, operationName, networkPath, errorType);
+      recordRetry(metrics, coalesced);
     }
   }
 
@@ -369,33 +377,19 @@ final class StorageMetricsContext {
         StorageErrorTypeMapper.mapThrowable(priorError));
   }
 
-  private void recordErrorCounter(
-      StorageClientMetrics metrics, Attributes attemptBase, String errorType, String networkPath) {
-    if (metrics.getErrors() != null) {
-      Attributes errorAttributes =
-          attemptBase.toBuilder()
-              .put(StorageClientMetrics.KEY_ERROR_TYPE, errorType)
-              .put(StorageClientMetrics.KEY_NETWORK_PATH, networkPath)
-              .build();
-      metrics.getErrors().add(1, errorAttributes, otelContext);
-    }
-  }
-
   void setNetworkPath(String networkPath) {
     this.networkPath = networkPath;
   }
 
-  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
-    LongHistogram requestBodySize = metrics.getRequestBodySize();
-    if (requestBodySize != null && "WriteObject".equals(operationName)) {
-      requestBodySize.record(requestBytes.get(), bodySizeAttributes);
-    }
-  }
-
-  private void recordResponseBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
-    LongHistogram responseBodySize = metrics.getResponseBodySize();
-    if (responseBodySize != null && "ReadObject".equals(operationName)) {
-      responseBodySize.record(responseBytes.get(), bodySizeAttributes);
+  private void recordBodySize(
+      @Nullable LongHistogram histogram,
+      String expectedOperation,
+      long bytes,
+      Attributes operationAttributes) {
+    if (histogram != null && expectedOperation.equals(operationName)) {
+      Attributes bodySizeAttributes =
+          operationAttributes.toBuilder().remove(StorageClientMetrics.KEY_ERROR_TYPE).build();
+      histogram.record(bytes, bodySizeAttributes);
     }
   }
 
