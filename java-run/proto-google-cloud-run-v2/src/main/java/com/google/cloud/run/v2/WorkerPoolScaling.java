@@ -51,7 +51,9 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
     super(builder);
   }
 
-  private WorkerPoolScaling() {}
+  private WorkerPoolScaling() {
+    scalingMode_ = 0;
+  }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
     return com.google.cloud.run.v2.VendorSettingsProto
@@ -68,7 +70,295 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
             com.google.cloud.run.v2.WorkerPoolScaling.Builder.class);
   }
 
+  /**
+   *
+   *
+   * <pre>
+   * The scaling mode for the worker pool. If not provided, it defaults to
+   * AUTOMATIC if `cpu_scaling` is specified, and
+   * MANUAL otherwise.
+   * </pre>
+   *
+   * Protobuf enum {@code google.cloud.run.v2.WorkerPoolScaling.ScalingMode}
+   */
+  public enum ScalingMode implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     *
+     *
+     * <pre>
+     * Unspecified.
+     * </pre>
+     *
+     * <code>SCALING_MODE_UNSPECIFIED = 0;</code>
+     */
+    SCALING_MODE_UNSPECIFIED(0),
+    /**
+     *
+     *
+     * <pre>
+     * Automatically scale between min and max instances.
+     * </pre>
+     *
+     * <code>AUTOMATIC = 1;</code>
+     */
+    AUTOMATIC(1),
+    /**
+     *
+     *
+     * <pre>
+     * Scale to manual instance count.
+     * </pre>
+     *
+     * <code>MANUAL = 2;</code>
+     */
+    MANUAL(2),
+    UNRECOGNIZED(-1),
+    ;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "ScalingMode");
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Unspecified.
+     * </pre>
+     *
+     * <code>SCALING_MODE_UNSPECIFIED = 0;</code>
+     */
+    public static final int SCALING_MODE_UNSPECIFIED_VALUE = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Automatically scale between min and max instances.
+     * </pre>
+     *
+     * <code>AUTOMATIC = 1;</code>
+     */
+    public static final int AUTOMATIC_VALUE = 1;
+
+    /**
+     *
+     *
+     * <pre>
+     * Scale to manual instance count.
+     * </pre>
+     *
+     * <code>MANUAL = 2;</code>
+     */
+    public static final int MANUAL_VALUE = 2;
+
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static ScalingMode valueOf(int value) {
+      return forNumber(value);
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
+    public static ScalingMode forNumber(int value) {
+      switch (value) {
+        case 0:
+          return SCALING_MODE_UNSPECIFIED;
+        case 1:
+          return AUTOMATIC;
+        case 2:
+          return MANUAL;
+        default:
+          return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<ScalingMode> internalGetValueMap() {
+      return internalValueMap;
+    }
+
+    private static final com.google.protobuf.Internal.EnumLiteMap<ScalingMode> internalValueMap =
+        new com.google.protobuf.Internal.EnumLiteMap<ScalingMode>() {
+          public ScalingMode findValueByNumber(int number) {
+            return ScalingMode.forNumber(number);
+          }
+        };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
+      return getDescriptor().getValues().get(ordinal());
+    }
+
+    public final com.google.protobuf.Descriptors.EnumDescriptor getDescriptorForType() {
+      return getDescriptor();
+    }
+
+    public static com.google.protobuf.Descriptors.EnumDescriptor getDescriptor() {
+      return com.google.cloud.run.v2.WorkerPoolScaling.getDescriptor().getEnumTypes().get(0);
+    }
+
+    private static final ScalingMode[] VALUES = values();
+
+    public static ScalingMode valueOf(com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException("EnumValueDescriptor is not for this type.");
+      }
+      if (desc.getIndex() == -1) {
+        return UNRECOGNIZED;
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int value;
+
+    private ScalingMode(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:google.cloud.run.v2.WorkerPoolScaling.ScalingMode)
+  }
+
   private int bitField0_;
+  public static final int MIN_INSTANCE_COUNT_FIELD_NUMBER = 1;
+  private int minInstanceCount_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The minimum count of instances distributed among revisions based
+   * on the specified instance split percentages.
+   * </pre>
+   *
+   * <code>optional int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return Whether the minInstanceCount field is set.
+   */
+  @java.lang.Override
+  public boolean hasMinInstanceCount() {
+    return ((bitField0_ & 0x00000001) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The minimum count of instances distributed among revisions based
+   * on the specified instance split percentages.
+   * </pre>
+   *
+   * <code>optional int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The minInstanceCount.
+   */
+  @java.lang.Override
+  public int getMinInstanceCount() {
+    return minInstanceCount_;
+  }
+
+  public static final int MAX_INSTANCE_COUNT_FIELD_NUMBER = 2;
+  private int maxInstanceCount_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The maximum count of instances distributed among revisions based
+   * on the specified instance split percentages.
+   * </pre>
+   *
+   * <code>optional int32 max_instance_count = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return Whether the maxInstanceCount field is set.
+   */
+  @java.lang.Override
+  public boolean hasMaxInstanceCount() {
+    return ((bitField0_ & 0x00000002) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The maximum count of instances distributed among revisions based
+   * on the specified instance split percentages.
+   * </pre>
+   *
+   * <code>optional int32 max_instance_count = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+   *
+   * @return The maxInstanceCount.
+   */
+  @java.lang.Override
+  public int getMaxInstanceCount() {
+    return maxInstanceCount_;
+  }
+
+  public static final int SCALING_MODE_FIELD_NUMBER = 5;
+  private int scalingMode_ = 0;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The scaling mode for the worker pool.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.run.v2.WorkerPoolScaling.ScalingMode scaling_mode = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The enum numeric value on the wire for scalingMode.
+   */
+  @java.lang.Override
+  public int getScalingModeValue() {
+    return scalingMode_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The scaling mode for the worker pool.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.run.v2.WorkerPoolScaling.ScalingMode scaling_mode = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The scalingMode.
+   */
+  @java.lang.Override
+  public com.google.cloud.run.v2.WorkerPoolScaling.ScalingMode getScalingMode() {
+    com.google.cloud.run.v2.WorkerPoolScaling.ScalingMode result =
+        com.google.cloud.run.v2.WorkerPoolScaling.ScalingMode.forNumber(scalingMode_);
+    return result == null
+        ? com.google.cloud.run.v2.WorkerPoolScaling.ScalingMode.UNRECOGNIZED
+        : result;
+  }
+
   public static final int MANUAL_INSTANCE_COUNT_FIELD_NUMBER = 6;
   private int manualInstanceCount_ = 0;
 
@@ -86,7 +376,7 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
    */
   @java.lang.Override
   public boolean hasManualInstanceCount() {
-    return ((bitField0_ & 0x00000001) != 0);
+    return ((bitField0_ & 0x00000004) != 0);
   }
 
   /**
@@ -106,6 +396,65 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
     return manualInstanceCount_;
   }
 
+  public static final int CPU_SCALING_FIELD_NUMBER = 8;
+  private com.google.cloud.run.v2.CpuScaling cpuScaling_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The CPU scaling settings for the worker pool.
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the cpuScaling field is set.
+   */
+  @java.lang.Override
+  public boolean hasCpuScaling() {
+    return ((bitField0_ & 0x00000008) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The CPU scaling settings for the worker pool.
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The cpuScaling.
+   */
+  @java.lang.Override
+  public com.google.cloud.run.v2.CpuScaling getCpuScaling() {
+    return cpuScaling_ == null
+        ? com.google.cloud.run.v2.CpuScaling.getDefaultInstance()
+        : cpuScaling_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The CPU scaling settings for the worker pool.
+   * </pre>
+   *
+   * <code>
+   * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.cloud.run.v2.CpuScalingOrBuilder getCpuScalingOrBuilder() {
+    return cpuScaling_ == null
+        ? com.google.cloud.run.v2.CpuScaling.getDefaultInstance()
+        : cpuScaling_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -121,7 +470,21 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
   @java.lang.Override
   public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
     if (((bitField0_ & 0x00000001) != 0)) {
+      output.writeInt32(1, minInstanceCount_);
+    }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      output.writeInt32(2, maxInstanceCount_);
+    }
+    if (scalingMode_
+        != com.google.cloud.run.v2.WorkerPoolScaling.ScalingMode.SCALING_MODE_UNSPECIFIED
+            .getNumber()) {
+      output.writeEnum(5, scalingMode_);
+    }
+    if (((bitField0_ & 0x00000004) != 0)) {
       output.writeInt32(6, manualInstanceCount_);
+    }
+    if (((bitField0_ & 0x00000008) != 0)) {
+      output.writeMessage(8, getCpuScaling());
     }
     getUnknownFields().writeTo(output);
   }
@@ -133,7 +496,21 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
 
     size = 0;
     if (((bitField0_ & 0x00000001) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeInt32Size(1, minInstanceCount_);
+    }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeInt32Size(2, maxInstanceCount_);
+    }
+    if (scalingMode_
+        != com.google.cloud.run.v2.WorkerPoolScaling.ScalingMode.SCALING_MODE_UNSPECIFIED
+            .getNumber()) {
+      size += com.google.protobuf.CodedOutputStream.computeEnumSize(5, scalingMode_);
+    }
+    if (((bitField0_ & 0x00000004) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeInt32Size(6, manualInstanceCount_);
+    }
+    if (((bitField0_ & 0x00000008) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(8, getCpuScaling());
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -151,9 +528,22 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
     com.google.cloud.run.v2.WorkerPoolScaling other =
         (com.google.cloud.run.v2.WorkerPoolScaling) obj;
 
+    if (hasMinInstanceCount() != other.hasMinInstanceCount()) return false;
+    if (hasMinInstanceCount()) {
+      if (getMinInstanceCount() != other.getMinInstanceCount()) return false;
+    }
+    if (hasMaxInstanceCount() != other.hasMaxInstanceCount()) return false;
+    if (hasMaxInstanceCount()) {
+      if (getMaxInstanceCount() != other.getMaxInstanceCount()) return false;
+    }
+    if (scalingMode_ != other.scalingMode_) return false;
     if (hasManualInstanceCount() != other.hasManualInstanceCount()) return false;
     if (hasManualInstanceCount()) {
       if (getManualInstanceCount() != other.getManualInstanceCount()) return false;
+    }
+    if (hasCpuScaling() != other.hasCpuScaling()) return false;
+    if (hasCpuScaling()) {
+      if (!getCpuScaling().equals(other.getCpuScaling())) return false;
     }
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
@@ -166,9 +556,23 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
     }
     int hash = 41;
     hash = (19 * hash) + getDescriptor().hashCode();
+    if (hasMinInstanceCount()) {
+      hash = (37 * hash) + MIN_INSTANCE_COUNT_FIELD_NUMBER;
+      hash = (53 * hash) + getMinInstanceCount();
+    }
+    if (hasMaxInstanceCount()) {
+      hash = (37 * hash) + MAX_INSTANCE_COUNT_FIELD_NUMBER;
+      hash = (53 * hash) + getMaxInstanceCount();
+    }
+    hash = (37 * hash) + SCALING_MODE_FIELD_NUMBER;
+    hash = (53 * hash) + scalingMode_;
     if (hasManualInstanceCount()) {
       hash = (37 * hash) + MANUAL_INSTANCE_COUNT_FIELD_NUMBER;
       hash = (53 * hash) + getManualInstanceCount();
+    }
+    if (hasCpuScaling()) {
+      hash = (37 * hash) + CPU_SCALING_FIELD_NUMBER;
+      hash = (53 * hash) + getCpuScaling().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -300,17 +704,34 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
     }
 
     // Construct using com.google.cloud.run.v2.WorkerPoolScaling.newBuilder()
-    private Builder() {}
+    private Builder() {
+      maybeForceBuilderInitialization();
+    }
 
     private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
       super(parent);
+      maybeForceBuilderInitialization();
+    }
+
+    private void maybeForceBuilderInitialization() {
+      if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        internalGetCpuScalingFieldBuilder();
+      }
     }
 
     @java.lang.Override
     public Builder clear() {
       super.clear();
       bitField0_ = 0;
+      minInstanceCount_ = 0;
+      maxInstanceCount_ = 0;
+      scalingMode_ = 0;
       manualInstanceCount_ = 0;
+      cpuScaling_ = null;
+      if (cpuScalingBuilder_ != null) {
+        cpuScalingBuilder_.dispose();
+        cpuScalingBuilder_ = null;
+      }
       return this;
     }
 
@@ -349,8 +770,23 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
       int from_bitField0_ = bitField0_;
       int to_bitField0_ = 0;
       if (((from_bitField0_ & 0x00000001) != 0)) {
-        result.manualInstanceCount_ = manualInstanceCount_;
+        result.minInstanceCount_ = minInstanceCount_;
         to_bitField0_ |= 0x00000001;
+      }
+      if (((from_bitField0_ & 0x00000002) != 0)) {
+        result.maxInstanceCount_ = maxInstanceCount_;
+        to_bitField0_ |= 0x00000002;
+      }
+      if (((from_bitField0_ & 0x00000004) != 0)) {
+        result.scalingMode_ = scalingMode_;
+      }
+      if (((from_bitField0_ & 0x00000008) != 0)) {
+        result.manualInstanceCount_ = manualInstanceCount_;
+        to_bitField0_ |= 0x00000004;
+      }
+      if (((from_bitField0_ & 0x00000010) != 0)) {
+        result.cpuScaling_ = cpuScalingBuilder_ == null ? cpuScaling_ : cpuScalingBuilder_.build();
+        to_bitField0_ |= 0x00000008;
       }
       result.bitField0_ |= to_bitField0_;
     }
@@ -367,8 +803,20 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
 
     public Builder mergeFrom(com.google.cloud.run.v2.WorkerPoolScaling other) {
       if (other == com.google.cloud.run.v2.WorkerPoolScaling.getDefaultInstance()) return this;
+      if (other.hasMinInstanceCount()) {
+        setMinInstanceCount(other.getMinInstanceCount());
+      }
+      if (other.hasMaxInstanceCount()) {
+        setMaxInstanceCount(other.getMaxInstanceCount());
+      }
+      if (other.scalingMode_ != 0) {
+        setScalingModeValue(other.getScalingModeValue());
+      }
       if (other.hasManualInstanceCount()) {
         setManualInstanceCount(other.getManualInstanceCount());
+      }
+      if (other.hasCpuScaling()) {
+        mergeCpuScaling(other.getCpuScaling());
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -396,12 +844,37 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
             case 0:
               done = true;
               break;
+            case 8:
+              {
+                minInstanceCount_ = input.readInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
+            case 16:
+              {
+                maxInstanceCount_ = input.readInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+            case 40:
+              {
+                scalingMode_ = input.readEnum();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 40
             case 48:
               {
                 manualInstanceCount_ = input.readInt32();
-                bitField0_ |= 0x00000001;
+                bitField0_ |= 0x00000008;
                 break;
               } // case 48
+            case 66:
+              {
+                input.readMessage(
+                    internalGetCpuScalingFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 66
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -421,6 +894,265 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
 
     private int bitField0_;
 
+    private int minInstanceCount_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The minimum count of instances distributed among revisions based
+     * on the specified instance split percentages.
+     * </pre>
+     *
+     * <code>optional int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return Whether the minInstanceCount field is set.
+     */
+    @java.lang.Override
+    public boolean hasMinInstanceCount() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The minimum count of instances distributed among revisions based
+     * on the specified instance split percentages.
+     * </pre>
+     *
+     * <code>optional int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The minInstanceCount.
+     */
+    @java.lang.Override
+    public int getMinInstanceCount() {
+      return minInstanceCount_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The minimum count of instances distributed among revisions based
+     * on the specified instance split percentages.
+     * </pre>
+     *
+     * <code>optional int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param value The minInstanceCount to set.
+     * @return This builder for chaining.
+     */
+    public Builder setMinInstanceCount(int value) {
+
+      minInstanceCount_ = value;
+      bitField0_ |= 0x00000001;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The minimum count of instances distributed among revisions based
+     * on the specified instance split percentages.
+     * </pre>
+     *
+     * <code>optional int32 min_instance_count = 1 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearMinInstanceCount() {
+      bitField0_ = (bitField0_ & ~0x00000001);
+      minInstanceCount_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private int maxInstanceCount_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The maximum count of instances distributed among revisions based
+     * on the specified instance split percentages.
+     * </pre>
+     *
+     * <code>optional int32 max_instance_count = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return Whether the maxInstanceCount field is set.
+     */
+    @java.lang.Override
+    public boolean hasMaxInstanceCount() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The maximum count of instances distributed among revisions based
+     * on the specified instance split percentages.
+     * </pre>
+     *
+     * <code>optional int32 max_instance_count = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return The maxInstanceCount.
+     */
+    @java.lang.Override
+    public int getMaxInstanceCount() {
+      return maxInstanceCount_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The maximum count of instances distributed among revisions based
+     * on the specified instance split percentages.
+     * </pre>
+     *
+     * <code>optional int32 max_instance_count = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @param value The maxInstanceCount to set.
+     * @return This builder for chaining.
+     */
+    public Builder setMaxInstanceCount(int value) {
+
+      maxInstanceCount_ = value;
+      bitField0_ |= 0x00000002;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The maximum count of instances distributed among revisions based
+     * on the specified instance split percentages.
+     * </pre>
+     *
+     * <code>optional int32 max_instance_count = 2 [(.google.api.field_behavior) = OPTIONAL];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearMaxInstanceCount() {
+      bitField0_ = (bitField0_ & ~0x00000002);
+      maxInstanceCount_ = 0;
+      onChanged();
+      return this;
+    }
+
+    private int scalingMode_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The scaling mode for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.run.v2.WorkerPoolScaling.ScalingMode scaling_mode = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for scalingMode.
+     */
+    @java.lang.Override
+    public int getScalingModeValue() {
+      return scalingMode_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The scaling mode for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.run.v2.WorkerPoolScaling.ScalingMode scaling_mode = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param value The enum numeric value on the wire for scalingMode to set.
+     * @return This builder for chaining.
+     */
+    public Builder setScalingModeValue(int value) {
+      scalingMode_ = value;
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The scaling mode for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.run.v2.WorkerPoolScaling.ScalingMode scaling_mode = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The scalingMode.
+     */
+    @java.lang.Override
+    public com.google.cloud.run.v2.WorkerPoolScaling.ScalingMode getScalingMode() {
+      com.google.cloud.run.v2.WorkerPoolScaling.ScalingMode result =
+          com.google.cloud.run.v2.WorkerPoolScaling.ScalingMode.forNumber(scalingMode_);
+      return result == null
+          ? com.google.cloud.run.v2.WorkerPoolScaling.ScalingMode.UNRECOGNIZED
+          : result;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The scaling mode for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.run.v2.WorkerPoolScaling.ScalingMode scaling_mode = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @param value The scalingMode to set.
+     * @return This builder for chaining.
+     */
+    public Builder setScalingMode(com.google.cloud.run.v2.WorkerPoolScaling.ScalingMode value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      bitField0_ |= 0x00000004;
+      scalingMode_ = value.getNumber();
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The scaling mode for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * .google.cloud.run.v2.WorkerPoolScaling.ScalingMode scaling_mode = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearScalingMode() {
+      bitField0_ = (bitField0_ & ~0x00000004);
+      scalingMode_ = 0;
+      onChanged();
+      return this;
+    }
+
     private int manualInstanceCount_;
 
     /**
@@ -437,7 +1169,7 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
      */
     @java.lang.Override
     public boolean hasManualInstanceCount() {
-      return ((bitField0_ & 0x00000001) != 0);
+      return ((bitField0_ & 0x00000008) != 0);
     }
 
     /**
@@ -473,7 +1205,7 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
     public Builder setManualInstanceCount(int value) {
 
       manualInstanceCount_ = value;
-      bitField0_ |= 0x00000001;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }
@@ -491,10 +1223,222 @@ public final class WorkerPoolScaling extends com.google.protobuf.GeneratedMessag
      * @return This builder for chaining.
      */
     public Builder clearManualInstanceCount() {
-      bitField0_ = (bitField0_ & ~0x00000001);
+      bitField0_ = (bitField0_ & ~0x00000008);
       manualInstanceCount_ = 0;
       onChanged();
       return this;
+    }
+
+    private com.google.cloud.run.v2.CpuScaling cpuScaling_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.run.v2.CpuScaling,
+            com.google.cloud.run.v2.CpuScaling.Builder,
+            com.google.cloud.run.v2.CpuScalingOrBuilder>
+        cpuScalingBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The CPU scaling settings for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the cpuScaling field is set.
+     */
+    public boolean hasCpuScaling() {
+      return ((bitField0_ & 0x00000010) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The CPU scaling settings for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The cpuScaling.
+     */
+    public com.google.cloud.run.v2.CpuScaling getCpuScaling() {
+      if (cpuScalingBuilder_ == null) {
+        return cpuScaling_ == null
+            ? com.google.cloud.run.v2.CpuScaling.getDefaultInstance()
+            : cpuScaling_;
+      } else {
+        return cpuScalingBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The CPU scaling settings for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setCpuScaling(com.google.cloud.run.v2.CpuScaling value) {
+      if (cpuScalingBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        cpuScaling_ = value;
+      } else {
+        cpuScalingBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The CPU scaling settings for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setCpuScaling(com.google.cloud.run.v2.CpuScaling.Builder builderForValue) {
+      if (cpuScalingBuilder_ == null) {
+        cpuScaling_ = builderForValue.build();
+      } else {
+        cpuScalingBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The CPU scaling settings for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder mergeCpuScaling(com.google.cloud.run.v2.CpuScaling value) {
+      if (cpuScalingBuilder_ == null) {
+        if (((bitField0_ & 0x00000010) != 0)
+            && cpuScaling_ != null
+            && cpuScaling_ != com.google.cloud.run.v2.CpuScaling.getDefaultInstance()) {
+          getCpuScalingBuilder().mergeFrom(value);
+        } else {
+          cpuScaling_ = value;
+        }
+      } else {
+        cpuScalingBuilder_.mergeFrom(value);
+      }
+      if (cpuScaling_ != null) {
+        bitField0_ |= 0x00000010;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The CPU scaling settings for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearCpuScaling() {
+      bitField0_ = (bitField0_ & ~0x00000010);
+      cpuScaling_ = null;
+      if (cpuScalingBuilder_ != null) {
+        cpuScalingBuilder_.dispose();
+        cpuScalingBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The CPU scaling settings for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.run.v2.CpuScaling.Builder getCpuScalingBuilder() {
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return internalGetCpuScalingFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The CPU scaling settings for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.cloud.run.v2.CpuScalingOrBuilder getCpuScalingOrBuilder() {
+      if (cpuScalingBuilder_ != null) {
+        return cpuScalingBuilder_.getMessageOrBuilder();
+      } else {
+        return cpuScaling_ == null
+            ? com.google.cloud.run.v2.CpuScaling.getDefaultInstance()
+            : cpuScaling_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The CPU scaling settings for the worker pool.
+     * </pre>
+     *
+     * <code>
+     * optional .google.cloud.run.v2.CpuScaling cpu_scaling = 8 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.cloud.run.v2.CpuScaling,
+            com.google.cloud.run.v2.CpuScaling.Builder,
+            com.google.cloud.run.v2.CpuScalingOrBuilder>
+        internalGetCpuScalingFieldBuilder() {
+      if (cpuScalingBuilder_ == null) {
+        cpuScalingBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.cloud.run.v2.CpuScaling,
+                com.google.cloud.run.v2.CpuScaling.Builder,
+                com.google.cloud.run.v2.CpuScalingOrBuilder>(
+                getCpuScaling(), getParentForChildren(), isClean());
+        cpuScaling_ = null;
+      }
+      return cpuScalingBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.cloud.run.v2.WorkerPoolScaling)

@@ -1179,4 +1179,11 @@
     <className>com/google/cloud/spanner/SpannerOptions$SpannerEnvironment</className>
     <method>java.lang.String getUniverseDomain()</method>
   </difference>
+
+  <!-- Removed @InternalApi env-var helper after legacy session pool removal -->
+  <difference>
+    <differenceType>7002</differenceType>
+    <className>com/google/cloud/spanner/SessionPoolOptions</className>
+    <method>java.lang.Boolean getUseMultiplexedSessionFromEnvVariablePartitionedOps()</method>
+  </difference>
 </differences>

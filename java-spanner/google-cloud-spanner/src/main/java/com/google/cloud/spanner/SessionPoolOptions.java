@@ -90,12 +90,6 @@ public class SessionPoolOptions {
   /** Property for allowing mocking of session maintenance clock. */
   private final Clock poolMaintainerClock;
 
-  private final boolean useMultiplexedSession;
-
-  private final boolean useMultiplexedSessionForRW;
-
-  private final boolean useMultiplexedSessionForPartitionedOps;
-
   // TODO: Change to use java.time.Duration.
   private final Duration multiplexedSessionMaintenanceDuration;
   private final boolean skipVerifyingBeginTransactionForMuxRW;
@@ -130,30 +124,6 @@ public class SessionPoolOptions {
     this.randomizePositionQPSThreshold = builder.randomizePositionQPSThreshold;
     this.inactiveTransactionRemovalOptions = builder.inactiveTransactionRemovalOptions;
     this.poolMaintainerClock = builder.poolMaintainerClock;
-    // useMultiplexedSession priority => Environment var > private setter > client default
-    Boolean useMultiplexedSessionFromEnvVariable = getUseMultiplexedSessionFromEnvVariable();
-    this.useMultiplexedSession =
-        builder.isExperimentalHost
-            || ((useMultiplexedSessionFromEnvVariable != null)
-                ? useMultiplexedSessionFromEnvVariable
-                : builder.useMultiplexedSession);
-    // useMultiplexedSessionForRW priority => Environment var > private setter > client default
-    Boolean useMultiplexedSessionForRWFromEnvVariable =
-        getUseMultiplexedSessionForRWFromEnvVariable();
-    this.useMultiplexedSessionForRW =
-        builder.isExperimentalHost
-            || ((useMultiplexedSessionForRWFromEnvVariable != null)
-                ? useMultiplexedSessionForRWFromEnvVariable
-                : builder.useMultiplexedSessionForRW);
-    // useMultiplexedSessionPartitionedOps priority => Environment var > private setter > client
-    // default
-    Boolean useMultiplexedSessionFromEnvVariablePartitionedOps =
-        getUseMultiplexedSessionFromEnvVariablePartitionedOps();
-    this.useMultiplexedSessionForPartitionedOps =
-        builder.isExperimentalHost
-            || ((useMultiplexedSessionFromEnvVariablePartitionedOps != null)
-                ? useMultiplexedSessionFromEnvVariablePartitionedOps
-                : builder.useMultiplexedSessionPartitionedOps);
     this.multiplexedSessionMaintenanceDuration = builder.multiplexedSessionMaintenanceDuration;
     this.skipVerifyingBeginTransactionForMuxRW =
         builder.isExperimentalHost || builder.skipVerifyingBeginTransactionForMuxRW;
@@ -191,8 +161,6 @@ public class SessionPoolOptions {
         && Objects.equals(
             this.inactiveTransactionRemovalOptions, other.inactiveTransactionRemovalOptions)
         && Objects.equals(this.poolMaintainerClock, other.poolMaintainerClock)
-        && Objects.equals(this.useMultiplexedSession, other.useMultiplexedSession)
-        && Objects.equals(this.useMultiplexedSessionForRW, other.useMultiplexedSessionForRW)
         && Objects.equals(
             this.multiplexedSessionMaintenanceDuration, other.multiplexedSessionMaintenanceDuration)
         && Objects.equals(
@@ -224,8 +192,6 @@ public class SessionPoolOptions {
         this.randomizePositionQPSThreshold,
         this.inactiveTransactionRemovalOptions,
         this.poolMaintainerClock,
-        this.useMultiplexedSession,
-        this.useMultiplexedSessionForRW,
         this.multiplexedSessionMaintenanceDuration,
         this.skipVerifyingBeginTransactionForMuxRW);
   }
@@ -370,55 +336,25 @@ public class SessionPoolOptions {
   @VisibleForTesting
   @InternalApi
   public boolean getUseMultiplexedSession() {
-    return useMultiplexedSession;
+    return true;
   }
 
   @VisibleForTesting
   @InternalApi
   protected boolean getUseMultiplexedSessionBlindWrite() {
-    return getUseMultiplexedSession();
+    return true;
   }
 
   @VisibleForTesting
   @InternalApi
   public boolean getUseMultiplexedSessionForRW() {
-    // Multiplexed sessions for R/W are enabled only if both global multiplexed sessions and
-    // read-write multiplexed session flags are set to true.
-    return getUseMultiplexedSession() && useMultiplexedSessionForRW;
+    return true;
   }
 
   @VisibleForTesting
   @InternalApi
   public boolean getUseMultiplexedSessionPartitionedOps() {
-    return getUseMultiplexedSession() && useMultiplexedSessionForPartitionedOps;
-  }
-
-  private static Boolean getUseMultiplexedSessionFromEnvVariable() {
-    return parseBooleanEnvVariable("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS");
-  }
-
-  @VisibleForTesting
-  @InternalApi
-  protected static Boolean getUseMultiplexedSessionFromEnvVariablePartitionedOps() {
-    return parseBooleanEnvVariable("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS_PARTITIONED_OPS");
-  }
-
-  private static Boolean parseBooleanEnvVariable(String variableName) {
-    String envVariable = System.getenv(variableName);
-    if (envVariable != null && envVariable.length() > 0) {
-      if ("true".equalsIgnoreCase(envVariable) || "false".equalsIgnoreCase(envVariable)) {
-        return Boolean.parseBoolean(envVariable);
-      } else {
-        throw new IllegalArgumentException(variableName + " should be either true or false.");
-      }
-    }
-    return null;
-  }
-
-  private static Boolean getUseMultiplexedSessionForRWFromEnvVariable() {
-    // Checks the value of env, GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS_FOR_RW
-    // This returns null until RW is supported.
-    return parseBooleanEnvVariable("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS_FOR_RW");
+    return true;
   }
 
   Duration getMultiplexedSessionMaintenanceDuration() {
@@ -630,22 +566,6 @@ public class SessionPoolOptions {
      */
     private long randomizePositionQPSThreshold = 0L;
 
-    // This field controls the default behavior of session management in Java client.
-    // Set useMultiplexedSession to true to make multiplexed session the default.
-    private boolean useMultiplexedSession = true;
-
-    // This field controls the default behavior of session management for RW operations in Java
-    // client.
-    // Set useMultiplexedSessionForRW to true to make multiplexed session for RW operations the
-    // default.
-    private boolean useMultiplexedSessionForRW = true;
-
-    // This field controls the default behavior of session management for Partitioned operations in
-    // Java client.
-    // Set useMultiplexedSessionPartitionedOps to true to make multiplexed session for Partitioned
-    // operations the default.
-    private boolean useMultiplexedSessionPartitionedOps = true;
-
     private Duration multiplexedSessionMaintenanceDuration = Duration.ofDays(7);
     private Clock poolMaintainerClock = Clock.INSTANCE;
     private boolean skipVerifyingBeginTransactionForMuxRW = false;
@@ -688,9 +608,6 @@ public class SessionPoolOptions {
       this.acquireSessionTimeout = options.acquireSessionTimeout;
       this.randomizePositionQPSThreshold = options.randomizePositionQPSThreshold;
       this.inactiveTransactionRemovalOptions = options.inactiveTransactionRemovalOptions;
-      this.useMultiplexedSession = options.useMultiplexedSession;
-      this.useMultiplexedSessionForRW = options.useMultiplexedSessionForRW;
-      this.useMultiplexedSessionPartitionedOps = options.useMultiplexedSessionForPartitionedOps;
       this.multiplexedSessionMaintenanceDuration = options.multiplexedSessionMaintenanceDuration;
       this.poolMaintainerClock = options.poolMaintainerClock;
       this.skipVerifyingBeginTransactionForMuxRW = options.skipVerifyingBeginTransactionForMuxRW;
@@ -889,38 +806,28 @@ public class SessionPoolOptions {
     }
 
     /**
-     * Sets whether the client should use multiplexed session or not. If set to true, the client
-     * optimises and runs multiple applicable requests concurrently on a single session. A single
-     * multiplexed session is sufficient to handle all concurrent traffic.
-     *
-     * <p>When set to false, the client uses the regular session cached in the session pool for
-     * running 1 concurrent transaction per session. We require to provision sufficient sessions by
-     * making use of {@link SessionPoolOptions#minSessions} and {@link
-     * SessionPoolOptions#maxSessions} based on the traffic load. Failing to do so will result in
-     * higher latencies.
+     * No-op. The client always uses multiplexed sessions. Kept for compatibility with internal
+     * helpers.
      */
     Builder setUseMultiplexedSession(boolean useMultiplexedSession) {
-      this.useMultiplexedSession = useMultiplexedSession;
       return this;
     }
 
     /**
-     * Sets whether the client should use multiplexed session for R/W operations or not. This method
-     * is intentionally package-private and intended for internal use.
+     * No-op. The client always uses multiplexed sessions. Kept for compatibility with internal
+     * helpers.
      */
     @InternalApi
     @VisibleForTesting
     Builder setUseMultiplexedSessionForRW(boolean useMultiplexedSessionForRW) {
-      this.useMultiplexedSessionForRW = useMultiplexedSessionForRW;
       return this;
     }
 
     /**
-     * Sets whether the client should use multiplexed session for Partitioned operations or not.
-     * This method is intentionally package-private and intended for internal use.
+     * No-op. The client always uses multiplexed sessions. Kept for compatibility with internal
+     * helpers.
      */
     Builder setUseMultiplexedSessionPartitionedOps(boolean useMultiplexedSessionPartitionedOps) {
-      this.useMultiplexedSessionPartitionedOps = useMultiplexedSessionPartitionedOps;
       return this;
     }
 

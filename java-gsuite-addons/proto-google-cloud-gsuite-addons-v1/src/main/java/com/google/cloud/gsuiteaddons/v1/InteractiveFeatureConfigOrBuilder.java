@@ -296,4 +296,47 @@ public interface InteractiveFeatureConfigOrBuilder
    * @return The bytes of the allowlistedTestingPrincipals at the given index.
    */
   com.google.protobuf.ByteString getAllowlistedTestingPrincipalsBytes(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Configuration for agentic features of the Chat app.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the agenticConfig field is set.
+   */
+  boolean hasAgenticConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Configuration for agentic features of the Chat app.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The agenticConfig.
+   */
+  com.google.cloud.gsuiteaddons.v1.AgenticConfig getAgenticConfig();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Configuration for agentic features of the Chat app.
+   * </pre>
+   *
+   * <code>
+   * .google.cloud.gsuiteaddons.v1.AgenticConfig agentic_config = 6 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.cloud.gsuiteaddons.v1.AgenticConfigOrBuilder getAgenticConfigOrBuilder();
 }
