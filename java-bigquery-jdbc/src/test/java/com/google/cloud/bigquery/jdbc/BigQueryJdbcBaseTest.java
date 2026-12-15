@@ -16,8 +16,11 @@
 
 package com.google.cloud.bigquery.jdbc;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
+
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryOptions;
+import com.google.cloud.bigquery.ConnectionProperty;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryTestUtils;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
@@ -25,6 +28,7 @@ import com.google.gson.JsonObject;
 import java.lang.reflect.Method;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import java.util.List;
 import org.junit.jupiter.api.AfterEach;
 
 public class BigQueryJdbcBaseTest {
@@ -137,5 +141,13 @@ public class BigQueryJdbcBaseTest {
     saJson.addProperty("token_uri", "https://oauth2." + universeDomain + "/token");
     saJson.addProperty("universe_domain", universeDomain);
     return saJson;
+  }
+
+  static void assertSingleQueryProperty(
+      BigQueryConnection connection, String expectedKey, String expectedValue) {
+    List<ConnectionProperty> queryProperties = connection.getQueryProperties();
+    assertEquals(1, queryProperties.size());
+    assertEquals(expectedKey, queryProperties.get(0).getKey());
+    assertEquals(expectedValue, queryProperties.get(0).getValue());
   }
 }

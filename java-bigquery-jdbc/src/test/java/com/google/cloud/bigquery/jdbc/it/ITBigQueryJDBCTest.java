@@ -64,6 +64,7 @@ import java.time.ZoneId;
 import java.time.ZoneOffset;
 import java.time.format.DateTimeFormatter;
 import java.util.Calendar;
+import java.util.Collections;
 import java.util.Properties;
 import java.util.Random;
 import java.util.TimeZone;
@@ -2254,6 +2255,21 @@ public class ITBigQueryJDBCTest extends ITBase {
     assertNotNull(resultSet);
     assertTrue(resultSet.next());
     connection.close();
+  }
+
+  @Test
+  public void testDataSourceEmptyMapSettersPreserveUrlTimeZoneQueryProperty() throws SQLException {
+    DataSource dataSource = new DataSource();
+    dataSource.setURL(
+        ITBigQueryJDBCTest.connection_uri + "QueryProperties=time_zone=America/New_York;");
+    dataSource.setQueryProperties(Collections.emptyMap());
+
+    try (Connection connection = dataSource.getConnection();
+        Statement statement = connection.createStatement();
+        ResultSet resultSet = statement.executeQuery("SELECT @@time_zone")) {
+      assertTrue(resultSet.next());
+      assertEquals("America/New_York", resultSet.getString(1));
+    }
   }
 
   @Test
