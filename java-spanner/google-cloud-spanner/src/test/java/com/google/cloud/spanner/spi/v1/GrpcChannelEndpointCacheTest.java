@@ -19,8 +19,10 @@ package com.google.cloud.spanner.spi.v1;
 import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
+import static org.junit.Assume.assumeTrue;
 
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.rpc.FixedHeaderProvider;
@@ -55,7 +57,6 @@ import io.grpc.ClientCall;
 import io.grpc.ClientInterceptor;
 import io.grpc.ForwardingServerCall.SimpleForwardingServerCall;
 import io.grpc.Grpc;
-import io.grpc.HandlerRegistry;
 import io.grpc.InsecureChannelCredentials;
 import io.grpc.ManagedChannel;
 import io.grpc.ManagedChannelBuilder;
@@ -66,22 +67,35 @@ import io.grpc.ServerCall;
 import io.grpc.ServerCallHandler;
 import io.grpc.ServerInterceptor;
 import io.grpc.ServerInterceptors;
-import io.grpc.ServerMethodDefinition;
+import io.grpc.Status;
 import io.grpc.TlsChannelCredentials;
 import io.grpc.alts.AltsChannelCredentials;
+import io.grpc.alts.internal.HandshakeProtocol;
+import io.grpc.alts.internal.HandshakerReq;
+import io.grpc.alts.internal.HandshakerResp;
+import io.grpc.alts.internal.HandshakerServiceGrpc.HandshakerServiceImplBase;
 import io.grpc.internal.GrpcUtil;
 import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
 import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
 import io.grpc.stub.MetadataUtils;
+import io.grpc.stub.StreamObserver;
 import java.io.IOException;
+import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.net.ServerSocket;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.BlockingQueue;
+import java.util.concurrent.CopyOnWriteArrayList;
 import java.util.concurrent.LinkedBlockingQueue;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
-import javax.annotation.Nullable;
+import java.util.logging.Handler;
+import java.util.logging.Level;
+import java.util.logging.LogRecord;
+import java.util.logging.Logger;
+import java.util.stream.Collectors;
 import org.junit.After;
 import org.junit.Test;
 
@@ -89,10 +103,10 @@ public class GrpcChannelEndpointCacheTest {
   private static final String DEFAULT_ENDPOINT = "default.invalid:1234";
   private static final String ROUTED_ENDPOINT_A = "replica-a.invalid:1111";
   private static final String ROUTED_ENDPOINT_B = "replica-b.invalid:2222";
+  private static final String ROUTED_GOOGLEAPIS_ENDPOINT = "replica.googleapis.com:443";
   private static final String DIRECT_PATH_ENDPOINT = "spanner.googleapis.com:443";
   private static final String DATABASE =
       "projects/test-project/instances/test-instance/databases/test-database";
-  private static final String ALTS_HANDSHAKE_METHOD = "grpc.gcp.HandshakerService/DoHandshake";
   private static final long RPC_TIMEOUT_SECONDS = 30;
 
   /**
@@ -155,8 +169,14 @@ public class GrpcChannelEndpointCacheTest {
 
   private Server startSpannerServer(BindableService spanner, ServerInterceptor... interceptors)
       throws IOException {
+    return startSpannerServer(new InetSocketAddress("localhost", 0), spanner, interceptors);
+  }
+
+  private Server startSpannerServer(
+      InetSocketAddress address, BindableService spanner, ServerInterceptor... interceptors)
+      throws IOException {
     Server server =
-        NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
+        NettyServerBuilder.forAddress(address)
             .addService(ServerInterceptors.intercept(spanner, interceptors))
             .build();
     servers.add(server);
@@ -166,10 +186,18 @@ public class GrpcChannelEndpointCacheTest {
   private Server startHandshakerServer(RecordingHandshaker handshaker) throws IOException {
     Server server =
         NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
-            .fallbackHandlerRegistry(handshaker)
+            .addService(handshaker)
             .build();
     servers.add(server);
     return server.start();
+  }
+
+  private static boolean canListenOnIpv6Loopback() {
+    try (ServerSocket socket = new ServerSocket(0, 1, InetAddress.getByName("::1"))) {
+      return true;
+    } catch (IOException e) {
+      return false;
+    }
   }
 
   private static String addressOf(Server server) {
@@ -182,20 +210,66 @@ public class GrpcChannelEndpointCacheTest {
   }
 
   /**
-   * A fake ALTS handshaker service that records each method a client calls on it, so that a test
-   * can tell whether a channel started an ALTS handshake.
+   * A fake ALTS handshaker service that records the first request of each handshake, so that a test
+   * can tell whether a channel started an ALTS handshake and which target it named.
    */
-  private static final class RecordingHandshaker extends HandlerRegistry {
-    private final BlockingQueue<String> calledMethods = new LinkedBlockingQueue<>();
+  private static final class RecordingHandshaker extends HandshakerServiceImplBase {
+    private final BlockingQueue<HandshakerReq> requests = new LinkedBlockingQueue<>();
 
     @Override
-    @Nullable
-    public ServerMethodDefinition<?, ?> lookupMethod(
-        String methodName, @Nullable String authority) {
-      calledMethods.add(methodName);
-      // Returning no method definition makes the server answer UNIMPLEMENTED, which ends the
-      // handshake. The tests only check that the handshake started.
-      return null;
+    public StreamObserver<HandshakerReq> doHandshake(StreamObserver<HandshakerResp> responses) {
+      return new StreamObserver<HandshakerReq>() {
+        @Override
+        public void onNext(HandshakerReq request) {
+          requests.add(request);
+          // The error ends the handshake, so the client sends no further requests. The tests only
+          // read the first request.
+          responses.onError(Status.UNIMPLEMENTED.asRuntimeException());
+        }
+
+        @Override
+        public void onError(Throwable t) {}
+
+        @Override
+        public void onCompleted() {}
+      };
+    }
+  }
+
+  /**
+   * Records the log records of {@link GrpcChannelEndpointCache} from the creation of this handler
+   * until {@link #close()} is called.
+   */
+  private static final class RecordingLogHandler extends Handler implements AutoCloseable {
+    private final Logger cacheLogger = Logger.getLogger(GrpcChannelEndpointCache.class.getName());
+    private final Level previousLevel = cacheLogger.getLevel();
+    private final List<LogRecord> records = new CopyOnWriteArrayList<>();
+
+    RecordingLogHandler() {
+      // Record every level, so that a record at a level below the default INFO is not missed.
+      cacheLogger.setLevel(Level.ALL);
+      cacheLogger.addHandler(this);
+    }
+
+    /** Returns the records whose message names {@code address}. */
+    List<LogRecord> recordsFor(String address) {
+      return records.stream()
+          .filter(record -> record.getMessage().contains(address))
+          .collect(Collectors.toList());
+    }
+
+    @Override
+    public void publish(LogRecord record) {
+      records.add(record);
+    }
+
+    @Override
+    public void flush() {}
+
+    @Override
+    public void close() {
+      cacheLogger.removeHandler(this);
+      cacheLogger.setLevel(previousLevel);
     }
   }
 
@@ -263,9 +337,78 @@ public class GrpcChannelEndpointCacheTest {
       // getState(true) makes the channel connect, which starts the ALTS handshake.
       cache.get(addressOf(routedServer)).getChannel().getState(true);
 
+      HandshakerReq request = handshaker.requests.poll(RPC_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+      assertNotNull("The routed channel started no ALTS handshake", request);
+      assertEquals(HandshakeProtocol.ALTS, request.getClientStart().getHandshakeSecurityProtocol());
+    } finally {
+      cache.shutdown();
+    }
+  }
+
+  @Test
+  public void routedAltsHandshakeNamesDefaultChannelAuthorityAsTarget() throws Exception {
+    RecordingHandshaker handshaker = new RecordingHandshaker();
+    Server handshakerServer = startHandshakerServer(handshaker);
+    Server routedServer = startSpannerServer(new MockSpannerServiceImpl());
+    GrpcChannelEndpointCache cache =
+        new GrpcChannelEndpointCache(
+            createDirectPathProvider(), null, () -> altsCredentialsUsing(handshakerServer));
+    try {
+      cache.get(addressOf(routedServer)).getChannel().getState(true);
+
+      HandshakerReq request = handshaker.requests.poll(RPC_TIMEOUT_SECONDS, TimeUnit.SECONDS);
+      assertNotNull("The routed channel started no ALTS handshake", request);
       assertEquals(
-          ALTS_HANDSHAKE_METHOD,
-          handshaker.calledMethods.poll(RPC_TIMEOUT_SECONDS, TimeUnit.SECONDS));
+          cache.defaultChannel().getChannel().authority(),
+          request.getClientStart().getTargetName());
+    } finally {
+      cache.shutdown();
+    }
+  }
+
+  /**
+   * gax creates a DirectPath channel with ChannelCredentials for a routed address that contains
+   * googleapis.com. The cache must leave that channel as gax created it, because replacing its
+   * builder would drop the google-c2p target, interceptors and headers that gax set.
+   */
+  @Test
+  public void routedChannelToGoogleapisAddressKeepsDirectPathChannelOfGax() throws Exception {
+    AtomicInteger directPathCredentialsRequests = new AtomicInteger();
+    GrpcChannelEndpointCache cache =
+        new GrpcChannelEndpointCache(
+            createDirectPathProvider(),
+            null,
+            () -> {
+              directPathCredentialsRequests.incrementAndGet();
+              return InsecureChannelCredentials.create();
+            });
+    try {
+      cache.get(ROUTED_GOOGLEAPIS_ENDPOINT);
+
+      assertEquals(0, directPathCredentialsRequests.get());
+    } finally {
+      cache.shutdown();
+    }
+  }
+
+  /**
+   * Spanner sends the addresses of DirectPath servers as IPv6 addresses in brackets, such as
+   * [2001:4860:8040:2d7:0:686:484c:534d]:8102.
+   */
+  @Test
+  public void routedDirectPathChannelConnectsToIpv6Address() throws Exception {
+    assumeTrue("This machine has no IPv6 loopback address", canListenOnIpv6Loopback());
+    Server routedServer =
+        startSpannerServer(new InetSocketAddress("::1", 0), new MockSpannerServiceImpl());
+    GrpcChannelEndpointCache cache =
+        new GrpcChannelEndpointCache(
+            createDirectPathProvider(), null, InsecureChannelCredentials::create);
+    try {
+      Session session =
+          spannerStub(cache.get("[::1]:" + routedServer.getPort()))
+              .createSession(CreateSessionRequest.newBuilder().setDatabase(DATABASE).build());
+
+      assertTrue(session.getName(), session.getName().startsWith(DATABASE + "/sessions/"));
     } finally {
       cache.shutdown();
     }
@@ -286,7 +429,7 @@ public class GrpcChannelEndpointCacheTest {
               .createSession(CreateSessionRequest.newBuilder().setDatabase(DATABASE).build());
 
       assertTrue(session.getName(), session.getName().startsWith(DATABASE + "/sessions/"));
-      assertEquals(ImmutableList.of(), ImmutableList.copyOf(handshaker.calledMethods));
+      assertEquals(ImmutableList.of(), ImmutableList.copyOf(handshaker.requests));
     } finally {
       cache.shutdown();
     }
@@ -472,6 +615,29 @@ public class GrpcChannelEndpointCacheTest {
     } finally {
       channel.shutdownNow().awaitTermination(5, TimeUnit.SECONDS);
     }
+  }
+
+  /**
+   * The replacement builder drops the interceptors, headers and executor that gax adds, so the
+   * cache logs the replacement as a warning, with the exception that setProtocolNegotiatorFactory
+   * threw.
+   */
+  @Test
+  public void replacingBuilderCreatedWithChannelCredentialsLogsWarningWithCause() {
+    ManagedChannelBuilder<?> mtlsBuilder =
+        Grpc.newChannelBuilder(ROUTED_ENDPOINT_A, TlsChannelCredentials.create());
+    List<LogRecord> records;
+    try (RecordingLogHandler logHandler = new RecordingLogHandler()) {
+      GrpcChannelEndpointCache.useDirectPathCredentials(
+          mtlsBuilder, ROUTED_ENDPOINT_A, InsecureChannelCredentials.create(), null, null);
+      records = logHandler.recordsFor(ROUTED_ENDPOINT_A);
+    }
+
+    assertEquals(1, records.size());
+    assertEquals(Level.WARNING, records.get(0).getLevel());
+    Throwable cause = records.get(0).getThrown();
+    assertNotNull("The warning has no exception", cause);
+    assertEquals(IllegalStateException.class, cause.getClass());
   }
 
   @Test

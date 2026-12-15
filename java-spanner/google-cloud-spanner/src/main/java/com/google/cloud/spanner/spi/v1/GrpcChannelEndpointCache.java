@@ -52,7 +52,8 @@ import javax.annotation.Nullable;
  * InstantiatingGrpcChannelProvider#withEndpoint(String)} to create a provider for each address from
  * the settings of the base provider, avoiding race conditions. Routed channels use their own
  * keepalive settings and the authority of the default channel. When the base provider can use
- * DirectPath, routed channels use ALTS.
+ * DirectPath, routed channels use ALTS. A routed address that contains googleapis.com keeps the
+ * DirectPath channel that gax creates for it.
  */
 @InternalApi
 class GrpcChannelEndpointCache implements ChannelEndpointCache {
@@ -71,6 +72,17 @@ class GrpcChannelEndpointCache implements ChannelEndpointCache {
   private final String defaultAuthority;
   @Nullable private final GrpcGcpEndpointChannelConfigurator endpointChannelConfigurator;
   private final Supplier<ChannelCredentials> directPathCredentials;
+
+  /**
+   * Whether the base provider can use DirectPath, read once by the constructor. {@link
+   * InstantiatingGrpcChannelProvider#canUseDirectPath()} can read /sys/class/dmi/id/product_name on
+   * Linux, and gax does not cache that read. Reading it once also makes every routed channel follow
+   * the decision that gax made for the default channel. The provider of a routed channel cannot be
+   * asked instead, because canUseDirectPath() returns false for a server address such as
+   * 10.0.0.1:443 that does not contain googleapis.com.
+   */
+  private final boolean baseProviderCanUseDirectPath;
+
   private final AtomicBoolean isShutdown = new AtomicBoolean(false);
 
   /**
@@ -107,6 +119,7 @@ class GrpcChannelEndpointCache implements ChannelEndpointCache {
     this.baseProvider = channelProvider;
     this.endpointChannelConfigurator = endpointChannelConfigurator;
     this.directPathCredentials = directPathCredentials;
+    this.baseProviderCanUseDirectPath = channelProvider.canUseDirectPath();
     String defaultEndpoint = channelProvider.getEndpoint();
     this.defaultEndpoint = new GrpcChannelEndpoint(defaultEndpoint, channelProvider);
     this.defaultAuthority = this.defaultEndpoint.getChannel().authority();
@@ -153,15 +166,19 @@ class GrpcChannelEndpointCache implements ChannelEndpointCache {
 
   @VisibleForTesting
   InstantiatingGrpcChannelProvider createProviderWithAuthorityOverride(String address) {
-    // Read DirectPath eligibility from baseProvider. canUseDirectPath() returns false when the
-    // endpoint does not contain googleapis.com, so the provider for a server address such as
-    // 10.0.0.1:443 would return false and its channel would never use ALTS.
-    final boolean useDirectPath = baseProvider.canUseDirectPath();
     InstantiatingGrpcChannelProvider endpointProvider =
         (InstantiatingGrpcChannelProvider) baseProvider.withEndpoint(address);
     if (Objects.equals(defaultAuthority, address)) {
       return endpointProvider;
     }
+    // gax creates a DirectPath channel with ChannelCredentials for a routed address that contains
+    // googleapis.com. useDirectPathCredentials cannot change the security of that builder, and
+    // would replace it with a builder without the google-c2p target, interceptors and headers that
+    // gax set. baseProviderCanUseDirectPath is checked first, so that
+    // endpointProvider.canUseDirectPath() can read /sys/class/dmi/id/product_name only when routed
+    // channels would use DirectPath.
+    final boolean applyDirectPathCredentials =
+        baseProviderCanUseDirectPath && !endpointProvider.canUseDirectPath();
     Builder builder = endpointProvider.toBuilder();
     builder.setChannelPoolSettings(ChannelPoolSettings.staticallySized(1));
     builder.setKeepAliveTimeDuration(ROUTED_KEEPALIVE_TIME);
@@ -175,7 +192,7 @@ class GrpcChannelEndpointCache implements ChannelEndpointCache {
     builder.setChannelConfigurator(
         channelBuilder -> {
           ManagedChannelBuilder effectiveBuilder = channelBuilder;
-          if (useDirectPath) {
+          if (applyDirectPathCredentials) {
             // Call useDirectPathCredentials before the configurators below. The grpc-gcp
             // configurator wraps channelBuilder in a builder that is not a NettyChannelBuilder.
             // useDirectPathCredentials would replace that builder, so the routed channel would
@@ -208,8 +225,8 @@ class GrpcChannelEndpointCache implements ChannelEndpointCache {
    * channelBuilder}. Its channels then keep the interceptors, header provider headers, user agent,
    * executor, keepalive settings and size limits that gax set.
    *
-   * <p>Otherwise this method leaves {@code channelBuilder} unchanged and returns a new builder with
-   * {@link #ROUTED_KEEPALIVE_TIME}, {@link #ROUTED_KEEPALIVE_TIMEOUT}, {@code
+   * <p>Otherwise this method logs a warning, leaves {@code channelBuilder} unchanged and returns a
+   * new builder with {@link #ROUTED_KEEPALIVE_TIME}, {@link #ROUTED_KEEPALIVE_TIMEOUT}, {@code
    * maxInboundMessageSize} and {@code maxInboundMetadataSize}. The new builder does not get the
    * other settings of {@code channelBuilder}, so its channels run without the interceptors and
    * headers that gax added.
@@ -221,6 +238,10 @@ class GrpcChannelEndpointCache implements ChannelEndpointCache {
       ChannelCredentials credentials,
       @Nullable Integer maxInboundMessageSize,
       @Nullable Integer maxInboundMetadataSize) {
+    // TODO: Move the creation of routed DirectPath channels into gax-grpc before this is used in
+    //  production. The internal Netty APIs and the replacement builder in this method are a
+    //  temporary workaround for testing.
+    IllegalStateException securityChangeError = null;
     if (channelBuilder instanceof NettyChannelBuilder) {
       try {
         // gRPC has no public API that changes the security of an existing builder.
@@ -231,12 +252,15 @@ class GrpcChannelEndpointCache implements ChannelEndpointCache {
       } catch (IllegalStateException e) {
         // setProtocolNegotiatorFactory throws IllegalStateException when channelBuilder was
         // created with ChannelCredentials. gax creates channelBuilder that way for mTLS and S2A.
+        securityChangeError = e;
       }
     }
     logger.log(
-        Level.FINE,
-        "Routed DirectPath channel for {0} does not get the interceptors and headers that gax adds",
-        address);
+        Level.WARNING,
+        "Routed DirectPath channel for "
+            + address
+            + " runs without the interceptors, headers and executor that gax adds",
+        securityChangeError);
     ManagedChannelBuilder<?> replacement =
         Grpc.newChannelBuilder(address, credentials)
             .keepAliveTime(ROUTED_KEEPALIVE_TIME.toMillis(), TimeUnit.MILLISECONDS)
