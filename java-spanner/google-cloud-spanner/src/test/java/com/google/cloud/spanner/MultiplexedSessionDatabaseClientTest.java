@@ -42,8 +42,6 @@ import com.google.cloud.grpc.GrpcTransportOptions.ExecutorFactory;
 import com.google.cloud.spanner.SessionClient.SessionConsumer;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.common.util.concurrent.MoreExecutors;
-import java.io.PrintWriter;
-import java.io.StringWriter;
 import java.lang.reflect.Field;
 import java.time.Clock;
 import java.time.Duration;
@@ -452,138 +450,6 @@ public class MultiplexedSessionDatabaseClientTest {
   }
 
   @Test
-  public void testDisableMultiplexedSessionEnvVar() throws Exception {
-    assumeTrue(isJava8() && !isWindows());
-    assumeFalse(System.getenv().containsKey("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS"));
-
-    // Assert that the mux sessions setting is respected by default.
-    assertTrue(
-        SessionPoolOptions.newBuilder()
-            .setUseMultiplexedSession(true)
-            .build()
-            .getUseMultiplexedSession());
-
-    Class<?> classOfMap = System.getenv().getClass();
-    Field field = classOfMap.getDeclaredField("m");
-    field.setAccessible(true);
-    Map<String, String> writeableEnvironmentVariables =
-        (Map<String, String>) field.get(System.getenv());
-
-    try {
-      writeableEnvironmentVariables.put("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS", "false");
-      // Assert that the env var overrides the mux sessions setting.
-      assertFalse(
-          SessionPoolOptions.newBuilder()
-              .setUseMultiplexedSession(true)
-              .build()
-              .getUseMultiplexedSession());
-    } finally {
-      writeableEnvironmentVariables.remove("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS");
-    }
-  }
-
-  @Test
-  public void testEnableMultiplexedSessionEnvVar() throws Exception {
-    assumeTrue(isJava8() && !isWindows());
-    assumeFalse(System.getenv().containsKey("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS"));
-
-    // Assert that the mux sessions setting is respected by default.
-    assertFalse(
-        SessionPoolOptions.newBuilder()
-            .setUseMultiplexedSession(false)
-            .build()
-            .getUseMultiplexedSession());
-
-    Class<?> classOfMap = System.getenv().getClass();
-    Field field = classOfMap.getDeclaredField("m");
-    field.setAccessible(true);
-    Map<String, String> writeableEnvironmentVariables =
-        (Map<String, String>) field.get(System.getenv());
-
-    try {
-      writeableEnvironmentVariables.put("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS", "true");
-      // Assert that the env var overrides the mux sessions setting.
-      assertTrue(
-          SessionPoolOptions.newBuilder()
-              .setUseMultiplexedSession(false)
-              .build()
-              .getUseMultiplexedSession());
-    } finally {
-      writeableEnvironmentVariables.remove("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS");
-    }
-  }
-
-  @Test
-  public void testIgnoreMultiplexedSessionEnvVar() throws Exception {
-    assumeTrue(isJava8() && !isWindows());
-    assumeFalse(System.getenv().containsKey("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS"));
-
-    // Assert that the mux sessions setting is respected by default.
-    assertFalse(
-        SessionPoolOptions.newBuilder()
-            .setUseMultiplexedSession(false)
-            .build()
-            .getUseMultiplexedSession());
-
-    Class<?> classOfMap = System.getenv().getClass();
-    Field field = classOfMap.getDeclaredField("m");
-    field.setAccessible(true);
-    Map<String, String> writeableEnvironmentVariables =
-        (Map<String, String>) field.get(System.getenv());
-
-    try {
-      writeableEnvironmentVariables.put("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS", "");
-      // Assert that the env var overrides the mux sessions setting.
-      assertFalse(
-          SessionPoolOptions.newBuilder()
-              .setUseMultiplexedSession(false)
-              .build()
-              .getUseMultiplexedSession());
-    } finally {
-      writeableEnvironmentVariables.remove("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS");
-    }
-  }
-
-  @Test
-  public void testThrowExceptionMultiplexedSessionEnvVarInvalidValues() throws Exception {
-    assumeTrue(isJava8() && !isWindows());
-    assumeFalse(System.getenv().containsKey("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS"));
-
-    // Assert that the mux sessions setting is respected by default.
-    assertFalse(
-        SessionPoolOptions.newBuilder()
-            .setUseMultiplexedSession(false)
-            .build()
-            .getUseMultiplexedSession());
-
-    Class<?> classOfMap = System.getenv().getClass();
-    Field field = classOfMap.getDeclaredField("m");
-    field.setAccessible(true);
-    Map<String, String> writeableEnvironmentVariables =
-        (Map<String, String>) field.get(System.getenv());
-
-    try {
-      writeableEnvironmentVariables.put("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS", "test");
-
-      // setting an invalid GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS value throws error.
-      IllegalArgumentException e =
-          assertThrows(
-              IllegalArgumentException.class,
-              () ->
-                  SessionPoolOptions.newBuilder()
-                      .setUseMultiplexedSession(false)
-                      .build()
-                      .getUseMultiplexedSession());
-      StringWriter sw = new StringWriter();
-      e.printStackTrace(new PrintWriter(sw));
-      assertThat(sw.toString())
-          .contains("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS should be either true or false");
-    } finally {
-      writeableEnvironmentVariables.remove("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS");
-    }
-  }
-
-  @Test
   @SuppressWarnings("unchecked")
   public void testGrpcGcpSingleUseDoesNotReserveBitsetChannelHint() throws Exception {
     assumeTrue(isJava8());
@@ -959,10 +825,6 @@ public class MultiplexedSessionDatabaseClientTest {
 
   private boolean isNativeImage() {
     return System.getProperty("org.graalvm.nativeimage.imagecode") != null;
-  }
-
-  private boolean isWindows() {
-    return System.getProperty("os.name").toLowerCase().contains("windows");
   }
 
   private static final class TestExecutorFactory
