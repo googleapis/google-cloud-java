@@ -446,8 +446,11 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
           .toString();
     }
 
-    private static Map<StorageRpc.Option, ?> formatOptions(
-        @NonNull Map<StorageRpc.Option, ?> options) {
+    static @Nullable Map<StorageRpc.Option, ?> formatOptions(
+        @Nullable Map<StorageRpc.Option, ?> options) {
+      if (options == null) {
+        return null;
+      }
       return Maps.transformEntries(
           options, (k, v) -> k == StorageRpc.Option.CUSTOMER_SUPPLIED_KEY ? "<omitted>" : v);
     }

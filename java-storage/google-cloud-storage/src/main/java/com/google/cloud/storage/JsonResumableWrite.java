@@ -19,6 +19,7 @@ package com.google.cloud.storage;
 import static com.google.common.base.Preconditions.checkArgument;
 
 import com.google.api.services.storage.model.StorageObject;
+import com.google.cloud.storage.ApiaryUnbufferedReadableByteChannel.ApiaryReadRequest;
 import com.google.cloud.storage.spi.v1.StorageRpc;
 import com.google.common.base.MoreObjects;
 import com.google.common.collect.ImmutableMap;
@@ -136,7 +137,7 @@ final class JsonResumableWrite implements Serializable {
         .add("object", object)
         .add("hasher", hasher)
         .add("cumulativeCrc32c", cumulativeCrc32c)
-        .add("options", options)
+        .add("options", ApiaryReadRequest.formatOptions(options))
         .add("signedUrl", signedUrl)
         .add("uploadId", uploadId)
         .add("beginOffset", beginOffset)
