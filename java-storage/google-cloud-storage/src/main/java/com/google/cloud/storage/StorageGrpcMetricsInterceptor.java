@@ -19,6 +19,9 @@ package com.google.cloud.storage;
 import static java.util.Objects.requireNonNull;
 
 import com.google.api.core.ApiClock;
+import com.google.common.annotations.VisibleForTesting;
+import com.google.storage.v2.BidiWriteObjectRequest;
+import com.google.storage.v2.WriteObjectRequest;
 import io.grpc.Attributes;
 import io.grpc.CallOptions;
 import io.grpc.Channel;
@@ -34,15 +37,23 @@ import io.opentelemetry.context.Context;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
+import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicLong;
 import org.jspecify.annotations.NullMarked;
+import org.jspecify.annotations.Nullable;
 
 /**
- * {@link ClientInterceptor} that records {@code rpc.client.call.duration} for every gRPC call and
- * publishes the peer-detected {@code network.path} to the call's {@link StorageMetricsContext}.
+ * {@link ClientInterceptor} that records {@code rpc.client.call.duration} and {@code
+ * gcp.storage.client.ttfb} for gRPC calls, and publishes the peer-detected {@code network.path} to
+ * the call's {@link StorageMetricsContext}.
  *
  * <p>Resolves {@link StorageMetricsContext} from {@link CallOptions} first (which survives thread
  * hops) and falls back to {@link StorageMetricsContext#fromContext(Context)} from {@code
  * Context.current()} when {@link CallOptions} does not carry one (e.g., GAX paged calls).
+ *
+ * <p>gRPC {@code gcp.storage.client.ttfb} is recorded on the first response message; calls that
+ * close with a trailers-only status and no message (such as trailers-only server errors, unlike
+ * HTTP {@code 4xx}/{@code 5xx}) record no TTFB sample.
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -65,11 +76,21 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
             ? fromCallOptions
             : StorageMetricsContext.fromContext(Context.current());
     Context otelContext = metricsCtx != null ? metricsCtx.getOtelContext() : Context.current();
+    String operationName =
+        metricsCtx != null
+            ? metricsCtx.getOperationName()
+            : defaultOperationName(
+                requireNonNull(method.getBareMethodName(), "bareMethod cannot be null"));
 
     return new SimpleForwardingClientCall<ReqT, RespT>(next.newCall(method, callOptions)) {
+      private final AtomicBoolean ttfbRecorded = new AtomicBoolean(false);
+      private final AtomicBoolean ttfbReanchored = new AtomicBoolean(false);
+      private final AtomicLong ttfbStartNanos = new AtomicLong();
+
       @Override
       public void start(Listener<RespT> responseListener, Metadata headers) {
         long startTimeNanos = clock.nanoTime();
+        ttfbStartNanos.set(startTimeNanos);
 
         super.start(
             new SimpleForwardingClientCallListener<RespT>(responseListener) {
@@ -79,6 +100,23 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                   metricsCtx.setNetworkPath(detectNetworkPath(getAttributes()));
                 }
                 super.onHeaders(headers);
+              }
+
+              @Override
+              public void onMessage(@Nullable RespT message) {
+                try {
+                  // The first response message from the server (including metadata-only
+                  // responses for 0-byte objects) marks Time To First Byte (TTFB).
+                  if (ttfbRecorded.compareAndSet(false, true)) {
+                    long ttfbStart = ttfbStartNanos.get();
+                    long now = clock.nanoTime();
+                    double ttfbSeconds = Math.max(0L, now - ttfbStart) / 1_000_000_000.0;
+                    String networkPath = detectNetworkPath(getAttributes());
+                    metrics.recordTtfb(otelContext, operationName, ttfbSeconds, networkPath);
+                  }
+                } finally {
+                  super.onMessage(message);
+                }
               }
 
               @Override
@@ -101,7 +139,60 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
             },
             headers);
       }
+
+      @Override
+      public void sendMessage(ReqT message) {
+        // Re-anchor write TTFB once on a response-requesting write message (or halfClose below).
+        if (!ttfbRecorded.get()
+            && requestsWriteResponse(message)
+            && ttfbReanchored.compareAndSet(false, true)) {
+          ttfbStartNanos.set(clock.nanoTime());
+        }
+        super.sendMessage(message);
+      }
+
+      @Override
+      public void halfClose() {
+        // Non-finalizing client-streaming WriteObject chunks (finish_write=false) trigger the
+        // server response via halfClose().
+        if (method.getType() == MethodDescriptor.MethodType.CLIENT_STREAMING
+            && !ttfbRecorded.get()
+            && ttfbReanchored.compareAndSet(false, true)) {
+          ttfbStartNanos.set(clock.nanoTime());
+        }
+        super.halfClose();
+      }
     };
+  }
+
+  @VisibleForTesting
+  static String defaultOperationName(String bareMethod) {
+    switch (bareMethod) {
+      case "BidiReadObject":
+        return "ReadObject";
+      case "BidiWriteObject":
+      case "StartResumableWrite":
+      case "QueryWriteStatus":
+        return "WriteObject";
+      default:
+        return bareMethod;
+    }
+  }
+
+  @VisibleForTesting
+  static boolean requestsWriteResponse(Object message) {
+    if (message instanceof BidiWriteObjectRequest) {
+      BidiWriteObjectRequest req = (BidiWriteObjectRequest) message;
+      // Opening appendable requests always elicit an initial response.
+      return req.getStateLookup()
+          || req.getFinishWrite()
+          || req.hasAppendObjectSpec()
+          || req.getWriteObjectSpec().getAppendable();
+    }
+    if (message instanceof WriteObjectRequest) {
+      return ((WriteObjectRequest) message).getFinishWrite();
+    }
+    return false;
   }
 
   static String detectNetworkPath(Attributes callAttributes) {

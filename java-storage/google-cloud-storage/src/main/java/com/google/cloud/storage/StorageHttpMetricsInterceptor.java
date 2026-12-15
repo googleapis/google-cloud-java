@@ -18,6 +18,7 @@ package com.google.cloud.storage;
 
 import static java.util.Objects.requireNonNull;
 
+import com.google.api.client.googleapis.MethodOverride;
 import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpExecuteInterceptor;
 import com.google.api.client.http.HttpIOExceptionHandler;
@@ -29,6 +30,7 @@ import com.google.api.client.http.HttpUnsuccessfulResponseHandler;
 import com.google.api.core.ApiClock;
 import com.google.common.annotations.VisibleForTesting;
 import com.google.common.collect.ImmutableSet;
+import io.opentelemetry.context.Context;
 import java.io.IOException;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
@@ -36,8 +38,8 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * {@link HttpRequestInitializer} that records {@code http.client.request.duration} for outgoing
- * HTTP requests.
+ * {@link HttpRequestInitializer} that records {@code http.client.request.duration} and {@code
+ * gcp.storage.client.ttfb} for outgoing HTTP requests.
  *
  * <p>Note: {@code google-http-client} invokes {@link HttpResponseInterceptor#interceptResponse}
  * inside {@link HttpRequest#execute()} when the HTTP response headers arrive, so download durations
@@ -46,6 +48,10 @@ import org.jspecify.annotations.Nullable;
  * {@code gcp.client.request.duration}. For {@code BatchRequest}s, {@code BatchInterceptor} executes
  * part interceptors after the batch execute interceptor, so batch POST duration includes per-part
  * execute-interceptor work.
+ *
+ * <p>{@code gcp.storage.client.ttfb} is recorded here for media download requests across all HTTP
+ * response status codes when response headers arrive (HTTP unary and upload TTFB are tracked
+ * separately).
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
@@ -156,6 +162,18 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             ? StorageErrorTypeMapper.mapHttpResponseCode(statusCode)
             : StorageErrorTypeMapper.STATUS_OK;
     recordDuration(request, startNanos, endNanos, statusCode, errorType);
+    // Evaluate at response time rather than in initialize(HttpRequest):
+    // HttpRequestFactory.buildRequest invokes the initializer before setRequestMethod(), so the
+    // HTTP method is not yet final during initialize(), and MethodOverride may rewrite long GETs
+    // to POST with X-HTTP-Method-Override and move query params (including alt=media) into the
+    // body, leaving the /download/storage/v1/ path as the media-download signal.
+    if (isMediaDownloadRequest(request)) {
+      metrics.recordTtfb(
+          Context.current(),
+          "ReadObject",
+          (endNanos - startNanos) / 1_000_000_000.0,
+          StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+    }
   }
 
   private void recordDuration(
@@ -169,20 +187,43 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         errorType);
   }
 
+  private static String normalizedRawPath(String path) {
+    while (path.startsWith("//")) {
+      path = path.substring(1);
+    }
+    return path;
+  }
+
+  @VisibleForTesting
+  static boolean isMediaDownloadRequest(HttpRequest request) {
+    String method = request.getRequestMethod();
+    if ("POST".equalsIgnoreCase(method)) {
+      String override = request.getHeaders().getFirstHeaderStringValue(MethodOverride.HEADER);
+      if (override != null) {
+        method = override;
+      }
+    }
+    if (!"GET".equalsIgnoreCase(method)) {
+      return false;
+    }
+    GenericUrl url = request.getUrl();
+    String rawPath = url.getRawPath();
+    return (rawPath != null && normalizedRawPath(rawPath).startsWith("/download/storage/v1/"))
+        || "media".equals(url.getFirst("alt"));
+  }
+
   @VisibleForTesting
   static String extractUrlTemplate(GenericUrl url) {
-    String path = url.getRawPath();
-    if (path == null || path.isEmpty()) {
+    String rawPath = url.getRawPath();
+    if (rawPath == null || rawPath.isEmpty()) {
       return "/";
     }
     String host = url.getHost();
     if (host != null && host.endsWith(".storage.googleapis.com")) {
       // Virtual-hosted-style URLs (e.g., signed URLs), matching Go's computeURLTemplate.
-      return "/".equals(path) ? "/" : "/{object}";
+      return "/".equals(rawPath) ? "/" : "/{object}";
     }
-    while (path.startsWith("//")) {
-      path = path.substring(1);
-    }
+    String path = normalizedRawPath(rawPath);
     if (path.length() > 1 && path.endsWith("/")) {
       path = path.substring(0, path.length() - 1);
     }
