@@ -39,7 +39,9 @@ import com.google.api.gax.tracing.OpencensusTracerFactory;
 import com.google.auth.ApiKeyCredentials;
 import com.google.auth.Credentials;
 import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.ComputeEngineCredentials;
 import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.ImpersonatedCredentials;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.ServiceDefaults;
 import com.google.cloud.ServiceOptions;
@@ -3494,7 +3496,26 @@ public class SpannerOptions extends ServiceOptions<Spanner, SpannerOptions> {
     if (!GOOGLE_DEFAULT_UNIVERSE.equals(universeDomain)) {
       return "universe domain " + universeDomain;
     }
-    return null;
+    return getBuiltInTracingCredentialsNotUsedReason(credentials);
+  }
+
+  @Nullable
+  private static String getBuiltInTracingCredentialsNotUsedReason(Credentials credentials) {
+    Credentials sourceCredentials = credentials;
+    while (sourceCredentials instanceof ImpersonatedCredentials) {
+      sourceCredentials = ((ImpersonatedCredentials) sourceCredentials).getSourceCredentials();
+    }
+    // Skip Compute Engine credentials to avoid a metadata server request, the same as GAX.
+    if (sourceCredentials instanceof ComputeEngineCredentials) {
+      return null;
+    }
+    try {
+      return GOOGLE_DEFAULT_UNIVERSE.equals(credentials.getUniverseDomain())
+          ? null
+          : "credentials of another universe domain";
+    } catch (IOException | RuntimeException exception) {
+      return "credentials of an unknown universe domain";
+    }
   }
 
   private boolean isTracingEnabled(OpenTelemetry openTelemetry) {

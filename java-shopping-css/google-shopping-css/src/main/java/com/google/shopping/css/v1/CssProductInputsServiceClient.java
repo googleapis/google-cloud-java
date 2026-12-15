@@ -41,7 +41,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CssProductInputsServiceClient cssProductInputsServiceClient =
  *     CssProductInputsServiceClient.create()) {
  *   InsertCssProductInputRequest request =
@@ -124,8 +124,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * CssProductInputsServiceSettings to create(). For example:
@@ -137,13 +138,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CssProductInputsServiceSettings cssProductInputsServiceSettings =
  *     CssProductInputsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CssProductInputsServiceClient cssProductInputsServiceClient =
  *     CssProductInputsServiceClient.create(cssProductInputsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cssProductInputsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -153,11 +157,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CssProductInputsServiceSettings cssProductInputsServiceSettings =
  *     CssProductInputsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CssProductInputsServiceClient cssProductInputsServiceClient =
  *     CssProductInputsServiceClient.create(cssProductInputsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cssProductInputsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -168,11 +175,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CssProductInputsServiceSettings cssProductInputsServiceSettings =
  *     CssProductInputsServiceSettings.newHttpJsonBuilder().build();
  * CssProductInputsServiceClient cssProductInputsServiceClient =
  *     CssProductInputsServiceClient.create(cssProductInputsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cssProductInputsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -245,7 +254,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   InsertCssProductInputRequest request =
@@ -267,7 +276,14 @@ public class CssProductInputsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Uploads a CssProductInput to your CSS Center account. If an input with the same
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertCssProductInput(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CssProductInputsServiceSettings}.
+   *
+   * <p>Uploads a CssProductInput to your CSS Center account. If an input with the same
    * contentLanguage, identity, feedLabel and feedId already exists, this method replaces that
    * entry.
    *
@@ -281,7 +297,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   InsertCssProductInputRequest request =
@@ -316,7 +332,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   CssProductInput cssProductInput = CssProductInput.newBuilder().build();
@@ -364,7 +380,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   UpdateCssProductInputRequest request =
@@ -385,7 +401,14 @@ public class CssProductInputsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the existing Css Product input in your CSS Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCssProductInput(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CssProductInputsServiceSettings}.
+   *
+   * <p>Updates the existing Css Product input in your CSS Center account.
    *
    * <p>After inserting, updating, or deleting a CSS Product input, it may take several minutes
    * before the processed Css Product can be retrieved.
@@ -397,7 +420,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   UpdateCssProductInputRequest request =
@@ -430,7 +453,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   CssProductInputName name = CssProductInputName.of("[ACCOUNT]", "[CSS_PRODUCT_INPUT]");
@@ -465,7 +488,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   String name = CssProductInputName.of("[ACCOUNT]", "[CSS_PRODUCT_INPUT]").toString();
@@ -498,7 +521,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   DeleteCssProductInputRequest request =
@@ -519,7 +542,14 @@ public class CssProductInputsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a CSS Product input from your CSS Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCssProductInput(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CssProductInputsServiceSettings}.
+   *
+   * <p>Deletes a CSS Product input from your CSS Center account.
    *
    * <p>After a delete it may take several minutes until the input is no longer available.
    *
@@ -530,7 +560,7 @@ public class CssProductInputsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CssProductInputsServiceClient cssProductInputsServiceClient =
    *     CssProductInputsServiceClient.create()) {
    *   DeleteCssProductInputRequest request =

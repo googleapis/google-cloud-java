@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (HealthProfileServiceClient healthProfileServiceClient =
  *     HealthProfileServiceClient.create()) {
  *   ProfileName name = ProfileName.of("[USER]");
@@ -225,8 +225,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of HealthProfileServiceSettings
  * to create(). For example:
@@ -238,13 +239,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * HealthProfileServiceSettings healthProfileServiceSettings =
  *     HealthProfileServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * HealthProfileServiceClient healthProfileServiceClient =
  *     HealthProfileServiceClient.create(healthProfileServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * healthProfileServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -254,11 +258,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * HealthProfileServiceSettings healthProfileServiceSettings =
  *     HealthProfileServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * HealthProfileServiceClient healthProfileServiceClient =
  *     HealthProfileServiceClient.create(healthProfileServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * healthProfileServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -269,11 +276,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * HealthProfileServiceSettings healthProfileServiceSettings =
  *     HealthProfileServiceSettings.newHttpJsonBuilder().build();
  * HealthProfileServiceClient healthProfileServiceClient =
  *     HealthProfileServiceClient.create(healthProfileServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * healthProfileServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -341,7 +350,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   ProfileName name = ProfileName.of("[USER]");
@@ -369,7 +378,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   String name = ProfileName.of("[USER]").toString();
@@ -396,7 +405,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   GetProfileRequest request =
@@ -414,7 +423,13 @@ public class HealthProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns user Profile details.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProfile(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HealthProfileServiceSettings}.
+   *
+   * <p>Returns user Profile details.
    *
    * <p>Sample code:
    *
@@ -423,7 +438,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   GetProfileRequest request =
@@ -450,7 +465,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   Profile profile = Profile.newBuilder().build();
@@ -480,7 +495,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   UpdateProfileRequest request =
@@ -501,7 +516,13 @@ public class HealthProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the user's profile details.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateProfile(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HealthProfileServiceSettings}.
+   *
+   * <p>Updates the user's profile details.
    *
    * <p>Sample code:
    *
@@ -510,7 +531,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   UpdateProfileRequest request =
@@ -540,7 +561,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   SettingsName name = SettingsName.of("[USER]");
@@ -568,7 +589,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   String name = SettingsName.of("[USER]").toString();
@@ -595,7 +616,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   GetSettingsRequest request =
@@ -613,7 +634,13 @@ public class HealthProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns user settings details.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSettings(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HealthProfileServiceSettings}.
+   *
+   * <p>Returns user settings details.
    *
    * <p>Sample code:
    *
@@ -622,7 +649,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   GetSettingsRequest request =
@@ -652,7 +679,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   Settings settings = Settings.newBuilder().build();
@@ -685,7 +712,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   UpdateSettingsRequest request =
@@ -706,7 +733,13 @@ public class HealthProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the user's settings details.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSettings(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HealthProfileServiceSettings}.
+   *
+   * <p>Updates the user's settings details.
    *
    * <p>Setting enum fields to `&#42;_UNSPECIFIED` values is not supported and returns an
    * `INVALID_ARGUMENT` error.
@@ -718,7 +751,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   UpdateSettingsRequest request =
@@ -751,7 +784,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   IdentityName name = IdentityName.of("[USER]");
@@ -782,7 +815,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   String name = IdentityName.of("[USER]").toString();
@@ -812,7 +845,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   GetIdentityRequest request =
@@ -830,7 +863,13 @@ public class HealthProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the user's identity.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIdentity(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HealthProfileServiceSettings}.
+   *
+   * <p>Gets the user's identity.
    *
    * <p>It includes the legacy Fitbit user ID and the Google user ID and it can be used by migrating
    * clients to map identifiers between the two systems.
@@ -842,7 +881,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   GetIdentityRequest request =
@@ -869,7 +908,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   IrnProfileName name = IrnProfileName.of("[USER]");
@@ -901,7 +940,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   String name = IrnProfileName.of("[USER]").toString();
@@ -932,7 +971,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   GetIrnProfileRequest request =
@@ -950,7 +989,13 @@ public class HealthProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns user's IRN Profile details.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIrnProfile(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HealthProfileServiceSettings}.
+   *
+   * <p>Returns user's IRN Profile details.
    *
    * <p>Sample code:
    *
@@ -959,7 +1004,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   GetIrnProfileRequest request =
@@ -986,7 +1031,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   PairedDeviceName name = PairedDeviceName.of("[USER]", "[PAIRED_DEVICE]");
@@ -1014,7 +1059,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   String name = PairedDeviceName.of("[USER]", "[PAIRED_DEVICE]").toString();
@@ -1041,7 +1086,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   GetPairedDeviceRequest request =
@@ -1061,7 +1106,13 @@ public class HealthProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns user's Device.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPairedDevice(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link HealthProfileServiceSettings}.
+   *
+   * <p>Returns user's Device.
    *
    * <p>Sample code:
    *
@@ -1070,7 +1121,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   GetPairedDeviceRequest request =
@@ -1099,7 +1150,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   UserName parent = UserName.of("[USER]");
@@ -1132,7 +1183,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   String parent = UserName.of("[USER]").toString();
@@ -1163,7 +1214,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   ListPairedDevicesRequest request =
@@ -1197,7 +1248,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   ListPairedDevicesRequest request =
@@ -1222,7 +1273,14 @@ public class HealthProfileServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the user's list of paired 1P trackers and smartwatches.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPairedDevices(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link HealthProfileServiceSettings}.
+   *
+   * <p>Returns the user's list of paired 1P trackers and smartwatches.
    *
    * <p>Sample code:
    *
@@ -1231,7 +1289,7 @@ public class HealthProfileServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (HealthProfileServiceClient healthProfileServiceClient =
    *     HealthProfileServiceClient.create()) {
    *   ListPairedDevicesRequest request =

@@ -24,25 +24,55 @@ import com.google.common.base.Preconditions;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.firestore.v1.BatchWriteRequest;
 import com.google.firestore.v1.BatchWriteResponse;
+import com.google.firestore.v1.RequestOptions;
+import com.google.protobuf.CodedOutputStream;
 import io.grpc.Status;
 import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Set;
-import java.util.concurrent.CopyOnWriteArraySet;
 import java.util.concurrent.Executor;
 
 /** Used to represent a batch that contains scheduled BulkWriterOperations. */
-class BulkCommitBatch extends UpdateBuilder<ApiFuture<WriteResult>> {
+class BulkCommitBatch {
 
+  private final FirestoreImpl firestore;
   final List<BulkWriterOperation> pendingOperations = new ArrayList<>();
-  private final Set<DocumentReference> documents = new CopyOnWriteArraySet<>();
+  private final Set<DocumentReference> documents = new HashSet<>();
   private final Executor executor;
   private int maxBatchSize;
+  private long currentByteSize;
+  private volatile boolean committed;
 
   BulkCommitBatch(FirestoreImpl firestore, Executor executor, int maxBatchSize) {
-    super(firestore);
+    this.firestore = firestore;
     this.executor = executor;
     this.maxBatchSize = maxBatchSize;
+    this.currentByteSize = computeBaseByteSize(firestore);
+  }
+
+  /**
+   * Returns the serialized size of the fields that every {@link BatchWriteRequest} sent by this
+   * batch carries in addition to its writes: the database name and the client-level request
+   * options, if any.
+   */
+  private static int computeBaseByteSize(FirestoreImpl firestore) {
+    int size = 0;
+    String databaseName = firestore.getDatabaseName();
+    if (databaseName != null && !databaseName.isEmpty()) {
+      size +=
+          CodedOutputStream.computeStringSize(
+              BatchWriteRequest.DATABASE_FIELD_NUMBER, databaseName);
+    }
+    RequestOptions requestOptions =
+        RequestOptionsHelper.createRequestOptions(
+            firestore.getOptions(), /* executionOptions= */ null);
+    if (!requestOptions.equals(RequestOptions.getDefaultInstance())) {
+      size +=
+          CodedOutputStream.computeMessageSize(
+              BatchWriteRequest.REQUEST_OPTIONS_FIELD_NUMBER, requestOptions);
+    }
+    return size;
   }
 
   int getMaxBatchSize() {
@@ -56,8 +86,12 @@ class BulkCommitBatch extends UpdateBuilder<ApiFuture<WriteResult>> {
     this.maxBatchSize = size;
   }
 
-  ApiFuture<WriteResult> wrapResult(int writeIndex) {
-    return pendingOperations.get(writeIndex).getFuture();
+  int getMutationsSize() {
+    return pendingOperations.size();
+  }
+
+  long getCurrentByteSize() {
+    return currentByteSize;
   }
 
   /**
@@ -66,7 +100,8 @@ class BulkCommitBatch extends UpdateBuilder<ApiFuture<WriteResult>> {
    * <p>The writes in the batch are not applied atomically and can be applied out of order.
    */
   ApiFuture<Void> bulkCommit() {
-    // Follows same thread safety logic as `UpdateBuilder::commit`.
+    // BulkCommitBatch is mutated exclusively under BulkWriter.lock and detached from BulkWriter
+    // before bulkCommit() runs.
     committed = true;
     BatchWriteRequest request = buildBatchWriteRequest();
 
@@ -106,7 +141,9 @@ class BulkCommitBatch extends UpdateBuilder<ApiFuture<WriteResult>> {
   private BatchWriteRequest buildBatchWriteRequest() {
     BatchWriteRequest.Builder builder = BatchWriteRequest.newBuilder();
     builder.setDatabase(firestore.getDatabaseName());
-    forEachWrite(builder::addWrites);
+    for (BulkWriterOperation operation : pendingOperations) {
+      builder.addWrites(operation.getWrite());
+    }
     RequestOptionsHelper.setRequestOptions(
         firestore.getOptions(), /* executionOptions= */ null, builder::setRequestOptions);
     return builder.build();
@@ -134,9 +171,12 @@ class BulkCommitBatch extends UpdateBuilder<ApiFuture<WriteResult>> {
   }
 
   void enqueueOperation(BulkWriterOperation operation) {
+    Preconditions.checkState(
+        !committed, "Cannot modify a BulkCommitBatch that has already been committed.");
     boolean added = documents.add(operation.getDocumentReference());
     Preconditions.checkState(added, "Batch should not contain writes to the same document");
     pendingOperations.add(operation);
+    currentByteSize += operation.getWireByteSize();
   }
 
   boolean has(DocumentReference documentReference) {

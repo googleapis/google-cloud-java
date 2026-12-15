@@ -102,6 +102,8 @@ public class HttpJsonAdReviewCenterAdServiceStub extends AdReviewCenterAdService
                                 fields, "adResponseId", request.getAdResponseIdList());
                             serializer.putQueryParam(
                                 fields, "adReviewCenterAdId", request.getAdReviewCenterAdIdList());
+                            serializer.putQueryParam(
+                                fields, "adReviewCenterAds", request.getAdReviewCenterAdsList());
                             serializer.putQueryParam(fields, "adTypes", request.getAdTypesList());
                             serializer.putQueryParam(
                                 fields, "advertiserApps", request.getAdvertiserAppsList());
@@ -124,6 +126,8 @@ public class HttpJsonAdReviewCenterAdServiceStub extends AdReviewCenterAdService
                             }
                             serializer.putQueryParam(fields, "pageSize", request.getPageSize());
                             serializer.putQueryParam(fields, "pageToken", request.getPageToken());
+                            serializer.putQueryParam(
+                                fields, "programmaticBuyers", request.getProgrammaticBuyersList());
                             serializer.putQueryParam(
                                 fields, "publisherDomains", request.getPublisherDomainsList());
                             serializer.putQueryParam(

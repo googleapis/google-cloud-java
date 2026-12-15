@@ -31,9 +31,11 @@ public class SyncCreateUseHttpJsonTransport {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
     PagesSettings pagesSettings = PagesSettings.newHttpJsonBuilder().build();
     PagesClient pagesClient = PagesClient.create(pagesSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    pagesClient.close();
   }
 }
 // [END dialogflow_v3beta1_generated_Pages_Create_UseHttpJsonTransport_sync]

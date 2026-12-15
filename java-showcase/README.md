@@ -20,28 +20,7 @@ update to a compatible client version in `./WORKSPACE`.
 cd java-showcase
 go install github.com/googleapis/gapic-showcase/cmd/gapic-showcase@v"$(cd gapic-showcase;mvn help:evaluate -Dexpression=gapic-showcase.version -q -DforceStdout |sed 's/\x1b\[[0-9;]*m//g')"
 PATH=$PATH:`go env GOPATH`/bin
-gapic-showcase --help
-> Root command of gapic-showcase
-> 
-> Usage:
->   gapic-showcase [command]
-> 
-> Available Commands:
->   completion  Emits bash a completion for gapic-showcase
->   compliance  This service is used to test that GAPICs...
->   echo        This service is used showcase the four main types...
->   help        Help about any command
->   identity    A simple identity service.
->   messaging   A simple messaging service that implements chat...
->   run         Runs the showcase server
->   sequence    Sub-command for Service: Sequence
->   testing     A service to facilitate running discrete sets of...
-> 
-> Flags:
->   -h, --help      help for gapic-showcase
->   -j, --json      Print JSON output
->   -v, --verbose   Print verbose output
->       --version   version for gapic-showcase
+gapic-showcase --version
 ```
 
 ## Running the Server

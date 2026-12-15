@@ -30,12 +30,26 @@
 
 package com.google.api.gax.httpjson;
 
+import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.mock;
+import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
+import static org.mockito.Mockito.when;
 
 import com.google.api.gax.httpjson.ApiMethodDescriptor.MethodType;
+import com.google.api.gax.logging.LoggingUtils;
+import java.util.Map;
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+import org.mockito.ArgumentCaptor;
 import org.mockito.Mockito;
 
 class HttpJsonLoggingInterceptorTest {
+
+  private ManagedHttpJsonChannel channel;
+  private HttpJsonClientCall<String, Integer> call;
 
   @SuppressWarnings("unchecked")
   private static final ApiMethodDescriptor<String, Integer> method =
@@ -49,4 +63,70 @@ class HttpJsonLoggingInterceptorTest {
           .setResponseParser(
               mock(HttpResponseParser.class, Mockito.withSettings().withoutAnnotations()))
           .build();
+
+  // Uses withoutAnnotations() because JSpecify @NullMarked fails under Mockito on Java 8.
+  @SuppressWarnings("unchecked")
+  @BeforeEach
+  void setUp() {
+    channel = mock(ManagedHttpJsonChannel.class, Mockito.withSettings().withoutAnnotations());
+    call = mock(HttpJsonClientCall.class, Mockito.withSettings().withoutAnnotations());
+  }
+
+  @Test
+  void testInterceptor_loggingDisabled_doesNotCopyRequestHeaders() {
+    assertFalse(LoggingUtils.isLoggingEnabled());
+    @SuppressWarnings("unchecked")
+    Map<String, Object> requestHeadersMap = mock(Map.class);
+    HttpJsonMetadata requestHeaders =
+        HttpJsonMetadata.newBuilder().setHeaders(requestHeadersMap).build();
+
+    newInterceptedCall().start(new HttpJsonClientCall.Listener<Integer>() {}, requestHeaders);
+
+    verifyNoInteractions(requestHeadersMap);
+  }
+
+  @Test
+  void testInterceptor_loggingDisabled_doesNotCopyResponseHeaders() {
+    assertFalse(LoggingUtils.isLoggingEnabled());
+    @SuppressWarnings("unchecked")
+    Map<String, Object> responseHeadersMap = mock(Map.class);
+    HttpJsonMetadata responseHeaders =
+        HttpJsonMetadata.newBuilder().setHeaders(responseHeadersMap).build();
+
+    HttpJsonClientCall.Listener<Integer> listener =
+        startInterceptedCall(new HttpJsonClientCall.Listener<Integer>() {});
+    listener.onHeaders(responseHeaders);
+
+    verifyNoInteractions(responseHeadersMap);
+  }
+
+  @Test
+  void testInterceptor_loggingDisabled_forwardsOnClose() {
+    assertFalse(LoggingUtils.isLoggingEnabled());
+    @SuppressWarnings("unchecked")
+    HttpJsonClientCall.Listener<Integer> downstreamListener =
+        mock(HttpJsonClientCall.Listener.class, Mockito.withSettings().withoutAnnotations());
+    HttpJsonMetadata trailers = HttpJsonMetadata.newBuilder().build();
+
+    HttpJsonClientCall.Listener<Integer> listener = startInterceptedCall(downstreamListener);
+    listener.onClose(200, trailers);
+
+    verify(downstreamListener).onClose(200, trailers);
+  }
+
+  private HttpJsonClientCall<String, Integer> newInterceptedCall() {
+    when(channel.newCall(eq(method), any(HttpJsonCallOptions.class))).thenReturn(call);
+    return new ManagedHttpJsonInterceptorChannel(channel, new HttpJsonLoggingInterceptor())
+        .newCall(method, HttpJsonCallOptions.newBuilder().build());
+  }
+
+  private HttpJsonClientCall.Listener<Integer> startInterceptedCall(
+      HttpJsonClientCall.Listener<Integer> downstreamListener) {
+    @SuppressWarnings("unchecked")
+    ArgumentCaptor<HttpJsonClientCall.Listener<Integer>> listenerCaptor =
+        ArgumentCaptor.forClass(HttpJsonClientCall.Listener.class);
+    newInterceptedCall().start(downstreamListener, HttpJsonMetadata.newBuilder().build());
+    verify(call).start(listenerCaptor.capture(), any(HttpJsonMetadata.class));
+    return listenerCaptor.getValue();
+  }
 }

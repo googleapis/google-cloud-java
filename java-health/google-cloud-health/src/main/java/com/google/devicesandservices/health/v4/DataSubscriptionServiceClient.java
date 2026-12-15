@@ -55,7 +55,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
  *     DataSubscriptionServiceClient.create()) {
  *   SubscriberName parent = SubscriberName.of("[PROJECT]", "[SUBSCRIBER]");
@@ -89,7 +89,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createSubscriberAsync(CreateSubscriberRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createSubscriberAsync(ProjectName parent, CreateSubscriberPayload subscriber, String subscriberId)
  *           <li><p> createSubscriberAsync(String parent, CreateSubscriberPayload subscriber, String subscriberId)
@@ -132,7 +132,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateSubscriberAsync(UpdateSubscriberRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateSubscriberAsync(Subscriber subscriber, FieldMask updateMask)
  *      </ul>
@@ -151,7 +151,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteSubscriberAsync(DeleteSubscriberRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteSubscriberAsync(SubscriberName name)
  *           <li><p> deleteSubscriberAsync(String name)
@@ -244,8 +244,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * DataSubscriptionServiceSettings to create(). For example:
@@ -257,13 +258,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * DataSubscriptionServiceSettings dataSubscriptionServiceSettings =
  *     DataSubscriptionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * DataSubscriptionServiceClient dataSubscriptionServiceClient =
  *     DataSubscriptionServiceClient.create(dataSubscriptionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataSubscriptionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -273,11 +277,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * DataSubscriptionServiceSettings dataSubscriptionServiceSettings =
  *     DataSubscriptionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * DataSubscriptionServiceClient dataSubscriptionServiceClient =
  *     DataSubscriptionServiceClient.create(dataSubscriptionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataSubscriptionServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -288,11 +295,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * DataSubscriptionServiceSettings dataSubscriptionServiceSettings =
  *     DataSubscriptionServiceSettings.newHttpJsonBuilder().build();
  * DataSubscriptionServiceClient dataSubscriptionServiceClient =
  *     DataSubscriptionServiceClient.create(dataSubscriptionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * dataSubscriptionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -398,6 +407,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * operation will not be completed and an error will be returned. This process ensures the
    * endpoint is reachable and correctly validates the `Authorization` header.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -405,7 +424,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -425,7 +444,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    *     component of the subscriber's resource name.
    *     <p>This value should be 4-36 characters, and valid characters are
    *     /[a-z]([a-z0-9-]{2,34}[a-z0-9])/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscriber, CreateSubscriberMetadata> createSubscriberAsync(
       @Nullable ProjectName parent, CreateSubscriberPayload subscriber, String subscriberId) {
@@ -462,6 +480,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * operation will not be completed and an error will be returned. This process ensures the
    * endpoint is reachable and correctly validates the `Authorization` header.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -469,7 +497,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -489,7 +517,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    *     component of the subscriber's resource name.
    *     <p>This value should be 4-36 characters, and valid characters are
    *     /[a-z]([a-z0-9-]{2,34}[a-z0-9])/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscriber, CreateSubscriberMetadata> createSubscriberAsync(
       String parent, CreateSubscriberPayload subscriber, String subscriberId) {
@@ -526,6 +553,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * operation will not be completed and an error will be returned. This process ensures the
    * endpoint is reachable and correctly validates the `Authorization` header.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -533,7 +570,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   CreateSubscriberRequest request =
@@ -547,7 +584,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscriber, CreateSubscriberMetadata> createSubscriberAsync(
       CreateSubscriberRequest request) {
@@ -556,7 +592,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers a new subscriber endpoint to receive notifications. A subscriber represents an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createSubscriberAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataSubscriptionServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Registers a new subscriber endpoint to receive notifications. A subscriber represents an
    * application or service that wishes to receive data change notifications for users who have
    * granted consent.
    *
@@ -585,7 +630,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   CreateSubscriberRequest request =
@@ -608,7 +653,15 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Registers a new subscriber endpoint to receive notifications. A subscriber represents an
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createSubscriberAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataSubscriptionServiceSettings}.
+   *
+   * <p>Registers a new subscriber endpoint to receive notifications. A subscriber represents an
    * application or service that wishes to receive data change notifications for users who have
    * granted consent.
    *
@@ -637,7 +690,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   CreateSubscriberRequest request =
@@ -668,7 +721,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
@@ -702,7 +755,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
@@ -733,7 +786,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   ListSubscribersRequest request =
@@ -767,7 +820,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   ListSubscribersRequest request =
@@ -792,7 +845,14 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all subscribers registered within the owned Google Cloud Project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSubscribers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSubscriptionServiceSettings}.
+   *
+   * <p>Lists all subscribers registered within the owned Google Cloud Project.
    *
    * <p>Sample code:
    *
@@ -801,7 +861,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   ListSubscribersRequest request =
@@ -848,6 +908,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * <p>Both tests must pass using the potentially updated values for the subscriber update to
    * succeed. If verification fails, the update will not be applied, and an error will be returned.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -855,7 +925,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   Subscriber subscriber = Subscriber.newBuilder().build();
@@ -873,7 +943,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * @param updateMask Optional. A field mask that specifies which fields of the Subscriber message
    *     are to be updated. This allows for partial updates. Supported fields: - endpoint_uri -
    *     subscriber_configs - endpoint_authorization
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscriber, UpdateSubscriberMetadata> updateSubscriberAsync(
       Subscriber subscriber, FieldMask updateMask) {
@@ -902,6 +971,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * <p>Both tests must pass using the potentially updated values for the subscriber update to
    * succeed. If verification fails, the update will not be applied, and an error will be returned.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -909,7 +988,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   UpdateSubscriberRequest request =
@@ -922,7 +1001,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Subscriber, UpdateSubscriberMetadata> updateSubscriberAsync(
       UpdateSubscriberRequest request) {
@@ -931,8 +1009,17 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the configuration of an existing subscriber, such as the endpoint URI or the data types
-   * it's interested in.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateSubscriberAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataSubscriptionServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the configuration of an existing subscriber, such as the endpoint URI or the data
+   * types it's interested in.
    *
    * <p>&#42;&#42;Endpoint Verification:&#42;&#42; If the `endpoint_uri` or `endpoint_authorization`
    * field is included in the `update_mask`, the backend will re-verify the endpoint. The
@@ -953,7 +1040,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   UpdateSubscriberRequest request =
@@ -975,8 +1062,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the configuration of an existing subscriber, such as the endpoint URI or the data types
-   * it's interested in.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateSubscriberAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataSubscriptionServiceSettings}.
+   *
+   * <p>Updates the configuration of an existing subscriber, such as the endpoint URI or the data
+   * types it's interested in.
    *
    * <p>&#42;&#42;Endpoint Verification:&#42;&#42; If the `endpoint_uri` or `endpoint_authorization`
    * field is included in the `update_mask`, the backend will re-verify the endpoint. The
@@ -997,7 +1092,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   UpdateSubscriberRequest request =
@@ -1021,6 +1116,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * Deletes a subscriber registration. This will stop all notifications to the subscriber's
    * endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1028,7 +1133,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   SubscriberName name = SubscriberName.of("[PROJECT]", "[SUBSCRIBER]");
@@ -1041,7 +1146,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    *     projects/my-project/subscribers/my-subscriber-123 The {subscriber} ID is user-settable
    *     (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated if not
    *     provided during creation.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSubscriberMetadata> deleteSubscriberAsync(
       @Nullable SubscriberName name) {
@@ -1055,6 +1159,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * Deletes a subscriber registration. This will stop all notifications to the subscriber's
    * endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1062,7 +1176,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   String name = SubscriberName.of("[PROJECT]", "[SUBSCRIBER]").toString();
@@ -1075,7 +1189,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    *     projects/my-project/subscribers/my-subscriber-123 The {subscriber} ID is user-settable
    *     (4-36 characters, matching /[a-z]([a-z0-9-]{2,34}[a-z0-9])/) or system-generated if not
    *     provided during creation.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSubscriberMetadata> deleteSubscriberAsync(String name) {
     DeleteSubscriberRequest request = DeleteSubscriberRequest.newBuilder().setName(name).build();
@@ -1087,6 +1200,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * Deletes a subscriber registration. This will stop all notifications to the subscriber's
    * endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1094,7 +1217,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   DeleteSubscriberRequest request =
@@ -1107,7 +1230,6 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteSubscriberMetadata> deleteSubscriberAsync(
       DeleteSubscriberRequest request) {
@@ -1116,7 +1238,16 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a subscriber registration. This will stop all notifications to the subscriber's
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteSubscriberAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataSubscriptionServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a subscriber registration. This will stop all notifications to the subscriber's
    * endpoint.
    *
    * <p>Sample code:
@@ -1126,7 +1257,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   DeleteSubscriberRequest request =
@@ -1148,7 +1279,15 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a subscriber registration. This will stop all notifications to the subscriber's
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteSubscriberAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * DataSubscriptionServiceSettings}.
+   *
+   * <p>Deletes a subscriber registration. This will stop all notifications to the subscriber's
    * endpoint.
    *
    * <p>Sample code:
@@ -1158,7 +1297,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   DeleteSubscriberRequest request =
@@ -1189,7 +1328,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   SubscriberName parent = SubscriberName.of("[PROJECT]", "[SUBSCRIBER]");
@@ -1235,7 +1374,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   String parent = SubscriberName.of("[PROJECT]", "[SUBSCRIBER]").toString();
@@ -1279,7 +1418,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   CreateSubscriptionRequest request =
@@ -1301,8 +1440,15 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a subscription for a specific user to a specific subscriber. This method requires the
-   * subscriber to have a `SubscriptionCreatePolicy` set to `MANUAL` for the given data types.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSubscription(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSubscriptionServiceSettings}.
+   *
+   * <p>Creates a subscription for a specific user to a specific subscriber. This method requires
+   * the subscriber to have a `SubscriptionCreatePolicy` set to `MANUAL` for the given data types.
    *
    * <p>Sample code:
    *
@@ -1311,7 +1457,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   CreateSubscriptionRequest request =
@@ -1343,7 +1489,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   SubscriberName parent = SubscriberName.of("[PROJECT]", "[SUBSCRIBER]");
@@ -1380,7 +1526,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   String parent = SubscriberName.of("[PROJECT]", "[SUBSCRIBER]").toString();
@@ -1415,7 +1561,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   ListSubscriptionsRequest request =
@@ -1451,7 +1597,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   ListSubscriptionsRequest request =
@@ -1477,7 +1623,14 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all active subscriptions for a given subscriber. This can be filtered, for example, by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSubscriptions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSubscriptionServiceSettings}.
+   *
+   * <p>Lists all active subscriptions for a given subscriber. This can be filtered, for example, by
    * user or data type.
    *
    * <p>Sample code:
@@ -1487,7 +1640,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   ListSubscriptionsRequest request =
@@ -1529,7 +1682,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   Subscription subscription = Subscription.newBuilder().build();
@@ -1565,7 +1718,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   UpdateSubscriptionRequest request =
@@ -1586,7 +1739,14 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the data types for an existing user subscription.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSubscription(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSubscriptionServiceSettings}.
+   *
+   * <p>Updates the data types for an existing user subscription.
    *
    * <p>Sample code:
    *
@@ -1595,7 +1755,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   UpdateSubscriptionRequest request =
@@ -1625,7 +1785,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   SubscriptionName name = SubscriptionName.of("[PROJECT]", "[SUBSCRIBER]", "[SUBSCRIPTION]");
@@ -1661,7 +1821,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   String name = SubscriptionName.of("[PROJECT]", "[SUBSCRIBER]", "[SUBSCRIPTION]").toString();
@@ -1695,7 +1855,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   DeleteSubscriptionRequest request =
@@ -1716,7 +1876,15 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific user subscription, stopping notifications for this user to this subscriber.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSubscription(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DataSubscriptionServiceSettings}.
+   *
+   * <p>Deletes a specific user subscription, stopping notifications for this user to this
+   * subscriber.
    *
    * <p>Sample code:
    *
@@ -1725,7 +1893,7 @@ public class DataSubscriptionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (DataSubscriptionServiceClient dataSubscriptionServiceClient =
    *     DataSubscriptionServiceClient.create()) {
    *   DeleteSubscriptionRequest request =

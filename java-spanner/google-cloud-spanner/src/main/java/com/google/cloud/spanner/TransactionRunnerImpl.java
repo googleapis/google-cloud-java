@@ -1076,13 +1076,21 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
             ApiFutures.transform(
                 resultSet,
                 input -> {
+                  boolean sawNonEmptyTransactionId = hasNonEmptyTransactionId(input.getMetadata());
+                  if (sawNonEmptyTransactionId) {
+                    onTransactionMetadata(
+                        input.getMetadata().getTransaction(), builder.getTransaction().hasBegin());
+                  }
+                  if (input.hasPrecommitToken()) {
+                    onPrecommitToken(input.getPrecommitToken());
+                  }
                   if (!input.hasStats()) {
                     throw SpannerExceptionFactory.newSpannerException(
                         ErrorCode.INVALID_ARGUMENT,
                         "DML response missing stats possibly due to non-DML statement as input");
                   }
                   throwIfBeginDidNotReturnTransaction(
-                      builder.getTransaction(), hasNonEmptyTransactionId(input.getMetadata()));
+                      builder.getTransaction(), sawNonEmptyTransactionId);
                   // For standard DML, using the exact row count.
                   return input.getStats().getRowCountExact();
                 },
@@ -1101,19 +1109,6 @@ class TransactionRunnerImpl implements SessionTransaction, TransactionRunner {
                 MoreExecutors.directExecutor());
         updateCount.addListener(
             () -> {
-              try {
-                if (resultSet.get().getMetadata().hasTransaction()) {
-                  onTransactionMetadata(
-                      resultSet.get().getMetadata().getTransaction(),
-                      builder.getTransaction().hasBegin());
-                }
-                if (resultSet.get().hasPrecommitToken()) {
-                  onPrecommitToken(resultSet.get().getPrecommitToken());
-                }
-              } catch (Throwable e) {
-                // Ignore this error here as it is handled by the future that is returned by the
-                // executeUpdateAsync method.
-              }
               span.end();
               decreaseAsyncOperations();
             },

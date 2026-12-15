@@ -60,7 +60,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
  *     AgentAnomalyDetectionServiceClient.create()) {
  *   AgentAnomalyDetectionScopeName name =
@@ -148,7 +148,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> enableMonitoredAgentAsync(EnableMonitoredAgentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enableMonitoredAgentAsync(MonitoredAgentName name)
  *           <li><p> enableMonitoredAgentAsync(String name)
@@ -168,7 +168,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> disableMonitoredAgentAsync(DisableMonitoredAgentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableMonitoredAgentAsync(MonitoredAgentName name)
  *           <li><p> disableMonitoredAgentAsync(String name)
@@ -188,7 +188,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAgentAnomalyDetectionScopeAsync(DeleteAgentAnomalyDetectionScopeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAgentAnomalyDetectionScopeAsync(AgentAnomalyDetectionScopeName name)
  *           <li><p> deleteAgentAnomalyDetectionScopeAsync(String name)
@@ -208,7 +208,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAgentAnomalyDetectionScopeAsync(CreateAgentAnomalyDetectionScopeRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAgentAnomalyDetectionScopeAsync(LocationName parent, AgentAnomalyDetectionScope agentAnomalyDetectionScope, String agentAnomalyDetectionScopeId)
  *           <li><p> createAgentAnomalyDetectionScopeAsync(String parent, AgentAnomalyDetectionScope agentAnomalyDetectionScope, String agentAnomalyDetectionScopeId)
@@ -349,7 +349,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> clearTrainingDataAsync(ClearTrainingDataRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> clearTrainingDataAsync(MonitoredAgentName name)
  *           <li><p> clearTrainingDataAsync(String name)
@@ -439,8 +439,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * AgentAnomalyDetectionServiceSettings to create(). For example:
@@ -452,13 +453,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AgentAnomalyDetectionServiceSettings agentAnomalyDetectionServiceSettings =
  *     AgentAnomalyDetectionServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
  *     AgentAnomalyDetectionServiceClient.create(agentAnomalyDetectionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * agentAnomalyDetectionServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -468,11 +472,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AgentAnomalyDetectionServiceSettings agentAnomalyDetectionServiceSettings =
  *     AgentAnomalyDetectionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
  *     AgentAnomalyDetectionServiceClient.create(agentAnomalyDetectionServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * agentAnomalyDetectionServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -554,7 +561,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AgentAnomalyDetectionScopeName name =
@@ -589,7 +596,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -622,7 +629,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetAgentAnomalyDetectionScopeRequest request =
@@ -647,7 +654,14 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a specific AgentAnomalyDetectionScope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAgentAnomalyDetectionScope(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Gets the details of a specific AgentAnomalyDetectionScope.
    *
    * <p>Sample code:
    *
@@ -656,7 +670,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetAgentAnomalyDetectionScopeRequest request =
@@ -691,7 +705,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   MonitoredAgentName name =
@@ -723,7 +737,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -752,7 +766,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetMonitoredAgentRequest request =
@@ -773,7 +787,14 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a specific MonitoredAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getMonitoredAgent(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Gets the details of a specific MonitoredAgent.
    *
    * <p>Sample code:
    *
@@ -782,7 +803,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetMonitoredAgentRequest request =
@@ -812,7 +833,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -846,7 +867,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -878,7 +899,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListMonitoredAgentsRequest request =
@@ -914,7 +935,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListMonitoredAgentsRequest request =
@@ -940,7 +961,14 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists MonitoredAgents in a specific Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMonitoredAgents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Lists MonitoredAgents in a specific Location.
    *
    * <p>Sample code:
    *
@@ -949,7 +977,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListMonitoredAgentsRequest request =
@@ -984,6 +1012,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
   /**
    * Enables a specific MonitoredAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -991,7 +1029,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   MonitoredAgentName name =
@@ -1003,7 +1041,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the MonitoredAgent resource to be enabled. Format:
    *     `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MonitoredAgent, EnableMonitoredAgentOperationMetadata>
       enableMonitoredAgentAsync(@Nullable MonitoredAgentName name) {
@@ -1018,6 +1055,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
   /**
    * Enables a specific MonitoredAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1025,7 +1072,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -1037,7 +1084,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the MonitoredAgent resource to be enabled. Format:
    *     `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MonitoredAgent, EnableMonitoredAgentOperationMetadata>
       enableMonitoredAgentAsync(String name) {
@@ -1050,6 +1096,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
   /**
    * Enables a specific MonitoredAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1057,7 +1113,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   EnableMonitoredAgentRequest request =
@@ -1071,7 +1127,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MonitoredAgent, EnableMonitoredAgentOperationMetadata>
       enableMonitoredAgentAsync(EnableMonitoredAgentRequest request) {
@@ -1080,7 +1135,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a specific MonitoredAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enableMonitoredAgentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AgentAnomalyDetectionServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enables a specific MonitoredAgent.
    *
    * <p>Sample code:
    *
@@ -1089,7 +1153,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   EnableMonitoredAgentRequest request =
@@ -1114,7 +1178,15 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a specific MonitoredAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enableMonitoredAgentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Enables a specific MonitoredAgent.
    *
    * <p>Sample code:
    *
@@ -1123,7 +1195,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   EnableMonitoredAgentRequest request =
@@ -1147,6 +1219,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
   /**
    * Disables a specific MonitoredAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1154,7 +1236,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   MonitoredAgentName name =
@@ -1166,7 +1248,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the MonitoredAgent resource to be disabled. Format:
    *     `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MonitoredAgent, DisableMonitoredAgentOperationMetadata>
       disableMonitoredAgentAsync(@Nullable MonitoredAgentName name) {
@@ -1181,6 +1262,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
   /**
    * Disables a specific MonitoredAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1188,7 +1279,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -1200,7 +1291,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    *
    * @param name Required. The name of the MonitoredAgent resource to be disabled. Format:
    *     `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MonitoredAgent, DisableMonitoredAgentOperationMetadata>
       disableMonitoredAgentAsync(String name) {
@@ -1213,6 +1303,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
   /**
    * Disables a specific MonitoredAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1220,7 +1320,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   DisableMonitoredAgentRequest request =
@@ -1234,7 +1334,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<MonitoredAgent, DisableMonitoredAgentOperationMetadata>
       disableMonitoredAgentAsync(DisableMonitoredAgentRequest request) {
@@ -1243,7 +1342,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a specific MonitoredAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disableMonitoredAgentAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AgentAnomalyDetectionServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Disables a specific MonitoredAgent.
    *
    * <p>Sample code:
    *
@@ -1252,7 +1360,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   DisableMonitoredAgentRequest request =
@@ -1277,7 +1385,15 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a specific MonitoredAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disableMonitoredAgentAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Disables a specific MonitoredAgent.
    *
    * <p>Sample code:
    *
@@ -1286,7 +1402,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   DisableMonitoredAgentRequest request =
@@ -1310,6 +1426,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
   /**
    * Deletes a specific AgentAnomalyDetectionScope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1317,7 +1443,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AgentAnomalyDetectionScopeName name =
@@ -1330,7 +1456,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * @param name Required. The name of the AgentAnomalyDetectionScope resource to be deleted.
    *     Format:
    *     `projects/{project}/locations/{location}/agentAnomalyDetectionScopes/{agent_anomaly_detection_scope}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteAgentAnomalyDetectionScopeOperationMetadata>
       deleteAgentAnomalyDetectionScopeAsync(@Nullable AgentAnomalyDetectionScopeName name) {
@@ -1345,6 +1470,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
   /**
    * Deletes a specific AgentAnomalyDetectionScope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1352,7 +1487,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -1366,7 +1501,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * @param name Required. The name of the AgentAnomalyDetectionScope resource to be deleted.
    *     Format:
    *     `projects/{project}/locations/{location}/agentAnomalyDetectionScopes/{agent_anomaly_detection_scope}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteAgentAnomalyDetectionScopeOperationMetadata>
       deleteAgentAnomalyDetectionScopeAsync(String name) {
@@ -1379,6 +1513,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
   /**
    * Deletes a specific AgentAnomalyDetectionScope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1386,7 +1530,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   DeleteAgentAnomalyDetectionScopeRequest request =
@@ -1401,7 +1545,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteAgentAnomalyDetectionScopeOperationMetadata>
       deleteAgentAnomalyDetectionScopeAsync(DeleteAgentAnomalyDetectionScopeRequest request) {
@@ -1410,7 +1553,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific AgentAnomalyDetectionScope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAgentAnomalyDetectionScopeAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AgentAnomalyDetectionServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a specific AgentAnomalyDetectionScope.
    *
    * <p>Sample code:
    *
@@ -1419,7 +1571,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   DeleteAgentAnomalyDetectionScopeRequest request =
@@ -1448,7 +1600,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a specific AgentAnomalyDetectionScope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAgentAnomalyDetectionScopeAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Deletes a specific AgentAnomalyDetectionScope.
    *
    * <p>Sample code:
    *
@@ -1457,7 +1618,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   DeleteAgentAnomalyDetectionScopeRequest request =
@@ -1485,6 +1646,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
   /**
    * Creates a new AgentAnomalyDetectionScope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1492,7 +1663,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1514,7 +1685,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    *     which will become the final component of the AgentAnomalyDetectionScope's resource name.
    *     <p>This value should be 1-63 characters, and valid characters are
    *     /[a-z]([a-z0-9-]{0,61}[a-z0-9])?/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           AgentAnomalyDetectionScope, CreateAgentAnomalyDetectionScopeOperationMetadata>
@@ -1535,6 +1705,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
   /**
    * Creates a new AgentAnomalyDetectionScope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1542,7 +1722,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1564,7 +1744,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    *     which will become the final component of the AgentAnomalyDetectionScope's resource name.
    *     <p>This value should be 1-63 characters, and valid characters are
    *     /[a-z]([a-z0-9-]{0,61}[a-z0-9])?/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           AgentAnomalyDetectionScope, CreateAgentAnomalyDetectionScopeOperationMetadata>
@@ -1585,6 +1764,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
   /**
    * Creates a new AgentAnomalyDetectionScope.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1592,7 +1781,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   CreateAgentAnomalyDetectionScopeRequest request =
@@ -1607,7 +1796,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           AgentAnomalyDetectionScope, CreateAgentAnomalyDetectionScopeOperationMetadata>
@@ -1617,7 +1805,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new AgentAnomalyDetectionScope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAgentAnomalyDetectionScopeAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AgentAnomalyDetectionServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new AgentAnomalyDetectionScope.
    *
    * <p>Sample code:
    *
@@ -1626,7 +1823,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   CreateAgentAnomalyDetectionScopeRequest request =
@@ -1655,7 +1852,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new AgentAnomalyDetectionScope.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAgentAnomalyDetectionScopeAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Creates a new AgentAnomalyDetectionScope.
    *
    * <p>Sample code:
    *
@@ -1664,7 +1870,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   CreateAgentAnomalyDetectionScopeRequest request =
@@ -1698,7 +1904,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
@@ -1733,7 +1939,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
@@ -1766,7 +1972,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAgentAnomalyDetectionScopesRequest request =
@@ -1803,7 +2009,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAgentAnomalyDetectionScopesRequest request =
@@ -1831,7 +2037,14 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists AgentAnomalyDetectionScopes in a Location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAgentAnomalyDetectionScopes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Lists AgentAnomalyDetectionScopes in a Location.
    *
    * <p>Sample code:
    *
@@ -1840,7 +2053,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAgentAnomalyDetectionScopesRequest request =
@@ -1884,7 +2097,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   MonitoredAgentName parent =
@@ -1920,7 +2133,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String parent =
@@ -1953,7 +2166,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAnalyzedSessionsRequest request =
@@ -1992,7 +2205,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAnalyzedSessionsRequest request =
@@ -2023,7 +2236,14 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists AnalyzedSessions in a MonitoredAgent.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAnalyzedSessions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Lists AnalyzedSessions in a MonitoredAgent.
    *
    * <p>Sample code:
    *
@@ -2032,7 +2252,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAnalyzedSessionsRequest request =
@@ -2077,7 +2297,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AnalyzedSessionName name =
@@ -2110,7 +2330,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -2142,7 +2362,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetAnalyzedSessionRequest request =
@@ -2166,7 +2386,14 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a specific AnalyzedSession.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAnalyzedSession(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Gets the details of a specific AnalyzedSession.
    *
    * <p>Sample code:
    *
@@ -2175,7 +2402,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetAnalyzedSessionRequest request =
@@ -2209,7 +2436,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AnalyzedSessionName parent =
@@ -2246,7 +2473,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String parent =
@@ -2281,7 +2508,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAnalyzedInvocationsRequest request =
@@ -2319,7 +2546,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAnalyzedInvocationsRequest request =
@@ -2349,7 +2576,14 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists AnalyzedInvocations in a MonitoredAgent's AnalyzedSession.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAnalyzedInvocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Lists AnalyzedInvocations in a MonitoredAgent's AnalyzedSession.
    *
    * <p>Sample code:
    *
@@ -2358,7 +2592,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListAnalyzedInvocationsRequest request =
@@ -2402,7 +2636,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AnalyzedInvocationName name =
@@ -2439,7 +2673,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -2475,7 +2709,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetAnalyzedInvocationRequest request =
@@ -2503,7 +2737,14 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a specific AnalyzedInvocation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAnalyzedInvocation(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Gets the details of a specific AnalyzedInvocation.
    *
    * <p>Sample code:
    *
@@ -2512,7 +2753,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetAnalyzedInvocationRequest request =
@@ -2552,7 +2793,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   MonitoredAgentName parent =
@@ -2592,7 +2833,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String parent =
@@ -2629,7 +2870,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AggregateAnalyzedSessionsRequest request =
@@ -2669,7 +2910,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AggregateAnalyzedSessionsRequest request =
@@ -2699,7 +2940,14 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Aggregates AnalyzedSessions across MonitoredAgents.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code aggregateAnalyzedSessions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Aggregates AnalyzedSessions across MonitoredAgents.
    *
    * <p>To aggregate across all MonitoredAgents in a location, use the following format for the
    * parent field: `projects/{project}/locations/{location}/monitoredAgents/-`
@@ -2711,7 +2959,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   AggregateAnalyzedSessionsRequest request =
@@ -2757,6 +3005,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * does NOT delete the scope or stop monitoring). To stop monitoring an agent entirely, disable it
    * via DisableMonitoredAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2764,7 +3022,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   MonitoredAgentName name =
@@ -2777,7 +3035,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * @param name Required. The MonitoredAgent whose trained model artifacts to purge. Use the `-`
    *     wildcard agent segment to purge every MonitoredAgent in the scope. Format:
    *     `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ClearTrainingDataResponse, ClearTrainingDataOperationMetadata>
       clearTrainingDataAsync(@Nullable MonitoredAgentName name) {
@@ -2801,6 +3058,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * does NOT delete the scope or stop monitoring). To stop monitoring an agent entirely, disable it
    * via DisableMonitoredAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2808,7 +3075,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   String name =
@@ -2821,7 +3088,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * @param name Required. The MonitoredAgent whose trained model artifacts to purge. Use the `-`
    *     wildcard agent segment to purge every MonitoredAgent in the scope. Format:
    *     `projects/{project}/locations/{location}/monitoredAgents/{monitored_agent}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ClearTrainingDataResponse, ClearTrainingDataOperationMetadata>
       clearTrainingDataAsync(String name) {
@@ -2842,6 +3108,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * does NOT delete the scope or stop monitoring). To stop monitoring an agent entirely, disable it
    * via DisableMonitoredAgent.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2849,7 +3125,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ClearTrainingDataRequest request =
@@ -2863,7 +3139,6 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ClearTrainingDataResponse, ClearTrainingDataOperationMetadata>
       clearTrainingDataAsync(ClearTrainingDataRequest request) {
@@ -2872,7 +3147,16 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Clears (purges) the trained model artifacts derived from a MonitoredAgent's data. The purged
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code clearTrainingDataAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AgentAnomalyDetectionServiceSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Clears (purges) the trained model artifacts derived from a MonitoredAgent's data. The purged
    * model is rebuilt by the next scheduled training run.
    *
    * <p>To clear every MonitoredAgent in a location's scope, use the `-` wildcard agent segment for
@@ -2890,7 +3174,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ClearTrainingDataRequest request =
@@ -2915,7 +3199,15 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Clears (purges) the trained model artifacts derived from a MonitoredAgent's data. The purged
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code clearTrainingDataAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Clears (purges) the trained model artifacts derived from a MonitoredAgent's data. The purged
    * model is rebuilt by the next scheduled training run.
    *
    * <p>To clear every MonitoredAgent in a location's scope, use the `-` wildcard agent segment for
@@ -2933,7 +3225,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ClearTrainingDataRequest request =
@@ -2963,7 +3255,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -2998,7 +3290,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3024,7 +3316,14 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -3033,7 +3332,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   ListLocationsRequest request =
@@ -3074,7 +3373,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -3091,7 +3390,13 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -3100,7 +3405,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
@@ -3128,7 +3433,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -3153,7 +3458,13 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sets the access control policy on the specified resource. Replacesany existing policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Sets the access control policy on the specified resource. Replacesany existing policy.
    *
    * <p>Can return `NOT_FOUND`, `INVALID_ARGUMENT`, and `PERMISSION_DENIED`errors.
    *
@@ -3164,7 +3475,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   SetIamPolicyRequest request =
@@ -3199,7 +3510,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -3223,7 +3534,13 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the access control policy for a resource. Returns an empty policyif the resource exists
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Gets the access control policy for a resource. Returns an empty policyif the resource exists
    * and does not have a policy set.
    *
    * <p>Sample code:
@@ -3233,7 +3550,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   GetIamPolicyRequest request =
@@ -3271,7 +3588,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   TestIamPermissionsRequest request =
@@ -3296,8 +3613,15 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns permissions that a caller has on the specified resource. If theresource does not exist,
-   * this will return an empty set ofpermissions, not a `NOT_FOUND` error.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AgentAnomalyDetectionServiceSettings}.
+   *
+   * <p>Returns permissions that a caller has on the specified resource. If theresource does not
+   * exist, this will return an empty set ofpermissions, not a `NOT_FOUND` error.
    *
    * <p>Note: This operation is designed to be used for buildingpermission-aware UIs and
    * command-line tools, not for authorizationchecking. This operation may "fail open" without
@@ -3310,7 +3634,7 @@ public class AgentAnomalyDetectionServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AgentAnomalyDetectionServiceClient agentAnomalyDetectionServiceClient =
    *     AgentAnomalyDetectionServiceClient.create()) {
    *   TestIamPermissionsRequest request =

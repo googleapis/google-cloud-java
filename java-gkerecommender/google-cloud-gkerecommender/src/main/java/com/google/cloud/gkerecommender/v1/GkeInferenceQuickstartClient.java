@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
  *     GkeInferenceQuickstartClient.create()) {
  *   GenerateOptimizedManifestRequest request =
@@ -170,8 +170,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of GkeInferenceQuickstartSettings
  * to create(). For example:
@@ -183,13 +184,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * GkeInferenceQuickstartSettings gkeInferenceQuickstartSettings =
  *     GkeInferenceQuickstartSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
  *     GkeInferenceQuickstartClient.create(gkeInferenceQuickstartSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gkeInferenceQuickstartClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -199,11 +203,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * GkeInferenceQuickstartSettings gkeInferenceQuickstartSettings =
  *     GkeInferenceQuickstartSettings.newBuilder().setEndpoint(myEndpoint).build();
  * GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
  *     GkeInferenceQuickstartClient.create(gkeInferenceQuickstartSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gkeInferenceQuickstartClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -214,11 +221,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * GkeInferenceQuickstartSettings gkeInferenceQuickstartSettings =
  *     GkeInferenceQuickstartSettings.newHttpJsonBuilder().build();
  * GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
  *     GkeInferenceQuickstartClient.create(gkeInferenceQuickstartSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * gkeInferenceQuickstartClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -287,7 +296,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchModelsRequest request =
@@ -320,7 +329,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchModelsRequest request =
@@ -344,7 +353,14 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches available models. Open-source models follow the Huggingface Hub `owner/model_name`
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchModels(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeInferenceQuickstartSettings}.
+   *
+   * <p>Fetches available models. Open-source models follow the Huggingface Hub `owner/model_name`
    * format.
    *
    * <p>Sample code:
@@ -354,7 +370,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchModelsRequest request =
@@ -394,7 +410,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchModelServersRequest request =
@@ -428,7 +444,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchModelServersRequest request =
@@ -453,7 +469,14 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches available model servers. Open-source model servers use simplified, lowercase names
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchModelServers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeInferenceQuickstartSettings}.
+   *
+   * <p>Fetches available model servers. Open-source model servers use simplified, lowercase names
    * (e.g., `vllm`).
    *
    * <p>Sample code:
@@ -463,7 +486,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchModelServersRequest request =
@@ -509,7 +532,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchModelServerVersionsRequest request =
@@ -550,7 +573,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchModelServerVersionsRequest request =
@@ -576,8 +599,15 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches available model server versions. Open-source servers use their own versioning schemas
-   * (e.g., `vllm` uses semver like `v1.0.0`).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchModelServerVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeInferenceQuickstartSettings}.
+   *
+   * <p>Fetches available model server versions. Open-source servers use their own versioning
+   * schemas (e.g., `vllm` uses semver like `v1.0.0`).
    *
    * <p>Some model servers have different versioning schemas depending on the accelerator. For
    * example, `vllm` uses semver on GPUs, but returns nightly build tags on TPUs. All available
@@ -590,7 +620,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchModelServerVersionsRequest request =
@@ -640,7 +670,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchProfilesRequest request =
@@ -684,7 +714,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchProfilesRequest request =
@@ -712,8 +742,15 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches available profiles. A profile contains performance metrics and cost information for a
-   * specific model server setup. Profiles can be filtered by parameters. If no filters are
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code fetchProfiles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeInferenceQuickstartSettings}.
+   *
+   * <p>Fetches available profiles. A profile contains performance metrics and cost information for
+   * a specific model server setup. Profiles can be filtered by parameters. If no filters are
    * provided, all profiles are returned.
    *
    * <p>Profiles display a single value per performance metric based on the provided performance
@@ -729,7 +766,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchProfilesRequest request =
@@ -776,7 +813,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   GenerateOptimizedManifestRequest request =
@@ -802,7 +839,14 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates an optimized deployment manifest for a given model and model server, based on the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateOptimizedManifest(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeInferenceQuickstartSettings}.
+   *
+   * <p>Generates an optimized deployment manifest for a given model and model server, based on the
    * specified accelerator, performance targets, and configurations. See [Run best practice
    * inference with GKE Inference Quickstart
    * recipes](https://cloud.google.com/kubernetes-engine/docs/how-to/machine-learning/inference/inference-quickstart)
@@ -815,7 +859,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   GenerateOptimizedManifestRequest request =
@@ -850,7 +894,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchBenchmarkingDataRequest request =
@@ -874,8 +918,15 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetches all of the benchmarking data available for a profile. Benchmarking data returns all of
-   * the performance metrics available for a given model server setup on a given instance type.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code fetchBenchmarkingData(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link GkeInferenceQuickstartSettings}.
+   *
+   * <p>Fetches all of the benchmarking data available for a profile. Benchmarking data returns all
+   * of the performance metrics available for a given model server setup on a given instance type.
    *
    * <p>Sample code:
    *
@@ -884,7 +935,7 @@ public class GkeInferenceQuickstartClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (GkeInferenceQuickstartClient gkeInferenceQuickstartClient =
    *     GkeInferenceQuickstartClient.create()) {
    *   FetchBenchmarkingDataRequest request =

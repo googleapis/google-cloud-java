@@ -72,6 +72,7 @@ import io.opentelemetry.api.trace.SpanContext;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.Scope;
 import java.lang.ref.ReferenceQueue;
+import java.net.HttpURLConnection;
 import java.sql.Connection;
 import java.sql.ResultSet;
 import java.sql.SQLException;
@@ -84,7 +85,6 @@ import java.util.HashMap;
 import java.util.Iterator;
 import java.util.List;
 import java.util.Map;
-import java.util.Random;
 import java.util.UUID;
 import java.util.concurrent.BlockingQueue;
 import java.util.concurrent.ExecutorService;
@@ -263,9 +263,9 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
     }
     if (this.connection.getDestinationDataset() != null) {
       querySettings.setDestinationDataset(this.connection.getDestinationDataset());
-      querySettings.setDestinationDatasetExpirationTime(
-          this.connection.getDestinationDatasetExpirationTime());
     }
+    querySettings.setDestinationDatasetExpirationTime(
+        this.connection.getDestinationDatasetExpirationTime());
     // only create session if enable session and session info is null
     if (this.connection.isSessionEnabled()) {
       querySettings.setEnableSession(this.connection.isSessionEnabled());
@@ -1698,24 +1698,45 @@ public class BigQueryStatement extends BigQueryNoOpsStatement {
   }
 
   private void checkIfDatasetExistElseCreate(String datasetName) throws BigQueryJdbcException {
-    Dataset dataset = bigQuery.getDataset(DatasetId.of(datasetName));
-    if (dataset == null) {
-      LOG.info("Creating a hidden dataset: %s ", datasetName);
-      DatasetInfo.Builder datasetInfoBuilder =
-          DatasetInfo.newBuilder(datasetName)
-              .setDefaultTableLifetime(this.querySettings.getDestinationDatasetExpirationTime());
-      String location = this.connection.getLocation();
-      if (location != null && !location.isEmpty()) {
-        datasetInfoBuilder.setLocation(location);
+    Dataset dataset;
+    try {
+      dataset = this.bigQuery.getDataset(DatasetId.of(datasetName));
+    } catch (BigQueryException ex) {
+      throw new BigQueryJdbcException("Failed to check destination dataset: " + datasetName, ex);
+    }
+    if (dataset != null) {
+      return;
+    }
+
+    String sanitizedDatasetName = BigQueryConnection.sanitizeForLog(datasetName);
+    LOG.info("Auto-creating destination dataset: %s", sanitizedDatasetName);
+    DatasetInfo.Builder datasetInfoBuilder =
+        DatasetInfo.newBuilder(datasetName)
+            .setDefaultTableLifetime(this.querySettings.getDestinationDatasetExpirationTime());
+    String location = this.connection.getLocation();
+    if (location != null && !location.isEmpty()) {
+      datasetInfoBuilder.setLocation(location);
+    }
+
+    try {
+      this.bigQuery.create(datasetInfoBuilder.build());
+    } catch (BigQueryException ex) {
+      if (ex.getCode() == HttpURLConnection.HTTP_CONFLICT
+          || "duplicate".equalsIgnoreCase(ex.getReason())) {
+        LOG.fine(
+            "Destination dataset %s already exists (concurrent creation race).",
+            sanitizedDatasetName);
+        return;
       }
-      bigQuery.create(datasetInfoBuilder.build());
+      throw new BigQueryJdbcException("Failed to create destination dataset: " + datasetName, ex);
     }
   }
 
   private String getDefaultDestinationTable() {
-    String timeOfCreation = String.valueOf(Instant.now().toEpochMilli());
-    String randomizedId = String.valueOf(new Random().nextInt(9999));
-    return DEFAULT_TABLE_NAME + timeOfCreation + randomizedId;
+    return DEFAULT_TABLE_NAME
+        + Instant.now().toEpochMilli()
+        + "_"
+        + UUID.randomUUID().toString().replace("-", "_");
   }
 
   @InternalApi

@@ -40,7 +40,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (TetherClient tetherClient = TetherClient.create()) {
  *   BidiStream<EgressResponse, EgressRequest> bidiStream = tetherClient.egressCallable().call();
  *   EgressResponse request =
@@ -99,12 +99,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * TetherSettings tetherSettings =
  *     TetherSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * TetherClient tetherClient = TetherClient.create(tetherSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tetherClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -114,9 +117,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * TetherSettings tetherSettings = TetherSettings.newBuilder().setEndpoint(myEndpoint).build();
  * TetherClient tetherClient = TetherClient.create(tetherSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * tetherClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -185,7 +191,7 @@ public class TetherClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (TetherClient tetherClient = TetherClient.create()) {
    *   BidiStream<EgressResponse, EgressRequest> bidiStream = tetherClient.egressCallable().call();
    *   EgressResponse request =

@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
  *   RegionName name = RegionName.of("[ACCOUNT]", "[REGION]");
  *   Region response = regionsServiceClient.getRegion(name);
@@ -211,8 +211,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RegionsServiceSettings to
  * create(). For example:
@@ -224,12 +225,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionsServiceSettings regionsServiceSettings =
  *     RegionsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionsServiceClient regionsServiceClient = RegionsServiceClient.create(regionsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -239,10 +243,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionsServiceSettings regionsServiceSettings =
  *     RegionsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionsServiceClient regionsServiceClient = RegionsServiceClient.create(regionsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -253,10 +260,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RegionsServiceSettings regionsServiceSettings =
  *     RegionsServiceSettings.newHttpJsonBuilder().build();
  * RegionsServiceClient regionsServiceClient = RegionsServiceClient.create(regionsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -323,7 +332,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   RegionName name = RegionName.of("[ACCOUNT]", "[REGION]");
    *   Region response = regionsServiceClient.getRegion(name);
@@ -351,7 +360,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   String name = RegionName.of("[ACCOUNT]", "[REGION]").toString();
    *   Region response = regionsServiceClient.getRegion(name);
@@ -378,7 +387,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   GetRegionRequest request =
    *       GetRegionRequest.newBuilder()
@@ -397,7 +406,13 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a region defined in your Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRegion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RegionsServiceSettings}.
+   *
+   * <p>Retrieves a region defined in your Merchant Center account.
    *
    * <p>Sample code:
    *
@@ -406,7 +421,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   GetRegionRequest request =
    *       GetRegionRequest.newBuilder()
@@ -434,7 +449,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   Region region = Region.newBuilder().build();
@@ -471,7 +486,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   Region region = Region.newBuilder().build();
@@ -508,7 +523,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   CreateRegionRequest request =
    *       CreateRegionRequest.newBuilder()
@@ -529,7 +544,13 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a region definition in your Merchant Center account. Executing this method requires
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createRegion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RegionsServiceSettings}.
+   *
+   * <p>Creates a region definition in your Merchant Center account. Executing this method requires
    * admin access.
    *
    * <p>Sample code:
@@ -539,7 +560,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   CreateRegionRequest request =
    *       CreateRegionRequest.newBuilder()
@@ -569,7 +590,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   BatchCreateRegionsRequest request =
    *       BatchCreateRegionsRequest.newBuilder()
@@ -589,7 +610,14 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates one or more regions in your Merchant Center account. Executing this method requires
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateRegions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionsServiceSettings}.
+   *
+   * <p>Creates one or more regions in your Merchant Center account. Executing this method requires
    * admin access.
    *
    * <p>Sample code:
@@ -599,7 +627,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   BatchCreateRegionsRequest request =
    *       BatchCreateRegionsRequest.newBuilder()
@@ -630,7 +658,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   Region region = Region.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -661,7 +689,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   UpdateRegionRequest request =
    *       UpdateRegionRequest.newBuilder()
@@ -681,7 +709,13 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a region definition in your Merchant Center account. Executing this method requires
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRegion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RegionsServiceSettings}.
+   *
+   * <p>Updates a region definition in your Merchant Center account. Executing this method requires
    * admin access.
    *
    * <p>Sample code:
@@ -691,7 +725,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   UpdateRegionRequest request =
    *       UpdateRegionRequest.newBuilder()
@@ -720,7 +754,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   BatchUpdateRegionsRequest request =
    *       BatchUpdateRegionsRequest.newBuilder()
@@ -740,7 +774,14 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates one or more regions in your Merchant Center account. Executing this method requires
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateRegions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionsServiceSettings}.
+   *
+   * <p>Updates one or more regions in your Merchant Center account. Executing this method requires
    * admin access.
    *
    * <p>Sample code:
@@ -750,7 +791,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   BatchUpdateRegionsRequest request =
    *       BatchUpdateRegionsRequest.newBuilder()
@@ -781,7 +822,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   RegionName name = RegionName.of("[ACCOUNT]", "[REGION]");
    *   regionsServiceClient.deleteRegion(name);
@@ -810,7 +851,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   String name = RegionName.of("[ACCOUNT]", "[REGION]").toString();
    *   regionsServiceClient.deleteRegion(name);
@@ -838,7 +879,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   DeleteRegionRequest request =
    *       DeleteRegionRequest.newBuilder()
@@ -857,8 +898,14 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a region definition from your Merchant Center account. Executing this method requires
-   * admin access.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRegion(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RegionsServiceSettings}.
+   *
+   * <p>Deletes a region definition from your Merchant Center account. Executing this method
+   * requires admin access.
    *
    * <p>Sample code:
    *
@@ -867,7 +914,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   DeleteRegionRequest request =
    *       DeleteRegionRequest.newBuilder()
@@ -895,7 +942,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   BatchDeleteRegionsRequest request =
    *       BatchDeleteRegionsRequest.newBuilder()
@@ -915,7 +962,14 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes multiple regions by name from your Merchant Center account. Executing this method
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchDeleteRegions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionsServiceSettings}.
+   *
+   * <p>Deletes multiple regions by name from your Merchant Center account. Executing this method
    * requires admin access.
    *
    * <p>Sample code:
@@ -925,7 +979,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   BatchDeleteRegionsRequest request =
    *       BatchDeleteRegionsRequest.newBuilder()
@@ -954,7 +1008,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
    *   for (Region element : regionsServiceClient.listRegions(parent).iterateAll()) {
@@ -985,7 +1039,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
    *   for (Region element : regionsServiceClient.listRegions(parent).iterateAll()) {
@@ -1013,7 +1067,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   ListRegionsRequest request =
    *       ListRegionsRequest.newBuilder()
@@ -1045,7 +1099,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   ListRegionsRequest request =
    *       ListRegionsRequest.newBuilder()
@@ -1069,7 +1123,14 @@ public class RegionsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the regions in your Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRegions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionsServiceSettings}.
+   *
+   * <p>Lists the regions in your Merchant Center account.
    *
    * <p>Sample code:
    *
@@ -1078,7 +1139,7 @@ public class RegionsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionsServiceClient regionsServiceClient = RegionsServiceClient.create()) {
    *   ListRegionsRequest request =
    *       ListRegionsRequest.newBuilder()

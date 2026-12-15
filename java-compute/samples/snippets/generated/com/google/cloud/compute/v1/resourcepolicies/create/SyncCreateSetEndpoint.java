@@ -19,7 +19,6 @@ package com.google.cloud.compute.v1.samples;
 // [START compute_v1_generated_ResourcePolicies_Create_SetEndpoint_sync]
 import com.google.cloud.compute.v1.ResourcePoliciesClient;
 import com.google.cloud.compute.v1.ResourcePoliciesSettings;
-import com.google.cloud.compute.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ResourcePoliciesSettings resourcePoliciesSettings =
         ResourcePoliciesSettings.newBuilder().setEndpoint(myEndpoint).build();
     ResourcePoliciesClient resourcePoliciesClient =
         ResourcePoliciesClient.create(resourcePoliciesSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    resourcePoliciesClient.close();
   }
 }
 // [END compute_v1_generated_ResourcePolicies_Create_SetEndpoint_sync]

@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (BreakTemplateServiceClient breakTemplateServiceClient =
  *     BreakTemplateServiceClient.create()) {
  *   BreakTemplateName name = BreakTemplateName.of("[NETWORK_CODE]", "[BREAK_TEMPLATE]");
@@ -179,8 +179,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of BreakTemplateServiceSettings
  * to create(). For example:
@@ -192,13 +193,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * BreakTemplateServiceSettings breakTemplateServiceSettings =
  *     BreakTemplateServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * BreakTemplateServiceClient breakTemplateServiceClient =
  *     BreakTemplateServiceClient.create(breakTemplateServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * breakTemplateServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -208,11 +212,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * BreakTemplateServiceSettings breakTemplateServiceSettings =
  *     BreakTemplateServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * BreakTemplateServiceClient breakTemplateServiceClient =
  *     BreakTemplateServiceClient.create(breakTemplateServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * breakTemplateServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -279,7 +286,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   BreakTemplateName name = BreakTemplateName.of("[NETWORK_CODE]", "[BREAK_TEMPLATE]");
@@ -308,7 +315,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   String name = BreakTemplateName.of("[NETWORK_CODE]", "[BREAK_TEMPLATE]").toString();
@@ -336,7 +343,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   GetBreakTemplateRequest request =
@@ -356,7 +363,14 @@ public class BreakTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `BreakTemplate` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBreakTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BreakTemplateServiceSettings}.
+   *
+   * <p>Retrieves a `BreakTemplate` object.
    *
    * <p>Sample code:
    *
@@ -365,7 +379,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   GetBreakTemplateRequest request =
@@ -394,7 +408,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -428,7 +442,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -460,7 +474,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   ListBreakTemplatesRequest request =
@@ -498,7 +512,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   ListBreakTemplatesRequest request =
@@ -526,7 +540,14 @@ public class BreakTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `BreakTemplate` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBreakTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BreakTemplateServiceSettings}.
+   *
+   * <p>Lists `BreakTemplate` objects.
    *
    * <p>Sample code:
    *
@@ -535,7 +556,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   ListBreakTemplatesRequest request =
@@ -579,7 +600,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -615,7 +636,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -650,7 +671,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   CreateBreakTemplateRequest request =
@@ -671,7 +692,14 @@ public class BreakTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `BreakTemplate` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBreakTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BreakTemplateServiceSettings}.
+   *
+   * <p>Creates a `BreakTemplate` object.
    *
    * <p>Sample code:
    *
@@ -680,7 +708,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   CreateBreakTemplateRequest request =
@@ -711,7 +739,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -749,7 +777,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -787,7 +815,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   BatchCreateBreakTemplatesRequest request =
@@ -810,7 +838,14 @@ public class BreakTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch creates `BreakTemplate` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateBreakTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BreakTemplateServiceSettings}.
+   *
+   * <p>Batch creates `BreakTemplate` objects.
    *
    * <p>Sample code:
    *
@@ -819,7 +854,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   BatchCreateBreakTemplatesRequest request =
@@ -850,7 +885,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   BreakTemplate breakTemplate = BreakTemplate.newBuilder().build();
@@ -886,7 +921,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   UpdateBreakTemplateRequest request =
@@ -907,7 +942,14 @@ public class BreakTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `BreakTemplate` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBreakTemplate(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BreakTemplateServiceSettings}.
+   *
+   * <p>Updates a `BreakTemplate` object.
    *
    * <p>Sample code:
    *
@@ -916,7 +958,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   UpdateBreakTemplateRequest request =
@@ -947,7 +989,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -985,7 +1027,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -1023,7 +1065,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   BatchUpdateBreakTemplatesRequest request =
@@ -1046,7 +1088,14 @@ public class BreakTemplateServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `BreakTemplate` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateBreakTemplates(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BreakTemplateServiceSettings}.
+   *
+   * <p>Batch updates `BreakTemplate` objects.
    *
    * <p>Sample code:
    *
@@ -1055,7 +1104,7 @@ public class BreakTemplateServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (BreakTemplateServiceClient breakTemplateServiceClient =
    *     BreakTemplateServiceClient.create()) {
    *   BatchUpdateBreakTemplatesRequest request =

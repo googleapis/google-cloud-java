@@ -18,9 +18,9 @@ package com.google.cloud.discoveryengine.v1alpha.samples;
 
 // [START discoveryengine_v1alpha_generated_RankService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.discoveryengine.v1alpha.RankServiceClient;
 import com.google.cloud.discoveryengine.v1alpha.RankServiceSettings;
-import com.google.cloud.discoveryengine.v1alpha.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     RankServiceSettings rankServiceSettings =
         RankServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     RankServiceClient rankServiceClient = RankServiceClient.create(rankServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    rankServiceClient.close();
   }
 }
 // [END discoveryengine_v1alpha_generated_RankService_Create_SetCredentialsProvider_sync]

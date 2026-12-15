@@ -120,6 +120,18 @@ public final class SmartSizeModeEnum extends com.google.protobuf.GeneratedMessag
      * <code>DYNAMIC_SIZE = 3;</code>
      */
     DYNAMIC_SIZE(3),
+    /**
+     *
+     *
+     * <pre>
+     * Automatically adjusts the ad unit size to fit the space available. Called
+     * "Auto size" in the Ad Manager UI. Once an ad unit is saved with this
+     * mode, its smart size mode and ad unit sizes can't be changed.
+     * </pre>
+     *
+     * <code>RESPONSIVE = 4;</code>
+     */
+    RESPONSIVE(4),
     UNRECOGNIZED(-1),
     ;
 
@@ -177,6 +189,19 @@ public final class SmartSizeModeEnum extends com.google.protobuf.GeneratedMessag
      */
     public static final int DYNAMIC_SIZE_VALUE = 3;
 
+    /**
+     *
+     *
+     * <pre>
+     * Automatically adjusts the ad unit size to fit the space available. Called
+     * "Auto size" in the Ad Manager UI. Once an ad unit is saved with this
+     * mode, its smart size mode and ad unit sizes can't be changed.
+     * </pre>
+     *
+     * <code>RESPONSIVE = 4;</code>
+     */
+    public static final int RESPONSIVE_VALUE = 4;
+
     public final int getNumber() {
       if (this == UNRECOGNIZED) {
         throw new java.lang.IllegalArgumentException(
@@ -209,6 +234,8 @@ public final class SmartSizeModeEnum extends com.google.protobuf.GeneratedMessag
           return SMART_BANNER;
         case 3:
           return DYNAMIC_SIZE;
+        case 4:
+          return RESPONSIVE;
         default:
           return null;
       }

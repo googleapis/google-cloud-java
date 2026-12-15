@@ -20,8 +20,6 @@ import static com.google.ads.admanager.v1.ChildPublisherServiceClient.ListChildP
 
 import com.google.ads.admanager.v1.BatchCreateChildPublishersRequest;
 import com.google.ads.admanager.v1.BatchCreateChildPublishersResponse;
-import com.google.ads.admanager.v1.BatchRejectChildPublishersRequest;
-import com.google.ads.admanager.v1.BatchRejectChildPublishersResponse;
 import com.google.ads.admanager.v1.BatchRenegotiateChildPublisherAgreementsRequest;
 import com.google.ads.admanager.v1.BatchRenegotiateChildPublisherAgreementsResponse;
 import com.google.ads.admanager.v1.BatchResendChildPublisherInvitationEmailsRequest;
@@ -396,46 +394,6 @@ public class HttpJsonChildPublisherServiceStub extends ChildPublisherServiceStub
               .build();
 
   private static final ApiMethodDescriptor<
-          BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>
-      batchRejectChildPublishersMethodDescriptor =
-          ApiMethodDescriptor
-              .<BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>newBuilder()
-              .setFullMethodName(
-                  "google.ads.admanager.v1.ChildPublisherService/BatchRejectChildPublishers")
-              .setHttpMethod("POST")
-              .setType(ApiMethodDescriptor.MethodType.UNARY)
-              .setRequestFormatter(
-                  ProtoMessageRequestFormatter.<BatchRejectChildPublishersRequest>newBuilder()
-                      .setPath(
-                          "/v1/{parent=networks/*}/childPublishers:batchReject",
-                          request -> {
-                            Map<String, String> fields = new HashMap<>();
-                            ProtoRestSerializer<BatchRejectChildPublishersRequest> serializer =
-                                ProtoRestSerializer.create();
-                            serializer.putPathParam(fields, "parent", request.getParent());
-                            return fields;
-                          })
-                      .setQueryParamsExtractor(
-                          request -> {
-                            Map<String, List<String>> fields = new HashMap<>();
-                            ProtoRestSerializer<BatchRejectChildPublishersRequest> serializer =
-                                ProtoRestSerializer.create();
-                            serializer.putQueryParam(fields, "$alt", "json;enum-encoding=int");
-                            return fields;
-                          })
-                      .setRequestBodyExtractor(
-                          request ->
-                              ProtoRestSerializer.create()
-                                  .toBody("*", request.toBuilder().clearParent().build(), true))
-                      .build())
-              .setResponseParser(
-                  ProtoMessageResponseParser.<BatchRejectChildPublishersResponse>newBuilder()
-                      .setDefaultInstance(BatchRejectChildPublishersResponse.getDefaultInstance())
-                      .setDefaultTypeRegistry(typeRegistry)
-                      .build())
-              .build();
-
-  private static final ApiMethodDescriptor<
           BatchWithdrawChildPublishersRequest, BatchWithdrawChildPublishersResponse>
       batchWithdrawChildPublishersMethodDescriptor =
           ApiMethodDescriptor
@@ -497,8 +455,6 @@ public class HttpJsonChildPublisherServiceStub extends ChildPublisherServiceStub
           BatchRenegotiateChildPublisherAgreementsRequest,
           BatchRenegotiateChildPublisherAgreementsResponse>
       batchRenegotiateChildPublisherAgreementsCallable;
-  private final UnaryCallable<BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>
-      batchRejectChildPublishersCallable;
   private final UnaryCallable<
           BatchWithdrawChildPublishersRequest, BatchWithdrawChildPublishersResponse>
       batchWithdrawChildPublishersCallable;
@@ -663,20 +619,6 @@ public class HttpJsonChildPublisherServiceStub extends ChildPublisherServiceStub
                     })
                 .setResourceNameExtractor(request -> request.getParent())
                 .build();
-    HttpJsonCallSettings<BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>
-        batchRejectChildPublishersTransportSettings =
-            HttpJsonCallSettings
-                .<BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>newBuilder()
-                .setMethodDescriptor(batchRejectChildPublishersMethodDescriptor)
-                .setTypeRegistry(typeRegistry)
-                .setParamsExtractor(
-                    request -> {
-                      RequestParamsBuilder builder = RequestParamsBuilder.create();
-                      builder.add("parent", String.valueOf(request.getParent()));
-                      return builder.build();
-                    })
-                .setResourceNameExtractor(request -> request.getParent())
-                .build();
     HttpJsonCallSettings<BatchWithdrawChildPublishersRequest, BatchWithdrawChildPublishersResponse>
         batchWithdrawChildPublishersTransportSettings =
             HttpJsonCallSettings
@@ -738,11 +680,6 @@ public class HttpJsonChildPublisherServiceStub extends ChildPublisherServiceStub
             batchRenegotiateChildPublisherAgreementsTransportSettings,
             settings.batchRenegotiateChildPublisherAgreementsSettings(),
             clientContext);
-    this.batchRejectChildPublishersCallable =
-        callableFactory.createUnaryCallable(
-            batchRejectChildPublishersTransportSettings,
-            settings.batchRejectChildPublishersSettings(),
-            clientContext);
     this.batchWithdrawChildPublishersCallable =
         callableFactory.createUnaryCallable(
             batchWithdrawChildPublishersTransportSettings,
@@ -764,7 +701,6 @@ public class HttpJsonChildPublisherServiceStub extends ChildPublisherServiceStub
     methodDescriptors.add(batchUpdateChildPublishersMethodDescriptor);
     methodDescriptors.add(batchResendChildPublisherInvitationEmailsMethodDescriptor);
     methodDescriptors.add(batchRenegotiateChildPublisherAgreementsMethodDescriptor);
-    methodDescriptors.add(batchRejectChildPublishersMethodDescriptor);
     methodDescriptors.add(batchWithdrawChildPublishersMethodDescriptor);
     return methodDescriptors;
   }
@@ -822,12 +758,6 @@ public class HttpJsonChildPublisherServiceStub extends ChildPublisherServiceStub
           BatchRenegotiateChildPublisherAgreementsResponse>
       batchRenegotiateChildPublisherAgreementsCallable() {
     return batchRenegotiateChildPublisherAgreementsCallable;
-  }
-
-  @Override
-  public UnaryCallable<BatchRejectChildPublishersRequest, BatchRejectChildPublishersResponse>
-      batchRejectChildPublishersCallable() {
-    return batchRejectChildPublishersCallable;
   }
 
   @Override

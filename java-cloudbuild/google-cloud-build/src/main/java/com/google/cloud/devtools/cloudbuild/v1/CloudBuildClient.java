@@ -128,7 +128,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
  *   BuildName name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]");
  *   Build response = cloudBuildClient.getBuild(name);
@@ -155,7 +155,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBuildAsync(CreateBuildRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBuildAsync(LocationName parent)
  *           <li><p> createBuildAsync(ProjectName parent)
@@ -257,7 +257,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> retryBuildAsync(RetryBuildRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> retryBuildAsync(BuildName name)
  *           <li><p> retryBuildAsync(String name)
@@ -281,7 +281,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> approveBuildAsync(ApproveBuildRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> approveBuildAsync(String name, ApprovalResult approvalResult)
  *      </ul>
@@ -404,7 +404,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> runBuildTriggerAsync(RunBuildTriggerRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> runBuildTriggerAsync(String projectId, String triggerId, RepoSource source)
  *      </ul>
@@ -480,7 +480,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createBitbucketServerConfigAsync(CreateBitbucketServerConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createBitbucketServerConfigAsync(LocationName parent, BitbucketServerConfig bitbucketServerConfig, String bitbucketServerConfigId)
  *           <li><p> createBitbucketServerConfigAsync(String parent, BitbucketServerConfig bitbucketServerConfig, String bitbucketServerConfigId)
@@ -501,7 +501,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateBitbucketServerConfigAsync(UpdateBitbucketServerConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateBitbucketServerConfigAsync(BitbucketServerConfig bitbucketServerConfig, FieldMask updateMask)
  *      </ul>
@@ -562,7 +562,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteBitbucketServerConfigAsync(DeleteBitbucketServerConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteBitbucketServerConfigAsync(BitbucketServerConfigName name)
  *           <li><p> deleteBitbucketServerConfigAsync(String name)
@@ -618,7 +618,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> batchCreateBitbucketServerConnectedRepositoriesAsync(BatchCreateBitbucketServerConnectedRepositoriesRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> batchCreateBitbucketServerConnectedRepositoriesAsync(BitbucketServerConfigName parent)
  *           <li><p> batchCreateBitbucketServerConnectedRepositoriesAsync(String parent)
@@ -638,7 +638,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGitHubEnterpriseConfigAsync(CreateGitHubEnterpriseConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGitHubEnterpriseConfigAsync(String parent, GitHubEnterpriseConfig config)
  *           <li><p> createGitHubEnterpriseConfigAsync(String parent, GitHubEnterpriseConfig config, String gheConfigId)
@@ -658,7 +658,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGitHubEnterpriseConfigAsync(UpdateGitHubEnterpriseConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGitHubEnterpriseConfigAsync(GitHubEnterpriseConfig githubEnterpriseConfig, FieldMask updateMask)
  *      </ul>
@@ -713,7 +713,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGitHubEnterpriseConfigAsync(DeleteGitHubEnterpriseConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGitHubEnterpriseConfigAsync(String name)
  *      </ul>
@@ -732,7 +732,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createWorkerPoolAsync(CreateWorkerPoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createWorkerPoolAsync(LocationName parent, WorkerPool workerPool, String workerPoolId)
  *           <li><p> createWorkerPoolAsync(String parent, WorkerPool workerPool, String workerPoolId)
@@ -771,7 +771,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteWorkerPoolAsync(DeleteWorkerPoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteWorkerPoolAsync(WorkerPoolName name)
  *           <li><p> deleteWorkerPoolAsync(String name)
@@ -791,7 +791,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateWorkerPoolAsync(UpdateWorkerPoolRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateWorkerPoolAsync(WorkerPool workerPool, FieldMask updateMask)
  *      </ul>
@@ -846,8 +846,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of CloudBuildSettings to
  * create(). For example:
@@ -859,12 +860,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * CloudBuildSettings cloudBuildSettings =
  *     CloudBuildSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * CloudBuildClient cloudBuildClient = CloudBuildClient.create(cloudBuildSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudBuildClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -874,10 +878,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * CloudBuildSettings cloudBuildSettings =
  *     CloudBuildSettings.newBuilder().setEndpoint(myEndpoint).build();
  * CloudBuildClient cloudBuildClient = CloudBuildClient.create(cloudBuildSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudBuildClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -888,9 +895,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * CloudBuildSettings cloudBuildSettings = CloudBuildSettings.newHttpJsonBuilder().build();
  * CloudBuildClient cloudBuildClient = CloudBuildClient.create(cloudBuildSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * cloudBuildClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -980,6 +989,16 @@ public class CloudBuildClient implements BackgroundResource {
    * path projects/{project_id}/builds. For all regions, use the regional resource path:
    * `projects/{project_id}/locations/{location}/builds`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -987,7 +1006,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Build response = cloudBuildClient.createBuildAsync(parent).get();
@@ -996,7 +1015,6 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * @param parent The parent resource where this build will be created. Format:
    *     `projects/{project}/locations/{location}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> createBuildAsync(
       @Nullable LocationName parent) {
@@ -1018,6 +1036,16 @@ public class CloudBuildClient implements BackgroundResource {
    * path projects/{project_id}/builds. For all regions, use the regional resource path:
    * `projects/{project_id}/locations/{location}/builds`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1025,7 +1053,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   Build response = cloudBuildClient.createBuildAsync(parent).get();
@@ -1034,7 +1062,6 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * @param parent The parent resource where this build will be created. Format:
    *     `projects/{project}/locations/{location}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> createBuildAsync(
       @Nullable ProjectName parent) {
@@ -1056,6 +1083,16 @@ public class CloudBuildClient implements BackgroundResource {
    * path projects/{project_id}/builds. For all regions, use the regional resource path:
    * `projects/{project_id}/locations/{location}/builds`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1063,7 +1100,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   Build response = cloudBuildClient.createBuildAsync(parent).get();
@@ -1072,7 +1109,6 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * @param parent The parent resource where this build will be created. Format:
    *     `projects/{project}/locations/{location}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> createBuildAsync(String parent) {
     CreateBuildRequest request = CreateBuildRequest.newBuilder().setParent(parent).build();
@@ -1090,6 +1126,16 @@ public class CloudBuildClient implements BackgroundResource {
    * path projects/{project_id}/builds. For all regions, use the regional resource path:
    * `projects/{project_id}/locations/{location}/builds`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1097,7 +1143,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   Build build = Build.newBuilder().build();
@@ -1107,7 +1153,6 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * @param projectId Required. ID of the project.
    * @param build Required. Build resource to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> createBuildAsync(
       String projectId, Build build) {
@@ -1127,6 +1172,16 @@ public class CloudBuildClient implements BackgroundResource {
    * path projects/{project_id}/builds. For all regions, use the regional resource path:
    * `projects/{project_id}/locations/{location}/builds`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1134,7 +1189,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBuildRequest request =
    *       CreateBuildRequest.newBuilder()
@@ -1147,7 +1202,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> createBuildAsync(
       CreateBuildRequest request) {
@@ -1156,7 +1210,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts a build with the specified configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBuildAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Starts a build with the specified configuration.
    *
    * <p>This method returns a long-running `Operation`, which includes the build ID. Pass the build
    * ID to `GetBuild` to determine the build status (such as `SUCCESS` or `FAILURE`).
@@ -1172,7 +1235,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBuildRequest request =
    *       CreateBuildRequest.newBuilder()
@@ -1194,7 +1257,15 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts a build with the specified configuration.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBuildAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Starts a build with the specified configuration.
    *
    * <p>This method returns a long-running `Operation`, which includes the build ID. Pass the build
    * ID to `GetBuild` to determine the build status (such as `SUCCESS` or `FAILURE`).
@@ -1210,7 +1281,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBuildRequest request =
    *       CreateBuildRequest.newBuilder()
@@ -1246,7 +1317,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BuildName name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]");
    *   Build response = cloudBuildClient.getBuild(name);
@@ -1281,7 +1352,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]").toString();
    *   Build response = cloudBuildClient.getBuild(name);
@@ -1315,7 +1386,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String id = "id3355";
@@ -1351,7 +1422,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetBuildRequest request =
    *       GetBuildRequest.newBuilder()
@@ -1372,7 +1443,13 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns information about a previously requested build.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBuild(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link CloudBuildSettings}.
+   *
+   * <p>Returns information about a previously requested build.
    *
    * <p>The `Build` that is returned includes its status (such as `SUCCESS`, `FAILURE`, or
    * `WORKING`), and timing information.
@@ -1388,7 +1465,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetBuildRequest request =
    *       GetBuildRequest.newBuilder()
@@ -1424,7 +1501,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String filter = "filter-1274492040";
@@ -1462,7 +1539,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBuildsRequest request =
    *       ListBuildsRequest.newBuilder()
@@ -1503,7 +1580,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBuildsRequest request =
    *       ListBuildsRequest.newBuilder()
@@ -1527,7 +1604,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists previously requested builds.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBuilds(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>Lists previously requested builds.
    *
    * <p>Previously requested builds may still be in-progress, or may have finished successfully or
    * unsuccessfully.
@@ -1543,7 +1627,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBuildsRequest request =
    *       ListBuildsRequest.newBuilder()
@@ -1587,7 +1671,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BuildName name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]");
    *   Build response = cloudBuildClient.cancelBuild(name);
@@ -1619,7 +1703,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]").toString();
    *   Build response = cloudBuildClient.cancelBuild(name);
@@ -1650,7 +1734,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String id = "id3355";
@@ -1683,7 +1767,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CancelBuildRequest request =
    *       CancelBuildRequest.newBuilder()
@@ -1704,7 +1788,13 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels a build in progress.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code cancelBuild(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudBuildSettings}.
+   *
+   * <p>Cancels a build in progress.
    *
    * <p>Note: This method only cancels builds in the "global" region when using the legacy resource
    * path projects/{project_id}/builds/{id}:cancel. For all regions, use the regional resource path:
@@ -1717,7 +1807,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CancelBuildRequest request =
    *       CancelBuildRequest.newBuilder()
@@ -1773,6 +1863,16 @@ public class CloudBuildClient implements BackgroundResource {
    *       available depending on the bucket's lifecycle management settings.
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1780,7 +1880,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BuildName name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]");
    *   Build response = cloudBuildClient.retryBuildAsync(name).get();
@@ -1789,7 +1889,6 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * @param name The name of the `Build` to retry. Format:
    *     `projects/{project}/locations/{location}/builds/{build}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> retryBuildAsync(
       @Nullable BuildName name) {
@@ -1836,6 +1935,16 @@ public class CloudBuildClient implements BackgroundResource {
    *       available depending on the bucket's lifecycle management settings.
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1843,7 +1952,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = BuildName.ofProjectBuildName("[PROJECT]", "[BUILD]").toString();
    *   Build response = cloudBuildClient.retryBuildAsync(name).get();
@@ -1852,7 +1961,6 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * @param name The name of the `Build` to retry. Format:
    *     `projects/{project}/locations/{location}/builds/{build}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> retryBuildAsync(String name) {
     RetryBuildRequest request = RetryBuildRequest.newBuilder().setName(name).build();
@@ -1897,6 +2005,16 @@ public class CloudBuildClient implements BackgroundResource {
    *       available depending on the bucket's lifecycle management settings.
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1904,7 +2022,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String id = "id3355";
@@ -1914,7 +2032,6 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * @param projectId Required. ID of the project.
    * @param id Required. Build ID of the original build.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> retryBuildAsync(
       String projectId, String id) {
@@ -1961,6 +2078,16 @@ public class CloudBuildClient implements BackgroundResource {
    *       available depending on the bucket's lifecycle management settings.
    * </ul>
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1968,7 +2095,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RetryBuildRequest request =
    *       RetryBuildRequest.newBuilder()
@@ -1981,7 +2108,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> retryBuildAsync(
       RetryBuildRequest request) {
@@ -1990,7 +2116,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new build based on the specified build.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code retryBuildAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new build based on the specified build.
    *
    * <p>Note: This method only creates builds in the "global" region when using the legacy resource
    * path projects/{project_id}/builds/{id}:retry. For all regions, use the regional resource path:
@@ -2033,7 +2168,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RetryBuildRequest request =
    *       RetryBuildRequest.newBuilder()
@@ -2055,7 +2190,15 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new build based on the specified build.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code retryBuildAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Creates a new build based on the specified build.
    *
    * <p>Note: This method only creates builds in the "global" region when using the legacy resource
    * path projects/{project_id}/builds/{id}:retry. For all regions, use the regional resource path:
@@ -2098,7 +2241,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RetryBuildRequest request =
    *       RetryBuildRequest.newBuilder()
@@ -2129,6 +2272,16 @@ public class CloudBuildClient implements BackgroundResource {
    * legacy resource path projects/{project_id}/builds/{id}:approve. For all regions, use the
    * regional resource path: `projects/{project_id}/locations/{location}/builds/{id}:approve`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2136,7 +2289,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = "name3373707";
    *   ApprovalResult approvalResult = ApprovalResult.newBuilder().build();
@@ -2147,7 +2300,6 @@ public class CloudBuildClient implements BackgroundResource {
    * @param name Required. Name of the target build. For example:
    *     "projects/{$project_id}/builds/{$build_id}"
    * @param approvalResult Approval decision and metadata.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> approveBuildAsync(
       String name, ApprovalResult approvalResult) {
@@ -2169,6 +2321,16 @@ public class CloudBuildClient implements BackgroundResource {
    * legacy resource path projects/{project_id}/builds/{id}:approve. For all regions, use the
    * regional resource path: `projects/{project_id}/locations/{location}/builds/{id}:approve`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2176,7 +2338,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ApproveBuildRequest request =
    *       ApproveBuildRequest.newBuilder()
@@ -2188,7 +2350,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> approveBuildAsync(
       ApproveBuildRequest request) {
@@ -2197,7 +2358,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Approves or rejects a pending build.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code approveBuildAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Approves or rejects a pending build.
    *
    * <p>If approved, the returned long-running operation (LRO) will be analogous to the LRO returned
    * from a CreateBuild call.
@@ -2215,7 +2385,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ApproveBuildRequest request =
    *       ApproveBuildRequest.newBuilder()
@@ -2236,7 +2406,15 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Approves or rejects a pending build.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code approveBuildAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Approves or rejects a pending build.
    *
    * <p>If approved, the returned long-running operation (LRO) will be analogous to the LRO returned
    * from a CreateBuild call.
@@ -2254,7 +2432,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ApproveBuildRequest request =
    *       ApproveBuildRequest.newBuilder()
@@ -2286,7 +2464,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BuildTrigger response = cloudBuildClient.createBuildTrigger(parent);
@@ -2320,7 +2498,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ProjectName parent = ProjectName.of("[PROJECT]");
    *   BuildTrigger response = cloudBuildClient.createBuildTrigger(parent);
@@ -2354,7 +2532,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = ProjectName.of("[PROJECT]").toString();
    *   BuildTrigger response = cloudBuildClient.createBuildTrigger(parent);
@@ -2386,7 +2564,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   BuildTrigger trigger = BuildTrigger.newBuilder().build();
@@ -2419,7 +2597,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBuildTriggerRequest request =
    *       CreateBuildTriggerRequest.newBuilder()
@@ -2440,7 +2618,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new `BuildTrigger`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBuildTrigger(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>Creates a new `BuildTrigger`.
    *
    * <p>Note: This method only creates triggers in the "global" region when using the legacy
    * resource path projects/{project_id}/triggers. For all regions, use the regional resource path:
@@ -2453,7 +2638,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBuildTriggerRequest request =
    *       CreateBuildTriggerRequest.newBuilder()
@@ -2487,7 +2672,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BuildTriggerName name = BuildTriggerName.ofProjectTriggerName("[PROJECT]", "[TRIGGER]");
    *   BuildTrigger response = cloudBuildClient.getBuildTrigger(name);
@@ -2519,7 +2704,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = BuildTriggerName.ofProjectTriggerName("[PROJECT]", "[TRIGGER]").toString();
    *   BuildTrigger response = cloudBuildClient.getBuildTrigger(name);
@@ -2550,7 +2735,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String triggerId = "triggerId-648752909";
@@ -2583,7 +2768,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetBuildTriggerRequest request =
    *       GetBuildTriggerRequest.newBuilder()
@@ -2604,7 +2789,13 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns information about a `BuildTrigger`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBuildTrigger(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudBuildSettings}.
+   *
+   * <p>Returns information about a `BuildTrigger`.
    *
    * <p>Note: This method only gets triggers in the "global" region when using the legacy resource
    * path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional resource
@@ -2617,7 +2808,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetBuildTriggerRequest request =
    *       GetBuildTriggerRequest.newBuilder()
@@ -2651,7 +2842,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   for (BuildTrigger element : cloudBuildClient.listBuildTriggers(projectId).iterateAll()) {
@@ -2684,7 +2875,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBuildTriggersRequest request =
    *       ListBuildTriggersRequest.newBuilder()
@@ -2721,7 +2912,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBuildTriggersRequest request =
    *       ListBuildTriggersRequest.newBuilder()
@@ -2746,7 +2937,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists existing `BuildTrigger`s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBuildTriggers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>Lists existing `BuildTrigger`s.
    *
    * <p>Note: This method only lists triggers in the "global" region when using the legacy resource
    * path projects/{project_id}/triggers. For all regions, use the regional resource path:
@@ -2759,7 +2957,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBuildTriggersRequest request =
    *       ListBuildTriggersRequest.newBuilder()
@@ -2804,7 +3002,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BuildTriggerName name = BuildTriggerName.ofProjectTriggerName("[PROJECT]", "[TRIGGER]");
    *   cloudBuildClient.deleteBuildTrigger(name);
@@ -2838,7 +3036,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = BuildTriggerName.ofProjectTriggerName("[PROJECT]", "[TRIGGER]").toString();
    *   cloudBuildClient.deleteBuildTrigger(name);
@@ -2870,7 +3068,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String triggerId = "triggerId-648752909";
@@ -2906,7 +3104,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteBuildTriggerRequest request =
    *       DeleteBuildTriggerRequest.newBuilder()
@@ -2927,7 +3125,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `BuildTrigger` by its project ID and trigger ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteBuildTrigger(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>Deletes a `BuildTrigger` by its project ID and trigger ID.
    *
    * <p>Note: This method only deletes triggers in the "global" region when using the legacy
    * resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional
@@ -2940,7 +3145,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteBuildTriggerRequest request =
    *       DeleteBuildTriggerRequest.newBuilder()
@@ -2973,7 +3178,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String triggerId = "triggerId-648752909";
@@ -3013,7 +3218,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateBuildTriggerRequest request =
    *       UpdateBuildTriggerRequest.newBuilder()
@@ -3035,7 +3240,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `BuildTrigger` by its project ID and trigger ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateBuildTrigger(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>Updates a `BuildTrigger` by its project ID and trigger ID.
    *
    * <p>Note: This method only updates triggers in the "global" region when using the legacy
    * resource path projects/{project_id}/triggers/{trigger_id}. For all regions, use the regional
@@ -3048,7 +3260,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateBuildTriggerRequest request =
    *       UpdateBuildTriggerRequest.newBuilder()
@@ -3077,6 +3289,16 @@ public class CloudBuildClient implements BackgroundResource {
    * The POST request that does not include the location endpoint in the path can only be used when
    * running global triggers.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3084,7 +3306,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String projectId = "projectId-894832108";
    *   String triggerId = "triggerId-648752909";
@@ -3097,7 +3319,6 @@ public class CloudBuildClient implements BackgroundResource {
    * @param triggerId Required. ID of the trigger.
    * @param source Source to build against this trigger. Branch and tag names cannot consist of
    *     regular expressions.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> runBuildTriggerAsync(
       String projectId, String triggerId, RepoSource source) {
@@ -3119,6 +3340,16 @@ public class CloudBuildClient implements BackgroundResource {
    * The POST request that does not include the location endpoint in the path can only be used when
    * running global triggers.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3126,7 +3357,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RunBuildTriggerRequest request =
    *       RunBuildTriggerRequest.newBuilder()
@@ -3140,7 +3371,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Build, BuildOperationMetadata> runBuildTriggerAsync(
       RunBuildTriggerRequest request) {
@@ -3149,7 +3379,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Runs a `BuildTrigger` at a particular source revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code runBuildTriggerAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Runs a `BuildTrigger` at a particular source revision.
    *
    * <p>To run a regional or global trigger, use the POST request that includes the location
    * endpoint in the path (ex. v1/projects/{projectId}/locations/{region}/triggers/{triggerId}:run).
@@ -3163,7 +3402,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RunBuildTriggerRequest request =
    *       RunBuildTriggerRequest.newBuilder()
@@ -3186,7 +3425,15 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Runs a `BuildTrigger` at a particular source revision.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code runBuildTriggerAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Runs a `BuildTrigger` at a particular source revision.
    *
    * <p>To run a regional or global trigger, use the POST request that includes the location
    * endpoint in the path (ex. v1/projects/{projectId}/locations/{region}/triggers/{triggerId}:run).
@@ -3200,7 +3447,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RunBuildTriggerRequest request =
    *       RunBuildTriggerRequest.newBuilder()
@@ -3230,7 +3477,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   WebhookRequest request =
    *       WebhookRequest.newBuilder()
@@ -3250,7 +3497,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ReceiveGitHubDotComWebhook is called when the API receives a github.com webhook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * receiveGitHubDotComWebhook(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>ReceiveGitHubDotComWebhook is called when the API receives a github.com webhook.
    *
    * <p>Sample code:
    *
@@ -3259,7 +3513,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   WebhookRequest request =
    *       WebhookRequest.newBuilder()
@@ -3288,7 +3542,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RegionalWebhookRequest request =
    *       RegionalWebhookRequest.newBuilder()
@@ -3309,7 +3563,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ReceiveRegionalWebhook is called when the API receives a regional GitHub webhook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code receiveRegionalWebhook(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>ReceiveRegionalWebhook is called when the API receives a regional GitHub webhook.
    *
    * <p>Sample code:
    *
@@ -3318,7 +3579,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RegionalWebhookRequest request =
    *       RegionalWebhookRequest.newBuilder()
@@ -3348,7 +3609,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   WebhookRequest request =
    *       WebhookRequest.newBuilder()
@@ -3368,7 +3629,13 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ReceiveWebhook is called when the API receives a GitHub webhook.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code receiveWebhook(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudBuildSettings}.
+   *
+   * <p>ReceiveWebhook is called when the API receives a GitHub webhook.
    *
    * <p>Sample code:
    *
@@ -3377,7 +3644,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   WebhookRequest request =
    *       WebhookRequest.newBuilder()
@@ -3406,7 +3673,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ReceiveTriggerWebhookRequest request =
    *       ReceiveTriggerWebhookRequest.newBuilder()
@@ -3430,8 +3697,15 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * ReceiveTriggerWebhook [Experimental] is called when the API receives a webhook request targeted
-   * at a specific trigger.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code receiveTriggerWebhook(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>ReceiveTriggerWebhook [Experimental] is called when the API receives a webhook request
+   * targeted at a specific trigger.
    *
    * <p>Sample code:
    *
@@ -3440,7 +3714,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ReceiveTriggerWebhookRequest request =
    *       ReceiveTriggerWebhookRequest.newBuilder()
@@ -3468,6 +3742,16 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * <p>This API is experimental.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3475,7 +3759,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   BitbucketServerConfig bitbucketServerConfig = BitbucketServerConfig.newBuilder().build();
@@ -3496,7 +3780,6 @@ public class CloudBuildClient implements BackgroundResource {
    *     <p>bitbucket_server_config_id must meet the following requirements: + They must contain
    *     only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must
    *     begin and end with an alphanumeric character.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BitbucketServerConfig, CreateBitbucketServerConfigOperationMetadata>
       createBitbucketServerConfigAsync(
@@ -3518,6 +3801,16 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * <p>This API is experimental.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3525,7 +3818,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   BitbucketServerConfig bitbucketServerConfig = BitbucketServerConfig.newBuilder().build();
@@ -3546,7 +3839,6 @@ public class CloudBuildClient implements BackgroundResource {
    *     <p>bitbucket_server_config_id must meet the following requirements: + They must contain
    *     only alphanumeric characters and dashes. + They can be 1-64 characters long. + They must
    *     begin and end with an alphanumeric character.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BitbucketServerConfig, CreateBitbucketServerConfigOperationMetadata>
       createBitbucketServerConfigAsync(
@@ -3568,6 +3860,16 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * <p>This API is experimental.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3575,7 +3877,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBitbucketServerConfigRequest request =
    *       CreateBitbucketServerConfigRequest.newBuilder()
@@ -3589,7 +3891,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BitbucketServerConfig, CreateBitbucketServerConfigOperationMetadata>
       createBitbucketServerConfigAsync(CreateBitbucketServerConfigRequest request) {
@@ -3598,7 +3899,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new `BitbucketServerConfig`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createBitbucketServerConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new `BitbucketServerConfig`.
    *
    * <p>This API is experimental.
    *
@@ -3609,7 +3919,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBitbucketServerConfigRequest request =
    *       CreateBitbucketServerConfigRequest.newBuilder()
@@ -3634,7 +3944,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new `BitbucketServerConfig`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createBitbucketServerConfigAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Creates a new `BitbucketServerConfig`.
    *
    * <p>This API is experimental.
    *
@@ -3645,7 +3964,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateBitbucketServerConfigRequest request =
    *       CreateBitbucketServerConfigRequest.newBuilder()
@@ -3671,6 +3990,16 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * <p>This API is experimental.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3678,7 +4007,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BitbucketServerConfig bitbucketServerConfig = BitbucketServerConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3694,7 +4023,6 @@ public class CloudBuildClient implements BackgroundResource {
    * @param updateMask Update mask for the resource. If this is set, the server will only update the
    *     fields specified in the field mask. Otherwise, a full update of the mutable resource fields
    *     will be performed.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BitbucketServerConfig, UpdateBitbucketServerConfigOperationMetadata>
       updateBitbucketServerConfigAsync(
@@ -3713,6 +4041,16 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * <p>This API is experimental.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3720,7 +4058,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateBitbucketServerConfigRequest request =
    *       UpdateBitbucketServerConfigRequest.newBuilder()
@@ -3733,7 +4071,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<BitbucketServerConfig, UpdateBitbucketServerConfigOperationMetadata>
       updateBitbucketServerConfigAsync(UpdateBitbucketServerConfigRequest request) {
@@ -3742,7 +4079,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing `BitbucketServerConfig`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateBitbucketServerConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an existing `BitbucketServerConfig`.
    *
    * <p>This API is experimental.
    *
@@ -3753,7 +4099,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateBitbucketServerConfigRequest request =
    *       UpdateBitbucketServerConfigRequest.newBuilder()
@@ -3777,7 +4123,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing `BitbucketServerConfig`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateBitbucketServerConfigAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Updates an existing `BitbucketServerConfig`.
    *
    * <p>This API is experimental.
    *
@@ -3788,7 +4143,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateBitbucketServerConfigRequest request =
    *       UpdateBitbucketServerConfigRequest.newBuilder()
@@ -3820,7 +4175,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BitbucketServerConfigName name =
    *       BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
@@ -3853,7 +4208,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString();
    *   BitbucketServerConfig response = cloudBuildClient.getBitbucketServerConfig(name);
@@ -3882,7 +4237,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetBitbucketServerConfigRequest request =
    *       GetBitbucketServerConfigRequest.newBuilder()
@@ -3903,7 +4258,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a `BitbucketServerConfig`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getBitbucketServerConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>Retrieve a `BitbucketServerConfig`.
    *
    * <p>This API is experimental.
    *
@@ -3914,7 +4276,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetBitbucketServerConfigRequest request =
    *       GetBitbucketServerConfigRequest.newBuilder()
@@ -3946,7 +4308,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (BitbucketServerConfig element :
@@ -3981,7 +4343,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (BitbucketServerConfig element :
@@ -4013,7 +4375,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBitbucketServerConfigsRequest request =
    *       ListBitbucketServerConfigsRequest.newBuilder()
@@ -4049,7 +4411,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBitbucketServerConfigsRequest request =
    *       ListBitbucketServerConfigsRequest.newBuilder()
@@ -4074,7 +4436,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all `BitbucketServerConfigs` for a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBitbucketServerConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>List all `BitbucketServerConfigs` for a given project.
    *
    * <p>This API is experimental.
    *
@@ -4085,7 +4454,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBitbucketServerConfigsRequest request =
    *       ListBitbucketServerConfigsRequest.newBuilder()
@@ -4120,6 +4489,16 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * <p>This API is experimental.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4127,7 +4506,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BitbucketServerConfigName name =
    *       BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
@@ -4136,7 +4515,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The config resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteBitbucketServerConfigOperationMetadata>
       deleteBitbucketServerConfigAsync(@Nullable BitbucketServerConfigName name) {
@@ -4153,6 +4531,16 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * <p>This API is experimental.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4160,7 +4548,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString();
    *   cloudBuildClient.deleteBitbucketServerConfigAsync(name).get();
@@ -4168,7 +4556,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. The config resource name.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteBitbucketServerConfigOperationMetadata>
       deleteBitbucketServerConfigAsync(String name) {
@@ -4183,6 +4570,16 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * <p>This API is experimental.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4190,7 +4587,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteBitbucketServerConfigRequest request =
    *       DeleteBitbucketServerConfigRequest.newBuilder()
@@ -4202,7 +4599,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteBitbucketServerConfigOperationMetadata>
       deleteBitbucketServerConfigAsync(DeleteBitbucketServerConfigRequest request) {
@@ -4211,7 +4607,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a `BitbucketServerConfig`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteBitbucketServerConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a `BitbucketServerConfig`.
    *
    * <p>This API is experimental.
    *
@@ -4222,7 +4627,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteBitbucketServerConfigRequest request =
    *       DeleteBitbucketServerConfigRequest.newBuilder()
@@ -4244,7 +4649,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a `BitbucketServerConfig`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteBitbucketServerConfigAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Delete a `BitbucketServerConfig`.
    *
    * <p>This API is experimental.
    *
@@ -4255,7 +4669,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteBitbucketServerConfigRequest request =
    *       DeleteBitbucketServerConfigRequest.newBuilder()
@@ -4287,7 +4701,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BitbucketServerConfigName parent =
    *       BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
@@ -4323,7 +4737,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent =
    *       BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString();
@@ -4357,7 +4771,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBitbucketServerRepositoriesRequest request =
    *       ListBitbucketServerRepositoriesRequest.newBuilder()
@@ -4394,7 +4808,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBitbucketServerRepositoriesRequest request =
    *       ListBitbucketServerRepositoriesRequest.newBuilder()
@@ -4420,7 +4834,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all repositories for a given `BitbucketServerConfig`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listBitbucketServerRepositories(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>List all repositories for a given `BitbucketServerConfig`.
    *
    * <p>This API is experimental.
    *
@@ -4431,7 +4852,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListBitbucketServerRepositoriesRequest request =
    *       ListBitbucketServerRepositoriesRequest.newBuilder()
@@ -4476,7 +4897,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RemoveBitbucketServerConnectedRepositoryRequest request =
    *       RemoveBitbucketServerConnectedRepositoryRequest.newBuilder()
@@ -4498,7 +4919,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Remove a Bitbucket Server repository from a given BitbucketServerConfig's connected
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * removeBitbucketServerConnectedRepository(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>Remove a Bitbucket Server repository from a given BitbucketServerConfig's connected
    * repositories.
    *
    * <p>This API is experimental.
@@ -4510,7 +4938,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   RemoveBitbucketServerConnectedRepositoryRequest request =
    *       RemoveBitbucketServerConnectedRepositoryRequest.newBuilder()
@@ -4534,6 +4962,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Batch connecting Bitbucket Server repositories to Cloud Build.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4541,7 +4979,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BitbucketServerConfigName parent =
    *       BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]");
@@ -4552,7 +4990,6 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * @param parent The name of the `BitbucketServerConfig` that added connected repository. Format:
    *     `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchCreateBitbucketServerConnectedRepositoriesResponse,
@@ -4570,6 +5007,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Batch connecting Bitbucket Server repositories to Cloud Build.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4577,7 +5024,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent =
    *       BitbucketServerConfigName.of("[PROJECT]", "[LOCATION]", "[CONFIG]").toString();
@@ -4588,7 +5035,6 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * @param parent The name of the `BitbucketServerConfig` that added connected repository. Format:
    *     `projects/{project}/locations/{location}/bitbucketServerConfigs/{config}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchCreateBitbucketServerConnectedRepositoriesResponse,
@@ -4605,6 +5051,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Batch connecting Bitbucket Server repositories to Cloud Build.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4612,7 +5068,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BatchCreateBitbucketServerConnectedRepositoriesRequest request =
    *       BatchCreateBitbucketServerConnectedRepositoriesRequest.newBuilder()
@@ -4626,7 +5082,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           BatchCreateBitbucketServerConnectedRepositoriesResponse,
@@ -4638,7 +5093,17 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch connecting Bitbucket Server repositories to Cloud Build.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code batchCreateBitbucketServerConnectedRepositoriesAsync(...)} on
+   * this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Batch connecting Bitbucket Server repositories to Cloud Build.
    *
    * <p>Sample code:
    *
@@ -4647,7 +5112,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BatchCreateBitbucketServerConnectedRepositoriesRequest request =
    *       BatchCreateBitbucketServerConnectedRepositoriesRequest.newBuilder()
@@ -4677,7 +5142,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch connecting Bitbucket Server repositories to Cloud Build.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code
+   * batchCreateBitbucketServerConnectedRepositoriesAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Batch connecting Bitbucket Server repositories to Cloud Build.
    *
    * <p>Sample code:
    *
@@ -4686,7 +5160,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   BatchCreateBitbucketServerConnectedRepositoriesRequest request =
    *       BatchCreateBitbucketServerConnectedRepositoriesRequest.newBuilder()
@@ -4712,6 +5186,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Create an association between a GCP project and a GitHub Enterprise server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4719,7 +5203,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = "parent-995424086";
    *   GitHubEnterpriseConfig config = GitHubEnterpriseConfig.newBuilder().build();
@@ -4731,7 +5215,6 @@ public class CloudBuildClient implements BackgroundResource {
    * @param parent Name of the parent project. For example: projects/{$project_number} or
    *     projects/{$project_id}
    * @param config Required. The GitHubEnterprise configuration. Name should not be set.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           GitHubEnterpriseConfig, CreateGitHubEnterpriseConfigOperationMetadata>
@@ -4748,6 +5231,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Create an association between a GCP project and a GitHub Enterprise server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4755,7 +5248,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = "parent-995424086";
    *   GitHubEnterpriseConfig config = GitHubEnterpriseConfig.newBuilder().build();
@@ -4773,7 +5266,6 @@ public class CloudBuildClient implements BackgroundResource {
    *     <p>ghe_config_id must meet the following requirements: + They must contain only
    *     alphanumeric characters and dashes. + They can be 1-64 characters long. + They must begin
    *     and end with an alphanumeric character
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           GitHubEnterpriseConfig, CreateGitHubEnterpriseConfigOperationMetadata>
@@ -4792,6 +5284,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Create an association between a GCP project and a GitHub Enterprise server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4799,7 +5301,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateGitHubEnterpriseConfigRequest request =
    *       CreateGitHubEnterpriseConfigRequest.newBuilder()
@@ -4814,7 +5316,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           GitHubEnterpriseConfig, CreateGitHubEnterpriseConfigOperationMetadata>
@@ -4824,7 +5325,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create an association between a GCP project and a GitHub Enterprise server.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createGitHubEnterpriseConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Create an association between a GCP project and a GitHub Enterprise server.
    *
    * <p>Sample code:
    *
@@ -4833,7 +5343,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateGitHubEnterpriseConfigRequest request =
    *       CreateGitHubEnterpriseConfigRequest.newBuilder()
@@ -4860,7 +5370,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Create an association between a GCP project and a GitHub Enterprise server.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createGitHubEnterpriseConfigAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Create an association between a GCP project and a GitHub Enterprise server.
    *
    * <p>Sample code:
    *
@@ -4869,7 +5388,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateGitHubEnterpriseConfigRequest request =
    *       CreateGitHubEnterpriseConfigRequest.newBuilder()
@@ -4894,6 +5413,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Update an association between a GCP project and a GitHub Enterprise server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4901,7 +5430,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GitHubEnterpriseConfig githubEnterpriseConfig = GitHubEnterpriseConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4918,7 +5447,6 @@ public class CloudBuildClient implements BackgroundResource {
    * @param updateMask Update mask for the resource. If this is set, the server will only update the
    *     fields specified in the field mask. Otherwise, a full update of the mutable resource fields
    *     will be performed.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           GitHubEnterpriseConfig, UpdateGitHubEnterpriseConfigOperationMetadata>
@@ -4936,6 +5464,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Update an association between a GCP project and a GitHub Enterprise server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4943,7 +5481,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateGitHubEnterpriseConfigRequest request =
    *       UpdateGitHubEnterpriseConfigRequest.newBuilder()
@@ -4956,7 +5494,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<
           GitHubEnterpriseConfig, UpdateGitHubEnterpriseConfigOperationMetadata>
@@ -4966,7 +5503,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update an association between a GCP project and a GitHub Enterprise server.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateGitHubEnterpriseConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Update an association between a GCP project and a GitHub Enterprise server.
    *
    * <p>Sample code:
    *
@@ -4975,7 +5521,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateGitHubEnterpriseConfigRequest request =
    *       UpdateGitHubEnterpriseConfigRequest.newBuilder()
@@ -5000,7 +5546,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Update an association between a GCP project and a GitHub Enterprise server.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateGitHubEnterpriseConfigAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Update an association between a GCP project and a GitHub Enterprise server.
    *
    * <p>Sample code:
    *
@@ -5009,7 +5564,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateGitHubEnterpriseConfigRequest request =
    *       UpdateGitHubEnterpriseConfigRequest.newBuilder()
@@ -5039,7 +5594,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = "name3373707";
    *   GitHubEnterpriseConfig response = cloudBuildClient.getGitHubEnterpriseConfig(name);
@@ -5067,7 +5622,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetGitHubEnterpriseConfigRequest request =
    *       GetGitHubEnterpriseConfigRequest.newBuilder()
@@ -5089,7 +5644,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a GitHubEnterpriseConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getGitHubEnterpriseConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>Retrieve a GitHubEnterpriseConfig.
    *
    * <p>Sample code:
    *
@@ -5098,7 +5660,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetGitHubEnterpriseConfigRequest request =
    *       GetGitHubEnterpriseConfigRequest.newBuilder()
@@ -5129,7 +5691,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = "parent-995424086";
    *   ListGithubEnterpriseConfigsResponse response =
@@ -5158,7 +5720,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListGithubEnterpriseConfigsRequest request =
    *       ListGithubEnterpriseConfigsRequest.newBuilder()
@@ -5180,7 +5742,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all GitHubEnterpriseConfigs for a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * listGitHubEnterpriseConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>List all GitHubEnterpriseConfigs for a given project.
    *
    * <p>Sample code:
    *
@@ -5189,7 +5758,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListGithubEnterpriseConfigsRequest request =
    *       ListGithubEnterpriseConfigsRequest.newBuilder()
@@ -5213,6 +5782,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Delete an association between a GCP project and a GitHub Enterprise server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5220,7 +5799,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = "name3373707";
    *   cloudBuildClient.deleteGitHubEnterpriseConfigAsync(name).get();
@@ -5229,7 +5808,6 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * @param name This field should contain the name of the enterprise config resource. For example:
    *     "projects/{$project_id}/locations/{$location_id}/githubEnterpriseConfigs/{$config_id}"
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteGitHubEnterpriseConfigOperationMetadata>
       deleteGitHubEnterpriseConfigAsync(String name) {
@@ -5242,6 +5820,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Delete an association between a GCP project and a GitHub Enterprise server.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5249,7 +5837,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteGitHubEnterpriseConfigRequest request =
    *       DeleteGitHubEnterpriseConfigRequest.newBuilder()
@@ -5262,7 +5850,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteGitHubEnterpriseConfigOperationMetadata>
       deleteGitHubEnterpriseConfigAsync(DeleteGitHubEnterpriseConfigRequest request) {
@@ -5271,7 +5858,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete an association between a GCP project and a GitHub Enterprise server.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteGitHubEnterpriseConfigAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete an association between a GCP project and a GitHub Enterprise server.
    *
    * <p>Sample code:
    *
@@ -5280,7 +5876,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteGitHubEnterpriseConfigRequest request =
    *       DeleteGitHubEnterpriseConfigRequest.newBuilder()
@@ -5303,7 +5899,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete an association between a GCP project and a GitHub Enterprise server.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteGitHubEnterpriseConfigAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Delete an association between a GCP project and a GitHub Enterprise server.
    *
    * <p>Sample code:
    *
@@ -5312,7 +5917,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteGitHubEnterpriseConfigRequest request =
    *       DeleteGitHubEnterpriseConfigRequest.newBuilder()
@@ -5336,6 +5941,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a `WorkerPool`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5343,7 +5958,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   WorkerPool workerPool = WorkerPool.newBuilder().build();
@@ -5359,7 +5974,6 @@ public class CloudBuildClient implements BackgroundResource {
    * @param workerPoolId Required. Immutable. The ID to use for the `WorkerPool`, which will become
    *     the final component of the resource name.
    *     <p>This value should be 1-63 characters, and valid characters are /[a-z][0-9]-/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkerPool, CreateWorkerPoolOperationMetadata> createWorkerPoolAsync(
       @Nullable LocationName parent, WorkerPool workerPool, String workerPoolId) {
@@ -5376,6 +5990,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a `WorkerPool`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5383,7 +6007,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   WorkerPool workerPool = WorkerPool.newBuilder().build();
@@ -5399,7 +6023,6 @@ public class CloudBuildClient implements BackgroundResource {
    * @param workerPoolId Required. Immutable. The ID to use for the `WorkerPool`, which will become
    *     the final component of the resource name.
    *     <p>This value should be 1-63 characters, and valid characters are /[a-z][0-9]-/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkerPool, CreateWorkerPoolOperationMetadata> createWorkerPoolAsync(
       String parent, WorkerPool workerPool, String workerPoolId) {
@@ -5416,6 +6039,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Creates a `WorkerPool`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5423,7 +6056,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateWorkerPoolRequest request =
    *       CreateWorkerPoolRequest.newBuilder()
@@ -5437,7 +6070,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkerPool, CreateWorkerPoolOperationMetadata> createWorkerPoolAsync(
       CreateWorkerPoolRequest request) {
@@ -5446,7 +6078,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `WorkerPool`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createWorkerPoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a `WorkerPool`.
    *
    * <p>Sample code:
    *
@@ -5455,7 +6096,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateWorkerPoolRequest request =
    *       CreateWorkerPoolRequest.newBuilder()
@@ -5479,7 +6120,15 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `WorkerPool`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createWorkerPoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Creates a `WorkerPool`.
    *
    * <p>Sample code:
    *
@@ -5488,7 +6137,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   CreateWorkerPoolRequest request =
    *       CreateWorkerPoolRequest.newBuilder()
@@ -5518,7 +6167,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   WorkerPoolName name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]");
    *   WorkerPool response = cloudBuildClient.getWorkerPool(name);
@@ -5546,7 +6195,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]").toString();
    *   WorkerPool response = cloudBuildClient.getWorkerPool(name);
@@ -5573,7 +6222,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetWorkerPoolRequest request =
    *       GetWorkerPoolRequest.newBuilder()
@@ -5592,7 +6241,13 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns details of a `WorkerPool`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWorkerPool(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CloudBuildSettings}.
+   *
+   * <p>Returns details of a `WorkerPool`.
    *
    * <p>Sample code:
    *
@@ -5601,7 +6256,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetWorkerPoolRequest request =
    *       GetWorkerPoolRequest.newBuilder()
@@ -5621,6 +6276,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Deletes a `WorkerPool`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5628,7 +6293,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   WorkerPoolName name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]");
    *   cloudBuildClient.deleteWorkerPoolAsync(name).get();
@@ -5637,7 +6302,6 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * @param name Required. The name of the `WorkerPool` to delete. Format:
    *     `projects/{project}/locations/{location}/workerPools/{workerPool}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteWorkerPoolOperationMetadata> deleteWorkerPoolAsync(
       @Nullable WorkerPoolName name) {
@@ -5650,6 +6314,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Deletes a `WorkerPool`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5657,7 +6331,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = WorkerPoolName.of("[PROJECT]", "[LOCATION]", "[WORKER_POOL]").toString();
    *   cloudBuildClient.deleteWorkerPoolAsync(name).get();
@@ -5666,7 +6340,6 @@ public class CloudBuildClient implements BackgroundResource {
    *
    * @param name Required. The name of the `WorkerPool` to delete. Format:
    *     `projects/{project}/locations/{location}/workerPools/{workerPool}`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteWorkerPoolOperationMetadata> deleteWorkerPoolAsync(
       String name) {
@@ -5678,6 +6351,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Deletes a `WorkerPool`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5685,7 +6368,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteWorkerPoolRequest request =
    *       DeleteWorkerPoolRequest.newBuilder()
@@ -5699,7 +6382,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteWorkerPoolOperationMetadata> deleteWorkerPoolAsync(
       DeleteWorkerPoolRequest request) {
@@ -5708,7 +6390,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `WorkerPool`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteWorkerPoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a `WorkerPool`.
    *
    * <p>Sample code:
    *
@@ -5717,7 +6408,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteWorkerPoolRequest request =
    *       DeleteWorkerPoolRequest.newBuilder()
@@ -5740,7 +6431,15 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a `WorkerPool`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteWorkerPoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Deletes a `WorkerPool`.
    *
    * <p>Sample code:
    *
@@ -5749,7 +6448,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DeleteWorkerPoolRequest request =
    *       DeleteWorkerPoolRequest.newBuilder()
@@ -5772,6 +6471,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Updates a `WorkerPool`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5779,7 +6488,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   WorkerPool workerPool = WorkerPool.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5791,7 +6500,6 @@ public class CloudBuildClient implements BackgroundResource {
    *     <p>The `name` field is used to identify the `WorkerPool` to update. Format:
    *     `projects/{project}/locations/{location}/workerPools/{workerPool}`.
    * @param updateMask Optional. A mask specifying which fields in `worker_pool` to update.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkerPool, UpdateWorkerPoolOperationMetadata> updateWorkerPoolAsync(
       WorkerPool workerPool, FieldMask updateMask) {
@@ -5807,6 +6515,16 @@ public class CloudBuildClient implements BackgroundResource {
   /**
    * Updates a `WorkerPool`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5814,7 +6532,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateWorkerPoolRequest request =
    *       UpdateWorkerPoolRequest.newBuilder()
@@ -5827,7 +6545,6 @@ public class CloudBuildClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<WorkerPool, UpdateWorkerPoolOperationMetadata> updateWorkerPoolAsync(
       UpdateWorkerPoolRequest request) {
@@ -5836,7 +6553,16 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `WorkerPool`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateWorkerPoolAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a `WorkerPool`.
    *
    * <p>Sample code:
    *
@@ -5845,7 +6571,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateWorkerPoolRequest request =
    *       UpdateWorkerPoolRequest.newBuilder()
@@ -5868,7 +6594,15 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `WorkerPool`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateWorkerPoolAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * CloudBuildSettings}.
+   *
+   * <p>Updates a `WorkerPool`.
    *
    * <p>Sample code:
    *
@@ -5877,7 +6611,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   UpdateWorkerPoolRequest request =
    *       UpdateWorkerPoolRequest.newBuilder()
@@ -5906,7 +6640,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (WorkerPool element : cloudBuildClient.listWorkerPools(parent).iterateAll()) {
@@ -5938,7 +6672,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (WorkerPool element : cloudBuildClient.listWorkerPools(parent).iterateAll()) {
@@ -5967,7 +6701,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListWorkerPoolsRequest request =
    *       ListWorkerPoolsRequest.newBuilder()
@@ -5999,7 +6733,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListWorkerPoolsRequest request =
    *       ListWorkerPoolsRequest.newBuilder()
@@ -6023,7 +6757,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `WorkerPool`s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listWorkerPools(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>Lists `WorkerPool`s.
    *
    * <p>Sample code:
    *
@@ -6032,7 +6773,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   ListWorkerPoolsRequest request =
    *       ListWorkerPoolsRequest.newBuilder()
@@ -6071,7 +6812,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   DefaultServiceAccountName name = DefaultServiceAccountName.of("[PROJECT]", "[LOCATION]");
    *   DefaultServiceAccount response = cloudBuildClient.getDefaultServiceAccount(name);
@@ -6102,7 +6843,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   String name = DefaultServiceAccountName.of("[PROJECT]", "[LOCATION]").toString();
    *   DefaultServiceAccount response = cloudBuildClient.getDefaultServiceAccount(name);
@@ -6130,7 +6871,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetDefaultServiceAccountRequest request =
    *       GetDefaultServiceAccountRequest.newBuilder()
@@ -6150,7 +6891,14 @@ public class CloudBuildClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the `DefaultServiceAccount` used by the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getDefaultServiceAccount(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CloudBuildSettings}.
+   *
+   * <p>Returns the `DefaultServiceAccount` used by the project.
    *
    * <p>Sample code:
    *
@@ -6159,7 +6907,7 @@ public class CloudBuildClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (CloudBuildClient cloudBuildClient = CloudBuildClient.create()) {
    *   GetDefaultServiceAccountRequest request =
    *       GetDefaultServiceAccountRequest.newBuilder()

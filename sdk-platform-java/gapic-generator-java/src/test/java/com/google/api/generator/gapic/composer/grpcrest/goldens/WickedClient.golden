@@ -23,7 +23,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (WickedClient wickedClient = WickedClient.create()) {
  *   EvilRequest request =
  *       EvilRequest.newBuilder().setMaliciousIdea("maliciousIdea712541645").build();
@@ -94,12 +94,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * WickedSettings wickedSettings =
  *     WickedSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * WickedClient wickedClient = WickedClient.create(wickedSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * wickedClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -109,9 +112,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * WickedSettings wickedSettings = WickedSettings.newBuilder().setEndpoint(myEndpoint).build();
  * WickedClient wickedClient = WickedClient.create(wickedSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * wickedClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -175,7 +181,7 @@ public class WickedClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WickedClient wickedClient = WickedClient.create()) {
    *   EvilRequest request =
    *       EvilRequest.newBuilder().setMaliciousIdea("maliciousIdea712541645").build();
@@ -192,14 +198,20 @@ public class WickedClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Sample code:
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code craftEvilPlan(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WickedSettings}.
+   *
+   * <p>Sample code:
    *
    * <pre>{@code
    * // This snippet has been automatically generated and should be regarded as a code template only.
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WickedClient wickedClient = WickedClient.create()) {
    *   EvilRequest request =
    *       EvilRequest.newBuilder().setMaliciousIdea("maliciousIdea712541645").build();
@@ -222,7 +234,7 @@ public class WickedClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WickedClient wickedClient = WickedClient.create()) {
    *   BidiStream<EvilRequest, EvilResponse> bidiStream =
    *       wickedClient.brainstormEvilPlansCallable().call();
@@ -248,7 +260,7 @@ public class WickedClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WickedClient wickedClient = WickedClient.create()) {
    *   ApiStreamObserver<EvilRequest> responseObserver =
    *       new ApiStreamObserver<EvilRequest>() {

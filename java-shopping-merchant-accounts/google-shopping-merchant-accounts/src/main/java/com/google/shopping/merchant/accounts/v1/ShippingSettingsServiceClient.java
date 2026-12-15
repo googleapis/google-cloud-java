@@ -39,7 +39,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ShippingSettingsServiceClient shippingSettingsServiceClient =
  *     ShippingSettingsServiceClient.create()) {
  *   ShippingSettingsName name = ShippingSettingsName.of("[ACCOUNT]");
@@ -96,8 +96,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ShippingSettingsServiceSettings to create(). For example:
@@ -109,13 +110,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ShippingSettingsServiceSettings shippingSettingsServiceSettings =
  *     ShippingSettingsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ShippingSettingsServiceClient shippingSettingsServiceClient =
  *     ShippingSettingsServiceClient.create(shippingSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * shippingSettingsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -125,11 +129,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ShippingSettingsServiceSettings shippingSettingsServiceSettings =
  *     ShippingSettingsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ShippingSettingsServiceClient shippingSettingsServiceClient =
  *     ShippingSettingsServiceClient.create(shippingSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * shippingSettingsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -140,11 +147,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ShippingSettingsServiceSettings shippingSettingsServiceSettings =
  *     ShippingSettingsServiceSettings.newHttpJsonBuilder().build();
  * ShippingSettingsServiceClient shippingSettingsServiceClient =
  *     ShippingSettingsServiceClient.create(shippingSettingsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * shippingSettingsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -212,7 +221,7 @@ public class ShippingSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ShippingSettingsServiceClient shippingSettingsServiceClient =
    *     ShippingSettingsServiceClient.create()) {
    *   ShippingSettingsName name = ShippingSettingsName.of("[ACCOUNT]");
@@ -243,7 +252,7 @@ public class ShippingSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ShippingSettingsServiceClient shippingSettingsServiceClient =
    *     ShippingSettingsServiceClient.create()) {
    *   String name = ShippingSettingsName.of("[ACCOUNT]").toString();
@@ -272,7 +281,7 @@ public class ShippingSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ShippingSettingsServiceClient shippingSettingsServiceClient =
    *     ShippingSettingsServiceClient.create()) {
    *   GetShippingSettingsRequest request =
@@ -292,7 +301,14 @@ public class ShippingSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve shipping setting information.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getShippingSettings(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ShippingSettingsServiceSettings}.
+   *
+   * <p>Retrieve shipping setting information.
    *
    * <p>Sample code:
    *
@@ -301,7 +317,7 @@ public class ShippingSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ShippingSettingsServiceClient shippingSettingsServiceClient =
    *     ShippingSettingsServiceClient.create()) {
    *   GetShippingSettingsRequest request =
@@ -332,7 +348,7 @@ public class ShippingSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ShippingSettingsServiceClient shippingSettingsServiceClient =
    *     ShippingSettingsServiceClient.create()) {
    *   InsertShippingSettingsRequest request =
@@ -353,7 +369,14 @@ public class ShippingSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Replace the shipping setting of a business with the request shipping setting. Executing this
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertShippingSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ShippingSettingsServiceSettings}.
+   *
+   * <p>Replace the shipping setting of a business with the request shipping setting. Executing this
    * method requires admin access.
    *
    * <p>Sample code:
@@ -363,7 +386,7 @@ public class ShippingSettingsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ShippingSettingsServiceClient shippingSettingsServiceClient =
    *     ShippingSettingsServiceClient.create()) {
    *   InsertShippingSettingsRequest request =

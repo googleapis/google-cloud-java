@@ -185,18 +185,17 @@ public abstract class JavaDocComment implements Comment {
         componentsList.add(
             String.format("<p> <b>Warning: </b>%s", HtmlEscaper.process(internalOnly)));
       }
-      // @param, @throws, @return and @deprecated should always get printed at the
-      // end.
+      // Emit block tags in Google Java Style order: @param, @return, @throws, @deprecated.
       componentsList.addAll(paramsList);
+      if (!Strings.isNullOrEmpty(returnDescription)) {
+        componentsList.add(String.format("@return %s", returnDescription));
+      }
       if (!Strings.isNullOrEmpty(throwsType)) {
         componentsList.add(
             String.format("@throws %s %s", throwsType, HtmlEscaper.process(throwsDescription)));
       }
       if (!Strings.isNullOrEmpty(deprecated)) {
         componentsList.add(String.format("@deprecated %s", deprecated));
-      }
-      if (!Strings.isNullOrEmpty(returnDescription)) {
-        componentsList.add(String.format("@return %s", returnDescription));
       }
       // Escape component in list one by one, because we will join the components by `\n`
       // `\n` will be taken as escape character by the comment escaper.

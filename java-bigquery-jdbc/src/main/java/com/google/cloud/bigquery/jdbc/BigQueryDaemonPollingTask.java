@@ -92,8 +92,8 @@ class BigQueryDaemonPollingTask extends Thread {
             referenceQueue.remove(); // InterruptedException escapes to outer catch
         try {
           LOG.fine("Clearing ResultSet reference " + reference);
-          if (reference instanceof ResultSetFinalizer) {
-            ((ResultSetFinalizer) reference).finalizeResources();
+          if (reference instanceof ResultSetFinalizer<?>) {
+            ((ResultSetFinalizer<?>) reference).finalizeResources();
           } else {
             LOG.warning("Unexpected reference type in GC queue: " + reference.getClass());
           }
