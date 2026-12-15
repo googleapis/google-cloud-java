@@ -2361,31 +2361,30 @@ public class StorageImplMetricsTest {
         };
 
     InMemoryMetricReader metricReader = InMemoryMetricReader.create();
-    SdkMeterProvider meterProvider =
-        SdkMeterProvider.builder().registerMetricReader(metricReader).build();
-    Storage storage =
-        StorageOptions.http()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setClock(StorageMetricsContextTest.fakeClock(nanos))
-            .setRetrySettings(ServiceOptions.getNoRetrySettings())
-            .setTransportOptions(
-                HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
-            .setEnableOtelMetrics(true)
-            .setEnableOtelDebugMetrics(true)
-            .setMeterProvider(meterProvider)
-            .build()
-            .getService();
+    try (SdkMeterProvider meterProvider =
+        SdkMeterProvider.builder().registerMetricReader(metricReader).build()) {
+      Storage storage =
+          StorageOptions.http()
+              .setProjectId("test-project")
+              .setCredentials(NoCredentials.getInstance())
+              .setClock(StorageMetricsContextTest.fakeClock(nanos))
+              .setRetrySettings(ServiceOptions.getNoRetrySettings())
+              .setTransportOptions(
+                  HttpTransportOptions.newBuilder()
+                      .setHttpTransportFactory(() -> transport)
+                      .build())
+              .setEnableOtelMetrics(true)
+              .setEnableOtelDebugMetrics(true)
+              .setMeterProvider(meterProvider)
+              .build()
+              .getService();
 
-    StorageException thrown = assertThrows(StorageException.class, () -> operation.accept(storage));
-    assertThat(thrown.getCause()).isInstanceOf(SocketTimeoutException.class);
+      StorageException thrown =
+          assertThrows(StorageException.class, () -> operation.accept(storage));
+      assertThat(thrown.getCause()).isInstanceOf(SocketTimeoutException.class);
 
-    HistogramPointData point =
-        StorageMetricsContextTest.getSingleHistogramPoint(
-            metricReader.collectAllMetrics(),
-            StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isWithin(0.0001).of(0.6);
+      StorageMetricsContextTest.assertStallDuration(metricReader.collectAllMetrics(), 1L, 0.6);
+    }
   }
 
   static void assertMetricErrorType(

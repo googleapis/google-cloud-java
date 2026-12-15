@@ -190,6 +190,11 @@ public class HttpStorageOptions extends StorageOptions {
     return new StorageHttpMetricsInterceptor(initializer, metrics, metrics.getClock());
   }
 
+  /**
+   * Wraps {@code out} so writes refresh the current metrics context's activity time for {@code
+   * gcp.storage.client.stall.duration}, or returns {@code out} unchanged when no context is current
+   * or HTTP read stall tracking is disabled.
+   */
   @InternalApi
   public static OutputStream trackCurrentMetricsActivity(OutputStream out) {
     StorageMetricsContext ctx = StorageMetricsContext.fromContext(Context.current());

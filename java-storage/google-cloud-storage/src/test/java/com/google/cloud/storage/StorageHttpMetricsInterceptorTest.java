@@ -2226,34 +2226,20 @@ public final class StorageHttpMetricsInterceptorTest {
     StorageHttpMetricsInterceptor interceptor =
         new StorageHttpMetricsInterceptor(authSimulatingDelegate, debug, clock);
     HttpTransport transport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() throws IOException {
-                clock.advance(300_000_000L);
-                throw new SocketTimeoutException("read timed out");
-              }
-            };
-          }
-        };
+        createTransport(
+            (method, url) -> {
+              clock.advance(300_000_000L);
+              throw new SocketTimeoutException("read timed out");
+            });
 
     try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
       HttpRequest req =
-          transport
-              .createRequestFactory(interceptor)
-              .buildGetRequest(
-                  new GenericUrl("https://storage.googleapis.com/download/storage/v1/b/b/o/o"));
+          transport.createRequestFactory(interceptor).buildGetRequest(new GenericUrl(DOWNLOAD_URL));
       SocketTimeoutException thrown = assertThrows(SocketTimeoutException.class, req::execute);
       ctx.recordAttemptFailure(thrown);
     }
 
-    List<HistogramPointData> stalls =
-        histogramPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION);
-    assertThat(stalls).hasSize(1);
-    assertThat(stalls.get(0).getCount()).isEqualTo(1L);
-    assertThat(stalls.get(0).getSum()).isWithin(1e-6).of(0.3);
+    assertStallDuration(1L, 0.3);
   }
 
   @Test
@@ -2272,21 +2258,14 @@ public final class StorageHttpMetricsInterceptorTest {
     StorageHttpMetricsInterceptor interceptor =
         new StorageHttpMetricsInterceptor(metadataTimeoutDelegate, debug, clock);
     HttpTransport transport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() throws IOException {
-                clock.advance(300_000_000L);
-                throw new SocketTimeoutException("gcs read timed out");
-              }
-            };
-          }
-        };
+        createTransport(
+            (method, url) -> {
+              clock.advance(300_000_000L);
+              throw new SocketTimeoutException("gcs read timed out");
+            });
 
     HttpRequestFactory factory = transport.createRequestFactory(interceptor);
-    GenericUrl url = new GenericUrl("https://storage.googleapis.com/download/storage/v1/b/b/o/o");
+    GenericUrl url = new GenericUrl(DOWNLOAD_URL);
     try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
       SocketTimeoutException initTimeout =
           assertThrows(SocketTimeoutException.class, () -> factory.buildGetRequest(url));
@@ -2303,11 +2282,7 @@ public final class StorageHttpMetricsInterceptorTest {
       ctx.recordAttemptFailure(gcsTimeout);
     }
 
-    List<HistogramPointData> stalls =
-        histogramPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION);
-    assertThat(stalls).hasSize(1);
-    assertThat(stalls.get(0).getCount()).isEqualTo(1L);
-    assertThat(stalls.get(0).getSum()).isWithin(1e-6).of(0.3);
+    assertStallDuration(1L, 0.3);
   }
 
   @Test
@@ -2327,10 +2302,7 @@ public final class StorageHttpMetricsInterceptorTest {
 
     try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
       HttpRequest req =
-          transport
-              .createRequestFactory(interceptor)
-              .buildGetRequest(
-                  new GenericUrl("https://storage.googleapis.com/download/storage/v1/b/b/o/o"));
+          transport.createRequestFactory(interceptor).buildGetRequest(new GenericUrl(DOWNLOAD_URL));
       SocketTimeoutException thrown = assertThrows(SocketTimeoutException.class, req::execute);
       ctx.recordAttemptFailure(thrown);
     }
@@ -2350,20 +2322,13 @@ public final class StorageHttpMetricsInterceptorTest {
 
     try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
       HttpRequest req =
-          transport
-              .createRequestFactory(interceptor)
-              .buildGetRequest(
-                  new GenericUrl("https://storage.googleapis.com/download/storage/v1/b/b/o/o"));
+          transport.createRequestFactory(interceptor).buildGetRequest(new GenericUrl(DOWNLOAD_URL));
       req.execute().disconnect();
       clock.advance(250_000_000L);
-      ctx.recordHttpReadStallIfTimeout(new SocketTimeoutException("mid-stream stall"));
+      ctx.recordAttemptFailure(new SocketTimeoutException("mid-stream stall"));
     }
 
-    List<HistogramPointData> stalls =
-        histogramPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION);
-    assertThat(stalls).hasSize(1);
-    assertThat(stalls.get(0).getCount()).isEqualTo(1L);
-    assertThat(stalls.get(0).getSum()).isWithin(1e-6).of(0.25);
+    assertStallDuration(1L, 0.25);
   }
 
   @Test
@@ -2441,6 +2406,11 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
         .isEqualTo(operation);
     return ttfbPoint;
+  }
+
+  private void assertStallDuration(long expectedCount, double expectedSum) {
+    StorageMetricsContextTest.assertStallDuration(
+        reader.collectAllMetrics(), expectedCount, expectedSum);
   }
 
   private List<HistogramPointData> durationPoints() {

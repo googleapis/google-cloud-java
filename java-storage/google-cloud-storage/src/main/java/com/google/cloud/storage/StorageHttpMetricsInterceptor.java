@@ -88,11 +88,10 @@ import org.jspecify.annotations.Nullable;
  * GFE reachability headers (pre-server transport/auth failures are recorded by {@link
  * StorageMetricsContext}).
  *
- * <p>When debug metrics are enabled, {@link StorageMetricsContext} resets activity tracking after
- * request initialization, auth interceptors, and response headers so {@code
- * gcp.storage.client.stall.duration} measures time since the last received response bytes (or call
- * start after auth/initialization) on a streaming {@code ReadObject} attempt that was aborted by a
- * client-side stall timeout.
+ * <p>When debug metrics are enabled, {@code gcp.storage.client.stall.duration} records the time
+ * since the last activity (attempt start, completion of execute interceptors, response headers, or
+ * received response bytes) on an HTTP {@code ReadObject} attempt that failed with a socket read
+ * timeout.
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {

@@ -962,14 +962,8 @@ public class HttpStorageRpc implements StorageRpc {
       }
       HttpResponse response = getRequest.executeMedia();
       ByteArrayOutputStream out = new ByteArrayOutputStream();
-      OutputStream trackedOut = HttpStorageOptions.trackCurrentMetricsActivity(out);
-      boolean shouldValidate = HttpStorageRpcHasherHelper.INSTANCE.shouldValidate(response);
-      OutputStream activeStream =
-          HttpStorageRpcHasherHelper.INSTANCE.wrap(trackedOut, shouldValidate);
-      response.download(activeStream);
-      byte[] content = out.toByteArray();
-      HttpStorageRpcHasherHelper.INSTANCE.validate(response, activeStream);
-      return content;
+      downloadAndValidate(response, out);
+      return out.toByteArray();
     } catch (IOException ex) {
       span.setStatus(Status.UNKNOWN.withDescription(ex.getMessage()));
       throw translate(ex);
@@ -1007,6 +1001,16 @@ public class HttpStorageRpc implements StorageRpc {
     return req;
   }
 
+  private static void downloadAndValidate(HttpResponse response, OutputStream outputStream)
+      throws IOException {
+    OutputStream trackedOut = HttpStorageOptions.trackCurrentMetricsActivity(outputStream);
+    boolean shouldValidate = HttpStorageRpcHasherHelper.INSTANCE.shouldValidate(response);
+    OutputStream activeStream =
+        HttpStorageRpcHasherHelper.INSTANCE.wrap(trackedOut, shouldValidate);
+    response.download(activeStream);
+    HttpStorageRpcHasherHelper.INSTANCE.validate(response, activeStream);
+  }
+
   @Override
   public long read(
       StorageObject from, Map<Option, ?> options, long position, OutputStream outputStream) {
@@ -1028,13 +1032,7 @@ public class HttpStorageRpc implements StorageRpc {
       mediaHttpDownloader.setDirectDownloadEnabled(true);
 
       HttpResponse response = req.executeMedia();
-      OutputStream trackedOut = HttpStorageOptions.trackCurrentMetricsActivity(outputStream);
-      boolean shouldValidate = HttpStorageRpcHasherHelper.INSTANCE.shouldValidate(response);
-      OutputStream activeStream =
-          HttpStorageRpcHasherHelper.INSTANCE.wrap(trackedOut, shouldValidate);
-      response.download(activeStream);
-      // Validate checksum
-      HttpStorageRpcHasherHelper.INSTANCE.validate(response, activeStream);
+      downloadAndValidate(response, outputStream);
 
       return mediaHttpDownloader.getNumBytesDownloaded();
     } catch (IOException ex) {
