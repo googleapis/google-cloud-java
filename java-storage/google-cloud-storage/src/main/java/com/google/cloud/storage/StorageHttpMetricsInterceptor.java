@@ -85,14 +85,14 @@ import org.jspecify.annotations.Nullable;
  * {@code Content-Length: 0}), or the 2xx body stream reaches EOF, closes, disconnects, or errors.
  *
  * <p>{@code gcp.storage.client.server.unreached} is recorded when an HTTP response arrives without
- * GFE reachability headers (pre-server connection failures are recorded by {@link
+ * GFE reachability headers (pre-server transport/auth failures are recorded by {@link
  * StorageMetricsContext}).
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
-  static final String HEADER_UPLOADER_UPLOAD_ID = "X-GUploader-UploadID";
-  static final String HEADER_GFE_SERVICE_TIME = "X-Goog-Gfe-Service-Time";
+  @VisibleForTesting static final String HEADER_UPLOADER_UPLOAD_ID = "X-GUploader-UploadID";
+  @VisibleForTesting static final String HEADER_GFE_SERVICE_TIME = "X-Goog-Gfe-Service-Time";
   private static final long STATUS_CODE_NO_RESPONSE = 0L;
   private static final long NO_PENDING_RETRY = -1L;
   private static final ImmutableSet<String> OBJECT_SUB_RESOURCES =

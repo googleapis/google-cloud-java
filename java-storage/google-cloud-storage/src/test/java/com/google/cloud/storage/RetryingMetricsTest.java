@@ -592,15 +592,7 @@ public final class RetryingMetricsTest {
 
   @Test
   public void retriedCall_viaStorageOptions_recordsExactRetryAttributes() {
-    GrpcStorageOptions options =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setRetrySettings(RETRY_SETTINGS)
-            .setEnableOtelMetrics(true)
-            .setEnableGrpcClientMetrics(false)
-            .setMeterProvider(provider)
-            .build();
+    GrpcStorageOptions options = createGrpcOptionsBuilder().build();
     StorageMetricsContext ctx = options.getStorageClientMetrics().createContext("GetObject");
     ctx.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
     Retrier bound = options.createRetrier().withMetricsContext(ctx);
@@ -647,15 +639,7 @@ public final class RetryingMetricsTest {
 
   @Test
   public void grpcRetrier_preServerIoException_doesNotRecordServerUnreached() {
-    GrpcStorageOptions options =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setRetrySettings(RETRY_SETTINGS)
-            .setEnableOtelMetrics(true)
-            .setEnableGrpcClientMetrics(false)
-            .setMeterProvider(provider)
-            .build();
+    GrpcStorageOptions options = createGrpcOptionsBuilder().build();
     StorageMetricsContext ctx = options.getStorageClientMetrics().createContext("GetObject");
     assertThrows(
         StorageException.class,
@@ -877,8 +861,21 @@ public final class RetryingMetricsTest {
 
     assertThat(result).isEqualTo("ok");
     assertThat(attempt.get()).isEqualTo(3);
+    assertThat(getCounterValue(collect(), METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+        .isEqualTo(1L);
     assertAttr(
         METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
+  }
+
+  @Test
+  public void httpMetricsContext_midStreamFailure_doesNotRecordServerUnreached() {
+    StorageMetricsContext ctx =
+        createHttpOptionsBuilder().build().getStorageClientMetrics().createContext("ReadObject");
+
+    ctx.recordMidStreamFailure(new IOException("connection reset"), false);
+
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_ERRORS, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
+    assertThat(findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED)).isNull();
   }
 
   @Test
@@ -902,6 +899,16 @@ public final class RetryingMetricsTest {
 
     assertAttr(METRIC_GCP_STORAGE_CLIENT_ERRORS, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
     assertThat(findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED)).isNull();
+  }
+
+  private GrpcStorageOptions.Builder createGrpcOptionsBuilder() {
+    return StorageOptions.grpc()
+        .setProjectId("test-project")
+        .setCredentials(NoCredentials.getInstance())
+        .setRetrySettings(RETRY_SETTINGS)
+        .setEnableOtelMetrics(true)
+        .setEnableGrpcClientMetrics(false)
+        .setMeterProvider(provider);
   }
 
   private HttpStorageOptions.Builder createHttpOptionsBuilder() {

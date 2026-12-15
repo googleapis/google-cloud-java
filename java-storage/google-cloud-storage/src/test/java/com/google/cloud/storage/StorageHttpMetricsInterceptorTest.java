@@ -1048,11 +1048,9 @@ public final class StorageHttpMetricsInterceptorTest {
         "12.5",
         null);
     assertServerUnreached(
-        "502 without markers (standard tier)",
-        502,
-        null,
-        null,
-        StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+        "502 without markers", 502, null, null, StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertServerUnreached(
+        "200 OK without markers", 200, null, null, StorageErrorTypeMapper.STATUS_OK);
     assertServerUnreached(
         "504 proxy timeout without markers",
         504,
@@ -1076,23 +1074,17 @@ public final class StorageHttpMetricsInterceptorTest {
         ImmutableList.of(
             new IOException("connection refused"), new SocketTimeoutException("read timed out"))) {
       HttpTransport transport =
-          new MockHttpTransport() {
-            @Override
-            public LowLevelHttpRequest buildRequest(String method, String url) {
-              return new MockLowLevelHttpRequest() {
-                @Override
-                public LowLevelHttpResponse execute() throws IOException {
-                  throw ioe;
-                }
-              };
-            }
-          };
+          createTransport(
+              (method, url) -> {
+                throw ioe;
+              });
       HttpRequest req =
           transport
               .createRequestFactory(interceptor)
               .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
       assertThrows(IOException.class, req::execute);
     }
+    assertPoint(durationPoints(), 0L, 2L, 0.0, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
     assertThat(findMetric(reader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
         .isNull();
   }
@@ -1136,27 +1128,19 @@ public final class StorageHttpMetricsInterceptorTest {
       endToEnd_httpResponseWithMarkerFollowedByBodyIoException_doesNotRecordServerUnreached()
           throws Exception {
     HttpTransport transport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() {
-                MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse();
-                resp.setStatusCode(200);
-                resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "5.0");
-                resp.setContent(
-                    new InputStream() {
-                      @Override
-                      public int read() throws IOException {
-                        throw new IOException("Premature EOF");
-                      }
-                    });
-                return resp;
-              }
-            };
-          }
-        };
+        createTransport(
+            (method, url) -> {
+              MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse().setStatusCode(200);
+              resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "5.0");
+              resp.setContent(
+                  new InputStream() {
+                    @Override
+                    public int read() throws IOException {
+                      throw new IOException("Premature EOF");
+                    }
+                  });
+              return resp;
+            });
 
     try (Storage storage =
         httpOptions.toBuilder()
@@ -1187,19 +1171,12 @@ public final class StorageHttpMetricsInterceptorTest {
             metrics,
             clock);
     HttpTransport transport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() {
-                MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse().setStatusCode(200);
-                resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "1.0");
-                return resp;
-              }
-            };
-          }
-        };
+        createTransport(
+            (method, url) -> {
+              MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse().setStatusCode(200);
+              resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "1.0");
+              return resp;
+            });
 
     StorageMetricsContext ctx = metrics.createMultiStepContext("WriteObject");
     try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
@@ -1243,22 +1220,15 @@ public final class StorageHttpMetricsInterceptorTest {
             metrics,
             clock);
     HttpTransport transport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() throws IOException {
-                if (attempt.incrementAndGet() == 1) {
-                  MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse().setStatusCode(401);
-                  resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "1.0");
-                  return resp;
-                }
-                throw new ConnectException("connection refused");
+        createTransport(
+            (method, url) -> {
+              if (attempt.incrementAndGet() == 1) {
+                MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse().setStatusCode(401);
+                resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "1.0");
+                return resp;
               }
-            };
-          }
-        };
+              throw new ConnectException("connection refused");
+            });
 
     // Single HttpRequest.execute() calls initialize() once; only the execute interceptor resets
     // httpResponseReceived before the internal retry.
@@ -2417,33 +2387,19 @@ public final class StorageHttpMetricsInterceptorTest {
     try (SdkMeterProvider caseProvider =
         SdkMeterProvider.builder().registerMetricReader(caseReader).build()) {
       StorageClientMetrics caseMetrics =
-          StorageOptions.http()
-              .setProjectId("test-project")
-              .setCredentials(NoCredentials.getInstance())
-              .setClock(clock)
-              .setEnableOtelMetrics(true)
-              .setMeterProvider(caseProvider)
-              .build()
-              .getStorageClientMetrics();
+          httpOptions.toBuilder().setMeterProvider(caseProvider).build().getStorageClientMetrics();
       StorageHttpMetricsInterceptor interceptor =
           new StorageHttpMetricsInterceptor(null, caseMetrics, clock);
       HttpTransport transport =
-          new MockHttpTransport() {
-            @Override
-            public LowLevelHttpRequest buildRequest(String method, String url) {
-              return new MockLowLevelHttpRequest() {
-                @Override
-                public LowLevelHttpResponse execute() {
-                  MockLowLevelHttpResponse resp =
-                      new MockLowLevelHttpResponse().setStatusCode(statusCode);
-                  if (headerName != null) {
-                    resp.addHeader(headerName, headerValue);
-                  }
-                  return resp;
+          createTransport(
+              (method, url) -> {
+                MockLowLevelHttpResponse resp =
+                    new MockLowLevelHttpResponse().setStatusCode(statusCode);
+                if (headerName != null) {
+                  resp.addHeader(headerName, headerValue);
                 }
-              };
-            }
-          };
+                return resp;
+              });
       HttpRequest req =
           transport
               .createRequestFactory(interceptor)
@@ -2451,6 +2407,10 @@ public final class StorageHttpMetricsInterceptorTest {
       req.setThrowExceptionOnExecuteError(false);
       req.execute();
 
+      MetricData duration =
+          findMetric(caseReader, StorageClientMetrics.METRIC_HTTP_CLIENT_REQUEST_DURATION);
+      assertWithMessage(label).that(duration).isNotNull();
+      assertWithMessage(label).that(duration.getHistogramData().getPoints()).hasSize(1);
       assertServerUnreachedRecorded(label, caseReader, "GetBucket", expectedError);
     }
   }
@@ -2465,24 +2425,13 @@ public final class StorageHttpMetricsInterceptorTest {
     try (SdkMeterProvider caseProvider =
         SdkMeterProvider.builder().registerMetricReader(caseReader).build()) {
       HttpTransport transport =
-          new MockHttpTransport() {
-            @Override
-            public LowLevelHttpRequest buildRequest(String method, String url) {
-              return new MockLowLevelHttpRequest() {
-                @Override
-                public LowLevelHttpResponse execute() throws IOException {
-                  throw failure;
-                }
-              };
-            }
-          };
+          createTransport(
+              (method, url) -> {
+                throw failure;
+              });
 
       try (Storage storage =
-          StorageOptions.http()
-              .setProjectId("test-project")
-              .setCredentials(NoCredentials.getInstance())
-              .setClock(clock)
-              .setEnableOtelMetrics(true)
+          httpOptions.toBuilder()
               .setMeterProvider(caseProvider)
               .setTransportOptions(
                   HttpTransportOptions.newBuilder()

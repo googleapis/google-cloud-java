@@ -23,6 +23,7 @@ import static org.junit.Assert.assertThrows;
 import com.google.api.gax.grpc.GrpcInterceptorProvider;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.paging.Page;
+import com.google.auth.ServiceAccountSigner.SigningException;
 import com.google.cloud.NoCredentials;
 import com.google.common.collect.ImmutableList;
 import com.google.common.primitives.Bytes;
@@ -88,7 +89,6 @@ import java.util.concurrent.CountDownLatch;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import javax.net.ssl.SSLException;
-import javax.security.sasl.AuthenticationException;
 import org.jspecify.annotations.Nullable;
 import org.junit.After;
 import org.junit.Before;
@@ -621,28 +621,15 @@ public final class StorageGrpcMetricsInterceptorTest {
 
   @Test
   public void interceptCall_serverUnreached_directPathAndCloudPathRules() throws Exception {
-    Attributes directPathAttrs =
-        Attributes.newBuilder()
-            .set(
-                Grpc.TRANSPORT_ATTR_REMOTE_ADDR,
-                new InetSocketAddress(InetAddress.getByName("34.126.1.2"), 443))
-            .build();
-    Attributes cloudPathAttrs =
-        Attributes.newBuilder()
-            .set(
-                Grpc.TRANSPORT_ATTR_REMOTE_ADDR,
-                new InetSocketAddress(InetAddress.getByName("142.250.1.1"), 443))
-            .build();
+    Attributes directPathAttrs = remoteAddrAttributes("34.126.1.2");
+    Attributes cloudPathAttrs = remoteAddrAttributes("142.250.1.1");
     Metadata headerWithUploadId = new Metadata();
     headerWithUploadId.put(StorageGrpcMetricsInterceptor.UPLOADER_UPLOAD_ID_KEY, "upload-1");
     Metadata headerWithEmptyUploadId = new Metadata();
     headerWithEmptyUploadId.put(StorageGrpcMetricsInterceptor.UPLOADER_UPLOAD_ID_KEY, "");
     Metadata headerWithGfeTime = new Metadata();
     headerWithGfeTime.put(StorageGrpcMetricsInterceptor.GFE_SERVICE_TIME_KEY, "12.5");
-    Metadata trailerWithStats = new Metadata();
-    trailerWithStats.put(
-        StorageGrpcMetricsInterceptor.GRPC_SERVER_STATS_BIN_KEY,
-        encodeServerStats(0, 0, 50_000_000L));
+    Metadata trailerWithStats = serverStatsTrailers(encodeServerStats(0, 0, 50_000_000L));
     Metadata trailerNonEmpty = new Metadata();
     trailerNonEmpty.put(Metadata.Key.of("x-custom-trailer", Metadata.ASCII_STRING_MARSHALLER), "v");
 
@@ -676,7 +663,8 @@ public final class StorageGrpcMetricsInterceptorTest {
         directPathAttrs,
         null,
         new Metadata(),
-        Status.UNAUTHENTICATED.withCause(new AuthenticationException("token failed")),
+        Status.UNAUTHENTICATED.withCause(
+            new SigningException("token failed", new RuntimeException())),
         StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
         StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
     assertServerUnreached(
@@ -706,8 +694,9 @@ public final class StorageGrpcMetricsInterceptorTest {
     assertServerUnreached(
         "dp OK without headers", directPathAttrs, null, new Metadata(), Status.OK, null, null);
 
-    // CloudPath & unknown: unreached when no stats-bin and no x-guploader-uploadid, excluding
-    // client aborts (pre-connect failures have Attributes.EMPTY -> unknown).
+    // CloudPath & unknown: unreached when no stats-bin, x-guploader-uploadid, or
+    // x-goog-gfe-service-time, excluding client aborts (pre-connect failures have
+    // Attributes.EMPTY -> unknown).
     assertServerUnreached(
         "unknown path pre-connect error",
         Attributes.EMPTY,
@@ -732,6 +721,14 @@ public final class StorageGrpcMetricsInterceptorTest {
         Status.UNAVAILABLE,
         StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
         StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertServerUnreached(
+        "cp OK without markers",
+        cloudPathAttrs,
+        null,
+        new Metadata(),
+        Status.OK,
+        StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+        StorageErrorTypeMapper.STATUS_OK);
     assertServerUnreached(
         "cp empty upload id header treated as absent",
         cloudPathAttrs,
@@ -1475,10 +1472,7 @@ public final class StorageGrpcMetricsInterceptorTest {
     try (SdkMeterProvider caseProvider =
         SdkMeterProvider.builder().registerMetricReader(caseReader).build()) {
       StorageClientMetrics caseMetrics =
-          StorageOptions.grpc()
-              .setProjectId("test-project")
-              .setCredentials(NoCredentials.getInstance())
-              .setEnableGrpcClientMetrics(false)
+          grpcOptions()
               .setEnableOtelMetrics(true)
               .setMeterProvider(caseProvider)
               .build()
@@ -1492,10 +1486,13 @@ public final class StorageGrpcMetricsInterceptorTest {
       }
       testCall.close(status, trailers);
 
+      Collection<MetricData> allMetrics = caseReader.collectAllMetrics();
+      MetricData callDuration =
+          findMetric(allMetrics, StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
+      assertWithMessage(label).that(callDuration).isNotNull();
+      assertWithMessage(label).that(callDuration.getHistogramData().getPoints()).hasSize(1);
       MetricData unreached =
-          findMetric(
-              caseReader.collectAllMetrics(),
-              StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
+          findMetric(allMetrics, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
       if (expectedErrorType == null) {
         assertWithMessage(label).that(unreached).isNull();
         return;
@@ -1508,20 +1505,8 @@ public final class StorageGrpcMetricsInterceptorTest {
       assertWithMessage(label)
           .that(point.getAttributes())
           .isEqualTo(
-              io.opentelemetry.api.common.Attributes.builder()
-                  .put(
-                      StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
-                      StorageClientMetrics.SERVICE_STORAGE)
-                  .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
-                  .put(
-                      StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
-                      StorageClientMetrics.ARTIFACT_STORAGE)
-                  .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc")
-                  .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
-                  .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, "ReadObject")
-                  .put(StorageClientMetrics.KEY_NETWORK_PATH, expectedNetworkPath)
-                  .put(StorageClientMetrics.KEY_ERROR_TYPE, expectedErrorType)
-                  .build());
+              StorageMetricsContextTest.expectedRetryAttributes(
+                  "grpc", expectedNetworkPath, "ReadObject", expectedErrorType));
     }
   }
 

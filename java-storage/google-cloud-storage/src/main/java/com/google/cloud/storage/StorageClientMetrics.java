@@ -501,16 +501,7 @@ final class StorageClientMetrics implements AutoCloseable {
 
   void recordRetry(
       Context otelContext, String operationName, String networkPath, String errorType) {
-    if (retries == null) {
-      return;
-    }
-    Attributes attributes =
-        baseAttributes.toBuilder()
-            .put(KEY_GCP_STORAGE_OPERATION, operationName)
-            .put(KEY_NETWORK_PATH, networkPath)
-            .put(KEY_ERROR_TYPE, errorType)
-            .build();
-    retries.add(1L, attributes, otelContext);
+    recordOperationErrorCounter(retries, otelContext, operationName, networkPath, errorType);
   }
 
   void recordRequestActive(Context otelContext, String operationName, long delta) {
@@ -526,6 +517,12 @@ final class StorageClientMetrics implements AutoCloseable {
       Context otelContext, String operationName, double durationSeconds, String networkPath) {
     recordOperationLatency(
         serverDuration, otelContext, operationName, durationSeconds, networkPath);
+  }
+
+  void recordServerUnreached(
+      Context otelContext, String operationName, String networkPath, String errorType) {
+    recordOperationErrorCounter(
+        serverUnreached, otelContext, operationName, networkPath, errorType);
   }
 
   private void recordOperationLatency(
@@ -545,9 +542,13 @@ final class StorageClientMetrics implements AutoCloseable {
     histogram.record(seconds, attributes, otelContext);
   }
 
-  void recordServerUnreached(
-      Context otelContext, String operationName, String networkPath, String errorType) {
-    if (serverUnreached == null) {
+  private void recordOperationErrorCounter(
+      @Nullable LongCounter counter,
+      Context otelContext,
+      String operationName,
+      String networkPath,
+      String errorType) {
+    if (counter == null) {
       return;
     }
     Attributes attributes =
@@ -556,7 +557,7 @@ final class StorageClientMetrics implements AutoCloseable {
             .put(KEY_NETWORK_PATH, networkPath)
             .put(KEY_ERROR_TYPE, errorType)
             .build();
-    serverUnreached.add(1L, attributes, otelContext);
+    counter.add(1L, attributes, otelContext);
   }
 
   StorageMetricsContext createContext(String operationName) {

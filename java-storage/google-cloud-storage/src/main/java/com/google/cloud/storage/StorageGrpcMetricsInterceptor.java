@@ -65,7 +65,8 @@ import org.jspecify.annotations.Nullable;
  * without a well-formed trailer record nothing.
  *
  * <p>{@code gcp.storage.client.server.unreached} is recorded when a call closes without
- * server-reachability markers (DirectPath: pre-server failures only; client aborts excluded).
+ * server-reachability markers (CloudPath: client aborts excluded; DirectPath: pre-server failures
+ * only).
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -74,9 +75,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   static final Metadata.Key<byte[]> GRPC_SERVER_STATS_BIN_KEY =
       Metadata.Key.of("grpc-server-stats-bin", Metadata.BINARY_BYTE_MARSHALLER);
 
+  @VisibleForTesting
   static final Metadata.Key<String> UPLOADER_UPLOAD_ID_KEY =
       Metadata.Key.of("x-guploader-uploadid", Metadata.ASCII_STRING_MARSHALLER);
 
+  @VisibleForTesting
   static final Metadata.Key<String> GFE_SERVICE_TIME_KEY =
       Metadata.Key.of("x-goog-gfe-service-time", Metadata.ASCII_STRING_MARSHALLER);
 
@@ -187,16 +190,19 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
                   metrics.recordRpcCallDuration(
                       otelContext, durationSeconds, rpcMethod, statusCode, networkPath, errorType);
-                  double serverDurationSeconds = decodeServerDurationSeconds(trailers);
-                  if (serverDurationSeconds >= 0.0) {
-                    metrics.recordServerDuration(
-                        otelContext, operationName, serverDurationSeconds, networkPath);
+                  boolean hasServerDuration = false;
+                  if (metrics.getServerDuration() != null) {
+                    double serverDurationSeconds = decodeServerDurationSeconds(trailers);
+                    if (serverDurationSeconds >= 0.0) {
+                      hasServerDuration = true;
+                      metrics.recordServerDuration(
+                          otelContext, operationName, serverDurationSeconds, networkPath);
+                    }
                   }
                   if (isServerUnreached(
                       networkPath,
-                      status,
                       errorType,
-                      serverDurationSeconds >= 0.0,
+                      hasServerDuration,
                       receivedServerHeaders,
                       headerHasGfeMarker,
                       trailers)) {
@@ -312,7 +318,6 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
   private static boolean isServerUnreached(
       String networkPath,
-      Status status,
       String errorType,
       boolean hasServerDuration,
       boolean receivedServerHeaders,
@@ -321,14 +326,14 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     if (StorageClientMetrics.NETWORK_PATH_DIRECTPATH.equals(networkPath)) {
       return StorageErrorTypeMapper.isPreServerErrorType(errorType)
           && !receivedServerHeaders
-          && trailers.keys().isEmpty()
-          && !status.isOk();
+          && trailers.keys().isEmpty();
     }
     return !isAmbiguousClientAbort(errorType)
         && !hasServerDuration
         && !headerHasGfeMarker
         && !hasNonEmptyMetadata(trailers, UPLOADER_UPLOAD_ID_KEY)
-        && !hasNonEmptyMetadata(trailers, GFE_SERVICE_TIME_KEY);
+        && !hasNonEmptyMetadata(trailers, GFE_SERVICE_TIME_KEY)
+        && decodeServerDurationSeconds(trailers) < 0.0;
   }
 
   private static boolean isAmbiguousClientAbort(String errorType) {
