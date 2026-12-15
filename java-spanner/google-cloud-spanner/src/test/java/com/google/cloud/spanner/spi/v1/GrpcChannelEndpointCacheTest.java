@@ -77,6 +77,7 @@ import io.grpc.alts.internal.HandshakerServiceGrpc.HandshakerServiceImplBase;
 import io.grpc.internal.GrpcUtil;
 import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
 import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
+import io.grpc.netty.shaded.io.netty.util.NetUtil;
 import io.grpc.stub.MetadataUtils;
 import io.grpc.stub.StreamObserver;
 import java.io.IOException;
@@ -193,6 +194,12 @@ public class GrpcChannelEndpointCacheTest {
   }
 
   private static boolean canListenOnIpv6Loopback() {
+    // The test server uses Netty, which reads java.net.preferIPv4Stack independently of the JDK
+    // socket implementation. Check Netty's view first, as the JDK may have initialized networking
+    // before the property was set (e.g. by a Java agent), in which case only Netty honors it.
+    if (NetUtil.isIpV4StackPreferred()) {
+      return false;
+    }
     try (ServerSocket socket = new ServerSocket(0, 1, InetAddress.getByName("::1"))) {
       return true;
     } catch (IOException e) {
