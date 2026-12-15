@@ -42,9 +42,11 @@ final class GrpcBlobReadChannel extends BaseStorageReadChannel<Object> {
       ResultRetryAlgorithm<?> resultRetryAlgorithm,
       ReadObjectRequest request,
       boolean autoGzipDecompression,
-      @Nullable StorageMetricsContext metricsContext,
-      @Nullable StorageClientMetrics storageClientMetrics) {
-    super(Conversions.grpc().blobInfo(), metricsContext, storageClientMetrics);
+      @Nullable StorageMetricsContext metricsContext) {
+    super(
+        Conversions.grpc().blobInfo(),
+        metricsContext,
+        metricsContext != null ? metricsContext.getMetrics() : null);
     this.read = read;
     this.retrier = retrier;
     this.resultRetryAlgorithm = resultRetryAlgorithm;
