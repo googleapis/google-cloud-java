@@ -355,7 +355,14 @@ public class LfpProvidersServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Find the LFP provider candidates in a given country.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code findLfpProviders(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LfpProvidersServiceSettings}.
+   *
+   * <p>Find the LFP provider candidates in a given country.
    *
    * <p>Sample code:
    *
@@ -485,7 +492,13 @@ public class LfpProvidersServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Link the specified merchant to a LFP provider for the specified country.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code linkLfpProvider(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link LfpProvidersServiceSettings}.
+   *
+   * <p>Link the specified merchant to a LFP provider for the specified country.
    *
    * <p>Sample code:
    *

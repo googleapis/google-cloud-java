@@ -498,7 +498,14 @@ public class DeliveryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates and returns a new `DeliveryVehicle`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDeliveryVehicle(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeliveryServiceSettings}.
+   *
+   * <p>Creates and returns a new `DeliveryVehicle`.
    *
    * <p>Sample code:
    *
@@ -619,7 +626,14 @@ public class DeliveryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified `DeliveryVehicle` instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDeliveryVehicle(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeliveryServiceSettings}.
+   *
+   * <p>Returns the specified `DeliveryVehicle` instance.
    *
    * <p>Sample code:
    *
@@ -744,7 +758,14 @@ public class DeliveryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a DeliveryVehicle from the Fleet Engine.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDeliveryVehicle(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeliveryServiceSettings}.
+   *
+   * <p>Deletes a DeliveryVehicle from the Fleet Engine.
    *
    * <p>Returns FAILED_PRECONDITION if the DeliveryVehicle has OPEN Tasks assigned to it.
    *
@@ -853,7 +874,14 @@ public class DeliveryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Writes updated `DeliveryVehicle` data to Fleet Engine, and assigns `Tasks` to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDeliveryVehicle(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeliveryServiceSettings}.
+   *
+   * <p>Writes updated `DeliveryVehicle` data to Fleet Engine, and assigns `Tasks` to the
    * `DeliveryVehicle`. You cannot update the name of the `DeliveryVehicle`. You &#42;can&#42;
    * update `remaining_vehicle_journey_segments`, but it must contain all of the
    * `VehicleJourneySegment`s to be persisted on the `DeliveryVehicle`. The `task_id`s are retrieved
@@ -919,7 +947,14 @@ public class DeliveryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates and returns a batch of new `Task` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateTasks(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeliveryServiceSettings}.
+   *
+   * <p>Creates and returns a batch of new `Task` objects.
    *
    * <p>Sample code:
    *
@@ -1040,7 +1075,13 @@ public class DeliveryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates and returns a new `Task` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTask(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeliveryServiceSettings}.
+   *
+   * <p>Creates and returns a new `Task` object.
    *
    * <p>Sample code:
    *
@@ -1154,7 +1195,13 @@ public class DeliveryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a `Task`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTask(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link DeliveryServiceSettings}.
+   *
+   * <p>Gets information about a `Task`.
    *
    * <p>Sample code:
    *
@@ -1272,7 +1319,13 @@ public class DeliveryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Task.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteTask(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeliveryServiceSettings}.
+   *
+   * <p>Deletes a single Task.
    *
    * <p>Returns FAILED_PRECONDITION if the Task is OPEN and assigned to a DeliveryVehicle.
    *
@@ -1371,7 +1424,13 @@ public class DeliveryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates `Task` data.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateTask(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeliveryServiceSettings}.
+   *
+   * <p>Updates `Task` data.
    *
    * <p>Sample code:
    *
@@ -1526,7 +1585,14 @@ public class DeliveryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets all `Task`s that meet the specified filtering criteria.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTasks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeliveryServiceSettings}.
+   *
+   * <p>Gets all `Task`s that meet the specified filtering criteria.
    *
    * <p>Sample code:
    *
@@ -1659,7 +1725,14 @@ public class DeliveryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the specified `TaskTrackingInfo` instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTaskTrackingInfo(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeliveryServiceSettings}.
+   *
+   * <p>Returns the specified `TaskTrackingInfo` instance.
    *
    * <p>Sample code:
    *
@@ -1827,7 +1900,14 @@ public class DeliveryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets all `DeliveryVehicle`s that meet the specified filtering criteria.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDeliveryVehicles(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeliveryServiceSettings}.
+   *
+   * <p>Gets all `DeliveryVehicle`s that meet the specified filtering criteria.
    *
    * <p>Sample code:
    *

@@ -534,7 +534,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the [Catalog][google.cloud.retail.v2beta.Catalog]s associated with the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCatalogs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Lists all the [Catalog][google.cloud.retail.v2beta.Catalog]s associated with the project.
    *
    * <p>Sample code:
    *
@@ -637,7 +644,13 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [Catalog][google.cloud.retail.v2beta.Catalog]s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCatalog(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link CatalogServiceSettings}.
+   *
+   * <p>Updates the [Catalog][google.cloud.retail.v2beta.Catalog]s.
    *
    * <p>Sample code:
    *
@@ -842,7 +855,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Set a specified branch id as default branch. API methods such as
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setDefaultBranch(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Set a specified branch id as default branch. API methods such as
    * [SearchService.Search][google.cloud.retail.v2beta.SearchService.Search],
    * [ProductService.GetProduct][google.cloud.retail.v2beta.ProductService.GetProduct],
    * [ProductService.ListProducts][google.cloud.retail.v2beta.ProductService.ListProducts] will
@@ -994,7 +1014,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get which branch is currently default branch set by
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDefaultBranch(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Get which branch is currently default branch set by
    * [CatalogService.SetDefaultBranch][google.cloud.retail.v2beta.CatalogService.SetDefaultBranch]
    * method under a specified parent catalog.
    *
@@ -1111,7 +1138,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a [CompletionConfig][google.cloud.retail.v2beta.CompletionConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCompletionConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Gets a [CompletionConfig][google.cloud.retail.v2beta.CompletionConfig].
    *
    * <p>Sample code:
    *
@@ -1218,7 +1252,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [CompletionConfig][google.cloud.retail.v2beta.CompletionConfig]s.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCompletionConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Updates the [CompletionConfig][google.cloud.retail.v2beta.CompletionConfig]s.
    *
    * <p>Sample code:
    *
@@ -1334,7 +1375,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an [AttributesConfig][google.cloud.retail.v2beta.AttributesConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAttributesConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Gets an [AttributesConfig][google.cloud.retail.v2beta.AttributesConfig].
    *
    * <p>Sample code:
    *
@@ -1445,7 +1493,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the [AttributesConfig][google.cloud.retail.v2beta.AttributesConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAttributesConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Updates the [AttributesConfig][google.cloud.retail.v2beta.AttributesConfig].
    *
    * <p>The catalog attributes in the request will be updated in the catalog, or inserted if they do
    * not exist. Existing catalog attributes not included in the request will remain unchanged.
@@ -1515,7 +1570,14 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds the specified [CatalogAttribute][google.cloud.retail.v2beta.CatalogAttribute] to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code addCatalogAttribute(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Adds the specified [CatalogAttribute][google.cloud.retail.v2beta.CatalogAttribute] to the
    * [AttributesConfig][google.cloud.retail.v2beta.AttributesConfig].
    *
    * <p>If the [CatalogAttribute][google.cloud.retail.v2beta.CatalogAttribute] to add already
@@ -1584,8 +1646,15 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes the specified [CatalogAttribute][google.cloud.retail.v2beta.CatalogAttribute] from the
-   * [AttributesConfig][google.cloud.retail.v2beta.AttributesConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code removeCatalogAttribute(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Removes the specified [CatalogAttribute][google.cloud.retail.v2beta.CatalogAttribute] from
+   * the [AttributesConfig][google.cloud.retail.v2beta.AttributesConfig].
    *
    * <p>If the [CatalogAttribute][google.cloud.retail.v2beta.CatalogAttribute] to remove does not
    * exist, a NOT_FOUND error is returned.
@@ -1652,8 +1721,15 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes all specified [CatalogAttribute][google.cloud.retail.v2beta.CatalogAttribute]s from the
-   * [AttributesConfig][google.cloud.retail.v2beta.AttributesConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchRemoveCatalogAttributes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Removes all specified [CatalogAttribute][google.cloud.retail.v2beta.CatalogAttribute]s from
+   * the [AttributesConfig][google.cloud.retail.v2beta.AttributesConfig].
    *
    * <p>Sample code:
    *
@@ -1722,8 +1798,15 @@ public class CatalogServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Replaces the specified [CatalogAttribute][google.cloud.retail.v2beta.CatalogAttribute] in the
-   * [AttributesConfig][google.cloud.retail.v2beta.AttributesConfig] by updating the catalog
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code replaceCatalogAttribute(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CatalogServiceSettings}.
+   *
+   * <p>Replaces the specified [CatalogAttribute][google.cloud.retail.v2beta.CatalogAttribute] in
+   * the [AttributesConfig][google.cloud.retail.v2beta.AttributesConfig] by updating the catalog
    * attribute with the same
    * [CatalogAttribute.key][google.cloud.retail.v2beta.CatalogAttribute.key].
    *

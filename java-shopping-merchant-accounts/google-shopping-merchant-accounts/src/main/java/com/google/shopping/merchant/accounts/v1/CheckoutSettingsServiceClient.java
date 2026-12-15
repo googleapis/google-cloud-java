@@ -348,8 +348,15 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets `CheckoutSettings` for the given merchant. This includes information about review state,
-   * enrollment state and URL settings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCheckoutSettings(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CheckoutSettingsServiceSettings}.
+   *
+   * <p>Gets `CheckoutSettings` for the given merchant. This includes information about review
+   * state, enrollment state and URL settings.
    *
    * <p>Sample code:
    *
@@ -479,7 +486,14 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `CheckoutSettings` for the given merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createCheckoutSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CheckoutSettingsServiceSettings}.
+   *
+   * <p>Creates `CheckoutSettings` for the given merchant.
    *
    * <p>Sample code:
    *
@@ -579,7 +593,14 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates `CheckoutSettings` for the given merchant.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCheckoutSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CheckoutSettingsServiceSettings}.
+   *
+   * <p>Updates `CheckoutSettings` for the given merchant.
    *
    * <p>Sample code:
    *
@@ -699,7 +720,14 @@ public class CheckoutSettingsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes `CheckoutSettings` and unenrolls merchant from `Checkout` program.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCheckoutSettings(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CheckoutSettingsServiceSettings}.
+   *
+   * <p>Deletes `CheckoutSettings` and unenrolls merchant from `Checkout` program.
    *
    * <p>Sample code:
    *

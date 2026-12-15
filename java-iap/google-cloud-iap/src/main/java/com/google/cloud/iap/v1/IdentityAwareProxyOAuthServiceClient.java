@@ -333,7 +333,13 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the existing brands for the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listBrands(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Lists the existing brands for the project.
    *
    * <p>Sample code:
    *
@@ -395,7 +401,13 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Constructs a new OAuth brand for the project if one does not exist. The created brand is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createBrand(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Constructs a new OAuth brand for the project if one does not exist. The created brand is
    * "internal only", meaning that OAuth clients created under it only accept requests from users
    * who belong to the same Google Workspace organization as the project. The brand is created in an
    * un-reviewed status. NOTE: The "internal only" status can be manually changed in the Google
@@ -456,7 +468,13 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the OAuth brand of the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getBrand(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Retrieves the OAuth brand of the project.
    *
    * <p>Sample code:
    *
@@ -515,8 +533,15 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an Identity Aware Proxy (IAP) OAuth client. The client is owned by IAP. Requires that
-   * the brand for the project exists and that it is set for internal-only use.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createIdentityAwareProxyClient(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Creates an Identity Aware Proxy (IAP) OAuth client. The client is owned by IAP. Requires
+   * that the brand for the project exists and that it is set for internal-only use.
    *
    * <p>Sample code:
    *
@@ -623,7 +648,14 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the existing clients for the brand.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIdentityAwareProxyClients(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Lists the existing clients for the brand.
    *
    * <p>Sample code:
    *
@@ -696,7 +728,15 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an Identity Aware Proxy (IAP) OAuth client. Requires that the client is owned by IAP.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getIdentityAwareProxyClient(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Retrieves an Identity Aware Proxy (IAP) OAuth client. Requires that the client is owned by
+   * IAP.
    *
    * <p>Sample code:
    *
@@ -756,8 +796,15 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resets an Identity Aware Proxy (IAP) OAuth client secret. Useful if the secret was compromised.
-   * Requires that the client is owned by IAP.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * resetIdentityAwareProxyClientSecret(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Resets an Identity Aware Proxy (IAP) OAuth client secret. Useful if the secret was
+   * compromised. Requires that the client is owned by IAP.
    *
    * <p>Sample code:
    *
@@ -816,7 +863,14 @@ public class IdentityAwareProxyOAuthServiceClient implements BackgroundResource 
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an Identity Aware Proxy (IAP) OAuth client. Useful for removing obsolete clients,
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteIdentityAwareProxyClient(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link IdentityAwareProxyOAuthServiceSettings}.
+   *
+   * <p>Deletes an Identity Aware Proxy (IAP) OAuth client. Useful for removing obsolete clients,
    * managing the number of clients in a given project, and cleaning up after tests. Requires that
    * the client is owned by IAP.
    *

@@ -460,7 +460,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `LineItemCreativeAssociation` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getLineItemCreativeAssociation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Retrieves a `LineItemCreativeAssociation` object.
    *
    * <p>Sample code:
    *
@@ -650,7 +657,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `LineItemCreativeAssociation` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLineItemCreativeAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Lists `LineItemCreativeAssociation` objects.
    *
    * <p>Sample code:
    *
@@ -805,7 +819,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `LineItemCreativeAssociation` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createLineItemCreativeAssociation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Creates a `LineItemCreativeAssociation` object.
    *
    * <p>Sample code:
    *
@@ -955,7 +976,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `LineItemCreativeAssociation` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateLineItemCreativeAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Creates `LineItemCreativeAssociation` objects.
    *
    * <p>Sample code:
    *
@@ -1060,7 +1088,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `LineItemCreativeAssociation` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateLineItemCreativeAssociation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Updates a `LineItemCreativeAssociation` object.
    *
    * <p>Sample code:
    *
@@ -1210,7 +1245,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `LineItemCreativeAssociation` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateLineItemCreativeAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Batch updates `LineItemCreativeAssociation` objects.
    *
    * <p>Sample code:
    *
@@ -1363,7 +1405,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activate a list of `LineItemCreativeAssociation` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateLineItemCreativeAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Activate a list of `LineItemCreativeAssociation` objects.
    *
    * <p>Sample code:
    *
@@ -1517,7 +1566,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `LineItemCreativeAssociation` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateLineItemCreativeAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Deactivates a list of `LineItemCreativeAssociation` objects.
    *
    * <p>Sample code:
    *
@@ -1664,7 +1720,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a list of `LineItemCreativeAssociation` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeleteLineItemCreativeAssociations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Deletes a list of `LineItemCreativeAssociation` objects.
    *
    * <p>Sample code:
    *
@@ -1811,7 +1874,14 @@ public class LineItemCreativeAssociationServiceClient implements BackgroundResou
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Fetch previews for the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * previewLineItemCreativeAssociation(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link LineItemCreativeAssociationServiceSettings}.
+   *
+   * <p>Fetch previews for the
    * [LineItemCreativeAssociation][google.ads.admanager.v1.LineItemCreativeAssociation].
    *
    * <p>Sample code:

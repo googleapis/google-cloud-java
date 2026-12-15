@@ -453,7 +453,14 @@ public class ServingConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a ServingConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createServingConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServingConfigServiceSettings}.
+   *
+   * <p>Creates a ServingConfig.
    *
    * <p>A maximum of 100 [ServingConfig][google.cloud.retail.v2alpha.ServingConfig]s are allowed in
    * a [Catalog][google.cloud.retail.v2alpha.Catalog], otherwise a FAILED_PRECONDITION error is
@@ -589,7 +596,14 @@ public class ServingConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a ServingConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteServingConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServingConfigServiceSettings}.
+   *
+   * <p>Deletes a ServingConfig.
    *
    * <p>Returns a NotFound error if the ServingConfig does not exist.
    *
@@ -693,7 +707,14 @@ public class ServingConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a ServingConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateServingConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServingConfigServiceSettings}.
+   *
+   * <p>Updates a ServingConfig.
    *
    * <p>Sample code:
    *
@@ -821,7 +842,14 @@ public class ServingConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a ServingConfig.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getServingConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServingConfigServiceSettings}.
+   *
+   * <p>Gets a ServingConfig.
    *
    * <p>Returns a NotFound error if the ServingConfig does not exist.
    *
@@ -989,7 +1017,14 @@ public class ServingConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all ServingConfigs linked to this catalog.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listServingConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ServingConfigServiceSettings}.
+   *
+   * <p>Lists all ServingConfigs linked to this catalog.
    *
    * <p>Sample code:
    *
@@ -1137,11 +1172,17 @@ public class ServingConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables a Control on the specified ServingConfig. The control is added in the last position of
-   * the list of controls it belongs to (e.g. if it's a facet spec control it will be applied in the
-   * last position of servingConfig.facetSpecIds) Returns a ALREADY_EXISTS error if the control has
-   * already been applied. Returns a FAILED_PRECONDITION error if the addition could exceed maximum
-   * number of control allowed for that type of control.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code addControl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ServingConfigServiceSettings}.
+   *
+   * <p>Enables a Control on the specified ServingConfig. The control is added in the last position
+   * of the list of controls it belongs to (e.g. if it's a facet spec control it will be applied in
+   * the last position of servingConfig.facetSpecIds) Returns a ALREADY_EXISTS error if the control
+   * has already been applied. Returns a FAILED_PRECONDITION error if the addition could exceed
+   * maximum number of control allowed for that type of control.
    *
    * <p>Sample code:
    *
@@ -1271,7 +1312,13 @@ public class ServingConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a Control on the specified ServingConfig. The control is removed from the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code removeControl(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ServingConfigServiceSettings}.
+   *
+   * <p>Disables a Control on the specified ServingConfig. The control is removed from the
    * ServingConfig. Returns a NOT_FOUND error if the Control is not enabled for the ServingConfig.
    *
    * <p>Sample code:

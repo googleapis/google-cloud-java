@@ -280,7 +280,14 @@ public class ProductInputsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * [Uploads a product input to your Merchant Center
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertProductInput(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProductInputsServiceSettings}.
+   *
+   * <p>[Uploads a product input to your Merchant Center
    * account](/merchant/api/guides/products/add-manage#add_a_product). You must have a products
    * [data source](/merchant/api/guides/data-sources/api-sources#create-primary-data-source) to be
    * able to insert a product. The unique identifier of the data source is passed as a query
@@ -405,7 +412,14 @@ public class ProductInputsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the existing product input in your Merchant Center account. The name of the product
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateProductInput(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProductInputsServiceSettings}.
+   *
+   * <p>Updates the existing product input in your Merchant Center account. The name of the product
    * input to update is taken from the `name` field within the `ProductInput` resource.
    *
    * <p>After inserting, updating, or deleting a product input, it may take several minutes before
@@ -585,7 +599,14 @@ public class ProductInputsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a product input from your Merchant Center account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteProductInput(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProductInputsServiceSettings}.
+   *
+   * <p>Deletes a product input from your Merchant Center account.
    *
    * <p>After inserting, updating, or deleting a product input, it may take several minutes before
    * the processed product can be retrieved.

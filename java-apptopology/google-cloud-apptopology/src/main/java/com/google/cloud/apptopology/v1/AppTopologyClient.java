@@ -427,9 +427,16 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generate the topology for all resources in the given project. If the project represents an [app
-   * boundary](https://cloud.google.com/app-hub/docs/reference/rest/v1/Boundary), the topology is
-   * generated for all resources in the boundary.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateDiscoveredResourcesTopology(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AppTopologySettings}.
+   *
+   * <p>Generate the topology for all resources in the given project. If the project represents an
+   * [app boundary](https://cloud.google.com/app-hub/docs/reference/rest/v1/Boundary), the topology
+   * is generated for all resources in the boundary.
    *
    * <p>Sample code:
    *
@@ -549,7 +556,13 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the schema for the specified topology domain. The schema defines the NodeTypes and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSchema(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AppTopologySettings}.
+   *
+   * <p>Retrieves the schema for the specified topology domain. The schema defines the NodeTypes and
    * EdgeTypes that are supported in GenerateDiscoveredResourcesTopology requests and responses for
    * a given domain.
    *
@@ -710,7 +723,14 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Explores the topology schema starting from given node types or label names up to a specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code exploreSchema(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AppTopologySettings}.
+   *
+   * <p>Explores the topology schema starting from given node types or label names up to a specified
    * hop depth.
    *
    * <p>Sample code:
@@ -834,7 +854,13 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified topology domain.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDomain(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AppTopologySettings}.
+   *
+   * <p>Retrieves the specified topology domain.
    *
    * <p>Sample code:
    *
@@ -990,7 +1016,14 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the topology domains available in a specific location. Only `global` location is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDomains(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AppTopologySettings}.
+   *
+   * <p>Lists the topology domains available in a specific location. Only `global` location is
    * supported.
    *
    * <p>Sample code:
@@ -1120,7 +1153,14 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AppTopologySettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1196,7 +1236,13 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AppTopologySettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *

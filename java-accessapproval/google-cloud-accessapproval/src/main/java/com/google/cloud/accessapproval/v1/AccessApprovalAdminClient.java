@@ -585,8 +585,16 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists approval requests associated with a project, folder, or organization. Approval requests
-   * can be filtered by state (pending, active, dismissed). The order is reverse chronological.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listApprovalRequests(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Lists approval requests associated with a project, folder, or organization. Approval
+   * requests can be filtered by state (pending, active, dismissed). The order is reverse
+   * chronological.
    *
    * <p>Sample code:
    *
@@ -719,7 +727,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an approval request. Returns NOT_FOUND if the request does not exist.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getApprovalRequest(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Gets an approval request. Returns NOT_FOUND if the request does not exist.
    *
    * <p>Sample code:
    *
@@ -786,7 +801,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Approves a request and returns the updated ApprovalRequest.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code approveApprovalRequest(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Approves a request and returns the updated ApprovalRequest.
    *
    * <p>Returns NOT_FOUND if the request does not exist. Returns FAILED_PRECONDITION if the request
    * exists but is not in a pending state.
@@ -860,7 +882,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Dismisses a request. Returns the updated ApprovalRequest.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code dismissApprovalRequest(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Dismisses a request. Returns the updated ApprovalRequest.
    *
    * <p>NOTE: This does not deny access to the resource if another request has been made and
    * approved. It is equivalent in effect to ignoring the request altogether.
@@ -935,7 +964,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Invalidates an existing ApprovalRequest. Returns the updated ApprovalRequest.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * invalidateApprovalRequest(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Invalidates an existing ApprovalRequest. Returns the updated ApprovalRequest.
    *
    * <p>NOTE: This does not deny access to the resource if another request has been made and
    * approved. It only invalidates a single approval.
@@ -1061,7 +1097,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the settings associated with a project, folder, or organization.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAccessApprovalSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Gets the settings associated with a project, folder, or organization.
    *
    * <p>Sample code:
    *
@@ -1163,8 +1206,15 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the settings associated with a project, folder, or organization. Settings to update are
-   * determined by the value of field_mask.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateAccessApprovalSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Updates the settings associated with a project, folder, or organization. Settings to update
+   * are determined by the value of field_mask.
    *
    * <p>Sample code:
    *
@@ -1290,7 +1340,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the settings associated with a project, folder, or organization. This will have the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * deleteAccessApprovalSettings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Deletes the settings associated with a project, folder, or organization. This will have the
    * effect of disabling Access Approval for the project, folder, or organization, but only if all
    * ancestors also have Access Approval disabled. If Access Approval is enabled at a higher level
    * of the hierarchy, then Access Approval will still be enabled at this level as the settings are
@@ -1381,7 +1438,14 @@ public class AccessApprovalAdminClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the service account that is used by Access Approval to access KMS keys for signing
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAccessApprovalServiceAccount(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessApprovalAdminSettings}.
+   *
+   * <p>Retrieves the service account that is used by Access Approval to access KMS keys for signing
    * approved approval requests.
    *
    * <p>Sample code:

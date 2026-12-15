@@ -394,8 +394,14 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an account from your Merchant Center account. After inserting, updating, or deleting
-   * an account, it may take several minutes before changes take effect.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccountsServiceSettings}.
+   *
+   * <p>Retrieves an account from your Merchant Center account. After inserting, updating, or
+   * deleting an account, it may take several minutes before changes take effect.
    *
    * <p>Sample code:
    *
@@ -453,8 +459,15 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Merchant Center account with additional configuration. Adds the user that makes the
-   * request as an admin for the new account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createAndConfigureAccount(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountsServiceSettings}.
+   *
+   * <p>Creates a Merchant Center account with additional configuration. Adds the user that makes
+   * the request as an admin for the new account.
    *
    * <p>Sample code:
    *
@@ -609,7 +622,14 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Merchant Center test account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createTestAccount(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountsServiceSettings}.
+   *
+   * <p>Creates a Merchant Center test account.
    *
    * <p>Test accounts are intended for development and testing purposes, such as validating API
    * integrations or new feature behavior.
@@ -748,7 +768,13 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified account regardless of its type: standalone, advanced account or
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccountsServiceSettings}.
+   *
+   * <p>Deletes the specified account regardless of its type: standalone, advanced account or
    * sub-account. Deleting an advanced account leads to the deletion of all of its sub-accounts.
    * This also deletes the account's [developer registration
    * entity](/merchant/api/reference/rest/accounts_v1/accounts.developerRegistration) and any
@@ -844,7 +870,13 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an account regardless of its type: standalone, advanced account or sub-account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAccount(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccountsServiceSettings}.
+   *
+   * <p>Updates an account regardless of its type: standalone, advanced account or sub-account.
    * Executing this method requires admin access.
    *
    * <p>Sample code:
@@ -944,10 +976,17 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Note: For the `accounts.list` method, quota and limits usage are charged for each user, and not
-   * for the Merchant Center ID or the advanced account ID. To list several sub-accounts, you should
-   * use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts use
-   * case.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountsServiceSettings}.
+   *
+   * <p>Note: For the `accounts.list` method, quota and limits usage are charged for each user, and
+   * not for the Merchant Center ID or the advanced account ID. To list several sub-accounts, you
+   * should use the `accounts.listSubaccounts` method, which is more suitable for advanced accounts
+   * use case.
    *
    * <p>Sample code:
    *
@@ -1122,8 +1161,15 @@ public class AccountsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all sub-accounts for a given advanced account. This is a convenience wrapper for the more
-   * powerful `accounts.list` method. This method will produce the same results as calling
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSubAccounts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccountsServiceSettings}.
+   *
+   * <p>List all sub-accounts for a given advanced account. This is a convenience wrapper for the
+   * more powerful `accounts.list` method. This method will produce the same results as calling
    * `ListsAccounts` with the following filter: `relationship(providerId={parent} AND
    * service(type="ACCOUNT_AGGREGATION"))`
    *

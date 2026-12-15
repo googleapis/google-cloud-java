@@ -58,6 +58,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
     role_ = "";
     externalId_ = "";
     ordersUiLocalTimeZone_ = "";
+    teamAssociations_ = java.util.Collections.emptyList();
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -72,6 +73,967 @@ public final class User extends com.google.protobuf.GeneratedMessage
         .internal_static_google_ads_admanager_v1_User_fieldAccessorTable
         .ensureFieldAccessorsInitialized(
             com.google.ads.admanager.v1.User.class, com.google.ads.admanager.v1.User.Builder.class);
+  }
+
+  public interface TeamAssociationOrBuilder
+      extends
+      // @@protoc_insertion_point(interface_extends:google.ads.admanager.v1.User.TeamAssociation)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The resource name of the Team that the User is associated with.
+     * Format: "networks/{network_code}/teams/{team}"
+     * </pre>
+     *
+     * <code>
+     * optional string team = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return Whether the team field is set.
+     */
+    boolean hasTeam();
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The resource name of the Team that the User is associated with.
+     * Format: "networks/{network_code}/teams/{team}"
+     * </pre>
+     *
+     * <code>
+     * optional string team = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The team.
+     */
+    java.lang.String getTeam();
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The resource name of the Team that the User is associated with.
+     * Format: "networks/{network_code}/teams/{team}"
+     * </pre>
+     *
+     * <code>
+     * optional string team = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The bytes for team.
+     */
+    com.google.protobuf.ByteString getTeamBytes();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The overridden team access type for the User.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType overridden_team_access_type = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the overriddenTeamAccessType field is set.
+     */
+    boolean hasOverriddenTeamAccessType();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The overridden team access type for the User.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType overridden_team_access_type = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for overriddenTeamAccessType.
+     */
+    int getOverriddenTeamAccessTypeValue();
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The overridden team access type for the User.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType overridden_team_access_type = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The overriddenTeamAccessType.
+     */
+    com.google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType getOverriddenTeamAccessType();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Represents a User's association with a Team.
+   * </pre>
+   *
+   * Protobuf type {@code google.ads.admanager.v1.User.TeamAssociation}
+   */
+  public static final class TeamAssociation extends com.google.protobuf.GeneratedMessage
+      implements
+      // @@protoc_insertion_point(message_implements:google.ads.admanager.v1.User.TeamAssociation)
+      TeamAssociationOrBuilder {
+    private static final long serialVersionUID = 0L;
+
+    static {
+      com.google.protobuf.RuntimeVersion.validateProtobufGencodeVersion(
+          com.google.protobuf.RuntimeVersion.RuntimeDomain.PUBLIC,
+          /* major= */ 4,
+          /* minor= */ 33,
+          /* patch= */ 6,
+          /* suffix= */ "",
+          "TeamAssociation");
+    }
+
+    // Use TeamAssociation.newBuilder() to construct.
+    private TeamAssociation(com.google.protobuf.GeneratedMessage.Builder<?> builder) {
+      super(builder);
+    }
+
+    private TeamAssociation() {
+      team_ = "";
+      overriddenTeamAccessType_ = 0;
+    }
+
+    public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+      return com.google.ads.admanager.v1.UserMessagesProto
+          .internal_static_google_ads_admanager_v1_User_TeamAssociation_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.google.ads.admanager.v1.UserMessagesProto
+          .internal_static_google_ads_admanager_v1_User_TeamAssociation_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.google.ads.admanager.v1.User.TeamAssociation.class,
+              com.google.ads.admanager.v1.User.TeamAssociation.Builder.class);
+    }
+
+    private int bitField0_;
+    public static final int TEAM_FIELD_NUMBER = 1;
+
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object team_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The resource name of the Team that the User is associated with.
+     * Format: "networks/{network_code}/teams/{team}"
+     * </pre>
+     *
+     * <code>
+     * optional string team = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return Whether the team field is set.
+     */
+    @java.lang.Override
+    public boolean hasTeam() {
+      return ((bitField0_ & 0x00000001) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The resource name of the Team that the User is associated with.
+     * Format: "networks/{network_code}/teams/{team}"
+     * </pre>
+     *
+     * <code>
+     * optional string team = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The team.
+     */
+    @java.lang.Override
+    public java.lang.String getTeam() {
+      java.lang.Object ref = team_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        team_ = s;
+        return s;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Required. The resource name of the Team that the User is associated with.
+     * Format: "networks/{network_code}/teams/{team}"
+     * </pre>
+     *
+     * <code>
+     * optional string team = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The bytes for team.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString getTeamBytes() {
+      java.lang.Object ref = team_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        team_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int OVERRIDDEN_TEAM_ACCESS_TYPE_FIELD_NUMBER = 2;
+    private int overriddenTeamAccessType_ = 0;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The overridden team access type for the User.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType overridden_team_access_type = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the overriddenTeamAccessType field is set.
+     */
+    @java.lang.Override
+    public boolean hasOverriddenTeamAccessType() {
+      return ((bitField0_ & 0x00000002) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The overridden team access type for the User.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType overridden_team_access_type = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The enum numeric value on the wire for overriddenTeamAccessType.
+     */
+    @java.lang.Override
+    public int getOverriddenTeamAccessTypeValue() {
+      return overriddenTeamAccessType_;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The overridden team access type for the User.
+     * </pre>
+     *
+     * <code>
+     * optional .google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType overridden_team_access_type = 2 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The overriddenTeamAccessType.
+     */
+    @java.lang.Override
+    public com.google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType
+        getOverriddenTeamAccessType() {
+      com.google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType result =
+          com.google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType.forNumber(
+              overriddenTeamAccessType_);
+      return result == null
+          ? com.google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType.UNRECOGNIZED
+          : result;
+    }
+
+    private byte memoizedIsInitialized = -1;
+
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output) throws java.io.IOException {
+      if (((bitField0_ & 0x00000001) != 0)) {
+        com.google.protobuf.GeneratedMessage.writeString(output, 1, team_);
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        output.writeEnum(2, overriddenTeamAccessType_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (((bitField0_ & 0x00000001) != 0)) {
+        size += com.google.protobuf.GeneratedMessage.computeStringSize(1, team_);
+      }
+      if (((bitField0_ & 0x00000002) != 0)) {
+        size += com.google.protobuf.CodedOutputStream.computeEnumSize(2, overriddenTeamAccessType_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+        return true;
+      }
+      if (!(obj instanceof com.google.ads.admanager.v1.User.TeamAssociation)) {
+        return super.equals(obj);
+      }
+      com.google.ads.admanager.v1.User.TeamAssociation other =
+          (com.google.ads.admanager.v1.User.TeamAssociation) obj;
+
+      if (hasTeam() != other.hasTeam()) return false;
+      if (hasTeam()) {
+        if (!getTeam().equals(other.getTeam())) return false;
+      }
+      if (hasOverriddenTeamAccessType() != other.hasOverriddenTeamAccessType()) return false;
+      if (hasOverriddenTeamAccessType()) {
+        if (overriddenTeamAccessType_ != other.overriddenTeamAccessType_) return false;
+      }
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      if (hasTeam()) {
+        hash = (37 * hash) + TEAM_FIELD_NUMBER;
+        hash = (53 * hash) + getTeam().hashCode();
+      }
+      if (hasOverriddenTeamAccessType()) {
+        hash = (37 * hash) + OVERRIDDEN_TEAM_ACCESS_TYPE_FIELD_NUMBER;
+        hash = (53 * hash) + overriddenTeamAccessType_;
+      }
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation parseFrom(
+        java.nio.ByteBuffer data) throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation parseFrom(
+        java.nio.ByteBuffer data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation parseFrom(
+        byte[] data, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation parseFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation parseFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation parseDelimitedFrom(
+        java.io.InputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(PARSER, input);
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation parseDelimitedFrom(
+        java.io.InputStream input, com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseDelimitedWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation parseFrom(
+        com.google.protobuf.CodedInputStream input) throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(PARSER, input);
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessage.parseWithIOException(
+          PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() {
+      return newBuilder();
+    }
+
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+
+    public static Builder newBuilder(com.google.ads.admanager.v1.User.TeamAssociation prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Represents a User's association with a Team.
+     * </pre>
+     *
+     * Protobuf type {@code google.ads.admanager.v1.User.TeamAssociation}
+     */
+    public static final class Builder extends com.google.protobuf.GeneratedMessage.Builder<Builder>
+        implements
+        // @@protoc_insertion_point(builder_implements:google.ads.admanager.v1.User.TeamAssociation)
+        com.google.ads.admanager.v1.User.TeamAssociationOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
+        return com.google.ads.admanager.v1.UserMessagesProto
+            .internal_static_google_ads_admanager_v1_User_TeamAssociation_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessage.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.google.ads.admanager.v1.UserMessagesProto
+            .internal_static_google_ads_admanager_v1_User_TeamAssociation_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.google.ads.admanager.v1.User.TeamAssociation.class,
+                com.google.ads.admanager.v1.User.TeamAssociation.Builder.class);
+      }
+
+      // Construct using com.google.ads.admanager.v1.User.TeamAssociation.newBuilder()
+      private Builder() {}
+
+      private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
+        super(parent);
+      }
+
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        team_ = "";
+        overriddenTeamAccessType_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor getDescriptorForType() {
+        return com.google.ads.admanager.v1.UserMessagesProto
+            .internal_static_google_ads_admanager_v1_User_TeamAssociation_descriptor;
+      }
+
+      @java.lang.Override
+      public com.google.ads.admanager.v1.User.TeamAssociation getDefaultInstanceForType() {
+        return com.google.ads.admanager.v1.User.TeamAssociation.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.google.ads.admanager.v1.User.TeamAssociation build() {
+        com.google.ads.admanager.v1.User.TeamAssociation result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.google.ads.admanager.v1.User.TeamAssociation buildPartial() {
+        com.google.ads.admanager.v1.User.TeamAssociation result =
+            new com.google.ads.admanager.v1.User.TeamAssociation(this);
+        if (bitField0_ != 0) {
+          buildPartial0(result);
+        }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.google.ads.admanager.v1.User.TeamAssociation result) {
+        int from_bitField0_ = bitField0_;
+        int to_bitField0_ = 0;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.team_ = team_;
+          to_bitField0_ |= 0x00000001;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.overriddenTeamAccessType_ = overriddenTeamAccessType_;
+          to_bitField0_ |= 0x00000002;
+        }
+        result.bitField0_ |= to_bitField0_;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.google.ads.admanager.v1.User.TeamAssociation) {
+          return mergeFrom((com.google.ads.admanager.v1.User.TeamAssociation) other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.google.ads.admanager.v1.User.TeamAssociation other) {
+        if (other == com.google.ads.admanager.v1.User.TeamAssociation.getDefaultInstance())
+          return this;
+        if (other.hasTeam()) {
+          team_ = other.team_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (other.hasOverriddenTeamAccessType()) {
+          setOverriddenTeamAccessTypeValue(other.getOverriddenTeamAccessTypeValue());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10:
+                {
+                  team_ = input.readStringRequireUtf8();
+                  bitField0_ |= 0x00000001;
+                  break;
+                } // case 10
+              case 16:
+                {
+                  overriddenTeamAccessType_ = input.readEnum();
+                  bitField0_ |= 0x00000002;
+                  break;
+                } // case 16
+              default:
+                {
+                  if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                    done = true; // was an endgroup tag
+                  }
+                  break;
+                } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+
+      private int bitField0_;
+
+      private java.lang.Object team_ = "";
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The resource name of the Team that the User is associated with.
+       * Format: "networks/{network_code}/teams/{team}"
+       * </pre>
+       *
+       * <code>
+       * optional string team = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+       * </code>
+       *
+       * @return Whether the team field is set.
+       */
+      public boolean hasTeam() {
+        return ((bitField0_ & 0x00000001) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The resource name of the Team that the User is associated with.
+       * Format: "networks/{network_code}/teams/{team}"
+       * </pre>
+       *
+       * <code>
+       * optional string team = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+       * </code>
+       *
+       * @return The team.
+       */
+      public java.lang.String getTeam() {
+        java.lang.Object ref = team_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          team_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The resource name of the Team that the User is associated with.
+       * Format: "networks/{network_code}/teams/{team}"
+       * </pre>
+       *
+       * <code>
+       * optional string team = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+       * </code>
+       *
+       * @return The bytes for team.
+       */
+      public com.google.protobuf.ByteString getTeamBytes() {
+        java.lang.Object ref = team_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b =
+              com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+          team_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The resource name of the Team that the User is associated with.
+       * Format: "networks/{network_code}/teams/{team}"
+       * </pre>
+       *
+       * <code>
+       * optional string team = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+       * </code>
+       *
+       * @param value The team to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTeam(java.lang.String value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        team_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The resource name of the Team that the User is associated with.
+       * Format: "networks/{network_code}/teams/{team}"
+       * </pre>
+       *
+       * <code>
+       * optional string team = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+       * </code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearTeam() {
+        team_ = getDefaultInstance().getTeam();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Required. The resource name of the Team that the User is associated with.
+       * Format: "networks/{network_code}/teams/{team}"
+       * </pre>
+       *
+       * <code>
+       * optional string team = 1 [(.google.api.field_behavior) = REQUIRED, (.google.api.resource_reference) = { ... }
+       * </code>
+       *
+       * @param value The bytes for team to set.
+       * @return This builder for chaining.
+       */
+      public Builder setTeamBytes(com.google.protobuf.ByteString value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        checkByteStringIsUtf8(value);
+        team_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private int overriddenTeamAccessType_ = 0;
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The overridden team access type for the User.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType overridden_team_access_type = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return Whether the overriddenTeamAccessType field is set.
+       */
+      @java.lang.Override
+      public boolean hasOverriddenTeamAccessType() {
+        return ((bitField0_ & 0x00000002) != 0);
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The overridden team access type for the User.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType overridden_team_access_type = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The enum numeric value on the wire for overriddenTeamAccessType.
+       */
+      @java.lang.Override
+      public int getOverriddenTeamAccessTypeValue() {
+        return overriddenTeamAccessType_;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The overridden team access type for the User.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType overridden_team_access_type = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param value The enum numeric value on the wire for overriddenTeamAccessType to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOverriddenTeamAccessTypeValue(int value) {
+        overriddenTeamAccessType_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The overridden team access type for the User.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType overridden_team_access_type = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return The overriddenTeamAccessType.
+       */
+      @java.lang.Override
+      public com.google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType
+          getOverriddenTeamAccessType() {
+        com.google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType result =
+            com.google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType.forNumber(
+                overriddenTeamAccessType_);
+        return result == null
+            ? com.google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType.UNRECOGNIZED
+            : result;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The overridden team access type for the User.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType overridden_team_access_type = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @param value The overriddenTeamAccessType to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOverriddenTeamAccessType(
+          com.google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000002;
+        overriddenTeamAccessType_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+
+      /**
+       *
+       *
+       * <pre>
+       * Optional. The overridden team access type for the User.
+       * </pre>
+       *
+       * <code>
+       * optional .google.ads.admanager.v1.TeamAccessTypeEnum.TeamAccessType overridden_team_access_type = 2 [(.google.api.field_behavior) = OPTIONAL];
+       * </code>
+       *
+       * @return This builder for chaining.
+       */
+      public Builder clearOverriddenTeamAccessType() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        overriddenTeamAccessType_ = 0;
+        onChanged();
+        return this;
+      }
+
+      // @@protoc_insertion_point(builder_scope:google.ads.admanager.v1.User.TeamAssociation)
+    }
+
+    // @@protoc_insertion_point(class_scope:google.ads.admanager.v1.User.TeamAssociation)
+    private static final com.google.ads.admanager.v1.User.TeamAssociation DEFAULT_INSTANCE;
+
+    static {
+      DEFAULT_INSTANCE = new com.google.ads.admanager.v1.User.TeamAssociation();
+    }
+
+    public static com.google.ads.admanager.v1.User.TeamAssociation getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<TeamAssociation> PARSER =
+        new com.google.protobuf.AbstractParser<TeamAssociation>() {
+          @java.lang.Override
+          public TeamAssociation parsePartialFrom(
+              com.google.protobuf.CodedInputStream input,
+              com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+              throws com.google.protobuf.InvalidProtocolBufferException {
+            Builder builder = newBuilder();
+            try {
+              builder.mergeFrom(input, extensionRegistry);
+            } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+              throw e.setUnfinishedMessage(builder.buildPartial());
+            } catch (com.google.protobuf.UninitializedMessageException e) {
+              throw e.asInvalidProtocolBufferException()
+                  .setUnfinishedMessage(builder.buildPartial());
+            } catch (java.io.IOException e) {
+              throw new com.google.protobuf.InvalidProtocolBufferException(e)
+                  .setUnfinishedMessage(builder.buildPartial());
+            }
+            return builder.buildPartial();
+          }
+        };
+
+    public static com.google.protobuf.Parser<TeamAssociation> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<TeamAssociation> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.ads.admanager.v1.User.TeamAssociation getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
   }
 
   private int bitField0_;
@@ -579,6 +1541,94 @@ public final class User extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int TEAM_ASSOCIATIONS_FIELD_NUMBER = 30;
+
+  @SuppressWarnings("serial")
+  private java.util.List<com.google.ads.admanager.v1.User.TeamAssociation> teamAssociations_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The teams that the User is associated with.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<com.google.ads.admanager.v1.User.TeamAssociation>
+      getTeamAssociationsList() {
+    return teamAssociations_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The teams that the User is associated with.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public java.util.List<? extends com.google.ads.admanager.v1.User.TeamAssociationOrBuilder>
+      getTeamAssociationsOrBuilderList() {
+    return teamAssociations_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The teams that the User is associated with.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public int getTeamAssociationsCount() {
+    return teamAssociations_.size();
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The teams that the User is associated with.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.ads.admanager.v1.User.TeamAssociation getTeamAssociations(int index) {
+    return teamAssociations_.get(index);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The teams that the User is associated with.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.ads.admanager.v1.User.TeamAssociationOrBuilder getTeamAssociationsOrBuilder(
+      int index) {
+    return teamAssociations_.get(index);
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -617,6 +1667,9 @@ public final class User extends com.google.protobuf.GeneratedMessage
     if (((bitField0_ & 0x00000040) != 0)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 9, ordersUiLocalTimeZone_);
     }
+    for (int i = 0; i < teamAssociations_.size(); i++) {
+      output.writeMessage(30, teamAssociations_.get(i));
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -649,6 +1702,10 @@ public final class User extends com.google.protobuf.GeneratedMessage
     }
     if (((bitField0_ & 0x00000040) != 0)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(9, ordersUiLocalTimeZone_);
+    }
+    for (int i = 0; i < teamAssociations_.size(); i++) {
+      size +=
+          com.google.protobuf.CodedOutputStream.computeMessageSize(30, teamAssociations_.get(i));
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -694,6 +1751,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
     if (hasOrdersUiLocalTimeZone()) {
       if (!getOrdersUiLocalTimeZone().equals(other.getOrdersUiLocalTimeZone())) return false;
     }
+    if (!getTeamAssociationsList().equals(other.getTeamAssociationsList())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -734,6 +1792,10 @@ public final class User extends com.google.protobuf.GeneratedMessage
     if (hasOrdersUiLocalTimeZone()) {
       hash = (37 * hash) + ORDERS_UI_LOCAL_TIME_ZONE_FIELD_NUMBER;
       hash = (53 * hash) + getOrdersUiLocalTimeZone().hashCode();
+    }
+    if (getTeamAssociationsCount() > 0) {
+      hash = (37 * hash) + TEAM_ASSOCIATIONS_FIELD_NUMBER;
+      hash = (53 * hash) + getTeamAssociationsList().hashCode();
     }
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
@@ -882,6 +1944,13 @@ public final class User extends com.google.protobuf.GeneratedMessage
       externalId_ = "";
       serviceAccount_ = false;
       ordersUiLocalTimeZone_ = "";
+      if (teamAssociationsBuilder_ == null) {
+        teamAssociations_ = java.util.Collections.emptyList();
+      } else {
+        teamAssociations_ = null;
+        teamAssociationsBuilder_.clear();
+      }
+      bitField0_ = (bitField0_ & ~0x00000100);
       return this;
     }
 
@@ -908,11 +1977,24 @@ public final class User extends com.google.protobuf.GeneratedMessage
     @java.lang.Override
     public com.google.ads.admanager.v1.User buildPartial() {
       com.google.ads.admanager.v1.User result = new com.google.ads.admanager.v1.User(this);
+      buildPartialRepeatedFields(result);
       if (bitField0_ != 0) {
         buildPartial0(result);
       }
       onBuilt();
       return result;
+    }
+
+    private void buildPartialRepeatedFields(com.google.ads.admanager.v1.User result) {
+      if (teamAssociationsBuilder_ == null) {
+        if (((bitField0_ & 0x00000100) != 0)) {
+          teamAssociations_ = java.util.Collections.unmodifiableList(teamAssociations_);
+          bitField0_ = (bitField0_ & ~0x00000100);
+        }
+        result.teamAssociations_ = teamAssociations_;
+      } else {
+        result.teamAssociations_ = teamAssociationsBuilder_.build();
+      }
     }
 
     private void buildPartial0(com.google.ads.admanager.v1.User result) {
@@ -1000,6 +2082,33 @@ public final class User extends com.google.protobuf.GeneratedMessage
         bitField0_ |= 0x00000080;
         onChanged();
       }
+      if (teamAssociationsBuilder_ == null) {
+        if (!other.teamAssociations_.isEmpty()) {
+          if (teamAssociations_.isEmpty()) {
+            teamAssociations_ = other.teamAssociations_;
+            bitField0_ = (bitField0_ & ~0x00000100);
+          } else {
+            ensureTeamAssociationsIsMutable();
+            teamAssociations_.addAll(other.teamAssociations_);
+          }
+          onChanged();
+        }
+      } else {
+        if (!other.teamAssociations_.isEmpty()) {
+          if (teamAssociationsBuilder_.isEmpty()) {
+            teamAssociationsBuilder_.dispose();
+            teamAssociationsBuilder_ = null;
+            teamAssociations_ = other.teamAssociations_;
+            bitField0_ = (bitField0_ & ~0x00000100);
+            teamAssociationsBuilder_ =
+                com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders
+                    ? internalGetTeamAssociationsFieldBuilder()
+                    : null;
+          } else {
+            teamAssociationsBuilder_.addAllMessages(other.teamAssociations_);
+          }
+        }
+      }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
       return this;
@@ -1074,6 +2183,20 @@ public final class User extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000080;
                 break;
               } // case 74
+            case 242:
+              {
+                com.google.ads.admanager.v1.User.TeamAssociation m =
+                    input.readMessage(
+                        com.google.ads.admanager.v1.User.TeamAssociation.parser(),
+                        extensionRegistry);
+                if (teamAssociationsBuilder_ == null) {
+                  ensureTeamAssociationsIsMutable();
+                  teamAssociations_.add(m);
+                } else {
+                  teamAssociationsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 242
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -2055,6 +3178,420 @@ public final class User extends com.google.protobuf.GeneratedMessage
       bitField0_ |= 0x00000080;
       onChanged();
       return this;
+    }
+
+    private java.util.List<com.google.ads.admanager.v1.User.TeamAssociation> teamAssociations_ =
+        java.util.Collections.emptyList();
+
+    private void ensureTeamAssociationsIsMutable() {
+      if (!((bitField0_ & 0x00000100) != 0)) {
+        teamAssociations_ =
+            new java.util.ArrayList<com.google.ads.admanager.v1.User.TeamAssociation>(
+                teamAssociations_);
+        bitField0_ |= 0x00000100;
+      }
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.ads.admanager.v1.User.TeamAssociation,
+            com.google.ads.admanager.v1.User.TeamAssociation.Builder,
+            com.google.ads.admanager.v1.User.TeamAssociationOrBuilder>
+        teamAssociationsBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<com.google.ads.admanager.v1.User.TeamAssociation>
+        getTeamAssociationsList() {
+      if (teamAssociationsBuilder_ == null) {
+        return java.util.Collections.unmodifiableList(teamAssociations_);
+      } else {
+        return teamAssociationsBuilder_.getMessageList();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public int getTeamAssociationsCount() {
+      if (teamAssociationsBuilder_ == null) {
+        return teamAssociations_.size();
+      } else {
+        return teamAssociationsBuilder_.getCount();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.User.TeamAssociation getTeamAssociations(int index) {
+      if (teamAssociationsBuilder_ == null) {
+        return teamAssociations_.get(index);
+      } else {
+        return teamAssociationsBuilder_.getMessage(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setTeamAssociations(
+        int index, com.google.ads.admanager.v1.User.TeamAssociation value) {
+      if (teamAssociationsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureTeamAssociationsIsMutable();
+        teamAssociations_.set(index, value);
+        onChanged();
+      } else {
+        teamAssociationsBuilder_.setMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setTeamAssociations(
+        int index, com.google.ads.admanager.v1.User.TeamAssociation.Builder builderForValue) {
+      if (teamAssociationsBuilder_ == null) {
+        ensureTeamAssociationsIsMutable();
+        teamAssociations_.set(index, builderForValue.build());
+        onChanged();
+      } else {
+        teamAssociationsBuilder_.setMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addTeamAssociations(com.google.ads.admanager.v1.User.TeamAssociation value) {
+      if (teamAssociationsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureTeamAssociationsIsMutable();
+        teamAssociations_.add(value);
+        onChanged();
+      } else {
+        teamAssociationsBuilder_.addMessage(value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addTeamAssociations(
+        int index, com.google.ads.admanager.v1.User.TeamAssociation value) {
+      if (teamAssociationsBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        ensureTeamAssociationsIsMutable();
+        teamAssociations_.add(index, value);
+        onChanged();
+      } else {
+        teamAssociationsBuilder_.addMessage(index, value);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addTeamAssociations(
+        com.google.ads.admanager.v1.User.TeamAssociation.Builder builderForValue) {
+      if (teamAssociationsBuilder_ == null) {
+        ensureTeamAssociationsIsMutable();
+        teamAssociations_.add(builderForValue.build());
+        onChanged();
+      } else {
+        teamAssociationsBuilder_.addMessage(builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addTeamAssociations(
+        int index, com.google.ads.admanager.v1.User.TeamAssociation.Builder builderForValue) {
+      if (teamAssociationsBuilder_ == null) {
+        ensureTeamAssociationsIsMutable();
+        teamAssociations_.add(index, builderForValue.build());
+        onChanged();
+      } else {
+        teamAssociationsBuilder_.addMessage(index, builderForValue.build());
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder addAllTeamAssociations(
+        java.lang.Iterable<? extends com.google.ads.admanager.v1.User.TeamAssociation> values) {
+      if (teamAssociationsBuilder_ == null) {
+        ensureTeamAssociationsIsMutable();
+        com.google.protobuf.AbstractMessageLite.Builder.addAll(values, teamAssociations_);
+        onChanged();
+      } else {
+        teamAssociationsBuilder_.addAllMessages(values);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearTeamAssociations() {
+      if (teamAssociationsBuilder_ == null) {
+        teamAssociations_ = java.util.Collections.emptyList();
+        bitField0_ = (bitField0_ & ~0x00000100);
+        onChanged();
+      } else {
+        teamAssociationsBuilder_.clear();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder removeTeamAssociations(int index) {
+      if (teamAssociationsBuilder_ == null) {
+        ensureTeamAssociationsIsMutable();
+        teamAssociations_.remove(index);
+        onChanged();
+      } else {
+        teamAssociationsBuilder_.remove(index);
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.User.TeamAssociation.Builder getTeamAssociationsBuilder(
+        int index) {
+      return internalGetTeamAssociationsFieldBuilder().getBuilder(index);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.User.TeamAssociationOrBuilder getTeamAssociationsOrBuilder(
+        int index) {
+      if (teamAssociationsBuilder_ == null) {
+        return teamAssociations_.get(index);
+      } else {
+        return teamAssociationsBuilder_.getMessageOrBuilder(index);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<? extends com.google.ads.admanager.v1.User.TeamAssociationOrBuilder>
+        getTeamAssociationsOrBuilderList() {
+      if (teamAssociationsBuilder_ != null) {
+        return teamAssociationsBuilder_.getMessageOrBuilderList();
+      } else {
+        return java.util.Collections.unmodifiableList(teamAssociations_);
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.User.TeamAssociation.Builder addTeamAssociationsBuilder() {
+      return internalGetTeamAssociationsFieldBuilder()
+          .addBuilder(com.google.ads.admanager.v1.User.TeamAssociation.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.ads.admanager.v1.User.TeamAssociation.Builder addTeamAssociationsBuilder(
+        int index) {
+      return internalGetTeamAssociationsFieldBuilder()
+          .addBuilder(index, com.google.ads.admanager.v1.User.TeamAssociation.getDefaultInstance());
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The teams that the User is associated with.
+     * </pre>
+     *
+     * <code>
+     * repeated .google.ads.admanager.v1.User.TeamAssociation team_associations = 30 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public java.util.List<com.google.ads.admanager.v1.User.TeamAssociation.Builder>
+        getTeamAssociationsBuilderList() {
+      return internalGetTeamAssociationsFieldBuilder().getBuilderList();
+    }
+
+    private com.google.protobuf.RepeatedFieldBuilder<
+            com.google.ads.admanager.v1.User.TeamAssociation,
+            com.google.ads.admanager.v1.User.TeamAssociation.Builder,
+            com.google.ads.admanager.v1.User.TeamAssociationOrBuilder>
+        internalGetTeamAssociationsFieldBuilder() {
+      if (teamAssociationsBuilder_ == null) {
+        teamAssociationsBuilder_ =
+            new com.google.protobuf.RepeatedFieldBuilder<
+                com.google.ads.admanager.v1.User.TeamAssociation,
+                com.google.ads.admanager.v1.User.TeamAssociation.Builder,
+                com.google.ads.admanager.v1.User.TeamAssociationOrBuilder>(
+                teamAssociations_,
+                ((bitField0_ & 0x00000100) != 0),
+                getParentForChildren(),
+                isClean());
+        teamAssociations_ = null;
+      }
+      return teamAssociationsBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.ads.admanager.v1.User)

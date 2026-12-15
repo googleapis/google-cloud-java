@@ -42,6 +42,10 @@ jobs:
     name: Build
     runs-on: ubuntu-26.04
     timeout-minutes: 90
+    permissions:
+      contents: read
+      # Required to request a GitHub OIDC token for SonarQube Cloud secretless analysis
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -65,6 +69,13 @@ jobs:
         env:
           BUILD_SUBDIR: sdk-platform-java
           JOB_TYPE: install
+      # Request a short-lived, project-scoped SonarQube Cloud token via GitHub OIDC
+      - name: Authenticate with SonarQube Cloud
+        id: sonar-auth
+        uses: SonarSource/sonarqube-auth-action@b372e2c2930aadfcc4f4399446da1e12772709ad # v1.2.0
+        with:
+          project-key: googleapis_google-cloud-java_generator
+          export-env: false
       # Intentionally do not run the Env Var Tests (no -PenvVarTests) as setting the Env Var
       # may alter the results for other tests that use Env Var in the logic. Adding a Sonar
       # step for a few tests (env var tests) may be overkill and should be better covered
@@ -73,7 +84,7 @@ jobs:
         working-directory: sdk-platform-java
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}  # Needed to get PR information, if any
-          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN_FOR_GENERATOR }}
+          SONAR_TOKEN: ${{ steps.sonar-auth.outputs.sonar-token }}
         run: |
           mvn -B verify -Pquick-build -Djacoco.skip=false \
               -Penable-integration-tests \

@@ -410,7 +410,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a `CustomTargetingKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCustomTargetingKey(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Retrieves a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -585,7 +592,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `CustomTargetingKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCustomTargetingKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Lists `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -733,7 +747,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `CustomTargetingKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createCustomTargetingKey(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Creates a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -872,7 +893,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates `CustomTargetingKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchCreateCustomTargetingKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Creates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -975,7 +1003,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `CustomTargetingKey` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateCustomTargetingKey(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Updates a `CustomTargetingKey` object.
    *
    * <p>Sample code:
    *
@@ -1114,7 +1149,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `CustomTargetingKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchUpdateCustomTargetingKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Batch updates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -1252,7 +1294,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch activates `CustomTargetingKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchActivateCustomTargetingKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Batch activates `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *
@@ -1390,7 +1439,14 @@ public class CustomTargetingKeyServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `CustomTargetingKey` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchDeactivateCustomTargetingKeys(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link CustomTargetingKeyServiceSettings}.
+   *
+   * <p>Deactivates a list of `CustomTargetingKey` objects.
    *
    * <p>Sample code:
    *

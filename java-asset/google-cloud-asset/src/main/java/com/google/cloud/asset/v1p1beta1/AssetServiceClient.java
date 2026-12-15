@@ -356,7 +356,14 @@ public class AssetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches all the resources within a given accessible Resource Manager scope
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchAllResources(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AssetServiceSettings}.
+   *
+   * <p>Searches all the resources within a given accessible Resource Manager scope
    * (project/folder/organization). This RPC gives callers especially administrators the ability to
    * search all the resources within a scope, even if they don't have `.get` permission of all the
    * resources. Callers should have `cloudasset.assets.searchAllResources` permission on the
@@ -529,7 +536,14 @@ public class AssetServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches all the IAM policies within a given accessible Resource Manager scope
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchAllIamPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AssetServiceSettings}.
+   *
+   * <p>Searches all the IAM policies within a given accessible Resource Manager scope
    * (project/folder/organization). This RPC gives callers especially administrators the ability to
    * search all the IAM policies within a scope, even if they don't have `.getIamPolicy` permission
    * of all the IAM policies. Callers should have `cloudasset.assets.searchAllIamPolicies`

@@ -237,7 +237,13 @@ public class AclConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Default ACL configuration for use in a location of a customer's project. Updates will only
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAclConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AclConfigServiceSettings}.
+   *
+   * <p>Default ACL configuration for use in a location of a customer's project. Updates will only
    * reflect to new data stores. Existing data stores will still use the old value.
    *
    * <p>Sample code:
@@ -353,7 +359,13 @@ public class AclConfigServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the [AclConfig][google.cloud.discoveryengine.v1.AclConfig].
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAclConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AclConfigServiceSettings}.
+   *
+   * <p>Gets the [AclConfig][google.cloud.discoveryengine.v1.AclConfig].
    *
    * <p>Sample code:
    *

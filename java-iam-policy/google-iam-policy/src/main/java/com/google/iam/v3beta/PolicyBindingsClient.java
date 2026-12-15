@@ -344,6 +344,16 @@ public class PolicyBindingsClient implements BackgroundResource {
    * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -379,7 +389,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    *     final component of the policy binding's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> createPolicyBindingAsync(
       @Nullable FolderLocationName parent, PolicyBinding policyBinding, String policyBindingId) {
@@ -397,6 +406,16 @@ public class PolicyBindingsClient implements BackgroundResource {
    * Creates a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -433,7 +452,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    *     final component of the policy binding's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> createPolicyBindingAsync(
       @Nullable LocationName parent, PolicyBinding policyBinding, String policyBindingId) {
@@ -451,6 +469,16 @@ public class PolicyBindingsClient implements BackgroundResource {
    * Creates a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -487,7 +515,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    *     final component of the policy binding's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> createPolicyBindingAsync(
       @Nullable OrganizationLocationName parent,
@@ -507,6 +534,16 @@ public class PolicyBindingsClient implements BackgroundResource {
    * Creates a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -543,7 +580,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    *     final component of the policy binding's resource name.
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> createPolicyBindingAsync(
       String parent, PolicyBinding policyBinding, String policyBindingId) {
@@ -561,6 +597,16 @@ public class PolicyBindingsClient implements BackgroundResource {
    * Creates a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -583,7 +629,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> createPolicyBindingAsync(
       CreatePolicyBindingRequest request) {
@@ -592,7 +637,16 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a policy binding and returns a long-running operation. Callers will need the IAM
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createPolicyBindingAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBindingsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
    *
@@ -626,7 +680,15 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a policy binding and returns a long-running operation. Callers will need the IAM
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createPolicyBindingAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBindingsSettings}.
+   *
+   * <p>Creates a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on both the policy and target. After the binding is created, the policy is applied
    * to the target.
    *
@@ -764,7 +826,14 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a policy binding.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPolicyBinding(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PolicyBindingsSettings}.
+   *
+   * <p>Gets a policy binding.
    *
    * <p>Sample code:
    *
@@ -799,6 +868,16 @@ public class PolicyBindingsClient implements BackgroundResource {
    * permissions on the policy and target in the binding to update. Target and policy are immutable
    * and cannot be updated.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -818,7 +897,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    * @param policyBinding Required. The policy binding to update.
    *     <p>The policy binding's `name` field is used to identify the policy binding to update.
    * @param updateMask Optional. The list of fields to update
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> updatePolicyBindingAsync(
       PolicyBinding policyBinding, FieldMask updateMask) {
@@ -835,6 +913,16 @@ public class PolicyBindingsClient implements BackgroundResource {
    * Updates a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on the policy and target in the binding to update. Target and policy are immutable
    * and cannot be updated.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -856,7 +944,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<PolicyBinding, OperationMetadata> updatePolicyBindingAsync(
       UpdatePolicyBindingRequest request) {
@@ -865,7 +952,16 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a policy binding and returns a long-running operation. Callers will need the IAM
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updatePolicyBindingAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBindingsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on the policy and target in the binding to update. Target and policy are immutable
    * and cannot be updated.
    *
@@ -898,7 +994,15 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a policy binding and returns a long-running operation. Callers will need the IAM
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updatePolicyBindingAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBindingsSettings}.
+   *
+   * <p>Updates a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on the policy and target in the binding to update. Target and policy are immutable
    * and cannot be updated.
    *
@@ -934,6 +1038,16 @@ public class PolicyBindingsClient implements BackgroundResource {
    * permissions on both the policy and target. After the binding is deleted, the policy no longer
    * applies to the target.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -958,8 +1072,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    *       <li>`folders/{folder_id}/locations/{location}/policyBindings/{policy_binding_id}`
    *       <li>`organizations/{organization_id}/locations/{location}/policyBindings/{policy_binding_id}`
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePolicyBindingAsync(
       @Nullable PolicyBindingName name) {
@@ -975,6 +1087,16 @@ public class PolicyBindingsClient implements BackgroundResource {
    * Deletes a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on both the policy and target. After the binding is deleted, the policy no longer
    * applies to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1001,8 +1123,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    *       <li>`folders/{folder_id}/locations/{location}/policyBindings/{policy_binding_id}`
    *       <li>`organizations/{organization_id}/locations/{location}/policyBindings/{policy_binding_id}`
    *     </ul>
-   *
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePolicyBindingAsync(String name) {
     DeletePolicyBindingRequest request =
@@ -1015,6 +1135,16 @@ public class PolicyBindingsClient implements BackgroundResource {
    * Deletes a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on both the policy and target. After the binding is deleted, the policy no longer
    * applies to the target.
+   *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
    *
    * <p>Sample code:
    *
@@ -1039,7 +1169,6 @@ public class PolicyBindingsClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deletePolicyBindingAsync(
       DeletePolicyBindingRequest request) {
@@ -1048,7 +1177,16 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a policy binding and returns a long-running operation. Callers will need the IAM
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deletePolicyBindingAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBindingsSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on both the policy and target. After the binding is deleted, the policy no longer
    * applies to the target.
    *
@@ -1084,7 +1222,15 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a policy binding and returns a long-running operation. Callers will need the IAM
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deletePolicyBindingAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * PolicyBindingsSettings}.
+   *
+   * <p>Deletes a policy binding and returns a long-running operation. Callers will need the IAM
    * permissions on both the policy and target. After the binding is deleted, the policy no longer
    * applies to the target.
    *
@@ -1343,7 +1489,14 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists policy bindings.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPolicyBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PolicyBindingsSettings}.
+   *
+   * <p>Lists policy bindings.
    *
    * <p>Sample code:
    *
@@ -1673,7 +1826,15 @@ public class PolicyBindingsClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search policy bindings by target. Returns all policy binding objects bound directly to target.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchTargetPolicyBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PolicyBindingsSettings}.
+   *
+   * <p>Search policy bindings by target. Returns all policy binding objects bound directly to
+   * target.
    *
    * <p>Sample code:
    *

@@ -414,90 +414,121 @@ public interface CdnSecurityPolicyOrBuilder
    *
    *
    * <pre>
-   * Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-   * be used to validate signed requests from DAI to ingest content.
+   * Optional. Deprecated: Cloud Media CDN is no longer supported.
+   *
+   * The name of the EdgeCacheKeyset on the Media CDN config that will be used
+   * to validate signed requests from DAI to ingest content.
    * </pre>
    *
-   * <code>optional string keyset = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>optional string keyset = 10 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.keyset is deprecated. See
+   *     google/ads/admanager/v1/cdn_config_messages.proto;l=140
    * @return Whether the keyset field is set.
    */
+  @java.lang.Deprecated
   boolean hasKeyset();
 
   /**
    *
    *
    * <pre>
-   * Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-   * be used to validate signed requests from DAI to ingest content.
+   * Optional. Deprecated: Cloud Media CDN is no longer supported.
+   *
+   * The name of the EdgeCacheKeyset on the Media CDN config that will be used
+   * to validate signed requests from DAI to ingest content.
    * </pre>
    *
-   * <code>optional string keyset = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>optional string keyset = 10 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.keyset is deprecated. See
+   *     google/ads/admanager/v1/cdn_config_messages.proto;l=140
    * @return The keyset.
    */
+  @java.lang.Deprecated
   java.lang.String getKeyset();
 
   /**
    *
    *
    * <pre>
-   * Optional. The name of the EdgeCacheKeyset on the Media CDN config that will
-   * be used to validate signed requests from DAI to ingest content.
+   * Optional. Deprecated: Cloud Media CDN is no longer supported.
+   *
+   * The name of the EdgeCacheKeyset on the Media CDN config that will be used
+   * to validate signed requests from DAI to ingest content.
    * </pre>
    *
-   * <code>optional string keyset = 10 [(.google.api.field_behavior) = OPTIONAL];</code>
+   * <code>optional string keyset = 10 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
+   * </code>
    *
+   * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.keyset is deprecated. See
+   *     google/ads/admanager/v1/cdn_config_messages.proto;l=140
    * @return The bytes for keyset.
    */
+  @java.lang.Deprecated
   com.google.protobuf.ByteString getKeysetBytes();
 
   /**
    *
    *
    * <pre>
-   * Optional. The duration for which a request signed with a short token
+   * Optional. Deprecated: Cloud Media CDN is no longer supported.
+   *
+   * The duration for which a request signed with a short token
    * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
    * been set in the Media CDN config.
    * </pre>
    *
    * <code>
-   * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.signed_request_expiration_ttl is
+   *     deprecated. See google/ads/admanager/v1/cdn_config_messages.proto;l=148
    * @return Whether the signedRequestExpirationTtl field is set.
    */
+  @java.lang.Deprecated
   boolean hasSignedRequestExpirationTtl();
 
   /**
    *
    *
    * <pre>
-   * Optional. The duration for which a request signed with a short token
+   * Optional. Deprecated: Cloud Media CDN is no longer supported.
+   *
+   * The duration for which a request signed with a short token
    * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
    * been set in the Media CDN config.
    * </pre>
    *
    * <code>
-   * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    *
+   * @deprecated google.ads.admanager.v1.CdnSecurityPolicy.signed_request_expiration_ttl is
+   *     deprecated. See google/ads/admanager/v1/cdn_config_messages.proto;l=148
    * @return The signedRequestExpirationTtl.
    */
+  @java.lang.Deprecated
   com.google.protobuf.Duration getSignedRequestExpirationTtl();
 
   /**
    *
    *
    * <pre>
-   * Optional. The duration for which a request signed with a short token
+   * Optional. Deprecated: Cloud Media CDN is no longer supported.
+   *
+   * The duration for which a request signed with a short token
    * will be valid. Only required if `signedRequestMaximumExpirationTtl` has
    * been set in the Media CDN config.
    * </pre>
    *
    * <code>
-   * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [(.google.api.field_behavior) = OPTIONAL];
+   * optional .google.protobuf.Duration signed_request_expiration_ttl = 11 [deprecated = true, (.google.api.field_behavior) = OPTIONAL];
    * </code>
    */
+  @java.lang.Deprecated
   com.google.protobuf.DurationOrBuilder getSignedRequestExpirationTtlOrBuilder();
 }

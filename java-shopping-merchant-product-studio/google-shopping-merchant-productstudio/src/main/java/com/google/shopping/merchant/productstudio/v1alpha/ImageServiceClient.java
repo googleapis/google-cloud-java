@@ -292,8 +292,16 @@ public class ImageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * GenerateProductImageBackground generates a new image where the background of the original image
-   * is replaced by an AI generated scene based on provided product information and a text prompt.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateProductImageBackground(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ImageServiceSettings}.
+   *
+   * <p>GenerateProductImageBackground generates a new image where the background of the original
+   * image is replaced by an AI generated scene based on provided product information and a text
+   * prompt.
    *
    * <p>Sample code:
    *
@@ -390,8 +398,15 @@ public class ImageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * RemoveProductImageBackground generates a new image where the background of the original image
-   * is removed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * removeProductImageBackground(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ImageServiceSettings}.
+   *
+   * <p>RemoveProductImageBackground generates a new image where the background of the original
+   * image is removed.
    *
    * <p>Sample code:
    *
@@ -484,7 +499,14 @@ public class ImageServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * UpscaleProductImage generates a new image where the resolution of the original image is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code upscaleProductImage(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ImageServiceSettings}.
+   *
+   * <p>UpscaleProductImage generates a new image where the resolution of the original image is
    * enhanced.
    *
    * <p>Sample code:

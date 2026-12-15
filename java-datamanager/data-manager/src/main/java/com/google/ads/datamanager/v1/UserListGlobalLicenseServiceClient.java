@@ -410,7 +410,14 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a user list global license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * createUserListGlobalLicense(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListGlobalLicenseServiceSettings}.
+   *
+   * <p>Creates a user list global license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -519,7 +526,14 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a user list global license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateUserListGlobalLicense(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListGlobalLicenseServiceSettings}.
+   *
+   * <p>Updates a user list global license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -658,7 +672,14 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a user list global license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getUserListGlobalLicense(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListGlobalLicenseServiceSettings}.
+   *
+   * <p>Retrieves a user list global license.
    *
    * <p>This feature is only available to data partners.
    *
@@ -842,7 +863,14 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all user list global licenses owned by the parent account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserListGlobalLicenses(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListGlobalLicenseServiceSettings}.
+   *
+   * <p>Lists all user list global licenses owned by the parent account.
    *
    * <p>This feature is only available to data partners.
    *
@@ -1061,7 +1089,14 @@ public class UserListGlobalLicenseServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all customer info for a user list global license.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listUserListGlobalLicenseCustomerInfos(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link UserListGlobalLicenseServiceSettings}.
+   *
+   * <p>Lists all customer info for a user list global license.
    *
    * <p>This feature is only available to data partners.
    *

@@ -27,19 +27,39 @@ import com.google.cloud.bigquery.FieldValue;
 import com.google.cloud.bigquery.FieldValue.Attribute;
 import com.google.cloud.bigquery.FieldValueList;
 import com.google.cloud.bigquery.StandardSQLTypeName;
+import io.grpc.Metadata;
+import io.grpc.ServerCall;
+import io.grpc.ServerCallHandler;
+import io.grpc.ServerInterceptor;
+import io.grpc.netty.shaded.io.grpc.netty.GrpcSslContexts;
+import io.grpc.netty.shaded.io.netty.handler.ssl.SslContext;
+import io.grpc.netty.shaded.io.netty.handler.ssl.SslContextBuilder;
+import java.io.BufferedReader;
 import java.io.File;
 import java.io.IOException;
 import java.io.InputStream;
+import java.io.InputStreamReader;
+import java.io.OutputStream;
+import java.net.InetAddress;
+import java.net.ServerSocket;
+import java.net.Socket;
 import java.net.URISyntaxException;
 import java.net.URL;
+import java.nio.charset.StandardCharsets;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Base64;
 import java.util.Date;
+import java.util.Locale;
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
 import java.util.concurrent.TimeUnit;
+import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
 import javax.net.ssl.KeyManagerFactory;
 import javax.net.ssl.SSLContext;
@@ -223,9 +243,135 @@ public class TestUtilities {
     return serverSslContext;
   }
 
+  public static SslContext createLocalhostGrpcServerSslContext()
+      throws IOException, GeneralSecurityException {
+    return GrpcSslContexts.configure(SslContextBuilder.forServer(loadLocalhostKeyManagerFactory()))
+        .build();
+  }
+
   public static GoogleCredentials createTokenCredentials(String tokenValue) {
     return GoogleCredentials.create(
         new AccessToken(
             tokenValue, new Date(System.currentTimeMillis() + TimeUnit.HOURS.toMillis(1))));
+  }
+
+  public static ServerInterceptor createAuthorizationCapturingInterceptor(
+      AtomicReference<String> capturedAuthHeader) {
+    return new ServerInterceptor() {
+      @Override
+      public <ReqT, RespT> ServerCall.Listener<ReqT> interceptCall(
+          ServerCall<ReqT, RespT> call, Metadata headers, ServerCallHandler<ReqT, RespT> next) {
+        capturedAuthHeader.set(
+            headers.get(Metadata.Key.of("authorization", Metadata.ASCII_STRING_MARSHALLER)));
+        return next.startCall(call, headers);
+      }
+    };
+  }
+
+  /** Loopback HTTP CONNECT tunnel proxy for testing TLS and optional Basic proxy auth. */
+  public static final class LoopbackConnectProxy implements AutoCloseable {
+    private final ServerSocket serverSocket;
+    private final ExecutorService executor = Executors.newCachedThreadPool();
+    private final AtomicInteger connectCount = new AtomicInteger(0);
+    private final String expectedBasicAuthHeader;
+
+    public LoopbackConnectProxy(String expectedUser, String expectedPassword) throws IOException {
+      this.serverSocket = new ServerSocket(0, 16, InetAddress.getLoopbackAddress());
+      this.expectedBasicAuthHeader =
+          (expectedUser != null && expectedPassword != null)
+              ? "Basic "
+                  + Base64.getEncoder()
+                      .encodeToString(
+                          (expectedUser + ":" + expectedPassword).getBytes(StandardCharsets.UTF_8))
+              : null;
+      executor.submit(this::acceptLoop);
+    }
+
+    public int getPort() {
+      return serverSocket.getLocalPort();
+    }
+
+    public int getConnectCount() {
+      return connectCount.get();
+    }
+
+    private void acceptLoop() {
+      while (!serverSocket.isClosed()) {
+        try {
+          Socket clientSocket = serverSocket.accept();
+          executor.submit(() -> handleTunnel(clientSocket));
+        } catch (IOException ignored) {
+          break;
+        }
+      }
+    }
+
+    private void handleTunnel(Socket clientSocket) {
+      try (Socket client = clientSocket) {
+        BufferedReader reader =
+            new BufferedReader(
+                new InputStreamReader(client.getInputStream(), StandardCharsets.US_ASCII));
+        String requestLine = reader.readLine();
+        if (requestLine == null || !requestLine.startsWith("CONNECT ")) {
+          return;
+        }
+        String target = requestLine.split(" ")[1];
+        String proxyAuthHeader = null;
+        String line;
+        while ((line = reader.readLine()) != null && !line.isEmpty()) {
+          if (line.toLowerCase(Locale.ROOT).startsWith("proxy-authorization:")) {
+            proxyAuthHeader = line.substring(line.indexOf(':') + 1).trim();
+          }
+        }
+        OutputStream clientOut = client.getOutputStream();
+        if (expectedBasicAuthHeader != null && !expectedBasicAuthHeader.equals(proxyAuthHeader)) {
+          clientOut.write(
+              ("HTTP/1.1 407 Proxy Authentication Required\r\n"
+                      + "Proxy-Authenticate: Basic realm=\"test\"\r\n"
+                      + "Content-Length: 0\r\n\r\n")
+                  .getBytes(StandardCharsets.US_ASCII));
+          clientOut.flush();
+          return;
+        }
+        int colon = target.lastIndexOf(':');
+        String targetHost = target.substring(0, colon);
+        int targetPort = Integer.parseInt(target.substring(colon + 1));
+        connectCount.incrementAndGet();
+
+        try (Socket upstream = new Socket(targetHost, targetPort)) {
+          clientOut.write(
+              "HTTP/1.1 200 Connection Established\r\n\r\n".getBytes(StandardCharsets.US_ASCII));
+          clientOut.flush();
+          Thread c2u = new Thread(() -> pipe(client, upstream));
+          c2u.setDaemon(true);
+          c2u.start();
+          pipe(upstream, client);
+          c2u.join(2000);
+        }
+      } catch (Exception ignored) {
+        // Tunnel closed by client or test teardown.
+      }
+    }
+
+    private static void pipe(Socket inSocket, Socket outSocket) {
+      try {
+        InputStream in = inSocket.getInputStream();
+        OutputStream out = outSocket.getOutputStream();
+        byte[] buf = new byte[8192];
+        int read;
+        while ((read = in.read(buf)) != -1) {
+          out.write(buf, 0, read);
+          out.flush();
+        }
+      } catch (IOException ignored) {
+        // Expected on close.
+      }
+    }
+
+    @Override
+    public void close() throws IOException {
+      serverSocket.close();
+      executor.shutdownNow();
+    }
   }
 }

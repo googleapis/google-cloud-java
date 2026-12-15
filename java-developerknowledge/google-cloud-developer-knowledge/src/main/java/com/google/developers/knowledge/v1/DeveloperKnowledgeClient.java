@@ -350,7 +350,14 @@ public class DeveloperKnowledgeClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Searches for developer knowledge across Google's developer documentation. Returns
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchDocumentChunks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperKnowledgeSettings}.
+   *
+   * <p>Searches for developer knowledge across Google's developer documentation. Returns
    * [DocumentChunk][google.developers.knowledge.v1.DocumentChunk]s based on the user's query. There
    * may be many chunks from the same [Document][google.developers.knowledge.v1.Document]. To
    * retrieve full documents, use
@@ -490,7 +497,13 @@ public class DeveloperKnowledgeClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a single document with its full Markdown content.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDocument(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeveloperKnowledgeSettings}.
+   *
+   * <p>Retrieves a single document with its full Markdown content.
    *
    * <p>Sample code:
    *
@@ -548,7 +561,14 @@ public class DeveloperKnowledgeClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves multiple documents, each with its full Markdown content.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchGetDocuments(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link DeveloperKnowledgeSettings}.
+   *
+   * <p>Retrieves multiple documents, each with its full Markdown content.
    *
    * <p>Sample code:
    *
@@ -607,7 +627,13 @@ public class DeveloperKnowledgeClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Answers a query using grounded generation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code answerQuery(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link DeveloperKnowledgeSettings}.
+   *
+   * <p>Answers a query using grounded generation.
    *
    * <p>Sample code:
    *

@@ -277,7 +277,13 @@ public class TextToSpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns a list of Voice supported for synthesis.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code listVoices(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link TextToSpeechSettings}.
+   *
+   * <p>Returns a list of Voice supported for synthesis.
    *
    * <p>Sample code:
    *
@@ -372,7 +378,14 @@ public class TextToSpeechClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Synthesizes speech synchronously: receive results after all text input has been processed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code synthesizeSpeech(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link TextToSpeechSettings}.
+   *
+   * <p>Synthesizes speech synchronously: receive results after all text input has been processed.
    *
    * <p>Sample code:
    *

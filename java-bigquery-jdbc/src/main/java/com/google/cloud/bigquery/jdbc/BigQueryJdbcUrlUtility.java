@@ -53,6 +53,7 @@ final class BigQueryJdbcUrlUtility {
   static final String DESTINATION_DATASET_EXPIRATION_TIME_PROPERTY_NAME =
       "LargeResultsDatasetExpirationTime";
   static final long DEFAULT_DESTINATION_DATASET_EXPIRATION_TIME_VALUE = 3600000L;
+  static final long MIN_DESTINATION_DATASET_EXPIRATION_TIME_VALUE = 3600000L;
   static final boolean DEFAULT_ALLOW_LARGE_RESULTS = true;
   static final String QUERY_DIALECT_PROPERTY_NAME = "QueryDialect";
   static final String DEFAULT_QUERY_DIALECT_VALUE = "SQL";

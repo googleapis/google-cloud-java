@@ -385,8 +385,15 @@ public class BigQueryWriteClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a write stream to the given table. Additionally, every table has a special stream named
-   * '_default' to which data can be written. This stream doesn't need to be created using
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createWriteStream(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BigQueryWriteSettings}.
+   *
+   * <p>Creates a write stream to the given table. Additionally, every table has a special stream
+   * named '_default' to which data can be written. This stream doesn't need to be created using
    * CreateWriteStream. It is a stream that can be used simultaneously by any number of clients.
    * Data written to this stream is considered committed as soon as an acknowledgement is received.
    *
@@ -570,7 +577,13 @@ public class BigQueryWriteClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a write stream.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getWriteStream(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BigQueryWriteSettings}.
+   *
+   * <p>Gets information about a write stream.
    *
    * <p>Sample code:
    *
@@ -690,7 +703,14 @@ public class BigQueryWriteClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Finalize a write stream so that no new data can be appended to the stream. Finalize is not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code finalizeWriteStream(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BigQueryWriteSettings}.
+   *
+   * <p>Finalize a write stream so that no new data can be appended to the stream. Finalize is not
    * supported on the '_default' stream.
    *
    * <p>Sample code:
@@ -821,7 +841,14 @@ public class BigQueryWriteClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Atomically commits a group of `PENDING` streams that belong to the same `parent` table.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCommitWriteStreams(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link BigQueryWriteSettings}.
+   *
+   * <p>Atomically commits a group of `PENDING` streams that belong to the same `parent` table.
    *
    * <p>Streams must be finalized before commit and cannot be committed multiple times. Once a
    * stream is committed, data in the stream becomes available for read operations.
@@ -959,7 +986,13 @@ public class BigQueryWriteClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Flushes rows to a BUFFERED stream.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code flushRows(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link BigQueryWriteSettings}.
+   *
+   * <p>Flushes rows to a BUFFERED stream.
    *
    * <p>If users are appending rows to BUFFERED stream, flush operation is required in order for the
    * rows to become available for reading. A Flush operation flushes up to any previously flushed

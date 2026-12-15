@@ -239,8 +239,14 @@ public class QuotaControllerClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Attempts to allocate quota for the specified consumer. It should be called before the operation
-   * is executed.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code allocateQuota(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link QuotaControllerSettings}.
+   *
+   * <p>Attempts to allocate quota for the specified consumer. It should be called before the
+   * operation is executed.
    *
    * <p>This method requires the `servicemanagement.services.quota` permission on the specified
    * service. For more information, see [Cloud IAM](https://cloud.google.com/iam).
