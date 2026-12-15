@@ -43,8 +43,7 @@ public interface DenseVectorFieldOrBuilder
    *
    *
    * <pre>
-   * Optional. Configuration for generating embeddings for the vector field. If
-   * not specified, the embedding field must be populated in the DataObject.
+   * Optional. Configuration for generating embeddings for the vector field.
    * </pre>
    *
    * <code>
@@ -59,8 +58,7 @@ public interface DenseVectorFieldOrBuilder
    *
    *
    * <pre>
-   * Optional. Configuration for generating embeddings for the vector field. If
-   * not specified, the embedding field must be populated in the DataObject.
+   * Optional. Configuration for generating embeddings for the vector field.
    * </pre>
    *
    * <code>
@@ -75,8 +73,7 @@ public interface DenseVectorFieldOrBuilder
    *
    *
    * <pre>
-   * Optional. Configuration for generating embeddings for the vector field. If
-   * not specified, the embedding field must be populated in the DataObject.
+   * Optional. Configuration for generating embeddings for the vector field.
    * </pre>
    *
    * <code>
