@@ -77,7 +77,12 @@ import io.grpc.alts.internal.HandshakerServiceGrpc.HandshakerServiceImplBase;
 import io.grpc.internal.GrpcUtil;
 import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
 import io.grpc.netty.shaded.io.grpc.netty.NettyServerBuilder;
+import io.grpc.netty.shaded.io.netty.channel.EventLoopGroup;
+import io.grpc.netty.shaded.io.netty.channel.MultiThreadIoEventLoopGroup;
+import io.grpc.netty.shaded.io.netty.channel.nio.NioIoHandler;
+import io.grpc.netty.shaded.io.netty.channel.socket.nio.NioServerSocketChannel;
 import io.grpc.netty.shaded.io.netty.util.NetUtil;
+import io.grpc.netty.shaded.io.netty.util.concurrent.DefaultThreadFactory;
 import io.grpc.stub.MetadataUtils;
 import io.grpc.stub.StreamObserver;
 import java.io.IOException;
@@ -157,14 +162,24 @@ public class GrpcChannelEndpointCacheTest {
   }
 
   private final List<Server> servers = new ArrayList<>();
+  private final List<EventLoopGroup> eventLoopGroups = new ArrayList<>();
 
   @After
   public void stopServers() throws InterruptedException {
-    for (Server server : servers) {
-      server.shutdownNow();
-    }
-    for (Server server : servers) {
-      server.awaitTermination(5, TimeUnit.SECONDS);
+    try {
+      for (Server server : servers) {
+        server.shutdownNow();
+      }
+      for (Server server : servers) {
+        server.awaitTermination(5, TimeUnit.SECONDS);
+      }
+    } finally {
+      for (EventLoopGroup eventLoopGroup : eventLoopGroups) {
+        eventLoopGroup.shutdownGracefully(0, 5, TimeUnit.SECONDS);
+      }
+      for (EventLoopGroup eventLoopGroup : eventLoopGroups) {
+        eventLoopGroup.awaitTermination(5, TimeUnit.SECONDS);
+      }
     }
   }
 
@@ -185,8 +200,20 @@ public class GrpcChannelEndpointCacheTest {
   }
 
   private Server startHandshakerServer(RecordingHandshaker handshaker) throws IOException {
+    // ALTS channels block their Netty worker event loop until the handshaker responds. Give the
+    // in-process handshaker server its own event loop so it cannot deadlock against gRPC's shared
+    // default worker event loops (in production, the handshaker runs in a separate process).
+    EventLoopGroup eventLoopGroup =
+        new MultiThreadIoEventLoopGroup(
+            1,
+            new DefaultThreadFactory("alts-handshaker-server", /* daemon= */ true),
+            NioIoHandler.newFactory());
+    eventLoopGroups.add(eventLoopGroup);
     Server server =
         NettyServerBuilder.forAddress(new InetSocketAddress("localhost", 0))
+            .channelType(NioServerSocketChannel.class)
+            .bossEventLoopGroup(eventLoopGroup)
+            .workerEventLoopGroup(eventLoopGroup)
             .addService(handshaker)
             .build();
     servers.add(server);
