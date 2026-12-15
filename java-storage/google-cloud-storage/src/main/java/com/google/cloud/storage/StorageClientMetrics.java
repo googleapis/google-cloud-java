@@ -261,7 +261,7 @@ final class StorageClientMetrics implements AutoCloseable {
           meter
               .counterBuilder(METRIC_GCP_STORAGE_CLIENT_RETRIES)
               .setDescription("Number of GCS client retry attempts")
-              .setUnit("{attempt}")
+              .setUnit("{retry}")
               .build();
       this.errors =
           meter

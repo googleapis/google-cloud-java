@@ -57,6 +57,8 @@ final class Retrying {
      * @param d A post process mapping {@link Function} which can be used to transform the result
      *     from {@code c} if it is successful and non-null
      * @param metricsContext optional metrics context for tracking logical operation metrics
+     * @param deferAttemptSuccess if true, a successful attempt is not recorded here; the caller
+     *     records it once the result (for example a read stream) reaches EOF or is closed
      * @return A {@code U} (possibly null) after applying {@code f} to the result of {@code c}
      * @throws StorageException if {@code c} fails due to any retry exhaustion
      */
@@ -64,11 +66,29 @@ final class Retrying {
         ResultRetryAlgorithm<?> alg,
         Callable<Response> c,
         Decoder<Response, Model> d,
-        @Nullable StorageMetricsContext metricsContext);
+        @Nullable StorageMetricsContext metricsContext,
+        boolean deferAttemptSuccess);
+
+    default <Response, Model> Model run(
+        ResultRetryAlgorithm<?> alg,
+        Callable<Response> c,
+        Decoder<Response, Model> d,
+        @Nullable StorageMetricsContext metricsContext) {
+      return run(alg, c, d, metricsContext, false);
+    }
 
     default <Response, Model> Model run(
         ResultRetryAlgorithm<?> alg, Callable<Response> c, Decoder<Response, Model> d) {
       return run(alg, c, d, null);
+    }
+
+    /**
+     * Like {@link #run(ResultRetryAlgorithm, Callable, Decoder)}, but leaves recording the
+     * successful attempt to the caller, for streams that can still fail after they are opened.
+     */
+    default <Response, Model> Model runDeferredAttemptSuccess(
+        ResultRetryAlgorithm<?> alg, Callable<Response> c, Decoder<Response, Model> d) {
+      return run(alg, c, d, null, true);
     }
 
     default RetrierWithAlg withAlg(ResultRetryAlgorithm<?> alg) {
@@ -84,6 +104,7 @@ final class Retrying {
       return metricsContext == null ? this : new ContextBoundRetrier(this, metricsContext);
     }
 
+    /** Returns the bound {@link StorageMetricsContext}, delegating across wrapping retriers. */
     default @Nullable StorageMetricsContext getMetricsContext() {
       return null;
     }
@@ -121,8 +142,10 @@ final class Retrying {
         ResultRetryAlgorithm<?> alg,
         Callable<Response> c,
         Decoder<Response, Model> d,
-        @Nullable StorageMetricsContext metricsContext) {
-      try (Scope ignore = metricsContext != null ? metricsContext.makeCurrent() : null) {
+        @Nullable StorageMetricsContext metricsContext,
+        boolean deferAttemptSuccess) {
+      try (Scope ignore =
+          metricsContext != null ? metricsContext.getOtelContext().makeCurrent() : null) {
         if (metricsContext != null) {
           metricsContext.incrementAttempts();
         }
@@ -148,8 +171,10 @@ final class Retrying {
         ResultRetryAlgorithm<?> alg,
         Callable<Response> c,
         Decoder<Response, Model> d,
-        @Nullable StorageMetricsContext explicitCtx) {
-      return delegate.run(alg, c, d, explicitCtx != null ? explicitCtx : metricsContext);
+        @Nullable StorageMetricsContext explicitCtx,
+        boolean deferAttemptSuccess) {
+      return delegate.run(
+          alg, c, d, explicitCtx != null ? explicitCtx : metricsContext, deferAttemptSuccess);
     }
 
     @Override
@@ -218,8 +243,10 @@ final class Retrying {
         ResultRetryAlgorithm<?> alg,
         Callable<Response> c,
         Decoder<Response, Model> d,
-        @Nullable StorageMetricsContext metricsContext) {
-      return retrier.run(alg, c, d, metricsContext != null ? metricsContext : boundMetricsContext);
+        @Nullable StorageMetricsContext metricsContext,
+        boolean deferAttemptSuccess) {
+      StorageMetricsContext ctx = metricsContext != null ? metricsContext : boundMetricsContext;
+      return retrier.run(alg, c, d, ctx, deferAttemptSuccess);
     }
 
     @Override
@@ -251,8 +278,10 @@ final class Retrying {
         ResultRetryAlgorithm<?> alg,
         Callable<Response> c,
         Decoder<Response, Model> d,
-        @Nullable StorageMetricsContext metricsContext) {
-      try (Scope ignore = metricsContext != null ? metricsContext.makeCurrent() : null) {
+        @Nullable StorageMetricsContext metricsContext,
+        boolean deferAttemptSuccess) {
+      try (Scope ignore =
+          metricsContext != null ? metricsContext.getOtelContext().makeCurrent() : null) {
         RetryContext ctx =
             decorator.apply(
                 RetryContext.of(
@@ -273,7 +302,7 @@ final class Retrying {
             try {
               Response result = c.call();
               Model decoded = result == null ? null : d.decode(result);
-              if (metricsContext != null) {
+              if (metricsContext != null && !deferAttemptSuccess) {
                 metricsContext.recordAttemptSuccess(metrics);
               }
               return decoded;
@@ -334,11 +363,12 @@ final class Retrying {
         ResultRetryAlgorithm<?> alg,
         Callable<Response> c,
         Decoder<Response, Model> d,
-        @Nullable StorageMetricsContext metricsContext) {
+        @Nullable StorageMetricsContext metricsContext,
+        boolean deferAttemptSuccess) {
       HttpRpcContext httpRpcContext = HttpRpcContext.getInstance();
       try {
         httpRpcContext.newInvocationId();
-        return delegate.run(alg, c, d, metricsContext);
+        return delegate.run(alg, c, d, metricsContext, deferAttemptSuccess);
       } finally {
         httpRpcContext.clearInvocationId();
       }

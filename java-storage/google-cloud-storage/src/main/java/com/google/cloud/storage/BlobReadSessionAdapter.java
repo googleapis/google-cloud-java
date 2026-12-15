@@ -35,16 +35,12 @@ final class BlobReadSessionAdapter implements BlobReadSession {
 
   @VisibleForTesting final ObjectReadSession session;
   private final @Nullable StorageMetricsContext metricsContext;
-  private final @Nullable StorageClientMetrics storageClientMetrics;
   private volatile @Nullable Throwable lastOperationError;
 
   BlobReadSessionAdapter(
-      ObjectReadSession session,
-      @Nullable StorageMetricsContext metricsContext,
-      @Nullable StorageClientMetrics storageClientMetrics) {
+      ObjectReadSession session, @Nullable StorageMetricsContext metricsContext) {
     this.session = session;
     this.metricsContext = metricsContext;
-    this.storageClientMetrics = storageClientMetrics;
   }
 
   @Override
@@ -57,14 +53,16 @@ final class BlobReadSessionAdapter implements BlobReadSession {
   @SuppressWarnings({"rawtypes", "unchecked"})
   @Override
   public <Projection> Projection readAs(ReadProjectionConfig<Projection> config) {
+    StorageMetricsContext ctx = this.metricsContext;
     Projection projection;
     try {
       projection = session.readAs(config);
     } catch (Throwable t) {
-      lastOperationError = unwrapIoException(t);
+      if (ctx != null) {
+        lastOperationError = unwrapIoException(t);
+      }
       throw t;
     }
-    StorageMetricsContext ctx = this.metricsContext;
     if (projection instanceof ApiFuture) {
       ApiFuture<Object> apiFuture = StorageException.coalesceAsync((ApiFuture) projection);
       if (ctx != null) {
@@ -110,6 +108,10 @@ final class BlobReadSessionAdapter implements BlobReadSession {
 
   @Override
   public void close() throws IOException {
+    if (metricsContext == null) {
+      session.close();
+      return;
+    }
     Throwable priorError = lastOperationError;
     Throwable error = null;
     try {
@@ -118,24 +120,20 @@ final class BlobReadSessionAdapter implements BlobReadSession {
       error = unwrapIoException(t);
       throw t;
     } finally {
-      if (metricsContext != null && storageClientMetrics != null) {
-        metricsContext.recordOperation(storageClientMetrics, error != null ? error : priorError);
-      }
+      metricsContext.recordOperation(error != null ? error : priorError);
     }
   }
 
   static ApiFuture<BlobReadSession> wrap(
-      ApiFuture<ObjectReadSession> session,
-      @Nullable StorageMetricsContext metricsContext,
-      @Nullable StorageClientMetrics storageClientMetrics) {
+      ApiFuture<ObjectReadSession> session, @Nullable StorageMetricsContext metricsContext) {
     ApiFuture<ObjectReadSession> coalesced = StorageException.coalesceAsync(session);
-    if (metricsContext != null && storageClientMetrics != null) {
+    if (metricsContext != null) {
       coalesced =
           ApiFutures.catchingAsync(
               coalesced,
               Throwable.class,
               t -> {
-                metricsContext.recordOperation(storageClientMetrics, t);
+                metricsContext.recordOperation(t);
                 return ApiFutures.immediateFailedFuture(t);
               },
               MoreExecutors.directExecutor());
@@ -143,13 +141,13 @@ final class BlobReadSessionAdapter implements BlobReadSession {
     ApiFuture<BlobReadSession> result =
         ApiFutures.transform(
             coalesced,
-            s -> new BlobReadSessionAdapter(s, metricsContext, storageClientMetrics),
+            s -> new BlobReadSessionAdapter(s, metricsContext),
             MoreExecutors.directExecutor());
-    if (metricsContext != null && storageClientMetrics != null) {
+    if (metricsContext != null) {
       result.addListener(
           () -> {
             if (result.isCancelled()) {
-              metricsContext.recordOperation(storageClientMetrics, new CancellationException());
+              metricsContext.recordOperation(new CancellationException());
             }
           },
           MoreExecutors.directExecutor());
