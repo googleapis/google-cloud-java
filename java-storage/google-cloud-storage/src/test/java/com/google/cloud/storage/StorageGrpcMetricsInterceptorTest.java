@@ -537,38 +537,22 @@ public final class StorageGrpcMetricsInterceptorTest {
 
   @Test
   public void decodeServerDurationSeconds_cases() {
-    java.lang.Object[][] cases = {
-      {"valid 125ms", encodeServerStats(0, 0, 125_000_000L), 0.125},
-      {
+    assertDecodesServerDuration("valid 125ms", encodeServerStats(0, 0, 125_000_000L), 0.125);
+    assertDecodesServerDuration(
         "raw LE wire bytes 250ms",
         new byte[] {0, 0, (byte) 0x80, (byte) 0xB2, (byte) 0xE6, 0x0E, 0, 0, 0, 0},
-        0.25
-      },
-      {"valid 0ns", encodeServerStats(0, 0, 0L), 0.0},
-      {"absent trailer", null, -1.0},
-      {"too short (9 bytes)", new byte[9], -1.0},
-      {
+        0.25);
+    assertDecodesServerDuration("valid 0ns", encodeServerStats(0, 0, 0L), 0.0);
+    assertDecodesServerDuration("absent trailer", null, -1.0);
+    assertDecodesServerDuration("too short (9 bytes)", new byte[9], -1.0);
+    assertDecodesServerDuration(
         "trailing fields ignored (13 bytes)",
         Bytes.concat(encodeServerStats(0, 0, 125_000_000L), new byte[] {1, 0, 7}),
-        0.125
-      },
-      {"wrong version", encodeServerStats(1, 0, 125_000_000L), -1.0},
-      {"wrong field id", encodeServerStats(0, 1, 125_000_000L), -1.0},
-      {"negative nanos overflow", encodeServerStats(0, 0, Long.MIN_VALUE), -1.0},
-    };
-    for (java.lang.Object[] testCase : cases) {
-      String label = (String) testCase[0];
-      byte[] payload = (byte[]) testCase[1];
-      double expected = (double) testCase[2];
-      Metadata trailers = new Metadata();
-      if (payload != null) {
-        trailers.put(StorageGrpcMetricsInterceptor.GRPC_SERVER_STATS_BIN_KEY, payload);
-      }
-      assertWithMessage(label)
-          .that(StorageGrpcMetricsInterceptor.decodeServerDurationSeconds(trailers))
-          .isWithin(1e-9)
-          .of(expected);
-    }
+        0.125);
+    assertDecodesServerDuration("wrong version", encodeServerStats(1, 0, 125_000_000L), -1.0);
+    assertDecodesServerDuration("wrong field id", encodeServerStats(0, 1, 125_000_000L), -1.0);
+    assertDecodesServerDuration(
+        "negative nanos overflow", encodeServerStats(0, 0, Long.MIN_VALUE), -1.0);
   }
 
   @Test
@@ -1321,24 +1305,32 @@ public final class StorageGrpcMetricsInterceptorTest {
         .array();
   }
 
+  private static void assertDecodesServerDuration(
+      String label, byte @Nullable [] serverStats, double expectedSeconds) {
+    assertWithMessage(label)
+        .that(
+            StorageGrpcMetricsInterceptor.decodeServerDurationSeconds(
+                serverStatsTrailers(serverStats)))
+        .isWithin(1e-9)
+        .of(expectedSeconds);
+  }
+
   private static void closeCallWithServerStats(
       StorageGrpcMetricsInterceptor targetInterceptor, Status status, byte @Nullable [] serverStats)
       throws Exception {
-    Attributes directPathAttrs =
-        Attributes.newBuilder()
-            .set(
-                Grpc.TRANSPORT_ATTR_REMOTE_ADDR,
-                new InetSocketAddress(InetAddress.getByName("34.126.1.2"), 443))
-            .build();
+    TestClientCall<Void, Void> call = new TestClientCall<>(remoteAddrAttributes("34.126.1.2"));
+    targetInterceptor
+        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(call))
+        .start(new TestListener<>(), new Metadata());
+    call.close(status, serverStatsTrailers(serverStats));
+  }
+
+  private static Metadata serverStatsTrailers(byte @Nullable [] serverStats) {
     Metadata trailers = new Metadata();
     if (serverStats != null) {
       trailers.put(StorageGrpcMetricsInterceptor.GRPC_SERVER_STATS_BIN_KEY, serverStats);
     }
-    TestClientCall<Void, Void> call = new TestClientCall<>(directPathAttrs);
-    targetInterceptor
-        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(call))
-        .start(new TestListener<>(), new Metadata());
-    call.close(status, trailers);
+    return trailers;
   }
 
   private static <ReqT, RespT> ClientCall<ReqT, RespT> passthroughCall(
