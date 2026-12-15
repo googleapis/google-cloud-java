@@ -107,10 +107,11 @@ jobs:
               --repo "${GITHUB_REPOSITORY}" \
               --body "Workflow failed again: ${RUN_URL}"
           else
+            # Apply only `type: bug` so the issue surfaces in the untriaged
+            # bug queue until an operator assigns and prioritizes it.
             gh issue create \
               --repo "${GITHUB_REPOSITORY}" \
               --title "${FAILURE_TITLE}" \
               --label "type: bug" \
-              --label "priority: p2" \
               --body "The Deterministic Issue Triage workflow failed: ${RUN_URL}"
           fi
