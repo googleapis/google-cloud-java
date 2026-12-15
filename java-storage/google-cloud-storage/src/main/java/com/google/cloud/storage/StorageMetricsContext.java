@@ -26,6 +26,7 @@ import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
 import io.opentelemetry.context.Context;
+import io.opentelemetry.context.ContextKey;
 import io.opentelemetry.context.Scope;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -42,6 +43,8 @@ final class StorageMetricsContext {
 
   static final CallOptions.Key<StorageMetricsContext> GRPC_CALL_OPTIONS_KEY =
       CallOptions.Key.create("storage-metrics-context");
+  private static final ContextKey<StorageMetricsContext> CONTEXT_KEY =
+      ContextKey.named("gcp-storage-metrics-context");
 
   private static final long HTTP_STATUS_OK = 200L;
   private static final long HTTP_STATUS_UNSET = 0L;
@@ -57,6 +60,7 @@ final class StorageMetricsContext {
   private final AtomicInteger attemptCount = new AtomicInteger(0);
   private final AtomicLong requestBytes = new AtomicLong(0L);
   private final AtomicLong responseBytes = new AtomicLong(0L);
+  @Nullable private volatile String networkPath;
 
   private StorageMetricsContext(
       @Nullable StorageClientMetrics metrics,
@@ -71,7 +75,8 @@ final class StorageMetricsContext {
     this.baseAttributes = requireNonNull(baseAttributes, "baseAttributes cannot be null");
     this.clock = requireNonNull(clock, "clock cannot be null");
     this.startTimeNanos = startTimeNanos;
-    this.otelContext = requireNonNull(otelContext, "otelContext cannot be null");
+    this.otelContext =
+        requireNonNull(otelContext, "otelContext cannot be null").with(CONTEXT_KEY, this);
     this.recordOperationOnRetrierExit = recordOperationOnRetrierExit;
   }
 
@@ -268,6 +273,10 @@ final class StorageMetricsContext {
     }
   }
 
+  void setNetworkPath(String networkPath) {
+    this.networkPath = networkPath;
+  }
+
   /**
    * Populates both {@code rpc.response.status_code} and {@code http.response.status_code} on
    * attempt metrics so every {@code gcp.storage.client.attempts} data point emits a consistent set
@@ -324,11 +333,17 @@ final class StorageMetricsContext {
   }
 
   private String resolveNetworkPath() {
+    String detected = this.networkPath;
+    if (detected != null) {
+      return detected;
+    }
     String path = baseAttributes.get(StorageClientMetrics.KEY_NETWORK_PATH);
     if (path != null && !path.isEmpty()) {
       return path;
     }
-    return StorageClientMetrics.NETWORK_PATH_CLOUDPATH;
+    return "grpc".equals(baseAttributes.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+        ? StorageClientMetrics.NETWORK_PATH_UNKNOWN
+        : StorageClientMetrics.NETWORK_PATH_CLOUDPATH;
   }
 
   private @Nullable String extractRpcStatusCode(@Nullable Throwable e) {
@@ -347,6 +362,10 @@ final class StorageMetricsContext {
 
   static @Nullable StorageMetricsContext from(@Nullable GrpcCallContext context) {
     return context != null ? from(context.getCallOptions()) : null;
+  }
+
+  static @Nullable StorageMetricsContext fromContext(Context context) {
+    return context.get(CONTEXT_KEY);
   }
 
   CallOptions attach(@Nullable CallOptions callOptions) {

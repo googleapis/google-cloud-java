@@ -16,6 +16,9 @@
 
 package com.google.cloud.storage;
 
+import com.google.api.core.ApiClock;
+import com.google.api.core.CurrentMillisClock;
+import com.google.api.core.NanoClock;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
@@ -26,6 +29,7 @@ import io.opentelemetry.api.metrics.LongHistogram;
 import io.opentelemetry.api.metrics.LongUpDownCounter;
 import io.opentelemetry.api.metrics.Meter;
 import io.opentelemetry.api.metrics.MeterProvider;
+import io.opentelemetry.context.Context;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import java.util.logging.Logger;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -441,6 +445,26 @@ final class StorageClientMetrics implements AutoCloseable {
     return credentialRefreshDuration;
   }
 
+  void recordRpcCallDuration(
+      Context otelContext,
+      double durationSeconds,
+      String rpcMethod,
+      String statusCode,
+      String networkPath,
+      String errorType) {
+    if (rpcClientCallDuration == null) {
+      return;
+    }
+    Attributes attributes =
+        baseAttributes.toBuilder()
+            .put(KEY_RPC_METHOD, rpcMethod)
+            .put(KEY_RPC_RESPONSE_STATUS_CODE, statusCode)
+            .put(KEY_NETWORK_PATH, networkPath)
+            .put(KEY_ERROR_TYPE, errorType)
+            .build();
+    rpcClientCallDuration.record(durationSeconds, attributes, otelContext);
+  }
+
   StorageMetricsContext createContext(String operationName) {
     return StorageMetricsContext.create(this, operationName, baseAttributes);
   }
@@ -459,6 +483,11 @@ final class StorageClientMetrics implements AutoCloseable {
   static StorageMetricsContext createMultiStepContext(
       @Nullable StorageClientMetrics metrics, String operationName) {
     return metrics != null ? metrics.createMultiStepContext(operationName) : null;
+  }
+
+  /** Returns a monotonic clock, replacing the wall-clock {@link CurrentMillisClock} default. */
+  static ApiClock monotonicClock(ApiClock clock) {
+    return clock instanceof CurrentMillisClock ? NanoClock.getDefaultClock() : clock;
   }
 
   @Override
