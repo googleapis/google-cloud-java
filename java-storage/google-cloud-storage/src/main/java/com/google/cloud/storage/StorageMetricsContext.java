@@ -49,6 +49,7 @@ final class StorageMetricsContext {
 
   private static final long HTTP_STATUS_OK = 200L;
   private static final long HTTP_STATUS_UNSET = 0L;
+  private static final String WRITE_OBJECT_OPERATION = "WriteObject";
 
   @Nullable private final StorageClientMetrics metrics;
   private final String operationName;
@@ -200,12 +201,9 @@ final class StorageMetricsContext {
         clientMethod = operationName;
       }
 
-      Attributes bodySizeAttributes =
+      Attributes operationAttributes =
           buildAttemptBaseAttributes(metrics).toBuilder()
               .put(StorageClientMetrics.KEY_GCP_CLIENT_METHOD, clientMethod)
-              .build();
-      Attributes operationAttributes =
-          bodySizeAttributes.toBuilder()
               .put(StorageClientMetrics.KEY_ERROR_TYPE, terminalErrorType)
               .build();
 
@@ -225,7 +223,7 @@ final class StorageMetricsContext {
         metrics.getGcpClientRequestDuration().record(getElapsedSeconds(), durationAttributes);
       }
 
-      recordRequestBodySize(metrics, bodySizeAttributes);
+      recordRequestBodySize(metrics, operationAttributes);
     }
   }
 
@@ -283,9 +281,11 @@ final class StorageMetricsContext {
     this.networkPath = networkPath;
   }
 
-  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes bodySizeAttributes) {
+  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes operationAttributes) {
     LongHistogram requestBodySize = metrics.getRequestBodySize();
-    if (requestBodySize != null && "WriteObject".equals(operationName)) {
+    if (requestBodySize != null && WRITE_OBJECT_OPERATION.equals(operationName)) {
+      Attributes bodySizeAttributes =
+          operationAttributes.toBuilder().remove(StorageClientMetrics.KEY_ERROR_TYPE).build();
       requestBodySize.record(requestBytes.get(), bodySizeAttributes);
     }
   }

@@ -795,22 +795,15 @@ public class StorageImplMetricsTest {
   public void testCreateInputStreamWhenStreamThrowsMidCopyRecordsPartialRequestBodySize() {
     stubHttpUploadTransport();
     StorageImpl storage = newHttpStorage(true);
-    // Cross ByteStreams.copy's 8 KiB buffer before failing.
+    // Cross the stub's 8 KiB ByteStreams.exhaust buffer before failing.
     int bytesBeforeFailure = 3 * 8192 + 17;
-    InputStream failingStream =
-        new SequenceInputStream(
-            new ByteArrayInputStream(new byte[bytesBeforeFailure]),
-            new InputStream() {
-              @Override
-              public int read() throws IOException {
-                throw new IOException("simulated stream failure");
-              }
-            });
 
-    assertThrows(StorageException.class, () -> storage.create(BLOB_INFO, failingStream));
+    assertThrows(
+        StorageException.class,
+        () -> storage.create(BLOB_INFO, failingInputStreamAfter(bytesBeforeFailure)));
 
-    assertHttpRequestBodySize(bytesBeforeFailure);
     Collection<MetricData> metrics = grpcMetricReader.collectAllMetrics();
+    assertHttpRequestBodySize(metrics, bytesBeforeFailure);
     assertMetricErrorType(
         metrics, METRIC_GCP_STORAGE_CLIENT_OPERATIONS, "WriteObject", STATUS_CONNECTION_ERROR, 1L);
   }
@@ -1070,11 +1063,6 @@ public class StorageImplMetricsTest {
           .isNotNull();
       assertThat(interceptor.getInterceptedCallCount()).isEqualTo(1);
       assertThat(interceptor.getCapturedContext()).isNull();
-      assertThat(
-              grpcMetricReader.collectAllMetrics().stream()
-                  .map(MetricData::getName)
-                  .collect(Collectors.toList()))
-          .doesNotContain(METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
       assertNoGrpcOperationMetrics();
     }
   }
@@ -1409,17 +1397,14 @@ public class StorageImplMetricsTest {
   @Test
   public void grpc_createInputStream_ioException_recordsConnectionErrorOnAttemptAndOperation()
       throws Exception {
-    InputStream failingStream =
-        new InputStream() {
-          @Override
-          public int read() throws IOException {
-            throw new IOException("stream read failed");
-          }
-        };
+    // Cross ByteStreams.copy's 8 KiB buffer before failing.
+    int bytesBeforeFailure = 3 * 8192 + 17;
 
     try (FakeServer server = FakeServer.of(uploadService());
         GrpcStorageImpl storage = newGrpcStorage(server)) {
-      assertThrows(StorageException.class, () -> storage.create(GRPC_BLOB_INFO, failingStream));
+      assertThrows(
+          StorageException.class,
+          () -> storage.create(GRPC_BLOB_INFO, failingInputStreamAfter(bytesBeforeFailure)));
       Collection<MetricData> metrics = grpcMetricReader.collectAllMetrics();
       assertMetricErrorType(
           metrics,
@@ -1432,6 +1417,7 @@ public class StorageImplMetricsTest {
       assertMetricErrorType(
           metrics, METRIC_GCP_STORAGE_CLIENT_ERRORS, "WriteObject", STATUS_CONNECTION_ERROR, 1L);
       assertGrpcOperationCount("WriteObject", STATUS_OK, 0L);
+      assertGrpcRequestBodySize(bytesBeforeFailure);
     }
   }
 
@@ -1468,6 +1454,7 @@ public class StorageImplMetricsTest {
       assertGrpcOperationCount("WriteObject", STATUS_PERMISSION_DENIED, 1L);
       assertGrpcOperationCount("WriteObject", STATUS_OK, 0L);
       assertGrpcAttemptCount("WriteObject", 2L);
+      assertGrpcRequestBodySize(5L);
     }
   }
 
@@ -1893,7 +1880,7 @@ public class StorageImplMetricsTest {
   public void grpc_createEmptyBlob_recordsZeroRequestBodySize() throws Exception {
     try (FakeServer server = FakeServer.of(uploadService());
         GrpcStorageImpl storage = newGrpcStorage(server)) {
-      storage.create(BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build());
+      storage.create(GRPC_BLOB_INFO);
 
       assertGrpcRequestBodySize(0L);
     }
@@ -1904,15 +1891,6 @@ public class StorageImplMetricsTest {
       throws Exception {
     // Cross both ByteStreams.copy's 8 KiB buffer and gRPC resumable 256 KiB chunk alignment.
     int bytesBeforeFailure = 256 * 1024 + 17;
-    InputStream failingStream =
-        new SequenceInputStream(
-            new ByteArrayInputStream(new byte[bytesBeforeFailure]),
-            new InputStream() {
-              @Override
-              public int read() throws IOException {
-                throw new IOException("simulated stream failure");
-              }
-            });
 
     try (FakeServer server = FakeServer.of(uploadService());
         GrpcStorageImpl storage = newGrpcStorage(server)) {
@@ -1920,9 +1898,7 @@ public class StorageImplMetricsTest {
           StorageException.class,
           () ->
               storage.createFrom(
-                  BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build(),
-                  failingStream,
-                  256 * 1024));
+                  GRPC_BLOB_INFO, failingInputStreamAfter(bytesBeforeFailure), 256 * 1024));
 
       assertGrpcRequestBodySize(bytesBeforeFailure);
       assertGrpcOperationCount("WriteObject", STATUS_OK, 0L);
@@ -1932,36 +1908,16 @@ public class StorageImplMetricsTest {
 
   @Test
   public void grpc_createInputStream_whenMetricsDisabled_doesNotEmitMetrics() throws Exception {
-    CapturingMetricsContextInterceptor interceptor =
-        new CapturingMetricsContextInterceptor("/WriteObject");
-
-    try (FakeServer server = FakeServer.of(uploadService());
-        GrpcStorageImpl disabledStorage = newGrpcStorage(server, false, interceptor)) {
-      disabledStorage.create(
-          BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build(),
-          new ByteArrayInputStream(new byte[64]));
-
-      assertThat(interceptor.getInterceptedCallCount()).isEqualTo(1);
-      assertThat(interceptor.getCapturedContext()).isNull();
-      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
-    }
+    assertGrpcWriteMetricsDisabled(
+        disabledStorage ->
+            disabledStorage.create(GRPC_BLOB_INFO, new ByteArrayInputStream(new byte[64])));
   }
 
   @Test
   public void grpc_createFromInputStream_whenMetricsDisabled_doesNotEmitMetrics() throws Exception {
-    CapturingMetricsContextInterceptor interceptor =
-        new CapturingMetricsContextInterceptor("/WriteObject");
-
-    try (FakeServer server = FakeServer.of(uploadService());
-        GrpcStorageImpl disabledStorage = newGrpcStorage(server, false, interceptor)) {
-      disabledStorage.createFrom(
-          BlobInfo.newBuilder(GRPC_BUCKET_NAME, GRPC_BLOB_NAME).build(),
-          new ByteArrayInputStream(new byte[64]));
-
-      assertThat(interceptor.getInterceptedCallCount()).isEqualTo(1);
-      assertThat(interceptor.getCapturedContext()).isNull();
-      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
-    }
+    assertGrpcWriteMetricsDisabled(
+        disabledStorage ->
+            disabledStorage.createFrom(GRPC_BLOB_INFO, new ByteArrayInputStream(new byte[64])));
   }
 
   static void assertMetricErrorType(
@@ -2490,7 +2446,8 @@ public class StorageImplMetricsTest {
             METRIC_GCP_STORAGE_CLIENT_OPERATIONS,
             METRIC_GCP_STORAGE_CLIENT_ATTEMPTS,
             METRIC_GCP_STORAGE_CLIENT_ERRORS,
-            METRIC_GCP_CLIENT_REQUEST_DURATION);
+            METRIC_GCP_CLIENT_REQUEST_DURATION,
+            METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
   }
 
   private void assertGrpcNoOperationRecorded(String operation) {
@@ -2651,6 +2608,29 @@ public class StorageImplMetricsTest {
     assertThat(attrs.get(StorageClientMetrics.KEY_SERVER_ADDRESS)).isEqualTo(expectedServerAddress);
     assertThat(attrs.get(KEY_GCP_STORAGE_OPERATION)).isEqualTo("WriteObject");
     assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_METHOD)).isEqualTo("WriteObject");
+  }
+
+  private static InputStream failingInputStreamAfter(int bytesBeforeFailure) {
+    return new SequenceInputStream(
+        new ByteArrayInputStream(new byte[bytesBeforeFailure]),
+        new InputStream() {
+          @Override
+          public int read() throws IOException {
+            throw new IOException("simulated stream failure");
+          }
+        });
+  }
+
+  private void assertGrpcWriteMetricsDisabled(ThrowingStorageAction action) throws Exception {
+    CapturingMetricsContextInterceptor interceptor =
+        new CapturingMetricsContextInterceptor("/WriteObject");
+    try (FakeServer server = FakeServer.of(uploadService());
+        GrpcStorageImpl disabledStorage = newGrpcStorage(server, false, interceptor)) {
+      action.run(disabledStorage);
+      assertThat(interceptor.getInterceptedCallCount()).isEqualTo(1);
+      assertThat(interceptor.getCapturedContext()).isNull();
+      assertThat(grpcMetricReader.collectAllMetrics()).isEmpty();
+    }
   }
 
   private static final class CapturingMetricsContextInterceptor implements ClientInterceptor {
