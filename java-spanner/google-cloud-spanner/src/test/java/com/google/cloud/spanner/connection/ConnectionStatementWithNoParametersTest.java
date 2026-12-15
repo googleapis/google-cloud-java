@@ -17,6 +17,9 @@
 package com.google.cloud.spanner.connection;
 
 import static com.google.cloud.spanner.connection.DialectNamespaceMapper.getNamespace;
+import static org.junit.Assert.assertEquals;
+import static org.junit.Assert.assertFalse;
+import static org.junit.Assert.assertTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.times;
@@ -25,9 +28,11 @@ import static org.mockito.Mockito.when;
 
 import com.google.cloud.Timestamp;
 import com.google.cloud.spanner.Dialect;
+import com.google.cloud.spanner.ResultSet;
 import com.google.cloud.spanner.Statement;
 import com.google.cloud.spanner.TimestampBound;
 import com.google.cloud.spanner.connection.AbstractStatementParser.ParsedStatement;
+import com.google.cloud.spanner.connection.StatementResult.ClientSideStatementType;
 import com.google.spanner.v1.TransactionOptions.IsolationLevel;
 import java.util.concurrent.TimeUnit;
 import org.junit.Before;
@@ -174,6 +179,30 @@ public class ConnectionStatementWithNoParametersTest {
     when(connection.getOptimizerStatisticsPackage()).thenReturn("custom-package");
     statement.getClientSideStatement().execute(executor, statement);
     verify(connection, times(1)).getOptimizerStatisticsPackage();
+  }
+
+  @Test
+  public void testExecuteGetSavepointSupport() {
+    ParsedStatement statement =
+        parser.parse(
+            Statement.of(
+                String.format("show variable %ssavepoint_support", getNamespace(dialect))));
+    ConnectionImpl connection = mock(ConnectionImpl.class);
+    when(connection.getDialect()).thenReturn(dialect);
+    when(connection.getSavepointSupport()).thenReturn(SavepointSupport.FAIL_AFTER_ROLLBACK);
+    ConnectionStatementExecutorImpl executor = new ConnectionStatementExecutorImpl(connection);
+    StatementResult result = statement.getClientSideStatement().execute(executor, statement);
+    verify(connection, times(1)).getSavepointSupport();
+    assertEquals(
+        ClientSideStatementType.SHOW_SAVEPOINT_SUPPORT, result.getClientSideStatementType());
+    String expectedColumnName = String.format("%sSAVEPOINT_SUPPORT", getNamespace(dialect));
+    try (ResultSet resultSet = result.getResultSet()) {
+      assertTrue(resultSet.next());
+      assertEquals(expectedColumnName, resultSet.getType().getStructFields().get(0).getName());
+      assertEquals(
+          SavepointSupport.FAIL_AFTER_ROLLBACK.name(), resultSet.getString(expectedColumnName));
+      assertFalse(resultSet.next());
+    }
   }
 
   @Test
