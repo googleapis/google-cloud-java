@@ -593,6 +593,8 @@ public final class StorageHttpMetricsInterceptorTest {
     HistogramPointData ttfbPoint = assertTtfb("ReadObject", 1L, 0.08);
     assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
         .isEqualTo("storage.googleapis.com");
+    // Re-executing the same request verifies the unhandled 404 did not queue a pending retry.
+    request.execute();
     assertThat(retriesPoints()).isEmpty();
   }
 

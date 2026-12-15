@@ -261,6 +261,9 @@ final class StorageMetricsContext {
   }
 
   void recordAttemptFailure(@Nullable StorageClientMetrics metrics, Throwable e) {
+    if (metrics == null) {
+      return;
+    }
     recordAttemptFailure(metrics, StorageErrorTypeMapper.mapThrowable(e), e, HTTP_STATUS_UNSET);
   }
 
