@@ -58,10 +58,11 @@ import org.jspecify.annotations.Nullable;
  * HTTP {@code 4xx}/{@code 5xx}) record no TTFB sample.
  *
  * <p>When debug metrics are enabled, {@code gcp.storage.client.request.active} is incremented when
- * a call starts and decremented once on {@code onClose} (or if {@code start} throws). It also
- * records {@code gcp.storage.client.server.duration}, decoded from the {@code
- * grpc-server-stats-bin} trailer on every close regardless of status; calls without a well-formed
- * trailer record nothing.
+ * a call starts and decremented once on {@code onClose} (or if {@code start} throws).
+ *
+ * <p>When debug metrics are enabled, {@code gcp.storage.client.server.duration} is decoded from the
+ * {@code grpc-server-stats-bin} trailer and recorded on every close regardless of status; calls
+ * without a well-formed trailer record nothing.
  *
  * <p>{@code gcp.storage.client.server.unreached} is recorded when a call closes without
  * server-reachability markers (DirectPath: pre-server failures only; client aborts excluded).
@@ -121,7 +122,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
           // Per the ClientCall contract, onClose is not delivered when start throws, so balance
           // the +1 here. A misbehaving downstream call may still have closed the listener inline
           // before throwing, so releaseActive() ensures the -1 is recorded only once.
-          releaseActive();
+          try {
+            releaseActive();
+          } catch (Throwable suppressed) {
+            e.addSuppressed(suppressed);
+          }
           throw e;
         }
       }
