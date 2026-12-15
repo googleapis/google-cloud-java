@@ -20,6 +20,7 @@ import static com.google.common.base.Preconditions.checkArgument;
 import static java.util.Objects.requireNonNull;
 
 import com.google.api.client.http.HttpRequestInitializer;
+import com.google.api.client.http.HttpTransport;
 import com.google.api.core.ApiClock;
 import com.google.api.core.BetaApi;
 import com.google.api.core.InternalApi;
@@ -45,6 +46,7 @@ import com.google.common.base.MoreObjects;
 import com.google.common.collect.ImmutableSet;
 import io.opentelemetry.api.OpenTelemetry;
 import io.opentelemetry.api.metrics.MeterProvider;
+import io.opentelemetry.context.Context;
 import java.io.IOException;
 import java.io.ObjectInputStream;
 import java.io.OutputStream;
@@ -217,10 +219,28 @@ public class HttpStorageOptions extends StorageOptions {
     return new StorageHttpMetricsInterceptor(initializer, metrics, metrics.getClock());
   }
 
+  /**
+   * Wraps {@code out} so writes refresh the current metrics context's activity time for {@code
+   * gcp.storage.client.stall.duration}, or returns {@code out} unchanged when no context is current
+   * or HTTP read stall tracking is disabled.
+   */
   @InternalApi
   public static OutputStream trackCurrentMetricsActivity(OutputStream out) {
-    StorageMetricsContext ctx = StorageMetricsContext.current();
+    StorageMetricsContext ctx = StorageMetricsContext.fromContext(Context.current());
     return ctx != null ? ctx.wrapActivityTracking(out) : out;
+  }
+
+  /**
+   * Wraps {@code transport} to track {@code gcp.storage.client.request.active} when debug metrics
+   * are enabled, or returns it unchanged otherwise.
+   */
+  @InternalApi
+  public HttpTransport decorateTransportWithMetrics(HttpTransport transport) {
+    StorageClientMetrics metrics = getStorageClientMetrics();
+    if (metrics == null || metrics.getRequestActive() == null) {
+      return transport;
+    }
+    return StorageHttpMetricsInterceptor.decorateTransport(transport, metrics);
   }
 
   public static class Builder extends StorageOptions.Builder {

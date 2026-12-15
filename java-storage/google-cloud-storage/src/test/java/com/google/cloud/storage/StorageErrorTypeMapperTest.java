@@ -17,6 +17,7 @@
 package com.google.cloud.storage;
 
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 
 import com.google.api.client.googleapis.json.GoogleJsonError;
 import com.google.api.client.googleapis.json.GoogleJsonResponseException;
@@ -28,6 +29,7 @@ import com.google.api.gax.rpc.DeadlineExceededException;
 import com.google.api.gax.rpc.StatusCode;
 import com.google.api.gax.rpc.WatchdogTimeoutException;
 import com.google.auth.ServiceAccountSigner.SigningException;
+import com.google.common.collect.ImmutableList;
 import io.grpc.Status;
 import io.grpc.StatusException;
 import io.grpc.StatusRuntimeException;
@@ -266,6 +268,8 @@ public final class StorageErrorTypeMapperTest {
   @Test
   public void mapThrowable_networkAndTlsExceptions() {
     assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("Read timed out")))
+        .isEqualTo("TIMEOUT");
+    assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException()))
         .isEqualTo("TIMEOUT");
     assertThat(StorageErrorTypeMapper.mapThrowable(new TimeoutException("Operation timed out")))
         .isEqualTo("TIMEOUT");
@@ -536,28 +540,85 @@ public final class StorageErrorTypeMapperTest {
   }
 
   @Test
-  public void mapThrowable_authExceptionWrappingDirectNetworkAndTimeoutCauses() {
-    GoogleAuthException authTimeout =
-        new GoogleAuthException("Auth timeout", new SocketTimeoutException("Read timed out"));
-    assertThat(StorageErrorTypeMapper.mapThrowable(authTimeout)).isEqualTo("TIMEOUT");
+  public void mapThrowable_authExceptionWrappingNetworkCauses_mapsToAuthenticationError() {
+    for (Throwable networkCause :
+        ImmutableList.of(
+            new SocketTimeoutException("connect timed out"),
+            new UnknownHostException("oauth2.googleapis.com"),
+            new ConnectException("Connection refused"),
+            new EOFException("Unexpected EOF"),
+            new SSLHandshakeException("TLS handshake failed"))) {
+      assertWithMessage(networkCause.toString())
+          .that(
+              StorageErrorTypeMapper.mapThrowable(
+                  new GoogleAuthException("Token refresh failed", networkCause)))
+          .isEqualTo("AUTHENTICATION_ERROR");
+    }
+    assertThat(
+            StorageErrorTypeMapper.mapThrowable(
+                new IOException(
+                    "wrapped",
+                    new GoogleAuthException("Token refresh failed", new ConnectException("r")))))
+        .isEqualTo("AUTHENTICATION_ERROR");
+    assertThat(
+            StorageErrorTypeMapper.mapThrowable(
+                new GoogleAuthException("Auth cancelled", new InterruptedIOException("c"))))
+        .isEqualTo("CANCELLED");
+  }
 
-    GoogleAuthException authDns =
-        new GoogleAuthException(
-            "Auth DNS failure", new UnknownHostException("oauth2.googleapis.com"));
-    assertThat(StorageErrorTypeMapper.mapThrowable(authDns)).isEqualTo("DNS_FAILURE");
+  @Test
+  public void mapThrowable_authHttpResponseException_mapsToAuthenticationError() {
+    assertThat(StorageErrorTypeMapper.mapThrowable(new TokenEndpointGoogleAuthException()))
+        .isEqualTo("AUTHENTICATION_ERROR");
+  }
 
-    GoogleAuthException authRefused =
-        new GoogleAuthException("Auth connect refused", new ConnectException("Connection refused"));
-    assertThat(StorageErrorTypeMapper.mapThrowable(authRefused)).isEqualTo("CONNECTION_ERROR");
-
-    GoogleAuthException authEof =
-        new GoogleAuthException("Auth EOF", new EOFException("Unexpected EOF"));
-    assertThat(StorageErrorTypeMapper.mapThrowable(authEof)).isEqualTo("CONNECTION_ERROR");
-
-    GoogleAuthException authTls =
-        new GoogleAuthException(
-            "Auth TLS failed", new SSLHandshakeException("TLS handshake failed"));
-    assertThat(StorageErrorTypeMapper.mapThrowable(authTls)).isEqualTo("TLS_FAILURE");
+  @Test
+  public void mapGrpcStatus_credentialMetadataFailures_mapThroughAuthErrorType() {
+    Status obtainFailed =
+        Status.UNAVAILABLE.withDescription("Credentials failed to obtain metadata");
+    Status computeFailed =
+        Status.UNAUTHENTICATED.withDescription("Failed computing credential metadata");
+    assertThat(
+            StorageErrorTypeMapper.mapGrpcStatus(
+                obtainFailed.withCause(new ConnectException("Connection refused"))))
+        .isEqualTo("AUTHENTICATION_ERROR");
+    assertThat(StorageErrorTypeMapper.mapGrpcStatus(computeFailed))
+        .isEqualTo("AUTHENTICATION_ERROR");
+    assertThat(
+            StorageErrorTypeMapper.mapGrpcStatus(
+                obtainFailed.withCause(new SocketTimeoutException("Read timed out"))))
+        .isEqualTo("TIMEOUT");
+    assertThat(
+            StorageErrorTypeMapper.mapGrpcStatus(
+                obtainFailed.withCause(new InterruptedIOException("cancelled"))))
+        .isEqualTo("CANCELLED");
+    assertThat(
+            StorageErrorTypeMapper.mapThrowable(
+                new ApiException(
+                    new StatusRuntimeException(computeFailed),
+                    GrpcStatusCode.of(Status.Code.UNAUTHENTICATED),
+                    /* retryable= */ false)))
+        .isEqualTo("AUTHENTICATION_ERROR");
+    assertThat(
+            StorageErrorTypeMapper.mapThrowable(
+                new ApiException(
+                    new StatusException(
+                        Status.UNAUTHENTICATED.withDescription(
+                            "Failed to convert credential metadata")),
+                    GrpcStatusCode.of(Status.Code.UNAUTHENTICATED),
+                    /* retryable= */ false)))
+        .isEqualTo("AUTHENTICATION_ERROR");
+    // Server-side UNAUTHENTICATED and channel security mismatches are not refresh failures.
+    assertThat(
+            StorageErrorTypeMapper.mapGrpcStatus(
+                Status.UNAUTHENTICATED.withDescription("Request had invalid credentials")))
+        .isEqualTo("UNAUTHENTICATED");
+    assertThat(
+            StorageErrorTypeMapper.mapGrpcStatus(
+                Status.UNAUTHENTICATED.withDescription(
+                    "Credentials require channel with PRIVACY_AND_INTEGRITY security level. "
+                        + "Observed security level: NONE")))
+        .isEqualTo("UNAUTHENTICATED");
   }
 
   @Test
@@ -797,6 +858,10 @@ public final class StorageErrorTypeMapperTest {
         .isEqualTo(StorageErrorTypeMapper.STATUS_CANCELLED);
     assertThat(StorageErrorTypeMapper.mapAuthErrorType(new IOException("invalid_grant")))
         .isEqualTo(StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
+    assertThat(
+            StorageErrorTypeMapper.mapAuthErrorType(
+                new SocketTimeoutException("connect timed out")))
+        .isEqualTo(StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
     assertThat(StorageErrorTypeMapper.mapAuthErrorType(null))
         .isEqualTo(StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
 
@@ -877,6 +942,13 @@ public final class StorageErrorTypeMapperTest {
   private static class AuthenticationException extends RuntimeException {
     AuthenticationException(String msg) {
       super(msg);
+    }
+  }
+
+  // Mirrors TokenResponseException: an HttpResponseException raised by the token endpoint.
+  private static final class TokenEndpointGoogleAuthException extends HttpResponseException {
+    TokenEndpointGoogleAuthException() {
+      super(new HttpResponseException.Builder(400, "invalid_grant", new HttpHeaders()));
     }
   }
 
