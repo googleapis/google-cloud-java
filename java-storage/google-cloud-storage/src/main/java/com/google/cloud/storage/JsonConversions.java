@@ -58,6 +58,7 @@ import com.google.cloud.storage.Acl.RawEntity;
 import com.google.cloud.storage.Acl.Role;
 import com.google.cloud.storage.Acl.User;
 import com.google.cloud.storage.BlobInfo.CustomerEncryption;
+import com.google.cloud.storage.BlobInfo.ImmutableEmptyList;
 import com.google.cloud.storage.BlobInfo.Retention;
 import com.google.cloud.storage.BucketInfo.Autoclass;
 import com.google.cloud.storage.BucketInfo.CustomPlacementConfig;
@@ -1178,9 +1179,10 @@ final class JsonConversions {
     if (vpcNetworkSources != null) {
       to.setVpcNetworkSources(toListOf(vpcNetworkSourceCodec::encode).apply(vpcNetworkSources));
     } else {
-      // safe: Data.nullOf returns an empty sentinel ArrayList
+      // Data.nullOf returns a shared, unmodifiable empty list sentinel
       @SuppressWarnings("unchecked")
-      List<VpcNetworkSources> nullVpcNetworkSources = Data.nullOf(ArrayList.class);
+      List<VpcNetworkSources> nullVpcNetworkSources =
+          (List<VpcNetworkSources>) Data.nullOf(ImmutableEmptyList.class);
       to.setVpcNetworkSources(nullVpcNetworkSources);
     }
     ifNonNull(from.getAllowCrossOrgVpcs(), to::setAllowCrossOrgVpcs);

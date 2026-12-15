@@ -23,6 +23,7 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
+import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 
 import com.google.api.client.json.JsonGenerator;
@@ -533,6 +534,10 @@ public class BucketInfoTest {
     assertThat(json).contains("\"publicNetworkSource\":null");
     assertThat(json).contains("\"vpcNetworkSources\":null");
     assertThat(decoded).isEqualTo(ipFilter);
+    List<Bucket.IpFilter.VpcNetworkSources> vpcNetworkSources =
+        encoded.getIpFilter().getVpcNetworkSources();
+    Bucket.IpFilter.VpcNetworkSources source = new Bucket.IpFilter.VpcNetworkSources();
+    assertThrows(UnsupportedOperationException.class, () -> vpcNetworkSources.add(source));
   }
 
   private static Lifecycle lifecycle(Rule... rules) {
