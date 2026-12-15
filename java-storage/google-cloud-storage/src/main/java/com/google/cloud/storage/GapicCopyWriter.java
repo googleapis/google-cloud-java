@@ -26,8 +26,8 @@ import com.google.storage.v2.RewriteResponse;
 import org.checkerframework.checker.nullness.qual.Nullable;
 
 /**
- * gRPC {@link CopyWriter}. Records the RewriteObject operation once, when the copy completes or
- * fails; a writer abandoned before completion records no operation.
+ * gRPC {@link CopyWriter}. Records the {@code RewriteObject} operation once, when the copy
+ * completes or fails; a writer abandoned before completion records no operation.
  */
 final class GapicCopyWriter extends CopyWriter {
 
@@ -59,14 +59,8 @@ final class GapicCopyWriter extends CopyWriter {
 
   @Override
   public Blob getResult() {
-    try {
-      while (!isDone()) {
-        copyChunk();
-      }
-      recordOperation(null);
-    } catch (Throwable t) {
-      recordOperation(t);
-      throw t;
+    while (!isDone()) {
+      copyChunk();
     }
     BlobInfo info = Conversions.grpc().blobInfo().decode(mostRecentResponse.getResource());
     return info.asBlob(storage);
@@ -90,20 +84,18 @@ final class GapicCopyWriter extends CopyWriter {
   @Override
   public void copyChunk() {
     if (!isDone()) {
+      RewriteObjectRequest req =
+          originalRequest.toBuilder().setRewriteToken(mostRecentResponse.getRewriteToken()).build();
+      GrpcCallContext retryContext = Retrying.newCallContext(metricsContext);
       try {
-        RewriteObjectRequest req =
-            originalRequest.toBuilder()
-                .setRewriteToken(mostRecentResponse.getRewriteToken())
-                .build();
-        GrpcCallContext retryContext = Retrying.newCallContext(metricsContext);
         mostRecentResponse =
             retrier.run(() -> callable.call(req, retryContext), Decoder.identity(), metricsContext);
-        if (isDone()) {
-          recordOperation(null);
-        }
       } catch (Throwable t) {
         recordOperation(t);
         throw t;
+      }
+      if (isDone()) {
+        recordOperation(null);
       }
     }
   }
