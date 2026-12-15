@@ -39,6 +39,7 @@ import com.google.cloud.NoCredentials;
 import com.google.cloud.WriteChannel;
 import com.google.cloud.http.HttpTransportOptions;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.HistogramPointData;
@@ -48,6 +49,7 @@ import java.net.URL;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -272,17 +274,22 @@ public final class StorageHttpMetricsInterceptorTest {
 
   @Test
   public void initialize_statusCodes_recordsDurationAndAttributes() throws IOException {
-    Object[][] cases = {
-      {200, StorageErrorTypeMapper.STATUS_OK},
-      {308, StorageErrorTypeMapper.STATUS_OK},
-      {503, StorageErrorTypeMapper.STATUS_UNAVAILABLE},
-    };
-    for (int i = 0; i < cases.length; i++) {
-      int statusCode = (int) cases[i][0];
-      String expectedErrorType = (String) cases[i][1];
+    ImmutableMap<Integer, String> cases =
+        ImmutableMap.of(
+            200,
+            StorageErrorTypeMapper.STATUS_OK,
+            308,
+            StorageErrorTypeMapper.STATUS_OK,
+            503,
+            StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    int expectedCount = 0;
+    for (Map.Entry<Integer, String> entry : cases.entrySet()) {
+      int statusCode = entry.getKey();
+      String expectedErrorType = entry.getValue();
       executeStatusRequest(statusCode);
+      expectedCount++;
       List<HistogramPointData> points = durationPoints();
-      assertWithMessage("status %s", statusCode).that(points).hasSize(i + 1);
+      assertWithMessage("status %s", statusCode).that(points).hasSize(expectedCount);
       HistogramPointData point = findPointByStatus(points, statusCode);
       assertWithMessage("status %s", statusCode).that(point.getCount()).isEqualTo(1L);
       assertWithMessage("status %s", statusCode).that(point.getSum()).isWithin(1e-6).of(0.25);
@@ -577,15 +584,8 @@ public final class StorageHttpMetricsInterceptorTest {
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(1);
-    HistogramPointData point = points.get(0);
-    assertThat(point.getCount()).isEqualTo(2L);
-    assertThat(point.getSum()).isWithin(1e-6).of(0.20);
-    Attributes attrs = point.getAttributes();
-    assertThat(attrs.get(StorageClientMetrics.KEY_URL_TEMPLATE)).isEqualTo("/batch/storage/v1");
-    assertThat(attrs.get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD)).isEqualTo("POST");
-    assertThat(attrs.get(StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE)).isEqualTo(200L);
-    assertThat(attrs.get(StorageClientMetrics.KEY_ERROR_TYPE))
-        .isEqualTo(StorageErrorTypeMapper.STATUS_OK);
+    assertPoint(
+        points, 200L, 2L, 0.20, StorageErrorTypeMapper.STATUS_OK, "POST", "/batch/storage/v1");
     assertThat(ttfbPoints()).isEmpty();
   }
 
@@ -656,11 +656,7 @@ public final class StorageHttpMetricsInterceptorTest {
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(1);
-    assertThat(points.get(0).getCount()).isEqualTo(1L);
-    assertThat(points.get(0).getSum()).isWithin(1e-6).of(0.12);
-    assertThat(
-            points.get(0).getAttributes().get(StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE))
-        .isEqualTo(200L);
+    assertPoint(points, 200L, 1L, 0.12, StorageErrorTypeMapper.STATUS_OK);
   }
 
   @Test
@@ -742,6 +738,46 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
+  public void initialize_outerUnsuccessfulResponseHandlerWrapsInterceptor_doesNotCycle()
+      throws IOException {
+    AtomicInteger attempt = new AtomicInteger(0);
+    HttpRequestInitializer interceptor =
+        httpOptions.decorateWithMetrics(
+            request ->
+                request.setUnsuccessfulResponseHandler(
+                    (req, response, supportsRetry) -> response.getStatusCode() == 503));
+    // Mimics google-api-client's MediaUploadErrorHandler, which wraps the request's existing
+    // unsuccessful-response handler after initialize().
+    HttpRequestInitializer outerWrappingInitializer =
+        request -> {
+          interceptor.initialize(request);
+          HttpUnsuccessfulResponseHandler inner = request.getUnsuccessfulResponseHandler();
+          request.setUnsuccessfulResponseHandler(inner::handleResponse);
+        };
+
+    HttpTransport transport =
+        createTransport(
+            (method, url) -> {
+              if (attempt.getAndIncrement() < 2) {
+                clock.advance(90_000_000L);
+                return new MockLowLevelHttpResponse().setStatusCode(503);
+              }
+              clock.advance(180_000_000L);
+              return new MockLowLevelHttpResponse().setStatusCode(200);
+            });
+
+    transport
+        .createRequestFactory(outerWrappingInitializer)
+        .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"))
+        .execute();
+
+    List<HistogramPointData> points = durationPoints();
+    assertThat(points).hasSize(2);
+    assertPoint(points, 503L, 2L, 0.18, StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertPoint(points, 200L, 1L, 0.18, StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
   public void httpStorageRpc_signedUrlUpload_recordsHttpClientRequestDuration() throws Exception {
     HttpTransport transport =
         createTransport(
@@ -772,18 +808,8 @@ public final class StorageHttpMetricsInterceptorTest {
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(2);
-    HistogramPointData openPoint = findPointByStatus(points, 201L);
-    assertThat(openPoint.getSum()).isWithin(1e-6).of(0.06);
-    assertThat(openPoint.getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
-        .isEqualTo("POST");
-    assertThat(openPoint.getAttributes().get(StorageClientMetrics.KEY_URL_TEMPLATE))
-        .isEqualTo("/{object}");
-    HistogramPointData chunkPoint = findPointByStatus(points, 200L);
-    assertThat(chunkPoint.getSum()).isWithin(1e-6).of(0.14);
-    assertThat(chunkPoint.getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
-        .isEqualTo("PUT");
-    assertThat(chunkPoint.getAttributes().get(StorageClientMetrics.KEY_URL_TEMPLATE))
-        .isEqualTo("/{object}");
+    assertPoint(points, 201L, 1L, 0.06, StorageErrorTypeMapper.STATUS_OK, "POST", "/{object}");
+    assertPoint(points, 200L, 1L, 0.14, StorageErrorTypeMapper.STATUS_OK, "PUT", "/{object}");
   }
 
   @Test
@@ -805,15 +831,14 @@ public final class StorageHttpMetricsInterceptorTest {
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(1);
-    HistogramPointData point = points.get(0);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isWithin(1e-6).of(0.11);
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
-        .isEqualTo("GET");
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_URL_TEMPLATE))
-        .isEqualTo("/storage/v1/b/{bucket}/o/{object}");
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE))
-        .isEqualTo(200L);
+    assertPoint(
+        points,
+        200L,
+        1L,
+        0.11,
+        StorageErrorTypeMapper.STATUS_OK,
+        "GET",
+        "/storage/v1/b/{bucket}/o/{object}");
   }
 
   @Test
@@ -844,15 +869,8 @@ public final class StorageHttpMetricsInterceptorTest {
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(1);
-    HistogramPointData point = points.get(0);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isWithin(1e-6).of(0.13);
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
-        .isEqualTo("POST");
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_URL_TEMPLATE))
-        .isEqualTo("/batch/storage/v1");
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE))
-        .isEqualTo(200L);
+    assertPoint(
+        points, 200L, 1L, 0.13, StorageErrorTypeMapper.STATUS_OK, "POST", "/batch/storage/v1");
   }
 
   @Test
@@ -953,7 +971,7 @@ public final class StorageHttpMetricsInterceptorTest {
     request.execute();
   }
 
-  private static void assertPoint(
+  private static HistogramPointData assertPoint(
       List<HistogramPointData> points,
       long statusCode,
       long expectedCount,
@@ -964,6 +982,23 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(point.getSum()).isWithin(1e-6).of(expectedSum);
     assertThat(point.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(expectedErrorType);
+    return point;
+  }
+
+  private static void assertPoint(
+      List<HistogramPointData> points,
+      long statusCode,
+      long expectedCount,
+      double expectedSum,
+      String expectedErrorType,
+      String expectedMethod,
+      String expectedUrlTemplate) {
+    HistogramPointData point =
+        assertPoint(points, statusCode, expectedCount, expectedSum, expectedErrorType);
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
+        .isEqualTo(expectedMethod);
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_URL_TEMPLATE))
+        .isEqualTo(expectedUrlTemplate);
   }
 
   private HttpTransport createAdvancingTransport(int statusCode, long advanceNanos) {

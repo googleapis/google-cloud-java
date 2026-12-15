@@ -103,14 +103,16 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           public boolean handleResponse(
               HttpRequest req, HttpResponse response, boolean supportsRetry) throws IOException {
             long endNanos = clock.nanoTime();
+            HttpUnsuccessfulResponseHandler before = req.getUnsuccessfulResponseHandler();
             try {
               return delegateHandler != null
                   && delegateHandler.handleResponse(req, response, supportsRetry);
             } finally {
               // HttpCredentialsAdapter re-runs initialize(req) after a token refresh, which
-              // replaces this handler; adopt the new delegate and re-install this wrapper.
+              // replaces this handler; adopt the new delegate and re-install this wrapper. Skip
+              // when an outer handler (e.g. MediaUploadErrorHandler) wraps us, to avoid a cycle.
               HttpUnsuccessfulResponseHandler current = req.getUnsuccessfulResponseHandler();
-              if (current != this && current != null) {
+              if (current != before && current != this && current != null) {
                 delegateHandler = current;
                 req.setUnsuccessfulResponseHandler(this);
               }
@@ -220,10 +222,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       return "/";
     }
     String host = url.getHost();
-    if (host != null
-        && host.endsWith(".storage.googleapis.com")
-        && !host.equals("storage.googleapis.com")) {
-      // Retained for cross-SDK parity with Go's computeURLTemplate.
+    if (host != null && host.endsWith(".storage.googleapis.com")) {
+      // Virtual-hosted-style URLs (e.g., signed URLs), matching Go's computeURLTemplate.
       return "/".equals(rawPath) ? "/" : "/{object}";
     }
     String path = requireNonNull(normalizedRawPath(url));
@@ -294,7 +294,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     }
     String action = segments[4];
     if ("rewriteTo".equals(action)
-        && segments.length >= 8
+        && segments.length >= 9
         && "b".equals(segments[5])
         && "o".equals(segments[7])) {
       return "/storage/v1/b/{bucket}/o/{object}/rewriteTo/b/{bucket}/o/{object}";
