@@ -103,7 +103,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
           // Per the ClientCall contract, onClose is not delivered when start throws, so balance
           // the +1 here. A misbehaving downstream call may still have closed the listener inline
           // before throwing, so releaseActive() ensures the -1 is recorded only once.
-          releaseActive();
+          try {
+            releaseActive();
+          } catch (Throwable suppressed) {
+            e.addSuppressed(suppressed);
+          }
           throw e;
         }
       }

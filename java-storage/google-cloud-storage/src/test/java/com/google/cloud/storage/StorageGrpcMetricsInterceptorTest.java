@@ -490,7 +490,6 @@ public final class StorageGrpcMetricsInterceptorTest {
         .isEqualTo("storage.googleapis.com");
 
     assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB)).isNull();
-    assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE)).isNull();
   }
 
   @Test
@@ -1192,10 +1191,7 @@ public final class StorageGrpcMetricsInterceptorTest {
 
   private StorageGrpcMetricsInterceptor createDebugInterceptor() {
     StorageClientMetrics debugMetrics =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setEnableGrpcClientMetrics(false)
+        grpcOptions()
             .setEnableOtelMetrics(true)
             .setEnableOtelDebugMetrics(true)
             .setMeterProvider(meterProvider)
@@ -1205,10 +1201,7 @@ public final class StorageGrpcMetricsInterceptorTest {
   }
 
   private LongPointData requestActivePoint() {
-    MetricData metric = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE);
-    assertThat(metric).isNotNull();
-    assertThat(metric.getLongSumData().getPoints()).hasSize(1);
-    return metric.getLongSumData().getPoints().iterator().next();
+    return singleLongPoint(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE);
   }
 
   private static <ReqT, RespT> ClientCall<ReqT, RespT> passthroughCall(

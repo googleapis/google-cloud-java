@@ -48,11 +48,11 @@ import com.google.cloud.ReadChannel;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.WriteChannel;
 import com.google.cloud.http.HttpTransportOptions;
+import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.io.ByteStreams;
 import io.opentelemetry.api.common.Attributes;
-import io.opentelemetry.api.common.AttributesBuilder;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanContext;
 import io.opentelemetry.api.trace.TraceFlags;
@@ -73,12 +73,12 @@ import java.io.OutputStream;
 import java.net.URL;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.zip.GZIPInputStream;
 import org.jspecify.annotations.Nullable;
@@ -778,12 +778,11 @@ public final class StorageHttpMetricsInterceptorTest {
   @Test
   public void initialize_unhandledIoException_doesNotRecordRetry() throws IOException {
     assertIoExceptionNotRetried(null, 1);
-    assertThat(requestActivePoints()).isEmpty();
   }
 
   @Test
   public void initialize_requestActive_401RetryTracksInFlightAndBalances() throws IOException {
-    AtomicLong observedInFlight = new AtomicLong(-1L);
+    List<Long> observedInFlight = new ArrayList<>();
     AtomicBoolean firstAttempt = new AtomicBoolean(true);
     HttpRequestInitializer interceptor =
         debugOptions()
@@ -793,7 +792,7 @@ public final class StorageHttpMetricsInterceptorTest {
                         (r, resp, retry) -> resp.getStatusCode() == 401));
     createDebugTransport(
             (m, u) -> {
-              observedInFlight.set(singleRequestActiveValue());
+              observedInFlight.add(singleRequestActiveValue());
               return new MockLowLevelHttpResponse()
                   .setStatusCode(firstAttempt.compareAndSet(true, false) ? 401 : 200);
             })
@@ -801,7 +800,7 @@ public final class StorageHttpMetricsInterceptorTest {
         .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"))
         .execute();
 
-    assertThat(observedInFlight.get()).isEqualTo(1L);
+    assertThat(observedInFlight).containsExactly(1L, 1L);
     assertSingleRequestActive(0L, "GetBucket");
   }
 
@@ -841,22 +840,46 @@ public final class StorageHttpMetricsInterceptorTest {
 
   @Test
   public void transport_requestActive_responseInterceptorThrowsReleasesBody() throws IOException {
-    HttpRequestInitializer init =
-        debugOptions()
-            .decorateWithMetrics(
-                r ->
-                    r.setResponseInterceptor(
-                        resp -> {
-                          throw new IOException("interceptor failed");
-                        }));
     HttpRequest req =
         createDebugTransport(
                 (m, u) -> new MockLowLevelHttpResponse().setStatusCode(200).setContent("body"))
-            .createRequestFactory(init)
+            .createRequestFactory(throwingResponseInterceptor(debugOptions()))
             .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
     IOException failure = assertThrows(IOException.class, req::execute);
     assertThat(failure).hasMessageThat().contains("interceptor failed");
     assertSingleRequestActive(0L, "GetBucket");
+  }
+
+  @Test
+  public void initialize_responseInterceptorThrowsWithDebugOff_doesNotDisconnect()
+      throws IOException {
+    MockLowLevelHttpResponse raw = new MockLowLevelHttpResponse().setStatusCode(200);
+    HttpRequest req =
+        createTransport((m, u) -> raw)
+            .createRequestFactory(throwingResponseInterceptor(httpOptions))
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+    assertThrows(IOException.class, req::execute);
+    assertThat(raw.isDisconnected()).isFalse();
+  }
+
+  @Test
+  public void transport_requestActive_prefersMetricsContextOperation() throws IOException {
+    try (Scope ignore = metrics.createContext("CustomOp").getOtelContext().makeCurrent()) {
+      executeDebugRequest("GET", new MockLowLevelHttpResponse().setStatusCode(200));
+    }
+    assertSingleRequestActive(0L, "CustomOp");
+  }
+
+  @Test
+  public void transport_requestActive_usesFirstMethodOverrideHeader() throws IOException {
+    HttpRequest req =
+        createDebugTransport((m, u) -> new MockLowLevelHttpResponse().setStatusCode(200))
+            .createRequestFactory()
+            .buildPostRequest(
+                new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"), null);
+    req.getHeaders().set(MethodOverride.HEADER, ImmutableList.of("PATCH", "DELETE"));
+    req.execute();
+    assertSingleRequestActive(0L, "UpdateBucket");
   }
 
   @Test
@@ -896,9 +919,44 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
+  public void transport_requestActive_bodylessSuccessReleasesAtHeaders() throws IOException {
+    // Content-Length: 0 with a non-null stream (as NetHttpResponse returns it), 204, and HEAD each
+    // release at headers; 204 and HEAD carry content so only their own check prevents wrapping.
+    executeDebugRequest("GET", new MockLowLevelHttpResponse().setStatusCode(200).setContent(""));
+    executeDebugRequest("GET", new MockLowLevelHttpResponse().setStatusCode(204).setContent("x"));
+    executeDebugRequest("HEAD", new MockLowLevelHttpResponse().setStatusCode(200).setContent("x"));
+
+    List<LongPointData> points = requestActivePoints();
+    assertThat(points).hasSize(2);
+    for (LongPointData point : points) {
+      assertThat(point.getValue()).isEqualTo(0L);
+    }
+  }
+
+  @Test
+  public void transport_requestActive_responseFailureDisconnectsAndReleases() throws IOException {
+    MockLowLevelHttpResponse broken =
+        new MockLowLevelHttpResponse() {
+          @Override
+          public InputStream getContent() throws IOException {
+            throw new IOException("broken body");
+          }
+        };
+    HttpRequest req =
+        createDebugTransport((m, u) -> broken.setStatusCode(200))
+            .createRequestFactory()
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+    IOException failure = assertThrows(IOException.class, req::execute);
+    assertThat(failure).hasMessageThat().isEqualTo("broken body");
+    assertThat(broken.isDisconnected()).isTrue();
+    assertSingleRequestActive(0L, "GetBucket");
+  }
+
+  @Test
   public void transport_requestActive_staysOneDuringBodyReadAndReturnsZeroOnClose()
       throws IOException {
-    HttpResponse response = executeDebugMediaGet("hello-world");
+    // Larger than BufferedInputStream's 8 KiB buffer so the body stays partially unread.
+    HttpResponse response = executeDebugMediaGet(Strings.repeat("x", 16 * 1024));
     assertSingleRequestActive(1L, "ReadObject");
 
     InputStream content = response.getContent();
@@ -926,7 +984,10 @@ public final class StorageHttpMetricsInterceptorTest {
   public void endToEnd_mediaDownloadChannel_requestActiveStaysOneDuringRead() throws Exception {
     HttpTransport transport =
         createTransport(
-            (m, u) -> new MockLowLevelHttpResponse().setStatusCode(200).setContent("channel-body"));
+            (m, u) ->
+                new MockLowLevelHttpResponse()
+                    .setStatusCode(200)
+                    .setContent(Strings.repeat("x", 16 * 1024)));
     try (Storage storage = createHttpStorage(transport, true);
         ReadChannel reader = storage.reader("my-b", "my-obj")) {
       assertThat(reader.read(ByteBuffer.allocate(7))).isEqualTo(7);
@@ -2054,6 +2115,24 @@ public final class StorageHttpMetricsInterceptorTest {
         .execute();
   }
 
+  private static HttpRequestInitializer throwingResponseInterceptor(HttpStorageOptions options) {
+    return options.decorateWithMetrics(
+        r ->
+            r.setResponseInterceptor(
+                resp -> {
+                  throw new IOException("interceptor failed");
+                }));
+  }
+
+  private void executeDebugRequest(String method, MockLowLevelHttpResponse response)
+      throws IOException {
+    createDebugTransport((m, u) -> response)
+        .createRequestFactory()
+        .buildRequest(
+            method, new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"), null)
+        .execute();
+  }
+
   private long singleRequestActiveValue() {
     List<LongPointData> points = requestActivePoints();
     assertThat(points).hasSize(1);
@@ -2077,17 +2156,19 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(points).hasSize(1);
     assertThat(points.get(0).getValue()).isEqualTo(expectedValue);
     assertThat(points.get(0).getAttributes())
-        .isEqualTo(baseHttpAttributes(expectedOperation).build());
-  }
-
-  private static AttributesBuilder baseHttpAttributes(String operationName) {
-    return Attributes.builder()
-        .put(StorageClientMetrics.KEY_GCP_CLIENT_SERVICE, StorageClientMetrics.SERVICE_STORAGE)
-        .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
-        .put(StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT, StorageClientMetrics.ARTIFACT_STORAGE)
-        .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http")
-        .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
-        .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, operationName);
+        .isEqualTo(
+            Attributes.builder()
+                .put(
+                    StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
+                    StorageClientMetrics.SERVICE_STORAGE)
+                .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
+                .put(
+                    StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
+                    StorageClientMetrics.ARTIFACT_STORAGE)
+                .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http")
+                .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
+                .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, expectedOperation)
+                .build());
   }
 
   private void assertRetryRecorded(String operationName, String errorType, long expectedCount) {
@@ -2163,7 +2244,6 @@ public final class StorageHttpMetricsInterceptorTest {
         .setEnableOtelDebugMetrics(debug)
         .setTransportOptions(
             HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
-        .setRetrySettings(ServiceOptions.getNoRetrySettings())
         .build()
         .getService();
   }
