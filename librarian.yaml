@@ -3507,24 +3507,6 @@ libraries:
       api_description_override: manages OS login configuration for Directory API users.
       name_pretty_override: Cloud OS Login
       product_documentation_override: https://cloud.google.com/compute/docs/oslogin/
-  - name: parallelstore
-    version: 0.69.0-SNAPSHOT
-    apis:
-      - path: google/cloud/parallelstore/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-      - path: google/cloud/parallelstore/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-    java:
-      api_id_override: parallelstore.googleapis.com
-      api_description_override: 'Parallelstore is based on Intel DAOS and delivers up to 6.3x greater read throughput performance compared to competitive Lustre scratch offerings. '
-      client_documentation_override: https://cloud.google.com/java/docs/reference/google-cloud-parallelstore/latest/overview
-      library_type_override: GAPIC_AUTO
-      name_pretty_override: Parallelstore API
-      product_documentation_override: https://cloud/parallelstore?hl=en
   - name: parametermanager
     version: 0.50.0-SNAPSHOT
     apis:

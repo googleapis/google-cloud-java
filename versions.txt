@@ -688,9 +688,6 @@ grpc-google-cloud-chat-v1:0.69.0:0.70.0-SNAPSHOT
 google-shopping-merchant-quota:1.33.0:1.34.0-SNAPSHOT
 proto-google-cloud-secretmanager-v1beta2:2.105.0:2.106.0-SNAPSHOT
 grpc-google-cloud-secretmanager-v1beta2:2.105.0:2.106.0-SNAPSHOT
-google-cloud-parallelstore:0.68.0:0.69.0-SNAPSHOT
-proto-google-cloud-parallelstore-v1beta:0.68.0:0.69.0-SNAPSHOT
-grpc-google-cloud-parallelstore-v1beta:0.68.0:0.69.0-SNAPSHOT
 google-cloud-backupdr:0.64.0:0.65.0-SNAPSHOT
 proto-google-cloud-backupdr-v1:0.64.0:0.65.0-SNAPSHOT
 grpc-google-cloud-backupdr-v1:0.64.0:0.65.0-SNAPSHOT
@@ -743,8 +740,6 @@ proto-admin-v1alpha:0.54.0:0.55.0-SNAPSHOT
 grpc-admin-v1alpha:0.54.0:0.55.0-SNAPSHOT
 google-cloud-oracledatabase:0.54.0:0.55.0-SNAPSHOT
 proto-google-cloud-oracledatabase-v1:0.54.0:0.55.0-SNAPSHOT
-proto-google-cloud-parallelstore-v1:0.68.0:0.69.0-SNAPSHOT
-grpc-google-cloud-parallelstore-v1:0.68.0:0.69.0-SNAPSHOT
 google-maps-fleetengine:0.52.0:0.53.0-SNAPSHOT
 proto-google-maps-fleetengine-v1:0.52.0:0.53.0-SNAPSHOT
 grpc-google-maps-fleetengine-v1:0.52.0:0.53.0-SNAPSHOT
