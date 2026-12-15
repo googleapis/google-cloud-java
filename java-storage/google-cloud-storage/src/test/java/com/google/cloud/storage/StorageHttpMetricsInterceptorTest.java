@@ -20,6 +20,7 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
 
+import com.google.api.client.googleapis.MethodOverride;
 import com.google.api.client.googleapis.batch.BatchCallback;
 import com.google.api.client.googleapis.batch.BatchRequest;
 import com.google.api.client.http.ByteArrayContent;
@@ -43,13 +44,15 @@ import com.google.api.client.testing.http.MockLowLevelHttpRequest;
 import com.google.api.client.testing.http.MockLowLevelHttpResponse;
 import com.google.api.client.util.StreamingContent;
 import com.google.cloud.NoCredentials;
+import com.google.cloud.ReadChannel;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.WriteChannel;
 import com.google.cloud.http.HttpTransportOptions;
+import com.google.common.base.Strings;
 import com.google.common.collect.ImmutableList;
+import com.google.common.collect.ImmutableMap;
 import com.google.common.io.ByteStreams;
 import io.opentelemetry.api.common.Attributes;
-import io.opentelemetry.api.common.AttributesBuilder;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanContext;
 import io.opentelemetry.api.trace.TraceFlags;
@@ -74,11 +77,12 @@ import java.net.URL;
 import java.net.UnknownHostException;
 import java.nio.ByteBuffer;
 import java.nio.charset.StandardCharsets;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Objects;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
-import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.zip.GZIPInputStream;
 import javax.net.ssl.SSLException;
@@ -88,6 +92,11 @@ import org.junit.Before;
 import org.junit.Test;
 
 public final class StorageHttpMetricsInterceptorTest {
+
+  private static final String DOWNLOAD_URL =
+      "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj";
+  private static final String OBJECT_URL =
+      "https://storage.googleapis.com/storage/v1/b/my-b/o/my-obj";
 
   private InMemoryMetricReader reader;
   private SdkMeterProvider meterProvider;
@@ -220,34 +229,18 @@ public final class StorageHttpMetricsInterceptorTest {
 
   @Test
   public void isMediaDownloadRequest_cases() throws IOException {
-    HttpRequestFactory factory = new MockHttpTransport().createRequestFactory();
-    Object[][] cases = {
-      {"GET", "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj", null, true},
-      {"GET", "https://storage.googleapis.com//download/storage/v1/b/my-b/o/my-obj", null, true},
-      {"GET", "https://storage.googleapis.com/storage/v1/b/my-b/o/my-obj?alt=media", null, true},
-      {"POST", "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj", "GET", true},
-      {
-        "POST", "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj", "PATCH", false
-      },
-      {"GET", "https://storage.googleapis.com/storage/v1/b/my-b/o/my-obj?alt=json", null, false},
-      {"GET", "https://storage.googleapis.com/storage/v1/b/my-b/o/my-obj", null, false},
-      {"GET", "https://storage.googleapis.com", null, false},
-      {"POST", "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj", null, false},
-    };
-
-    for (Object[] testCase : cases) {
-      String method = (String) testCase[0];
-      String url = (String) testCase[1];
-      String methodOverride = (String) testCase[2];
-      boolean expected = (boolean) testCase[3];
-      HttpRequest request = factory.buildRequest(method, new GenericUrl(url), null);
-      if (methodOverride != null) {
-        request.getHeaders().set("X-HTTP-Method-Override", methodOverride);
-      }
-      assertWithMessage("%s %s (override=%s)", method, url, methodOverride)
-          .that(StorageHttpMetricsInterceptor.isMediaDownloadRequest(request))
-          .isEqualTo(expected);
-    }
+    assertMediaDownloadRequest("GET", DOWNLOAD_URL, null, true);
+    assertMediaDownloadRequest(
+        "GET", "https://storage.googleapis.com//download/storage/v1/b/my-b/o/my-obj", null, true);
+    assertMediaDownloadRequest("GET", OBJECT_URL + "?alt=media", null, true);
+    assertMediaDownloadRequest("POST", DOWNLOAD_URL, "GET", true);
+    assertMediaDownloadRequest(
+        "POST", "https://storage.googleapis.com//download/storage/v1/b/my-b/o/my-obj", "GET", true);
+    assertMediaDownloadRequest("POST", DOWNLOAD_URL, "PATCH", false);
+    assertMediaDownloadRequest("GET", OBJECT_URL + "?alt=json", null, false);
+    assertMediaDownloadRequest("GET", OBJECT_URL, null, false);
+    assertMediaDownloadRequest("GET", "https://storage.googleapis.com", null, false);
+    assertMediaDownloadRequest("POST", DOWNLOAD_URL, null, false);
   }
 
   @Test
@@ -273,6 +266,26 @@ public final class StorageHttpMetricsInterceptorTest {
     HttpContent nonEmpty = new ByteArrayContent("text/plain", new byte[] {1, 2, 3});
     HttpContent zeroBytes = new ByteArrayContent("application/octet-stream", new byte[0]);
     HttpContent unknownLen = new InputStreamContent(null, new ByteArrayInputStream(new byte[4]));
+    HttpContent throwingLength =
+        new HttpContent() {
+          @Override
+          public long getLength() throws IOException {
+            throw new IOException("length unavailable");
+          }
+
+          @Override
+          public @Nullable String getType() {
+            return "application/octet-stream";
+          }
+
+          @Override
+          public boolean retrySupported() {
+            return false;
+          }
+
+          @Override
+          public void writeTo(OutputStream out) {}
+        };
 
     assertTrackBodyWrite(factory, "POST", uploadUrl + "?uploadType=multipart", nonEmpty, true);
     assertTrackBodyWrite(factory, "POST", uploadUrl + "?uploadType=resumable", nonEmpty, false);
@@ -283,6 +296,7 @@ public final class StorageHttpMetricsInterceptorTest {
     assertTrackBodyWrite(
         factory, "PUT", resumableUrl + "?upload_id=u1", RewindableContent.empty(), false);
     assertTrackBodyWrite(factory, "PUT", resumableUrl + "?upload_id=u1", unknownLen, true);
+    assertTrackBodyWrite(factory, "PUT", resumableUrl + "?upload_id=u1", throwingLength, true);
     assertTrackBodyWrite(factory, "PUT", resumableUrl + "?upload_id=u1", null, false);
     assertTrackBodyWrite(
         factory,
@@ -356,8 +370,8 @@ public final class StorageHttpMetricsInterceptorTest {
     assertOp(factory, "DELETE", "/storage/v1/projects/my-p/hmacKeys/k1", "DeleteHMACKey");
     assertOp(factory, "GET", "/storage/v1/projects/my-p/serviceAccount", "GetServiceAccount");
     assertOp(factory, "POST", "/my-b/my-obj?uploadType=resumable", "WriteObject");
-    assertOp(factory, "GET", "/my-b/my-obj?uploadId=u1", "UNKNOWN");
-    assertOp(factory, "GET", "/", "UNKNOWN");
+    assertOp(factory, "GET", "/my-b/my-obj?uploadId=u1", StorageErrorTypeMapper.STATUS_UNKNOWN);
+    assertOp(factory, "GET", "/", StorageErrorTypeMapper.STATUS_UNKNOWN);
 
     // Verify X-HTTP-Method-Override (applied by MethodOverride on NetHttpTransport for PATCH and
     // >2048-char GET URLs) resolves to the logical HTTP method rather than wire POST.
@@ -370,7 +384,7 @@ public final class StorageHttpMetricsInterceptorTest {
     for (String[] testCase : overrideCases) {
       GenericUrl genericUrl = new GenericUrl("https://storage.googleapis.com" + testCase[1]);
       HttpRequest request = factory.buildPostRequest(genericUrl, null);
-      request.getHeaders().set("X-HTTP-Method-Override", testCase[0]);
+      request.getHeaders().set(MethodOverride.HEADER, testCase[0]);
       String urlTemplate = StorageHttpMetricsInterceptor.extractUrlTemplate(genericUrl);
       assertWithMessage("override=%s %s", testCase[0], testCase[1])
           .that(StorageHttpMetricsInterceptor.resolveOperationName(request, urlTemplate, null))
@@ -438,28 +452,27 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(attrs.get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(StorageErrorTypeMapper.STATUS_OK);
 
-    List<HistogramPointData> ttfb = ttfbPoints();
-    assertThat(ttfb).hasSize(1);
-    HistogramPointData ttfbPoint = ttfb.get(0);
-    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
-    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.25);
-    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("GetObject");
+    assertTtfb("GetObject", 1L, 0.25);
   }
 
   @Test
   public void initialize_statusCodes_recordsDurationAndAttributes() throws IOException {
-    Object[][] cases = {
-      {200, StorageErrorTypeMapper.STATUS_OK},
-      {308, StorageErrorTypeMapper.STATUS_OK},
-      {503, StorageErrorTypeMapper.STATUS_UNAVAILABLE},
-    };
-    for (int i = 0; i < cases.length; i++) {
-      int statusCode = (int) cases[i][0];
-      String expectedErrorType = (String) cases[i][1];
+    ImmutableMap<Integer, String> cases =
+        ImmutableMap.of(
+            200,
+            StorageErrorTypeMapper.STATUS_OK,
+            308,
+            StorageErrorTypeMapper.STATUS_OK,
+            503,
+            StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    int expectedCount = 0;
+    for (Map.Entry<Integer, String> entry : cases.entrySet()) {
+      int statusCode = entry.getKey();
+      String expectedErrorType = entry.getValue();
       executeStatusRequest(statusCode);
+      expectedCount++;
       List<HistogramPointData> points = durationPoints();
-      assertWithMessage("status %s", statusCode).that(points).hasSize(i + 1);
+      assertWithMessage("status %s", statusCode).that(points).hasSize(expectedCount);
       HistogramPointData point = findPointByStatus(points, statusCode);
       assertWithMessage("status %s", statusCode).that(point.getCount()).isEqualTo(1L);
       assertWithMessage("status %s", statusCode).that(point.getSum()).isWithin(1e-6).of(0.25);
@@ -480,11 +493,7 @@ public final class StorageHttpMetricsInterceptorTest {
             new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b/o/my-obj?alt=media"))
         .execute();
 
-    List<HistogramPointData> ttfb = ttfbPoints();
-    assertThat(ttfb).hasSize(1);
-    HistogramPointData ttfbPoint = ttfb.get(0);
-    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
-    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.25);
+    HistogramPointData ttfbPoint = assertTtfb("ReadObject", 1L, 0.25);
     assertThat(ttfbPoint.getAttributes())
         .isEqualTo(
             Attributes.builder()
@@ -517,13 +526,7 @@ public final class StorageHttpMetricsInterceptorTest {
     request.getUrl().put("alt", "media");
     request.execute();
 
-    List<HistogramPointData> ttfb = ttfbPoints();
-    assertThat(ttfb).hasSize(1);
-    HistogramPointData ttfbPoint = ttfb.get(0);
-    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
-    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.12);
-    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("ReadObject");
+    HistogramPointData ttfbPoint = assertTtfb("ReadObject", 1L, 0.12);
     assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
         .isEqualTo("storage.googleapis.com");
     assertThat(retriesPoints()).isEmpty();
@@ -544,10 +547,7 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(points).hasSize(1);
     assertThat(points.get(0).getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
         .isEqualTo("POST");
-    List<HistogramPointData> ttfb = ttfbPoints();
-    assertThat(ttfb).hasSize(1);
-    assertThat(ttfb.get(0).getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo(StorageErrorTypeMapper.STATUS_UNKNOWN);
+    assertTtfb(StorageErrorTypeMapper.STATUS_UNKNOWN, 1L, 0.12);
   }
 
   @Test
@@ -561,16 +561,10 @@ public final class StorageHttpMetricsInterceptorTest {
                 new GenericUrl(
                     "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj"),
                 null);
-    request.getHeaders().set("X-HTTP-Method-Override", "GET");
+    request.getHeaders().set(MethodOverride.HEADER, "GET");
     request.execute();
 
-    List<HistogramPointData> ttfb = ttfbPoints();
-    assertThat(ttfb).hasSize(1);
-    HistogramPointData ttfbPoint = ttfb.get(0);
-    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
-    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.12);
-    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("ReadObject");
+    HistogramPointData ttfbPoint = assertTtfb("ReadObject", 1L, 0.12);
     assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
         .isEqualTo("storage.googleapis.com");
   }
@@ -605,13 +599,7 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(points).hasSize(1);
     assertPoint(points, 404L, 1L, 0.08, StorageErrorTypeMapper.STATUS_NOT_FOUND);
 
-    List<HistogramPointData> ttfb = ttfbPoints();
-    assertThat(ttfb).hasSize(1);
-    HistogramPointData ttfbPoint = ttfb.get(0);
-    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
-    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.08);
-    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("ReadObject");
+    HistogramPointData ttfbPoint = assertTtfb("ReadObject", 1L, 0.08);
     assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
         .isEqualTo("storage.googleapis.com");
     assertThat(retriesPoints()).isEmpty();
@@ -644,7 +632,7 @@ public final class StorageHttpMetricsInterceptorTest {
             .buildGetRequest(
                 new GenericUrl(
                     "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj?alt=media"));
-    try (Scope ignore = metrics.createContext("ReadObject").makeCurrent()) {
+    try (Scope ignore = metrics.createContext("ReadObject").getOtelContext().makeCurrent()) {
       req.execute();
     }
 
@@ -653,22 +641,9 @@ public final class StorageHttpMetricsInterceptorTest {
     assertPoint(points, 0L, 1L, 0.10, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
     assertPoint(points, 200L, 1L, 0.20, StorageErrorTypeMapper.STATUS_OK);
 
-    List<HistogramPointData> ttfb = ttfbPoints();
-    assertThat(ttfb).hasSize(1);
-    HistogramPointData ttfbPoint = ttfb.get(0);
-    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
-    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.20);
-    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("ReadObject");
-
-    List<LongPointData> retries = retriesPoints();
-    assertThat(retries).hasSize(1);
-    assertThat(retries.get(0).getValue()).isEqualTo(1L);
-    assertThat(retries.get(0).getAttributes())
-        .isEqualTo(
-            expectedOperationErrorAttributes(
-                "ReadObject", StorageErrorTypeMapper.STATUS_CONNECTION_ERROR));
-    assertInternallyRetriedAttempt(StorageErrorTypeMapper.STATUS_CONNECTION_ERROR, 0L);
+    assertTtfb("ReadObject", 1L, 0.20);
+    assertInternallyRetriedAttempt(
+        "ReadObject", StorageErrorTypeMapper.STATUS_CONNECTION_ERROR, 0L, 1L);
     assertThat(findMetric(reader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
         .isNull();
   }
@@ -708,7 +683,7 @@ public final class StorageHttpMetricsInterceptorTest {
             .buildGetRequest(
                 new GenericUrl(
                     "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj?alt=media"));
-    try (Scope ignore = metrics.createContext("ReadObject").makeCurrent()) {
+    try (Scope ignore = metrics.createContext("ReadObject").getOtelContext().makeCurrent()) {
       req.execute();
     }
 
@@ -717,22 +692,10 @@ public final class StorageHttpMetricsInterceptorTest {
     assertPoint(points, 401L, 1L, 0.09, "UNAUTHENTICATED");
     assertPoint(points, 200L, 1L, 0.18, StorageErrorTypeMapper.STATUS_OK);
 
-    List<HistogramPointData> ttfb = ttfbPoints();
-    assertThat(ttfb).hasSize(1);
-    HistogramPointData ttfbPoint = ttfb.get(0);
-    assertThat(ttfbPoint.getCount()).isEqualTo(2L);
-    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.27);
-    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("ReadObject");
+    HistogramPointData ttfbPoint = assertTtfb("ReadObject", 2L, 0.27);
     assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
         .isEqualTo("storage.googleapis.com");
-
-    List<LongPointData> retries = retriesPoints();
-    assertThat(retries).hasSize(1);
-    assertThat(retries.get(0).getValue()).isEqualTo(1L);
-    assertThat(retries.get(0).getAttributes())
-        .isEqualTo(expectedOperationErrorAttributes("ReadObject", "UNAUTHENTICATED"));
-    assertInternallyRetriedAttempt("UNAUTHENTICATED", 401L);
+    assertInternallyRetriedAttempt("ReadObject", "UNAUTHENTICATED", 401L, 1L);
   }
 
   @Test
@@ -759,11 +722,7 @@ public final class StorageHttpMetricsInterceptorTest {
                     "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj?alt=media"));
     req.execute();
 
-    List<LongPointData> retries = retriesPoints();
-    assertThat(retries).hasSize(1);
-    assertThat(retries.get(0).getValue()).isEqualTo(1L);
-    assertThat(retries.get(0).getAttributes())
-        .isEqualTo(expectedOperationErrorAttributes("ReadObject", "UNAUTHENTICATED"));
+    assertRetryRecorded("ReadObject", "UNAUTHENTICATED", 1L);
     assertThat(longSumPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS)).isEmpty();
     assertThat(longSumPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS)).isEmpty();
   }
@@ -784,13 +743,14 @@ public final class StorageHttpMetricsInterceptorTest {
         transport
             .createRequestFactory(interceptor)
             .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
-    try (Scope ignore = metrics.createContext("GetBucket").makeCurrent()) {
+    try (Scope ignore = metrics.createContext("GetBucket").getOtelContext().makeCurrent()) {
       req.execute();
     }
 
     assertThat(durationPoints()).hasSize(2);
     assertThat(retriesPoints()).isEmpty();
     assertThat(longSumPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS)).isEmpty();
+    assertThat(longSumPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ERRORS)).isEmpty();
   }
 
   @Test
@@ -820,118 +780,53 @@ public final class StorageHttpMetricsInterceptorTest {
   @Test
   public void initialize_handledIoExceptionRetriesExhausted_doesNotRecordRetry()
       throws IOException {
-    HttpRequestInitializer delegate =
-        request -> request.setIOExceptionHandler((req, supportsRetry) -> true);
-    StorageHttpMetricsInterceptor interceptor =
-        new StorageHttpMetricsInterceptor(delegate, metrics, clock);
-
-    HttpTransport ioTransport =
-        createTransport(
-            (method, url) -> {
-              clock.advance(50_000_000L);
-              throw new IOException("connection reset");
-            });
-    HttpRequest reqIo =
-        ioTransport
-            .createRequestFactory(interceptor)
-            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
-    reqIo.setNumberOfRetries(0);
-    assertThrows(IOException.class, reqIo::execute);
-    // Re-executing the same request verifies supportsRetry == false did not queue a pending retry.
-    assertThrows(IOException.class, reqIo::execute);
-
-    assertThat(durationPoints()).hasSize(1);
-    assertThat(durationPoints().get(0).getCount()).isEqualTo(2L);
-    assertThat(retriesPoints()).isEmpty();
+    assertIoExceptionNotRetried(
+        request -> request.setIOExceptionHandler((req, supportsRetry) -> true), 0);
   }
 
   @Test
   public void initialize_unhandledIoException_doesNotRecordRetry() throws IOException {
-    HttpTransport ioTransport =
-        createTransport(
-            (method, url) -> {
-              clock.advance(50_000_000L);
-              throw new IOException("connection reset");
-            });
-    HttpRequest reqUnhandled =
-        ioTransport
-            .createRequestFactory(new StorageHttpMetricsInterceptor(null, metrics, clock))
-            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
-    assertThrows(IOException.class, reqUnhandled::execute);
-    // Re-executing verifies handled == false did not queue a pending retry.
-    assertThrows(IOException.class, reqUnhandled::execute);
-
-    assertThat(durationPoints()).hasSize(1);
-    assertThat(durationPoints().get(0).getCount()).isEqualTo(2L);
-    assertThat(retriesPoints()).isEmpty();
-    assertThat(requestActivePoints()).isEmpty();
+    assertIoExceptionNotRetried(null, 1);
   }
 
   @Test
   public void initialize_requestActive_401RetryTracksInFlightAndBalances() throws IOException {
-    StorageHttpMetricsInterceptor debugInterceptor =
-        new StorageHttpMetricsInterceptor(
-            request ->
-                request.setUnsuccessfulResponseHandler(
-                    (req, response, supportsRetry) -> response.getStatusCode() == 401),
-            debugMetrics(),
-            clock);
-
-    AtomicLong observedInFlight = new AtomicLong(-1L);
+    List<Long> observedInFlight = new ArrayList<>();
     AtomicBoolean firstAttempt = new AtomicBoolean(true);
-
-    HttpTransport retryTransport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() {
-                List<LongPointData> active = requestActivePoints();
-                assertThat(active).hasSize(1);
-                observedInFlight.set(active.get(0).getValue());
-                MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse();
-                resp.setStatusCode(firstAttempt.compareAndSet(true, false) ? 401 : 200);
-                return resp;
-              }
-            };
-          }
-        };
-    retryTransport
-        .createRequestFactory(debugInterceptor)
+    HttpRequestInitializer interceptor =
+        debugOptions()
+            .decorateWithMetrics(
+                req ->
+                    req.setUnsuccessfulResponseHandler(
+                        (r, resp, retry) -> resp.getStatusCode() == 401));
+    createDebugTransport(
+            (m, u) -> {
+              observedInFlight.add(singleRequestActiveValue());
+              return new MockLowLevelHttpResponse()
+                  .setStatusCode(firstAttempt.compareAndSet(true, false) ? 401 : 200);
+            })
+        .createRequestFactory(interceptor)
         .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"))
         .execute();
 
-    assertThat(observedInFlight.get()).isEqualTo(1L);
+    assertThat(observedInFlight).containsExactly(1L, 1L);
     assertSingleRequestActive(0L, "GetBucket");
   }
 
   @Test
   public void initialize_requestActive_ioExceptionRetryBalances() throws IOException {
-    StorageHttpMetricsInterceptor debugInterceptor =
-        new StorageHttpMetricsInterceptor(
-            request -> request.setIOExceptionHandler((req, supportsRetry) -> true),
-            debugMetrics(),
-            clock);
-
     AtomicBoolean failIoOnce = new AtomicBoolean(true);
-    HttpTransport ioTransport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() throws IOException {
-                if (failIoOnce.compareAndSet(true, false)) {
-                  throw new IOException("connection reset");
-                }
-                return new MockLowLevelHttpResponse().setStatusCode(200);
+    HttpRequestInitializer interceptor =
+        debugOptions()
+            .decorateWithMetrics(req -> req.setIOExceptionHandler((r, supportsRetry) -> true));
+    createDebugTransport(
+            (m, u) -> {
+              if (failIoOnce.compareAndSet(true, false)) {
+                throw new IOException("connection reset");
               }
-            };
-          }
-        };
-    ioTransport
-        .createRequestFactory(debugInterceptor)
+              return new MockLowLevelHttpResponse().setStatusCode(200);
+            })
+        .createRequestFactory(interceptor)
         .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"))
         .execute();
 
@@ -939,87 +834,193 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
-  public void initialize_requestActive_unsuccessfulResponseHandlerThrowsBalances()
-      throws IOException {
-    StorageHttpMetricsInterceptor debugInterceptor =
-        new StorageHttpMetricsInterceptor(
-            request ->
-                request.setUnsuccessfulResponseHandler(
-                    (req, response, supportsRetry) -> {
-                      throw new IOException("refresh failed");
-                    }),
-            debugMetrics(),
-            clock);
-
-    HttpTransport throwingHandlerTransport = createAdvancingTransport(500, 10_000_000L);
+  public void transport_requestActive_runtimeExceptionBalances() throws IOException {
     HttpRequest failingReq =
-        throwingHandlerTransport
-            .createRequestFactory(debugInterceptor)
+        createDebugTransport(
+                (m, u) -> {
+                  throw new IllegalStateException("unexpected runtime failure");
+                })
+            .createRequestFactory()
             .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
-    IOException handlerFailure = assertThrows(IOException.class, failingReq::execute);
-    assertThat(handlerFailure).hasMessageThat().contains("refresh failed");
-    assertThat(retriesPoints()).isEmpty();
+    IllegalStateException failure = assertThrows(IllegalStateException.class, failingReq::execute);
+    assertThat(failure).hasMessageThat().contains("unexpected runtime failure");
     assertSingleRequestActive(0L, "GetBucket");
   }
 
   @Test
-  public void initialize_requestActive_responseInterceptorThrowsBalances() throws IOException {
-    StorageHttpMetricsInterceptor throwingResponseInterceptor =
-        new StorageHttpMetricsInterceptor(
-            request ->
-                request.setResponseInterceptor(
-                    response -> {
-                      throw new IOException("response interceptor failed");
-                    }),
-            debugMetrics(),
-            clock);
-    HttpRequest interceptedReq =
-        createAdvancingTransport(200, 10_000_000L)
-            .createRequestFactory(throwingResponseInterceptor)
+  public void transport_requestActive_responseInterceptorThrowsReleasesBody() throws IOException {
+    HttpRequest req =
+        createDebugTransport(
+                (m, u) -> new MockLowLevelHttpResponse().setStatusCode(200).setContent("body"))
+            .createRequestFactory(throwingResponseInterceptor(debugOptions()))
             .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
-    IOException interceptorFailure = assertThrows(IOException.class, interceptedReq::execute);
-    assertThat(interceptorFailure).hasMessageThat().contains("response interceptor failed");
+    IOException failure = assertThrows(IOException.class, req::execute);
+    assertThat(failure).hasMessageThat().contains("interceptor failed");
     assertSingleRequestActive(0L, "GetBucket");
+  }
+
+  @Test
+  public void initialize_responseInterceptorThrowsWithDebugOff_doesNotDisconnect()
+      throws IOException {
+    MockLowLevelHttpResponse raw = new MockLowLevelHttpResponse().setStatusCode(200);
+    HttpRequest req =
+        createTransport((m, u) -> raw)
+            .createRequestFactory(throwingResponseInterceptor(httpOptions))
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+    assertThrows(IOException.class, req::execute);
+    assertThat(raw.isDisconnected()).isFalse();
+  }
+
+  @Test
+  public void transport_requestActive_prefersMetricsContextOperation() throws IOException {
+    try (Scope ignore = metrics.createContext("CustomOp").getOtelContext().makeCurrent()) {
+      executeDebugRequest("GET", new MockLowLevelHttpResponse().setStatusCode(200));
+    }
+    assertSingleRequestActive(0L, "CustomOp");
+  }
+
+  @Test
+  public void transport_requestActive_usesFirstMethodOverrideHeader() throws IOException {
+    HttpRequest req =
+        createDebugTransport((m, u) -> new MockLowLevelHttpResponse().setStatusCode(200))
+            .createRequestFactory()
+            .buildPostRequest(
+                new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"), null);
+    req.getHeaders().set(MethodOverride.HEADER, ImmutableList.of("PATCH", "DELETE"));
+    req.execute();
+    assertSingleRequestActive(0L, "UpdateBucket");
+  }
+
+  @Test
+  public void transport_requestActive_readErrorReleases() throws IOException {
+    InputStream failing =
+        new InputStream() {
+          @Override
+          public int read() throws IOException {
+            throw new IOException("reset");
+          }
+        };
+    InputStream content =
+        createDebugTransport(
+                (m, u) -> new MockLowLevelHttpResponse().setStatusCode(200).setContent(failing))
+            .createRequestFactory()
+            .buildGetRequest(
+                new GenericUrl(
+                    "https://storage.googleapis.com/download/storage/v1/b/my-b/o/o?alt=media"))
+            .execute()
+            .getContent();
+    assertThrows(IOException.class, content::read);
+    assertSingleRequestActive(0L, "ReadObject");
+  }
+
+  @Test
+  public void transport_requestActive_errorStatusReleasesAtHeaders() throws IOException {
+    HttpRequest req =
+        createDebugTransport(
+                (m, u) -> new MockLowLevelHttpResponse().setStatusCode(404).setContent("not found"))
+            .createRequestFactory()
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+    req.setThrowExceptionOnExecuteError(false);
+    HttpResponse response = req.execute();
+    assertSingleRequestActive(0L, "GetBucket");
+    response.disconnect();
+    assertSingleRequestActive(0L, "GetBucket");
+  }
+
+  @Test
+  public void transport_requestActive_bodylessSuccessReleasesAtHeaders() throws IOException {
+    // Content-Length: 0 with a non-null stream (as NetHttpResponse returns it), 204, and HEAD each
+    // release at headers; 204 and HEAD carry content so only their own check prevents wrapping.
+    executeDebugRequest("GET", new MockLowLevelHttpResponse().setStatusCode(200).setContent(""));
+    executeDebugRequest("GET", new MockLowLevelHttpResponse().setStatusCode(204).setContent("x"));
+    executeDebugRequest("HEAD", new MockLowLevelHttpResponse().setStatusCode(200).setContent("x"));
+
+    List<LongPointData> points = requestActivePoints();
+    assertThat(points).hasSize(2);
+    for (LongPointData point : points) {
+      assertThat(point.getValue()).isEqualTo(0L);
+    }
+  }
+
+  @Test
+  public void transport_requestActive_responseFailureDisconnectsAndReleases() throws IOException {
+    MockLowLevelHttpResponse broken =
+        new MockLowLevelHttpResponse() {
+          @Override
+          public InputStream getContent() throws IOException {
+            throw new IOException("broken body");
+          }
+        };
+    HttpRequest req =
+        createDebugTransport((m, u) -> broken.setStatusCode(200))
+            .createRequestFactory()
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+    IOException failure = assertThrows(IOException.class, req::execute);
+    assertThat(failure).hasMessageThat().isEqualTo("broken body");
+    assertThat(broken.isDisconnected()).isTrue();
+    assertSingleRequestActive(0L, "GetBucket");
+  }
+
+  @Test
+  public void transport_requestActive_staysOneDuringBodyReadAndReturnsZeroOnClose()
+      throws IOException {
+    // Larger than BufferedInputStream's 8 KiB buffer so the body stays partially unread.
+    HttpResponse response = executeDebugMediaGet(Strings.repeat("x", 16 * 1024));
+    assertSingleRequestActive(1L, "ReadObject");
+
+    InputStream content = response.getContent();
+    assertThat(content.read(new byte[5])).isEqualTo(5);
+    assertSingleRequestActive(1L, "ReadObject");
+
+    content.close();
+    assertSingleRequestActive(0L, "ReadObject");
+  }
+
+  @Test
+  public void transport_requestActive_returnsZeroOnEofAndCloseIsSingleShot() throws IOException {
+    HttpResponse response = executeDebugMediaGet("eof-payload");
+    assertSingleRequestActive(1L, "ReadObject");
+    InputStream content = response.getContent();
+    assertThat(new String(ByteStreams.toByteArray(content), StandardCharsets.UTF_8))
+        .isEqualTo("eof-payload");
+    assertSingleRequestActive(0L, "ReadObject");
+    content.close();
+    response.disconnect();
+    assertSingleRequestActive(0L, "ReadObject");
+  }
+
+  @Test
+  public void endToEnd_mediaDownloadChannel_requestActiveStaysOneDuringRead() throws Exception {
+    HttpTransport transport =
+        createTransport(
+            (m, u) ->
+                new MockLowLevelHttpResponse()
+                    .setStatusCode(200)
+                    .setContent(Strings.repeat("x", 16 * 1024)));
+    try (Storage storage = createHttpStorage(transport, true);
+        ReadChannel reader = storage.reader("my-b", "my-obj")) {
+      assertThat(reader.read(ByteBuffer.allocate(7))).isEqualTo(7);
+      assertSingleRequestActive(1L, "ReadObject");
+    }
+    assertSingleRequestActive(0L, "ReadObject");
   }
 
   @Test
   public void endToEnd_storageBatch_requestActiveDoesNotLeakPartPoints() throws Exception {
+    String body =
+        "--batch_boundary\r\nContent-Type: application/http\r\n\r\n"
+            + "HTTP/1.1 200 OK\r\nContent-Type: application/json\r\n\r\n"
+            + "{\"bucket\":\"my-b\",\"name\":\"obj-1\"}\r\n"
+            + "--batch_boundary\r\nContent-Type: application/http\r\n\r\n"
+            + "HTTP/1.1 204 No Content\r\n\r\n--batch_boundary--\r\n";
     HttpTransport batchTransport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest(url) {
-              @Override
-              public LowLevelHttpResponse execute() {
-                String body =
-                    "--batch_boundary\r\n"
-                        + "Content-Type: application/http\r\n\r\n"
-                        + "HTTP/1.1 200 OK\r\n"
-                        + "Content-Type: application/json\r\n\r\n"
-                        + "{\"bucket\":\"my-b\",\"name\":\"obj-1\"}\r\n"
-                        + "--batch_boundary\r\n"
-                        + "Content-Type: application/http\r\n\r\n"
-                        + "HTTP/1.1 204 No Content\r\n\r\n"
-                        + "--batch_boundary--\r\n";
-                return new MockLowLevelHttpResponse()
+        createTransport(
+            (m, u) ->
+                new MockLowLevelHttpResponse()
                     .setStatusCode(200)
                     .setContentType("multipart/mixed; boundary=batch_boundary")
-                    .setContent(body);
-              }
-            };
-          }
-        };
-
-    try (Storage storage =
-        httpOptions.toBuilder()
-            .setEnableOtelDebugMetrics(true)
-            .setTransportOptions(
-                HttpTransportOptions.newBuilder()
-                    .setHttpTransportFactory(() -> batchTransport)
-                    .build())
-            .setRetrySettings(ServiceOptions.getNoRetrySettings())
-            .build()
-            .getService()) {
+                    .setContent(body));
+    try (Storage storage = createHttpStorage(batchTransport, true)) {
       StorageBatch batch = storage.batch();
       StorageBatchResult<Blob> getResult = batch.get(BlobId.of("my-b", "obj-1"));
       StorageBatchResult<Boolean> deleteResult = batch.delete(BlobId.of("my-b", "obj-2"));
@@ -1047,11 +1048,9 @@ public final class StorageHttpMetricsInterceptorTest {
         "12.5",
         null);
     assertServerUnreached(
-        "502 without markers (standard tier)",
-        502,
-        null,
-        null,
-        StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+        "502 without markers", 502, null, null, StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertServerUnreached(
+        "200 OK without markers", 200, null, null, StorageErrorTypeMapper.STATUS_OK);
     assertServerUnreached(
         "504 proxy timeout without markers",
         504,
@@ -1075,23 +1074,17 @@ public final class StorageHttpMetricsInterceptorTest {
         ImmutableList.of(
             new IOException("connection refused"), new SocketTimeoutException("read timed out"))) {
       HttpTransport transport =
-          new MockHttpTransport() {
-            @Override
-            public LowLevelHttpRequest buildRequest(String method, String url) {
-              return new MockLowLevelHttpRequest() {
-                @Override
-                public LowLevelHttpResponse execute() throws IOException {
-                  throw ioe;
-                }
-              };
-            }
-          };
+          createTransport(
+              (method, url) -> {
+                throw ioe;
+              });
       HttpRequest req =
           transport
               .createRequestFactory(interceptor)
               .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
       assertThrows(IOException.class, req::execute);
     }
+    assertPoint(durationPoints(), 0L, 2L, 0.0, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
     assertThat(findMetric(reader, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
         .isNull();
   }
@@ -1135,27 +1128,19 @@ public final class StorageHttpMetricsInterceptorTest {
       endToEnd_httpResponseWithMarkerFollowedByBodyIoException_doesNotRecordServerUnreached()
           throws Exception {
     HttpTransport transport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() {
-                MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse();
-                resp.setStatusCode(200);
-                resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "5.0");
-                resp.setContent(
-                    new InputStream() {
-                      @Override
-                      public int read() throws IOException {
-                        throw new IOException("Premature EOF");
-                      }
-                    });
-                return resp;
-              }
-            };
-          }
-        };
+        createTransport(
+            (method, url) -> {
+              MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse().setStatusCode(200);
+              resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "5.0");
+              resp.setContent(
+                  new InputStream() {
+                    @Override
+                    public int read() throws IOException {
+                      throw new IOException("Premature EOF");
+                    }
+                  });
+              return resp;
+            });
 
     try (Storage storage =
         httpOptions.toBuilder()
@@ -1186,22 +1171,15 @@ public final class StorageHttpMetricsInterceptorTest {
             metrics,
             clock);
     HttpTransport transport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() {
-                MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse().setStatusCode(200);
-                resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "1.0");
-                return resp;
-              }
-            };
-          }
-        };
+        createTransport(
+            (method, url) -> {
+              MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse().setStatusCode(200);
+              resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "1.0");
+              return resp;
+            });
 
     StorageMetricsContext ctx = metrics.createMultiStepContext("WriteObject");
-    try (Scope ignore = ctx.makeCurrent()) {
+    try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
       transport
           .createRequestFactory(interceptor)
           .buildPutRequest(
@@ -1242,27 +1220,20 @@ public final class StorageHttpMetricsInterceptorTest {
             metrics,
             clock);
     HttpTransport transport =
-        new MockHttpTransport() {
-          @Override
-          public LowLevelHttpRequest buildRequest(String method, String url) {
-            return new MockLowLevelHttpRequest() {
-              @Override
-              public LowLevelHttpResponse execute() throws IOException {
-                if (attempt.incrementAndGet() == 1) {
-                  MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse().setStatusCode(401);
-                  resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "1.0");
-                  return resp;
-                }
-                throw new ConnectException("connection refused");
+        createTransport(
+            (method, url) -> {
+              if (attempt.incrementAndGet() == 1) {
+                MockLowLevelHttpResponse resp = new MockLowLevelHttpResponse().setStatusCode(401);
+                resp.addHeader(StorageHttpMetricsInterceptor.HEADER_GFE_SERVICE_TIME, "1.0");
+                return resp;
               }
-            };
-          }
-        };
+              throw new ConnectException("connection refused");
+            });
 
     // Single HttpRequest.execute() calls initialize() once; only the execute interceptor resets
     // httpResponseReceived before the internal retry.
     StorageMetricsContext ctx = metrics.createContext("GetBucket");
-    try (Scope ignore = ctx.makeCurrent()) {
+    try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
       HttpRequest req =
           transport
               .createRequestFactory(interceptor)
@@ -1351,21 +1322,9 @@ public final class StorageHttpMetricsInterceptorTest {
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(1);
-    HistogramPointData point = points.get(0);
-    assertThat(point.getCount()).isEqualTo(2L);
-    assertThat(point.getSum()).isWithin(1e-6).of(0.20);
-    Attributes attrs = point.getAttributes();
-    assertThat(attrs.get(StorageClientMetrics.KEY_URL_TEMPLATE)).isEqualTo("/batch/storage/v1");
-    assertThat(attrs.get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD)).isEqualTo("POST");
-    assertThat(attrs.get(StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE)).isEqualTo(200L);
-    assertThat(attrs.get(StorageClientMetrics.KEY_ERROR_TYPE))
-        .isEqualTo(StorageErrorTypeMapper.STATUS_OK);
-
-    List<HistogramPointData> ttfb = ttfbPoints();
-    assertThat(ttfb).hasSize(1);
-    HistogramPointData batchTtfb = findTtfbPointByOperation(ttfb, "Batch");
-    assertThat(batchTtfb.getCount()).isEqualTo(2L);
-    assertThat(batchTtfb.getSum()).isWithin(1e-6).of(0.20);
+    assertPoint(
+        points, 200L, 2L, 0.20, StorageErrorTypeMapper.STATUS_OK, "POST", "/batch/storage/v1");
+    assertTtfb("Batch", 2L, 0.20);
     assertThat(retriesPoints()).isEmpty();
   }
 
@@ -1461,7 +1420,7 @@ public final class StorageHttpMetricsInterceptorTest {
             .build()
             .getService()) {
       // 1. Unmodified BucketInfo.update executes GET /storage/v1/b/my-b with "UpdateBucket" context
-      // and propagates the active trace exemplar through StorageMetricsContext.makeCurrent().
+      // and propagates the active trace exemplar through Retrying's OTel Context scope.
       try (Scope ignore = tracedContext.makeCurrent()) {
         Bucket updated = storage.update(BucketInfo.of("my-b"));
         assertThat(updated.getName()).isEqualTo("my-b");
@@ -1496,7 +1455,7 @@ public final class StorageHttpMetricsInterceptorTest {
 
       // http.client.request.duration includes the 0.05s body write per upload request.
       List<HistogramPointData> durations = durationPoints();
-      assertThat(findPointByStatus(durations, 308L).getSum()).isWithin(1e-6).of(0.15);
+      assertPoint(durations, 308L, 1L, 0.15, StorageErrorTypeMapper.STATUS_OK);
       double totalDuration = durations.stream().mapToDouble(HistogramPointData::getSum).sum();
       assertThat(totalDuration).isWithin(1e-6).of(0.70);
     }
@@ -1541,7 +1500,7 @@ public final class StorageHttpMetricsInterceptorTest {
         transport
             .createRequestFactory(interceptor)
             .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
-    try (Scope ignore = metrics.createContext("GetBucket").makeCurrent()) {
+    try (Scope ignore = metrics.createContext("GetBucket").getOtelContext().makeCurrent()) {
       req.execute();
     }
 
@@ -1549,13 +1508,7 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(points).hasSize(2);
     assertPoint(points, 401L, 2L, 0.18, "UNAUTHENTICATED");
     assertPoint(points, 200L, 1L, 0.18, StorageErrorTypeMapper.STATUS_OK);
-
-    List<LongPointData> retries = retriesPoints();
-    assertThat(retries).hasSize(1);
-    assertThat(retries.get(0).getValue()).isEqualTo(2L);
-    assertThat(retries.get(0).getAttributes())
-        .isEqualTo(expectedOperationErrorAttributes("GetBucket", "UNAUTHENTICATED"));
-    assertInternallyRetriedAttempt("UNAUTHENTICATED", 401L, 2L);
+    assertInternallyRetriedAttempt("GetBucket", "UNAUTHENTICATED", 401L, 2L);
   }
 
   @Test
@@ -1578,11 +1531,7 @@ public final class StorageHttpMetricsInterceptorTest {
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(1);
-    assertThat(points.get(0).getCount()).isEqualTo(1L);
-    assertThat(points.get(0).getSum()).isWithin(1e-6).of(0.12);
-    assertThat(
-            points.get(0).getAttributes().get(StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE))
-        .isEqualTo(200L);
+    assertPoint(points, 200L, 1L, 0.12, StorageErrorTypeMapper.STATUS_OK);
   }
 
   @Test
@@ -1664,6 +1613,46 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
+  public void initialize_outerUnsuccessfulResponseHandlerWrapsInterceptor_doesNotCycle()
+      throws IOException {
+    AtomicInteger attempt = new AtomicInteger(0);
+    HttpRequestInitializer interceptor =
+        httpOptions.decorateWithMetrics(
+            request ->
+                request.setUnsuccessfulResponseHandler(
+                    (req, response, supportsRetry) -> response.getStatusCode() == 503));
+    // Mimics google-api-client's MediaUploadErrorHandler, which wraps the request's existing
+    // unsuccessful-response handler after initialize().
+    HttpRequestInitializer outerWrappingInitializer =
+        request -> {
+          interceptor.initialize(request);
+          HttpUnsuccessfulResponseHandler inner = request.getUnsuccessfulResponseHandler();
+          request.setUnsuccessfulResponseHandler(inner::handleResponse);
+        };
+
+    HttpTransport transport =
+        createTransport(
+            (method, url) -> {
+              if (attempt.getAndIncrement() < 2) {
+                clock.advance(90_000_000L);
+                return new MockLowLevelHttpResponse().setStatusCode(503);
+              }
+              clock.advance(180_000_000L);
+              return new MockLowLevelHttpResponse().setStatusCode(200);
+            });
+
+    transport
+        .createRequestFactory(outerWrappingInitializer)
+        .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"))
+        .execute();
+
+    List<HistogramPointData> points = durationPoints();
+    assertThat(points).hasSize(2);
+    assertPoint(points, 503L, 2L, 0.18, StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertPoint(points, 200L, 1L, 0.18, StorageErrorTypeMapper.STATUS_OK);
+  }
+
+  @Test
   public void httpStorageRpc_signedUrlUpload_recordsHttpClientRequestDuration() throws Exception {
     HttpTransport transport =
         createTransport(
@@ -1694,18 +1683,8 @@ public final class StorageHttpMetricsInterceptorTest {
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(2);
-    HistogramPointData openPoint = findPointByStatus(points, 201L);
-    assertThat(openPoint.getSum()).isWithin(1e-6).of(0.06);
-    assertThat(openPoint.getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
-        .isEqualTo("POST");
-    assertThat(openPoint.getAttributes().get(StorageClientMetrics.KEY_URL_TEMPLATE))
-        .isEqualTo("/{object}");
-    HistogramPointData chunkPoint = findPointByStatus(points, 200L);
-    assertThat(chunkPoint.getSum()).isWithin(1e-6).of(0.14);
-    assertThat(chunkPoint.getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
-        .isEqualTo("PUT");
-    assertThat(chunkPoint.getAttributes().get(StorageClientMetrics.KEY_URL_TEMPLATE))
-        .isEqualTo("/{object}");
+    assertPoint(points, 201L, 1L, 0.06, StorageErrorTypeMapper.STATUS_OK, "POST", "/{object}");
+    assertPoint(points, 200L, 1L, 0.14, StorageErrorTypeMapper.STATUS_OK, "PUT", "/{object}");
   }
 
   @Test
@@ -1727,15 +1706,14 @@ public final class StorageHttpMetricsInterceptorTest {
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(1);
-    HistogramPointData point = points.get(0);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isWithin(1e-6).of(0.11);
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
-        .isEqualTo("GET");
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_URL_TEMPLATE))
-        .isEqualTo("/storage/v1/b/{bucket}/o/{object}");
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE))
-        .isEqualTo(200L);
+    assertPoint(
+        points,
+        200L,
+        1L,
+        0.11,
+        StorageErrorTypeMapper.STATUS_OK,
+        "GET",
+        "/storage/v1/b/{bucket}/o/{object}");
   }
 
   @Test
@@ -1766,15 +1744,8 @@ public final class StorageHttpMetricsInterceptorTest {
 
     List<HistogramPointData> points = durationPoints();
     assertThat(points).hasSize(1);
-    HistogramPointData point = points.get(0);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isWithin(1e-6).of(0.13);
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
-        .isEqualTo("POST");
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_URL_TEMPLATE))
-        .isEqualTo("/batch/storage/v1");
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE))
-        .isEqualTo(200L);
+    assertPoint(
+        points, 200L, 1L, 0.13, StorageErrorTypeMapper.STATUS_OK, "POST", "/batch/storage/v1");
   }
 
   @Test
@@ -1794,13 +1765,7 @@ public final class StorageHttpMetricsInterceptorTest {
           .isEqualTo("hello".getBytes(StandardCharsets.UTF_8));
     }
 
-    List<HistogramPointData> ttfb = ttfbPoints();
-    assertThat(ttfb).hasSize(1);
-    HistogramPointData ttfbPoint = ttfb.get(0);
-    assertThat(ttfbPoint.getCount()).isEqualTo(1L);
-    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(0.11);
-    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("ReadObject");
+    HistogramPointData ttfbPoint = assertTtfb("ReadObject", 1L, 0.11);
     assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
         .isEqualTo("http");
     assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
@@ -1816,8 +1781,11 @@ public final class StorageHttpMetricsInterceptorTest {
             .setEnableOtelMetrics(false)
             .build();
     HttpRequestInitializer init = request -> {};
+    HttpTransport transport = new MockHttpTransport();
     assertThat(disabledOptions.decorateWithMetrics(init)).isSameInstanceAs(init);
     assertThat(disabledOptions.decorateWithMetrics(null)).isNull();
+    assertThat(disabledOptions.decorateTransportWithMetrics(transport)).isSameInstanceAs(transport);
+    assertThat(httpOptions.decorateTransportWithMetrics(transport)).isSameInstanceAs(transport);
   }
 
   @Test
@@ -1847,7 +1815,7 @@ public final class StorageHttpMetricsInterceptorTest {
     // http.client.request.duration includes body write + server wait (0.30 + 0.12 = 0.42s).
     List<HistogramPointData> durations = durationPoints();
     assertThat(durations).hasSize(1);
-    assertThat(durations.get(0).getSum()).isWithin(1e-6).of(0.42);
+    assertPoint(durations, 200L, 1L, 0.42, StorageErrorTypeMapper.STATUS_OK);
 
     // gcp.storage.client.ttfb excludes body write (0.12s).
     assertTtfb("WriteObject", 1L, 0.12);
@@ -1904,15 +1872,14 @@ public final class StorageHttpMetricsInterceptorTest {
 
     List<HistogramPointData> durations = durationPoints();
     assertThat(durations).hasSize(2);
-    assertThat(findPointByStatus(durations, 0L).getSum()).isWithin(1e-6).of(0.25);
-    assertThat(findPointByStatus(durations, 200L).getSum()).isWithin(1e-6).of(0.18);
+    assertPoint(durations, 0L, 1L, 0.25, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+    assertPoint(durations, 200L, 1L, 0.18, StorageErrorTypeMapper.STATUS_OK);
 
     assertTtfb("WriteObject", 1L, 0.08);
   }
 
   @Test
-  public void initialize_mediaUploadRetryWithoutSecondBodyWrite_resetsTtfbStartNanos()
-      throws IOException {
+  public void initialize_mediaUploadRetryWithoutSecondBodyWrite_skipsTtfb() throws IOException {
     HttpRequestInitializer retryDelegate =
         request -> request.setIOExceptionHandler((req, supportsRetry) -> true);
     StorageHttpMetricsInterceptor interceptor =
@@ -2027,8 +1994,7 @@ public final class StorageHttpMetricsInterceptorTest {
       throws IOException {
     HttpRequestInitializer interceptor = httpOptions.decorateWithMetrics(null);
     byte[] payload = "{\"sourceObjects\":[]}".getBytes(StandardCharsets.UTF_8);
-    HttpContent content =
-        advancingContent(payload, () -> clock.advance(TestApiClock.addExact(200_000_000L)));
+    HttpContent content = advancingContent(payload, () -> clock.advance(200_000_000L));
     HttpTransport transport = createAdvancingTransport(200, 120_000_000L);
 
     HttpRequest request =
@@ -2042,7 +2008,7 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(request.getContent()).isSameInstanceAs(content);
     List<HistogramPointData> durations = durationPoints();
     assertThat(durations).hasSize(1);
-    assertThat(durations.get(0).getSum()).isWithin(1e-6).of(0.32);
+    assertPoint(durations, 200L, 1L, 0.32, StorageErrorTypeMapper.STATUS_OK);
     assertTtfb("ComposeObject", 1L, 0.32);
   }
 
@@ -2209,8 +2175,8 @@ public final class StorageHttpMetricsInterceptorTest {
     // Attempt 2: 0.10s write + 0.03s gzip flush + 0.08s server wait = 0.21s.
     List<HistogramPointData> durations = durationPoints();
     assertThat(durations).hasSize(2);
-    assertThat(findPointByStatus(durations, 0L).getSum()).isWithin(1e-6).of(0.28);
-    assertThat(findPointByStatus(durations, 200L).getSum()).isWithin(1e-6).of(0.21);
+    assertPoint(durations, 0L, 1L, 0.28, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+    assertPoint(durations, 200L, 1L, 0.21, StorageErrorTypeMapper.STATUS_OK);
 
     // TTFB excludes both content write and GZipEncoding trailer flush (0.08s).
     assertTtfb("WriteObject", 1L, 0.08);
@@ -2240,7 +2206,7 @@ public final class StorageHttpMetricsInterceptorTest {
     // Duration is from -1_000_000_000L to +120_000_000L = 1.12s.
     List<HistogramPointData> durations = durationPoints();
     assertThat(durations).hasSize(1);
-    assertThat(durations.get(0).getSum()).isWithin(1e-6).of(1.12);
+    assertPoint(durations, 200L, 1L, 1.12, StorageErrorTypeMapper.STATUS_OK);
 
     // TTFB is from 0L (body write completion) to +120_000_000L = 0.12s.
     assertTtfb("WriteObject", 1L, 0.12);
@@ -2248,7 +2214,7 @@ public final class StorageHttpMetricsInterceptorTest {
 
   @Test
   public void readObject_authExecuteInterceptorDelay_excludedFromStallDuration() throws Exception {
-    StorageClientMetrics debug = debugMetrics();
+    StorageClientMetrics debug = debugOptions().getStorageClientMetrics();
     StorageMetricsContext ctx = debug.createContext("ReadObject");
     HttpRequestInitializer authSimulatingDelegate =
         request ->
@@ -2273,7 +2239,7 @@ public final class StorageHttpMetricsInterceptorTest {
           }
         };
 
-    try (Scope ignore = ctx.makeCurrent()) {
+    try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
       HttpRequest req =
           transport
               .createRequestFactory(interceptor)
@@ -2292,7 +2258,7 @@ public final class StorageHttpMetricsInterceptorTest {
 
   @Test
   public void readObject_delegateInitializeTimeout_excludedFromStallDuration() throws Exception {
-    StorageClientMetrics debug = debugMetrics();
+    StorageClientMetrics debug = debugOptions().getStorageClientMetrics();
     StorageMetricsContext ctx = debug.createContext("ReadObject");
     AtomicInteger initCalls = new AtomicInteger(0);
     HttpRequestInitializer metadataTimeoutDelegate =
@@ -2321,7 +2287,7 @@ public final class StorageHttpMetricsInterceptorTest {
 
     HttpRequestFactory factory = transport.createRequestFactory(interceptor);
     GenericUrl url = new GenericUrl("https://storage.googleapis.com/download/storage/v1/b/b/o/o");
-    try (Scope ignore = ctx.makeCurrent()) {
+    try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
       SocketTimeoutException initTimeout =
           assertThrows(SocketTimeoutException.class, () -> factory.buildGetRequest(url));
       ctx.recordAttemptFailure(initTimeout);
@@ -2346,7 +2312,7 @@ public final class StorageHttpMetricsInterceptorTest {
 
   @Test
   public void readObject_executeInterceptorTimeout_excludedFromStallDuration() throws Exception {
-    StorageClientMetrics debug = debugMetrics();
+    StorageClientMetrics debug = debugOptions().getStorageClientMetrics();
     StorageMetricsContext ctx = debug.createContext("ReadObject");
     HttpRequestInitializer execTimeoutDelegate =
         request ->
@@ -2359,7 +2325,7 @@ public final class StorageHttpMetricsInterceptorTest {
         new StorageHttpMetricsInterceptor(execTimeoutDelegate, debug, clock);
     HttpTransport transport = new MockHttpTransport();
 
-    try (Scope ignore = ctx.makeCurrent()) {
+    try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
       HttpRequest req =
           transport
               .createRequestFactory(interceptor)
@@ -2376,13 +2342,13 @@ public final class StorageHttpMetricsInterceptorTest {
 
   @Test
   public void readObject_responseHeaderWaitDelay_excludedFromStallDuration() throws Exception {
-    StorageClientMetrics debug = debugMetrics();
+    StorageClientMetrics debug = debugOptions().getStorageClientMetrics();
     StorageMetricsContext ctx = debug.createContext("ReadObject");
     StorageHttpMetricsInterceptor interceptor =
         new StorageHttpMetricsInterceptor(null, debug, clock);
     HttpTransport transport = createAdvancingTransport(200, 4_000_000_000L);
 
-    try (Scope ignore = ctx.makeCurrent()) {
+    try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
       HttpRequest req =
           transport
               .createRequestFactory(interceptor)
@@ -2398,6 +2364,27 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(stalls).hasSize(1);
     assertThat(stalls.get(0).getCount()).isEqualTo(1L);
     assertThat(stalls.get(0).getSum()).isWithin(1e-6).of(0.25);
+  }
+
+  @Test
+  public void initialize_contextWrap_propagatesOperationNameToTtfb() throws Exception {
+    HttpRequestInitializer interceptor = httpOptions.decorateWithMetrics(null);
+    HttpTransport transport = createAdvancingTransport(200, 120_000_000L);
+    StorageMetricsContext ctx = StorageMetricsContext.create("UpdateBucket");
+
+    HttpRequest request =
+        transport
+            .createRequestFactory(interceptor)
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+    ctx.getOtelContext()
+        .wrap(
+            () -> {
+              request.execute();
+              return null;
+            })
+        .call();
+
+    assertTtfb("UpdateBucket", 1L, 0.12);
   }
 
   @FunctionalInterface
@@ -2430,6 +2417,32 @@ public final class StorageHttpMetricsInterceptorTest {
     };
   }
 
+  private static void assertMediaDownloadRequest(
+      String method, String url, @Nullable String methodOverride, boolean expected)
+      throws IOException {
+    HttpRequest request =
+        new MockHttpTransport()
+            .createRequestFactory()
+            .buildRequest(method, new GenericUrl(url), null);
+    if (methodOverride != null) {
+      request.getHeaders().set(MethodOverride.HEADER, methodOverride);
+    }
+    assertWithMessage("%s %s (override=%s)", method, url, methodOverride)
+        .that(StorageHttpMetricsInterceptor.isMediaDownloadRequest(request))
+        .isEqualTo(expected);
+  }
+
+  private HistogramPointData assertTtfb(String operation, long expectedCount, double expectedSum) {
+    List<HistogramPointData> ttfb = ttfbPoints();
+    assertThat(ttfb).hasSize(1);
+    HistogramPointData ttfbPoint = ttfb.get(0);
+    assertThat(ttfbPoint.getCount()).isEqualTo(expectedCount);
+    assertThat(ttfbPoint.getSum()).isWithin(1e-6).of(expectedSum);
+    assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo(operation);
+    return ttfbPoint;
+  }
+
   private List<HistogramPointData> durationPoints() {
     return histogramPoints(StorageClientMetrics.METRIC_HTTP_CLIENT_REQUEST_DURATION);
   }
@@ -2438,15 +2451,72 @@ public final class StorageHttpMetricsInterceptorTest {
     return histogramPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_TTFB);
   }
 
+  private void assertIoExceptionNotRetried(
+      @Nullable HttpRequestInitializer delegate, int numberOfRetries) throws IOException {
+    HttpTransport ioTransport =
+        createTransport(
+            (method, url) -> {
+              clock.advance(50_000_000L);
+              throw new IOException("connection reset");
+            });
+    HttpRequest req =
+        ioTransport
+            .createRequestFactory(new StorageHttpMetricsInterceptor(delegate, metrics, clock))
+            .buildGetRequest(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"));
+    req.setNumberOfRetries(numberOfRetries);
+    assertThrows(IOException.class, req::execute);
+    // Re-executing the same request verifies the failed attempt did not queue a pending retry.
+    assertThrows(IOException.class, req::execute);
+
+    assertThat(durationPoints()).hasSize(1);
+    assertThat(durationPoints().get(0).getCount()).isEqualTo(2L);
+    assertThat(retriesPoints()).isEmpty();
+  }
+
   private List<LongPointData> retriesPoints() {
     return longSumPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RETRIES);
   }
 
-  private StorageClientMetrics debugMetrics() {
-    return httpOptions.toBuilder()
-        .setEnableOtelDebugMetrics(true)
-        .build()
-        .getStorageClientMetrics();
+  private HttpStorageOptions debugOptions() {
+    return httpOptions.toBuilder().setEnableOtelDebugMetrics(true).build();
+  }
+
+  private HttpTransport createDebugTransport(RequestResponder responder) {
+    return debugOptions().decorateTransportWithMetrics(createTransport(responder));
+  }
+
+  private HttpResponse executeDebugMediaGet(String body) throws IOException {
+    return createDebugTransport(
+            (m, u) -> new MockLowLevelHttpResponse().setStatusCode(200).setContent(body))
+        .createRequestFactory()
+        .buildGetRequest(
+            new GenericUrl(
+                "https://storage.googleapis.com/download/storage/v1/b/my-b/o/my-obj?alt=media"))
+        .execute();
+  }
+
+  private static HttpRequestInitializer throwingResponseInterceptor(HttpStorageOptions options) {
+    return options.decorateWithMetrics(
+        r ->
+            r.setResponseInterceptor(
+                resp -> {
+                  throw new IOException("interceptor failed");
+                }));
+  }
+
+  private void executeDebugRequest(String method, MockLowLevelHttpResponse response)
+      throws IOException {
+    createDebugTransport((m, u) -> response)
+        .createRequestFactory()
+        .buildRequest(
+            method, new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b"), null)
+        .execute();
+  }
+
+  private long singleRequestActiveValue() {
+    List<LongPointData> points = requestActivePoints();
+    assertThat(points).hasSize(1);
+    return points.get(0).getValue();
   }
 
   private List<LongPointData> requestActivePoints() {
@@ -2471,33 +2541,19 @@ public final class StorageHttpMetricsInterceptorTest {
     try (SdkMeterProvider caseProvider =
         SdkMeterProvider.builder().registerMetricReader(caseReader).build()) {
       StorageClientMetrics caseMetrics =
-          StorageOptions.http()
-              .setProjectId("test-project")
-              .setCredentials(NoCredentials.getInstance())
-              .setClock(clock)
-              .setEnableOtelMetrics(true)
-              .setMeterProvider(caseProvider)
-              .build()
-              .getStorageClientMetrics();
+          httpOptions.toBuilder().setMeterProvider(caseProvider).build().getStorageClientMetrics();
       StorageHttpMetricsInterceptor interceptor =
           new StorageHttpMetricsInterceptor(null, caseMetrics, clock);
       HttpTransport transport =
-          new MockHttpTransport() {
-            @Override
-            public LowLevelHttpRequest buildRequest(String method, String url) {
-              return new MockLowLevelHttpRequest() {
-                @Override
-                public LowLevelHttpResponse execute() {
-                  MockLowLevelHttpResponse resp =
-                      new MockLowLevelHttpResponse().setStatusCode(statusCode);
-                  if (headerName != null) {
-                    resp.addHeader(headerName, headerValue);
-                  }
-                  return resp;
+          createTransport(
+              (method, url) -> {
+                MockLowLevelHttpResponse resp =
+                    new MockLowLevelHttpResponse().setStatusCode(statusCode);
+                if (headerName != null) {
+                  resp.addHeader(headerName, headerValue);
                 }
-              };
-            }
-          };
+                return resp;
+              });
       HttpRequest req =
           transport
               .createRequestFactory(interceptor)
@@ -2505,6 +2561,10 @@ public final class StorageHttpMetricsInterceptorTest {
       req.setThrowExceptionOnExecuteError(false);
       req.execute();
 
+      MetricData duration =
+          findMetric(caseReader, StorageClientMetrics.METRIC_HTTP_CLIENT_REQUEST_DURATION);
+      assertWithMessage(label).that(duration).isNotNull();
+      assertWithMessage(label).that(duration.getHistogramData().getPoints()).hasSize(1);
       assertServerUnreachedRecorded(label, caseReader, "GetBucket", expectedError);
     }
   }
@@ -2519,24 +2579,13 @@ public final class StorageHttpMetricsInterceptorTest {
     try (SdkMeterProvider caseProvider =
         SdkMeterProvider.builder().registerMetricReader(caseReader).build()) {
       HttpTransport transport =
-          new MockHttpTransport() {
-            @Override
-            public LowLevelHttpRequest buildRequest(String method, String url) {
-              return new MockLowLevelHttpRequest() {
-                @Override
-                public LowLevelHttpResponse execute() throws IOException {
-                  throw failure;
-                }
-              };
-            }
-          };
+          createTransport(
+              (method, url) -> {
+                throw failure;
+              });
 
       try (Storage storage =
-          StorageOptions.http()
-              .setProjectId("test-project")
-              .setCredentials(NoCredentials.getInstance())
-              .setClock(clock)
-              .setEnableOtelMetrics(true)
+          httpOptions.toBuilder()
               .setMeterProvider(caseProvider)
               .setTransportOptions(
                   HttpTransportOptions.newBuilder()
@@ -2571,7 +2620,12 @@ public final class StorageHttpMetricsInterceptorTest {
     assertWithMessage(label).that(point.getValue()).isEqualTo(1L);
     assertWithMessage(label)
         .that(point.getAttributes())
-        .isEqualTo(expectedOperationErrorAttributes(expectedOperation, expectedErrorType));
+        .isEqualTo(
+            StorageMetricsContextTest.expectedRetryAttributes(
+                "http",
+                StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+                expectedOperation,
+                expectedErrorType));
   }
 
   private static void assertErrorRecorded(
@@ -2600,31 +2654,42 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(points).hasSize(1);
     assertThat(points.get(0).getValue()).isEqualTo(expectedValue);
     assertThat(points.get(0).getAttributes())
-        .isEqualTo(baseHttpAttributes(expectedOperation).build());
+        .isEqualTo(
+            Attributes.builder()
+                .put(
+                    StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
+                    StorageClientMetrics.SERVICE_STORAGE)
+                .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
+                .put(
+                    StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
+                    StorageClientMetrics.ARTIFACT_STORAGE)
+                .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http")
+                .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
+                .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, expectedOperation)
+                .build());
   }
 
-  private static AttributesBuilder baseHttpAttributes(String operationName) {
-    return Attributes.builder()
-        .put(StorageClientMetrics.KEY_GCP_CLIENT_SERVICE, StorageClientMetrics.SERVICE_STORAGE)
-        .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
-        .put(StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT, StorageClientMetrics.ARTIFACT_STORAGE)
-        .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http")
-        .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
-        .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, operationName);
-  }
-
-  private void assertInternallyRetriedAttempt(String errorType, long httpStatusCode) {
-    assertInternallyRetriedAttempt(errorType, httpStatusCode, 1L);
+  private void assertRetryRecorded(String operationName, String errorType, long expectedCount) {
+    List<LongPointData> retries = retriesPoints();
+    assertThat(retries).hasSize(1);
+    assertThat(retries.get(0).getValue()).isEqualTo(expectedCount);
+    assertThat(retries.get(0).getAttributes())
+        .isEqualTo(
+            StorageMetricsContextTest.expectedRetryAttributes(
+                "http", StorageClientMetrics.NETWORK_PATH_CLOUDPATH, operationName, errorType));
   }
 
   private void assertInternallyRetriedAttempt(
-      String errorType, long httpStatusCode, long expectedCount) {
+      String operationName, String errorType, long httpStatusCode, long expectedCount) {
+    assertRetryRecorded(operationName, errorType, expectedCount);
     List<LongPointData> attempts =
         longSumPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_ATTEMPTS);
     assertThat(attempts).hasSize(1);
     assertThat(attempts.get(0).getValue()).isEqualTo(expectedCount);
     assertThat(attempts.get(0).getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(errorType);
+    assertThat(attempts.get(0).getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo(operationName);
     assertThat(
             attempts.get(0).getAttributes().get(StorageClientMetrics.KEY_HTTP_RESPONSE_STATUS_CODE))
         .isEqualTo(httpStatusCode);
@@ -2634,14 +2699,6 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(errors.get(0).getValue()).isEqualTo(expectedCount);
     assertThat(errors.get(0).getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(errorType);
-  }
-
-  private static Attributes expectedOperationErrorAttributes(
-      String operationName, String errorType) {
-    return baseHttpAttributes(operationName)
-        .put(StorageClientMetrics.KEY_NETWORK_PATH, StorageClientMetrics.NETWORK_PATH_CLOUDPATH)
-        .put(StorageClientMetrics.KEY_ERROR_TYPE, errorType)
-        .build();
   }
 
   private List<HistogramPointData> histogramPoints(String metricName) {
@@ -2677,14 +2734,14 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   private Storage createHttpStorage(HttpTransport transport) {
-    return StorageOptions.http()
-        .setProjectId("test-project")
-        .setCredentials(NoCredentials.getInstance())
+    return createHttpStorage(transport, false);
+  }
+
+  private Storage createHttpStorage(HttpTransport transport, boolean debug) {
+    return httpOptions.toBuilder()
+        .setEnableOtelDebugMetrics(debug)
         .setTransportOptions(
             HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build())
-        .setClock(clock)
-        .setEnableOtelMetrics(true)
-        .setMeterProvider(meterProvider)
         .build()
         .getService();
   }
@@ -2734,16 +2791,7 @@ public final class StorageHttpMetricsInterceptorTest {
         .isEqualTo(expected);
   }
 
-  private void assertTtfb(String operation, long expectedCount, double expectedSum) {
-    List<HistogramPointData> ttfb = ttfbPoints();
-    assertThat(ttfb).hasSize(1);
-    assertThat(ttfb.get(0).getCount()).isEqualTo(expectedCount);
-    assertThat(ttfb.get(0).getSum()).isWithin(1e-6).of(expectedSum);
-    assertThat(ttfb.get(0).getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo(operation);
-  }
-
-  private static void assertPoint(
+  private static HistogramPointData assertPoint(
       List<HistogramPointData> points,
       long statusCode,
       long expectedCount,
@@ -2754,6 +2802,23 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(point.getSum()).isWithin(1e-6).of(expectedSum);
     assertThat(point.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(expectedErrorType);
+    return point;
+  }
+
+  private static void assertPoint(
+      List<HistogramPointData> points,
+      long statusCode,
+      long expectedCount,
+      double expectedSum,
+      String expectedErrorType,
+      String expectedMethod,
+      String expectedUrlTemplate) {
+    HistogramPointData point =
+        assertPoint(points, statusCode, expectedCount, expectedSum, expectedErrorType);
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_HTTP_REQUEST_METHOD))
+        .isEqualTo(expectedMethod);
+    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_URL_TEMPLATE))
+        .isEqualTo(expectedUrlTemplate);
   }
 
   private HttpTransport createAdvancingTransport(int statusCode, long advanceNanos) {

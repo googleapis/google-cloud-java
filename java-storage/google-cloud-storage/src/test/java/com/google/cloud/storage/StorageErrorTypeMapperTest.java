@@ -266,6 +266,8 @@ public final class StorageErrorTypeMapperTest {
   public void mapThrowable_networkAndTlsExceptions() {
     assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException("Read timed out")))
         .isEqualTo("TIMEOUT");
+    assertThat(StorageErrorTypeMapper.mapThrowable(new SocketTimeoutException()))
+        .isEqualTo("TIMEOUT");
     assertThat(StorageErrorTypeMapper.mapThrowable(new TimeoutException("Operation timed out")))
         .isEqualTo("TIMEOUT");
     assertThat(

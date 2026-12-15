@@ -61,22 +61,26 @@ import org.jspecify.annotations.Nullable;
  * HTTP {@code 4xx}/{@code 5xx}) record no TTFB sample.
  *
  * <p>When debug metrics are enabled, {@code gcp.storage.client.request.active} is incremented when
- * a call starts and decremented once on {@code onClose} (or if {@code start} throws). It also
- * records {@code gcp.storage.client.server.duration}, decoded from the {@code
- * grpc-server-stats-bin} trailer on every close regardless of status; calls without a well-formed
- * trailer record nothing.
+ * a call starts and decremented once on {@code onClose} (or if {@code start} throws).
+ *
+ * <p>When debug metrics are enabled, {@code gcp.storage.client.server.duration} is decoded from the
+ * {@code grpc-server-stats-bin} trailer and recorded on every close regardless of status; calls
+ * without a well-formed trailer record nothing.
  *
  * <p>{@code gcp.storage.client.server.unreached} is recorded when a call closes without
- * server-reachability markers (DirectPath: pre-server failures only; client aborts excluded).
+ * server-reachability markers (CloudPath: client aborts excluded; DirectPath: pre-server failures
+ * only).
  *
- * <p>{@code gcp.storage.client.network.io} (debug-only) records per-stream compressed gRPC message
- * payload bytes once on {@code streamClosed}, so long-lived streams report bytes on close rather
- * than incrementally.
+ * <p>When debug metrics are enabled, {@code gcp.storage.client.network.io} records per-stream
+ * compressed gRPC message payload bytes once on {@code streamClosed}, so long-lived streams report
+ * bytes on close rather than incrementally.
  *
  * <p>Server-streaming calls closed with {@code CANCELLED} because of a GAX {@code Watchdog} timeout
- * are tagged {@code error.type = TIMEOUT}; when debug metrics are enabled, they also record {@code
- * gcp.storage.client.stall.duration}, measuring time since the last received response or call start
- * on a streaming read attempt that was aborted by a client-side stall timeout.
+ * are tagged {@code error.type = TIMEOUT}.
+ *
+ * <p>When debug metrics are enabled, {@code gcp.storage.client.stall.duration} records the time
+ * since the last received response or call start on a streaming read attempt that was aborted by a
+ * client-side stall timeout.
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -85,9 +89,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   static final Metadata.Key<byte[]> GRPC_SERVER_STATS_BIN_KEY =
       Metadata.Key.of("grpc-server-stats-bin", Metadata.BINARY_BYTE_MARSHALLER);
 
+  @VisibleForTesting
   static final Metadata.Key<String> UPLOADER_UPLOAD_ID_KEY =
       Metadata.Key.of("x-guploader-uploadid", Metadata.ASCII_STRING_MARSHALLER);
 
+  @VisibleForTesting
   static final Metadata.Key<String> GFE_SERVICE_TIME_KEY =
       Metadata.Key.of("x-goog-gfe-service-time", Metadata.ASCII_STRING_MARSHALLER);
 
@@ -115,6 +121,8 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
             : defaultOperationName(
                 requireNonNull(method.getBareMethodName(), "bareMethod cannot be null"));
 
+    boolean serverStreaming = method.getType() == MethodDescriptor.MethodType.SERVER_STREAMING;
+    boolean trackStall = serverStreaming && metrics.getStallDuration() != null;
     CallOptions effectiveCallOptions =
         metrics.getNetworkIo() != null
             ? callOptions.withStreamTracerFactory(new NetworkIoTracerFactory(metrics, otelContext))
@@ -138,7 +146,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
           // Per the ClientCall contract, onClose is not delivered when start throws, so balance
           // the +1 here. A misbehaving downstream call may still have closed the listener inline
           // before throwing, so releaseActive() ensures the -1 is recorded only once.
-          releaseActive();
+          try {
+            releaseActive();
+          } catch (Throwable suppressed) {
+            e.addSuppressed(suppressed);
+          }
           throw e;
         }
       }
@@ -187,8 +199,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                     super.onMessage(message);
                   }
                 } finally {
-                  if (metrics.getStallDuration() != null
-                      && method.getType() == MethodDescriptor.MethodType.SERVER_STREAMING) {
+                  if (trackStall) {
                     lastActivityNanos = clock.nanoTime();
                   }
                 }
@@ -196,16 +207,17 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
               @Override
               public void onClose(Status status, Metadata trailers) {
+                long endTimeNanos = clock.nanoTime();
                 boolean trackWatchdogScope =
-                    method.getType() == MethodDescriptor.MethodType.SERVER_STREAMING
-                        && status.getCode() == Status.Code.CANCELLED;
+                    serverStreaming && status.getCode() == Status.Code.CANCELLED;
                 // Only server-streaming CANCELLED closes wrap super.onClose in enterWatchdogScope,
                 // so ReadObjectObserver.onErrorImpl can synchronously report whether GAX Watchdog
                 // caused the cancellation before unblocking/blocking on open/queue; other statuses
                 // and RPC types record metrics and release active count beforehand.
                 if (!trackWatchdogScope) {
                   try {
-                    recordOnCloseMetrics(/* watchdogTimedOut= */ false, status, trailers);
+                    recordOnCloseMetrics(
+                        /* watchdogTimedOut= */ false, endTimeNanos, status, trailers);
                   } finally {
                     try {
                       releaseActive();
@@ -215,50 +227,27 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                   }
                   return;
                 }
-                boolean[] recordedOnClose = {false};
-                RuntimeException[] deferredMetricFailure = {null};
-                Consumer<Boolean> onWatchdogResult =
-                    watchdogTimedOut -> {
-                      if (recordedOnClose[0]) {
-                        return;
-                      }
-                      recordedOnClose[0] = true;
-                      try {
-                        recordOnCloseMetrics(watchdogTimedOut, status, trailers);
-                      } catch (RuntimeException e) {
-                        deferredMetricFailure[0] = e;
-                      } finally {
-                        try {
-                          releaseActive();
-                        } catch (RuntimeException e) {
-                          if (deferredMetricFailure[0] == null) {
-                            deferredMetricFailure[0] = e;
-                          } else {
-                            deferredMetricFailure[0].addSuppressed(e);
-                          }
-                        }
-                      }
-                    };
+                WatchdogCloseRecorder onWatchdogResult =
+                    new WatchdogCloseRecorder(
+                        watchdogTimedOut ->
+                            recordOnCloseMetrics(watchdogTimedOut, endTimeNanos, status, trailers),
+                        () -> releaseActive());
                 try (Scope ignore = StorageMetricsContext.enterWatchdogScope(onWatchdogResult)) {
                   super.onClose(status, trailers);
                 } finally {
                   // No-op if the observer already reported; otherwise records as non-watchdog.
                   onWatchdogResult.accept(false);
                 }
-                if (deferredMetricFailure[0] != null) {
-                  throw deferredMetricFailure[0];
-                }
+                onWatchdogResult.rethrowIfFailed();
               }
 
               private void recordOnCloseMetrics(
-                  boolean watchdogTimedOut, Status status, Metadata trailers) {
-                long endTimeNanos = clock.nanoTime();
+                  boolean watchdogTimedOut, long endTimeNanos, Status status, Metadata trailers) {
+                double durationSeconds = (endTimeNanos - startTimeNanos) / 1_000_000_000.0;
                 String networkPath = detectNetworkPath(getAttributes());
                 if (metricsCtx != null) {
                   metricsCtx.setNetworkPath(networkPath);
                 }
-                double durationSeconds =
-                    Math.max(0L, endTimeNanos - startTimeNanos) / 1_000_000_000.0;
                 String statusCode = status.getCode().name();
                 String errorType =
                     watchdogTimedOut
@@ -267,16 +256,19 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
                 metrics.recordRpcCallDuration(
                     otelContext, durationSeconds, rpcMethod, statusCode, networkPath, errorType);
-                double serverDurationSeconds = decodeServerDurationSeconds(trailers);
-                if (serverDurationSeconds >= 0.0) {
-                  metrics.recordServerDuration(
-                      otelContext, operationName, serverDurationSeconds, networkPath);
+                boolean hasServerDuration = false;
+                if (metrics.getServerDuration() != null) {
+                  double serverDurationSeconds = decodeServerDurationSeconds(trailers);
+                  if (serverDurationSeconds >= 0.0) {
+                    hasServerDuration = true;
+                    metrics.recordServerDuration(
+                        otelContext, operationName, serverDurationSeconds, networkPath);
+                  }
                 }
                 if (isServerUnreached(
                     networkPath,
-                    status,
                     errorType,
-                    serverDurationSeconds >= 0.0,
+                    hasServerDuration,
                     receivedServerHeaders,
                     headerHasGfeMarker,
                     trailers)) {
@@ -390,7 +382,6 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
   private static boolean isServerUnreached(
       String networkPath,
-      Status status,
       String errorType,
       boolean hasServerDuration,
       boolean receivedServerHeaders,
@@ -399,14 +390,14 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
     if (StorageClientMetrics.NETWORK_PATH_DIRECTPATH.equals(networkPath)) {
       return StorageErrorTypeMapper.isPreServerErrorType(errorType)
           && !receivedServerHeaders
-          && trailers.keys().isEmpty()
-          && !status.isOk();
+          && trailers.keys().isEmpty();
     }
     return !isAmbiguousClientAbort(errorType)
         && !hasServerDuration
         && !headerHasGfeMarker
         && !hasNonEmptyMetadata(trailers, UPLOADER_UPLOAD_ID_KEY)
-        && !hasNonEmptyMetadata(trailers, GFE_SERVICE_TIME_KEY);
+        && !hasNonEmptyMetadata(trailers, GFE_SERVICE_TIME_KEY)
+        && decodeServerDurationSeconds(trailers) < 0.0;
   }
 
   private static boolean isAmbiguousClientAbort(String errorType) {
@@ -474,6 +465,51 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
           }
         }
       };
+    }
+  }
+
+  /**
+   * Records close metrics and releases the active request at most once, deferring any {@link
+   * RuntimeException} so the downstream {@code super.onClose} can complete.
+   */
+  private static final class WatchdogCloseRecorder implements Consumer<Boolean> {
+    private final Consumer<Boolean> recordMetrics;
+    private final Runnable releaseActive;
+    private boolean recorded;
+    private @Nullable RuntimeException deferredFailure;
+
+    WatchdogCloseRecorder(Consumer<Boolean> recordMetrics, Runnable releaseActive) {
+      this.recordMetrics = recordMetrics;
+      this.releaseActive = releaseActive;
+    }
+
+    @Override
+    public void accept(Boolean watchdogTimedOut) {
+      if (recorded) {
+        return;
+      }
+      recorded = true;
+      try {
+        recordMetrics.accept(watchdogTimedOut);
+      } catch (RuntimeException e) {
+        deferredFailure = e;
+      } finally {
+        try {
+          releaseActive.run();
+        } catch (RuntimeException e) {
+          if (deferredFailure == null) {
+            deferredFailure = e;
+          } else {
+            deferredFailure.addSuppressed(e);
+          }
+        }
+      }
+    }
+
+    void rethrowIfFailed() {
+      if (deferredFailure != null) {
+        throw deferredFailure;
+      }
     }
   }
 }

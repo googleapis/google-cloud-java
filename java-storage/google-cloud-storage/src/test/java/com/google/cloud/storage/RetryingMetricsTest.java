@@ -39,6 +39,7 @@ import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_TLS_FAILURE
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_UNAVAILABLE;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_UNKNOWN;
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
 
 import com.google.api.client.http.HttpHeaders;
@@ -67,7 +68,6 @@ import io.grpc.StatusRuntimeException;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.context.Context;
-import io.opentelemetry.context.ContextKey;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
@@ -80,6 +80,7 @@ import java.net.UnknownHostException;
 import java.time.Duration;
 import java.util.Collection;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.UnaryOperator;
 import javax.net.ssl.SSLException;
 import org.checkerframework.checker.nullness.qual.Nullable;
@@ -201,14 +202,15 @@ public final class RetryingMetricsTest {
     assertRetriedCallRecordsNoMetrics(
         new DefaultRetrier(
                 UnaryOperator.identity(), deps, StorageClientMetrics.create(provider, false, false))
-            .withAlg(Retrying.alwaysRetry()),
+            .withAlg(Retrying.alwaysRetry(), StorageMetricsContext.create("GetObject")),
         "no-op metrics");
   }
 
   @Test
   public void nullMetrics_executesWithoutRecording() {
     assertRetriedCallRecordsNoMetrics(
-        new DefaultRetrier(UnaryOperator.identity(), deps, null).withAlg(Retrying.alwaysRetry()),
+        new DefaultRetrier(UnaryOperator.identity(), deps, null)
+            .withAlg(Retrying.alwaysRetry(), StorageMetricsContext.create("GetObject")),
         "null-metrics");
   }
 
@@ -389,43 +391,46 @@ public final class RetryingMetricsTest {
 
   @Test
   public void run_withCustomMetricsContext_propagatesOtelContextScope() {
-    ContextKey<String> key = ContextKey.named("retrying-scope-key");
-    Context expectedOtelContext = Context.root().with(key, "expected");
+    Context initialContext = Context.current();
 
     for (Retrier retrier : ImmutableList.of(baseRetrier, Retrier.attemptOnce())) {
-      StorageMetricsContext customContext =
-          StorageMetricsContext.create("GetObject", Attributes.empty(), expectedOtelContext);
-      Context[] observedContext = new Context[1];
-      StorageMetricsContext[] observedMetricsContext = new StorageMetricsContext[1];
+      StorageMetricsContext customContext = StorageMetricsContext.create("GetObject");
+      AtomicReference<Context> observedContext = new AtomicReference<>();
 
       retrier.run(
           Retrying.neverRetry(),
           () -> {
-            observedContext[0] = Context.current();
-            observedMetricsContext[0] = StorageMetricsContext.current();
+            observedContext.set(Context.current());
             return "ok";
           },
           Decoder.identity(),
           customContext);
 
-      assertThat(observedContext[0]).isSameInstanceAs(customContext.getOtelContext());
-      assertThat(observedMetricsContext[0]).isSameInstanceAs(customContext);
-      assertThat(StorageMetricsContext.current()).isNull();
+      assertRanInScope(retrier, observedContext.get(), customContext, initialContext);
+    }
+  }
 
-      StorageMetricsContext[] observedOnFailure = new StorageMetricsContext[1];
+  @Test
+  public void run_withCustomMetricsContextOnFailure_restoresOtelContextScope() {
+    Context initialContext = Context.current();
+
+    for (Retrier retrier : ImmutableList.of(baseRetrier, Retrier.attemptOnce())) {
+      StorageMetricsContext customContext = StorageMetricsContext.create("GetObject");
+      AtomicReference<Context> observedOnFailure = new AtomicReference<>();
+
       assertThrows(
           StorageException.class,
           () ->
               retrier.run(
                   Retrying.neverRetry(),
                   () -> {
-                    observedOnFailure[0] = StorageMetricsContext.current();
+                    observedOnFailure.set(Context.current());
                     throw new StorageException(503, "Unavailable");
                   },
                   Decoder.identity(),
                   customContext));
-      assertThat(observedOnFailure[0]).isSameInstanceAs(customContext);
-      assertThat(StorageMetricsContext.current()).isNull();
+
+      assertRanInScope(retrier, observedOnFailure.get(), customContext, initialContext);
     }
   }
 
@@ -553,24 +558,44 @@ public final class RetryingMetricsTest {
   }
 
   @Test
-  public void
-      retriedCall_viaStorageOptions_recordsExactRetryAttributesAndDelegatesMetricsContext() {
-    GrpcStorageOptions options =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setRetrySettings(RETRY_SETTINGS)
-            .setEnableOtelMetrics(true)
-            .setEnableGrpcClientMetrics(false)
-            .setMeterProvider(provider)
-            .build();
-    StorageMetricsContext ctx = options.getStorageClientMetrics().createContext("GetObject");
-    ctx.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
-    Retrier bound = options.createRetrier().withMetricsContext(ctx);
+  public void getMetricsContext_delegatesThroughWrappedRetriers() {
+    StorageMetricsContext ctx = metrics.createContext("GetObject");
+    Retrier bound = baseRetrier.withMetricsContext(ctx);
     assertThat(bound.getMetricsContext()).isSameInstanceAs(ctx);
     assertThat(bound.withAlg(Retrying.alwaysRetry()).getMetricsContext()).isSameInstanceAs(ctx);
     assertThat(new HttpRetrier(bound).getMetricsContext()).isSameInstanceAs(ctx);
     assertThat(Retrier.attemptOnce().getMetricsContext()).isNull();
+  }
+
+  @Test
+  public void runDeferredAttemptSuccess_recordsFailedAttemptsButNotOkAttempt() {
+    AtomicInteger attemptCounter = new AtomicInteger(0);
+    Retrier retrier =
+        new HttpRetrier(baseRetrier).withMetricsContext(StorageMetricsContext.create("ReadObject"));
+    String result =
+        retrier.runDeferredAttemptSuccess(
+            Retrying.alwaysRetry(),
+            () -> {
+              if (attemptCounter.incrementAndGet() == 1) {
+                throw new StorageException(503, "Unavailable");
+              }
+              return "opened";
+            },
+            Decoder.identity());
+
+    assertThat(result).isEqualTo("opened");
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_ATTEMPTS, KEY_ERROR_TYPE, STATUS_UNAVAILABLE, 1L);
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_ATTEMPTS, KEY_ERROR_TYPE, STATUS_OK, 0L);
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_ERRORS, KEY_ERROR_TYPE, STATUS_UNAVAILABLE, 1L);
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_RETRIES, KEY_ERROR_TYPE, STATUS_UNAVAILABLE, 1L);
+  }
+
+  @Test
+  public void retriedCall_viaStorageOptions_recordsExactRetryAttributes() {
+    GrpcStorageOptions options = createGrpcOptionsBuilder().build();
+    StorageMetricsContext ctx = options.getStorageClientMetrics().createContext("GetObject");
+    ctx.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+    Retrier bound = options.createRetrier().withMetricsContext(ctx);
 
     AtomicInteger attempts = new AtomicInteger(0);
     String result =
@@ -587,7 +612,7 @@ public final class RetryingMetricsTest {
 
     MetricData retriesMetric = findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_RETRIES);
     assertThat(retriesMetric).isNotNull();
-    assertThat(retriesMetric.getUnit()).isEqualTo("{attempt}");
+    assertThat(retriesMetric.getUnit()).isEqualTo("{retry}");
     assertThat(retriesMetric.getLongSumData().getPoints()).hasSize(1);
     LongPointData point = retriesMetric.getLongSumData().getPoints().iterator().next();
     assertThat(point.getValue()).isEqualTo(1L);
@@ -614,15 +639,7 @@ public final class RetryingMetricsTest {
 
   @Test
   public void grpcRetrier_preServerIoException_doesNotRecordServerUnreached() {
-    GrpcStorageOptions options =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setRetrySettings(RETRY_SETTINGS)
-            .setEnableOtelMetrics(true)
-            .setEnableGrpcClientMetrics(false)
-            .setMeterProvider(provider)
-            .build();
+    GrpcStorageOptions options = createGrpcOptionsBuilder().build();
     StorageMetricsContext ctx = options.getStorageClientMetrics().createContext("GetObject");
     assertThrows(
         StorageException.class,
@@ -844,8 +861,21 @@ public final class RetryingMetricsTest {
 
     assertThat(result).isEqualTo("ok");
     assertThat(attempt.get()).isEqualTo(3);
+    assertThat(getCounterValue(collect(), METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+        .isEqualTo(1L);
     assertAttr(
         METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
+  }
+
+  @Test
+  public void httpMetricsContext_midStreamFailure_doesNotRecordServerUnreached() {
+    StorageMetricsContext ctx =
+        createHttpOptionsBuilder().build().getStorageClientMetrics().createContext("ReadObject");
+
+    ctx.recordMidStreamFailure(new IOException("connection reset"), false);
+
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_ERRORS, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
+    assertThat(findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED)).isNull();
   }
 
   @Test
@@ -869,6 +899,16 @@ public final class RetryingMetricsTest {
 
     assertAttr(METRIC_GCP_STORAGE_CLIENT_ERRORS, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
     assertThat(findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED)).isNull();
+  }
+
+  private GrpcStorageOptions.Builder createGrpcOptionsBuilder() {
+    return StorageOptions.grpc()
+        .setProjectId("test-project")
+        .setCredentials(NoCredentials.getInstance())
+        .setRetrySettings(RETRY_SETTINGS)
+        .setEnableOtelMetrics(true)
+        .setEnableGrpcClientMetrics(false)
+        .setMeterProvider(provider);
   }
 
   private HttpStorageOptions.Builder createHttpOptionsBuilder() {
@@ -943,6 +983,16 @@ public final class RetryingMetricsTest {
     assertThat(point.getCount()).isEqualTo(1L);
     assertThat(point.getAttributes().get(KEY_ERROR_TYPE)).isEqualTo(expectedTerminalStatus);
     return point;
+  }
+
+  private static void assertRanInScope(
+      Retrier retrier, Context observed, StorageMetricsContext ctx, Context initial) {
+    String label = retrier.getClass().getSimpleName();
+    assertWithMessage(label).that(observed).isSameInstanceAs(ctx.getOtelContext());
+    assertWithMessage(label)
+        .that(StorageMetricsContext.fromContext(observed))
+        .isSameInstanceAs(ctx);
+    assertWithMessage(label).that(Context.current()).isSameInstanceAs(initial);
   }
 
   private static @Nullable MetricData findMetric(
