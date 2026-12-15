@@ -18,6 +18,7 @@ package com.google.cloud.storage;
 
 import static java.util.Objects.requireNonNull;
 
+import com.google.api.client.googleapis.MethodOverride;
 import com.google.api.client.http.GenericUrl;
 import com.google.api.client.http.HttpExecuteInterceptor;
 import com.google.api.client.http.HttpIOExceptionHandler;
@@ -37,8 +38,8 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * {@link HttpRequestInitializer} that records {@code http.client.request.duration} for outgoing
- * HTTP requests.
+ * {@link HttpRequestInitializer} that records {@code http.client.request.duration} and {@code
+ * gcp.storage.client.ttfb} for outgoing HTTP requests.
  *
  * <p>Note: {@code google-http-client} invokes {@link HttpResponseInterceptor#interceptResponse}
  * inside {@link HttpRequest#execute()} when the HTTP response headers arrive, so download durations
@@ -49,8 +50,8 @@ import org.jspecify.annotations.Nullable;
  * execute-interceptor work.
  *
  * <p>{@code gcp.storage.client.ttfb} is recorded here for media download requests across all HTTP
- * response status codes when response headers arrive (HTTP unary and upload TTFB are tracked in
- * follow-up #15066).
+ * response status codes when response headers arrive (HTTP unary and upload TTFB are tracked
+ * separately).
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
@@ -186,11 +187,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         errorType);
   }
 
-  private static @Nullable String normalizedRawPath(GenericUrl url) {
-    String path = url.getRawPath();
-    if (path == null) {
-      return null;
-    }
+  private static String normalizedRawPath(String path) {
     while (path.startsWith("//")) {
       path = path.substring(1);
     }
@@ -201,7 +198,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
   static boolean isMediaDownloadRequest(HttpRequest request) {
     String method = request.getRequestMethod();
     if ("POST".equalsIgnoreCase(method)) {
-      String override = request.getHeaders().getFirstHeaderStringValue("X-HTTP-Method-Override");
+      String override = request.getHeaders().getFirstHeaderStringValue(MethodOverride.HEADER);
       if (override != null) {
         method = override;
       }
@@ -210,8 +207,8 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       return false;
     }
     GenericUrl url = request.getUrl();
-    String path = normalizedRawPath(url);
-    return (path != null && path.startsWith("/download/storage/v1/"))
+    String rawPath = url.getRawPath();
+    return (rawPath != null && normalizedRawPath(rawPath).startsWith("/download/storage/v1/"))
         || "media".equals(url.getFirst("alt"));
   }
 
@@ -226,7 +223,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       // Virtual-hosted-style URLs (e.g., signed URLs), matching Go's computeURLTemplate.
       return "/".equals(rawPath) ? "/" : "/{object}";
     }
-    String path = requireNonNull(normalizedRawPath(url));
+    String path = normalizedRawPath(rawPath);
     if (path.length() > 1 && path.endsWith("/")) {
       path = path.substring(0, path.length() - 1);
     }
