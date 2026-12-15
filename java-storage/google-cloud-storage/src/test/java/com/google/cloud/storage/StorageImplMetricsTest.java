@@ -927,7 +927,7 @@ public class StorageImplMetricsTest {
 
     assertThrows(StorageException.class, () -> storage.readAllBytes(BLOB_ID));
 
-    assertHttpResponseBodySize(0L, "PERMISSION_DENIED");
+    assertHttpResponseBodySize(0L, STATUS_PERMISSION_DENIED);
   }
 
   @Test
@@ -999,7 +999,7 @@ public class StorageImplMetricsTest {
     assertThrows(StorageException.class, () -> storage.downloadTo(BLOB_ID, out));
     assertThat(out.size()).isEqualTo(partial.length);
 
-    assertHttpResponseBodySize(partial.length, "PERMISSION_DENIED");
+    assertHttpResponseBodySize(partial.length, STATUS_PERMISSION_DENIED);
   }
 
   @Test
@@ -2089,6 +2089,7 @@ public class StorageImplMetricsTest {
         chunk1,
         chunk2,
         true,
+        /* extraInterceptor= */ null,
         storage -> {
           byte[] actual = storage.readAllBytes(GRPC_BLOB_ID);
           assertThat(actual).isEqualTo(payload);
@@ -2111,12 +2112,13 @@ public class StorageImplMetricsTest {
         chunk1,
         null,
         true,
+        /* extraInterceptor= */ null,
         storage -> {
           assertThrows(
               StorageException.class,
               () -> storage.readAllBytes(BlobId.of(GRPC_BUCKET_NAME, "fail")));
 
-          assertGrpcResponseBodySize(0L, "PERMISSION_DENIED");
+          assertGrpcResponseBodySize(0L, STATUS_PERMISSION_DENIED);
         });
   }
 
@@ -2146,6 +2148,7 @@ public class StorageImplMetricsTest {
         partialChunk,
         null,
         true,
+        /* extraInterceptor= */ null,
         storage -> {
           ByteArrayOutputStream partialOut = new ByteArrayOutputStream();
           assertThrows(
@@ -2153,7 +2156,7 @@ public class StorageImplMetricsTest {
               () -> storage.downloadTo(BlobId.of(GRPC_BUCKET_NAME, "fail"), partialOut));
           assertThat(partialOut.size()).isEqualTo(partialChunkBytes.length);
 
-          assertGrpcResponseBodySize(partialChunkBytes.length, "PERMISSION_DENIED");
+          assertGrpcResponseBodySize(partialChunkBytes.length, STATUS_PERMISSION_DENIED);
         });
   }
 
@@ -2197,6 +2200,8 @@ public class StorageImplMetricsTest {
         new CapturingMetricsContextInterceptor("/BidiReadObject");
     withFakeGrpcReadStorage(
         payload,
+        ChecksummedTestContent.of(payload),
+        null,
         false,
         interceptor,
         storage -> {
@@ -2945,32 +2950,13 @@ public class StorageImplMetricsTest {
 
   private void withFakeGrpcReadStorage(
       byte[] payload, boolean enableOtelMetrics, ThrowingStorageAction consumer) throws Exception {
-    withFakeGrpcReadStorage(payload, enableOtelMetrics, null, consumer);
-  }
-
-  private void withFakeGrpcReadStorage(
-      byte[] payload,
-      boolean enableOtelMetrics,
-      @Nullable ClientInterceptor extraInterceptor,
-      ThrowingStorageAction consumer)
-      throws Exception {
     withFakeGrpcReadStorage(
         payload,
         ChecksummedTestContent.of(payload),
         null,
         enableOtelMetrics,
-        extraInterceptor,
+        /* extraInterceptor= */ null,
         consumer);
-  }
-
-  private void withFakeGrpcReadStorage(
-      byte[] payload,
-      ChecksummedTestContent chunk1,
-      @Nullable ChecksummedTestContent chunk2,
-      boolean enableOtelMetrics,
-      ThrowingStorageAction consumer)
-      throws Exception {
-    withFakeGrpcReadStorage(payload, chunk1, chunk2, enableOtelMetrics, null, consumer);
   }
 
   private void withFakeGrpcReadStorage(

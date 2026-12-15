@@ -52,18 +52,15 @@ import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.ByteArrayInputStream;
 import java.io.IOException;
-import java.io.UncheckedIOException;
 import java.lang.reflect.Field;
 import java.nio.ByteBuffer;
 import java.nio.channels.Channels;
-import java.nio.channels.FileChannel;
 import java.nio.channels.ReadableByteChannel;
 import java.nio.channels.ScatteringByteChannel;
 import java.nio.channels.SeekableByteChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
-import java.nio.file.Path;
-import java.nio.file.StandardOpenOption;
+import java.nio.file.Paths;
 import java.util.Collection;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicInteger;
@@ -1121,29 +1118,19 @@ public final class StorageMetricsContextTest {
   @Test
   public void blobReadSessionAdapter_recordsResponseBodySize_asSeekableChannel() throws Exception {
     StorageMetricsContext context = metrics.createMultiStepContext("ReadObject");
-    Path seekableFile = Files.createTempFile("seekable", ".bin");
-    try {
-      Files.write(seekableFile, new byte[30]);
-      ObjectReadSession fake =
-          fakeSession(
-              config -> {
-                try {
-                  return FileChannel.open(seekableFile, StandardOpenOption.READ);
-                } catch (IOException e) {
-                  throw new UncheckedIOException(e);
-                }
-              });
-
-      try (BlobReadSession session =
-          BlobReadSessionAdapter.wrap(ApiFutures.immediateFuture(fake), context).get()) {
-        try (SeekableByteChannel seekable =
-            session.readAs(ReadProjectionConfigs.asSeekableChannel())) {
-          assertThat(seekable.position(0)).isSameInstanceAs(seekable);
-          assertThat(seekable.read(ByteBuffer.allocate(12))).isEqualTo(12);
-        }
+    try (TmpFile tmp =
+        TmpFile.of(Paths.get(System.getProperty("java.io.tmpdir")), "seekable", ".bin")) {
+      Files.write(tmp.getPath(), new byte[30]);
+      try (SeekableByteChannel rawChannel = tmp.reader();
+          BlobReadSession session =
+              BlobReadSessionAdapter.wrap(
+                      ApiFutures.immediateFuture(fakeSession(config -> rawChannel)), context)
+                  .get();
+          SeekableByteChannel seekable =
+              session.readAs(ReadProjectionConfigs.asSeekableChannel())) {
+        assertThat(seekable.position(0)).isSameInstanceAs(seekable);
+        assertThat(seekable.read(ByteBuffer.allocate(12))).isEqualTo(12);
       }
-    } finally {
-      Files.deleteIfExists(seekableFile);
     }
 
     assertResponseBodySize(12L, StorageErrorTypeMapper.STATUS_OK);
@@ -1446,36 +1433,11 @@ public final class StorageMetricsContextTest {
   }
 
   private void assertRequestBodySize(long expectedBytes, String expectedErrorType) {
-    Collection<MetricData> collected = reader.collectAllMetrics();
-    HistogramPointData point =
-        getSingleHistogramPoint(
-            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE);
-    assertThat(point.getCount()).isEqualTo(1L);
-    assertThat(point.getSum()).isEqualTo((double) expectedBytes);
-    Attributes attrs = point.getAttributes();
-    assertThat(attrs.asMap().keySet())
-        .containsExactly(
-            StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
-            StorageClientMetrics.KEY_GCP_CLIENT_VERSION,
-            StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
-            StorageClientMetrics.KEY_GCP_STORAGE_OPERATION,
-            StorageClientMetrics.KEY_GCP_CLIENT_METHOD);
-    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_SERVICE))
-        .isEqualTo(StorageClientMetrics.SERVICE_STORAGE);
-    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_VERSION))
-        .isEqualTo(StorageOptions.version());
-    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT))
-        .isEqualTo(StorageClientMetrics.ARTIFACT_STORAGE);
-    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION)).isEqualTo("WriteObject");
-    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_METHOD)).isEqualTo("WriteObject");
-
-    LongPointData opPoint =
-        getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
-    assertThat(opPoint.getValue()).isEqualTo(1L);
-    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("WriteObject");
-    assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
-        .isEqualTo(expectedErrorType);
+    assertBodySize(
+        StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_BODY_SIZE,
+        "WriteObject",
+        expectedBytes,
+        expectedErrorType);
   }
 
   private static BaseStorageWriteChannel<BlobInfo> createTestWriteChannel(
@@ -1632,29 +1594,42 @@ public final class StorageMetricsContextTest {
   }
 
   private void assertResponseBodySize(long expectedBytes, String expectedErrorType) {
+    assertBodySize(
+        StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE,
+        "ReadObject",
+        expectedBytes,
+        expectedErrorType);
+  }
+
+  private void assertBodySize(
+      String metricName, String expectedOperation, long expectedBytes, String expectedErrorType) {
     Collection<MetricData> collected = reader.collectAllMetrics();
-    HistogramPointData point =
-        getSingleHistogramPoint(
-            collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_RESPONSE_BODY_SIZE);
+    HistogramPointData point = getSingleHistogramPoint(collected, metricName);
     assertThat(point.getCount()).isEqualTo(1L);
     assertThat(point.getSum()).isEqualTo((double) expectedBytes);
-    assertThat(point.getAttributes().asMap().keySet())
+    Attributes attrs = point.getAttributes();
+    assertThat(attrs.asMap().keySet())
         .containsExactly(
             StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
             StorageClientMetrics.KEY_GCP_CLIENT_VERSION,
             StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
             StorageClientMetrics.KEY_GCP_STORAGE_OPERATION,
             StorageClientMetrics.KEY_GCP_CLIENT_METHOD);
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("ReadObject");
-    assertThat(point.getAttributes().get(StorageClientMetrics.KEY_GCP_CLIENT_METHOD))
-        .isEqualTo("ReadObject");
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_SERVICE))
+        .isEqualTo(StorageClientMetrics.SERVICE_STORAGE);
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_VERSION))
+        .isEqualTo(StorageOptions.version());
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT))
+        .isEqualTo(StorageClientMetrics.ARTIFACT_STORAGE);
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+        .isEqualTo(expectedOperation);
+    assertThat(attrs.get(StorageClientMetrics.KEY_GCP_CLIENT_METHOD)).isEqualTo(expectedOperation);
 
     LongPointData opPoint =
         getSinglePoint(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_OPERATIONS);
     assertThat(opPoint.getValue()).isEqualTo(1L);
     assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
-        .isEqualTo("ReadObject");
+        .isEqualTo(expectedOperation);
     assertThat(opPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
         .isEqualTo(expectedErrorType);
   }

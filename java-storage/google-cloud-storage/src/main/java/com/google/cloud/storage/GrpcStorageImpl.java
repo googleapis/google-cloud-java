@@ -1594,12 +1594,12 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     BidiReadObjectRequest req = b.build();
 
     StorageMetricsContext metricsContext = startMultiStep("ReadObject");
-    GrpcCallContext baseContext =
-        metricsContext != null
-            ? metricsContext.attach(GrpcCallContext.createDefault())
-            : GrpcCallContext.createDefault();
-    GrpcCallContext context = opts.grpcMetadataMapper().apply(baseContext);
     try {
+      GrpcCallContext baseContext =
+          metricsContext != null
+              ? metricsContext.attach(GrpcCallContext.createDefault())
+              : GrpcCallContext.createDefault();
+      GrpcCallContext context = opts.grpcMetadataMapper().apply(baseContext);
       ApiFuture<ObjectReadSession> session = storageDataClient.readSession(req, context);
       return BlobReadSessionAdapter.wrap(session, metricsContext);
     } catch (Throwable t) {
