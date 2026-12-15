@@ -58,23 +58,6 @@ public interface AdUnitOrBuilder
    *
    *
    * <pre>
-   * Output only. Deprecated: AdUnit ID.
-   * </pre>
-   *
-   * <code>int64 ad_unit_id = 15 [deprecated = true, (.google.api.field_behavior) = OUTPUT_ONLY];
-   * </code>
-   *
-   * @deprecated google.ads.admanager.v1.AdUnit.ad_unit_id is deprecated. See
-   *     google/ads/admanager/v1/ad_unit_messages.proto;l=50
-   * @return The adUnitId.
-   */
-  @java.lang.Deprecated
-  long getAdUnitId();
-
-  /**
-   *
-   *
-   * <pre>
    * Required. Immutable. The AdUnit's parent. Every ad unit has a parent except
    * for the root ad unit, which is created by Google. Format:
    * "networks/{network_code}/adUnits/{ad_unit_id}"
@@ -799,7 +782,7 @@ public interface AdUnitOrBuilder
    * </code>
    *
    * @deprecated google.ads.admanager.v1.AdUnit.external_set_top_box_channel_id is deprecated. See
-   *     google/ads/admanager/v1/ad_unit_messages.proto;l=140
+   *     google/ads/admanager/v1/ad_unit_messages.proto;l=136
    * @return Whether the externalSetTopBoxChannelId field is set.
    */
   @java.lang.Deprecated
@@ -818,7 +801,7 @@ public interface AdUnitOrBuilder
    * </code>
    *
    * @deprecated google.ads.admanager.v1.AdUnit.external_set_top_box_channel_id is deprecated. See
-   *     google/ads/admanager/v1/ad_unit_messages.proto;l=140
+   *     google/ads/admanager/v1/ad_unit_messages.proto;l=136
    * @return The externalSetTopBoxChannelId.
    */
   @java.lang.Deprecated
@@ -837,7 +820,7 @@ public interface AdUnitOrBuilder
    * </code>
    *
    * @deprecated google.ads.admanager.v1.AdUnit.external_set_top_box_channel_id is deprecated. See
-   *     google/ads/admanager/v1/ad_unit_messages.proto;l=140
+   *     google/ads/admanager/v1/ad_unit_messages.proto;l=136
    * @return The bytes for externalSetTopBoxChannelId.
    */
   @java.lang.Deprecated
@@ -1347,4 +1330,52 @@ public interface AdUnitOrBuilder
    * @return The refreshRateType.
    */
   com.google.ads.admanager.v1.RefreshRateTypeEnum.RefreshRateType getRefreshRateType();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The CTV application that this ad unit is associated with.
+   * Format: `networks/{network_code}/applications/{application_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string ctv_application = 79 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return Whether the ctvApplication field is set.
+   */
+  boolean hasCtvApplication();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The CTV application that this ad unit is associated with.
+   * Format: `networks/{network_code}/applications/{application_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string ctv_application = 79 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The ctvApplication.
+   */
+  java.lang.String getCtvApplication();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The CTV application that this ad unit is associated with.
+   * Format: `networks/{network_code}/applications/{application_id}`
+   * </pre>
+   *
+   * <code>
+   * optional string ctv_application = 79 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for ctvApplication.
+   */
+  com.google.protobuf.ByteString getCtvApplicationBytes();
 }

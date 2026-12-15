@@ -131,7 +131,6 @@ public interface ListCompaniesRequestOrBuilder
    *
    * * `address`
    * * `comment`
-   * * `companyId`
    * * `creditStatus`
    * * `displayName`
    * * `email`
@@ -170,7 +169,6 @@ public interface ListCompaniesRequestOrBuilder
    *
    * * `address`
    * * `comment`
-   * * `companyId`
    * * `creditStatus`
    * * `displayName`
    * * `email`

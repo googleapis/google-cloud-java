@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
  *   AdRuleName name = AdRuleName.of("[NETWORK_CODE]", "[AD_RULE]");
  *   AdRule response = adRuleServiceClient.getAdRule(name);
@@ -235,8 +235,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AdRuleServiceSettings to
  * create(). For example:
@@ -248,12 +249,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AdRuleServiceSettings adRuleServiceSettings =
  *     AdRuleServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create(adRuleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adRuleServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -263,10 +267,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AdRuleServiceSettings adRuleServiceSettings =
  *     AdRuleServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create(adRuleServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * adRuleServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -333,7 +340,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   AdRuleName name = AdRuleName.of("[NETWORK_CODE]", "[AD_RULE]");
    *   AdRule response = adRuleServiceClient.getAdRule(name);
@@ -361,7 +368,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   String name = AdRuleName.of("[NETWORK_CODE]", "[AD_RULE]").toString();
    *   AdRule response = adRuleServiceClient.getAdRule(name);
@@ -388,7 +395,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   GetAdRuleRequest request =
    *       GetAdRuleRequest.newBuilder()
@@ -407,7 +414,13 @@ public class AdRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves an `AdRule` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAdRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdRuleServiceSettings}.
+   *
+   * <p>Retrieves an `AdRule` object.
    *
    * <p>Sample code:
    *
@@ -416,7 +429,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   GetAdRuleRequest request =
    *       GetAdRuleRequest.newBuilder()
@@ -443,7 +456,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   for (AdRule element : adRuleServiceClient.listAdRules(parent).iterateAll()) {
@@ -475,7 +488,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   for (AdRule element : adRuleServiceClient.listAdRules(parent).iterateAll()) {
@@ -504,7 +517,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   ListAdRulesRequest request =
    *       ListAdRulesRequest.newBuilder()
@@ -539,7 +552,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   ListAdRulesRequest request =
    *       ListAdRulesRequest.newBuilder()
@@ -565,7 +578,14 @@ public class AdRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists `AdRule` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAdRules(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdRuleServiceSettings}.
+   *
+   * <p>Lists `AdRule` objects.
    *
    * <p>Sample code:
    *
@@ -574,7 +594,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   ListAdRulesRequest request =
    *       ListAdRulesRequest.newBuilder()
@@ -615,7 +635,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   AdRule adRule = AdRule.newBuilder().build();
@@ -648,7 +668,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   AdRule adRule = AdRule.newBuilder().build();
@@ -678,7 +698,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   CreateAdRuleRequest request =
    *       CreateAdRuleRequest.newBuilder()
@@ -698,7 +718,13 @@ public class AdRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a `AdRule` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAdRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdRuleServiceSettings}.
+   *
+   * <p>Creates a `AdRule` object.
    *
    * <p>Sample code:
    *
@@ -707,7 +733,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   CreateAdRuleRequest request =
    *       CreateAdRuleRequest.newBuilder()
@@ -735,7 +761,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<CreateAdRuleRequest> requests = new ArrayList<>();
@@ -772,7 +798,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<CreateAdRuleRequest> requests = new ArrayList<>();
@@ -806,7 +832,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   BatchCreateAdRulesRequest request =
    *       BatchCreateAdRulesRequest.newBuilder()
@@ -826,7 +852,14 @@ public class AdRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch creates `AdRule` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchCreateAdRules(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdRuleServiceSettings}.
+   *
+   * <p>Batch creates `AdRule` objects.
    *
    * <p>Sample code:
    *
@@ -835,7 +868,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   BatchCreateAdRulesRequest request =
    *       BatchCreateAdRulesRequest.newBuilder()
@@ -865,7 +898,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   AdRule adRule = AdRule.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -895,7 +928,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   UpdateAdRuleRequest request =
    *       UpdateAdRuleRequest.newBuilder()
@@ -915,7 +948,13 @@ public class AdRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a `AdRule` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAdRule(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AdRuleServiceSettings}.
+   *
+   * <p>Updates a `AdRule` object.
    *
    * <p>Sample code:
    *
@@ -924,7 +963,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   UpdateAdRuleRequest request =
    *       UpdateAdRuleRequest.newBuilder()
@@ -952,7 +991,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<UpdateAdRuleRequest> requests = new ArrayList<>();
@@ -989,7 +1028,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<UpdateAdRuleRequest> requests = new ArrayList<>();
@@ -1023,7 +1062,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   BatchUpdateAdRulesRequest request =
    *       BatchUpdateAdRulesRequest.newBuilder()
@@ -1043,7 +1082,14 @@ public class AdRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Batch updates `AdRule` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchUpdateAdRules(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdRuleServiceSettings}.
+   *
+   * <p>Batch updates `AdRule` objects.
    *
    * <p>Sample code:
    *
@@ -1052,7 +1098,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   BatchUpdateAdRulesRequest request =
    *       BatchUpdateAdRulesRequest.newBuilder()
@@ -1082,7 +1128,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1117,7 +1163,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1149,7 +1195,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   BatchActivateAdRulesRequest request =
    *       BatchActivateAdRulesRequest.newBuilder()
@@ -1170,7 +1216,14 @@ public class AdRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Activates a list of `AdRule` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchActivateAdRules(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdRuleServiceSettings}.
+   *
+   * <p>Activates a list of `AdRule` objects.
    *
    * <p>Sample code:
    *
@@ -1179,7 +1232,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   BatchActivateAdRulesRequest request =
    *       BatchActivateAdRulesRequest.newBuilder()
@@ -1209,7 +1262,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1244,7 +1297,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1276,7 +1329,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   BatchDeactivateAdRulesRequest request =
    *       BatchDeactivateAdRulesRequest.newBuilder()
@@ -1297,7 +1350,14 @@ public class AdRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deactivates a list of `AdRule` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchDeactivateAdRules(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdRuleServiceSettings}.
+   *
+   * <p>Deactivates a list of `AdRule` objects.
    *
    * <p>Sample code:
    *
@@ -1306,7 +1366,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   BatchDeactivateAdRulesRequest request =
    *       BatchDeactivateAdRulesRequest.newBuilder()
@@ -1336,7 +1396,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
    *   List<String> names = new ArrayList<>();
@@ -1369,7 +1429,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
    *   List<String> names = new ArrayList<>();
@@ -1399,7 +1459,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   BatchDeleteAdRulesRequest request =
    *       BatchDeleteAdRulesRequest.newBuilder()
@@ -1419,7 +1479,14 @@ public class AdRuleServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a list of `AdRule` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code batchDeleteAdRules(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AdRuleServiceSettings}.
+   *
+   * <p>Deletes a list of `AdRule` objects.
    *
    * <p>Sample code:
    *
@@ -1428,7 +1495,7 @@ public class AdRuleServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AdRuleServiceClient adRuleServiceClient = AdRuleServiceClient.create()) {
    *   BatchDeleteAdRulesRequest request =
    *       BatchDeleteAdRulesRequest.newBuilder()

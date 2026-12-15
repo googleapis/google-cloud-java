@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ProductReviewsServiceClient productReviewsServiceClient =
  *     ProductReviewsServiceClient.create()) {
  *   ProductReviewName name = ProductReviewName.of("[ACCOUNT]", "[PRODUCTREVIEW]");
@@ -143,8 +143,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ProductReviewsServiceSettings
  * to create(). For example:
@@ -156,13 +157,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ProductReviewsServiceSettings productReviewsServiceSettings =
  *     ProductReviewsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ProductReviewsServiceClient productReviewsServiceClient =
  *     ProductReviewsServiceClient.create(productReviewsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * productReviewsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -172,11 +176,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ProductReviewsServiceSettings productReviewsServiceSettings =
  *     ProductReviewsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ProductReviewsServiceClient productReviewsServiceClient =
  *     ProductReviewsServiceClient.create(productReviewsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * productReviewsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -187,11 +194,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ProductReviewsServiceSettings productReviewsServiceSettings =
  *     ProductReviewsServiceSettings.newHttpJsonBuilder().build();
  * ProductReviewsServiceClient productReviewsServiceClient =
  *     ProductReviewsServiceClient.create(productReviewsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * productReviewsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -258,7 +267,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   ProductReviewName name = ProductReviewName.of("[ACCOUNT]", "[PRODUCTREVIEW]");
@@ -287,7 +296,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   String name = ProductReviewName.of("[ACCOUNT]", "[PRODUCTREVIEW]").toString();
@@ -315,7 +324,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   GetProductReviewRequest request =
@@ -335,7 +344,14 @@ public class ProductReviewsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a product review.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getProductReview(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProductReviewsServiceSettings}.
+   *
+   * <p>Gets a product review.
    *
    * <p>Sample code:
    *
@@ -344,7 +360,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   GetProductReviewRequest request =
@@ -373,7 +389,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   AccountName parent = AccountName.of("[ACCOUNT]");
@@ -406,7 +422,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   String parent = AccountName.of("[ACCOUNT]").toString();
@@ -437,7 +453,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   ListProductReviewsRequest request =
@@ -472,7 +488,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   ListProductReviewsRequest request =
@@ -497,7 +513,14 @@ public class ProductReviewsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists product reviews.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listProductReviews(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProductReviewsServiceSettings}.
+   *
+   * <p>Lists product reviews.
    *
    * <p>Sample code:
    *
@@ -506,7 +529,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   ListProductReviewsRequest request =
@@ -547,7 +570,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   InsertProductReviewRequest request =
@@ -569,7 +592,14 @@ public class ProductReviewsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inserts a product review.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertProductReview(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProductReviewsServiceSettings}.
+   *
+   * <p>Inserts a product review.
    *
    * <p>Sample code:
    *
@@ -578,7 +608,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   InsertProductReviewRequest request =
@@ -610,7 +640,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   ProductReviewName name = ProductReviewName.of("[ACCOUNT]", "[PRODUCTREVIEW]");
@@ -641,7 +671,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   String name = ProductReviewName.of("[ACCOUNT]", "[PRODUCTREVIEW]").toString();
@@ -670,7 +700,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   DeleteProductReviewRequest request =
@@ -690,7 +720,14 @@ public class ProductReviewsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a product review.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteProductReview(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ProductReviewsServiceSettings}.
+   *
+   * <p>Deletes a product review.
    *
    * <p>Sample code:
    *
@@ -699,7 +736,7 @@ public class ProductReviewsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ProductReviewsServiceClient productReviewsServiceClient =
    *     ProductReviewsServiceClient.create()) {
    *   DeleteProductReviewRequest request =

@@ -18,9 +18,9 @@ package com.google.cloud.bigquery.datapolicies.v1beta1.samples;
 
 // [START bigquerydatapolicy_v1beta1_generated_DataPolicyService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.bigquery.datapolicies.v1beta1.DataPolicyServiceClient;
 import com.google.cloud.bigquery.datapolicies.v1beta1.DataPolicyServiceSettings;
-import com.google.cloud.bigquery.datapolicies.v1beta1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,13 +33,16 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     DataPolicyServiceSettings dataPolicyServiceSettings =
         DataPolicyServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     DataPolicyServiceClient dataPolicyServiceClient =
         DataPolicyServiceClient.create(dataPolicyServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    dataPolicyServiceClient.close();
   }
 }
 // [END bigquerydatapolicy_v1beta1_generated_DataPolicyService_Create_SetCredentialsProvider_sync]

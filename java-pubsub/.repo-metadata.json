@@ -13,6 +13,6 @@
   "api_id": "pubsub.googleapis.com",
   "library_type": "GAPIC_COMBO",
   "codeowner_team": "@googleapis/pubsub-team",
-  "issue_tracker": "https://issuetracker.google.com/savedsearches/559741",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=187173",
   "recommended_package": "com.google.cloud.pubsub.v1"
 }

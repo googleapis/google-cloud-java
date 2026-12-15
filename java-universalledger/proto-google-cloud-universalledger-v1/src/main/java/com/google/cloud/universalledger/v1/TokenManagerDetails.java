@@ -51,7 +51,10 @@ public final class TokenManagerDetails extends com.google.protobuf.GeneratedMess
     super(builder);
   }
 
-  private TokenManagerDetails() {}
+  private TokenManagerDetails() {
+    currencyOperatorId_ = "";
+    clearinghouseId_ = "";
+  }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
     return com.google.cloud.universalledger.v1.QueryProto
@@ -190,6 +193,114 @@ public final class TokenManagerDetails extends com.google.protobuf.GeneratedMess
         : issuedTokens_;
   }
 
+  public static final int CURRENCY_OPERATOR_ID_FIELD_NUMBER = 3;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object currencyOperatorId_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The ID of the active currency operator for this token
+   * manager's currency.
+   * </pre>
+   *
+   * <code>string currency_operator_id = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The currencyOperatorId.
+   */
+  @java.lang.Override
+  public java.lang.String getCurrencyOperatorId() {
+    java.lang.Object ref = currencyOperatorId_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      currencyOperatorId_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The ID of the active currency operator for this token
+   * manager's currency.
+   * </pre>
+   *
+   * <code>string currency_operator_id = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The bytes for currencyOperatorId.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getCurrencyOperatorIdBytes() {
+    java.lang.Object ref = currencyOperatorId_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      currencyOperatorId_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
+  public static final int CLEARINGHOUSE_ID_FIELD_NUMBER = 4;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object clearinghouseId_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The ID of the clearinghouse for this token manager's currency.
+   * </pre>
+   *
+   * <code>string clearinghouse_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The clearinghouseId.
+   */
+  @java.lang.Override
+  public java.lang.String getClearinghouseId() {
+    java.lang.Object ref = clearinghouseId_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      clearinghouseId_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The ID of the clearinghouse for this token manager's currency.
+   * </pre>
+   *
+   * <code>string clearinghouse_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The bytes for clearinghouseId.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getClearinghouseIdBytes() {
+    java.lang.Object ref = clearinghouseId_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      clearinghouseId_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -210,6 +321,12 @@ public final class TokenManagerDetails extends com.google.protobuf.GeneratedMess
     if (((bitField0_ & 0x00000002) != 0)) {
       output.writeMessage(2, getIssuedTokens());
     }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(currencyOperatorId_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 3, currencyOperatorId_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(clearinghouseId_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 4, clearinghouseId_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -224,6 +341,12 @@ public final class TokenManagerDetails extends com.google.protobuf.GeneratedMess
     }
     if (((bitField0_ & 0x00000002) != 0)) {
       size += com.google.protobuf.CodedOutputStream.computeMessageSize(2, getIssuedTokens());
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(currencyOperatorId_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(3, currencyOperatorId_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(clearinghouseId_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(4, clearinghouseId_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -249,6 +372,8 @@ public final class TokenManagerDetails extends com.google.protobuf.GeneratedMess
     if (hasIssuedTokens()) {
       if (!getIssuedTokens().equals(other.getIssuedTokens())) return false;
     }
+    if (!getCurrencyOperatorId().equals(other.getCurrencyOperatorId())) return false;
+    if (!getClearinghouseId().equals(other.getClearinghouseId())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -268,6 +393,10 @@ public final class TokenManagerDetails extends com.google.protobuf.GeneratedMess
       hash = (37 * hash) + ISSUED_TOKENS_FIELD_NUMBER;
       hash = (53 * hash) + getIssuedTokens().hashCode();
     }
+    hash = (37 * hash) + CURRENCY_OPERATOR_ID_FIELD_NUMBER;
+    hash = (53 * hash) + getCurrencyOperatorId().hashCode();
+    hash = (37 * hash) + CLEARINGHOUSE_ID_FIELD_NUMBER;
+    hash = (53 * hash) + getClearinghouseId().hashCode();
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -429,6 +558,8 @@ public final class TokenManagerDetails extends com.google.protobuf.GeneratedMess
         issuedTokensBuilder_.dispose();
         issuedTokensBuilder_ = null;
       }
+      currencyOperatorId_ = "";
+      clearinghouseId_ = "";
       return this;
     }
 
@@ -476,6 +607,12 @@ public final class TokenManagerDetails extends com.google.protobuf.GeneratedMess
             issuedTokensBuilder_ == null ? issuedTokens_ : issuedTokensBuilder_.build();
         to_bitField0_ |= 0x00000002;
       }
+      if (((from_bitField0_ & 0x00000004) != 0)) {
+        result.currencyOperatorId_ = currencyOperatorId_;
+      }
+      if (((from_bitField0_ & 0x00000008) != 0)) {
+        result.clearinghouseId_ = clearinghouseId_;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -497,6 +634,16 @@ public final class TokenManagerDetails extends com.google.protobuf.GeneratedMess
       }
       if (other.hasIssuedTokens()) {
         mergeIssuedTokens(other.getIssuedTokens());
+      }
+      if (!other.getCurrencyOperatorId().isEmpty()) {
+        currencyOperatorId_ = other.currencyOperatorId_;
+        bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      if (!other.getClearinghouseId().isEmpty()) {
+        clearinghouseId_ = other.clearinghouseId_;
+        bitField0_ |= 0x00000008;
+        onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
       onChanged();
@@ -538,6 +685,18 @@ public final class TokenManagerDetails extends com.google.protobuf.GeneratedMess
                 bitField0_ |= 0x00000002;
                 break;
               } // case 18
+            case 26:
+              {
+                currencyOperatorId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 26
+            case 34:
+              {
+                clearinghouseId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 34
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -992,6 +1151,233 @@ public final class TokenManagerDetails extends com.google.protobuf.GeneratedMess
         issuedTokens_ = null;
       }
       return issuedTokensBuilder_;
+    }
+
+    private java.lang.Object currencyOperatorId_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The ID of the active currency operator for this token
+     * manager's currency.
+     * </pre>
+     *
+     * <code>string currency_operator_id = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return The currencyOperatorId.
+     */
+    public java.lang.String getCurrencyOperatorId() {
+      java.lang.Object ref = currencyOperatorId_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        currencyOperatorId_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The ID of the active currency operator for this token
+     * manager's currency.
+     * </pre>
+     *
+     * <code>string currency_operator_id = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return The bytes for currencyOperatorId.
+     */
+    public com.google.protobuf.ByteString getCurrencyOperatorIdBytes() {
+      java.lang.Object ref = currencyOperatorId_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        currencyOperatorId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The ID of the active currency operator for this token
+     * manager's currency.
+     * </pre>
+     *
+     * <code>string currency_operator_id = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @param value The currencyOperatorId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setCurrencyOperatorId(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      currencyOperatorId_ = value;
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The ID of the active currency operator for this token
+     * manager's currency.
+     * </pre>
+     *
+     * <code>string currency_operator_id = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearCurrencyOperatorId() {
+      currencyOperatorId_ = getDefaultInstance().getCurrencyOperatorId();
+      bitField0_ = (bitField0_ & ~0x00000004);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The ID of the active currency operator for this token
+     * manager's currency.
+     * </pre>
+     *
+     * <code>string currency_operator_id = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @param value The bytes for currencyOperatorId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setCurrencyOperatorIdBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      currencyOperatorId_ = value;
+      bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object clearinghouseId_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The ID of the clearinghouse for this token manager's currency.
+     * </pre>
+     *
+     * <code>string clearinghouse_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return The clearinghouseId.
+     */
+    public java.lang.String getClearinghouseId() {
+      java.lang.Object ref = clearinghouseId_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        clearinghouseId_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The ID of the clearinghouse for this token manager's currency.
+     * </pre>
+     *
+     * <code>string clearinghouse_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return The bytes for clearinghouseId.
+     */
+    public com.google.protobuf.ByteString getClearinghouseIdBytes() {
+      java.lang.Object ref = clearinghouseId_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        clearinghouseId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The ID of the clearinghouse for this token manager's currency.
+     * </pre>
+     *
+     * <code>string clearinghouse_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @param value The clearinghouseId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setClearinghouseId(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      clearinghouseId_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The ID of the clearinghouse for this token manager's currency.
+     * </pre>
+     *
+     * <code>string clearinghouse_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearClearinghouseId() {
+      clearinghouseId_ = getDefaultInstance().getClearinghouseId();
+      bitField0_ = (bitField0_ & ~0x00000008);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. The ID of the clearinghouse for this token manager's currency.
+     * </pre>
+     *
+     * <code>string clearinghouse_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @param value The bytes for clearinghouseId to set.
+     * @return This builder for chaining.
+     */
+    public Builder setClearinghouseIdBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      clearinghouseId_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
     }
 
     // @@protoc_insertion_point(builder_scope:google.cloud.universalledger.v1.TokenManagerDetails)

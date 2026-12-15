@@ -19,7 +19,6 @@ package com.google.cloud.bigquery.biglake.v1.samples;
 // [START biglake_v1_generated_MetastoreService_Create_SetEndpoint_sync]
 import com.google.cloud.bigquery.biglake.v1.MetastoreServiceClient;
 import com.google.cloud.bigquery.biglake.v1.MetastoreServiceSettings;
-import com.google.cloud.bigquery.biglake.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     MetastoreServiceSettings metastoreServiceSettings =
         MetastoreServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     MetastoreServiceClient metastoreServiceClient =
         MetastoreServiceClient.create(metastoreServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    metastoreServiceClient.close();
   }
 }
 // [END biglake_v1_generated_MetastoreService_Create_SetEndpoint_sync]

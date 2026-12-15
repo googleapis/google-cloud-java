@@ -197,9 +197,9 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `JobCreationMode` | `2` | Job creation strategy: `1` (`JOB_CREATION_REQUIRED` - forces explicit query job creation for every query) or `2` (`JOB_CREATION_OPTIONAL` - default, allows queries to execute directly without creating explicit jobs when possible). |
 | `MaxResults` | `10000` | Maximum number of rows returned per page during standard REST result set iteration. |
 | `AllowLargeResults` | `true` | Allows large query results (required when using legacy SQL destination tables). |
-| `LargeResultTable` | `null` | Destination table name for query result sets. If omitted when `LargeResultDataset` is set, the driver automatically generates a temporary table name (`_jdbc_tmp_<timestamp>`). |
+| `LargeResultTable` | `null` | Destination table name for query result sets. If omitted when `LargeResultDataset` is set, the driver automatically generates a unique temporary table name (`temp_table_<epochMs>_<uuid>`). |
 | `LargeResultDataset` | `null` | Destination dataset name for query result sets. If the specified dataset does not exist, the driver automatically creates it. Under Legacy SQL mode, defaults to creating/using `_jdbc_tmp`. |
-| `LargeResultsDatasetExpirationTime` | `3600000` (1 hour) | Expiration time (in milliseconds) for temporary destination tables in user-specified datasets. |
+| `LargeResultsDatasetExpirationTime` | `3600000` (1 hour) | Non-negative expiration time (in milliseconds) for temporary destination tables in auto-created destination datasets (`0` sets unlimited expiration; positive values under 1 hour are clamped to `3600000` ms with a warning). |
 | `KMSKeyName` | `null` | Cloud KMS key resource name used for encrypting query results and destination tables. |
 
 ### Session & Transaction Properties
@@ -285,6 +285,21 @@ String url = "jdbc:bigquery://https://bigquery.googleapis.com:443"
 | `gcpTelemetryProjectId` | `null` | GCP Project ID target for OpenTelemetry log and trace telemetry export. Defaults to query `ProjectId` if omitted. |
 | `gcpTelemetryCredentials` | `null` | File path or raw JSON credentials string for OpenTelemetry GCP exporters. |
 | `useGlobalOpenTelemetry` | `false` | Instructs the driver to register with the global OpenTelemetry instance (`GlobalOpenTelemetry`) in the JVM environment. |
+
+### Configuration precedence and credential handling
+
+- When a property is set in more than one place, `DataSource` setters win over
+  `Properties`, which win over the JDBC URL. An explicit
+  `EnableDiagnosticTelemetry` opt-out (`0` or `false`) in any source always wins.
+- `DatabaseMetaData.getURL()` returns only the connection endpoint, without any
+  connection properties, so it cannot be used to open a second connection.
+- `Driver.getPropertyInfo()` returns `null` as the value of credentials and of any
+  other property that is not on the driver's safe-to-log list.
+- `Labels` and `QueryProperties` reject duplicate or empty keys.
+- `Properties` keys that contain `;`, `=`, control characters, or leading or
+  trailing spaces are ignored with a warning.
+- Empty values (`""`), whether from `Properties` or `DataSource` setters, are
+  treated as unset.
 
 ---
 

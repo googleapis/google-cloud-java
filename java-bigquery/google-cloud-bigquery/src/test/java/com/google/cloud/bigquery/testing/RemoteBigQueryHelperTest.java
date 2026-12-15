@@ -19,13 +19,13 @@ package com.google.cloud.bigquery.testing;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.google.cloud.ServiceOptions;
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQuery.DatasetDeleteOption;
 import com.google.cloud.bigquery.BigQueryOptions;
 import com.google.cloud.http.HttpTransportOptions;
 import java.io.ByteArrayInputStream;
 import java.io.InputStream;
-import java.time.Duration;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mockito;
@@ -90,9 +90,6 @@ class RemoteBigQueryHelperTest {
     assertEquals(PROJECT_ID, options.getProjectId());
     assertEquals(60000, ((HttpTransportOptions) options.getTransportOptions()).getConnectTimeout());
     assertEquals(60000, ((HttpTransportOptions) options.getTransportOptions()).getReadTimeout());
-    assertEquals(10, options.getRetrySettings().getMaxAttempts());
-    assertEquals(Duration.ofMillis(1000), options.getRetrySettings().getMaxRetryDelayDuration());
-    assertEquals(Duration.ofMillis(3000), options.getRetrySettings().getTotalTimeoutDuration());
-    assertEquals(Duration.ofMillis(100), options.getRetrySettings().getInitialRetryDelayDuration());
+    assertEquals(ServiceOptions.getDefaultRetrySettings(), options.getRetrySettings());
   }
 }

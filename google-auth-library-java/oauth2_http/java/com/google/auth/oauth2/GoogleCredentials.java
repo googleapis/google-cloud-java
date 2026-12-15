@@ -372,10 +372,19 @@ public class GoogleCredentials extends OAuth2Credentials implements QuotaProject
   /**
    * Creates a credential with the provided quota project.
    *
-   * @param quotaProject the quota project to set on the credential
+   * <p>Pass {@code null} to clear any existing quota project so that the {@code
+   * x-goog-user-project} header is not sent, for example when Application Default Credentials
+   * inherit a workstation quota project whose API is not enabled or when billing should follow the
+   * resource project. See <a href="https://docs.cloud.google.com/docs/quotas/set-quota-project">Set
+   * the quota project</a> and <a
+   * href="https://docs.cloud.google.com/sdk/gcloud/reference/auth/application-default/login#--disable-quota-project">{@code
+   * gcloud auth application-default login --disable-quota-project}</a>.
+   *
+   * @param quotaProject the quota project to set on the credential, or {@code null} to clear the
+   *     quota project
    * @return credential with the provided quota project
    */
-  public GoogleCredentials createWithQuotaProject(String quotaProject) {
+  public GoogleCredentials createWithQuotaProject(@Nullable String quotaProject) {
     return this.toBuilder().setQuotaProjectId(quotaProject).build();
   }
 

@@ -46,7 +46,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
  *     SuggestedAdUnitServiceClient.create()) {
  *   SuggestedAdUnitName name = SuggestedAdUnitName.of("[NETWORK_CODE]", "[SUGGESTED_AD_UNIT]");
@@ -128,8 +128,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of SuggestedAdUnitServiceSettings
  * to create(). For example:
@@ -141,13 +142,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * SuggestedAdUnitServiceSettings suggestedAdUnitServiceSettings =
  *     SuggestedAdUnitServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
  *     SuggestedAdUnitServiceClient.create(suggestedAdUnitServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * suggestedAdUnitServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -157,11 +161,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * SuggestedAdUnitServiceSettings suggestedAdUnitServiceSettings =
  *     SuggestedAdUnitServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
  *     SuggestedAdUnitServiceClient.create(suggestedAdUnitServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * suggestedAdUnitServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -229,7 +236,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   SuggestedAdUnitName name = SuggestedAdUnitName.of("[NETWORK_CODE]", "[SUGGESTED_AD_UNIT]");
@@ -260,7 +267,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   String name = SuggestedAdUnitName.of("[NETWORK_CODE]", "[SUGGESTED_AD_UNIT]").toString();
@@ -289,7 +296,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   GetSuggestedAdUnitRequest request =
@@ -309,7 +316,14 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get a `SuggestedAdUnit` object.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSuggestedAdUnit(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SuggestedAdUnitServiceSettings}.
+   *
+   * <p>Get a `SuggestedAdUnit` object.
    *
    * <p>Sample code:
    *
@@ -318,7 +332,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   GetSuggestedAdUnitRequest request =
@@ -348,7 +362,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -383,7 +397,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -415,7 +429,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   ListSuggestedAdUnitsRequest request =
@@ -453,7 +467,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   ListSuggestedAdUnitsRequest request =
@@ -481,7 +495,14 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieve a list of `SuggestedAdUnit` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSuggestedAdUnits(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SuggestedAdUnitServiceSettings}.
+   *
+   * <p>Retrieve a list of `SuggestedAdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -490,7 +511,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   ListSuggestedAdUnitsRequest request =
@@ -534,7 +555,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   NetworkName parent = NetworkName.of("[NETWORK_CODE]");
@@ -570,7 +591,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   String parent = NetworkName.of("[NETWORK_CODE]").toString();
@@ -606,7 +627,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   BatchApproveSuggestedAdUnitsRequest request =
@@ -629,7 +650,14 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Bulk approve `SuggestedAdUnit` objects.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * batchApproveSuggestedAdUnits(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link SuggestedAdUnitServiceSettings}.
+   *
+   * <p>Bulk approve `SuggestedAdUnit` objects.
    *
    * <p>Sample code:
    *
@@ -638,7 +666,7 @@ public class SuggestedAdUnitServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (SuggestedAdUnitServiceClient suggestedAdUnitServiceClient =
    *     SuggestedAdUnitServiceClient.create()) {
    *   BatchApproveSuggestedAdUnitsRequest request =

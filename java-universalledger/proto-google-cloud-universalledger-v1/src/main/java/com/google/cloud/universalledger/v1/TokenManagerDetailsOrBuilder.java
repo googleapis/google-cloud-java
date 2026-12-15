@@ -114,4 +114,58 @@ public interface TokenManagerDetailsOrBuilder
    * </code>
    */
   com.google.cloud.universalledger.v1.CurrencyValueOrBuilder getIssuedTokensOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The ID of the active currency operator for this token
+   * manager's currency.
+   * </pre>
+   *
+   * <code>string currency_operator_id = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The currencyOperatorId.
+   */
+  java.lang.String getCurrencyOperatorId();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The ID of the active currency operator for this token
+   * manager's currency.
+   * </pre>
+   *
+   * <code>string currency_operator_id = 3 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The bytes for currencyOperatorId.
+   */
+  com.google.protobuf.ByteString getCurrencyOperatorIdBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The ID of the clearinghouse for this token manager's currency.
+   * </pre>
+   *
+   * <code>string clearinghouse_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The clearinghouseId.
+   */
+  java.lang.String getClearinghouseId();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The ID of the clearinghouse for this token manager's currency.
+   * </pre>
+   *
+   * <code>string clearinghouse_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The bytes for clearinghouseId.
+   */
+  com.google.protobuf.ByteString getClearinghouseIdBytes();
 }

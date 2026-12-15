@@ -18,9 +18,9 @@ package com.google.cloud.retail.v2beta.samples;
 
 // [START retail_v2beta_generated_SearchService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.retail.v2beta.SearchServiceClient;
 import com.google.cloud.retail.v2beta.SearchServiceSettings;
-import com.google.cloud.retail.v2beta.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     SearchServiceSettings searchServiceSettings =
         SearchServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     SearchServiceClient searchServiceClient = SearchServiceClient.create(searchServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    searchServiceClient.close();
   }
 }
 // [END retail_v2beta_generated_SearchService_Create_SetCredentialsProvider_sync]

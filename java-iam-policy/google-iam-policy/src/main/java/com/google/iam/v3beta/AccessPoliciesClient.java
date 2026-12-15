@@ -52,7 +52,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
  *   AccessPolicyName name =
  *       AccessPolicyName.ofProjectLocationAccessPolicyName(
@@ -79,7 +79,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAccessPolicyAsync(CreateAccessPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAccessPolicyAsync(FolderLocationName parent, AccessPolicy accessPolicy, String accessPolicyId)
  *           <li><p> createAccessPolicyAsync(LocationName parent, AccessPolicy accessPolicy, String accessPolicyId)
@@ -135,7 +135,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAccessPolicyAsync(DeleteAccessPolicyRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAccessPolicyAsync(AccessPolicyName name)
  *           <li><p> deleteAccessPolicyAsync(String name)
@@ -194,8 +194,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AccessPoliciesSettings to
  * create(). For example:
@@ -207,12 +208,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AccessPoliciesSettings accessPoliciesSettings =
  *     AccessPoliciesSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create(accessPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accessPoliciesClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -222,10 +226,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AccessPoliciesSettings accessPoliciesSettings =
  *     AccessPoliciesSettings.newBuilder().setEndpoint(myEndpoint).build();
  * AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create(accessPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accessPoliciesClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -236,10 +243,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AccessPoliciesSettings accessPoliciesSettings =
  *     AccessPoliciesSettings.newHttpJsonBuilder().build();
  * AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create(accessPoliciesSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * accessPoliciesClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -325,6 +334,16 @@ public class AccessPoliciesClient implements BackgroundResource {
   /**
    * Creates an access policy, and returns a long running operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -332,7 +351,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   AccessPolicy accessPolicy = AccessPolicy.newBuilder().build();
@@ -352,7 +371,6 @@ public class AccessPoliciesClient implements BackgroundResource {
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
    *     <p>This value must be unique among all access policies with the same parent.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessPolicy, OperationMetadata> createAccessPolicyAsync(
       @Nullable FolderLocationName parent, AccessPolicy accessPolicy, String accessPolicyId) {
@@ -369,6 +387,16 @@ public class AccessPoliciesClient implements BackgroundResource {
   /**
    * Creates an access policy, and returns a long running operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -376,7 +404,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AccessPolicy accessPolicy = AccessPolicy.newBuilder().build();
@@ -396,7 +424,6 @@ public class AccessPoliciesClient implements BackgroundResource {
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
    *     <p>This value must be unique among all access policies with the same parent.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessPolicy, OperationMetadata> createAccessPolicyAsync(
       @Nullable LocationName parent, AccessPolicy accessPolicy, String accessPolicyId) {
@@ -413,6 +440,16 @@ public class AccessPoliciesClient implements BackgroundResource {
   /**
    * Creates an access policy, and returns a long running operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -420,7 +457,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   AccessPolicy accessPolicy = AccessPolicy.newBuilder().build();
@@ -440,7 +477,6 @@ public class AccessPoliciesClient implements BackgroundResource {
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
    *     <p>This value must be unique among all access policies with the same parent.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessPolicy, OperationMetadata> createAccessPolicyAsync(
       @Nullable OrganizationLocationName parent, AccessPolicy accessPolicy, String accessPolicyId) {
@@ -457,6 +493,16 @@ public class AccessPoliciesClient implements BackgroundResource {
   /**
    * Creates an access policy, and returns a long running operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -464,7 +510,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   AccessPolicy accessPolicy = AccessPolicy.newBuilder().build();
@@ -484,7 +530,6 @@ public class AccessPoliciesClient implements BackgroundResource {
    *     <p>This value must start with a lowercase letter followed by up to 62 lowercase letters,
    *     numbers, hyphens, or dots. Pattern, /[a-z][a-z0-9-\\.]{2,62}/.
    *     <p>This value must be unique among all access policies with the same parent.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessPolicy, OperationMetadata> createAccessPolicyAsync(
       String parent, AccessPolicy accessPolicy, String accessPolicyId) {
@@ -501,6 +546,16 @@ public class AccessPoliciesClient implements BackgroundResource {
   /**
    * Creates an access policy, and returns a long running operation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -508,7 +563,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   CreateAccessPolicyRequest request =
    *       CreateAccessPolicyRequest.newBuilder()
@@ -522,7 +577,6 @@ public class AccessPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessPolicy, OperationMetadata> createAccessPolicyAsync(
       CreateAccessPolicyRequest request) {
@@ -531,7 +585,16 @@ public class AccessPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an access policy, and returns a long running operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAccessPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an access policy, and returns a long running operation.
    *
    * <p>Sample code:
    *
@@ -540,7 +603,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   CreateAccessPolicyRequest request =
    *       CreateAccessPolicyRequest.newBuilder()
@@ -563,7 +626,15 @@ public class AccessPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an access policy, and returns a long running operation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAccessPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessPoliciesSettings}.
+   *
+   * <p>Creates an access policy, and returns a long running operation.
    *
    * <p>Sample code:
    *
@@ -572,7 +643,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   CreateAccessPolicyRequest request =
    *       CreateAccessPolicyRequest.newBuilder()
@@ -603,7 +674,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   AccessPolicyName name =
    *       AccessPolicyName.ofProjectLocationAccessPolicyName(
@@ -636,7 +707,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   String name =
    *       AccessPolicyName.ofOrganizationLocationAccessPolicyName(
@@ -669,7 +740,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   GetAccessPolicyRequest request =
    *       GetAccessPolicyRequest.newBuilder()
@@ -691,7 +762,13 @@ public class AccessPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an access policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAccessPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AccessPoliciesSettings}.
+   *
+   * <p>Gets an access policy.
    *
    * <p>Sample code:
    *
@@ -700,7 +777,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   GetAccessPolicyRequest request =
    *       GetAccessPolicyRequest.newBuilder()
@@ -724,6 +801,16 @@ public class AccessPoliciesClient implements BackgroundResource {
   /**
    * Updates an access policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -731,7 +818,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   UpdateAccessPolicyRequest request =
    *       UpdateAccessPolicyRequest.newBuilder()
@@ -743,7 +830,6 @@ public class AccessPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AccessPolicy, OperationMetadata> updateAccessPolicyAsync(
       UpdateAccessPolicyRequest request) {
@@ -752,7 +838,16 @@ public class AccessPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an access policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAccessPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an access policy.
    *
    * <p>Sample code:
    *
@@ -761,7 +856,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   UpdateAccessPolicyRequest request =
    *       UpdateAccessPolicyRequest.newBuilder()
@@ -782,7 +877,15 @@ public class AccessPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an access policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAccessPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessPoliciesSettings}.
+   *
+   * <p>Updates an access policy.
    *
    * <p>Sample code:
    *
@@ -791,7 +894,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   UpdateAccessPolicyRequest request =
    *       UpdateAccessPolicyRequest.newBuilder()
@@ -813,6 +916,16 @@ public class AccessPoliciesClient implements BackgroundResource {
   /**
    * Deletes an access policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -820,7 +933,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   AccessPolicyName name =
    *       AccessPolicyName.ofProjectLocationAccessPolicyName(
@@ -834,7 +947,6 @@ public class AccessPoliciesClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}/accessPolicies/{access_policy_id}`
    *     `folders/{folder_id}/locations/{location}/accessPolicies/{access_policy_id}`
    *     `organizations/{organization_id}/locations/{location}/accessPolicies/{access_policy_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAccessPolicyAsync(
       @Nullable AccessPolicyName name) {
@@ -849,6 +961,16 @@ public class AccessPoliciesClient implements BackgroundResource {
   /**
    * Deletes an access policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -856,7 +978,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   String name =
    *       AccessPolicyName.ofOrganizationLocationAccessPolicyName(
@@ -871,7 +993,6 @@ public class AccessPoliciesClient implements BackgroundResource {
    *     `projects/{project_number}/locations/{location}/accessPolicies/{access_policy_id}`
    *     `folders/{folder_id}/locations/{location}/accessPolicies/{access_policy_id}`
    *     `organizations/{organization_id}/locations/{location}/accessPolicies/{access_policy_id}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAccessPolicyAsync(String name) {
     DeleteAccessPolicyRequest request =
@@ -883,6 +1004,16 @@ public class AccessPoliciesClient implements BackgroundResource {
   /**
    * Deletes an access policy.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -890,7 +1021,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   DeleteAccessPolicyRequest request =
    *       DeleteAccessPolicyRequest.newBuilder()
@@ -907,7 +1038,6 @@ public class AccessPoliciesClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAccessPolicyAsync(
       DeleteAccessPolicyRequest request) {
@@ -916,7 +1046,16 @@ public class AccessPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an access policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAccessPolicyAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessPoliciesSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an access policy.
    *
    * <p>Sample code:
    *
@@ -925,7 +1064,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   DeleteAccessPolicyRequest request =
    *       DeleteAccessPolicyRequest.newBuilder()
@@ -951,7 +1090,15 @@ public class AccessPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an access policy.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAccessPolicyAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * AccessPoliciesSettings}.
+   *
+   * <p>Deletes an access policy.
    *
    * <p>Sample code:
    *
@@ -960,7 +1107,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   DeleteAccessPolicyRequest request =
    *       DeleteAccessPolicyRequest.newBuilder()
@@ -994,7 +1141,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   FolderLocationName parent = FolderLocationName.of("[FOLDER]", "[LOCATION]");
    *   for (AccessPolicy element : accessPoliciesClient.listAccessPolicies(parent).iterateAll()) {
@@ -1030,7 +1177,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AccessPolicy element : accessPoliciesClient.listAccessPolicies(parent).iterateAll()) {
@@ -1065,7 +1212,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   OrganizationLocationName parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]");
    *   for (AccessPolicy element : accessPoliciesClient.listAccessPolicies(parent).iterateAll()) {
@@ -1101,7 +1248,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   String parent = OrganizationLocationName.of("[ORGANIZATION]", "[LOCATION]").toString();
    *   for (AccessPolicy element : accessPoliciesClient.listAccessPolicies(parent).iterateAll()) {
@@ -1134,7 +1281,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   ListAccessPoliciesRequest request =
    *       ListAccessPoliciesRequest.newBuilder()
@@ -1167,7 +1314,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   ListAccessPoliciesRequest request =
    *       ListAccessPoliciesRequest.newBuilder()
@@ -1191,7 +1338,14 @@ public class AccessPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists access policies.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAccessPolicies(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessPoliciesSettings}.
+   *
+   * <p>Lists access policies.
    *
    * <p>Sample code:
    *
@@ -1200,7 +1354,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   ListAccessPoliciesRequest request =
    *       ListAccessPoliciesRequest.newBuilder()
@@ -1241,7 +1395,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   AccessPolicyName name =
    *       AccessPolicyName.ofOrganizationLocationAccessPolicyName(
@@ -1281,7 +1435,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   String name =
    *       AccessPolicyName.ofOrganizationLocationAccessPolicyName(
@@ -1319,7 +1473,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   SearchAccessPolicyBindingsRequest request =
    *       SearchAccessPolicyBindingsRequest.newBuilder()
@@ -1357,7 +1511,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   SearchAccessPolicyBindingsRequest request =
    *       SearchAccessPolicyBindingsRequest.newBuilder()
@@ -1385,7 +1539,14 @@ public class AccessPoliciesClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all policy bindings that bind a specific policy if a user has searchPolicyBindings
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchAccessPolicyBindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AccessPoliciesSettings}.
+   *
+   * <p>Returns all policy bindings that bind a specific policy if a user has searchPolicyBindings
    * permission on that policy.
    *
    * <p>Sample code:
@@ -1395,7 +1556,7 @@ public class AccessPoliciesClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AccessPoliciesClient accessPoliciesClient = AccessPoliciesClient.create()) {
    *   SearchAccessPolicyBindingsRequest request =
    *       SearchAccessPolicyBindingsRequest.newBuilder()

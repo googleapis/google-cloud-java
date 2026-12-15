@@ -18,9 +18,9 @@ package com.google.cloud.pubsub.v1.samples;
 
 // [START pubsub_v1_generated_SchemaService_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.pubsub.v1.SchemaServiceClient;
 import com.google.cloud.pubsub.v1.SchemaServiceSettings;
-import com.google.cloud.pubsub.v1.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     SchemaServiceSettings schemaServiceSettings =
         SchemaServiceSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     SchemaServiceClient schemaServiceClient = SchemaServiceClient.create(schemaServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    schemaServiceClient.close();
   }
 }
 // [END pubsub_v1_generated_SchemaService_Create_SetCredentialsProvider_sync]

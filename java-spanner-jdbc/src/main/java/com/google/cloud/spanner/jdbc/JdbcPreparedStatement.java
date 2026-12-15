@@ -42,10 +42,10 @@ class JdbcPreparedStatement extends AbstractJdbcPreparedStatement
   private final String sql;
   private final ParametersInfo parameters;
   private JdbcParameterMetaData cachedParameterMetadata;
-  private final ImmutableList<String> generatedKeysColumns;
+  private final GeneratedKeysColumns generatedKeysColumns;
 
   JdbcPreparedStatement(
-      JdbcConnection connection, String sql, ImmutableList<String> generatedKeysColumns)
+      JdbcConnection connection, String sql, GeneratedKeysColumns generatedKeysColumns)
       throws SQLException {
     super(connection);
     this.sql = sql;

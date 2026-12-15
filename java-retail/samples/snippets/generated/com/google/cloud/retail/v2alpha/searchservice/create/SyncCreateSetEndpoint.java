@@ -19,7 +19,6 @@ package com.google.cloud.retail.v2alpha.samples;
 // [START retail_v2alpha_generated_SearchService_Create_SetEndpoint_sync]
 import com.google.cloud.retail.v2alpha.SearchServiceClient;
 import com.google.cloud.retail.v2alpha.SearchServiceSettings;
-import com.google.cloud.retail.v2alpha.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     SearchServiceSettings searchServiceSettings =
         SearchServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     SearchServiceClient searchServiceClient = SearchServiceClient.create(searchServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    searchServiceClient.close();
   }
 }
 // [END retail_v2alpha_generated_SearchService_Create_SetEndpoint_sync]

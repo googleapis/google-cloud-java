@@ -76,6 +76,55 @@ public interface ForecastingLineItemOrBuilder
    *
    *
    * <pre>
+   * Optional. The
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+   * forecasted.
+   * </pre>
+   *
+   * <code>
+   * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the proposalLineItem field is set.
+   */
+  boolean hasProposalLineItem();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+   * forecasted.
+   * </pre>
+   *
+   * <code>
+   * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The proposalLineItem.
+   */
+  com.google.ads.admanager.v1.ProposalLineItem getProposalLineItem();
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The
+   * [ProposalLineItem][google.ads.admanager.v1.ProposalLineItem] to be
+   * forecasted.
+   * </pre>
+   *
+   * <code>
+   * .google.ads.admanager.v1.ProposalLineItem proposal_line_item = 2 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  com.google.ads.admanager.v1.ProposalLineItemOrBuilder getProposalLineItemOrBuilder();
+
+  /**
+   *
+   *
+   * <pre>
    * Optional. The resource name of the advertiser
    * [Company][google.ads.admanager.v1.Company] for the prospective line item.
    * Format: `networks/{network_code}/companies/{company_id}`

@@ -389,6 +389,7 @@ public class ExternalAccountAuthorizedUserCredentials extends GoogleCredentials 
             .create()
             .createRequestFactory()
             .buildPostRequest(new GenericUrl(tokenUrl), new UrlEncodedContent(tokenRequest));
+    request.setFollowRedirects(false);
     // Disable automatic logging by google-http-java-client to prevent leakage of sensitive tokens.
     // Client Library Debug Logging via LoggingUtils is used instead.
     request.setLoggingEnabled(false);

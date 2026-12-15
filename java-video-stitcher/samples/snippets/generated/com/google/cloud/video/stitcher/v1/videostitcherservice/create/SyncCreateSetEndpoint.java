@@ -19,7 +19,6 @@ package com.google.cloud.video.stitcher.v1.samples;
 // [START videostitcher_v1_generated_VideoStitcherService_Create_SetEndpoint_sync]
 import com.google.cloud.video.stitcher.v1.VideoStitcherServiceClient;
 import com.google.cloud.video.stitcher.v1.VideoStitcherServiceSettings;
-import com.google.cloud.video.stitcher.v1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     VideoStitcherServiceSettings videoStitcherServiceSettings =
         VideoStitcherServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     VideoStitcherServiceClient videoStitcherServiceClient =
         VideoStitcherServiceClient.create(videoStitcherServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    videoStitcherServiceClient.close();
   }
 }
 // [END videostitcher_v1_generated_VideoStitcherService_Create_SetEndpoint_sync]

@@ -23,7 +23,6 @@ import com.google.cloud.bigquery.exception.BigQueryJdbcRuntimeException;
 import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryPropertyUtility;
 import com.google.common.base.Splitter;
 import com.google.common.collect.ImmutableList;
-import com.google.common.net.UrlEscapers;
 import java.security.KeyStore;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -34,8 +33,6 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Locale;
 import java.util.Map;
-import java.util.Map.Entry;
-import java.util.Properties;
 import java.util.Set;
 import java.util.logging.Level;
 import java.util.regex.Matcher;
@@ -56,6 +53,7 @@ final class BigQueryJdbcUrlUtility {
   static final String DESTINATION_DATASET_EXPIRATION_TIME_PROPERTY_NAME =
       "LargeResultsDatasetExpirationTime";
   static final long DEFAULT_DESTINATION_DATASET_EXPIRATION_TIME_VALUE = 3600000L;
+  static final long MIN_DESTINATION_DATASET_EXPIRATION_TIME_VALUE = 3600000L;
   static final boolean DEFAULT_ALLOW_LARGE_RESULTS = true;
   static final String QUERY_DIALECT_PROPERTY_NAME = "QueryDialect";
   static final String DEFAULT_QUERY_DIALECT_VALUE = "SQL";
@@ -755,37 +753,6 @@ final class BigQueryJdbcUrlUtility {
   }
 
   /**
-   * Parses a URI property from the given URI without validating any other properties.
-   *
-   * @param uri The URI to parse.
-   * @param property The name of the property to parse.
-   * @return The String value of the property, or null if the property is not found.
-   */
-  static String parseUriPropertyWithoutValidation(String uri, String property) {
-    if (uri == null) {
-      return null;
-    }
-    int start = 0;
-    int len = uri.length();
-    while (start < len) {
-      int nextSemi = uri.indexOf(';', start);
-      int end = (nextSemi == -1) ? len : nextSemi;
-
-      int eqIndex = uri.indexOf('=', start);
-      if (eqIndex > start && eqIndex < end) {
-        String key = uri.substring(start, eqIndex).trim();
-        if (key.equalsIgnoreCase(property)) {
-          String value = uri.substring(eqIndex + 1, end);
-          return CharEscapers.decodeUriPath(value.replace("+", "%2B"));
-        }
-      }
-
-      start = end + 1;
-    }
-    return null;
-  }
-
-  /**
    * Immutable result of a single-pass, non-throwing parse of a BigQuery JDBC connection URL.
    *
    * <p>Connection setup uses this result in two phases:
@@ -806,6 +773,7 @@ final class BigQueryJdbcUrlUtility {
     private final Map<String, String> canonicalProperties;
     private final List<Integer> malformedSegmentPositions;
     private final List<Integer> invalidPercentEncodingPositions;
+    private final Set<String> invalidPercentEncodedProperties;
     private final List<String> unknownPropertyKeys;
 
     ParsedConnectionUrl(
@@ -813,12 +781,15 @@ final class BigQueryJdbcUrlUtility {
         Map<String, String> canonicalProperties,
         List<Integer> malformedSegmentPositions,
         List<Integer> invalidPercentEncodingPositions,
+        Set<String> invalidPercentEncodedProperties,
         List<String> unknownPropertyKeys) {
       this.urlPrefix = urlPrefix;
       this.canonicalProperties = Collections.unmodifiableMap(canonicalProperties);
       this.malformedSegmentPositions = Collections.unmodifiableList(malformedSegmentPositions);
       this.invalidPercentEncodingPositions =
           Collections.unmodifiableList(invalidPercentEncodingPositions);
+      this.invalidPercentEncodedProperties =
+          Collections.unmodifiableSet(invalidPercentEncodedProperties);
       this.unknownPropertyKeys = Collections.unmodifiableList(unknownPropertyKeys);
     }
 
@@ -835,6 +806,19 @@ final class BigQueryJdbcUrlUtility {
       return canonicalPropertyName != null
           ? canonicalProperties.get(canonicalPropertyName)
           : canonicalProperties.get(propertyName);
+    }
+
+    /**
+     * Returns {@code true} if any occurrence of {@code propertyName} in the URL failed
+     * percent-decoding during Phase 1 parsing.
+     */
+    boolean hasInvalidPercentEncodedProperty(String propertyName) {
+      if (propertyName == null) {
+        return false;
+      }
+      String canonicalPropertyName = PROPERTY_NAME_MAP.get(propertyName.toUpperCase(Locale.ROOT));
+      String lookupKey = canonicalPropertyName != null ? canonicalPropertyName : propertyName;
+      return invalidPercentEncodedProperties.contains(lookupKey);
     }
 
     /**
@@ -930,6 +914,7 @@ final class BigQueryJdbcUrlUtility {
           Collections.emptyMap(),
           Collections.emptyList(),
           Collections.emptyList(),
+          Collections.emptySet(),
           Collections.emptyList());
     }
 
@@ -940,6 +925,7 @@ final class BigQueryJdbcUrlUtility {
           Collections.emptyMap(),
           Collections.emptyList(),
           Collections.emptyList(),
+          Collections.emptySet(),
           Collections.emptyList());
     }
 
@@ -948,6 +934,7 @@ final class BigQueryJdbcUrlUtility {
     Map<String, String> canonicalProperties = new LinkedHashMap<>();
     List<Integer> malformedSegmentPositions = new ArrayList<>();
     List<Integer> invalidPercentEncodingPositions = new ArrayList<>();
+    Set<String> invalidPercentEncodedProperties = new HashSet<>();
     List<String> unknownPropertyKeys = new ArrayList<>();
 
     // Parse all PartnerToken occurrences separately because valid tokens may contain ';'.
@@ -1019,6 +1006,7 @@ final class BigQueryJdbcUrlUtility {
         decodedPropertyValue = CharEscapers.decodeUriPath(encodedPropertyValue.replace("+", "%2B"));
       } catch (IllegalArgumentException e) {
         invalidPercentEncodingPositions.add(segmentPosition);
+        invalidPercentEncodedProperties.add(canonicalPropertyName);
         continue;
       }
       canonicalProperties.put(canonicalPropertyName, decodedPropertyValue);
@@ -1029,6 +1017,7 @@ final class BigQueryJdbcUrlUtility {
         canonicalProperties,
         malformedSegmentPositions,
         invalidPercentEncodingPositions,
+        invalidPercentEncodedProperties,
         unknownPropertyKeys);
   }
 
@@ -1106,45 +1095,6 @@ final class BigQueryJdbcUrlUtility {
       return envLogPath;
     }
     return allowDefaultFallback ? DEFAULT_LOG_PATH : null;
-  }
-
-  /**
-   * Appends the given properties to the given URL.
-   *
-   * @param url The URL to append the properties to.
-   * @param properties The properties to append.
-   * @return The string value of the updated URL.
-   */
-  static String appendPropertiesToURL(String url, String callerClassName, Properties properties) {
-    LOG.finest(() -> "++enter++  " + callerClassName);
-    if (properties == null || properties.isEmpty()) {
-      return url;
-    }
-    StringBuilder urlBuilder = new StringBuilder(url);
-    for (Entry<Object, Object> entry : properties.entrySet()) {
-      Object rawKey = entry.getKey();
-      Object rawValue = entry.getValue();
-      if (rawKey != null && rawValue != null) {
-        String key = extractValidPropertyKey(rawKey);
-        if (key == null) {
-          LOG.warning(IGNORED_PROPERTY_KEY_WARNING);
-          continue;
-        }
-        String valueStr = String.valueOf(rawValue);
-        if (!valueStr.isEmpty()) {
-          LOG.finest(
-              () ->
-                  String.format(
-                      "Appending %s with value %s to URL",
-                      BigQueryConnection.sanitizeForLog(key),
-                      BigQueryConnection.maskPropertyValue(key, valueStr)));
-          String encodedValue =
-              UrlEscapers.urlFormParameterEscaper().escape(valueStr).replace("+", "%20");
-          urlBuilder.append(";").append(key).append("=").append(encodedValue);
-        }
-      }
-    }
-    return urlBuilder.toString();
   }
 
   static boolean convertToBoolean(String value, String propertyName) {

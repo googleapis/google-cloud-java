@@ -27,12 +27,15 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.mockito.Mockito.doReturn;
 import static org.mockito.Mockito.mock;
 
+import com.google.cloud.bigquery.ConnectionProperty;
 import com.google.cloud.bigquery.exception.BigQueryJdbcException;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities.TestConnectionListener;
+import com.google.common.collect.ImmutableMap;
 import java.sql.Connection;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import java.util.concurrent.ConcurrentHashMap;
 import java.util.concurrent.CountDownLatch;
@@ -415,6 +418,37 @@ public class PooledConnectionDataSourceTest {
     } finally {
       pc1.close();
       pc2.close();
+    }
+  }
+
+  @Test
+  public void testGetPooledConnection_preservesSecurityPropertiesAndTypedMaps()
+      throws SQLException {
+    PooledConnectionDataSource pooledDataSource = new PooledConnectionDataSource();
+    pooledDataSource.setURL(buildTestUrl(4L, 10L));
+    pooledDataSource.setEndpointOverrides("BIGQUERY=https://psc.internal.example.com");
+    pooledDataSource.setGcpTelemetryProjectId("audit-telemetry-proj");
+    pooledDataSource.setQueryProperties(
+        ImmutableMap.of(
+            "dataset_project_id", "tenant_a", "time_zone", "UTC,session_id=VICTIM_SID"));
+    pooledDataSource.setLabels(ImmutableMap.of("tenant", "tenant_a", "note", "ok,tenant=tenant_b"));
+
+    PooledConnection pooledConnection = pooledDataSource.getPooledConnection();
+    try (Connection connection = pooledConnection.getConnection()) {
+      BigQueryConnection physicalConnection = connection.unwrap(BigQueryConnection.class);
+      assertEquals(
+          "https://psc.internal.example.com",
+          physicalConnection.overrideProperties.get(
+              BigQueryJdbcUrlUtility.BIGQUERY_ENDPOINT_OVERRIDE_PROPERTY_NAME));
+      assertEquals("audit-telemetry-proj", physicalConnection.gcpTelemetryProjectId);
+      List<ConnectionProperty> queryProperties = physicalConnection.getQueryProperties();
+      assertEquals(2, queryProperties.size());
+      assertNull(physicalConnection.getSessionInfoConnectionProperty());
+      Map<String, String> labels = physicalConnection.getLabels();
+      assertEquals("tenant_a", labels.get("tenant"));
+      assertEquals("ok,tenant=tenant_b", labels.get("note"));
+    } finally {
+      pooledConnection.close();
     }
   }
 }

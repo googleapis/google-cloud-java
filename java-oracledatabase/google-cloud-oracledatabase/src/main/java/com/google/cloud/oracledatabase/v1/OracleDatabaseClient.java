@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
  *   CloudExadataInfrastructureName name =
  *       CloudExadataInfrastructureName.of(
@@ -125,7 +125,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCloudExadataInfrastructureAsync(CreateCloudExadataInfrastructureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCloudExadataInfrastructureAsync(LocationName parent, CloudExadataInfrastructure cloudExadataInfrastructure, String cloudExadataInfrastructureId)
  *           <li><p> createCloudExadataInfrastructureAsync(String parent, CloudExadataInfrastructure cloudExadataInfrastructure, String cloudExadataInfrastructureId)
@@ -145,7 +145,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateCloudExadataInfrastructureAsync(UpdateCloudExadataInfrastructureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCloudExadataInfrastructureAsync(CloudExadataInfrastructure cloudExadataInfrastructure, FieldMask updateMask)
  *      </ul>
@@ -164,7 +164,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCloudExadataInfrastructureAsync(DeleteCloudExadataInfrastructureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCloudExadataInfrastructureAsync(CloudExadataInfrastructureName name)
  *           <li><p> deleteCloudExadataInfrastructureAsync(String name)
@@ -184,7 +184,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> configureExascaleCloudExadataInfrastructureAsync(ConfigureExascaleCloudExadataInfrastructureRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> configureExascaleCloudExadataInfrastructureAsync(CloudExadataInfrastructureName name, int totalStorageSizeGb)
  *           <li><p> configureExascaleCloudExadataInfrastructureAsync(String name, int totalStorageSizeGb)
@@ -243,7 +243,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCloudVmClusterAsync(CreateCloudVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCloudVmClusterAsync(LocationName parent, CloudVmCluster cloudVmCluster, String cloudVmClusterId)
  *           <li><p> createCloudVmClusterAsync(String parent, CloudVmCluster cloudVmCluster, String cloudVmClusterId)
@@ -263,7 +263,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateCloudVmClusterAsync(UpdateCloudVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateCloudVmClusterAsync(CloudVmCluster cloudVmCluster, FieldMask updateMask)
  *      </ul>
@@ -282,7 +282,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCloudVmClusterAsync(DeleteCloudVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCloudVmClusterAsync(CloudVmClusterName name)
  *           <li><p> deleteCloudVmClusterAsync(String name)
@@ -302,7 +302,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> enableCloudVmClusterIdentityConnectorAsync(EnableCloudVmClusterIdentityConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enableCloudVmClusterIdentityConnectorAsync(CloudVmClusterName name)
  *           <li><p> enableCloudVmClusterIdentityConnectorAsync(String name)
@@ -322,7 +322,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> disableCloudVmClusterIdentityConnectorAsync(DisableCloudVmClusterIdentityConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableCloudVmClusterIdentityConnectorAsync(CloudVmClusterName name)
  *           <li><p> disableCloudVmClusterIdentityConnectorAsync(String name)
@@ -342,7 +342,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> enableExadbVmClusterIdentityConnectorAsync(EnableExadbVmClusterIdentityConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> enableExadbVmClusterIdentityConnectorAsync(ExadbVmClusterName name)
  *           <li><p> enableExadbVmClusterIdentityConnectorAsync(String name)
@@ -362,7 +362,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> disableExadbVmClusterIdentityConnectorAsync(DisableExadbVmClusterIdentityConnectorRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableExadbVmClusterIdentityConnectorAsync(ExadbVmClusterName name)
  *           <li><p> disableExadbVmClusterIdentityConnectorAsync(String name)
@@ -562,7 +562,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAutonomousDatabaseAsync(CreateAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAutonomousDatabaseAsync(LocationName parent, AutonomousDatabase autonomousDatabase, String autonomousDatabaseId)
  *           <li><p> createAutonomousDatabaseAsync(String parent, AutonomousDatabase autonomousDatabase, String autonomousDatabaseId)
@@ -582,7 +582,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAutonomousDatabaseAsync(UpdateAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAutonomousDatabaseAsync(AutonomousDatabase autonomousDatabase, FieldMask updateMask)
  *      </ul>
@@ -601,7 +601,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAutonomousDatabaseAsync(DeleteAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAutonomousDatabaseAsync(AutonomousDatabaseName name)
  *           <li><p> deleteAutonomousDatabaseAsync(String name)
@@ -621,7 +621,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> restoreAutonomousDatabaseAsync(RestoreAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> restoreAutonomousDatabaseAsync(AutonomousDatabaseName name, Timestamp restoreTime)
  *           <li><p> restoreAutonomousDatabaseAsync(String name, Timestamp restoreTime)
@@ -720,7 +720,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> stopAutonomousDatabaseAsync(StopAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopAutonomousDatabaseAsync(AutonomousDatabaseName name)
  *           <li><p> stopAutonomousDatabaseAsync(String name)
@@ -740,7 +740,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startAutonomousDatabaseAsync(StartAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startAutonomousDatabaseAsync(AutonomousDatabaseName name)
  *           <li><p> startAutonomousDatabaseAsync(String name)
@@ -760,7 +760,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> restartAutonomousDatabaseAsync(RestartAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> restartAutonomousDatabaseAsync(AutonomousDatabaseName name)
  *           <li><p> restartAutonomousDatabaseAsync(String name)
@@ -780,7 +780,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> switchoverAutonomousDatabaseAsync(SwitchoverAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> switchoverAutonomousDatabaseAsync(AutonomousDatabaseName name, AutonomousDatabaseName peerAutonomousDatabase)
  *           <li><p> switchoverAutonomousDatabaseAsync(AutonomousDatabaseName name, String peerAutonomousDatabase)
@@ -802,7 +802,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> failoverAutonomousDatabaseAsync(FailoverAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> failoverAutonomousDatabaseAsync(AutonomousDatabaseName name, AutonomousDatabaseName peerAutonomousDatabase)
  *           <li><p> failoverAutonomousDatabaseAsync(AutonomousDatabaseName name, String peerAutonomousDatabase)
@@ -824,7 +824,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> refreshAutonomousDatabaseAsync(RefreshAutonomousDatabaseRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> refreshAutonomousDatabaseAsync(AutonomousDatabaseName name, Timestamp refreshCutoffTime)
  *           <li><p> refreshAutonomousDatabaseAsync(String name, Timestamp refreshCutoffTime)
@@ -902,7 +902,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createOdbNetworkAsync(CreateOdbNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createOdbNetworkAsync(LocationName parent, OdbNetwork odbNetwork, String odbNetworkId)
  *           <li><p> createOdbNetworkAsync(String parent, OdbNetwork odbNetwork, String odbNetworkId)
@@ -922,7 +922,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateOdbNetworkAsync(UpdateOdbNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateOdbNetworkAsync(OdbNetwork odbNetwork, FieldMask updateMask)
  *      </ul>
@@ -941,7 +941,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteOdbNetworkAsync(DeleteOdbNetworkRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteOdbNetworkAsync(OdbNetworkName name)
  *           <li><p> deleteOdbNetworkAsync(String name)
@@ -1000,7 +1000,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createOdbSubnetAsync(CreateOdbSubnetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createOdbSubnetAsync(OdbNetworkName parent, OdbSubnet odbSubnet, String odbSubnetId)
  *           <li><p> createOdbSubnetAsync(String parent, OdbSubnet odbSubnet, String odbSubnetId)
@@ -1020,7 +1020,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateOdbSubnetAsync(UpdateOdbSubnetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateOdbSubnetAsync(OdbSubnet odbSubnet, FieldMask updateMask)
  *      </ul>
@@ -1039,7 +1039,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteOdbSubnetAsync(DeleteOdbSubnetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteOdbSubnetAsync(OdbSubnetName name)
  *           <li><p> deleteOdbSubnetAsync(String name)
@@ -1098,7 +1098,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createOdbDnsZoneAsync(CreateOdbDnsZoneRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createOdbDnsZoneAsync(OdbNetworkName parent, OdbDnsZone odbDnsZone, String odbDnsZoneId)
  *           <li><p> createOdbDnsZoneAsync(String parent, OdbDnsZone odbDnsZone, String odbDnsZoneId)
@@ -1118,7 +1118,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateOdbDnsZoneAsync(UpdateOdbDnsZoneRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateOdbDnsZoneAsync(OdbDnsZone odbDnsZone, FieldMask updateMask)
  *      </ul>
@@ -1137,7 +1137,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteOdbDnsZoneAsync(DeleteOdbDnsZoneRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteOdbDnsZoneAsync(OdbDnsZoneName name)
  *           <li><p> deleteOdbDnsZoneAsync(String name)
@@ -1196,7 +1196,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createExadbVmClusterAsync(CreateExadbVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createExadbVmClusterAsync(LocationName parent, ExadbVmCluster exadbVmCluster, String exadbVmClusterId)
  *           <li><p> createExadbVmClusterAsync(String parent, ExadbVmCluster exadbVmCluster, String exadbVmClusterId)
@@ -1216,7 +1216,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteExadbVmClusterAsync(DeleteExadbVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteExadbVmClusterAsync(ExadbVmClusterName name)
  *           <li><p> deleteExadbVmClusterAsync(String name)
@@ -1236,7 +1236,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateExadbVmClusterAsync(UpdateExadbVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateExadbVmClusterAsync(ExadbVmCluster exadbVmCluster, FieldMask updateMask)
  *      </ul>
@@ -1255,7 +1255,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> removeVirtualMachineExadbVmClusterAsync(RemoveVirtualMachineExadbVmClusterRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> removeVirtualMachineExadbVmClusterAsync(ExadbVmClusterName name, List&lt;String&gt; hostnames)
  *           <li><p> removeVirtualMachineExadbVmClusterAsync(String name, List&lt;String&gt; hostnames)
@@ -1314,7 +1314,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createExascaleDbStorageVaultAsync(CreateExascaleDbStorageVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createExascaleDbStorageVaultAsync(LocationName parent, ExascaleDbStorageVault exascaleDbStorageVault, String exascaleDbStorageVaultId)
  *           <li><p> createExascaleDbStorageVaultAsync(String parent, ExascaleDbStorageVault exascaleDbStorageVault, String exascaleDbStorageVaultId)
@@ -1334,7 +1334,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateExascaleDbStorageVaultAsync(UpdateExascaleDbStorageVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateExascaleDbStorageVaultAsync(ExascaleDbStorageVault exascaleDbStorageVault, FieldMask updateMask)
  *      </ul>
@@ -1353,7 +1353,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteExascaleDbStorageVaultAsync(DeleteExascaleDbStorageVaultRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteExascaleDbStorageVaultAsync(ExascaleDbStorageVaultName name)
  *           <li><p> deleteExascaleDbStorageVaultAsync(String name)
@@ -1530,7 +1530,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDbSystemAsync(CreateDbSystemRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDbSystemAsync(LocationName parent, DbSystem dbSystem, String dbSystemId)
  *           <li><p> createDbSystemAsync(String parent, DbSystem dbSystem, String dbSystemId)
@@ -1550,7 +1550,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDbSystemAsync(UpdateDbSystemRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDbSystemAsync(DbSystem dbSystem, FieldMask updateMask)
  *      </ul>
@@ -1569,7 +1569,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDbSystemAsync(DeleteDbSystemRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDbSystemAsync(DbSystemName name)
  *           <li><p> deleteDbSystemAsync(String name)
@@ -1628,7 +1628,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGoldengateDeploymentAsync(CreateGoldengateDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGoldengateDeploymentAsync(LocationName parent, GoldengateDeployment goldengateDeployment, String goldengateDeploymentId)
  *           <li><p> createGoldengateDeploymentAsync(String parent, GoldengateDeployment goldengateDeployment, String goldengateDeploymentId)
@@ -1648,7 +1648,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGoldengateDeploymentAsync(UpdateGoldengateDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGoldengateDeploymentAsync(GoldengateDeployment goldengateDeployment, FieldMask updateMask)
  *      </ul>
@@ -1667,7 +1667,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGoldengateDeploymentAsync(DeleteGoldengateDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGoldengateDeploymentAsync(GoldengateDeploymentName name)
  *           <li><p> deleteGoldengateDeploymentAsync(String name)
@@ -1687,7 +1687,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> stopGoldengateDeploymentAsync(StopGoldengateDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> stopGoldengateDeploymentAsync(GoldengateDeploymentName name)
  *           <li><p> stopGoldengateDeploymentAsync(String name)
@@ -1707,7 +1707,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> startGoldengateDeploymentAsync(StartGoldengateDeploymentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> startGoldengateDeploymentAsync(GoldengateDeploymentName name)
  *           <li><p> startGoldengateDeploymentAsync(String name)
@@ -1766,7 +1766,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGoldengateConnectionAsync(CreateGoldengateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGoldengateConnectionAsync(LocationName parent, GoldengateConnection goldengateConnection, String goldengateConnectionId)
  *           <li><p> createGoldengateConnectionAsync(String parent, GoldengateConnection goldengateConnection, String goldengateConnectionId)
@@ -1786,7 +1786,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGoldengateConnectionAsync(UpdateGoldengateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGoldengateConnectionAsync(GoldengateConnection goldengateConnection, FieldMask updateMask)
  *      </ul>
@@ -1805,7 +1805,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGoldengateConnectionAsync(DeleteGoldengateConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGoldengateConnectionAsync(GoldengateConnectionName name)
  *           <li><p> deleteGoldengateConnectionAsync(String name)
@@ -1984,7 +1984,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createGoldengateConnectionAssignmentAsync(CreateGoldengateConnectionAssignmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createGoldengateConnectionAssignmentAsync(LocationName parent, GoldengateConnectionAssignment goldengateConnectionAssignment, String goldengateConnectionAssignmentId)
  *           <li><p> createGoldengateConnectionAssignmentAsync(String parent, GoldengateConnectionAssignment goldengateConnectionAssignment, String goldengateConnectionAssignmentId)
@@ -2004,7 +2004,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateGoldengateConnectionAssignmentAsync(UpdateGoldengateConnectionAssignmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateGoldengateConnectionAssignmentAsync(GoldengateConnectionAssignment goldengateConnectionAssignment, FieldMask updateMask)
  *      </ul>
@@ -2023,7 +2023,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteGoldengateConnectionAssignmentAsync(DeleteGoldengateConnectionAssignmentRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteGoldengateConnectionAssignmentAsync(GoldengateConnectionAssignmentName name)
  *           <li><p> deleteGoldengateConnectionAssignmentAsync(String name)
@@ -2101,7 +2101,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createDatabaseConnectionAsync(CreateDatabaseConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createDatabaseConnectionAsync(LocationName parent, DatabaseConnection databaseConnection, String databaseConnectionId)
  *           <li><p> createDatabaseConnectionAsync(String parent, DatabaseConnection databaseConnection, String databaseConnectionId)
@@ -2121,7 +2121,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateDatabaseConnectionAsync(UpdateDatabaseConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateDatabaseConnectionAsync(DatabaseConnection databaseConnection, FieldMask updateMask)
  *      </ul>
@@ -2140,7 +2140,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteDatabaseConnectionAsync(DeleteDatabaseConnectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteDatabaseConnectionAsync(DatabaseConnectionName name)
  *           <li><p> deleteDatabaseConnectionAsync(String name)
@@ -2226,8 +2226,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of OracleDatabaseSettings to
  * create(). For example:
@@ -2239,12 +2240,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * OracleDatabaseSettings oracleDatabaseSettings =
  *     OracleDatabaseSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create(oracleDatabaseSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * oracleDatabaseClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -2254,10 +2258,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * OracleDatabaseSettings oracleDatabaseSettings =
  *     OracleDatabaseSettings.newBuilder().setEndpoint(myEndpoint).build();
  * OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create(oracleDatabaseSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * oracleDatabaseClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -2268,10 +2275,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * OracleDatabaseSettings oracleDatabaseSettings =
  *     OracleDatabaseSettings.newHttpJsonBuilder().build();
  * OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create(oracleDatabaseSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * oracleDatabaseClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -2363,7 +2372,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CloudExadataInfrastructure element :
@@ -2397,7 +2406,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CloudExadataInfrastructure element :
@@ -2429,7 +2438,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListCloudExadataInfrastructuresRequest request =
    *       ListCloudExadataInfrastructuresRequest.newBuilder()
@@ -2465,7 +2474,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListCloudExadataInfrastructuresRequest request =
    *       ListCloudExadataInfrastructuresRequest.newBuilder()
@@ -2492,7 +2501,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Exadata Infrastructures in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCloudExadataInfrastructures(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists Exadata Infrastructures in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2501,7 +2517,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListCloudExadataInfrastructuresRequest request =
    *       ListCloudExadataInfrastructuresRequest.newBuilder()
@@ -2544,7 +2560,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudExadataInfrastructureName name =
    *       CloudExadataInfrastructureName.of(
@@ -2578,7 +2594,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudExadataInfrastructureName.of(
@@ -2610,7 +2626,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetCloudExadataInfrastructureRequest request =
    *       GetCloudExadataInfrastructureRequest.newBuilder()
@@ -2634,7 +2650,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Exadata Infrastructure.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getCloudExadataInfrastructure(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single Exadata Infrastructure.
    *
    * <p>Sample code:
    *
@@ -2643,7 +2666,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetCloudExadataInfrastructureRequest request =
    *       GetCloudExadataInfrastructureRequest.newBuilder()
@@ -2668,6 +2691,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new Exadata Infrastructure in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2675,7 +2708,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CloudExadataInfrastructure cloudExadataInfrastructure =
@@ -2696,7 +2729,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param cloudExadataInfrastructureId Required. The ID of the Exadata Infrastructure to create.
    *     This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63
    *     characters in length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudExadataInfrastructure, OperationMetadata>
       createCloudExadataInfrastructureAsync(
@@ -2716,6 +2748,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new Exadata Infrastructure in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2723,7 +2765,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CloudExadataInfrastructure cloudExadataInfrastructure =
@@ -2744,7 +2786,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param cloudExadataInfrastructureId Required. The ID of the Exadata Infrastructure to create.
    *     This value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63
    *     characters in length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudExadataInfrastructure, OperationMetadata>
       createCloudExadataInfrastructureAsync(
@@ -2764,6 +2805,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new Exadata Infrastructure in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2771,7 +2822,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateCloudExadataInfrastructureRequest request =
    *       CreateCloudExadataInfrastructureRequest.newBuilder()
@@ -2786,7 +2837,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudExadataInfrastructure, OperationMetadata>
       createCloudExadataInfrastructureAsync(CreateCloudExadataInfrastructureRequest request) {
@@ -2795,7 +2845,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Exadata Infrastructure in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCloudExadataInfrastructureAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Exadata Infrastructure in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2804,7 +2863,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateCloudExadataInfrastructureRequest request =
    *       CreateCloudExadataInfrastructureRequest.newBuilder()
@@ -2830,7 +2889,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Exadata Infrastructure in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCloudExadataInfrastructureAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new Exadata Infrastructure in a given project and location.
    *
    * <p>Sample code:
    *
@@ -2839,7 +2907,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateCloudExadataInfrastructureRequest request =
    *       CreateCloudExadataInfrastructureRequest.newBuilder()
@@ -2864,6 +2932,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Exadata Infrastructure.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2871,7 +2949,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudExadataInfrastructure cloudExadataInfrastructure =
    *       CloudExadataInfrastructure.newBuilder().build();
@@ -2895,7 +2973,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     the user does not provide a mask then the service treats this as an implied field mask
    *     equivalent to all fields that are populated (have a non-empty value). To clear or unset a
    *     field, the field must be explicitly specified in the `update_mask`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudExadataInfrastructure, OperationMetadata>
       updateCloudExadataInfrastructureAsync(
@@ -2912,6 +2989,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Exadata Infrastructure.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2919,7 +3006,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateCloudExadataInfrastructureRequest request =
    *       UpdateCloudExadataInfrastructureRequest.newBuilder()
@@ -2933,7 +3020,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudExadataInfrastructure, OperationMetadata>
       updateCloudExadataInfrastructureAsync(UpdateCloudExadataInfrastructureRequest request) {
@@ -2942,7 +3028,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Exadata Infrastructure.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCloudExadataInfrastructureAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Exadata Infrastructure.
    *
    * <p>Sample code:
    *
@@ -2951,7 +3046,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateCloudExadataInfrastructureRequest request =
    *       UpdateCloudExadataInfrastructureRequest.newBuilder()
@@ -2976,7 +3071,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Exadata Infrastructure.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCloudExadataInfrastructureAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates the parameters of a single Exadata Infrastructure.
    *
    * <p>Sample code:
    *
@@ -2985,7 +3089,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateCloudExadataInfrastructureRequest request =
    *       UpdateCloudExadataInfrastructureRequest.newBuilder()
@@ -3009,6 +3113,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single Exadata Infrastructure.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3016,7 +3130,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudExadataInfrastructureName name =
    *       CloudExadataInfrastructureName.of(
@@ -3027,7 +3141,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Cloud Exadata Infrastructure in the following format:
    *     projects/{project}/locations/{location}/cloudExadataInfrastructures/{cloud_exadata_infrastructure}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCloudExadataInfrastructureAsync(
       @Nullable CloudExadataInfrastructureName name) {
@@ -3042,6 +3155,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single Exadata Infrastructure.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3049,7 +3172,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudExadataInfrastructureName.of(
@@ -3061,7 +3184,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Cloud Exadata Infrastructure in the following format:
    *     projects/{project}/locations/{location}/cloudExadataInfrastructures/{cloud_exadata_infrastructure}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCloudExadataInfrastructureAsync(
       String name) {
@@ -3074,6 +3196,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single Exadata Infrastructure.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3081,7 +3213,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteCloudExadataInfrastructureRequest request =
    *       DeleteCloudExadataInfrastructureRequest.newBuilder()
@@ -3097,7 +3229,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCloudExadataInfrastructureAsync(
       DeleteCloudExadataInfrastructureRequest request) {
@@ -3106,7 +3237,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Exadata Infrastructure.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCloudExadataInfrastructureAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Exadata Infrastructure.
    *
    * <p>Sample code:
    *
@@ -3115,7 +3255,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteCloudExadataInfrastructureRequest request =
    *       DeleteCloudExadataInfrastructureRequest.newBuilder()
@@ -3142,7 +3282,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Exadata Infrastructure.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCloudExadataInfrastructureAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single Exadata Infrastructure.
    *
    * <p>Sample code:
    *
@@ -3151,7 +3300,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteCloudExadataInfrastructureRequest request =
    *       DeleteCloudExadataInfrastructureRequest.newBuilder()
@@ -3178,6 +3327,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Configures Exascale for a single Exadata Infrastructure.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3185,7 +3344,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudExadataInfrastructureName name =
    *       CloudExadataInfrastructureName.of(
@@ -3201,7 +3360,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param name Required. The name of the Cloud Exadata Infrastructure in the following format:
    *     projects/{project}/locations/{location}/cloudExadataInfrastructures/{cloud_exadata_infrastructure}.
    * @param totalStorageSizeGb Required. The total storage to be allocated to Exascale in GBs.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudExadataInfrastructure, OperationMetadata>
       configureExascaleCloudExadataInfrastructureAsync(
@@ -3218,6 +3376,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Configures Exascale for a single Exadata Infrastructure.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3225,7 +3393,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudExadataInfrastructureName.of(
@@ -3242,7 +3410,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param name Required. The name of the Cloud Exadata Infrastructure in the following format:
    *     projects/{project}/locations/{location}/cloudExadataInfrastructures/{cloud_exadata_infrastructure}.
    * @param totalStorageSizeGb Required. The total storage to be allocated to Exascale in GBs.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudExadataInfrastructure, OperationMetadata>
       configureExascaleCloudExadataInfrastructureAsync(String name, int totalStorageSizeGb) {
@@ -3258,6 +3425,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Configures Exascale for a single Exadata Infrastructure.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3265,7 +3442,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ConfigureExascaleCloudExadataInfrastructureRequest request =
    *       ConfigureExascaleCloudExadataInfrastructureRequest.newBuilder()
@@ -3283,7 +3460,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudExadataInfrastructure, OperationMetadata>
       configureExascaleCloudExadataInfrastructureAsync(
@@ -3293,7 +3469,17 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Configures Exascale for a single Exadata Infrastructure.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code configureExascaleCloudExadataInfrastructureAsync(...)} on
+   * this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Configures Exascale for a single Exadata Infrastructure.
    *
    * <p>Sample code:
    *
@@ -3302,7 +3488,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ConfigureExascaleCloudExadataInfrastructureRequest request =
    *       ConfigureExascaleCloudExadataInfrastructureRequest.newBuilder()
@@ -3333,7 +3519,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Configures Exascale for a single Exadata Infrastructure.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code
+   * configureExascaleCloudExadataInfrastructureAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Configures Exascale for a single Exadata Infrastructure.
    *
    * <p>Sample code:
    *
@@ -3342,7 +3537,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ConfigureExascaleCloudExadataInfrastructureRequest request =
    *       ConfigureExascaleCloudExadataInfrastructureRequest.newBuilder()
@@ -3379,7 +3574,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (CloudVmCluster element : oracleDatabaseClient.listCloudVmClusters(parent).iterateAll()) {
@@ -3411,7 +3606,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (CloudVmCluster element : oracleDatabaseClient.listCloudVmClusters(parent).iterateAll()) {
@@ -3441,7 +3636,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListCloudVmClustersRequest request =
    *       ListCloudVmClustersRequest.newBuilder()
@@ -3476,7 +3671,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListCloudVmClustersRequest request =
    *       ListCloudVmClustersRequest.newBuilder()
@@ -3501,7 +3696,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the VM Clusters in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCloudVmClusters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists the VM Clusters in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3510,7 +3712,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListCloudVmClustersRequest request =
    *       ListCloudVmClustersRequest.newBuilder()
@@ -3551,7 +3753,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudVmClusterName name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]");
@@ -3582,7 +3784,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]").toString();
@@ -3610,7 +3812,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetCloudVmClusterRequest request =
    *       GetCloudVmClusterRequest.newBuilder()
@@ -3630,7 +3832,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCloudVmCluster(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single VM Cluster.
    *
    * <p>Sample code:
    *
@@ -3639,7 +3848,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetCloudVmClusterRequest request =
    *       GetCloudVmClusterRequest.newBuilder()
@@ -3661,6 +3870,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new VM Cluster in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3668,7 +3887,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   CloudVmCluster cloudVmCluster = CloudVmCluster.newBuilder().build();
@@ -3686,7 +3905,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param cloudVmClusterId Required. The ID of the VM Cluster to create. This value is restricted
    *     to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length.
    *     The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudVmCluster, OperationMetadata> createCloudVmClusterAsync(
       @Nullable LocationName parent, CloudVmCluster cloudVmCluster, String cloudVmClusterId) {
@@ -3703,6 +3921,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new VM Cluster in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3710,7 +3938,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   CloudVmCluster cloudVmCluster = CloudVmCluster.newBuilder().build();
@@ -3728,7 +3956,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param cloudVmClusterId Required. The ID of the VM Cluster to create. This value is restricted
    *     to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length.
    *     The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudVmCluster, OperationMetadata> createCloudVmClusterAsync(
       String parent, CloudVmCluster cloudVmCluster, String cloudVmClusterId) {
@@ -3745,6 +3972,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new VM Cluster in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3752,7 +3989,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateCloudVmClusterRequest request =
    *       CreateCloudVmClusterRequest.newBuilder()
@@ -3766,7 +4003,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudVmCluster, OperationMetadata> createCloudVmClusterAsync(
       CreateCloudVmClusterRequest request) {
@@ -3775,7 +4011,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new VM Cluster in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCloudVmClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new VM Cluster in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3784,7 +4029,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateCloudVmClusterRequest request =
    *       CreateCloudVmClusterRequest.newBuilder()
@@ -3807,7 +4052,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new VM Cluster in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCloudVmClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new VM Cluster in a given project and location.
    *
    * <p>Sample code:
    *
@@ -3816,7 +4069,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateCloudVmClusterRequest request =
    *       CreateCloudVmClusterRequest.newBuilder()
@@ -3841,6 +4094,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Vm Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3848,7 +4111,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudVmCluster cloudVmCluster = CloudVmCluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3867,7 +4130,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     this as an implied field mask equivalent to all fields that are populated (have a non-empty
    *     value). To clear or unset a field, the field must be explicitly specified in the
    *     `update_mask`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudVmCluster, OperationMetadata> updateCloudVmClusterAsync(
       CloudVmCluster cloudVmCluster, FieldMask updateMask) {
@@ -3883,6 +4145,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Vm Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3890,7 +4162,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateCloudVmClusterRequest request =
    *       UpdateCloudVmClusterRequest.newBuilder()
@@ -3903,7 +4175,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudVmCluster, OperationMetadata> updateCloudVmClusterAsync(
       UpdateCloudVmClusterRequest request) {
@@ -3912,7 +4183,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Vm Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateCloudVmClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Vm Cluster.
    *
    * <p>Sample code:
    *
@@ -3921,7 +4201,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateCloudVmClusterRequest request =
    *       UpdateCloudVmClusterRequest.newBuilder()
@@ -3943,7 +4223,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Vm Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateCloudVmClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates the parameters of a single Vm Cluster.
    *
    * <p>Sample code:
    *
@@ -3952,7 +4240,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateCloudVmClusterRequest request =
    *       UpdateCloudVmClusterRequest.newBuilder()
@@ -3976,6 +4264,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3983,7 +4281,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudVmClusterName name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]");
@@ -3993,7 +4291,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Cloud VM Cluster in the following format:
    *     projects/{project}/locations/{location}/cloudVmClusters/{cloud_vm_cluster}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCloudVmClusterAsync(
       @Nullable CloudVmClusterName name) {
@@ -4008,6 +4305,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4015,7 +4322,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]").toString();
@@ -4025,7 +4332,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Cloud VM Cluster in the following format:
    *     projects/{project}/locations/{location}/cloudVmClusters/{cloud_vm_cluster}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCloudVmClusterAsync(String name) {
     DeleteCloudVmClusterRequest request =
@@ -4037,6 +4343,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4044,7 +4360,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteCloudVmClusterRequest request =
    *       DeleteCloudVmClusterRequest.newBuilder()
@@ -4058,7 +4374,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteCloudVmClusterAsync(
       DeleteCloudVmClusterRequest request) {
@@ -4067,7 +4382,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCloudVmClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single VM Cluster.
    *
    * <p>Sample code:
    *
@@ -4076,7 +4400,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteCloudVmClusterRequest request =
    *       DeleteCloudVmClusterRequest.newBuilder()
@@ -4099,7 +4423,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCloudVmClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single VM Cluster.
    *
    * <p>Sample code:
    *
@@ -4108,7 +4440,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteCloudVmClusterRequest request =
    *       DeleteCloudVmClusterRequest.newBuilder()
@@ -4133,6 +4465,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Enables the Workload Identity Connector for a Cloud VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4140,7 +4482,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudVmClusterName name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]");
@@ -4151,7 +4493,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Cloud VM Cluster in the following format:
    *     projects/{project}/locations/{location}/cloudVmClusters/{cloud_vm_cluster}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudVmCluster, OperationMetadata>
       enableCloudVmClusterIdentityConnectorAsync(@Nullable CloudVmClusterName name) {
@@ -4166,6 +4507,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Enables the Workload Identity Connector for a Cloud VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4173,7 +4524,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]").toString();
@@ -4184,7 +4535,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Cloud VM Cluster in the following format:
    *     projects/{project}/locations/{location}/cloudVmClusters/{cloud_vm_cluster}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudVmCluster, OperationMetadata>
       enableCloudVmClusterIdentityConnectorAsync(String name) {
@@ -4197,6 +4547,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Enables the Workload Identity Connector for a Cloud VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4204,7 +4564,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   EnableCloudVmClusterIdentityConnectorRequest request =
    *       EnableCloudVmClusterIdentityConnectorRequest.newBuilder()
@@ -4217,7 +4577,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudVmCluster, OperationMetadata>
       enableCloudVmClusterIdentityConnectorAsync(
@@ -4227,7 +4586,17 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables the Workload Identity Connector for a Cloud VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enableCloudVmClusterIdentityConnectorAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enables the Workload Identity Connector for a Cloud VM Cluster.
    *
    * <p>Sample code:
    *
@@ -4236,7 +4605,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   EnableCloudVmClusterIdentityConnectorRequest request =
    *       EnableCloudVmClusterIdentityConnectorRequest.newBuilder()
@@ -4260,7 +4629,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables the Workload Identity Connector for a Cloud VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enableCloudVmClusterIdentityConnectorAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Enables the Workload Identity Connector for a Cloud VM Cluster.
    *
    * <p>Sample code:
    *
@@ -4269,7 +4647,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   EnableCloudVmClusterIdentityConnectorRequest request =
    *       EnableCloudVmClusterIdentityConnectorRequest.newBuilder()
@@ -4292,6 +4670,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Disables the Workload Identity Connector for a Cloud VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4299,7 +4687,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudVmClusterName name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]");
@@ -4310,7 +4698,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Cloud VM Cluster in the following format:
    *     projects/{project}/locations/{location}/cloudVmClusters/{cloud_vm_cluster}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudVmCluster, OperationMetadata>
       disableCloudVmClusterIdentityConnectorAsync(@Nullable CloudVmClusterName name) {
@@ -4325,6 +4712,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Disables the Workload Identity Connector for a Cloud VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4332,7 +4729,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]").toString();
@@ -4343,7 +4740,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Cloud VM Cluster in the following format:
    *     projects/{project}/locations/{location}/cloudVmClusters/{cloud_vm_cluster}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudVmCluster, OperationMetadata>
       disableCloudVmClusterIdentityConnectorAsync(String name) {
@@ -4356,6 +4752,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Disables the Workload Identity Connector for a Cloud VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4363,7 +4769,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DisableCloudVmClusterIdentityConnectorRequest request =
    *       DisableCloudVmClusterIdentityConnectorRequest.newBuilder()
@@ -4376,7 +4782,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<CloudVmCluster, OperationMetadata>
       disableCloudVmClusterIdentityConnectorAsync(
@@ -4386,7 +4791,17 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables the Workload Identity Connector for a Cloud VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disableCloudVmClusterIdentityConnectorAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Disables the Workload Identity Connector for a Cloud VM Cluster.
    *
    * <p>Sample code:
    *
@@ -4395,7 +4810,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DisableCloudVmClusterIdentityConnectorRequest request =
    *       DisableCloudVmClusterIdentityConnectorRequest.newBuilder()
@@ -4419,7 +4834,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables the Workload Identity Connector for a Cloud VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disableCloudVmClusterIdentityConnectorAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Disables the Workload Identity Connector for a Cloud VM Cluster.
    *
    * <p>Sample code:
    *
@@ -4428,7 +4852,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DisableCloudVmClusterIdentityConnectorRequest request =
    *       DisableCloudVmClusterIdentityConnectorRequest.newBuilder()
@@ -4451,6 +4875,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Enables the Workload Identity Connector for an Exadb VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4458,7 +4892,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmClusterName name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]");
@@ -4469,7 +4903,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Exadb VM Cluster in the following format:
    *     projects/{project}/locations/{location}/exadbVmClusters/{exadb_vm_cluster}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata>
       enableExadbVmClusterIdentityConnectorAsync(@Nullable ExadbVmClusterName name) {
@@ -4484,6 +4917,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Enables the Workload Identity Connector for an Exadb VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4491,7 +4934,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]").toString();
@@ -4502,7 +4945,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Exadb VM Cluster in the following format:
    *     projects/{project}/locations/{location}/exadbVmClusters/{exadb_vm_cluster}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata>
       enableExadbVmClusterIdentityConnectorAsync(String name) {
@@ -4515,6 +4957,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Enables the Workload Identity Connector for an Exadb VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4522,7 +4974,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   EnableExadbVmClusterIdentityConnectorRequest request =
    *       EnableExadbVmClusterIdentityConnectorRequest.newBuilder()
@@ -4535,7 +4987,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata>
       enableExadbVmClusterIdentityConnectorAsync(
@@ -4545,7 +4996,17 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables the Workload Identity Connector for an Exadb VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code enableExadbVmClusterIdentityConnectorAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Enables the Workload Identity Connector for an Exadb VM Cluster.
    *
    * <p>Sample code:
    *
@@ -4554,7 +5015,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   EnableExadbVmClusterIdentityConnectorRequest request =
    *       EnableExadbVmClusterIdentityConnectorRequest.newBuilder()
@@ -4578,7 +5039,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Enables the Workload Identity Connector for an Exadb VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code enableExadbVmClusterIdentityConnectorAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Enables the Workload Identity Connector for an Exadb VM Cluster.
    *
    * <p>Sample code:
    *
@@ -4587,7 +5057,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   EnableExadbVmClusterIdentityConnectorRequest request =
    *       EnableExadbVmClusterIdentityConnectorRequest.newBuilder()
@@ -4610,6 +5080,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Disables the Workload Identity Connector for an Exadb VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4617,7 +5097,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmClusterName name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]");
@@ -4628,7 +5108,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Exadb VM Cluster in the following format:
    *     projects/{project}/locations/{location}/exadbVmClusters/{exadb_vm_cluster}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata>
       disableExadbVmClusterIdentityConnectorAsync(@Nullable ExadbVmClusterName name) {
@@ -4643,6 +5122,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Disables the Workload Identity Connector for an Exadb VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4650,7 +5139,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]").toString();
@@ -4661,7 +5150,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Exadb VM Cluster in the following format:
    *     projects/{project}/locations/{location}/exadbVmClusters/{exadb_vm_cluster}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata>
       disableExadbVmClusterIdentityConnectorAsync(String name) {
@@ -4674,6 +5162,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Disables the Workload Identity Connector for an Exadb VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -4681,7 +5179,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DisableExadbVmClusterIdentityConnectorRequest request =
    *       DisableExadbVmClusterIdentityConnectorRequest.newBuilder()
@@ -4694,7 +5192,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata>
       disableExadbVmClusterIdentityConnectorAsync(
@@ -4704,7 +5201,17 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables the Workload Identity Connector for an Exadb VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disableExadbVmClusterIdentityConnectorAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Disables the Workload Identity Connector for an Exadb VM Cluster.
    *
    * <p>Sample code:
    *
@@ -4713,7 +5220,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DisableExadbVmClusterIdentityConnectorRequest request =
    *       DisableExadbVmClusterIdentityConnectorRequest.newBuilder()
@@ -4737,7 +5244,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables the Workload Identity Connector for an Exadb VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disableExadbVmClusterIdentityConnectorAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Disables the Workload Identity Connector for an Exadb VM Cluster.
    *
    * <p>Sample code:
    *
@@ -4746,7 +5262,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DisableExadbVmClusterIdentityConnectorRequest request =
    *       DisableExadbVmClusterIdentityConnectorRequest.newBuilder()
@@ -4776,7 +5292,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Entitlement element : oracleDatabaseClient.listEntitlements(parent).iterateAll()) {
@@ -4808,7 +5324,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Entitlement element : oracleDatabaseClient.listEntitlements(parent).iterateAll()) {
@@ -4838,7 +5354,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListEntitlementsRequest request =
    *       ListEntitlementsRequest.newBuilder()
@@ -4870,7 +5386,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListEntitlementsRequest request =
    *       ListEntitlementsRequest.newBuilder()
@@ -4894,7 +5410,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the entitlements in a given project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listEntitlements(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists the entitlements in a given project.
    *
    * <p>Sample code:
    *
@@ -4903,7 +5426,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListEntitlementsRequest request =
    *       ListEntitlementsRequest.newBuilder()
@@ -4943,7 +5466,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (FlexComponent element : oracleDatabaseClient.listFlexComponents(parent).iterateAll()) {
@@ -4975,7 +5498,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (FlexComponent element : oracleDatabaseClient.listFlexComponents(parent).iterateAll()) {
@@ -5005,7 +5528,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListFlexComponentsRequest request =
    *       ListFlexComponentsRequest.newBuilder()
@@ -5039,7 +5562,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListFlexComponentsRequest request =
    *       ListFlexComponentsRequest.newBuilder()
@@ -5064,7 +5587,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Flex Components in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFlexComponents(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists Flex Components in a given project and location.
    *
    * <p>Sample code:
    *
@@ -5073,7 +5603,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListFlexComponentsRequest request =
    *       ListFlexComponentsRequest.newBuilder()
@@ -5114,7 +5644,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudExadataInfrastructureName parent =
    *       CloudExadataInfrastructureName.of(
@@ -5149,7 +5679,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent =
    *       CloudExadataInfrastructureName.of(
@@ -5181,7 +5711,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbServersRequest request =
    *       ListDbServersRequest.newBuilder()
@@ -5216,7 +5746,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbServersRequest request =
    *       ListDbServersRequest.newBuilder()
@@ -5243,7 +5773,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the database servers of an Exadata Infrastructure instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDbServers(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists the database servers of an Exadata Infrastructure instance.
    *
    * <p>Sample code:
    *
@@ -5252,7 +5789,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbServersRequest request =
    *       ListDbServersRequest.newBuilder()
@@ -5293,7 +5830,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CloudVmClusterName parent =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]");
@@ -5326,7 +5863,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmClusterName parent =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]");
@@ -5359,7 +5896,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent =
    *       CloudVmClusterName.of("[PROJECT]", "[LOCATION]", "[CLOUD_VM_CLUSTER]").toString();
@@ -5389,7 +5926,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbNodesRequest request =
    *       ListDbNodesRequest.newBuilder()
@@ -5422,7 +5959,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbNodesRequest request =
    *       ListDbNodesRequest.newBuilder()
@@ -5447,7 +5984,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the database nodes of a VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDbNodes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists the database nodes of a VM Cluster.
    *
    * <p>Sample code:
    *
@@ -5456,7 +6000,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbNodesRequest request =
    *       ListDbNodesRequest.newBuilder()
@@ -5496,7 +6040,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GiVersion element : oracleDatabaseClient.listGiVersions(parent).iterateAll()) {
@@ -5529,7 +6073,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GiVersion element : oracleDatabaseClient.listGiVersions(parent).iterateAll()) {
@@ -5559,7 +6103,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGiVersionsRequest request =
    *       ListGiVersionsRequest.newBuilder()
@@ -5593,7 +6137,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGiVersionsRequest request =
    *       ListGiVersionsRequest.newBuilder()
@@ -5618,7 +6162,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the valid Oracle Grid Infrastructure (GI) versions for the given project and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGiVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the valid Oracle Grid Infrastructure (GI) versions for the given project and
    * location.
    *
    * <p>Sample code:
@@ -5628,7 +6179,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGiVersionsRequest request =
    *       ListGiVersionsRequest.newBuilder()
@@ -5670,7 +6221,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GiVersionName parent = GiVersionName.of("[PROJECT]", "[LOCATION]", "[GI_VERSION]");
    *   for (MinorVersion element : oracleDatabaseClient.listMinorVersions(parent).iterateAll()) {
@@ -5703,7 +6254,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = GiVersionName.of("[PROJECT]", "[LOCATION]", "[GI_VERSION]").toString();
    *   for (MinorVersion element : oracleDatabaseClient.listMinorVersions(parent).iterateAll()) {
@@ -5734,7 +6285,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListMinorVersionsRequest request =
    *       ListMinorVersionsRequest.newBuilder()
@@ -5768,7 +6319,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListMinorVersionsRequest request =
    *       ListMinorVersionsRequest.newBuilder()
@@ -5793,7 +6344,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the valid minor versions for the given project, location, gi version and shape
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listMinorVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the valid minor versions for the given project, location, gi version and shape
    * family.
    *
    * <p>Sample code:
@@ -5803,7 +6361,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListMinorVersionsRequest request =
    *       ListMinorVersionsRequest.newBuilder()
@@ -5844,7 +6402,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DbSystemShape element : oracleDatabaseClient.listDbSystemShapes(parent).iterateAll()) {
@@ -5876,7 +6434,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DbSystemShape element : oracleDatabaseClient.listDbSystemShapes(parent).iterateAll()) {
@@ -5906,7 +6464,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemShapesRequest request =
    *       ListDbSystemShapesRequest.newBuilder()
@@ -5940,7 +6498,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemShapesRequest request =
    *       ListDbSystemShapesRequest.newBuilder()
@@ -5965,7 +6523,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the database system shapes available for the project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDbSystemShapes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists the database system shapes available for the project and location.
    *
    * <p>Sample code:
    *
@@ -5974,7 +6539,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemShapesRequest request =
    *       ListDbSystemShapesRequest.newBuilder()
@@ -6015,7 +6580,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AutonomousDatabase element :
@@ -6049,7 +6614,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AutonomousDatabase element :
@@ -6080,7 +6645,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabasesRequest request =
    *       ListAutonomousDatabasesRequest.newBuilder()
@@ -6116,7 +6681,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabasesRequest request =
    *       ListAutonomousDatabasesRequest.newBuilder()
@@ -6142,7 +6707,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the Autonomous Databases in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAutonomousDatabases(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists the Autonomous Databases in a given project and location.
    *
    * <p>Sample code:
    *
@@ -6151,7 +6723,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabasesRequest request =
    *       ListAutonomousDatabasesRequest.newBuilder()
@@ -6193,7 +6765,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -6224,7 +6796,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -6253,7 +6825,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetAutonomousDatabaseRequest request =
    *       GetAutonomousDatabaseRequest.newBuilder()
@@ -6274,7 +6846,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a single Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAutonomousDatabase(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets the details of a single Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -6283,7 +6862,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetAutonomousDatabaseRequest request =
    *       GetAutonomousDatabaseRequest.newBuilder()
@@ -6307,6 +6886,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new Autonomous Database in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6314,7 +6903,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   AutonomousDatabase autonomousDatabase = AutonomousDatabase.newBuilder().build();
@@ -6332,7 +6921,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param autonomousDatabaseId Required. The ID of the Autonomous Database to create. This value
    *     is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters
    *     in length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata> createAutonomousDatabaseAsync(
       @Nullable LocationName parent,
@@ -6351,6 +6939,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new Autonomous Database in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6358,7 +6956,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   AutonomousDatabase autonomousDatabase = AutonomousDatabase.newBuilder().build();
@@ -6376,7 +6974,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param autonomousDatabaseId Required. The ID of the Autonomous Database to create. This value
    *     is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters
    *     in length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata> createAutonomousDatabaseAsync(
       String parent, AutonomousDatabase autonomousDatabase, String autonomousDatabaseId) {
@@ -6393,6 +6990,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new Autonomous Database in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6400,7 +7007,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateAutonomousDatabaseRequest request =
    *       CreateAutonomousDatabaseRequest.newBuilder()
@@ -6415,7 +7022,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata> createAutonomousDatabaseAsync(
       CreateAutonomousDatabaseRequest request) {
@@ -6424,7 +7030,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Autonomous Database in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAutonomousDatabaseAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Autonomous Database in a given project and location.
    *
    * <p>Sample code:
    *
@@ -6433,7 +7048,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateAutonomousDatabaseRequest request =
    *       CreateAutonomousDatabaseRequest.newBuilder()
@@ -6457,7 +7072,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Autonomous Database in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAutonomousDatabaseAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new Autonomous Database in a given project and location.
    *
    * <p>Sample code:
    *
@@ -6466,7 +7090,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateAutonomousDatabaseRequest request =
    *       CreateAutonomousDatabaseRequest.newBuilder()
@@ -6491,6 +7115,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6498,7 +7132,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabase autonomousDatabase = AutonomousDatabase.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6517,7 +7151,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     the user does not provide a mask then the service treats this as an implied field mask
    *     equivalent to all fields that are populated (have a non-empty value). To clear or unset a
    *     field, the field must be explicitly specified in the `update_mask`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata> updateAutonomousDatabaseAsync(
       AutonomousDatabase autonomousDatabase, FieldMask updateMask) {
@@ -6533,6 +7166,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the parameters of a single Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6540,7 +7183,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateAutonomousDatabaseRequest request =
    *       UpdateAutonomousDatabaseRequest.newBuilder()
@@ -6554,7 +7197,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata> updateAutonomousDatabaseAsync(
       UpdateAutonomousDatabaseRequest request) {
@@ -6563,7 +7205,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAutonomousDatabaseAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -6572,7 +7223,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateAutonomousDatabaseRequest request =
    *       UpdateAutonomousDatabaseRequest.newBuilder()
@@ -6595,7 +7246,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAutonomousDatabaseAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates the parameters of a single Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -6604,7 +7264,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateAutonomousDatabaseRequest request =
    *       UpdateAutonomousDatabaseRequest.newBuilder()
@@ -6628,6 +7288,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6635,7 +7305,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -6645,7 +7315,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the resource in the following format:
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAutonomousDatabaseAsync(
       @Nullable AutonomousDatabaseName name) {
@@ -6660,6 +7329,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6667,7 +7346,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -6677,7 +7356,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the resource in the following format:
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAutonomousDatabaseAsync(
       String name) {
@@ -6690,6 +7368,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6697,7 +7385,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteAutonomousDatabaseRequest request =
    *       DeleteAutonomousDatabaseRequest.newBuilder()
@@ -6711,7 +7399,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteAutonomousDatabaseAsync(
       DeleteAutonomousDatabaseRequest request) {
@@ -6720,7 +7407,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAutonomousDatabaseAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -6729,7 +7425,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteAutonomousDatabaseRequest request =
    *       DeleteAutonomousDatabaseRequest.newBuilder()
@@ -6752,7 +7448,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAutonomousDatabaseAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -6761,7 +7466,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteAutonomousDatabaseRequest request =
    *       DeleteAutonomousDatabaseRequest.newBuilder()
@@ -6786,6 +7491,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Restores a single Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6793,7 +7508,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -6806,7 +7521,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param name Required. The name of the Autonomous Database in the following format:
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
    * @param restoreTime Required. The time and date to restore the database to.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       restoreAutonomousDatabaseAsync(@Nullable AutonomousDatabaseName name, Timestamp restoreTime) {
@@ -6822,6 +7536,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Restores a single Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6829,7 +7553,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -6842,7 +7566,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param name Required. The name of the Autonomous Database in the following format:
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
    * @param restoreTime Required. The time and date to restore the database to.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       restoreAutonomousDatabaseAsync(String name, Timestamp restoreTime) {
@@ -6858,6 +7581,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Restores a single Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -6865,7 +7598,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RestoreAutonomousDatabaseRequest request =
    *       RestoreAutonomousDatabaseRequest.newBuilder()
@@ -6880,7 +7613,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       restoreAutonomousDatabaseAsync(RestoreAutonomousDatabaseRequest request) {
@@ -6889,7 +7621,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restores a single Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code restoreAutonomousDatabaseAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Restores a single Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -6898,7 +7639,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RestoreAutonomousDatabaseRequest request =
    *       RestoreAutonomousDatabaseRequest.newBuilder()
@@ -6922,7 +7663,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restores a single Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code restoreAutonomousDatabaseAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Restores a single Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -6931,7 +7681,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RestoreAutonomousDatabaseRequest request =
    *       RestoreAutonomousDatabaseRequest.newBuilder()
@@ -6963,7 +7713,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -7011,7 +7761,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -7056,7 +7806,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GenerateAutonomousDatabaseWalletRequest request =
    *       GenerateAutonomousDatabaseWalletRequest.newBuilder()
@@ -7082,7 +7832,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates a wallet for an Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateAutonomousDatabaseWallet(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Generates a wallet for an Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -7091,7 +7848,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GenerateAutonomousDatabaseWalletRequest request =
    *       GenerateAutonomousDatabaseWalletRequest.newBuilder()
@@ -7126,7 +7883,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AutonomousDbVersion element :
@@ -7160,7 +7917,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AutonomousDbVersion element :
@@ -7191,7 +7948,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDbVersionsRequest request =
    *       ListAutonomousDbVersionsRequest.newBuilder()
@@ -7225,7 +7982,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDbVersionsRequest request =
    *       ListAutonomousDbVersionsRequest.newBuilder()
@@ -7249,7 +8006,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the available Autonomous Database versions for a project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAutonomousDbVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the available Autonomous Database versions for a project and location.
    *
    * <p>Sample code:
    *
@@ -7258,7 +8022,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDbVersionsRequest request =
    *       ListAutonomousDbVersionsRequest.newBuilder()
@@ -7298,7 +8062,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AutonomousDatabaseCharacterSet element :
@@ -7332,7 +8096,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AutonomousDatabaseCharacterSet element :
@@ -7364,7 +8128,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabaseCharacterSetsRequest request =
    *       ListAutonomousDatabaseCharacterSetsRequest.newBuilder()
@@ -7399,7 +8163,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabaseCharacterSetsRequest request =
    *       ListAutonomousDatabaseCharacterSetsRequest.newBuilder()
@@ -7428,7 +8192,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Autonomous Database Character Sets in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAutonomousDatabaseCharacterSets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists Autonomous Database Character Sets in a given project and location.
    *
    * <p>Sample code:
    *
@@ -7437,7 +8208,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabaseCharacterSetsRequest request =
    *       ListAutonomousDatabaseCharacterSetsRequest.newBuilder()
@@ -7480,7 +8251,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (AutonomousDatabaseBackup element :
@@ -7514,7 +8285,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (AutonomousDatabaseBackup element :
@@ -7546,7 +8317,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabaseBackupsRequest request =
    *       ListAutonomousDatabaseBackupsRequest.newBuilder()
@@ -7581,7 +8352,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabaseBackupsRequest request =
    *       ListAutonomousDatabaseBackupsRequest.newBuilder()
@@ -7607,7 +8378,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the long-term and automatic backups of an Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAutonomousDatabaseBackups(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists the long-term and automatic backups of an Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -7616,7 +8394,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListAutonomousDatabaseBackupsRequest request =
    *       ListAutonomousDatabaseBackupsRequest.newBuilder()
@@ -7651,6 +8429,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Stops an Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7658,7 +8446,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -7668,7 +8456,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Autonomous Database in the following format:
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata> stopAutonomousDatabaseAsync(
       @Nullable AutonomousDatabaseName name) {
@@ -7683,6 +8470,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Stops an Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7690,7 +8487,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -7700,7 +8497,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Autonomous Database in the following format:
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata> stopAutonomousDatabaseAsync(
       String name) {
@@ -7713,6 +8509,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Stops an Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7720,7 +8526,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StopAutonomousDatabaseRequest request =
    *       StopAutonomousDatabaseRequest.newBuilder()
@@ -7733,7 +8539,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata> stopAutonomousDatabaseAsync(
       StopAutonomousDatabaseRequest request) {
@@ -7742,7 +8547,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops an Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code stopAutonomousDatabaseAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Stops an Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -7751,7 +8565,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StopAutonomousDatabaseRequest request =
    *       StopAutonomousDatabaseRequest.newBuilder()
@@ -7774,7 +8588,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops an Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code stopAutonomousDatabaseAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Stops an Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -7783,7 +8605,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StopAutonomousDatabaseRequest request =
    *       StopAutonomousDatabaseRequest.newBuilder()
@@ -7807,6 +8629,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Starts an Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7814,7 +8646,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -7824,7 +8656,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Autonomous Database in the following format:
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata> startAutonomousDatabaseAsync(
       @Nullable AutonomousDatabaseName name) {
@@ -7839,6 +8670,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Starts an Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7846,7 +8687,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -7856,7 +8697,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Autonomous Database in the following format:
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata> startAutonomousDatabaseAsync(
       String name) {
@@ -7869,6 +8709,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Starts an Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7876,7 +8726,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StartAutonomousDatabaseRequest request =
    *       StartAutonomousDatabaseRequest.newBuilder()
@@ -7890,7 +8740,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata> startAutonomousDatabaseAsync(
       StartAutonomousDatabaseRequest request) {
@@ -7899,7 +8748,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts an Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code startAutonomousDatabaseAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Starts an Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -7908,7 +8766,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StartAutonomousDatabaseRequest request =
    *       StartAutonomousDatabaseRequest.newBuilder()
@@ -7931,7 +8789,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts an Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code startAutonomousDatabaseAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Starts an Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -7940,7 +8807,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StartAutonomousDatabaseRequest request =
    *       StartAutonomousDatabaseRequest.newBuilder()
@@ -7964,6 +8831,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Restarts an Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7971,7 +8848,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -7981,7 +8858,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Autonomous Database in the following format:
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       restartAutonomousDatabaseAsync(@Nullable AutonomousDatabaseName name) {
@@ -7996,6 +8872,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Restarts an Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8003,7 +8889,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8013,7 +8899,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Autonomous Database in the following format:
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       restartAutonomousDatabaseAsync(String name) {
@@ -8026,6 +8911,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Restarts an Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8033,7 +8928,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RestartAutonomousDatabaseRequest request =
    *       RestartAutonomousDatabaseRequest.newBuilder()
@@ -8047,7 +8942,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       restartAutonomousDatabaseAsync(RestartAutonomousDatabaseRequest request) {
@@ -8056,7 +8950,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restarts an Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code restartAutonomousDatabaseAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Restarts an Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -8065,7 +8968,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RestartAutonomousDatabaseRequest request =
    *       RestartAutonomousDatabaseRequest.newBuilder()
@@ -8088,7 +8991,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Restarts an Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code restartAutonomousDatabaseAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Restarts an Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -8097,7 +9009,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RestartAutonomousDatabaseRequest request =
    *       RestartAutonomousDatabaseRequest.newBuilder()
@@ -8121,6 +9033,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Initiates a switchover of specified autonomous database to the associated peer database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8128,7 +9050,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -8145,7 +9067,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
    * @param peerAutonomousDatabase Optional. The peer database name to switch over to. Required for
    *     cross-region standby, and must be omitted for in-region Data Guard.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       switchoverAutonomousDatabaseAsync(
@@ -8164,6 +9085,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Initiates a switchover of specified autonomous database to the associated peer database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8171,7 +9102,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -8188,7 +9119,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
    * @param peerAutonomousDatabase Optional. The peer database name to switch over to. Required for
    *     cross-region standby, and must be omitted for in-region Data Guard.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       switchoverAutonomousDatabaseAsync(
@@ -8205,6 +9135,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Initiates a switchover of specified autonomous database to the associated peer database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8212,7 +9152,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8229,7 +9169,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
    * @param peerAutonomousDatabase Optional. The peer database name to switch over to. Required for
    *     cross-region standby, and must be omitted for in-region Data Guard.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       switchoverAutonomousDatabaseAsync(
@@ -8247,6 +9186,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Initiates a switchover of specified autonomous database to the associated peer database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8254,7 +9203,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8271,7 +9220,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
    * @param peerAutonomousDatabase Optional. The peer database name to switch over to. Required for
    *     cross-region standby, and must be omitted for in-region Data Guard.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       switchoverAutonomousDatabaseAsync(String name, String peerAutonomousDatabase) {
@@ -8287,6 +9235,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Initiates a switchover of specified autonomous database to the associated peer database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8294,7 +9252,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   SwitchoverAutonomousDatabaseRequest request =
    *       SwitchoverAutonomousDatabaseRequest.newBuilder()
@@ -8311,7 +9269,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       switchoverAutonomousDatabaseAsync(SwitchoverAutonomousDatabaseRequest request) {
@@ -8320,7 +9277,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates a switchover of specified autonomous database to the associated peer database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code switchoverAutonomousDatabaseAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initiates a switchover of specified autonomous database to the associated peer database.
    *
    * <p>Sample code:
    *
@@ -8329,7 +9295,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   SwitchoverAutonomousDatabaseRequest request =
    *       SwitchoverAutonomousDatabaseRequest.newBuilder()
@@ -8355,7 +9321,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates a switchover of specified autonomous database to the associated peer database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code switchoverAutonomousDatabaseAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Initiates a switchover of specified autonomous database to the associated peer database.
    *
    * <p>Sample code:
    *
@@ -8364,7 +9339,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   SwitchoverAutonomousDatabaseRequest request =
    *       SwitchoverAutonomousDatabaseRequest.newBuilder()
@@ -8391,6 +9366,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Initiates a failover to target autonomous database from the associated primary database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8398,7 +9383,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -8413,7 +9398,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
    * @param peerAutonomousDatabase Optional. The peer database name to fail over to. Required for
    *     cross-region standby, and must be omitted for in-region Data Guard.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       failoverAutonomousDatabaseAsync(
@@ -8432,6 +9416,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Initiates a failover to target autonomous database from the associated primary database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8439,7 +9433,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -8454,7 +9448,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
    * @param peerAutonomousDatabase Optional. The peer database name to fail over to. Required for
    *     cross-region standby, and must be omitted for in-region Data Guard.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       failoverAutonomousDatabaseAsync(
@@ -8471,6 +9464,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Initiates a failover to target autonomous database from the associated primary database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8478,7 +9481,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8493,7 +9496,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
    * @param peerAutonomousDatabase Optional. The peer database name to fail over to. Required for
    *     cross-region standby, and must be omitted for in-region Data Guard.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       failoverAutonomousDatabaseAsync(
@@ -8511,6 +9513,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Initiates a failover to target autonomous database from the associated primary database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8518,7 +9530,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8533,7 +9545,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/autonomousDatabases/{autonomous_database}.
    * @param peerAutonomousDatabase Optional. The peer database name to fail over to. Required for
    *     cross-region standby, and must be omitted for in-region Data Guard.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       failoverAutonomousDatabaseAsync(String name, String peerAutonomousDatabase) {
@@ -8549,6 +9560,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Initiates a failover to target autonomous database from the associated primary database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8556,7 +9577,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   FailoverAutonomousDatabaseRequest request =
    *       FailoverAutonomousDatabaseRequest.newBuilder()
@@ -8573,7 +9594,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       failoverAutonomousDatabaseAsync(FailoverAutonomousDatabaseRequest request) {
@@ -8582,7 +9602,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates a failover to target autonomous database from the associated primary database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code failoverAutonomousDatabaseAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Initiates a failover to target autonomous database from the associated primary database.
    *
    * <p>Sample code:
    *
@@ -8591,7 +9620,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   FailoverAutonomousDatabaseRequest request =
    *       FailoverAutonomousDatabaseRequest.newBuilder()
@@ -8617,7 +9646,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Initiates a failover to target autonomous database from the associated primary database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code failoverAutonomousDatabaseAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Initiates a failover to target autonomous database from the associated primary database.
    *
    * <p>Sample code:
    *
@@ -8626,7 +9664,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   FailoverAutonomousDatabaseRequest request =
    *       FailoverAutonomousDatabaseRequest.newBuilder()
@@ -8653,6 +9691,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Refreshes the refreshable clone of an Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8660,7 +9708,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -8675,7 +9723,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param refreshCutoffTime Required. The timestamp to which the Autonomous Database refreshable
    *     clone will be refreshed. Changes made in the primary database after this timestamp are not
    *     part of the data refresh.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       refreshAutonomousDatabaseAsync(
@@ -8692,6 +9739,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Refreshes the refreshable clone of an Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8699,7 +9756,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8714,7 +9771,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param refreshCutoffTime Required. The timestamp to which the Autonomous Database refreshable
    *     clone will be refreshed. Changes made in the primary database after this timestamp are not
    *     part of the data refresh.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       refreshAutonomousDatabaseAsync(String name, Timestamp refreshCutoffTime) {
@@ -8730,6 +9786,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Refreshes the refreshable clone of an Autonomous Database.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8737,7 +9803,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RefreshAutonomousDatabaseRequest request =
    *       RefreshAutonomousDatabaseRequest.newBuilder()
@@ -8752,7 +9818,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AutonomousDatabase, OperationMetadata>
       refreshAutonomousDatabaseAsync(RefreshAutonomousDatabaseRequest request) {
@@ -8761,7 +9826,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Refreshes the refreshable clone of an Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code refreshAutonomousDatabaseAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Refreshes the refreshable clone of an Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -8770,7 +9844,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RefreshAutonomousDatabaseRequest request =
    *       RefreshAutonomousDatabaseRequest.newBuilder()
@@ -8794,7 +9868,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Refreshes the refreshable clone of an Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code refreshAutonomousDatabaseAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Refreshes the refreshable clone of an Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -8803,7 +9886,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RefreshAutonomousDatabaseRequest request =
    *       RefreshAutonomousDatabaseRequest.newBuilder()
@@ -8835,7 +9918,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   AutonomousDatabaseName name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]");
@@ -8869,7 +9952,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       AutonomousDatabaseName.of("[PROJECT]", "[LOCATION]", "[AUTONOMOUS_DATABASE]").toString();
@@ -8901,7 +9984,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetAutonomousDatabaseRefreshableClonesRequest request =
    *       GetAutonomousDatabaseRefreshableClonesRequest.newBuilder()
@@ -8924,7 +10007,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the refreshable clones for a given Autonomous Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getAutonomousDatabaseRefreshableClones(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets the refreshable clones for a given Autonomous Database.
    *
    * <p>Sample code:
    *
@@ -8933,7 +10023,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetAutonomousDatabaseRefreshableClonesRequest request =
    *       GetAutonomousDatabaseRefreshableClonesRequest.newBuilder()
@@ -8965,7 +10055,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (OdbNetwork element : oracleDatabaseClient.listOdbNetworks(parent).iterateAll()) {
@@ -8997,7 +10087,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (OdbNetwork element : oracleDatabaseClient.listOdbNetworks(parent).iterateAll()) {
@@ -9026,7 +10116,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbNetworksRequest request =
    *       ListOdbNetworksRequest.newBuilder()
@@ -9060,7 +10150,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbNetworksRequest request =
    *       ListOdbNetworksRequest.newBuilder()
@@ -9086,7 +10176,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the ODB Networks in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOdbNetworks(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists the ODB Networks in a given project and location.
    *
    * <p>Sample code:
    *
@@ -9095,7 +10192,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbNetworksRequest request =
    *       ListOdbNetworksRequest.newBuilder()
@@ -9137,7 +10234,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetworkName name = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]");
    *   OdbNetwork response = oracleDatabaseClient.getOdbNetwork(name);
@@ -9165,7 +10262,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]").toString();
    *   OdbNetwork response = oracleDatabaseClient.getOdbNetwork(name);
@@ -9192,7 +10289,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetOdbNetworkRequest request =
    *       GetOdbNetworkRequest.newBuilder()
@@ -9211,7 +10308,13 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ODB Network.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOdbNetwork(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single ODB Network.
    *
    * <p>Sample code:
    *
@@ -9220,7 +10323,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetOdbNetworkRequest request =
    *       GetOdbNetworkRequest.newBuilder()
@@ -9241,6 +10344,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new ODB Network in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9248,7 +10361,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   OdbNetwork odbNetwork = OdbNetwork.newBuilder().build();
@@ -9264,7 +10377,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param odbNetworkId Required. The ID of the OdbNetwork to create. This value is restricted to
    *     (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The
    *     value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbNetwork, OperationMetadata> createOdbNetworkAsync(
       @Nullable LocationName parent, OdbNetwork odbNetwork, String odbNetworkId) {
@@ -9281,6 +10393,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new ODB Network in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9288,7 +10410,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   OdbNetwork odbNetwork = OdbNetwork.newBuilder().build();
@@ -9304,7 +10426,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param odbNetworkId Required. The ID of the OdbNetwork to create. This value is restricted to
    *     (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The
    *     value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbNetwork, OperationMetadata> createOdbNetworkAsync(
       String parent, OdbNetwork odbNetwork, String odbNetworkId) {
@@ -9321,6 +10442,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new ODB Network in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9328,7 +10459,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbNetworkRequest request =
    *       CreateOdbNetworkRequest.newBuilder()
@@ -9342,7 +10473,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbNetwork, OperationMetadata> createOdbNetworkAsync(
       CreateOdbNetworkRequest request) {
@@ -9351,7 +10481,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ODB Network in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createOdbNetworkAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new ODB Network in a given project and location.
    *
    * <p>Sample code:
    *
@@ -9360,7 +10499,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbNetworkRequest request =
    *       CreateOdbNetworkRequest.newBuilder()
@@ -9383,7 +10522,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ODB Network in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createOdbNetworkAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new ODB Network in a given project and location.
    *
    * <p>Sample code:
    *
@@ -9392,7 +10539,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbNetworkRequest request =
    *       CreateOdbNetworkRequest.newBuilder()
@@ -9416,6 +10563,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` and `service_connectivity_config` of a single OdbNetwork.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9423,7 +10580,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetwork odbNetwork = OdbNetwork.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -9443,7 +10600,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     as an implied field mask equivalent to all fields that are populated (have a non-empty
    *     value). To clear or unset a field, the field must be explicitly specified in the
    *     `update_mask`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbNetwork, OperationMetadata> updateOdbNetworkAsync(
       OdbNetwork odbNetwork, FieldMask updateMask) {
@@ -9459,6 +10615,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` and `service_connectivity_config` of a single OdbNetwork.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9466,7 +10632,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbNetworkRequest request =
    *       UpdateOdbNetworkRequest.newBuilder()
@@ -9479,7 +10645,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbNetwork, OperationMetadata> updateOdbNetworkAsync(
       UpdateOdbNetworkRequest request) {
@@ -9488,7 +10653,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` and `service_connectivity_config` of a single OdbNetwork.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateOdbNetworkAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the `labels` and `service_connectivity_config` of a single OdbNetwork.
    *
    * <p>Sample code:
    *
@@ -9497,7 +10671,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbNetworkRequest request =
    *       UpdateOdbNetworkRequest.newBuilder()
@@ -9519,7 +10693,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` and `service_connectivity_config` of a single OdbNetwork.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateOdbNetworkAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates the `labels` and `service_connectivity_config` of a single OdbNetwork.
    *
    * <p>Sample code:
    *
@@ -9528,7 +10710,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbNetworkRequest request =
    *       UpdateOdbNetworkRequest.newBuilder()
@@ -9551,6 +10733,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single ODB Network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9558,7 +10750,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetworkName name = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]");
    *   oracleDatabaseClient.deleteOdbNetworkAsync(name).get();
@@ -9567,7 +10759,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the resource in the following format:
    *     projects/{project}/locations/{location}/odbNetworks/{odb_network}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOdbNetworkAsync(
       @Nullable OdbNetworkName name) {
@@ -9580,6 +10771,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single ODB Network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9587,7 +10788,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]").toString();
    *   oracleDatabaseClient.deleteOdbNetworkAsync(name).get();
@@ -9596,7 +10797,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the resource in the following format:
    *     projects/{project}/locations/{location}/odbNetworks/{odb_network}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOdbNetworkAsync(String name) {
     DeleteOdbNetworkRequest request = DeleteOdbNetworkRequest.newBuilder().setName(name).build();
@@ -9607,6 +10807,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single ODB Network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9614,7 +10824,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbNetworkRequest request =
    *       DeleteOdbNetworkRequest.newBuilder()
@@ -9626,7 +10836,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOdbNetworkAsync(
       DeleteOdbNetworkRequest request) {
@@ -9635,7 +10844,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ODB Network.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteOdbNetworkAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single ODB Network.
    *
    * <p>Sample code:
    *
@@ -9644,7 +10862,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbNetworkRequest request =
    *       DeleteOdbNetworkRequest.newBuilder()
@@ -9665,7 +10883,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ODB Network.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteOdbNetworkAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single ODB Network.
    *
    * <p>Sample code:
    *
@@ -9674,7 +10900,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbNetworkRequest request =
    *       DeleteOdbNetworkRequest.newBuilder()
@@ -9703,7 +10929,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetworkName parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]");
    *   for (OdbSubnet element : oracleDatabaseClient.listOdbSubnets(parent).iterateAll()) {
@@ -9735,7 +10961,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]").toString();
    *   for (OdbSubnet element : oracleDatabaseClient.listOdbSubnets(parent).iterateAll()) {
@@ -9764,7 +10990,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbSubnetsRequest request =
    *       ListOdbSubnetsRequest.newBuilder()
@@ -9798,7 +11024,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbSubnetsRequest request =
    *       ListOdbSubnetsRequest.newBuilder()
@@ -9824,7 +11050,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the ODB Subnets in a given ODB Network.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOdbSubnets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the ODB Subnets in a given ODB Network.
    *
    * <p>Sample code:
    *
@@ -9833,7 +11066,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbSubnetsRequest request =
    *       ListOdbSubnetsRequest.newBuilder()
@@ -9875,7 +11108,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbSubnetName name =
    *       OdbSubnetName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_SUBNET]");
@@ -9904,7 +11137,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       OdbSubnetName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_SUBNET]").toString();
@@ -9932,7 +11165,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetOdbSubnetRequest request =
    *       GetOdbSubnetRequest.newBuilder()
@@ -9953,7 +11186,13 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ODB Subnet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOdbSubnet(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single ODB Subnet.
    *
    * <p>Sample code:
    *
@@ -9962,7 +11201,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetOdbSubnetRequest request =
    *       GetOdbSubnetRequest.newBuilder()
@@ -9984,6 +11223,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new ODB Subnet in a given ODB Network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -9991,7 +11240,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetworkName parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]");
    *   OdbSubnet odbSubnet = OdbSubnet.newBuilder().build();
@@ -10007,7 +11256,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param odbSubnetId Required. The ID of the OdbSubnet to create. This value is restricted to
    *     (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The
    *     value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbSubnet, OperationMetadata> createOdbSubnetAsync(
       @Nullable OdbNetworkName parent, OdbSubnet odbSubnet, String odbSubnetId) {
@@ -10024,6 +11272,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new ODB Subnet in a given ODB Network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10031,7 +11289,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]").toString();
    *   OdbSubnet odbSubnet = OdbSubnet.newBuilder().build();
@@ -10047,7 +11305,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param odbSubnetId Required. The ID of the OdbSubnet to create. This value is restricted to
    *     (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The
    *     value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbSubnet, OperationMetadata> createOdbSubnetAsync(
       String parent, OdbSubnet odbSubnet, String odbSubnetId) {
@@ -10064,6 +11321,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new ODB Subnet in a given ODB Network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10071,7 +11338,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbSubnetRequest request =
    *       CreateOdbSubnetRequest.newBuilder()
@@ -10085,7 +11352,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbSubnet, OperationMetadata> createOdbSubnetAsync(
       CreateOdbSubnetRequest request) {
@@ -10094,7 +11360,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ODB Subnet in a given ODB Network.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createOdbSubnetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new ODB Subnet in a given ODB Network.
    *
    * <p>Sample code:
    *
@@ -10103,7 +11378,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbSubnetRequest request =
    *       CreateOdbSubnetRequest.newBuilder()
@@ -10126,7 +11401,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ODB Subnet in a given ODB Network.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createOdbSubnetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new ODB Subnet in a given ODB Network.
    *
    * <p>Sample code:
    *
@@ -10135,7 +11418,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbSubnetRequest request =
    *       CreateOdbSubnetRequest.newBuilder()
@@ -10159,6 +11442,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single ODB Subnet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10166,7 +11459,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbSubnet odbSubnet = OdbSubnet.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10184,7 +11477,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     as an implied field mask equivalent to all fields that are populated (have a non-empty
    *     value). To clear or unset a field, the field must be explicitly specified in the
    *     `update_mask`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbSubnet, OperationMetadata> updateOdbSubnetAsync(
       OdbSubnet odbSubnet, FieldMask updateMask) {
@@ -10200,6 +11492,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single ODB Subnet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10207,7 +11509,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbSubnetRequest request =
    *       UpdateOdbSubnetRequest.newBuilder()
@@ -10220,7 +11522,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbSubnet, OperationMetadata> updateOdbSubnetAsync(
       UpdateOdbSubnetRequest request) {
@@ -10229,7 +11530,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single ODB Subnet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateOdbSubnetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the `labels` of a single ODB Subnet.
    *
    * <p>Sample code:
    *
@@ -10238,7 +11548,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbSubnetRequest request =
    *       UpdateOdbSubnetRequest.newBuilder()
@@ -10260,7 +11570,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single ODB Subnet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateOdbSubnetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates the `labels` of a single ODB Subnet.
    *
    * <p>Sample code:
    *
@@ -10269,7 +11587,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbSubnetRequest request =
    *       UpdateOdbSubnetRequest.newBuilder()
@@ -10292,6 +11610,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single ODB Subnet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10299,7 +11627,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbSubnetName name =
    *       OdbSubnetName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_SUBNET]");
@@ -10309,7 +11637,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the resource in the following format:
    *     projects/{project}/locations/{region}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOdbSubnetAsync(
       @Nullable OdbSubnetName name) {
@@ -10322,6 +11649,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single ODB Subnet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10329,7 +11666,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       OdbSubnetName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_SUBNET]").toString();
@@ -10339,7 +11676,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the resource in the following format:
    *     projects/{project}/locations/{region}/odbNetworks/{odb_network}/odbSubnets/{odb_subnet}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOdbSubnetAsync(String name) {
     DeleteOdbSubnetRequest request = DeleteOdbSubnetRequest.newBuilder().setName(name).build();
@@ -10350,6 +11686,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single ODB Subnet.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10357,7 +11703,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbSubnetRequest request =
    *       DeleteOdbSubnetRequest.newBuilder()
@@ -10371,7 +11717,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOdbSubnetAsync(
       DeleteOdbSubnetRequest request) {
@@ -10380,7 +11725,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ODB Subnet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteOdbSubnetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single ODB Subnet.
    *
    * <p>Sample code:
    *
@@ -10389,7 +11743,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbSubnetRequest request =
    *       DeleteOdbSubnetRequest.newBuilder()
@@ -10412,7 +11766,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ODB Subnet.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteOdbSubnetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single ODB Subnet.
    *
    * <p>Sample code:
    *
@@ -10421,7 +11783,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbSubnetRequest request =
    *       DeleteOdbSubnetRequest.newBuilder()
@@ -10452,7 +11814,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetworkName parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]");
    *   for (OdbDnsZone element : oracleDatabaseClient.listOdbDnsZones(parent).iterateAll()) {
@@ -10484,7 +11846,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]").toString();
    *   for (OdbDnsZone element : oracleDatabaseClient.listOdbDnsZones(parent).iterateAll()) {
@@ -10513,7 +11875,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbDnsZonesRequest request =
    *       ListOdbDnsZonesRequest.newBuilder()
@@ -10547,7 +11909,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbDnsZonesRequest request =
    *       ListOdbDnsZonesRequest.newBuilder()
@@ -10573,7 +11935,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the ODB DNS Zones in a given ODB Network.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listOdbDnsZones(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the ODB DNS Zones in a given ODB Network.
    *
    * <p>Sample code:
    *
@@ -10582,7 +11951,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListOdbDnsZonesRequest request =
    *       ListOdbDnsZonesRequest.newBuilder()
@@ -10624,7 +11993,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbDnsZoneName name =
    *       OdbDnsZoneName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_DNS_ZONE]");
@@ -10653,7 +12022,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       OdbDnsZoneName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_DNS_ZONE]")
@@ -10682,7 +12051,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetOdbDnsZoneRequest request =
    *       GetOdbDnsZoneRequest.newBuilder()
@@ -10703,7 +12072,13 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ODB DNS Zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getOdbDnsZone(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single ODB DNS Zone.
    *
    * <p>Sample code:
    *
@@ -10712,7 +12087,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetOdbDnsZoneRequest request =
    *       GetOdbDnsZoneRequest.newBuilder()
@@ -10735,6 +12110,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new ODB DNS Zone in a given ODB Network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10742,7 +12127,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbNetworkName parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]");
    *   OdbDnsZone odbDnsZone = OdbDnsZone.newBuilder().build();
@@ -10758,7 +12143,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param odbDnsZoneId Required. The ID of the OdbDnsZone to create. This value is restricted to
    *     (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The
    *     value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbDnsZone, OperationMetadata> createOdbDnsZoneAsync(
       @Nullable OdbNetworkName parent, OdbDnsZone odbDnsZone, String odbDnsZoneId) {
@@ -10775,6 +12159,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new ODB DNS Zone in a given ODB Network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10782,7 +12176,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = OdbNetworkName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]").toString();
    *   OdbDnsZone odbDnsZone = OdbDnsZone.newBuilder().build();
@@ -10798,7 +12192,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param odbDnsZoneId Required. The ID of the OdbDnsZone to create. This value is restricted to
    *     (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The
    *     value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbDnsZone, OperationMetadata> createOdbDnsZoneAsync(
       String parent, OdbDnsZone odbDnsZone, String odbDnsZoneId) {
@@ -10815,6 +12208,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new ODB DNS Zone in a given ODB Network.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10822,7 +12225,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbDnsZoneRequest request =
    *       CreateOdbDnsZoneRequest.newBuilder()
@@ -10836,7 +12239,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbDnsZone, OperationMetadata> createOdbDnsZoneAsync(
       CreateOdbDnsZoneRequest request) {
@@ -10845,7 +12247,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ODB DNS Zone in a given ODB Network.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createOdbDnsZoneAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new ODB DNS Zone in a given ODB Network.
    *
    * <p>Sample code:
    *
@@ -10854,7 +12265,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbDnsZoneRequest request =
    *       CreateOdbDnsZoneRequest.newBuilder()
@@ -10877,7 +12288,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ODB DNS Zone in a given ODB Network.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createOdbDnsZoneAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new ODB DNS Zone in a given ODB Network.
    *
    * <p>Sample code:
    *
@@ -10886,7 +12305,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateOdbDnsZoneRequest request =
    *       CreateOdbDnsZoneRequest.newBuilder()
@@ -10910,6 +12329,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single ODB DNS Zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10917,7 +12346,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbDnsZone odbDnsZone = OdbDnsZone.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -10936,7 +12365,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     as an implied field mask equivalent to all fields that are populated (have a non-empty
    *     value). To clear or unset a field, the field must be explicitly specified in the
    *     `update_mask`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbDnsZone, OperationMetadata> updateOdbDnsZoneAsync(
       OdbDnsZone odbDnsZone, FieldMask updateMask) {
@@ -10952,6 +12380,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single ODB DNS Zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -10959,7 +12397,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbDnsZoneRequest request =
    *       UpdateOdbDnsZoneRequest.newBuilder()
@@ -10972,7 +12410,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<OdbDnsZone, OperationMetadata> updateOdbDnsZoneAsync(
       UpdateOdbDnsZoneRequest request) {
@@ -10981,7 +12418,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single ODB DNS Zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateOdbDnsZoneAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the `labels` of a single ODB DNS Zone.
    *
    * <p>Sample code:
    *
@@ -10990,7 +12436,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbDnsZoneRequest request =
    *       UpdateOdbDnsZoneRequest.newBuilder()
@@ -11012,7 +12458,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single ODB DNS Zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateOdbDnsZoneAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates the `labels` of a single ODB DNS Zone.
    *
    * <p>Sample code:
    *
@@ -11021,7 +12475,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateOdbDnsZoneRequest request =
    *       UpdateOdbDnsZoneRequest.newBuilder()
@@ -11044,6 +12498,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single ODB DNS Zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11051,7 +12515,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   OdbDnsZoneName name =
    *       OdbDnsZoneName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_DNS_ZONE]");
@@ -11061,7 +12525,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the resource in the following format:
    *     projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbDnsZones/{odb_dns_zone}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOdbDnsZoneAsync(
       @Nullable OdbDnsZoneName name) {
@@ -11074,6 +12537,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single ODB DNS Zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11081,7 +12554,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       OdbDnsZoneName.of("[PROJECT]", "[LOCATION]", "[ODB_NETWORK]", "[ODB_DNS_ZONE]")
@@ -11092,7 +12565,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the resource in the following format:
    *     projects/{project}/locations/{location}/odbNetworks/{odb_network}/odbDnsZones/{odb_dns_zone}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOdbDnsZoneAsync(String name) {
     DeleteOdbDnsZoneRequest request = DeleteOdbDnsZoneRequest.newBuilder().setName(name).build();
@@ -11103,6 +12575,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single ODB DNS Zone.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11110,7 +12592,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbDnsZoneRequest request =
    *       DeleteOdbDnsZoneRequest.newBuilder()
@@ -11124,7 +12606,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteOdbDnsZoneAsync(
       DeleteOdbDnsZoneRequest request) {
@@ -11133,7 +12614,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ODB DNS Zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteOdbDnsZoneAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single ODB DNS Zone.
    *
    * <p>Sample code:
    *
@@ -11142,7 +12632,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbDnsZoneRequest request =
    *       DeleteOdbDnsZoneRequest.newBuilder()
@@ -11165,7 +12655,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ODB DNS Zone.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteOdbDnsZoneAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single ODB DNS Zone.
    *
    * <p>Sample code:
    *
@@ -11174,7 +12672,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteOdbDnsZoneRequest request =
    *       DeleteOdbDnsZoneRequest.newBuilder()
@@ -11205,7 +12703,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ExadbVmCluster element : oracleDatabaseClient.listExadbVmClusters(parent).iterateAll()) {
@@ -11237,7 +12735,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ExadbVmCluster element : oracleDatabaseClient.listExadbVmClusters(parent).iterateAll()) {
@@ -11267,7 +12765,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListExadbVmClustersRequest request =
    *       ListExadbVmClustersRequest.newBuilder()
@@ -11303,7 +12801,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListExadbVmClustersRequest request =
    *       ListExadbVmClustersRequest.newBuilder()
@@ -11329,7 +12827,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the Exadb (Exascale) VM Clusters for the given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listExadbVmClusters(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the Exadb (Exascale) VM Clusters for the given project and location.
    *
    * <p>Sample code:
    *
@@ -11338,7 +12843,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListExadbVmClustersRequest request =
    *       ListExadbVmClustersRequest.newBuilder()
@@ -11380,7 +12885,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmClusterName name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]");
@@ -11411,7 +12916,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]").toString();
@@ -11439,7 +12944,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetExadbVmClusterRequest request =
    *       GetExadbVmClusterRequest.newBuilder()
@@ -11459,7 +12964,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Exadb (Exascale) VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getExadbVmCluster(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single Exadb (Exascale) VM Cluster.
    *
    * <p>Sample code:
    *
@@ -11468,7 +12980,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetExadbVmClusterRequest request =
    *       GetExadbVmClusterRequest.newBuilder()
@@ -11490,6 +13002,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new Exadb (Exascale) VM Cluster resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11497,7 +13019,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ExadbVmCluster exadbVmCluster = ExadbVmCluster.newBuilder().build();
@@ -11515,7 +13037,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param exadbVmClusterId Required. The ID of the ExadbVmCluster to create. This value is
    *     restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in
    *     length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata> createExadbVmClusterAsync(
       @Nullable LocationName parent, ExadbVmCluster exadbVmCluster, String exadbVmClusterId) {
@@ -11532,6 +13053,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new Exadb (Exascale) VM Cluster resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11539,7 +13070,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ExadbVmCluster exadbVmCluster = ExadbVmCluster.newBuilder().build();
@@ -11557,7 +13088,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param exadbVmClusterId Required. The ID of the ExadbVmCluster to create. This value is
    *     restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in
    *     length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata> createExadbVmClusterAsync(
       String parent, ExadbVmCluster exadbVmCluster, String exadbVmClusterId) {
@@ -11574,6 +13104,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new Exadb (Exascale) VM Cluster resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11581,7 +13121,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateExadbVmClusterRequest request =
    *       CreateExadbVmClusterRequest.newBuilder()
@@ -11595,7 +13135,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata> createExadbVmClusterAsync(
       CreateExadbVmClusterRequest request) {
@@ -11604,7 +13143,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Exadb (Exascale) VM Cluster resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createExadbVmClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new Exadb (Exascale) VM Cluster resource.
    *
    * <p>Sample code:
    *
@@ -11613,7 +13161,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateExadbVmClusterRequest request =
    *       CreateExadbVmClusterRequest.newBuilder()
@@ -11636,7 +13184,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Exadb (Exascale) VM Cluster resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createExadbVmClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new Exadb (Exascale) VM Cluster resource.
    *
    * <p>Sample code:
    *
@@ -11645,7 +13201,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateExadbVmClusterRequest request =
    *       CreateExadbVmClusterRequest.newBuilder()
@@ -11670,6 +13226,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single Exadb (Exascale) VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11677,7 +13243,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmClusterName name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]");
@@ -11687,7 +13253,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the ExadbVmCluster in the following format:
    *     projects/{project}/locations/{location}/exadbVmClusters/{exadb_vm_cluster}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExadbVmClusterAsync(
       @Nullable ExadbVmClusterName name) {
@@ -11702,6 +13267,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single Exadb (Exascale) VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11709,7 +13284,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]").toString();
@@ -11719,7 +13294,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the ExadbVmCluster in the following format:
    *     projects/{project}/locations/{location}/exadbVmClusters/{exadb_vm_cluster}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExadbVmClusterAsync(String name) {
     DeleteExadbVmClusterRequest request =
@@ -11731,6 +13305,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single Exadb (Exascale) VM Cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11738,7 +13322,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteExadbVmClusterRequest request =
    *       DeleteExadbVmClusterRequest.newBuilder()
@@ -11751,7 +13335,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExadbVmClusterAsync(
       DeleteExadbVmClusterRequest request) {
@@ -11760,7 +13343,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Exadb (Exascale) VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteExadbVmClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single Exadb (Exascale) VM Cluster.
    *
    * <p>Sample code:
    *
@@ -11769,7 +13361,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteExadbVmClusterRequest request =
    *       DeleteExadbVmClusterRequest.newBuilder()
@@ -11791,7 +13383,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single Exadb (Exascale) VM Cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteExadbVmClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single Exadb (Exascale) VM Cluster.
    *
    * <p>Sample code:
    *
@@ -11800,7 +13400,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteExadbVmClusterRequest request =
    *       DeleteExadbVmClusterRequest.newBuilder()
@@ -11825,6 +13425,16 @@ public class OracleDatabaseClient implements BackgroundResource {
    * Updates a single Exadb (Exascale) VM Cluster. To add virtual machines to existing exadb vm
    * cluster, only pass the node count.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11832,7 +13442,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmCluster exadbVmCluster = ExadbVmCluster.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -11851,7 +13461,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     treats this as an implied field mask equivalent to all fields that are populated (have a
    *     non-empty value). To clear or unset a field, the field must be explicitly specified in the
    *     `update_mask`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata> updateExadbVmClusterAsync(
       ExadbVmCluster exadbVmCluster, FieldMask updateMask) {
@@ -11868,6 +13477,16 @@ public class OracleDatabaseClient implements BackgroundResource {
    * Updates a single Exadb (Exascale) VM Cluster. To add virtual machines to existing exadb vm
    * cluster, only pass the node count.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11875,7 +13494,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateExadbVmClusterRequest request =
    *       UpdateExadbVmClusterRequest.newBuilder()
@@ -11888,7 +13507,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata> updateExadbVmClusterAsync(
       UpdateExadbVmClusterRequest request) {
@@ -11897,7 +13515,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a single Exadb (Exascale) VM Cluster. To add virtual machines to existing exadb vm
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateExadbVmClusterAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a single Exadb (Exascale) VM Cluster. To add virtual machines to existing exadb vm
    * cluster, only pass the node count.
    *
    * <p>Sample code:
@@ -11907,7 +13534,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateExadbVmClusterRequest request =
    *       UpdateExadbVmClusterRequest.newBuilder()
@@ -11929,7 +13556,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a single Exadb (Exascale) VM Cluster. To add virtual machines to existing exadb vm
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateExadbVmClusterAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates a single Exadb (Exascale) VM Cluster. To add virtual machines to existing exadb vm
    * cluster, only pass the node count.
    *
    * <p>Sample code:
@@ -11939,7 +13574,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateExadbVmClusterRequest request =
    *       UpdateExadbVmClusterRequest.newBuilder()
@@ -11963,6 +13598,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Removes virtual machines from an existing exadb vm cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -11970,7 +13615,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExadbVmClusterName name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]");
@@ -11984,7 +13629,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/exadbVmClusters/{exadb_vm_cluster}.
    * @param hostnames Required. The list of host names of db nodes to be removed from the
    *     ExadbVmCluster.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata>
       removeVirtualMachineExadbVmClusterAsync(
@@ -12001,6 +13645,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Removes virtual machines from an existing exadb vm cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12008,7 +13662,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExadbVmClusterName.of("[PROJECT]", "[LOCATION]", "[EXADB_VM_CLUSTER]").toString();
@@ -12022,7 +13676,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     projects/{project}/locations/{location}/exadbVmClusters/{exadb_vm_cluster}.
    * @param hostnames Required. The list of host names of db nodes to be removed from the
    *     ExadbVmCluster.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata>
       removeVirtualMachineExadbVmClusterAsync(String name, List<String> hostnames) {
@@ -12038,6 +13691,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Removes virtual machines from an existing exadb vm cluster.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12045,7 +13708,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RemoveVirtualMachineExadbVmClusterRequest request =
    *       RemoveVirtualMachineExadbVmClusterRequest.newBuilder()
@@ -12060,7 +13723,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExadbVmCluster, OperationMetadata>
       removeVirtualMachineExadbVmClusterAsync(RemoveVirtualMachineExadbVmClusterRequest request) {
@@ -12069,7 +13731,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes virtual machines from an existing exadb vm cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code removeVirtualMachineExadbVmClusterAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Removes virtual machines from an existing exadb vm cluster.
    *
    * <p>Sample code:
    *
@@ -12078,7 +13749,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RemoveVirtualMachineExadbVmClusterRequest request =
    *       RemoveVirtualMachineExadbVmClusterRequest.newBuilder()
@@ -12104,7 +13775,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes virtual machines from an existing exadb vm cluster.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code removeVirtualMachineExadbVmClusterAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Removes virtual machines from an existing exadb vm cluster.
    *
    * <p>Sample code:
    *
@@ -12113,7 +13793,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   RemoveVirtualMachineExadbVmClusterRequest request =
    *       RemoveVirtualMachineExadbVmClusterRequest.newBuilder()
@@ -12145,7 +13825,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (ExascaleDbStorageVault element :
@@ -12179,7 +13859,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (ExascaleDbStorageVault element :
@@ -12210,7 +13890,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListExascaleDbStorageVaultsRequest request =
    *       ListExascaleDbStorageVaultsRequest.newBuilder()
@@ -12246,7 +13926,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListExascaleDbStorageVaultsRequest request =
    *       ListExascaleDbStorageVaultsRequest.newBuilder()
@@ -12273,7 +13953,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the ExascaleDB Storage Vaults for the given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listExascaleDbStorageVaults(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the ExascaleDB Storage Vaults for the given project and location.
    *
    * <p>Sample code:
    *
@@ -12282,7 +13969,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListExascaleDbStorageVaultsRequest request =
    *       ListExascaleDbStorageVaultsRequest.newBuilder()
@@ -12325,7 +14012,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExascaleDbStorageVaultName name =
    *       ExascaleDbStorageVaultName.of("[PROJECT]", "[LOCATION]", "[EXASCALE_DB_STORAGE_VAULT]");
@@ -12357,7 +14044,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExascaleDbStorageVaultName.of("[PROJECT]", "[LOCATION]", "[EXASCALE_DB_STORAGE_VAULT]")
@@ -12387,7 +14074,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetExascaleDbStorageVaultRequest request =
    *       GetExascaleDbStorageVaultRequest.newBuilder()
@@ -12410,7 +14097,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single ExascaleDB Storage Vault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getExascaleDbStorageVault(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single ExascaleDB Storage Vault.
    *
    * <p>Sample code:
    *
@@ -12419,7 +14113,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetExascaleDbStorageVaultRequest request =
    *       GetExascaleDbStorageVaultRequest.newBuilder()
@@ -12444,6 +14138,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new ExascaleDB Storage Vault resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12451,7 +14155,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   ExascaleDbStorageVault exascaleDbStorageVault = ExascaleDbStorageVault.newBuilder().build();
@@ -12470,7 +14174,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param exascaleDbStorageVaultId Required. The ID of the ExascaleDbStorageVault to create. This
    *     value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63
    *     characters in length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExascaleDbStorageVault, OperationMetadata>
       createExascaleDbStorageVaultAsync(
@@ -12490,6 +14193,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new ExascaleDB Storage Vault resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12497,7 +14210,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   ExascaleDbStorageVault exascaleDbStorageVault = ExascaleDbStorageVault.newBuilder().build();
@@ -12516,7 +14229,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param exascaleDbStorageVaultId Required. The ID of the ExascaleDbStorageVault to create. This
    *     value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63
    *     characters in length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExascaleDbStorageVault, OperationMetadata>
       createExascaleDbStorageVaultAsync(
@@ -12536,6 +14248,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new ExascaleDB Storage Vault resource.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12543,7 +14265,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateExascaleDbStorageVaultRequest request =
    *       CreateExascaleDbStorageVaultRequest.newBuilder()
@@ -12558,7 +14280,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExascaleDbStorageVault, OperationMetadata>
       createExascaleDbStorageVaultAsync(CreateExascaleDbStorageVaultRequest request) {
@@ -12567,7 +14288,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ExascaleDB Storage Vault resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createExascaleDbStorageVaultAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new ExascaleDB Storage Vault resource.
    *
    * <p>Sample code:
    *
@@ -12576,7 +14306,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateExascaleDbStorageVaultRequest request =
    *       CreateExascaleDbStorageVaultRequest.newBuilder()
@@ -12600,7 +14330,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new ExascaleDB Storage Vault resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createExascaleDbStorageVaultAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new ExascaleDB Storage Vault resource.
    *
    * <p>Sample code:
    *
@@ -12609,7 +14348,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateExascaleDbStorageVaultRequest request =
    *       CreateExascaleDbStorageVaultRequest.newBuilder()
@@ -12634,6 +14373,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single ExascaleDbStorageVault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12641,7 +14390,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExascaleDbStorageVault exascaleDbStorageVault = ExascaleDbStorageVault.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -12662,7 +14411,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     treats this as an implied field mask equivalent to all fields that are populated (have a
    *     non-empty value). To clear or unset a field, the field must be explicitly specified in the
    *     `update_mask`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExascaleDbStorageVault, OperationMetadata>
       updateExascaleDbStorageVaultAsync(
@@ -12679,6 +14427,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single ExascaleDbStorageVault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12686,7 +14444,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateExascaleDbStorageVaultRequest request =
    *       UpdateExascaleDbStorageVaultRequest.newBuilder()
@@ -12700,7 +14458,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ExascaleDbStorageVault, OperationMetadata>
       updateExascaleDbStorageVaultAsync(UpdateExascaleDbStorageVaultRequest request) {
@@ -12709,7 +14466,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single ExascaleDbStorageVault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateExascaleDbStorageVaultAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the `labels` of a single ExascaleDbStorageVault.
    *
    * <p>Sample code:
    *
@@ -12718,7 +14484,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateExascaleDbStorageVaultRequest request =
    *       UpdateExascaleDbStorageVaultRequest.newBuilder()
@@ -12741,7 +14507,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single ExascaleDbStorageVault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateExascaleDbStorageVaultAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates the `labels` of a single ExascaleDbStorageVault.
    *
    * <p>Sample code:
    *
@@ -12750,7 +14525,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateExascaleDbStorageVaultRequest request =
    *       UpdateExascaleDbStorageVaultRequest.newBuilder()
@@ -12774,6 +14549,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single ExascaleDB Storage Vault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12781,7 +14566,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExascaleDbStorageVaultName name =
    *       ExascaleDbStorageVaultName.of("[PROJECT]", "[LOCATION]", "[EXASCALE_DB_STORAGE_VAULT]");
@@ -12791,7 +14576,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the ExascaleDbStorageVault in the following format:
    *     projects/{project}/locations/{location}/exascaleDbStorageVaults/{exascale_db_storage_vault}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExascaleDbStorageVaultAsync(
       @Nullable ExascaleDbStorageVaultName name) {
@@ -12806,6 +14590,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single ExascaleDB Storage Vault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12813,7 +14607,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       ExascaleDbStorageVaultName.of("[PROJECT]", "[LOCATION]", "[EXASCALE_DB_STORAGE_VAULT]")
@@ -12824,7 +14618,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the ExascaleDbStorageVault in the following format:
    *     projects/{project}/locations/{location}/exascaleDbStorageVaults/{exascale_db_storage_vault}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExascaleDbStorageVaultAsync(
       String name) {
@@ -12837,6 +14630,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single ExascaleDB Storage Vault.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -12844,7 +14647,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteExascaleDbStorageVaultRequest request =
    *       DeleteExascaleDbStorageVaultRequest.newBuilder()
@@ -12859,7 +14662,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteExascaleDbStorageVaultAsync(
       DeleteExascaleDbStorageVaultRequest request) {
@@ -12868,7 +14670,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ExascaleDB Storage Vault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteExascaleDbStorageVaultAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single ExascaleDB Storage Vault.
    *
    * <p>Sample code:
    *
@@ -12877,7 +14688,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteExascaleDbStorageVaultRequest request =
    *       DeleteExascaleDbStorageVaultRequest.newBuilder()
@@ -12901,7 +14712,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single ExascaleDB Storage Vault.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteExascaleDbStorageVaultAsync(...)} on this
+   * client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single ExascaleDB Storage Vault.
    *
    * <p>Sample code:
    *
@@ -12910,7 +14730,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteExascaleDbStorageVaultRequest request =
    *       DeleteExascaleDbStorageVaultRequest.newBuilder()
@@ -12943,7 +14763,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DbSystemInitialStorageSize element :
@@ -12977,7 +14797,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DbSystemInitialStorageSize element :
@@ -13009,7 +14829,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemInitialStorageSizesRequest request =
    *       ListDbSystemInitialStorageSizesRequest.newBuilder()
@@ -13043,7 +14863,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemInitialStorageSizesRequest request =
    *       ListDbSystemInitialStorageSizesRequest.newBuilder()
@@ -13068,7 +14888,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the DbSystemInitialStorageSizes for the given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDbSystemInitialStorageSizes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the DbSystemInitialStorageSizes for the given project and location.
    *
    * <p>Sample code:
    *
@@ -13077,7 +14904,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemInitialStorageSizesRequest request =
    *       ListDbSystemInitialStorageSizesRequest.newBuilder()
@@ -13118,7 +14945,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DbSystemComputePerformance element :
@@ -13152,7 +14979,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DbSystemComputePerformance element :
@@ -13184,7 +15011,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemComputePerformancesRequest request =
    *       ListDbSystemComputePerformancesRequest.newBuilder()
@@ -13219,7 +15046,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemComputePerformancesRequest request =
    *       ListDbSystemComputePerformancesRequest.newBuilder()
@@ -13245,7 +15072,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the DbSystemComputePerformances for the given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDbSystemComputePerformances(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the DbSystemComputePerformances for the given project and location.
    *
    * <p>Sample code:
    *
@@ -13254,7 +15088,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemComputePerformancesRequest request =
    *       ListDbSystemComputePerformancesRequest.newBuilder()
@@ -13296,7 +15130,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Database element : oracleDatabaseClient.listDatabases(parent).iterateAll()) {
@@ -13328,7 +15162,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Database element : oracleDatabaseClient.listDatabases(parent).iterateAll()) {
@@ -13357,7 +15191,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -13390,7 +15224,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -13415,7 +15249,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the Databases for the given project, location and DbSystem.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDatabases(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the Databases for the given project, location and DbSystem.
    *
    * <p>Sample code:
    *
@@ -13424,7 +15265,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabasesRequest request =
    *       ListDatabasesRequest.newBuilder()
@@ -13463,7 +15304,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DatabaseName name = DatabaseName.of("[PROJECT]", "[LOCATION]", "[DATABASE]");
    *   Database response = oracleDatabaseClient.getDatabase(name);
@@ -13491,7 +15332,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name = DatabaseName.of("[PROJECT]", "[LOCATION]", "[DATABASE]").toString();
    *   Database response = oracleDatabaseClient.getDatabase(name);
@@ -13518,7 +15359,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetDatabaseRequest request =
    *       GetDatabaseRequest.newBuilder()
@@ -13537,7 +15378,13 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDatabase(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single Database.
    *
    * <p>Sample code:
    *
@@ -13546,7 +15393,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetDatabaseRequest request =
    *       GetDatabaseRequest.newBuilder()
@@ -13573,7 +15420,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (PluggableDatabase element :
@@ -13607,7 +15454,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (PluggableDatabase element :
@@ -13638,7 +15485,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListPluggableDatabasesRequest request =
    *       ListPluggableDatabasesRequest.newBuilder()
@@ -13673,7 +15520,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListPluggableDatabasesRequest request =
    *       ListPluggableDatabasesRequest.newBuilder()
@@ -13698,7 +15545,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the PluggableDatabases for the given project, location and Container Database.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listPluggableDatabases(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the PluggableDatabases for the given project, location and Container Database.
    *
    * <p>Sample code:
    *
@@ -13707,7 +15561,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListPluggableDatabasesRequest request =
    *       ListPluggableDatabasesRequest.newBuilder()
@@ -13748,7 +15602,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   PluggableDatabaseName name =
    *       PluggableDatabaseName.of("[PROJECT]", "[LOCATION]", "[PLUGGABLE_DATABASE]");
@@ -13779,7 +15633,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       PluggableDatabaseName.of("[PROJECT]", "[LOCATION]", "[PLUGGABLE_DATABASE]").toString();
@@ -13808,7 +15662,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetPluggableDatabaseRequest request =
    *       GetPluggableDatabaseRequest.newBuilder()
@@ -13829,7 +15683,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single PluggableDatabase.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getPluggableDatabase(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single PluggableDatabase.
    *
    * <p>Sample code:
    *
@@ -13838,7 +15699,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetPluggableDatabaseRequest request =
    *       GetPluggableDatabaseRequest.newBuilder()
@@ -13869,7 +15730,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DbSystem element : oracleDatabaseClient.listDbSystems(parent).iterateAll()) {
@@ -13901,7 +15762,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DbSystem element : oracleDatabaseClient.listDbSystems(parent).iterateAll()) {
@@ -13930,7 +15791,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemsRequest request =
    *       ListDbSystemsRequest.newBuilder()
@@ -13964,7 +15825,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemsRequest request =
    *       ListDbSystemsRequest.newBuilder()
@@ -13990,7 +15851,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the DbSystems for the given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDbSystems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the DbSystems for the given project and location.
    *
    * <p>Sample code:
    *
@@ -13999,7 +15867,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbSystemsRequest request =
    *       ListDbSystemsRequest.newBuilder()
@@ -14039,7 +15907,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DbSystemName name = DbSystemName.of("[PROJECT]", "[LOCATION]", "[DB_SYSTEM]");
    *   DbSystem response = oracleDatabaseClient.getDbSystem(name);
@@ -14067,7 +15935,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name = DbSystemName.of("[PROJECT]", "[LOCATION]", "[DB_SYSTEM]").toString();
    *   DbSystem response = oracleDatabaseClient.getDbSystem(name);
@@ -14094,7 +15962,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetDbSystemRequest request =
    *       GetDbSystemRequest.newBuilder()
@@ -14113,7 +15981,13 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single DbSystem.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDbSystem(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single DbSystem.
    *
    * <p>Sample code:
    *
@@ -14122,7 +15996,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetDbSystemRequest request =
    *       GetDbSystemRequest.newBuilder()
@@ -14142,6 +16016,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new DbSystem in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -14149,7 +16033,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DbSystem dbSystem = DbSystem.newBuilder().build();
@@ -14165,7 +16049,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param dbSystemId Required. The ID of the DbSystem to create. This value is restricted to
    *     (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The
    *     value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DbSystem, OperationMetadata> createDbSystemAsync(
       @Nullable LocationName parent, DbSystem dbSystem, String dbSystemId) {
@@ -14182,6 +16065,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new DbSystem in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -14189,7 +16082,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DbSystem dbSystem = DbSystem.newBuilder().build();
@@ -14205,7 +16098,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param dbSystemId Required. The ID of the DbSystem to create. This value is restricted to
    *     (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in length. The
    *     value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DbSystem, OperationMetadata> createDbSystemAsync(
       String parent, DbSystem dbSystem, String dbSystemId) {
@@ -14222,6 +16114,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new DbSystem in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -14229,7 +16131,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateDbSystemRequest request =
    *       CreateDbSystemRequest.newBuilder()
@@ -14243,7 +16145,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DbSystem, OperationMetadata> createDbSystemAsync(
       CreateDbSystemRequest request) {
@@ -14252,7 +16153,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DbSystem in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDbSystemAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new DbSystem in a given project and location.
    *
    * <p>Sample code:
    *
@@ -14261,7 +16171,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateDbSystemRequest request =
    *       CreateDbSystemRequest.newBuilder()
@@ -14284,7 +16194,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DbSystem in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDbSystemAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new DbSystem in a given project and location.
    *
    * <p>Sample code:
    *
@@ -14293,7 +16211,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateDbSystemRequest request =
    *       CreateDbSystemRequest.newBuilder()
@@ -14317,6 +16235,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single DbSystem.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -14324,7 +16252,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DbSystem dbSystem = DbSystem.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -14342,7 +16270,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     field specified in the mask is updated. If a mask isn't provided, the service treats this
    *     as an implied field mask equivalent to all fields that are populated (have a non-empty
    *     value).
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DbSystem, OperationMetadata> updateDbSystemAsync(
       DbSystem dbSystem, FieldMask updateMask) {
@@ -14355,6 +16282,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single DbSystem.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -14362,7 +16299,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateDbSystemRequest request =
    *       UpdateDbSystemRequest.newBuilder()
@@ -14375,7 +16312,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DbSystem, OperationMetadata> updateDbSystemAsync(
       UpdateDbSystemRequest request) {
@@ -14384,7 +16320,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single DbSystem.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDbSystemAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the `labels` of a single DbSystem.
    *
    * <p>Sample code:
    *
@@ -14393,7 +16338,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateDbSystemRequest request =
    *       UpdateDbSystemRequest.newBuilder()
@@ -14415,7 +16360,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single DbSystem.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDbSystemAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates the `labels` of a single DbSystem.
    *
    * <p>Sample code:
    *
@@ -14424,7 +16377,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateDbSystemRequest request =
    *       UpdateDbSystemRequest.newBuilder()
@@ -14447,6 +16400,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single DbSystem.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -14454,7 +16417,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DbSystemName name = DbSystemName.of("[PROJECT]", "[LOCATION]", "[DB_SYSTEM]");
    *   oracleDatabaseClient.deleteDbSystemAsync(name).get();
@@ -14463,7 +16426,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the DbSystem in the following format:
    *     projects/{project}/locations/{location}/dbSystems/{db_system}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDbSystemAsync(
       @Nullable DbSystemName name) {
@@ -14476,6 +16438,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single DbSystem.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -14483,7 +16455,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name = DbSystemName.of("[PROJECT]", "[LOCATION]", "[DB_SYSTEM]").toString();
    *   oracleDatabaseClient.deleteDbSystemAsync(name).get();
@@ -14492,7 +16464,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the DbSystem in the following format:
    *     projects/{project}/locations/{location}/dbSystems/{db_system}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDbSystemAsync(String name) {
     DeleteDbSystemRequest request = DeleteDbSystemRequest.newBuilder().setName(name).build();
@@ -14503,6 +16474,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single DbSystem.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -14510,7 +16491,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteDbSystemRequest request =
    *       DeleteDbSystemRequest.newBuilder()
@@ -14522,7 +16503,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDbSystemAsync(
       DeleteDbSystemRequest request) {
@@ -14531,7 +16511,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DbSystem.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDbSystemAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single DbSystem.
    *
    * <p>Sample code:
    *
@@ -14540,7 +16529,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteDbSystemRequest request =
    *       DeleteDbSystemRequest.newBuilder()
@@ -14561,7 +16550,15 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DbSystem.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDbSystemAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single DbSystem.
    *
    * <p>Sample code:
    *
@@ -14570,7 +16567,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteDbSystemRequest request =
    *       DeleteDbSystemRequest.newBuilder()
@@ -14599,7 +16596,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateDeployment element :
@@ -14633,7 +16630,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateDeployment element :
@@ -14664,7 +16661,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentsRequest request =
    *       ListGoldengateDeploymentsRequest.newBuilder()
@@ -14700,7 +16697,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentsRequest request =
    *       ListGoldengateDeploymentsRequest.newBuilder()
@@ -14727,7 +16724,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the GoldengateDeployments for the given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGoldengateDeployments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the GoldengateDeployments for the given project and location.
    *
    * <p>Sample code:
    *
@@ -14736,7 +16740,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentsRequest request =
    *       ListGoldengateDeploymentsRequest.newBuilder()
@@ -14778,7 +16782,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateDeploymentName name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]");
@@ -14810,7 +16814,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]")
@@ -14840,7 +16844,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetGoldengateDeploymentRequest request =
    *       GetGoldengateDeploymentRequest.newBuilder()
@@ -14862,7 +16866,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single GoldengateDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGoldengateDeployment(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single GoldengateDeployment.
    *
    * <p>Sample code:
    *
@@ -14871,7 +16882,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetGoldengateDeploymentRequest request =
    *       GetGoldengateDeploymentRequest.newBuilder()
@@ -14895,6 +16906,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new GoldengateDeployment in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -14902,7 +16923,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   GoldengateDeployment goldengateDeployment = GoldengateDeployment.newBuilder().build();
@@ -14920,7 +16941,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param goldengateDeploymentId Required. The ID of the GoldengateDeployment to create. This
    *     value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63
    *     characters in length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateDeployment, OperationMetadata>
       createGoldengateDeploymentAsync(
@@ -14940,6 +16960,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new GoldengateDeployment in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -14947,7 +16977,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   GoldengateDeployment goldengateDeployment = GoldengateDeployment.newBuilder().build();
@@ -14965,7 +16995,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param goldengateDeploymentId Required. The ID of the GoldengateDeployment to create. This
    *     value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63
    *     characters in length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateDeployment, OperationMetadata>
       createGoldengateDeploymentAsync(
@@ -14983,6 +17012,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new GoldengateDeployment in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -14990,7 +17029,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateDeploymentRequest request =
    *       CreateGoldengateDeploymentRequest.newBuilder()
@@ -15005,7 +17044,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateDeployment, OperationMetadata>
       createGoldengateDeploymentAsync(CreateGoldengateDeploymentRequest request) {
@@ -15014,7 +17052,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new GoldengateDeployment in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createGoldengateDeploymentAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new GoldengateDeployment in a given project and location.
    *
    * <p>Sample code:
    *
@@ -15023,7 +17070,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateDeploymentRequest request =
    *       CreateGoldengateDeploymentRequest.newBuilder()
@@ -15047,7 +17094,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new GoldengateDeployment in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createGoldengateDeploymentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new GoldengateDeployment in a given project and location.
    *
    * <p>Sample code:
    *
@@ -15056,7 +17112,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateDeploymentRequest request =
    *       CreateGoldengateDeploymentRequest.newBuilder()
@@ -15081,6 +17137,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single GoldengateDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -15088,7 +17154,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateDeployment goldengateDeployment = GoldengateDeployment.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -15109,7 +17175,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     treats this as an implied field mask equivalent to all fields that are populated (have a
    *     non-empty value). To clear or unset a field, the field must be explicitly specified in the
    *     `update_mask`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateDeployment, OperationMetadata>
       updateGoldengateDeploymentAsync(
@@ -15126,6 +17191,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single GoldengateDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -15133,7 +17208,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateDeploymentRequest request =
    *       UpdateGoldengateDeploymentRequest.newBuilder()
@@ -15147,7 +17222,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateDeployment, OperationMetadata>
       updateGoldengateDeploymentAsync(UpdateGoldengateDeploymentRequest request) {
@@ -15156,7 +17230,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single GoldengateDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateGoldengateDeploymentAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the `labels` of a single GoldengateDeployment.
    *
    * <p>Sample code:
    *
@@ -15165,7 +17248,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateDeploymentRequest request =
    *       UpdateGoldengateDeploymentRequest.newBuilder()
@@ -15188,7 +17271,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single GoldengateDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateGoldengateDeploymentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates the `labels` of a single GoldengateDeployment.
    *
    * <p>Sample code:
    *
@@ -15197,7 +17289,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateDeploymentRequest request =
    *       UpdateGoldengateDeploymentRequest.newBuilder()
@@ -15221,6 +17313,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single GoldengateDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -15228,7 +17330,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateDeploymentName name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]");
@@ -15238,7 +17340,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the GoldengateDeployment in the following format:
    *     projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGoldengateDeploymentAsync(
       @Nullable GoldengateDeploymentName name) {
@@ -15253,6 +17354,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single GoldengateDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -15260,7 +17371,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]")
@@ -15271,7 +17382,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the GoldengateDeployment in the following format:
    *     projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGoldengateDeploymentAsync(
       String name) {
@@ -15284,6 +17394,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single GoldengateDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -15291,7 +17411,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateDeploymentRequest request =
    *       DeleteGoldengateDeploymentRequest.newBuilder()
@@ -15305,7 +17425,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGoldengateDeploymentAsync(
       DeleteGoldengateDeploymentRequest request) {
@@ -15314,7 +17433,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single GoldengateDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteGoldengateDeploymentAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single GoldengateDeployment.
    *
    * <p>Sample code:
    *
@@ -15323,7 +17451,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateDeploymentRequest request =
    *       DeleteGoldengateDeploymentRequest.newBuilder()
@@ -15346,7 +17474,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single GoldengateDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteGoldengateDeploymentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single GoldengateDeployment.
    *
    * <p>Sample code:
    *
@@ -15355,7 +17492,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateDeploymentRequest request =
    *       DeleteGoldengateDeploymentRequest.newBuilder()
@@ -15380,6 +17517,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Stops a single GoldengateDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -15387,7 +17534,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateDeploymentName name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]");
@@ -15398,7 +17545,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Goldengate Deployment in the following format:
    *     projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateDeployment, OperationMetadata>
       stopGoldengateDeploymentAsync(@Nullable GoldengateDeploymentName name) {
@@ -15413,6 +17559,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Stops a single GoldengateDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -15420,7 +17576,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]")
@@ -15432,7 +17588,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Goldengate Deployment in the following format:
    *     projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateDeployment, OperationMetadata>
       stopGoldengateDeploymentAsync(String name) {
@@ -15445,6 +17600,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Stops a single GoldengateDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -15452,7 +17617,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StopGoldengateDeploymentRequest request =
    *       StopGoldengateDeploymentRequest.newBuilder()
@@ -15466,7 +17631,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateDeployment, OperationMetadata>
       stopGoldengateDeploymentAsync(StopGoldengateDeploymentRequest request) {
@@ -15475,7 +17639,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops a single GoldengateDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code stopGoldengateDeploymentAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Stops a single GoldengateDeployment.
    *
    * <p>Sample code:
    *
@@ -15484,7 +17657,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StopGoldengateDeploymentRequest request =
    *       StopGoldengateDeploymentRequest.newBuilder()
@@ -15507,7 +17680,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Stops a single GoldengateDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code stopGoldengateDeploymentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Stops a single GoldengateDeployment.
    *
    * <p>Sample code:
    *
@@ -15516,7 +17698,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StopGoldengateDeploymentRequest request =
    *       StopGoldengateDeploymentRequest.newBuilder()
@@ -15540,6 +17722,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Starts a single GoldengateDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -15547,7 +17739,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateDeploymentName name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]");
@@ -15558,7 +17750,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Goldengate Deployment in the following format:
    *     projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateDeployment, OperationMetadata>
       startGoldengateDeploymentAsync(@Nullable GoldengateDeploymentName name) {
@@ -15573,6 +17764,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Starts a single GoldengateDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -15580,7 +17781,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateDeploymentName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_DEPLOYMENT]")
@@ -15592,7 +17793,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the Goldengate Deployment in the following format:
    *     projects/{project}/locations/{location}/goldengateDeployments/{goldengate_deployment}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateDeployment, OperationMetadata>
       startGoldengateDeploymentAsync(String name) {
@@ -15605,6 +17805,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Starts a single GoldengateDeployment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -15612,7 +17822,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StartGoldengateDeploymentRequest request =
    *       StartGoldengateDeploymentRequest.newBuilder()
@@ -15626,7 +17836,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateDeployment, OperationMetadata>
       startGoldengateDeploymentAsync(StartGoldengateDeploymentRequest request) {
@@ -15635,7 +17844,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts a single GoldengateDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code startGoldengateDeploymentAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Starts a single GoldengateDeployment.
    *
    * <p>Sample code:
    *
@@ -15644,7 +17862,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StartGoldengateDeploymentRequest request =
    *       StartGoldengateDeploymentRequest.newBuilder()
@@ -15667,7 +17885,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Starts a single GoldengateDeployment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code startGoldengateDeploymentAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Starts a single GoldengateDeployment.
    *
    * <p>Sample code:
    *
@@ -15676,7 +17903,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   StartGoldengateDeploymentRequest request =
    *       StartGoldengateDeploymentRequest.newBuilder()
@@ -15707,7 +17934,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateConnection element :
@@ -15741,7 +17968,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateConnection element :
@@ -15772,7 +17999,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionsRequest request =
    *       ListGoldengateConnectionsRequest.newBuilder()
@@ -15808,7 +18035,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionsRequest request =
    *       ListGoldengateConnectionsRequest.newBuilder()
@@ -15835,7 +18062,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the GoldengateConnections for the given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGoldengateConnections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists all the GoldengateConnections for the given project and location.
    *
    * <p>Sample code:
    *
@@ -15844,7 +18078,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionsRequest request =
    *       ListGoldengateConnectionsRequest.newBuilder()
@@ -15886,7 +18120,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnectionName name =
    *       GoldengateConnectionName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_CONNECTION]");
@@ -15918,7 +18152,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateConnectionName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_CONNECTION]")
@@ -15948,7 +18182,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetGoldengateConnectionRequest request =
    *       GetGoldengateConnectionRequest.newBuilder()
@@ -15970,7 +18204,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single GoldengateConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getGoldengateConnection(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single GoldengateConnection.
    *
    * <p>Sample code:
    *
@@ -15979,7 +18220,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetGoldengateConnectionRequest request =
    *       GetGoldengateConnectionRequest.newBuilder()
@@ -16003,6 +18244,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new GoldengateConnection in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -16010,7 +18261,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   GoldengateConnection goldengateConnection = GoldengateConnection.newBuilder().build();
@@ -16028,7 +18279,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param goldengateConnectionId Required. The ID of the GoldengateConnection to create. This
    *     value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63
    *     characters in length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateConnection, OperationMetadata>
       createGoldengateConnectionAsync(
@@ -16048,6 +18298,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new GoldengateConnection in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -16055,7 +18315,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   GoldengateConnection goldengateConnection = GoldengateConnection.newBuilder().build();
@@ -16073,7 +18333,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param goldengateConnectionId Required. The ID of the GoldengateConnection to create. This
    *     value is restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63
    *     characters in length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateConnection, OperationMetadata>
       createGoldengateConnectionAsync(
@@ -16091,6 +18350,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new GoldengateConnection in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -16098,7 +18367,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateConnectionRequest request =
    *       CreateGoldengateConnectionRequest.newBuilder()
@@ -16113,7 +18382,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateConnection, OperationMetadata>
       createGoldengateConnectionAsync(CreateGoldengateConnectionRequest request) {
@@ -16122,7 +18390,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new GoldengateConnection in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createGoldengateConnectionAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new GoldengateConnection in a given project and location.
    *
    * <p>Sample code:
    *
@@ -16131,7 +18408,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateConnectionRequest request =
    *       CreateGoldengateConnectionRequest.newBuilder()
@@ -16155,7 +18432,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new GoldengateConnection in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createGoldengateConnectionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new GoldengateConnection in a given project and location.
    *
    * <p>Sample code:
    *
@@ -16164,7 +18450,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateConnectionRequest request =
    *       CreateGoldengateConnectionRequest.newBuilder()
@@ -16189,6 +18475,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single GoldengateConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -16196,7 +18492,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnection goldengateConnection = GoldengateConnection.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -16217,7 +18513,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     treats this as an implied field mask equivalent to all fields that are populated (have a
    *     non-empty value). To clear or unset a field, the field must be explicitly specified in the
    *     `update_mask`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateConnection, OperationMetadata>
       updateGoldengateConnectionAsync(
@@ -16234,6 +18529,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single GoldengateConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -16241,7 +18546,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateConnectionRequest request =
    *       UpdateGoldengateConnectionRequest.newBuilder()
@@ -16255,7 +18560,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateConnection, OperationMetadata>
       updateGoldengateConnectionAsync(UpdateGoldengateConnectionRequest request) {
@@ -16264,7 +18568,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single GoldengateConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateGoldengateConnectionAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the `labels` of a single GoldengateConnection.
    *
    * <p>Sample code:
    *
@@ -16273,7 +18586,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateConnectionRequest request =
    *       UpdateGoldengateConnectionRequest.newBuilder()
@@ -16296,7 +18609,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single GoldengateConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateGoldengateConnectionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates the `labels` of a single GoldengateConnection.
    *
    * <p>Sample code:
    *
@@ -16305,7 +18627,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateConnectionRequest request =
    *       UpdateGoldengateConnectionRequest.newBuilder()
@@ -16329,6 +18651,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single GoldengateConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -16336,7 +18668,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnectionName name =
    *       GoldengateConnectionName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_CONNECTION]");
@@ -16346,7 +18678,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the GoldengateConnection in the following format:
    *     projects/{project}/locations/{location}/goldengateConnections/{goldengate_connection}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGoldengateConnectionAsync(
       @Nullable GoldengateConnectionName name) {
@@ -16361,6 +18692,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single GoldengateConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -16368,7 +18709,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateConnectionName.of("[PROJECT]", "[LOCATION]", "[GOLDENGATE_CONNECTION]")
@@ -16379,7 +18720,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the GoldengateConnection in the following format:
    *     projects/{project}/locations/{location}/goldengateConnections/{goldengate_connection}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGoldengateConnectionAsync(
       String name) {
@@ -16392,6 +18732,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single GoldengateConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -16399,7 +18749,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateConnectionRequest request =
    *       DeleteGoldengateConnectionRequest.newBuilder()
@@ -16413,7 +18763,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGoldengateConnectionAsync(
       DeleteGoldengateConnectionRequest request) {
@@ -16422,7 +18771,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single GoldengateConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteGoldengateConnectionAsync(...)} on this client,
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single GoldengateConnection.
    *
    * <p>Sample code:
    *
@@ -16431,7 +18789,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateConnectionRequest request =
    *       DeleteGoldengateConnectionRequest.newBuilder()
@@ -16454,7 +18812,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single GoldengateConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteGoldengateConnectionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single GoldengateConnection.
    *
    * <p>Sample code:
    *
@@ -16463,7 +18830,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateConnectionRequest request =
    *       DeleteGoldengateConnectionRequest.newBuilder()
@@ -16495,7 +18862,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateDeploymentVersion element :
@@ -16529,7 +18896,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateDeploymentVersion element :
@@ -16561,7 +18928,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentVersionsRequest request =
    *       ListGoldengateDeploymentVersionsRequest.newBuilder()
@@ -16596,7 +18963,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentVersionsRequest request =
    *       ListGoldengateDeploymentVersionsRequest.newBuilder()
@@ -16622,7 +18989,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists GoldengateDeploymentVersions in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGoldengateDeploymentVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists GoldengateDeploymentVersions in a given project and location.
    *
    * <p>Sample code:
    *
@@ -16631,7 +19005,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentVersionsRequest request =
    *       ListGoldengateDeploymentVersionsRequest.newBuilder()
@@ -16673,7 +19047,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateDeploymentType element :
@@ -16706,7 +19080,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateDeploymentType element :
@@ -16737,7 +19111,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentTypesRequest request =
    *       ListGoldengateDeploymentTypesRequest.newBuilder()
@@ -16773,7 +19147,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentTypesRequest request =
    *       ListGoldengateDeploymentTypesRequest.newBuilder()
@@ -16800,7 +19174,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists GoldenGateDeploymentTypes in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGoldengateDeploymentTypes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists GoldenGateDeploymentTypes in a given project and location.
    *
    * <p>Sample code:
    *
@@ -16809,7 +19190,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentTypesRequest request =
    *       ListGoldengateDeploymentTypesRequest.newBuilder()
@@ -16852,7 +19233,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateDeploymentEnvironment element :
@@ -16886,7 +19267,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateDeploymentEnvironment element :
@@ -16918,7 +19299,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentEnvironmentsRequest request =
    *       ListGoldengateDeploymentEnvironmentsRequest.newBuilder()
@@ -16952,7 +19333,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentEnvironmentsRequest request =
    *       ListGoldengateDeploymentEnvironmentsRequest.newBuilder()
@@ -16980,7 +19361,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists GoldengateDeploymentEnvironments in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGoldengateDeploymentEnvironments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists GoldengateDeploymentEnvironments in a given project and location.
    *
    * <p>Sample code:
    *
@@ -16989,7 +19377,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateDeploymentEnvironmentsRequest request =
    *       ListGoldengateDeploymentEnvironmentsRequest.newBuilder()
@@ -17031,7 +19419,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateConnectionType element :
@@ -17065,7 +19453,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateConnectionType element :
@@ -17097,7 +19485,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionTypesRequest request =
    *       ListGoldengateConnectionTypesRequest.newBuilder()
@@ -17132,7 +19520,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionTypesRequest request =
    *       ListGoldengateConnectionTypesRequest.newBuilder()
@@ -17158,7 +19546,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists GoldengateConnectionTypes in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGoldengateConnectionTypes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists GoldengateConnectionTypes in a given project and location.
    *
    * <p>Sample code:
    *
@@ -17167,7 +19562,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionTypesRequest request =
    *       ListGoldengateConnectionTypesRequest.newBuilder()
@@ -17209,7 +19604,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DbVersion element : oracleDatabaseClient.listDbVersions(parent).iterateAll()) {
@@ -17241,7 +19636,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DbVersion element : oracleDatabaseClient.listDbVersions(parent).iterateAll()) {
@@ -17270,7 +19665,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbVersionsRequest request =
    *       ListDbVersionsRequest.newBuilder()
@@ -17303,7 +19698,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbVersionsRequest request =
    *       ListDbVersionsRequest.newBuilder()
@@ -17328,7 +19723,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List DbVersions for the given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDbVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>List DbVersions for the given project and location.
    *
    * <p>Sample code:
    *
@@ -17337,7 +19739,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDbVersionsRequest request =
    *       ListDbVersionsRequest.newBuilder()
@@ -17378,7 +19780,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DatabaseCharacterSet element :
@@ -17412,7 +19814,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DatabaseCharacterSet element :
@@ -17443,7 +19845,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabaseCharacterSetsRequest request =
    *       ListDatabaseCharacterSetsRequest.newBuilder()
@@ -17478,7 +19880,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabaseCharacterSetsRequest request =
    *       ListDatabaseCharacterSetsRequest.newBuilder()
@@ -17504,7 +19906,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List DatabaseCharacterSets for the given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDatabaseCharacterSets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>List DatabaseCharacterSets for the given project and location.
    *
    * <p>Sample code:
    *
@@ -17513,7 +19922,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabaseCharacterSetsRequest request =
    *       ListDatabaseCharacterSetsRequest.newBuilder()
@@ -17554,7 +19963,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (GoldengateConnectionAssignment element :
@@ -17588,7 +19997,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (GoldengateConnectionAssignment element :
@@ -17620,7 +20029,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionAssignmentsRequest request =
    *       ListGoldengateConnectionAssignmentsRequest.newBuilder()
@@ -17656,7 +20065,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionAssignmentsRequest request =
    *       ListGoldengateConnectionAssignmentsRequest.newBuilder()
@@ -17686,7 +20095,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists GoldengateConnectionAssignments in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listGoldengateConnectionAssignments(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists GoldengateConnectionAssignments in a given project and location.
    *
    * <p>Sample code:
    *
@@ -17695,7 +20111,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListGoldengateConnectionAssignmentsRequest request =
    *       ListGoldengateConnectionAssignmentsRequest.newBuilder()
@@ -17739,7 +20155,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnectionAssignmentName name =
    *       GoldengateConnectionAssignmentName.of(
@@ -17773,7 +20189,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateConnectionAssignmentName.of(
@@ -17805,7 +20221,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetGoldengateConnectionAssignmentRequest request =
    *       GetGoldengateConnectionAssignmentRequest.newBuilder()
@@ -17829,7 +20245,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single GoldengateConnectionAssignment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getGoldengateConnectionAssignment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single GoldengateConnectionAssignment.
    *
    * <p>Sample code:
    *
@@ -17838,7 +20261,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetGoldengateConnectionAssignmentRequest request =
    *       GetGoldengateConnectionAssignmentRequest.newBuilder()
@@ -17864,6 +20287,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new GoldengateConnectionAssignment in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -17871,7 +20304,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   GoldengateConnectionAssignment goldengateConnectionAssignment =
@@ -17890,7 +20323,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param goldengateConnectionAssignment Required. The GoldengateConnectionAssignment to create.
    * @param goldengateConnectionAssignmentId Required. The ID of the GoldengateConnectionAssignment
    *     to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateConnectionAssignment, OperationMetadata>
       createGoldengateConnectionAssignmentAsync(
@@ -17910,6 +20342,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new GoldengateConnectionAssignment in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -17917,7 +20359,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   GoldengateConnectionAssignment goldengateConnectionAssignment =
@@ -17936,7 +20378,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param goldengateConnectionAssignment Required. The GoldengateConnectionAssignment to create.
    * @param goldengateConnectionAssignmentId Required. The ID of the GoldengateConnectionAssignment
    *     to create.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateConnectionAssignment, OperationMetadata>
       createGoldengateConnectionAssignmentAsync(
@@ -17956,6 +20397,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new GoldengateConnectionAssignment in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -17963,7 +20414,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateConnectionAssignmentRequest request =
    *       CreateGoldengateConnectionAssignmentRequest.newBuilder()
@@ -17979,7 +20430,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateConnectionAssignment, OperationMetadata>
       createGoldengateConnectionAssignmentAsync(
@@ -17989,7 +20439,17 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new GoldengateConnectionAssignment in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createGoldengateConnectionAssignmentAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new GoldengateConnectionAssignment in a given project and location.
    *
    * <p>Sample code:
    *
@@ -17998,7 +20458,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateConnectionAssignmentRequest request =
    *       CreateGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18027,7 +20487,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new GoldengateConnectionAssignment in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createGoldengateConnectionAssignmentAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new GoldengateConnectionAssignment in a given project and location.
    *
    * <p>Sample code:
    *
@@ -18036,7 +20505,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateGoldengateConnectionAssignmentRequest request =
    *       CreateGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18062,6 +20531,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single GoldengateConnectionAssignment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -18069,7 +20548,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnectionAssignment goldengateConnectionAssignment =
    *       GoldengateConnectionAssignment.newBuilder().build();
@@ -18092,7 +20571,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *     If a mask isn't provided, the service treats this as an implied field mask equivalent to
    *     all fields that are populated (have a non-empty value). To clear or unset a field, the
    *     field must be explicitly specified in the `update_mask`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateConnectionAssignment, OperationMetadata>
       updateGoldengateConnectionAssignmentAsync(
@@ -18109,6 +20587,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the `labels` of a single GoldengateConnectionAssignment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -18116,7 +20604,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateConnectionAssignmentRequest request =
    *       UpdateGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18131,7 +20619,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<GoldengateConnectionAssignment, OperationMetadata>
       updateGoldengateConnectionAssignmentAsync(
@@ -18141,7 +20628,17 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single GoldengateConnectionAssignment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateGoldengateConnectionAssignmentAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the `labels` of a single GoldengateConnectionAssignment.
    *
    * <p>Sample code:
    *
@@ -18150,7 +20647,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateConnectionAssignmentRequest request =
    *       UpdateGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18178,7 +20675,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the `labels` of a single GoldengateConnectionAssignment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateGoldengateConnectionAssignmentAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates the `labels` of a single GoldengateConnectionAssignment.
    *
    * <p>Sample code:
    *
@@ -18187,7 +20693,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateGoldengateConnectionAssignmentRequest request =
    *       UpdateGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18212,6 +20718,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single GoldengateConnectionAssignment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -18219,7 +20735,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnectionAssignmentName name =
    *       GoldengateConnectionAssignmentName.of(
@@ -18230,7 +20746,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the GoldengateConnectionAssignment to delete. Format:
    *     projects/{project}/locations/{location}/goldengateConnectionAssignments/{goldengate_connection_assignment}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGoldengateConnectionAssignmentAsync(
       @Nullable GoldengateConnectionAssignmentName name) {
@@ -18245,6 +20760,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single GoldengateConnectionAssignment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -18252,7 +20777,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateConnectionAssignmentName.of(
@@ -18264,7 +20789,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the GoldengateConnectionAssignment to delete. Format:
    *     projects/{project}/locations/{location}/goldengateConnectionAssignments/{goldengate_connection_assignment}
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGoldengateConnectionAssignmentAsync(
       String name) {
@@ -18277,6 +20801,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single GoldengateConnectionAssignment.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -18284,7 +20818,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateConnectionAssignmentRequest request =
    *       DeleteGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18299,7 +20833,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteGoldengateConnectionAssignmentAsync(
       DeleteGoldengateConnectionAssignmentRequest request) {
@@ -18308,7 +20841,17 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single GoldengateConnectionAssignment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteGoldengateConnectionAssignmentAsync(...)} on this
+   * client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single GoldengateConnectionAssignment.
    *
    * <p>Sample code:
    *
@@ -18317,7 +20860,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateConnectionAssignmentRequest request =
    *       DeleteGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18344,7 +20887,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single GoldengateConnectionAssignment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteGoldengateConnectionAssignmentAsync(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single GoldengateConnectionAssignment.
    *
    * <p>Sample code:
    *
@@ -18353,7 +20905,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteGoldengateConnectionAssignmentRequest request =
    *       DeleteGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18386,7 +20938,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GoldengateConnectionAssignmentName name =
    *       GoldengateConnectionAssignmentName.of(
@@ -18420,7 +20972,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       GoldengateConnectionAssignmentName.of(
@@ -18453,7 +21005,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   TestGoldengateConnectionAssignmentRequest request =
    *       TestGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18477,7 +21029,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Tests a single GoldengateConnectionAssignment.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * testGoldengateConnectionAssignment(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Tests a single GoldengateConnectionAssignment.
    *
    * <p>Sample code:
    *
@@ -18486,7 +21045,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   TestGoldengateConnectionAssignmentRequest request =
    *       TestGoldengateConnectionAssignmentRequest.newBuilder()
@@ -18519,7 +21078,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (DatabaseConnection element :
@@ -18553,7 +21112,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (DatabaseConnection element :
@@ -18584,7 +21143,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabaseConnectionsRequest request =
    *       ListDatabaseConnectionsRequest.newBuilder()
@@ -18620,7 +21179,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabaseConnectionsRequest request =
    *       ListDatabaseConnectionsRequest.newBuilder()
@@ -18646,7 +21205,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists DatabaseConnections in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDatabaseConnections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists DatabaseConnections in a given project and location.
    *
    * <p>Sample code:
    *
@@ -18655,7 +21221,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListDatabaseConnectionsRequest request =
    *       ListDatabaseConnectionsRequest.newBuilder()
@@ -18697,7 +21263,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DatabaseConnectionName name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]");
@@ -18728,7 +21294,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]").toString();
@@ -18757,7 +21323,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetDatabaseConnectionRequest request =
    *       GetDatabaseConnectionRequest.newBuilder()
@@ -18778,7 +21344,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets details of a single DatabaseConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDatabaseConnection(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets details of a single DatabaseConnection.
    *
    * <p>Sample code:
    *
@@ -18787,7 +21360,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetDatabaseConnectionRequest request =
    *       GetDatabaseConnectionRequest.newBuilder()
@@ -18811,6 +21384,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new DatabaseConnection in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -18818,7 +21401,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   DatabaseConnection databaseConnection = DatabaseConnection.newBuilder().build();
@@ -18836,7 +21419,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param databaseConnectionId Required. The ID of the DatabaseConnection to create. This value is
    *     restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in
    *     length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DatabaseConnection, OperationMetadata> createDatabaseConnectionAsync(
       @Nullable LocationName parent,
@@ -18855,6 +21437,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new DatabaseConnection in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -18862,7 +21454,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   DatabaseConnection databaseConnection = DatabaseConnection.newBuilder().build();
@@ -18880,7 +21472,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param databaseConnectionId Required. The ID of the DatabaseConnection to create. This value is
    *     restricted to (^[a-z]([a-z0-9-]{0,61}[a-z0-9])?$) and must be a maximum of 63 characters in
    *     length. The value must start with a letter and end with a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DatabaseConnection, OperationMetadata> createDatabaseConnectionAsync(
       String parent, DatabaseConnection databaseConnection, String databaseConnectionId) {
@@ -18897,6 +21488,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Creates a new DatabaseConnection in a given project and location.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -18904,7 +21505,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateDatabaseConnectionRequest request =
    *       CreateDatabaseConnectionRequest.newBuilder()
@@ -18919,7 +21520,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DatabaseConnection, OperationMetadata> createDatabaseConnectionAsync(
       CreateDatabaseConnectionRequest request) {
@@ -18928,7 +21528,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DatabaseConnection in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createDatabaseConnectionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a new DatabaseConnection in a given project and location.
    *
    * <p>Sample code:
    *
@@ -18937,7 +21546,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateDatabaseConnectionRequest request =
    *       CreateDatabaseConnectionRequest.newBuilder()
@@ -18961,7 +21570,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new DatabaseConnection in a given project and location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createDatabaseConnectionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Creates a new DatabaseConnection in a given project and location.
    *
    * <p>Sample code:
    *
@@ -18970,7 +21588,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   CreateDatabaseConnectionRequest request =
    *       CreateDatabaseConnectionRequest.newBuilder()
@@ -18995,6 +21613,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the parameters of a single DatabaseConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -19002,7 +21630,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DatabaseConnection databaseConnection = DatabaseConnection.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -19015,7 +21643,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * @param updateMask Optional. A mask specifying which fields in the DatabaseConnection should be
    *     updated. A field specified in the mask is overwritten. If a mask isn't provided then all
    *     the fields in the DatabaseConnection are overwritten.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DatabaseConnection, OperationMetadata> updateDatabaseConnectionAsync(
       DatabaseConnection databaseConnection, FieldMask updateMask) {
@@ -19031,6 +21658,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Updates the parameters of a single DatabaseConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -19038,7 +21675,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateDatabaseConnectionRequest request =
    *       UpdateDatabaseConnectionRequest.newBuilder()
@@ -19052,7 +21689,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DatabaseConnection, OperationMetadata> updateDatabaseConnectionAsync(
       UpdateDatabaseConnectionRequest request) {
@@ -19061,7 +21697,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single DatabaseConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateDatabaseConnectionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates the parameters of a single DatabaseConnection.
    *
    * <p>Sample code:
    *
@@ -19070,7 +21715,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateDatabaseConnectionRequest request =
    *       UpdateDatabaseConnectionRequest.newBuilder()
@@ -19093,7 +21738,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the parameters of a single DatabaseConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateDatabaseConnectionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Updates the parameters of a single DatabaseConnection.
    *
    * <p>Sample code:
    *
@@ -19102,7 +21756,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   UpdateDatabaseConnectionRequest request =
    *       UpdateDatabaseConnectionRequest.newBuilder()
@@ -19126,6 +21780,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single DatabaseConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -19133,7 +21797,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DatabaseConnectionName name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]");
@@ -19143,7 +21807,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the resource in the following format:
    *     projects/{project}/locations/{location}/databaseConnections/{database_connection}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDatabaseConnectionAsync(
       @Nullable DatabaseConnectionName name) {
@@ -19158,6 +21821,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single DatabaseConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -19165,7 +21838,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]").toString();
@@ -19175,7 +21848,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    *
    * @param name Required. The name of the resource in the following format:
    *     projects/{project}/locations/{location}/databaseConnections/{database_connection}.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDatabaseConnectionAsync(
       String name) {
@@ -19188,6 +21860,16 @@ public class OracleDatabaseClient implements BackgroundResource {
   /**
    * Deletes a single DatabaseConnection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -19195,7 +21877,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteDatabaseConnectionRequest request =
    *       DeleteDatabaseConnectionRequest.newBuilder()
@@ -19209,7 +21891,6 @@ public class OracleDatabaseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, OperationMetadata> deleteDatabaseConnectionAsync(
       DeleteDatabaseConnectionRequest request) {
@@ -19218,7 +21899,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DatabaseConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteDatabaseConnectionAsync(...)} on this client, configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a single DatabaseConnection.
    *
    * <p>Sample code:
    *
@@ -19227,7 +21917,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteDatabaseConnectionRequest request =
    *       DeleteDatabaseConnectionRequest.newBuilder()
@@ -19250,7 +21940,16 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a single DatabaseConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteDatabaseConnectionAsync(...)} on this client
+   * and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * OracleDatabaseSettings}.
+   *
+   * <p>Deletes a single DatabaseConnection.
    *
    * <p>Sample code:
    *
@@ -19259,7 +21958,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DeleteDatabaseConnectionRequest request =
    *       DeleteDatabaseConnectionRequest.newBuilder()
@@ -19291,7 +21990,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DatabaseConnectionName name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]");
@@ -19323,7 +22022,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]").toString();
@@ -19352,7 +22051,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   TestDatabaseConnectionRequest request =
    *       TestDatabaseConnectionRequest.newBuilder()
@@ -19375,7 +22074,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Tests connectivity of a DatabaseConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testDatabaseConnection(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Tests connectivity of a DatabaseConnection.
    *
    * <p>Sample code:
    *
@@ -19384,7 +22090,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   TestDatabaseConnectionRequest request =
    *       TestDatabaseConnectionRequest.newBuilder()
@@ -19415,7 +22121,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   DatabaseConnectionName name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]");
@@ -19450,7 +22156,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   String name =
    *       DatabaseConnectionName.of("[PROJECT]", "[LOCATION]", "[DATABASE_CONNECTION]").toString();
@@ -19481,7 +22187,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExecuteSqlRequest request =
    *       ExecuteSqlRequest.newBuilder()
@@ -19504,7 +22210,13 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Executes a SQL statement on a DatabaseConnection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code executeSql(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OracleDatabaseSettings}.
+   *
+   * <p>Executes a SQL statement on a DatabaseConnection.
    *
    * <p>Sample code:
    *
@@ -19513,7 +22225,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ExecuteSqlRequest request =
    *       ExecuteSqlRequest.newBuilder()
@@ -19557,7 +22269,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -19602,7 +22314,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -19627,7 +22339,14 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link OracleDatabaseSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -19648,7 +22367,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -19687,7 +22406,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = oracleDatabaseClient.getLocation(request);
@@ -19703,7 +22422,13 @@ public class OracleDatabaseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link OracleDatabaseSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -19712,7 +22437,7 @@ public class OracleDatabaseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (OracleDatabaseClient oracleDatabaseClient = OracleDatabaseClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = oracleDatabaseClient.getLocationCallable().futureCall(request);

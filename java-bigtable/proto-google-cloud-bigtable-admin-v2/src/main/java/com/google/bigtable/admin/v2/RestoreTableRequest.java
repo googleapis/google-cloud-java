@@ -72,6 +72,7 @@ public final class RestoreTableRequest extends com.google.protobuf.GeneratedMess
             com.google.bigtable.admin.v2.RestoreTableRequest.Builder.class);
   }
 
+  private int bitField0_;
   private int sourceCase_ = 0;
 
   @SuppressWarnings("serial")
@@ -313,6 +314,149 @@ public final class RestoreTableRequest extends com.google.protobuf.GeneratedMess
     }
   }
 
+  public static final int TABLE_FIELD_NUMBER = 5;
+  private com.google.bigtable.admin.v2.Table table_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Properties of the table to be restored. Only the fields specified
+   * in update_mask will be used to set the restored table's properties.
+   * </pre>
+   *
+   * <code>.google.bigtable.admin.v2.Table table = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the table field is set.
+   */
+  @java.lang.Override
+  public boolean hasTable() {
+    return ((bitField0_ & 0x00000001) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Properties of the table to be restored. Only the fields specified
+   * in update_mask will be used to set the restored table's properties.
+   * </pre>
+   *
+   * <code>.google.bigtable.admin.v2.Table table = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The table.
+   */
+  @java.lang.Override
+  public com.google.bigtable.admin.v2.Table getTable() {
+    return table_ == null ? com.google.bigtable.admin.v2.Table.getDefaultInstance() : table_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Properties of the table to be restored. Only the fields specified
+   * in update_mask will be used to set the restored table's properties.
+   * </pre>
+   *
+   * <code>.google.bigtable.admin.v2.Table table = 5 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.bigtable.admin.v2.TableOrBuilder getTableOrBuilder() {
+    return table_ == null ? com.google.bigtable.admin.v2.Table.getDefaultInstance() : table_;
+  }
+
+  public static final int UPDATE_MASK_FIELD_NUMBER = 6;
+  private com.google.protobuf.FieldMask updateMask_;
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The list of fields to set on the new table.
+   * A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+   * field should be set. This mask is relative to the `table` field, not
+   * to the request message. The wildcard (*) path is currently not supported.
+   * Currently RestoreTable only supports the following fields for modification:
+   *
+   * * `deletion_protection`: Defaults to `false` if not set.
+   * * `automated_backup_policy`: Defaults to no automated backup policy if not
+   * set.
+   *
+   * Output-only fields in the mask will be ignored. If any other field not
+   * listed above is included in `update_mask`, it will result in an
+   * INVALID_ARGUMENT error.
+   * </pre>
+   *
+   * <code>.google.protobuf.FieldMask update_mask = 6 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return Whether the updateMask field is set.
+   */
+  @java.lang.Override
+  public boolean hasUpdateMask() {
+    return ((bitField0_ & 0x00000002) != 0);
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The list of fields to set on the new table.
+   * A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+   * field should be set. This mask is relative to the `table` field, not
+   * to the request message. The wildcard (*) path is currently not supported.
+   * Currently RestoreTable only supports the following fields for modification:
+   *
+   * * `deletion_protection`: Defaults to `false` if not set.
+   * * `automated_backup_policy`: Defaults to no automated backup policy if not
+   * set.
+   *
+   * Output-only fields in the mask will be ignored. If any other field not
+   * listed above is included in `update_mask`, it will result in an
+   * INVALID_ARGUMENT error.
+   * </pre>
+   *
+   * <code>.google.protobuf.FieldMask update_mask = 6 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   *
+   * @return The updateMask.
+   */
+  @java.lang.Override
+  public com.google.protobuf.FieldMask getUpdateMask() {
+    return updateMask_ == null ? com.google.protobuf.FieldMask.getDefaultInstance() : updateMask_;
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. The list of fields to set on the new table.
+   * A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+   * field should be set. This mask is relative to the `table` field, not
+   * to the request message. The wildcard (*) path is currently not supported.
+   * Currently RestoreTable only supports the following fields for modification:
+   *
+   * * `deletion_protection`: Defaults to `false` if not set.
+   * * `automated_backup_policy`: Defaults to no automated backup policy if not
+   * set.
+   *
+   * Output-only fields in the mask will be ignored. If any other field not
+   * listed above is included in `update_mask`, it will result in an
+   * INVALID_ARGUMENT error.
+   * </pre>
+   *
+   * <code>.google.protobuf.FieldMask update_mask = 6 [(.google.api.field_behavior) = OPTIONAL];
+   * </code>
+   */
+  @java.lang.Override
+  public com.google.protobuf.FieldMaskOrBuilder getUpdateMaskOrBuilder() {
+    return updateMask_ == null ? com.google.protobuf.FieldMask.getDefaultInstance() : updateMask_;
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -336,6 +480,12 @@ public final class RestoreTableRequest extends com.google.protobuf.GeneratedMess
     if (sourceCase_ == 3) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, source_);
     }
+    if (((bitField0_ & 0x00000001) != 0)) {
+      output.writeMessage(5, getTable());
+    }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      output.writeMessage(6, getUpdateMask());
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -353,6 +503,12 @@ public final class RestoreTableRequest extends com.google.protobuf.GeneratedMess
     }
     if (sourceCase_ == 3) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(3, source_);
+    }
+    if (((bitField0_ & 0x00000001) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(5, getTable());
+    }
+    if (((bitField0_ & 0x00000002) != 0)) {
+      size += com.google.protobuf.CodedOutputStream.computeMessageSize(6, getUpdateMask());
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -372,6 +528,14 @@ public final class RestoreTableRequest extends com.google.protobuf.GeneratedMess
 
     if (!getParent().equals(other.getParent())) return false;
     if (!getTableId().equals(other.getTableId())) return false;
+    if (hasTable() != other.hasTable()) return false;
+    if (hasTable()) {
+      if (!getTable().equals(other.getTable())) return false;
+    }
+    if (hasUpdateMask() != other.hasUpdateMask()) return false;
+    if (hasUpdateMask()) {
+      if (!getUpdateMask().equals(other.getUpdateMask())) return false;
+    }
     if (!getSourceCase().equals(other.getSourceCase())) return false;
     switch (sourceCase_) {
       case 3:
@@ -395,6 +559,14 @@ public final class RestoreTableRequest extends com.google.protobuf.GeneratedMess
     hash = (53 * hash) + getParent().hashCode();
     hash = (37 * hash) + TABLE_ID_FIELD_NUMBER;
     hash = (53 * hash) + getTableId().hashCode();
+    if (hasTable()) {
+      hash = (37 * hash) + TABLE_FIELD_NUMBER;
+      hash = (53 * hash) + getTable().hashCode();
+    }
+    if (hasUpdateMask()) {
+      hash = (37 * hash) + UPDATE_MASK_FIELD_NUMBER;
+      hash = (53 * hash) + getUpdateMask().hashCode();
+    }
     switch (sourceCase_) {
       case 3:
         hash = (37 * hash) + BACKUP_FIELD_NUMBER;
@@ -534,10 +706,20 @@ public final class RestoreTableRequest extends com.google.protobuf.GeneratedMess
     }
 
     // Construct using com.google.bigtable.admin.v2.RestoreTableRequest.newBuilder()
-    private Builder() {}
+    private Builder() {
+      maybeForceBuilderInitialization();
+    }
 
     private Builder(com.google.protobuf.GeneratedMessage.BuilderParent parent) {
       super(parent);
+      maybeForceBuilderInitialization();
+    }
+
+    private void maybeForceBuilderInitialization() {
+      if (com.google.protobuf.GeneratedMessage.alwaysUseFieldBuilders) {
+        internalGetTableFieldBuilder();
+        internalGetUpdateMaskFieldBuilder();
+      }
     }
 
     @java.lang.Override
@@ -546,6 +728,16 @@ public final class RestoreTableRequest extends com.google.protobuf.GeneratedMess
       bitField0_ = 0;
       parent_ = "";
       tableId_ = "";
+      table_ = null;
+      if (tableBuilder_ != null) {
+        tableBuilder_.dispose();
+        tableBuilder_ = null;
+      }
+      updateMask_ = null;
+      if (updateMaskBuilder_ != null) {
+        updateMaskBuilder_.dispose();
+        updateMaskBuilder_ = null;
+      }
       sourceCase_ = 0;
       source_ = null;
       return this;
@@ -591,6 +783,16 @@ public final class RestoreTableRequest extends com.google.protobuf.GeneratedMess
       if (((from_bitField0_ & 0x00000002) != 0)) {
         result.tableId_ = tableId_;
       }
+      int to_bitField0_ = 0;
+      if (((from_bitField0_ & 0x00000008) != 0)) {
+        result.table_ = tableBuilder_ == null ? table_ : tableBuilder_.build();
+        to_bitField0_ |= 0x00000001;
+      }
+      if (((from_bitField0_ & 0x00000010) != 0)) {
+        result.updateMask_ = updateMaskBuilder_ == null ? updateMask_ : updateMaskBuilder_.build();
+        to_bitField0_ |= 0x00000002;
+      }
+      result.bitField0_ |= to_bitField0_;
     }
 
     private void buildPartialOneofs(com.google.bigtable.admin.v2.RestoreTableRequest result) {
@@ -620,6 +822,12 @@ public final class RestoreTableRequest extends com.google.protobuf.GeneratedMess
         tableId_ = other.tableId_;
         bitField0_ |= 0x00000002;
         onChanged();
+      }
+      if (other.hasTable()) {
+        mergeTable(other.getTable());
+      }
+      if (other.hasUpdateMask()) {
+        mergeUpdateMask(other.getUpdateMask());
       }
       switch (other.getSourceCase()) {
         case BACKUP:
@@ -679,6 +887,19 @@ public final class RestoreTableRequest extends com.google.protobuf.GeneratedMess
                 source_ = s;
                 break;
               } // case 26
+            case 42:
+              {
+                input.readMessage(internalGetTableFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 42
+            case 50:
+              {
+                input.readMessage(
+                    internalGetUpdateMaskFieldBuilder().getBuilder(), extensionRegistry);
+                bitField0_ |= 0x00000010;
+                break;
+              } // case 50
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1107,6 +1328,525 @@ public final class RestoreTableRequest extends com.google.protobuf.GeneratedMess
       source_ = value;
       onChanged();
       return this;
+    }
+
+    private com.google.bigtable.admin.v2.Table table_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.bigtable.admin.v2.Table,
+            com.google.bigtable.admin.v2.Table.Builder,
+            com.google.bigtable.admin.v2.TableOrBuilder>
+        tableBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Properties of the table to be restored. Only the fields specified
+     * in update_mask will be used to set the restored table's properties.
+     * </pre>
+     *
+     * <code>.google.bigtable.admin.v2.Table table = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the table field is set.
+     */
+    public boolean hasTable() {
+      return ((bitField0_ & 0x00000008) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Properties of the table to be restored. Only the fields specified
+     * in update_mask will be used to set the restored table's properties.
+     * </pre>
+     *
+     * <code>.google.bigtable.admin.v2.Table table = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The table.
+     */
+    public com.google.bigtable.admin.v2.Table getTable() {
+      if (tableBuilder_ == null) {
+        return table_ == null ? com.google.bigtable.admin.v2.Table.getDefaultInstance() : table_;
+      } else {
+        return tableBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Properties of the table to be restored. Only the fields specified
+     * in update_mask will be used to set the restored table's properties.
+     * </pre>
+     *
+     * <code>.google.bigtable.admin.v2.Table table = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setTable(com.google.bigtable.admin.v2.Table value) {
+      if (tableBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        table_ = value;
+      } else {
+        tableBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Properties of the table to be restored. Only the fields specified
+     * in update_mask will be used to set the restored table's properties.
+     * </pre>
+     *
+     * <code>.google.bigtable.admin.v2.Table table = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setTable(com.google.bigtable.admin.v2.Table.Builder builderForValue) {
+      if (tableBuilder_ == null) {
+        table_ = builderForValue.build();
+      } else {
+        tableBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Properties of the table to be restored. Only the fields specified
+     * in update_mask will be used to set the restored table's properties.
+     * </pre>
+     *
+     * <code>.google.bigtable.admin.v2.Table table = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder mergeTable(com.google.bigtable.admin.v2.Table value) {
+      if (tableBuilder_ == null) {
+        if (((bitField0_ & 0x00000008) != 0)
+            && table_ != null
+            && table_ != com.google.bigtable.admin.v2.Table.getDefaultInstance()) {
+          getTableBuilder().mergeFrom(value);
+        } else {
+          table_ = value;
+        }
+      } else {
+        tableBuilder_.mergeFrom(value);
+      }
+      if (table_ != null) {
+        bitField0_ |= 0x00000008;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Properties of the table to be restored. Only the fields specified
+     * in update_mask will be used to set the restored table's properties.
+     * </pre>
+     *
+     * <code>.google.bigtable.admin.v2.Table table = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearTable() {
+      bitField0_ = (bitField0_ & ~0x00000008);
+      table_ = null;
+      if (tableBuilder_ != null) {
+        tableBuilder_.dispose();
+        tableBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Properties of the table to be restored. Only the fields specified
+     * in update_mask will be used to set the restored table's properties.
+     * </pre>
+     *
+     * <code>.google.bigtable.admin.v2.Table table = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.bigtable.admin.v2.Table.Builder getTableBuilder() {
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return internalGetTableFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Properties of the table to be restored. Only the fields specified
+     * in update_mask will be used to set the restored table's properties.
+     * </pre>
+     *
+     * <code>.google.bigtable.admin.v2.Table table = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.bigtable.admin.v2.TableOrBuilder getTableOrBuilder() {
+      if (tableBuilder_ != null) {
+        return tableBuilder_.getMessageOrBuilder();
+      } else {
+        return table_ == null ? com.google.bigtable.admin.v2.Table.getDefaultInstance() : table_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Properties of the table to be restored. Only the fields specified
+     * in update_mask will be used to set the restored table's properties.
+     * </pre>
+     *
+     * <code>.google.bigtable.admin.v2.Table table = 5 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.bigtable.admin.v2.Table,
+            com.google.bigtable.admin.v2.Table.Builder,
+            com.google.bigtable.admin.v2.TableOrBuilder>
+        internalGetTableFieldBuilder() {
+      if (tableBuilder_ == null) {
+        tableBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.bigtable.admin.v2.Table,
+                com.google.bigtable.admin.v2.Table.Builder,
+                com.google.bigtable.admin.v2.TableOrBuilder>(
+                getTable(), getParentForChildren(), isClean());
+        table_ = null;
+      }
+      return tableBuilder_;
+    }
+
+    private com.google.protobuf.FieldMask updateMask_;
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.protobuf.FieldMask,
+            com.google.protobuf.FieldMask.Builder,
+            com.google.protobuf.FieldMaskOrBuilder>
+        updateMaskBuilder_;
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The list of fields to set on the new table.
+     * A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+     * field should be set. This mask is relative to the `table` field, not
+     * to the request message. The wildcard (*) path is currently not supported.
+     * Currently RestoreTable only supports the following fields for modification:
+     *
+     * * `deletion_protection`: Defaults to `false` if not set.
+     * * `automated_backup_policy`: Defaults to no automated backup policy if not
+     * set.
+     *
+     * Output-only fields in the mask will be ignored. If any other field not
+     * listed above is included in `update_mask`, it will result in an
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.protobuf.FieldMask update_mask = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return Whether the updateMask field is set.
+     */
+    public boolean hasUpdateMask() {
+      return ((bitField0_ & 0x00000010) != 0);
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The list of fields to set on the new table.
+     * A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+     * field should be set. This mask is relative to the `table` field, not
+     * to the request message. The wildcard (*) path is currently not supported.
+     * Currently RestoreTable only supports the following fields for modification:
+     *
+     * * `deletion_protection`: Defaults to `false` if not set.
+     * * `automated_backup_policy`: Defaults to no automated backup policy if not
+     * set.
+     *
+     * Output-only fields in the mask will be ignored. If any other field not
+     * listed above is included in `update_mask`, it will result in an
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.protobuf.FieldMask update_mask = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     *
+     * @return The updateMask.
+     */
+    public com.google.protobuf.FieldMask getUpdateMask() {
+      if (updateMaskBuilder_ == null) {
+        return updateMask_ == null
+            ? com.google.protobuf.FieldMask.getDefaultInstance()
+            : updateMask_;
+      } else {
+        return updateMaskBuilder_.getMessage();
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The list of fields to set on the new table.
+     * A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+     * field should be set. This mask is relative to the `table` field, not
+     * to the request message. The wildcard (*) path is currently not supported.
+     * Currently RestoreTable only supports the following fields for modification:
+     *
+     * * `deletion_protection`: Defaults to `false` if not set.
+     * * `automated_backup_policy`: Defaults to no automated backup policy if not
+     * set.
+     *
+     * Output-only fields in the mask will be ignored. If any other field not
+     * listed above is included in `update_mask`, it will result in an
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.protobuf.FieldMask update_mask = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setUpdateMask(com.google.protobuf.FieldMask value) {
+      if (updateMaskBuilder_ == null) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        updateMask_ = value;
+      } else {
+        updateMaskBuilder_.setMessage(value);
+      }
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The list of fields to set on the new table.
+     * A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+     * field should be set. This mask is relative to the `table` field, not
+     * to the request message. The wildcard (*) path is currently not supported.
+     * Currently RestoreTable only supports the following fields for modification:
+     *
+     * * `deletion_protection`: Defaults to `false` if not set.
+     * * `automated_backup_policy`: Defaults to no automated backup policy if not
+     * set.
+     *
+     * Output-only fields in the mask will be ignored. If any other field not
+     * listed above is included in `update_mask`, it will result in an
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.protobuf.FieldMask update_mask = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder setUpdateMask(com.google.protobuf.FieldMask.Builder builderForValue) {
+      if (updateMaskBuilder_ == null) {
+        updateMask_ = builderForValue.build();
+      } else {
+        updateMaskBuilder_.setMessage(builderForValue.build());
+      }
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The list of fields to set on the new table.
+     * A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+     * field should be set. This mask is relative to the `table` field, not
+     * to the request message. The wildcard (*) path is currently not supported.
+     * Currently RestoreTable only supports the following fields for modification:
+     *
+     * * `deletion_protection`: Defaults to `false` if not set.
+     * * `automated_backup_policy`: Defaults to no automated backup policy if not
+     * set.
+     *
+     * Output-only fields in the mask will be ignored. If any other field not
+     * listed above is included in `update_mask`, it will result in an
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.protobuf.FieldMask update_mask = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder mergeUpdateMask(com.google.protobuf.FieldMask value) {
+      if (updateMaskBuilder_ == null) {
+        if (((bitField0_ & 0x00000010) != 0)
+            && updateMask_ != null
+            && updateMask_ != com.google.protobuf.FieldMask.getDefaultInstance()) {
+          getUpdateMaskBuilder().mergeFrom(value);
+        } else {
+          updateMask_ = value;
+        }
+      } else {
+        updateMaskBuilder_.mergeFrom(value);
+      }
+      if (updateMask_ != null) {
+        bitField0_ |= 0x00000010;
+        onChanged();
+      }
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The list of fields to set on the new table.
+     * A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+     * field should be set. This mask is relative to the `table` field, not
+     * to the request message. The wildcard (*) path is currently not supported.
+     * Currently RestoreTable only supports the following fields for modification:
+     *
+     * * `deletion_protection`: Defaults to `false` if not set.
+     * * `automated_backup_policy`: Defaults to no automated backup policy if not
+     * set.
+     *
+     * Output-only fields in the mask will be ignored. If any other field not
+     * listed above is included in `update_mask`, it will result in an
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.protobuf.FieldMask update_mask = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public Builder clearUpdateMask() {
+      bitField0_ = (bitField0_ & ~0x00000010);
+      updateMask_ = null;
+      if (updateMaskBuilder_ != null) {
+        updateMaskBuilder_.dispose();
+        updateMaskBuilder_ = null;
+      }
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The list of fields to set on the new table.
+     * A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+     * field should be set. This mask is relative to the `table` field, not
+     * to the request message. The wildcard (*) path is currently not supported.
+     * Currently RestoreTable only supports the following fields for modification:
+     *
+     * * `deletion_protection`: Defaults to `false` if not set.
+     * * `automated_backup_policy`: Defaults to no automated backup policy if not
+     * set.
+     *
+     * Output-only fields in the mask will be ignored. If any other field not
+     * listed above is included in `update_mask`, it will result in an
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.protobuf.FieldMask update_mask = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.protobuf.FieldMask.Builder getUpdateMaskBuilder() {
+      bitField0_ |= 0x00000010;
+      onChanged();
+      return internalGetUpdateMaskFieldBuilder().getBuilder();
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The list of fields to set on the new table.
+     * A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+     * field should be set. This mask is relative to the `table` field, not
+     * to the request message. The wildcard (*) path is currently not supported.
+     * Currently RestoreTable only supports the following fields for modification:
+     *
+     * * `deletion_protection`: Defaults to `false` if not set.
+     * * `automated_backup_policy`: Defaults to no automated backup policy if not
+     * set.
+     *
+     * Output-only fields in the mask will be ignored. If any other field not
+     * listed above is included in `update_mask`, it will result in an
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.protobuf.FieldMask update_mask = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    public com.google.protobuf.FieldMaskOrBuilder getUpdateMaskOrBuilder() {
+      if (updateMaskBuilder_ != null) {
+        return updateMaskBuilder_.getMessageOrBuilder();
+      } else {
+        return updateMask_ == null
+            ? com.google.protobuf.FieldMask.getDefaultInstance()
+            : updateMask_;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. The list of fields to set on the new table.
+     * A mask specifying which fields (e.g. `deletion_protection`) in the `table`
+     * field should be set. This mask is relative to the `table` field, not
+     * to the request message. The wildcard (*) path is currently not supported.
+     * Currently RestoreTable only supports the following fields for modification:
+     *
+     * * `deletion_protection`: Defaults to `false` if not set.
+     * * `automated_backup_policy`: Defaults to no automated backup policy if not
+     * set.
+     *
+     * Output-only fields in the mask will be ignored. If any other field not
+     * listed above is included in `update_mask`, it will result in an
+     * INVALID_ARGUMENT error.
+     * </pre>
+     *
+     * <code>.google.protobuf.FieldMask update_mask = 6 [(.google.api.field_behavior) = OPTIONAL];
+     * </code>
+     */
+    private com.google.protobuf.SingleFieldBuilder<
+            com.google.protobuf.FieldMask,
+            com.google.protobuf.FieldMask.Builder,
+            com.google.protobuf.FieldMaskOrBuilder>
+        internalGetUpdateMaskFieldBuilder() {
+      if (updateMaskBuilder_ == null) {
+        updateMaskBuilder_ =
+            new com.google.protobuf.SingleFieldBuilder<
+                com.google.protobuf.FieldMask,
+                com.google.protobuf.FieldMask.Builder,
+                com.google.protobuf.FieldMaskOrBuilder>(
+                getUpdateMask(), getParentForChildren(), isClean());
+        updateMask_ = null;
+      }
+      return updateMaskBuilder_;
     }
 
     // @@protoc_insertion_point(builder_scope:google.bigtable.admin.v2.RestoreTableRequest)

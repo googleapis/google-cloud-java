@@ -340,6 +340,7 @@ class IamUtils {
     JsonHttpContent signContent = new JsonHttpContent(OAuth2Utils.JSON_FACTORY, signRequest);
 
     HttpRequest request = factory.buildPostRequest(genericUrl, signContent);
+    request.setFollowRedirects(false);
 
     // Disable automatic logging by google-http-java-client to prevent leakage of sensitive tokens.
     // Client Library Debug Logging via LoggingUtils is used instead.
@@ -552,6 +553,7 @@ class IamUtils {
     HttpCredentialsAdapter adapter = new HttpCredentialsAdapter(credentials);
     HttpRequest request =
         transport.createRequestFactory(adapter).buildPostRequest(genericUrl, idTokenContent);
+    request.setFollowRedirects(false);
     if (disableAdapterRetry) {
       // PinnedTokenCredentials always returns the same token on refresh(), so disable
       // HttpCredentialsAdapter's 401 retry to avoid resending a rejected token 10 times; the

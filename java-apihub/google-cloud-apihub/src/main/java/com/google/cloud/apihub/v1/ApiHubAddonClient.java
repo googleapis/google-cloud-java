@@ -54,7 +54,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
  *   AddonName name = AddonName.of("[PROJECT]", "[LOCATION]", "[ADDON]");
  *   Addon response = apiHubAddonClient.getAddon(name);
@@ -98,7 +98,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> manageAddonConfigAsync(ManageAddonConfigRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> manageAddonConfigAsync(AddonName name, AddonConfig config)
  *           <li><p> manageAddonConfigAsync(String name, AddonConfig config)
@@ -166,8 +166,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ApiHubAddonSettings to
  * create(). For example:
@@ -179,12 +180,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ApiHubAddonSettings apiHubAddonSettings =
  *     ApiHubAddonSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create(apiHubAddonSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiHubAddonClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -194,10 +198,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ApiHubAddonSettings apiHubAddonSettings =
  *     ApiHubAddonSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create(apiHubAddonSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * apiHubAddonClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -274,7 +281,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   AddonName name = AddonName.of("[PROJECT]", "[LOCATION]", "[ADDON]");
    *   Addon response = apiHubAddonClient.getAddon(name);
@@ -302,7 +309,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   String name = AddonName.of("[PROJECT]", "[LOCATION]", "[ADDON]").toString();
    *   Addon response = apiHubAddonClient.getAddon(name);
@@ -329,7 +336,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   GetAddonRequest request =
    *       GetAddonRequest.newBuilder()
@@ -348,7 +355,13 @@ public class ApiHubAddonClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Get an addon.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAddon(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link ApiHubAddonSettings}.
+   *
+   * <p>Get an addon.
    *
    * <p>Sample code:
    *
@@ -357,7 +370,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   GetAddonRequest request =
    *       GetAddonRequest.newBuilder()
@@ -378,6 +391,16 @@ public class ApiHubAddonClient implements BackgroundResource {
    * Manage addon config. This RPC is used for managing the config of the addon. Calling this RPC
    * moves the addon into an updating state until the long-running operation succeeds.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -385,7 +408,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   AddonName name = AddonName.of("[PROJECT]", "[LOCATION]", "[ADDON]");
    *   AddonConfig config = AddonConfig.newBuilder().build();
@@ -398,7 +421,6 @@ public class ApiHubAddonClient implements BackgroundResource {
    * @param config Required. The config of the addon to be managed. This config will replace the
    *     config present in the addon. The type of the config should match the config type already
    *     present in the addon.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Addon, OperationMetadata> manageAddonConfigAsync(
       @Nullable AddonName name, AddonConfig config) {
@@ -415,6 +437,16 @@ public class ApiHubAddonClient implements BackgroundResource {
    * Manage addon config. This RPC is used for managing the config of the addon. Calling this RPC
    * moves the addon into an updating state until the long-running operation succeeds.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -422,7 +454,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   String name = AddonName.of("[PROJECT]", "[LOCATION]", "[ADDON]").toString();
    *   AddonConfig config = AddonConfig.newBuilder().build();
@@ -435,7 +467,6 @@ public class ApiHubAddonClient implements BackgroundResource {
    * @param config Required. The config of the addon to be managed. This config will replace the
    *     config present in the addon. The type of the config should match the config type already
    *     present in the addon.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Addon, OperationMetadata> manageAddonConfigAsync(
       String name, AddonConfig config) {
@@ -449,6 +480,16 @@ public class ApiHubAddonClient implements BackgroundResource {
    * Manage addon config. This RPC is used for managing the config of the addon. Calling this RPC
    * moves the addon into an updating state until the long-running operation succeeds.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -456,7 +497,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   ManageAddonConfigRequest request =
    *       ManageAddonConfigRequest.newBuilder()
@@ -468,7 +509,6 @@ public class ApiHubAddonClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Addon, OperationMetadata> manageAddonConfigAsync(
       ManageAddonConfigRequest request) {
@@ -477,7 +517,16 @@ public class ApiHubAddonClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Manage addon config. This RPC is used for managing the config of the addon. Calling this RPC
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code manageAddonConfigAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubAddonSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Manage addon config. This RPC is used for managing the config of the addon. Calling this RPC
    * moves the addon into an updating state until the long-running operation succeeds.
    *
    * <p>Sample code:
@@ -487,7 +536,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   ManageAddonConfigRequest request =
    *       ManageAddonConfigRequest.newBuilder()
@@ -508,7 +557,15 @@ public class ApiHubAddonClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Manage addon config. This RPC is used for managing the config of the addon. Calling this RPC
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code manageAddonConfigAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * ApiHubAddonSettings}.
+   *
+   * <p>Manage addon config. This RPC is used for managing the config of the addon. Calling this RPC
    * moves the addon into an updating state until the long-running operation succeeds.
    *
    * <p>Sample code:
@@ -518,7 +575,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   ManageAddonConfigRequest request =
    *       ManageAddonConfigRequest.newBuilder()
@@ -547,7 +604,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Addon element : apiHubAddonClient.listAddons(parent).iterateAll()) {
@@ -577,7 +634,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Addon element : apiHubAddonClient.listAddons(parent).iterateAll()) {
@@ -606,7 +663,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   ListAddonsRequest request =
    *       ListAddonsRequest.newBuilder()
@@ -639,7 +696,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   ListAddonsRequest request =
    *       ListAddonsRequest.newBuilder()
@@ -662,7 +719,14 @@ public class ApiHubAddonClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List addons.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAddons(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubAddonSettings}.
+   *
+   * <p>List addons.
    *
    * <p>Sample code:
    *
@@ -671,7 +735,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   ListAddonsRequest request =
    *       ListAddonsRequest.newBuilder()
@@ -722,7 +786,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -767,7 +831,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -792,7 +856,14 @@ public class ApiHubAddonClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ApiHubAddonSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -813,7 +884,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -852,7 +923,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = apiHubAddonClient.getLocation(request);
@@ -868,7 +939,13 @@ public class ApiHubAddonClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ApiHubAddonSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -877,7 +954,7 @@ public class ApiHubAddonClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ApiHubAddonClient apiHubAddonClient = ApiHubAddonClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = apiHubAddonClient.getLocationCallable().futureCall(request);

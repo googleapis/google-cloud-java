@@ -59,7 +59,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
  *   BucketName parent = BucketName.of("[PROJECT]", "[BUCKET]");
  *   Folder folder = Folder.newBuilder().build();
@@ -163,7 +163,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> renameFolderAsync(RenameFolderRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> renameFolderAsync(FolderName name, String destinationFolderId)
  *           <li><p> renameFolderAsync(String name, String destinationFolderId)
@@ -183,7 +183,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteFolderRecursiveAsync(DeleteFolderRecursiveRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteFolderRecursiveAsync(FolderName name)
  *           <li><p> deleteFolderRecursiveAsync(String name)
@@ -317,7 +317,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createAnywhereCacheAsync(CreateAnywhereCacheRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createAnywhereCacheAsync(BucketName parent, AnywhereCache anywhereCache)
  *           <li><p> createAnywhereCacheAsync(String parent, AnywhereCache anywhereCache)
@@ -337,7 +337,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateAnywhereCacheAsync(UpdateAnywhereCacheRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateAnywhereCacheAsync(AnywhereCache anywhereCache, FieldMask updateMask)
  *      </ul>
@@ -452,7 +452,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createRapidCacheAsync(CreateRapidCacheRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createRapidCacheAsync(BucketName parent, RapidCache rapidCache)
  *           <li><p> createRapidCacheAsync(String parent, RapidCache rapidCache)
@@ -472,7 +472,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateRapidCacheAsync(UpdateRapidCacheRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateRapidCacheAsync(RapidCache rapidCache, FieldMask updateMask)
  *      </ul>
@@ -491,7 +491,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> disableRapidCacheAsync(DisableRapidCacheRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> disableRapidCacheAsync(RapidCacheName name)
  *           <li><p> disableRapidCacheAsync(String name)
@@ -835,8 +835,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of StorageControlSettings to
  * create(). For example:
@@ -848,12 +849,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * StorageControlSettings storageControlSettings =
  *     StorageControlSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * StorageControlClient storageControlClient = StorageControlClient.create(storageControlSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storageControlClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -863,10 +867,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * StorageControlSettings storageControlSettings =
  *     StorageControlSettings.newBuilder().setEndpoint(myEndpoint).build();
  * StorageControlClient storageControlClient = StorageControlClient.create(storageControlSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storageControlClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -877,10 +884,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * StorageControlSettings storageControlSettings =
  *     StorageControlSettings.newHttpJsonBuilder().build();
  * StorageControlClient storageControlClient = StorageControlClient.create(storageControlSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * storageControlClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -973,7 +982,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   BucketName parent = BucketName.of("[PROJECT]", "[BUCKET]");
    *   Folder folder = Folder.newBuilder().build();
@@ -1015,7 +1024,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String parent = BucketName.of("[PROJECT]", "[BUCKET]").toString();
    *   Folder folder = Folder.newBuilder().build();
@@ -1057,7 +1066,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   CreateFolderRequest request =
    *       CreateFolderRequest.newBuilder()
@@ -1080,7 +1089,13 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new folder. This operation is only applicable to a hierarchical namespace enabled
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createFolder(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageControlSettings}.
+   *
+   * <p>Creates a new folder. This operation is only applicable to a hierarchical namespace enabled
    * bucket.
    *
    * <p>Sample code:
@@ -1090,7 +1105,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   CreateFolderRequest request =
    *       CreateFolderRequest.newBuilder()
@@ -1122,7 +1137,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   FolderName name = FolderName.of("[PROJECT]", "[BUCKET]", "[FOLDER]");
    *   storageControlClient.deleteFolder(name);
@@ -1151,7 +1166,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = FolderName.of("[PROJECT]", "[BUCKET]", "[FOLDER]").toString();
    *   storageControlClient.deleteFolder(name);
@@ -1179,7 +1194,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   DeleteFolderRequest request =
    *       DeleteFolderRequest.newBuilder()
@@ -1201,7 +1216,13 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Permanently deletes an empty folder. This operation is only applicable to a hierarchical
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteFolder(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageControlSettings}.
+   *
+   * <p>Permanently deletes an empty folder. This operation is only applicable to a hierarchical
    * namespace enabled bucket.
    *
    * <p>Sample code:
@@ -1211,7 +1232,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   DeleteFolderRequest request =
    *       DeleteFolderRequest.newBuilder()
@@ -1242,7 +1263,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   FolderName name = FolderName.of("[PROJECT]", "[BUCKET]", "[FOLDER]");
    *   Folder response = storageControlClient.getFolder(name);
@@ -1271,7 +1292,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = FolderName.of("[PROJECT]", "[BUCKET]", "[FOLDER]").toString();
    *   Folder response = storageControlClient.getFolder(name);
@@ -1299,7 +1320,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetFolderRequest request =
    *       GetFolderRequest.newBuilder()
@@ -1321,8 +1342,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns metadata for the specified folder. This operation is only applicable to a hierarchical
-   * namespace enabled bucket.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getFolder(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageControlSettings}.
+   *
+   * <p>Returns metadata for the specified folder. This operation is only applicable to a
+   * hierarchical namespace enabled bucket.
    *
    * <p>Sample code:
    *
@@ -1331,7 +1358,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetFolderRequest request =
    *       GetFolderRequest.newBuilder()
@@ -1362,7 +1389,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   BucketName parent = BucketName.of("[PROJECT]", "[BUCKET]");
    *   for (Folder element : storageControlClient.listFolders(parent).iterateAll()) {
@@ -1395,7 +1422,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String parent = BucketName.of("[PROJECT]", "[BUCKET]").toString();
    *   for (Folder element : storageControlClient.listFolders(parent).iterateAll()) {
@@ -1425,7 +1452,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListFoldersRequest request =
    *       ListFoldersRequest.newBuilder()
@@ -1463,7 +1490,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListFoldersRequest request =
    *       ListFoldersRequest.newBuilder()
@@ -1492,7 +1519,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of folders. This operation is only applicable to a hierarchical namespace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listFolders(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Retrieves a list of folders. This operation is only applicable to a hierarchical namespace
    * enabled bucket.
    *
    * <p>Sample code:
@@ -1502,7 +1536,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListFoldersRequest request =
    *       ListFoldersRequest.newBuilder()
@@ -1540,6 +1574,16 @@ public class StorageControlClient implements BackgroundResource {
    * hierarchical namespace enabled bucket. During a rename, the source and destination folders are
    * locked until the long running operation completes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1547,7 +1591,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   FolderName name = FolderName.of("[PROJECT]", "[BUCKET]", "[FOLDER]");
    *   String destinationFolderId = "destinationFolderId-480084905";
@@ -1558,7 +1602,6 @@ public class StorageControlClient implements BackgroundResource {
    * @param name Required. Name of the source folder being renamed. Format:
    *     `projects/{project}/buckets/{bucket}/folders/{folder}`
    * @param destinationFolderId Required. The destination folder ID, e.g. `foo/bar/`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, RenameFolderMetadata> renameFolderAsync(
       @Nullable FolderName name, String destinationFolderId) {
@@ -1576,6 +1619,16 @@ public class StorageControlClient implements BackgroundResource {
    * hierarchical namespace enabled bucket. During a rename, the source and destination folders are
    * locked until the long running operation completes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1583,7 +1636,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = FolderName.of("[PROJECT]", "[BUCKET]", "[FOLDER]").toString();
    *   String destinationFolderId = "destinationFolderId-480084905";
@@ -1594,7 +1647,6 @@ public class StorageControlClient implements BackgroundResource {
    * @param name Required. Name of the source folder being renamed. Format:
    *     `projects/{project}/buckets/{bucket}/folders/{folder}`
    * @param destinationFolderId Required. The destination folder ID, e.g. `foo/bar/`.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, RenameFolderMetadata> renameFolderAsync(
       String name, String destinationFolderId) {
@@ -1612,6 +1664,16 @@ public class StorageControlClient implements BackgroundResource {
    * hierarchical namespace enabled bucket. During a rename, the source and destination folders are
    * locked until the long running operation completes.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1619,7 +1681,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   RenameFolderRequest request =
    *       RenameFolderRequest.newBuilder()
@@ -1634,7 +1696,6 @@ public class StorageControlClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Folder, RenameFolderMetadata> renameFolderAsync(
       RenameFolderRequest request) {
@@ -1643,7 +1704,16 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Renames a source folder to a destination folder. This operation is only applicable to a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code renameFolderAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Renames a source folder to a destination folder. This operation is only applicable to a
    * hierarchical namespace enabled bucket. During a rename, the source and destination folders are
    * locked until the long running operation completes.
    *
@@ -1654,7 +1724,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   RenameFolderRequest request =
    *       RenameFolderRequest.newBuilder()
@@ -1678,7 +1748,15 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Renames a source folder to a destination folder. This operation is only applicable to a
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code renameFolderAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}.
+   *
+   * <p>Renames a source folder to a destination folder. This operation is only applicable to a
    * hierarchical namespace enabled bucket. During a rename, the source and destination folders are
    * locked until the long running operation completes.
    *
@@ -1689,7 +1767,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   RenameFolderRequest request =
    *       RenameFolderRequest.newBuilder()
@@ -1714,6 +1792,16 @@ public class StorageControlClient implements BackgroundResource {
    * Deletes a folder recursively. This operation is only applicable to a hierarchical namespace
    * enabled bucket.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1721,7 +1809,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   FolderName name = FolderName.of("[PROJECT]", "[BUCKET]", "[FOLDER]");
    *   storageControlClient.deleteFolderRecursiveAsync(name).get();
@@ -1730,7 +1818,6 @@ public class StorageControlClient implements BackgroundResource {
    *
    * @param name Required. Name of the folder being deleted, however all of its contents will be
    *     deleted too. Format: `projects/{project}/buckets/{bucket}/folders/{folder}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteFolderRecursiveMetadata> deleteFolderRecursiveAsync(
       @Nullable FolderName name) {
@@ -1746,6 +1833,16 @@ public class StorageControlClient implements BackgroundResource {
    * Deletes a folder recursively. This operation is only applicable to a hierarchical namespace
    * enabled bucket.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1753,7 +1850,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = FolderName.of("[PROJECT]", "[BUCKET]", "[FOLDER]").toString();
    *   storageControlClient.deleteFolderRecursiveAsync(name).get();
@@ -1762,7 +1859,6 @@ public class StorageControlClient implements BackgroundResource {
    *
    * @param name Required. Name of the folder being deleted, however all of its contents will be
    *     deleted too. Format: `projects/{project}/buckets/{bucket}/folders/{folder}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteFolderRecursiveMetadata> deleteFolderRecursiveAsync(
       String name) {
@@ -1776,6 +1872,16 @@ public class StorageControlClient implements BackgroundResource {
    * Deletes a folder recursively. This operation is only applicable to a hierarchical namespace
    * enabled bucket.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1783,7 +1889,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   DeleteFolderRecursiveRequest request =
    *       DeleteFolderRecursiveRequest.newBuilder()
@@ -1797,7 +1903,6 @@ public class StorageControlClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteFolderRecursiveMetadata> deleteFolderRecursiveAsync(
       DeleteFolderRecursiveRequest request) {
@@ -1806,7 +1911,16 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a folder recursively. This operation is only applicable to a hierarchical namespace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteFolderRecursiveAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a folder recursively. This operation is only applicable to a hierarchical namespace
    * enabled bucket.
    *
    * <p>Sample code:
@@ -1816,7 +1930,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   DeleteFolderRecursiveRequest request =
    *       DeleteFolderRecursiveRequest.newBuilder()
@@ -1839,7 +1953,15 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a folder recursively. This operation is only applicable to a hierarchical namespace
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteFolderRecursiveAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}.
+   *
+   * <p>Deletes a folder recursively. This operation is only applicable to a hierarchical namespace
    * enabled bucket.
    *
    * <p>Sample code:
@@ -1849,7 +1971,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   DeleteFolderRecursiveRequest request =
    *       DeleteFolderRecursiveRequest.newBuilder()
@@ -1881,7 +2003,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   StorageLayoutName name = StorageLayoutName.of("[PROJECT]", "[BUCKET]");
    *   StorageLayout response = storageControlClient.getStorageLayout(name);
@@ -1909,7 +2031,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = StorageLayoutName.of("[PROJECT]", "[BUCKET]").toString();
    *   StorageLayout response = storageControlClient.getStorageLayout(name);
@@ -1936,7 +2058,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetStorageLayoutRequest request =
    *       GetStorageLayoutRequest.newBuilder()
@@ -1957,7 +2079,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the storage layout configuration for a given bucket.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getStorageLayout(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Returns the storage layout configuration for a given bucket.
    *
    * <p>Sample code:
    *
@@ -1966,7 +2095,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetStorageLayoutRequest request =
    *       GetStorageLayoutRequest.newBuilder()
@@ -1996,7 +2125,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   BucketName parent = BucketName.of("[PROJECT]", "[BUCKET]");
    *   ManagedFolder managedFolder = ManagedFolder.newBuilder().build();
@@ -2036,7 +2165,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String parent = BucketName.of("[PROJECT]", "[BUCKET]").toString();
    *   ManagedFolder managedFolder = ManagedFolder.newBuilder().build();
@@ -2076,7 +2205,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   CreateManagedFolderRequest request =
    *       CreateManagedFolderRequest.newBuilder()
@@ -2098,7 +2227,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new managed folder.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createManagedFolder(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Creates a new managed folder.
    *
    * <p>Sample code:
    *
@@ -2107,7 +2243,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   CreateManagedFolderRequest request =
    *       CreateManagedFolderRequest.newBuilder()
@@ -2139,7 +2275,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ManagedFolderName name = ManagedFolderName.of("[PROJECT]", "[BUCKET]", "[MANAGED_FOLDER]");
    *   storageControlClient.deleteManagedFolder(name);
@@ -2169,7 +2305,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = ManagedFolderName.of("[PROJECT]", "[BUCKET]", "[MANAGED_FOLDER]").toString();
    *   storageControlClient.deleteManagedFolder(name);
@@ -2197,7 +2333,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   DeleteManagedFolderRequest request =
    *       DeleteManagedFolderRequest.newBuilder()
@@ -2220,7 +2356,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Permanently deletes an empty managed folder.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteManagedFolder(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Permanently deletes an empty managed folder.
    *
    * <p>Sample code:
    *
@@ -2229,7 +2372,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   DeleteManagedFolderRequest request =
    *       DeleteManagedFolderRequest.newBuilder()
@@ -2261,7 +2404,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ManagedFolderName name = ManagedFolderName.of("[PROJECT]", "[BUCKET]", "[MANAGED_FOLDER]");
    *   ManagedFolder response = storageControlClient.getManagedFolder(name);
@@ -2289,7 +2432,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = ManagedFolderName.of("[PROJECT]", "[BUCKET]", "[MANAGED_FOLDER]").toString();
    *   ManagedFolder response = storageControlClient.getManagedFolder(name);
@@ -2316,7 +2459,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetManagedFolderRequest request =
    *       GetManagedFolderRequest.newBuilder()
@@ -2338,7 +2481,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns metadata for the specified managed folder.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getManagedFolder(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Returns metadata for the specified managed folder.
    *
    * <p>Sample code:
    *
@@ -2347,7 +2497,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetManagedFolderRequest request =
    *       GetManagedFolderRequest.newBuilder()
@@ -2378,7 +2528,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   BucketName parent = BucketName.of("[PROJECT]", "[BUCKET]");
    *   for (ManagedFolder element : storageControlClient.listManagedFolders(parent).iterateAll()) {
@@ -2409,7 +2559,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String parent = BucketName.of("[PROJECT]", "[BUCKET]").toString();
    *   for (ManagedFolder element : storageControlClient.listManagedFolders(parent).iterateAll()) {
@@ -2438,7 +2588,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListManagedFoldersRequest request =
    *       ListManagedFoldersRequest.newBuilder()
@@ -2473,7 +2623,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListManagedFoldersRequest request =
    *       ListManagedFoldersRequest.newBuilder()
@@ -2499,7 +2649,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of managed folders for a given bucket.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listManagedFolders(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Retrieves a list of managed folders for a given bucket.
    *
    * <p>Sample code:
    *
@@ -2508,7 +2665,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListManagedFoldersRequest request =
    *       ListManagedFoldersRequest.newBuilder()
@@ -2551,7 +2708,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ManagedFolder managedFolder = ManagedFolder.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2592,7 +2749,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateManagedFolderRequest request =
    *       UpdateManagedFolderRequest.newBuilder()
@@ -2615,8 +2772,15 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a managed folder. Currently, this RPC only supports updating the `rapid_cache_config`
-   * field.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateManagedFolder(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Updates a managed folder. Currently, this RPC only supports updating the
+   * `rapid_cache_config` field.
    *
    * <p>Sample code:
    *
@@ -2625,7 +2789,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateManagedFolderRequest request =
    *       UpdateManagedFolderRequest.newBuilder()
@@ -2651,6 +2815,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Creates an Anywhere Cache instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2658,7 +2832,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   BucketName parent = BucketName.of("[PROJECT]", "[BUCKET]");
    *   AnywhereCache anywhereCache = AnywhereCache.newBuilder().build();
@@ -2672,7 +2846,6 @@ public class StorageControlClient implements BackgroundResource {
    * @param anywhereCache Required. Properties of the Anywhere Cache instance being created. The
    *     parent bucket name is specified in the `parent` field. Server uses the default value of
    *     `ttl` or `admission_policy` if not specified in request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AnywhereCache, CreateAnywhereCacheMetadata> createAnywhereCacheAsync(
       @Nullable BucketName parent, AnywhereCache anywhereCache) {
@@ -2688,6 +2861,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Creates an Anywhere Cache instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2695,7 +2878,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String parent = BucketName.of("[PROJECT]", "[BUCKET]").toString();
    *   AnywhereCache anywhereCache = AnywhereCache.newBuilder().build();
@@ -2709,7 +2892,6 @@ public class StorageControlClient implements BackgroundResource {
    * @param anywhereCache Required. Properties of the Anywhere Cache instance being created. The
    *     parent bucket name is specified in the `parent` field. Server uses the default value of
    *     `ttl` or `admission_policy` if not specified in request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AnywhereCache, CreateAnywhereCacheMetadata> createAnywhereCacheAsync(
       String parent, AnywhereCache anywhereCache) {
@@ -2725,6 +2907,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Creates an Anywhere Cache instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2732,7 +2924,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   CreateAnywhereCacheRequest request =
    *       CreateAnywhereCacheRequest.newBuilder()
@@ -2745,7 +2937,6 @@ public class StorageControlClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AnywhereCache, CreateAnywhereCacheMetadata> createAnywhereCacheAsync(
       CreateAnywhereCacheRequest request) {
@@ -2754,7 +2945,16 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an Anywhere Cache instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createAnywhereCacheAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an Anywhere Cache instance.
    *
    * <p>Sample code:
    *
@@ -2763,7 +2963,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   CreateAnywhereCacheRequest request =
    *       CreateAnywhereCacheRequest.newBuilder()
@@ -2786,7 +2986,15 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an Anywhere Cache instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createAnywhereCacheAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}.
+   *
+   * <p>Creates an Anywhere Cache instance.
    *
    * <p>Sample code:
    *
@@ -2795,7 +3003,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   CreateAnywhereCacheRequest request =
    *       CreateAnywhereCacheRequest.newBuilder()
@@ -2818,6 +3026,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Updates an Anywhere Cache instance. Mutable fields include `ttl` and `admission_policy`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2825,7 +3043,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   AnywhereCache anywhereCache = AnywhereCache.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2841,7 +3059,6 @@ public class StorageControlClient implements BackgroundResource {
    *     against doing this. If a new field is introduced at a later time, an older client updating
    *     with the `&#42;` may accidentally reset the new field's value.
    *     <p>Not specifying any fields is an error.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AnywhereCache, UpdateAnywhereCacheMetadata> updateAnywhereCacheAsync(
       AnywhereCache anywhereCache, FieldMask updateMask) {
@@ -2857,6 +3074,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Updates an Anywhere Cache instance. Mutable fields include `ttl` and `admission_policy`.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2864,7 +3091,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateAnywhereCacheRequest request =
    *       UpdateAnywhereCacheRequest.newBuilder()
@@ -2877,7 +3104,6 @@ public class StorageControlClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AnywhereCache, UpdateAnywhereCacheMetadata> updateAnywhereCacheAsync(
       UpdateAnywhereCacheRequest request) {
@@ -2886,7 +3112,16 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an Anywhere Cache instance. Mutable fields include `ttl` and `admission_policy`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateAnywhereCacheAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an Anywhere Cache instance. Mutable fields include `ttl` and `admission_policy`.
    *
    * <p>Sample code:
    *
@@ -2895,7 +3130,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateAnywhereCacheRequest request =
    *       UpdateAnywhereCacheRequest.newBuilder()
@@ -2918,7 +3153,15 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an Anywhere Cache instance. Mutable fields include `ttl` and `admission_policy`.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateAnywhereCacheAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}.
+   *
+   * <p>Updates an Anywhere Cache instance. Mutable fields include `ttl` and `admission_policy`.
    *
    * <p>Sample code:
    *
@@ -2927,7 +3170,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateAnywhereCacheRequest request =
    *       UpdateAnywhereCacheRequest.newBuilder()
@@ -2959,7 +3202,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   AnywhereCacheName name = AnywhereCacheName.of("[PROJECT]", "[BUCKET]", "[ANYWHERE_CACHE]");
    *   AnywhereCache response = storageControlClient.disableAnywhereCache(name);
@@ -2991,7 +3234,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = AnywhereCacheName.of("[PROJECT]", "[BUCKET]", "[ANYWHERE_CACHE]").toString();
    *   AnywhereCache response = storageControlClient.disableAnywhereCache(name);
@@ -3021,7 +3264,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   DisableAnywhereCacheRequest request =
    *       DisableAnywhereCacheRequest.newBuilder()
@@ -3041,9 +3284,16 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables an Anywhere Cache instance. A disabled instance is read-only. The disablement could be
-   * revoked by calling ResumeAnywhereCache. The cache instance will be deleted automatically if it
-   * remains in the disabled state for at least one hour.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code disableAnywhereCache(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Disables an Anywhere Cache instance. A disabled instance is read-only. The disablement could
+   * be revoked by calling ResumeAnywhereCache. The cache instance will be deleted automatically if
+   * it remains in the disabled state for at least one hour.
    *
    * <p>Sample code:
    *
@@ -3052,7 +3302,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   DisableAnywhereCacheRequest request =
    *       DisableAnywhereCacheRequest.newBuilder()
@@ -3082,7 +3332,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   AnywhereCacheName name = AnywhereCacheName.of("[PROJECT]", "[BUCKET]", "[ANYWHERE_CACHE]");
    *   AnywhereCache response = storageControlClient.pauseAnywhereCache(name);
@@ -3112,7 +3362,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = AnywhereCacheName.of("[PROJECT]", "[BUCKET]", "[ANYWHERE_CACHE]").toString();
    *   AnywhereCache response = storageControlClient.pauseAnywhereCache(name);
@@ -3140,7 +3390,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   PauseAnywhereCacheRequest request =
    *       PauseAnywhereCacheRequest.newBuilder()
@@ -3160,7 +3410,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Pauses an Anywhere Cache instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code pauseAnywhereCache(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Pauses an Anywhere Cache instance.
    *
    * <p>Sample code:
    *
@@ -3169,7 +3426,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   PauseAnywhereCacheRequest request =
    *       PauseAnywhereCacheRequest.newBuilder()
@@ -3199,7 +3456,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   AnywhereCacheName name = AnywhereCacheName.of("[PROJECT]", "[BUCKET]", "[ANYWHERE_CACHE]");
    *   AnywhereCache response = storageControlClient.resumeAnywhereCache(name);
@@ -3229,7 +3486,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = AnywhereCacheName.of("[PROJECT]", "[BUCKET]", "[ANYWHERE_CACHE]").toString();
    *   AnywhereCache response = storageControlClient.resumeAnywhereCache(name);
@@ -3257,7 +3514,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ResumeAnywhereCacheRequest request =
    *       ResumeAnywhereCacheRequest.newBuilder()
@@ -3277,7 +3534,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Resumes a disabled or paused Anywhere Cache instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code resumeAnywhereCache(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Resumes a disabled or paused Anywhere Cache instance.
    *
    * <p>Sample code:
    *
@@ -3286,7 +3550,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ResumeAnywhereCacheRequest request =
    *       ResumeAnywhereCacheRequest.newBuilder()
@@ -3316,7 +3580,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   AnywhereCacheName name = AnywhereCacheName.of("[PROJECT]", "[BUCKET]", "[ANYWHERE_CACHE]");
    *   AnywhereCache response = storageControlClient.getAnywhereCache(name);
@@ -3344,7 +3608,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = AnywhereCacheName.of("[PROJECT]", "[BUCKET]", "[ANYWHERE_CACHE]").toString();
    *   AnywhereCache response = storageControlClient.getAnywhereCache(name);
@@ -3371,7 +3635,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetAnywhereCacheRequest request =
    *       GetAnywhereCacheRequest.newBuilder()
@@ -3391,7 +3655,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an Anywhere Cache instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAnywhereCache(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Gets an Anywhere Cache instance.
    *
    * <p>Sample code:
    *
@@ -3400,7 +3671,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetAnywhereCacheRequest request =
    *       GetAnywhereCacheRequest.newBuilder()
@@ -3429,7 +3700,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   BucketName parent = BucketName.of("[PROJECT]", "[BUCKET]");
    *   for (AnywhereCache element : storageControlClient.listAnywhereCaches(parent).iterateAll()) {
@@ -3460,7 +3731,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String parent = BucketName.of("[PROJECT]", "[BUCKET]").toString();
    *   for (AnywhereCache element : storageControlClient.listAnywhereCaches(parent).iterateAll()) {
@@ -3489,7 +3760,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListAnywhereCachesRequest request =
    *       ListAnywhereCachesRequest.newBuilder()
@@ -3523,7 +3794,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListAnywhereCachesRequest request =
    *       ListAnywhereCachesRequest.newBuilder()
@@ -3548,7 +3819,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Anywhere Cache instances for a given bucket.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAnywhereCaches(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Lists Anywhere Cache instances for a given bucket.
    *
    * <p>Sample code:
    *
@@ -3557,7 +3835,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListAnywhereCachesRequest request =
    *       ListAnywhereCachesRequest.newBuilder()
@@ -3591,6 +3869,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Creates a Rapid Cache instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3598,7 +3886,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   BucketName parent = BucketName.of("[PROJECT]", "[BUCKET]");
    *   RapidCache rapidCache = RapidCache.newBuilder().build();
@@ -3610,7 +3898,6 @@ public class StorageControlClient implements BackgroundResource {
    *     `projects/{project}/buckets/{bucket}`
    * @param rapidCache Required. The RapidCache to create. Default values for ingest_on_write, ttl
    *     and admission_policy will be applied if not specified in the request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RapidCache, CreateRapidCacheMetadata> createRapidCacheAsync(
       @Nullable BucketName parent, RapidCache rapidCache) {
@@ -3626,6 +3913,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Creates a Rapid Cache instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3633,7 +3930,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String parent = BucketName.of("[PROJECT]", "[BUCKET]").toString();
    *   RapidCache rapidCache = RapidCache.newBuilder().build();
@@ -3645,7 +3942,6 @@ public class StorageControlClient implements BackgroundResource {
    *     `projects/{project}/buckets/{bucket}`
    * @param rapidCache Required. The RapidCache to create. Default values for ingest_on_write, ttl
    *     and admission_policy will be applied if not specified in the request.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RapidCache, CreateRapidCacheMetadata> createRapidCacheAsync(
       String parent, RapidCache rapidCache) {
@@ -3658,6 +3954,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Creates a Rapid Cache instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3665,7 +3971,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   CreateRapidCacheRequest request =
    *       CreateRapidCacheRequest.newBuilder()
@@ -3678,7 +3984,6 @@ public class StorageControlClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RapidCache, CreateRapidCacheMetadata> createRapidCacheAsync(
       CreateRapidCacheRequest request) {
@@ -3687,7 +3992,16 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Rapid Cache instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createRapidCacheAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a Rapid Cache instance.
    *
    * <p>Sample code:
    *
@@ -3696,7 +4010,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   CreateRapidCacheRequest request =
    *       CreateRapidCacheRequest.newBuilder()
@@ -3718,7 +4032,15 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a Rapid Cache instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createRapidCacheAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}.
+   *
+   * <p>Creates a Rapid Cache instance.
    *
    * <p>Sample code:
    *
@@ -3727,7 +4049,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   CreateRapidCacheRequest request =
    *       CreateRapidCacheRequest.newBuilder()
@@ -3750,6 +4072,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Updates a Rapid Cache instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3757,7 +4089,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   RapidCache rapidCache = RapidCache.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3773,7 +4105,6 @@ public class StorageControlClient implements BackgroundResource {
    *     against doing this. If a new field is introduced at a later time, an older client updating
    *     with the `&#42;` may accidentally reset the new field's value.
    *     <p>Not specifying any fields is an error.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RapidCache, UpdateRapidCacheMetadata> updateRapidCacheAsync(
       RapidCache rapidCache, FieldMask updateMask) {
@@ -3789,6 +4120,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Updates a Rapid Cache instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3796,7 +4137,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateRapidCacheRequest request =
    *       UpdateRapidCacheRequest.newBuilder()
@@ -3809,7 +4150,6 @@ public class StorageControlClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RapidCache, UpdateRapidCacheMetadata> updateRapidCacheAsync(
       UpdateRapidCacheRequest request) {
@@ -3818,7 +4158,16 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Rapid Cache instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateRapidCacheAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates a Rapid Cache instance.
    *
    * <p>Sample code:
    *
@@ -3827,7 +4176,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateRapidCacheRequest request =
    *       UpdateRapidCacheRequest.newBuilder()
@@ -3849,7 +4198,15 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Rapid Cache instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateRapidCacheAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}.
+   *
+   * <p>Updates a Rapid Cache instance.
    *
    * <p>Sample code:
    *
@@ -3858,7 +4215,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateRapidCacheRequest request =
    *       UpdateRapidCacheRequest.newBuilder()
@@ -3881,6 +4238,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Disables a Rapid Cache instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3888,7 +4255,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   RapidCacheName name = RapidCacheName.of("[PROJECT]", "[BUCKET]", "[RAPID_CACHE]");
    *   RapidCache response = storageControlClient.disableRapidCacheAsync(name).get();
@@ -3897,7 +4264,6 @@ public class StorageControlClient implements BackgroundResource {
    *
    * @param name Required. The name field in the request should be:
    *     `projects/{project}/buckets/{bucket}/rapidCaches/{rapid_cache}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RapidCache, DisableRapidCacheMetadata> disableRapidCacheAsync(
       @Nullable RapidCacheName name) {
@@ -3912,6 +4278,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Disables a Rapid Cache instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3919,7 +4295,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = RapidCacheName.of("[PROJECT]", "[BUCKET]", "[RAPID_CACHE]").toString();
    *   RapidCache response = storageControlClient.disableRapidCacheAsync(name).get();
@@ -3928,7 +4304,6 @@ public class StorageControlClient implements BackgroundResource {
    *
    * @param name Required. The name field in the request should be:
    *     `projects/{project}/buckets/{bucket}/rapidCaches/{rapid_cache}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RapidCache, DisableRapidCacheMetadata> disableRapidCacheAsync(
       String name) {
@@ -3940,6 +4315,16 @@ public class StorageControlClient implements BackgroundResource {
   /**
    * Disables a Rapid Cache instance.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3947,7 +4332,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   DisableRapidCacheRequest request =
    *       DisableRapidCacheRequest.newBuilder()
@@ -3959,7 +4344,6 @@ public class StorageControlClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RapidCache, DisableRapidCacheMetadata> disableRapidCacheAsync(
       DisableRapidCacheRequest request) {
@@ -3968,7 +4352,16 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a Rapid Cache instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code disableRapidCacheAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Disables a Rapid Cache instance.
    *
    * <p>Sample code:
    *
@@ -3977,7 +4370,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   DisableRapidCacheRequest request =
    *       DisableRapidCacheRequest.newBuilder()
@@ -3998,7 +4391,15 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Disables a Rapid Cache instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code disableRapidCacheAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * StorageControlSettings}.
+   *
+   * <p>Disables a Rapid Cache instance.
    *
    * <p>Sample code:
    *
@@ -4007,7 +4408,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   DisableRapidCacheRequest request =
    *       DisableRapidCacheRequest.newBuilder()
@@ -4036,7 +4437,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   RapidCacheName name = RapidCacheName.of("[PROJECT]", "[BUCKET]", "[RAPID_CACHE]");
    *   RapidCache response = storageControlClient.getRapidCache(name);
@@ -4064,7 +4465,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = RapidCacheName.of("[PROJECT]", "[BUCKET]", "[RAPID_CACHE]").toString();
    *   RapidCache response = storageControlClient.getRapidCache(name);
@@ -4091,7 +4492,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetRapidCacheRequest request =
    *       GetRapidCacheRequest.newBuilder()
@@ -4111,7 +4512,13 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a Rapid Cache instance.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRapidCache(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageControlSettings}.
+   *
+   * <p>Gets a Rapid Cache instance.
    *
    * <p>Sample code:
    *
@@ -4120,7 +4527,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetRapidCacheRequest request =
    *       GetRapidCacheRequest.newBuilder()
@@ -4149,7 +4556,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   BucketName parent = BucketName.of("[PROJECT]", "[BUCKET]");
    *   for (RapidCache element : storageControlClient.listRapidCaches(parent).iterateAll()) {
@@ -4180,7 +4587,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String parent = BucketName.of("[PROJECT]", "[BUCKET]").toString();
    *   for (RapidCache element : storageControlClient.listRapidCaches(parent).iterateAll()) {
@@ -4208,7 +4615,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListRapidCachesRequest request =
    *       ListRapidCachesRequest.newBuilder()
@@ -4241,7 +4648,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListRapidCachesRequest request =
    *       ListRapidCachesRequest.newBuilder()
@@ -4266,7 +4673,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists Rapid Cache instances for a given bucket.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRapidCaches(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Lists Rapid Cache instances for a given bucket.
    *
    * <p>Sample code:
    *
@@ -4275,7 +4689,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListRapidCachesRequest request =
    *       ListRapidCachesRequest.newBuilder()
@@ -4316,7 +4730,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   IntelligenceConfigName name =
    *       IntelligenceConfigName.ofProjectLocationName("[PROJECT]", "[LOCATION]");
@@ -4349,7 +4763,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name =
    *       IntelligenceConfigName.ofFolderLocationName("[FOLDER]", "[LOCATION]").toString();
@@ -4379,7 +4793,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetProjectIntelligenceConfigRequest request =
    *       GetProjectIntelligenceConfigRequest.newBuilder()
@@ -4401,7 +4815,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the Project scoped singleton IntelligenceConfig resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getProjectIntelligenceConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Returns the Project scoped singleton IntelligenceConfig resource.
    *
    * <p>Sample code:
    *
@@ -4410,7 +4831,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetProjectIntelligenceConfigRequest request =
    *       GetProjectIntelligenceConfigRequest.newBuilder()
@@ -4441,7 +4862,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   IntelligenceConfig intelligenceConfig = IntelligenceConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4477,7 +4898,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateProjectIntelligenceConfigRequest request =
    *       UpdateProjectIntelligenceConfigRequest.newBuilder()
@@ -4499,7 +4920,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Project scoped singleton IntelligenceConfig resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateProjectIntelligenceConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Updates the Project scoped singleton IntelligenceConfig resource.
    *
    * <p>Sample code:
    *
@@ -4508,7 +4936,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateProjectIntelligenceConfigRequest request =
    *       UpdateProjectIntelligenceConfigRequest.newBuilder()
@@ -4539,7 +4967,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   IntelligenceConfigName name =
    *       IntelligenceConfigName.ofFolderLocationName("[FOLDER]", "[LOCATION]");
@@ -4572,7 +5000,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name =
    *       IntelligenceConfigName.ofFolderLocationName("[FOLDER]", "[LOCATION]").toString();
@@ -4602,7 +5030,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetFolderIntelligenceConfigRequest request =
    *       GetFolderIntelligenceConfigRequest.newBuilder()
@@ -4623,7 +5051,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the Folder scoped singleton IntelligenceConfig resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getFolderIntelligenceConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Returns the Folder scoped singleton IntelligenceConfig resource.
    *
    * <p>Sample code:
    *
@@ -4632,7 +5067,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetFolderIntelligenceConfigRequest request =
    *       GetFolderIntelligenceConfigRequest.newBuilder()
@@ -4662,7 +5097,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   IntelligenceConfig intelligenceConfig = IntelligenceConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4698,7 +5133,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateFolderIntelligenceConfigRequest request =
    *       UpdateFolderIntelligenceConfigRequest.newBuilder()
@@ -4720,7 +5155,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Folder scoped singleton IntelligenceConfig resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateFolderIntelligenceConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Updates the Folder scoped singleton IntelligenceConfig resource.
    *
    * <p>Sample code:
    *
@@ -4729,7 +5171,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateFolderIntelligenceConfigRequest request =
    *       UpdateFolderIntelligenceConfigRequest.newBuilder()
@@ -4760,7 +5202,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   IntelligenceConfigName name = IntelligenceConfigName.ofOrgLocationName("[ORG]", "[LOCATION]");
    *   IntelligenceConfig response = storageControlClient.getOrganizationIntelligenceConfig(name);
@@ -4792,7 +5234,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name =
    *       IntelligenceConfigName.ofFolderLocationName("[FOLDER]", "[LOCATION]").toString();
@@ -4822,7 +5264,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetOrganizationIntelligenceConfigRequest request =
    *       GetOrganizationIntelligenceConfigRequest.newBuilder()
@@ -4842,7 +5284,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns the Organization scoped singleton IntelligenceConfig resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getOrganizationIntelligenceConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Returns the Organization scoped singleton IntelligenceConfig resource.
    *
    * <p>Sample code:
    *
@@ -4851,7 +5300,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetOrganizationIntelligenceConfigRequest request =
    *       GetOrganizationIntelligenceConfigRequest.newBuilder()
@@ -4880,7 +5329,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   IntelligenceConfig intelligenceConfig = IntelligenceConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4916,7 +5365,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateOrganizationIntelligenceConfigRequest request =
    *       UpdateOrganizationIntelligenceConfigRequest.newBuilder()
@@ -4939,7 +5388,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates the Organization scoped singleton IntelligenceConfig resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * updateOrganizationIntelligenceConfig(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Updates the Organization scoped singleton IntelligenceConfig resource.
    *
    * <p>Sample code:
    *
@@ -4948,7 +5404,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   UpdateOrganizationIntelligenceConfigRequest request =
    *       UpdateOrganizationIntelligenceConfigRequest.newBuilder()
@@ -4981,7 +5437,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ResourceName resource = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Policy response = storageControlClient.getIamPolicy(resource);
@@ -5013,7 +5469,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String resource = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Policy response = storageControlClient.getIamPolicy(resource);
@@ -5042,7 +5498,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -5062,7 +5518,13 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the IAM policy for a specified bucket. The `resource` field in the request should be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageControlSettings}.
+   *
+   * <p>Gets the IAM policy for a specified bucket. The `resource` field in the request should be
    * `projects/_/buckets/{bucket}` for a bucket, or
    * `projects/_/buckets/{bucket}/managedFolders/{managedFolder}` for a managed folder.
    *
@@ -5073,7 +5535,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetIamPolicyRequest request =
    *       GetIamPolicyRequest.newBuilder()
@@ -5103,7 +5565,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ResourceName resource = LocationName.of("[PROJECT]", "[LOCATION]");
    *   Policy policy = Policy.newBuilder().build();
@@ -5140,7 +5602,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String resource = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   Policy policy = Policy.newBuilder().build();
@@ -5174,7 +5636,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -5195,8 +5657,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an IAM policy for the specified bucket. The `resource` field in the request should be
-   * `projects/_/buckets/{bucket}` for a bucket, or
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code setIamPolicy(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link StorageControlSettings}.
+   *
+   * <p>Updates an IAM policy for the specified bucket. The `resource` field in the request should
+   * be `projects/_/buckets/{bucket}` for a bucket, or
    * `projects/_/buckets/{bucket}/managedFolders/{managedFolder}` for a managed folder.
    *
    * <p>Sample code:
@@ -5206,7 +5674,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   SetIamPolicyRequest request =
    *       SetIamPolicyRequest.newBuilder()
@@ -5239,7 +5707,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ResourceName resource = LocationName.of("[PROJECT]", "[LOCATION]");
    *   List<String> permissions = new ArrayList<>();
@@ -5280,7 +5748,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String resource = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   List<String> permissions = new ArrayList<>();
@@ -5321,7 +5789,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -5341,8 +5809,15 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Tests a set of permissions on the given bucket, object, or managed folder to see which, if any,
-   * are held by the caller. The `resource` field in the request should be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code testIamPermissions(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Tests a set of permissions on the given bucket, object, or managed folder to see which, if
+   * any, are held by the caller. The `resource` field in the request should be
    * `projects/_/buckets/{bucket}` for a bucket, `projects/_/buckets/{bucket}/objects/{object}` for
    * an object, or `projects/_/buckets/{bucket}/managedFolders/{managedFolder}` for a managed
    * folder.
@@ -5354,7 +5829,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   TestIamPermissionsRequest request =
    *       TestIamPermissionsRequest.newBuilder()
@@ -5384,7 +5859,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   IntelligenceFindingName name =
    *       IntelligenceFindingName.of("[PROJECT]", "[LOCATION]", "[INTELLIGENCE_FINDING]");
@@ -5416,7 +5891,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name =
    *       IntelligenceFindingName.of("[PROJECT]", "[LOCATION]", "[INTELLIGENCE_FINDING]")
@@ -5447,7 +5922,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetIntelligenceFindingRequest request =
    *       GetIntelligenceFindingRequest.newBuilder()
@@ -5468,7 +5943,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the `IntelligenceFinding` for a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIntelligenceFinding(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Gets the `IntelligenceFinding` for a project.
    *
    * <p>Sample code:
    *
@@ -5477,7 +5959,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetIntelligenceFindingRequest request =
    *       GetIntelligenceFindingRequest.newBuilder()
@@ -5508,7 +5990,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (IntelligenceFinding element :
@@ -5542,7 +6024,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (IntelligenceFinding element :
@@ -5573,7 +6055,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListIntelligenceFindingsRequest request =
    *       ListIntelligenceFindingsRequest.newBuilder()
@@ -5608,7 +6090,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListIntelligenceFindingsRequest request =
    *       ListIntelligenceFindingsRequest.newBuilder()
@@ -5633,7 +6115,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the `IntelligenceFinding` resources for the specified the project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIntelligenceFindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Lists the `IntelligenceFinding` resources for the specified the project.
    *
    * <p>Sample code:
    *
@@ -5642,7 +6131,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListIntelligenceFindingsRequest request =
    *       ListIntelligenceFindingsRequest.newBuilder()
@@ -5683,7 +6172,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String parent = "parent-995424086";
    *   for (FindingSummary element :
@@ -5716,7 +6205,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   SummarizeIntelligenceFindingsRequest request =
    *       SummarizeIntelligenceFindingsRequest.newBuilder()
@@ -5751,7 +6240,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   SummarizeIntelligenceFindingsRequest request =
    *       SummarizeIntelligenceFindingsRequest.newBuilder()
@@ -5777,7 +6266,15 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Summarizes the intelligence findings for the specified scope (organization, folder or project).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code summarizeIntelligenceFindings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Summarizes the intelligence findings for the specified scope (organization, folder or
+   * project).
    *
    * <p>Sample code:
    *
@@ -5786,7 +6283,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   SummarizeIntelligenceFindingsRequest request =
    *       SummarizeIntelligenceFindingsRequest.newBuilder()
@@ -5828,7 +6325,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   IntelligenceFindingRevisionName name =
    *       IntelligenceFindingRevisionName.of(
@@ -5862,7 +6359,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name =
    *       IntelligenceFindingRevisionName.of(
@@ -5894,7 +6391,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetIntelligenceFindingRevisionRequest request =
    *       GetIntelligenceFindingRevisionRequest.newBuilder()
@@ -5918,7 +6415,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the `IntelligenceFindingRevision` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * getIntelligenceFindingRevision(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Gets the `IntelligenceFindingRevision` resource.
    *
    * <p>Sample code:
    *
@@ -5927,7 +6431,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   GetIntelligenceFindingRevisionRequest request =
    *       GetIntelligenceFindingRevisionRequest.newBuilder()
@@ -5959,7 +6463,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   IntelligenceFindingName parent =
    *       IntelligenceFindingName.of("[PROJECT]", "[LOCATION]", "[INTELLIGENCE_FINDING]");
@@ -5994,7 +6498,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String parent =
    *       IntelligenceFindingName.of("[PROJECT]", "[LOCATION]", "[INTELLIGENCE_FINDING]")
@@ -6028,7 +6532,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListIntelligenceFindingRevisionsRequest request =
    *       ListIntelligenceFindingRevisionsRequest.newBuilder()
@@ -6064,7 +6568,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListIntelligenceFindingRevisionsRequest request =
    *       ListIntelligenceFindingRevisionsRequest.newBuilder()
@@ -6091,7 +6595,14 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all the revisions of an `IntelligenceFinding` resource.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIntelligenceFindingRevisions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Lists all the revisions of an `IntelligenceFinding` resource.
    *
    * <p>Sample code:
    *
@@ -6100,7 +6611,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ListIntelligenceFindingRevisionsRequest request =
    *       ListIntelligenceFindingRevisionsRequest.newBuilder()
@@ -6151,7 +6662,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ObjectName name = ObjectName.of("[PROJECT]", "[BUCKET]", "[OBJECT]");
    *   String contextKey = "contextKey273767984";
@@ -6193,7 +6704,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = ObjectName.of("[PROJECT]", "[BUCKET]", "[OBJECT]").toString();
    *   String contextKey = "contextKey273767984";
@@ -6231,7 +6742,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ObjectName name = ObjectName.of("[PROJECT]", "[BUCKET]", "[OBJECT]");
    *   long generation = 305703192;
@@ -6278,7 +6789,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   String name = ObjectName.of("[PROJECT]", "[BUCKET]", "[OBJECT]").toString();
    *   long generation = 305703192;
@@ -6325,7 +6836,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ViewObjectFullContextRequest request =
    *       ViewObjectFullContextRequest.newBuilder()
@@ -6346,8 +6857,15 @@ public class StorageControlClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the full content of an object context, including its key, value, and any associated
-   * extended data for a given context key.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code viewObjectFullContext(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link StorageControlSettings}.
+   *
+   * <p>Retrieves the full content of an object context, including its key, value, and any
+   * associated extended data for a given context key.
    *
    * <p>Object contexts can optionally contain extended data. If an object context contains extended
    * data, the metadata payload structure will contain only its type URL. To retrieve the full
@@ -6363,7 +6881,7 @@ public class StorageControlClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (StorageControlClient storageControlClient = StorageControlClient.create()) {
    *   ViewObjectFullContextRequest request =
    *       ViewObjectFullContextRequest.newBuilder()

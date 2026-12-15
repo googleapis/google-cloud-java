@@ -66,4 +66,32 @@ public interface AccountManagerDetailsOrBuilder
    * @return The bytes for tokenManagerId.
    */
   com.google.protobuf.ByteString getTokenManagerIdBytes();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The ID of the active currency operator for this account
+   * manager's currency.
+   * </pre>
+   *
+   * <code>string currency_operator_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The currencyOperatorId.
+   */
+  java.lang.String getCurrencyOperatorId();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The ID of the active currency operator for this account
+   * manager's currency.
+   * </pre>
+   *
+   * <code>string currency_operator_id = 4 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The bytes for currencyOperatorId.
+   */
+  com.google.protobuf.ByteString getCurrencyOperatorIdBytes();
 }

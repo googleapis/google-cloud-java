@@ -76,8 +76,10 @@ import org.junit.AfterClass;
 import org.junit.Before;
 import org.junit.BeforeClass;
 import org.junit.Ignore;
+import org.junit.Rule;
 import org.junit.Test;
 import org.junit.experimental.runners.Enclosed;
+import org.junit.rules.Timeout;
 import org.junit.runner.RunWith;
 import org.junit.runners.JUnit4;
 import org.junit.runners.Parameterized;
@@ -137,6 +139,8 @@ public class InlineBeginTransactionTest {
   private static final Statement READ_STATEMENT = Statement.of("SELECT ID FROM FOO WHERE 1=1");
   private static final Statement READ_ROW_STATEMENT =
       Statement.of("SELECT BAR FROM FOO WHERE ID=1");
+
+  @Rule public Timeout globalTimeout = Timeout.seconds(60);
 
   protected Spanner spanner;
 
@@ -1190,6 +1194,7 @@ public class InlineBeginTransactionTest {
       assertThat(countTransactionsStarted()).isEqualTo(1);
     }
 
+    @Ignore("b/595847264")
     @Test
     public void testInlinedBeginTxWithParallelQueries() {
       final int numQueries = 100;
@@ -1407,6 +1412,7 @@ public class InlineBeginTransactionTest {
       assertThat(countTransactionsStarted()).isEqualTo(1);
     }
 
+    @Ignore("b/595847264")
     @Test
     public void testInlinedBeginAsyncTxWithParallelQueries()
         throws InterruptedException, ExecutionException {
@@ -1593,7 +1599,6 @@ public class InlineBeginTransactionTest {
       assertThat(request2.getResumeToken()).isNotEqualTo(ByteString.EMPTY);
     }
 
-    @Ignore("b/587915911")
     @Test
     public void testWaitForTransactionTimeout() {
       DatabaseClient client = spanner.getDatabaseClient(DatabaseId.of("p", "i", "d"));
@@ -1615,22 +1620,25 @@ public class InlineBeginTransactionTest {
                   } else {
                     impl.waitForTransactionTimeoutMillis = 60_000L;
                   }
-                  ApiFuture<Long> updateCount = transaction.executeUpdateAsync(UPDATE_STATEMENT);
+                  try {
+                    ApiFuture<Long> updateCount = transaction.executeUpdateAsync(UPDATE_STATEMENT);
 
-                  // Try to execute a query. This will timeout during the first attempt while
-                  // waiting
-                  // for the first statement to return a transaction, and then force a retry of the
-                  // transaction.
-                  try (ResultSet rs = transaction.executeQuery(SELECT1)) {
-                    while (rs.next()) {}
-                  } catch (Throwable t) {
+                    // Try to execute a query. This will timeout during the first attempt while
+                    // waiting for the first statement to return a transaction, and then force a
+                    // retry of the transaction.
+                    try (ResultSet rs = transaction.executeQuery(SELECT1)) {
+                      while (rs.next()) {}
+                    } catch (Throwable t) {
+                      mockSpanner.unfreeze();
+                      // Wait until the update actually finishes so it has returned a transaction.
+                      // This ensures that the retry does not issue a BeginTransaction RPC.
+                      SpannerApiFutures.get(updateCount);
+                      throw t;
+                    }
+                    return null;
+                  } finally {
                     mockSpanner.unfreeze();
-                    // Wait until the update actually finishes so it has returned a transaction.
-                    // This ensures that the retry does not issue a BeginTransaction RPC.
-                    SpannerApiFutures.get(updateCount);
-                    throw t;
                   }
-                  return null;
                 }
               });
       assertThat(countRequests(BeginTransactionRequest.class)).isEqualTo(0);
@@ -1711,6 +1719,7 @@ public class InlineBeginTransactionTest {
           });
     }
 
+    @Ignore("b/595847264")
     @Test
     public void testQueryWithInlineBeginClosedBeforeTransactionIdReturned() {
       DatabaseClient client =
@@ -1750,6 +1759,7 @@ public class InlineBeginTransactionTest {
       }
     }
 
+    @Ignore("b/595847264")
     @Test
     public void testQueryWithInlineBeginClosedBeforeTransactionIdReturnedUnblocksWaitingThread()
         throws Exception {

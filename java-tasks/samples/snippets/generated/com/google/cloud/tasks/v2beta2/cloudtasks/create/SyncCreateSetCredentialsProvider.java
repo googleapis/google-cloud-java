@@ -18,9 +18,9 @@ package com.google.cloud.tasks.v2beta2.samples;
 
 // [START cloudtasks_v2beta2_generated_CloudTasks_Create_SetCredentialsProvider_sync]
 import com.google.api.gax.core.FixedCredentialsProvider;
+import com.google.auth.oauth2.GoogleCredentials;
 import com.google.cloud.tasks.v2beta2.CloudTasksClient;
 import com.google.cloud.tasks.v2beta2.CloudTasksSettings;
-import com.google.cloud.tasks.v2beta2.myCredentials;
 
 public class SyncCreateSetCredentialsProvider {
 
@@ -33,12 +33,15 @@ public class SyncCreateSetCredentialsProvider {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
     CloudTasksSettings cloudTasksSettings =
         CloudTasksSettings.newBuilder()
             .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
             .build();
     CloudTasksClient cloudTasksClient = CloudTasksClient.create(cloudTasksSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    cloudTasksClient.close();
   }
 }
 // [END cloudtasks_v2beta2_generated_CloudTasks_Create_SetCredentialsProvider_sync]
