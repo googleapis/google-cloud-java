@@ -16,8 +16,8 @@ version: v0.58.0
 repo: googleapis/google-cloud-java
 sources:
   googleapis:
-    commit: 44ad918362bdde7f074bad6f530febda91ae6150
-    sha256: 8b9af4f4c3cac7d82079e3b4f32bf9b390a0483b4d0655f8552308635893a14b
+    commit: 33303189ec9ea268e54e0bf1cf86fa933ebfc394
+    sha256: 10fbf6dd3d452bcfd57caaa9eba4d6163d4cf49b485b9a95dc5c4e8c53514f72
   showcase:
     commit: ca4274f5a80c90b79419296bdd57adbd2e586c6d
     sha256: cbdaa38f7deb11de153d43ba89628cf76c63ecc57da3a29cba3ffce70407abcc
@@ -102,22 +102,11 @@ libraries:
     version: 0.12.0-SNAPSHOT
     apis:
       - path: google/cloud/agentidentity/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/agentidentity/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
   - name: agentregistry
     version: 0.13.0-SNAPSHOT
     apis:
       - path: google/cloud/agentregistry/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
   - name: agentregistryendpoint
     version: 0.3.0-SNAPSHOT
     apis:
@@ -126,15 +115,8 @@ libraries:
     version: 3.107.0-SNAPSHOT
     apis:
       - path: google/cloud/aiplatform/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/aiplatform/v1beta1
         java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
           excluded_protos:
             - google/cloud/aiplatform/v1beta1/schema/io_format.proto
             - google/cloud/aiplatform/v1beta1/schema/annotation_payload.proto
@@ -155,20 +137,8 @@ libraries:
     version: 0.95.0-SNAPSHOT
     apis:
       - path: google/cloud/alloydb/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/alloydb/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/alloydb/v1alpha
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: AlloyDB is a fully managed, PostgreSQL-compatible database service with industry-leading performance, availability, and scale.
       name_pretty_override: AlloyDB
@@ -255,9 +225,6 @@ libraries:
     version: 0.59.0-SNAPSHOT
     apis:
       - path: google/cloud/apihub/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: apihub.googleapis.com
       api_description_override: API hub lets you consolidate and organize information about all of the APIs     of interest to your organization. API hub lets you capture critical information about APIs that allows developers to discover and evaluate     them easily and leverage the work of other teams wherever possible. API     platform teams can use API hub to have visibility into and manage their portfolio of APIs.
@@ -286,10 +253,6 @@ libraries:
     version: 0.70.0-SNAPSHOT
     apis:
       - path: google/cloud/apphub/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: App Hub simplifies the process of building, running, and managing applications on Google Cloud.
       name_pretty_override: App Hub API
@@ -298,9 +261,6 @@ libraries:
     version: 0.16.0-SNAPSHOT
     apis:
       - path: google/cloud/appoptimize/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: appoptimize.googleapis.com
       api_description_override: The App Optimize API provides developers and platform teams with tools to monitor, analyze, and improve the performance and cost-efficiency of their cloud applications.
@@ -312,20 +272,11 @@ libraries:
     version: 0.10.0-SNAPSHOT
     apis:
       - path: google/cloud/apptopology/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
   - name: artifact-registry
     version: 1.105.0-SNAPSHOT
     apis:
       - path: google/devtools/artifactregistry/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/devtools/artifactregistry/v1beta2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: provides a single place for your organization to manage container images and language packages (such as Maven and npm). It is fully integrated with Google Cloud's tooling and runtimes and comes with support for native artifact protocols. This makes it simple to integrate it with your CI/CD tooling to set up automated pipelines.
       codeowner_team: '@googleapis/aap-dpes'
@@ -358,9 +309,6 @@ libraries:
     version: 0.24.0-SNAPSHOT
     apis:
       - path: google/cloud/auditmanager/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: auditmanager.googleapis.com
       api_description_override: Lists information about the supported locations for this service.
@@ -388,15 +336,7 @@ libraries:
     version: 0.65.0-SNAPSHOT
     apis:
       - path: google/cloud/backupdr/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/backupdr/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_id_override: backupdr.googleapis.com
       api_description_override: 'Backup and DR Service is a powerful, centralized, cloud-first backup and disaster recovery solution for cloud-based and hybrid workloads. '
@@ -408,10 +348,6 @@ libraries:
     version: 0.106.0-SNAPSHOT
     apis:
       - path: google/cloud/baremetalsolution/v2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: Bring your Oracle workloads to Google Cloud with Bare Metal Solution and jumpstart your cloud journey with minimal risk.
       name_pretty_override: Bare Metal Solution
@@ -422,12 +358,8 @@ libraries:
       - path: google/cloud/batch/v1
         java:
           additional_protos:
-            - path: google/cloud/location/locations.proto
             - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/batch/v1alpha
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: n/a
       name_pretty_override: Cloud Batch
@@ -451,9 +383,6 @@ libraries:
     version: 2.101.0-SNAPSHOT
     apis:
       - path: google/cloud/bigquery/dataexchange/v1beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: is a data exchange that allows you to efficiently and securely exchange data assets across organizations to address challenges of data reliability and cost.
       name_pretty_override: Analytics Hub
@@ -483,9 +412,6 @@ libraries:
     version: 2.106.0-SNAPSHOT
     apis:
       - path: google/cloud/bigquery/datatransfer/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     keep:
       - google-cloud-bigquerydatatransfer/src/main/java/com/google/cloud/bigquery/datatransfer/v1/SampleApp.java
     postprocess:
@@ -800,9 +726,6 @@ libraries:
     version: 0.109.0-SNAPSHOT
     apis:
       - path: google/cloud/certificatemanager/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: certificatemanager.googleapis.com
       api_description_override: lets you acquire and manage TLS (SSL) certificates for use with Cloud Load Balancing.
@@ -812,13 +735,7 @@ libraries:
     version: 0.22.0-SNAPSHOT
     apis:
       - path: google/cloud/ces/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/ces/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: ces.googleapis.com
       api_description_override: Customer Experience Agent Studio (CX Agent Studio) is a minimal code conversational agent builder.
@@ -877,13 +794,7 @@ libraries:
     version: 0.25.0-SNAPSHOT
     apis:
       - path: google/cloud/apiregistry/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/apiregistry/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: cloudapiregistry.googleapis.com
       api_description_override: Cloud API Registry lets you discover, govern, use, and monitor Model Context Protocol (MCP) servers and tools provided by Google, or by your organization through Apigee API hub.
@@ -895,10 +806,6 @@ libraries:
     version: 3.108.0-SNAPSHOT
     apis:
       - path: google/devtools/cloudbuild/v2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/devtools/cloudbuild/v1
         mixins: []
     java:
@@ -945,9 +852,6 @@ libraries:
     version: 0.33.0-SNAPSHOT
     apis:
       - path: google/cloud/cloudsecuritycompliance/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: cloudsecuritycompliance.googleapis.com
       api_description_override: Compliance Manager uses software-defined controls that let you assess support for multiple compliance programs and security requirements within a Google Cloud organization
@@ -968,9 +872,6 @@ libraries:
     version: 0.12.0-SNAPSHOT
     apis:
       - path: google/cloud/commerceproducer/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
   - name: common-protos
     version: 2.85.0-SNAPSHOT
     apis:
@@ -1096,13 +997,7 @@ libraries:
     version: 0.92.0-SNAPSHOT
     apis:
       - path: google/cloud/confidentialcomputing/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/confidentialcomputing/v1alpha1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: Protect data in-use with Confidential VMs, Confidential GKE, Confidential Dataproc, and Confidential Space.
       name_pretty_override: Confidential Computing API
@@ -1111,13 +1006,7 @@ libraries:
     version: 0.40.0-SNAPSHOT
     apis:
       - path: google/cloud/configdelivery/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/configdelivery/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: configdelivery.googleapis.com
       api_description_override: ConfigDelivery service manages the deployment of kubernetes configuration to a fleet of kubernetes clusters.
@@ -1236,15 +1125,7 @@ libraries:
     version: 0.105.0-SNAPSHOT
     apis:
       - path: google/cloud/dataform/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/dataform/v1beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: Help analytics teams manage data inside BigQuery using SQL.
       name_pretty_override: Cloud Dataform
@@ -1274,10 +1155,6 @@ libraries:
     version: 1.104.0-SNAPSHOT
     apis:
       - path: google/cloud/dataplex/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: provides intelligent data fabric that enables organizations to centrally manage, monitor, and govern their data across data lakes, data warehouses, and data marts with consistent controls, providing access to trusted data and powering analytics at scale.
       name_pretty_override: Cloud Dataplex
@@ -1286,9 +1163,6 @@ libraries:
     version: 4.103.0-SNAPSHOT
     apis:
       - path: google/cloud/dataproc/v1
-        java:
-          additional_protos:
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: is a faster, easier, more cost-effective way to run Apache Spark and Apache Hadoop.
       codeowner_team: '@googleapis/api-dataproc'
@@ -1298,20 +1172,8 @@ libraries:
     version: 2.107.0-SNAPSHOT
     apis:
       - path: google/cloud/metastore/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/metastore/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/metastore/v1alpha
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: is a fully managed, highly available, autoscaled, autohealing, OSS-native metastore service that greatly simplifies technical metadata management. Dataproc Metastore service is based on Apache Hive metastore and serves as a critical component towards enterprise data lakes.
       name_pretty_override: Dataproc Metastore
@@ -1341,10 +1203,6 @@ libraries:
     version: 1.105.0-SNAPSHOT
     apis:
       - path: google/cloud/datastream/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/datastream/v1alpha1
     java:
       api_description_override: is a serverless and easy-to-use change data capture (CDC) and replication service. It allows you to synchronize data across heterogeneous databases and applications reliably, and with minimal latency and downtime.
@@ -1354,10 +1212,6 @@ libraries:
     version: 1.104.0-SNAPSHOT
     apis:
       - path: google/cloud/deploy/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: is a service that automates delivery of your applications to a series of target environments in a defined sequence
       codeowner_team: '@googleapis/aap-dpes'
@@ -1367,17 +1221,10 @@ libraries:
     version: 0.6.0-SNAPSHOT
     apis:
       - path: google/cloud/designcenter/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
   - name: developerconnect
     version: 0.63.0-SNAPSHOT
     apis:
       - path: google/cloud/developerconnect/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: developerconnect.googleapis.com
       api_description_override: Connect third-party source code management to Google
@@ -1412,13 +1259,7 @@ libraries:
     version: 4.112.0-SNAPSHOT
     apis:
       - path: google/cloud/dialogflow/v2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/dialogflow/v2beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     keep:
       - proto-google-cloud-dialogflow-v2/src/main/java/com/google/cloud/dialogflow/v2/ConversationModelName.java
       - proto-google-cloud-dialogflow-v2/src/main/java/com/google/cloud/dialogflow/v2/ProjectAgentName.java
@@ -1484,13 +1325,7 @@ libraries:
     version: 0.117.0-SNAPSHOT
     apis:
       - path: google/cloud/dialogflow/cx/v3
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/dialogflow/cx/v3beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: provides a new way of designing agents, taking a state machine approach to agent design. This gives you clear and explicit control over a conversation, a better end-user experience, and a better development workflow.
       api_shortname_override: dialogflow-cx
@@ -1500,17 +1335,8 @@ libraries:
     version: 0.102.0-SNAPSHOT
     apis:
       - path: google/cloud/discoveryengine/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/discoveryengine/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/discoveryengine/v1alpha
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: A Cloud API that offers search and recommendation discoverability for documents from different industry verticals (e.g. media, retail, etc.).
       name_pretty_override: Discovery Engine API
@@ -1519,9 +1345,6 @@ libraries:
     version: 0.103.0-SNAPSHOT
     apis:
       - path: google/cloud/edgecontainer/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: edgecontainer.googleapis.com
       api_description_override: Google Distributed Cloud Edge allows you to run Kubernetes clusters on dedicated hardware provided and maintained by Google that is separate from the Google Cloud data center.
@@ -1586,13 +1409,7 @@ libraries:
     version: 2.110.0-SNAPSHOT
     apis:
       - path: google/cloud/documentai/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/documentai/v1beta3
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: allows developers to unlock insights from your documents with machine learning.
       name_pretty_override: Document AI
@@ -1611,9 +1428,6 @@ libraries:
     version: 0.74.0-SNAPSHOT
     apis:
       - path: google/cloud/edgenetwork/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: Network management API for Distributed Cloud Edge.
       name_pretty_override: Distributed Cloud Edge Network API
@@ -1690,10 +1504,6 @@ libraries:
     version: 1.106.0-SNAPSHOT
     apis:
       - path: google/cloud/eventarc/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: lets you asynchronously deliver events from Google services, SaaS, and your own apps using loosely coupled services that react to state changes. Eventarc requires no infrastructure management, you can optimize productivity and costs while building a modern, event-driven solution.
       codeowner_team: '@googleapis/aap-dpes'
@@ -1731,9 +1541,6 @@ libraries:
     version: 0.47.0-SNAPSHOT
     apis:
       - path: google/cloud/financialservices/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: financialservices.googleapis.com
       api_description_override: Google Cloud's Anti Money Laundering AI (AML AI) product is an API that scores AML risk. Use it to identify more risk, more defensibly, with fewer false positives and reduced time per review.
@@ -1746,13 +1553,9 @@ libraries:
     apis:
       - path: google/firestore/v1
         java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
           samples: false
       - path: google/firestore/admin/v1
         java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
           gapic_artifact_id_override: google-cloud-firestore-admin
           grpc_artifact_id_override: grpc-google-cloud-firestore-admin-v1
           proto_artifact_id_override: proto-google-cloud-firestore-admin-v1
@@ -1810,32 +1613,13 @@ libraries:
     version: 0.11.0-SNAPSHOT
     apis:
       - path: google/cloud/ftp/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
   - name: functions
     version: 2.108.0-SNAPSHOT
     apis:
       - path: google/cloud/functions/v2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/functions/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/functions/v2beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/functions/v2alpha
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: is a scalable pay as you go Functions-as-a-Service (FaaS) to run your code with zero server management.
       codeowner_team: '@googleapis/aap-dpes'
@@ -1845,9 +1629,6 @@ libraries:
     version: 0.61.0-SNAPSHOT
     apis:
       - path: google/cloud/gdchardwaremanagement/v1alpha
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: gdchardwaremanagement.googleapis.com
       api_description_override: Google Distributed Cloud connected allows you to run Kubernetes clusters on dedicated hardware provided and maintained by Google that is separate from the Google Cloud data center.
@@ -1859,13 +1640,7 @@ libraries:
     version: 0.34.0-SNAPSHOT
     apis:
       - path: google/cloud/geminidataanalytics/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/geminidataanalytics/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: geminidataanalytics.googleapis.com
       api_description_override: Use Conversational Analytics API to build an artificial intelligence (AI)-powered chat interface, or data agent, that answers questions about structured data using natural language.
@@ -1877,10 +1652,6 @@ libraries:
     version: 0.105.0-SNAPSHOT
     apis:
       - path: google/cloud/gkebackup/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_id_override: gkebackup.googleapis.com
       api_description_override: is a service for backing up and restoring workloads in GKE.
@@ -1910,10 +1681,6 @@ libraries:
     apis:
       - path: google/cloud/gkehub/v1
       - path: google/cloud/gkehub/v1beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/gkehub/v1beta
       - path: google/cloud/gkehub/policycontroller/v1beta
         java:
@@ -2053,13 +1820,7 @@ libraries:
     version: 0.26.0-SNAPSHOT
     apis:
       - path: google/cloud/hypercomputecluster/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/hypercomputecluster/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: hypercomputecluster.googleapis.com
       api_description_override: simplifies cluster management across compute, network, and storage
@@ -2072,8 +1833,6 @@ libraries:
     apis:
       - path: google/iam/v3
         java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
           grpc_artifact_id_override: grpc-google-iam-v3
           proto_artifact_id_override: proto-google-iam-v3
           generate_gapic: false
@@ -2094,8 +1853,6 @@ libraries:
           samples: false
       - path: google/iam/v3beta
         java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
           grpc_artifact_id_override: grpc-google-iam-v3beta
           proto_artifact_id_override: proto-google-iam-v3beta
           generate_gapic: false
@@ -2137,8 +1894,6 @@ libraries:
     apis:
       - path: google/iam/v3
         java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
           generate_proto: false
           generate_grpc: false
           generate_resource_names: false
@@ -2151,8 +1906,6 @@ libraries:
           samples: false
       - path: google/iam/v3beta
         java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
           generate_proto: false
           generate_grpc: false
           generate_resource_names: false
@@ -2207,10 +1960,6 @@ libraries:
     version: 0.83.0-SNAPSHOT
     apis:
       - path: google/cloud/config/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_id_override: config.googleapis.com
       api_description_override: Creates and manages Google Cloud Platform resources and infrastructure.
@@ -2228,10 +1977,6 @@ libraries:
     version: 2.109.0-SNAPSHOT
     apis:
       - path: google/cloud/kms/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     keep:
       - proto-google-cloud-kms-v1/src/main/java/com/google/cloud/kms/v1/CryptoKeyPathName.java
       - proto-google-cloud-kms-v1/src/main/java/com/google/cloud/kms/v1/KeyName.java
@@ -2469,9 +2214,6 @@ libraries:
     version: 0.39.0-SNAPSHOT
     apis:
       - path: google/cloud/licensemanager/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: licensemanager.googleapis.com
       api_description_override: License Manager is a tool to manage and track third-party licenses on Google Cloud.
@@ -2483,9 +2225,6 @@ libraries:
     version: 0.108.0-SNAPSHOT
     apis:
       - path: google/cloud/lifesciences/v2beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: is a suite of services and tools for managing, processing, and transforming life sciences data.
       name_pretty_override: Cloud Life Sciences
@@ -2671,9 +2410,6 @@ libraries:
       - path: google/cloud/lustre/v1
         mixins:
           - google.cloud.location.Locations
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: lustre.googleapis.com
       api_description_override: Google Cloud Managed Lustre delivers a high-performance, fully managed parallel file system optimized for AI and HPC applications.
@@ -2685,13 +2421,7 @@ libraries:
     version: 0.40.0-SNAPSHOT
     apis:
       - path: google/cloud/maintenance/api/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/maintenance/api/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: maintenance.googleapis.com
       api_description_override: The Maintenance API provides a centralized view of planned disruptive maintenance events across supported Google Cloud products.
@@ -2712,9 +2442,6 @@ libraries:
     version: 0.62.0-SNAPSHOT
     apis:
       - path: google/cloud/managedkafka/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: managedkafka.googleapis.com
       api_description_override: Manage Apache Kafka clusters and resources.
@@ -2911,13 +2638,7 @@ libraries:
     version: 2.106.0-SNAPSHOT
     apis:
       - path: google/cloud/memcache/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/memcache/v1beta2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: is a fully-managed in-memory data store service for Memcache.
       name_pretty_override: Cloud Memcache
@@ -2927,9 +2648,6 @@ libraries:
     version: 0.88.0-SNAPSHOT
     apis:
       - path: google/cloud/migrationcenter/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: Google Cloud Migration Center is a unified platform that helps you accelerate your end-to-end cloud journey from your current on-premises or cloud environments to Google Cloud
       name_pretty_override: Migration Center API
@@ -2938,13 +2656,7 @@ libraries:
     version: 0.47.0-SNAPSHOT
     apis:
       - path: google/cloud/modelarmor/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/modelarmor/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: modelarmor.googleapis.com
       api_description_override: Model Armor helps you protect against risks like prompt injection, harmful content, and data leakage in generative AI applications by letting you define policies that filter user prompts and model responses.
@@ -3027,9 +2739,6 @@ libraries:
     version: 0.85.0-SNAPSHOT
     apis:
       - path: google/cloud/netapp/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: Google Cloud NetApp Volumes is a fully-managed, cloud-based data storage service that provides advanced data management capabilities and highly scalable performance with global availability.
       name_pretty_override: NetApp API
@@ -3038,15 +2747,7 @@ libraries:
     version: 1.107.0-SNAPSHOT
     apis:
       - path: google/cloud/networkmanagement/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/networkmanagement/v1beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     postprocess:
       replace:
         - path: google-cloud-network-management/src/test/java/com/google/cloud/networkmanagement/v1/OrganizationVpcFlowLogsServiceClientHttpJsonTest.java
@@ -3293,15 +2994,7 @@ libraries:
     version: 0.109.0-SNAPSHOT
     apis:
       - path: google/cloud/networksecurity/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/networksecurity/v1beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: n/a
       name_pretty_override: Network Security API
@@ -3310,15 +3003,7 @@ libraries:
     version: 1.105.0-SNAPSHOT
     apis:
       - path: google/cloud/networkconnectivity/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/networkconnectivity/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/networkconnectivity/v1alpha1
     java:
       api_description_override: Google's suite of products that provide enterprise connectivity from your on-premises network or from another cloud provider to your Virtual Private Cloud (VPC) network
@@ -3328,15 +3013,7 @@ libraries:
     version: 0.62.0-SNAPSHOT
     apis:
       - path: google/cloud/networkservices/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/networkservices/v1beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_id_override: networkservices.googleapis.com
       api_description_override: Google Cloud offers a broad portfolio of networking services built on top of planet-scale infrastructure that leverages automation, advanced AI, and programmability, enabling enterprises to connect, scale, secure, modernize and optimize their infrastructure.
@@ -3348,20 +3025,8 @@ libraries:
     version: 1.104.0-SNAPSHOT
     apis:
       - path: google/cloud/notebooks/v2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/notebooks/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/notebooks/v1beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: is a managed service that offers an integrated and secure JupyterLab environment for data scientists and machine learning developers to experiment, develop, and deploy models into production. Users can create instances running JupyterLab that come pre-installed with the latest data science and machine learning frameworks in a single click.
       name_pretty_override: AI Platform Notebooks
@@ -3370,9 +3035,6 @@ libraries:
     version: 0.6.0-SNAPSHOT
     apis:
       - path: google/cloud/observability/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
   - name: optimization
     version: 1.104.0-SNAPSHOT
     apis:
@@ -3385,9 +3047,6 @@ libraries:
     version: 0.55.0-SNAPSHOT
     apis:
       - path: google/cloud/oracledatabase/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: oracledatabase.googleapis.com
       api_description_override: The Oracle Database@Google Cloud API provides a set of APIs to manage   Oracle database services, such as Exadata and Autonomous Databases.
@@ -3511,9 +3170,6 @@ libraries:
     version: 0.50.0-SNAPSHOT
     apis:
       - path: google/cloud/parametermanager/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: parametermanager.googleapis.com
       api_description_override: (Public Preview) Parameter Manager is a single source of truth to store,     access and manage the lifecycle of your workload parameters. Parameter     Manager aims to make management of sensitive application parameters     effortless for customers without diminishing focus on security.
@@ -3561,9 +3217,6 @@ libraries:
     version: 0.60.0-SNAPSHOT
     apis:
       - path: google/cloud/privilegedaccessmanager/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: privilegedaccessmanager.googleapis.com
       api_description_override: Privileged Access Manager (PAM) helps you on your journey towards least privilege and helps mitigate risks tied to privileged access misuse orabuse. PAM allows you to shift from always-on standing privileges towards on-demand access with just-in-time, time-bound, and approval-based access elevations. PAM allows IAM administrators to create entitlements that can grant just-in-time, temporary access to any resource scope. Requesters can explore eligible entitlements and request the access needed for their task. Approvers are notified when approvals await their decision. Streamlined workflows facilitated by using PAM can support various use cases, including emergency access for incident responders, time-boxed access for developers for critical deployment or maintenance, temporary access for operators for data ingestion and audits, JIT access to service accounts for automated tasks, and more.
@@ -3598,8 +3251,6 @@ libraries:
     apis:
       - path: google/pubsub/v1
         java:
-          additional_protos:
-            - path: google/iam/v1/iam_policy.proto
           samples: false
     keep:
       - google-cloud-pubsub/src/main/java/com/google/cloud/pubsub/v1/AckReplyConsumer.java
@@ -4760,9 +4411,6 @@ libraries:
     version: 0.89.0-SNAPSHOT
     apis:
       - path: google/cloud/rapidmigrationassessment/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: Rapid Migration Assessment API
       name_pretty_override: Rapid Migration Assessment API
@@ -4798,9 +4446,6 @@ libraries:
     version: 2.109.0-SNAPSHOT
     apis:
       - path: google/cloud/redis/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/redis/v1beta1
     java:
       api_description_override: is a fully managed Redis service for the Google Cloud. Applications running on Google Cloud can achieve extreme performance by leveraging the highly scalable, available, secure Redis service without the burden of managing complex Redis deployments.
@@ -4810,13 +4455,7 @@ libraries:
     version: 0.78.0-SNAPSHOT
     apis:
       - path: google/cloud/redis/cluster/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/redis/cluster/v1beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: Creates and manages Redis instances on the Google Cloud Platform.
       api_shortname_override: redis-cluster
@@ -4837,17 +4476,8 @@ libraries:
     version: 2.108.0-SNAPSHOT
     apis:
       - path: google/cloud/retail/v2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/retail/v2beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/retail/v2alpha
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: Retail solutions API.
       name_pretty_override: Cloud Retail
@@ -4856,9 +4486,6 @@ libraries:
     version: 0.106.0-SNAPSHOT
     apis:
       - path: google/cloud/run/v2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: is a managed compute platform that enables you to run containers that are invocable via requests or events.
       name_pretty_override: Cloud Run
@@ -4867,13 +4494,7 @@ libraries:
     version: 0.36.0-SNAPSHOT
     apis:
       - path: google/cloud/saasplatform/saasservicemgmt/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/saasplatform/saasservicemgmt/v1beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: saasservicemgmt.googleapis.com
       api_description_override: "Model, deploy, and operate your SaaS at scale.\t"
@@ -4885,13 +4506,7 @@ libraries:
     version: 2.106.0-SNAPSHOT
     apis:
       - path: google/cloud/scheduler/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/scheduler/v1beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     keep:
       - proto-google-cloud-scheduler-v1/src/main/java/com/google/cloud/scheduler/v1/ProjectName.java
       - proto-google-cloud-scheduler-v1beta1/src/main/java/com/google/cloud/scheduler/v1beta1/ProjectName.java
@@ -4906,13 +4521,7 @@ libraries:
       - path: google/cloud/secretmanager/v1
         mixins: []
       - path: google/cloud/secretmanager/v1beta2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/secrets/v1beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: allows you to encrypt, store, manage, and audit infrastructure and application-level secrets.
       name_pretty_override: Secret Management
@@ -4922,10 +4531,6 @@ libraries:
     version: 0.76.0-SNAPSHOT
     apis:
       - path: google/cloud/securesourcemanager/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: |-
         Regionally deployed, single-tenant managed source code repository hosted on
@@ -4936,10 +4541,6 @@ libraries:
     version: 2.108.0-SNAPSHOT
     apis:
       - path: google/cloud/security/privateca/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/security/privateca/v1beta1
     java:
       api_id_override: privateca.googleapis.com
@@ -4978,9 +4579,6 @@ libraries:
     version: 0.74.0-SNAPSHOT
     apis:
       - path: google/cloud/securitycentermanagement/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: Security Center Management API
       name_pretty_override: Security Center Management API
@@ -4989,9 +4587,6 @@ libraries:
     version: 0.71.0-SNAPSHOT
     apis:
       - path: google/cloud/securityposture/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: Security Posture is a comprehensive framework of policy sets that empowers organizations to define, assess early, deploy, and monitor their security measures in a unified way and helps simplify governance and reduces administrative toil.
       name_pretty_override: Security Posture API
@@ -5009,9 +4604,6 @@ libraries:
     version: 3.104.0-SNAPSHOT
     apis:
       - path: google/api/servicemanagement/v1
-        java:
-          additional_protos:
-            - path: google/iam/v1/iam_policy.proto
     keep:
       - google-cloud-service-management/src/test/java/com/google/cloud/api/servicemanagement/v1/ServiceManagerClientHttpJsonTest.java
     java:
@@ -5032,13 +4624,7 @@ libraries:
     version: 2.107.0-SNAPSHOT
     apis:
       - path: google/cloud/servicedirectory/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/servicedirectory/v1beta1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: allows the registration and lookup of service endpoints.
       name_pretty_override: Service Directory
@@ -5048,9 +4634,6 @@ libraries:
     version: 0.73.0-SNAPSHOT
     apis:
       - path: google/cloud/servicehealth/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: Personalized Service Health helps you gain visibility into disruptive events impacting Google Cloud products.
       name_pretty_override: Service Health API
@@ -5252,9 +4835,6 @@ libraries:
     apis:
       - path: schema/google/showcase/v1beta1
         java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
           omit_common_resources: true
           grpc_artifact_id_override: grpc-gapic-showcase-v1beta1
           proto_artifact_id_override: proto-gapic-showcase-v1beta1
@@ -5329,9 +4909,6 @@ libraries:
     version: 4.101.0-SNAPSHOT
     apis:
       - path: google/cloud/speech/v2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/speech/v1
       - path: google/cloud/speech/v1p1beta1
     java:
@@ -5343,13 +4920,7 @@ libraries:
     version: 0.12.0-SNAPSHOT
     apis:
       - path: google/cloud/sql/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/sql/v1beta4
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     skip_generate: true
   - name: storage
     version: 2.82.0-SNAPSHOT
@@ -5400,9 +4971,6 @@ libraries:
     version: 0.46.0-SNAPSHOT
     apis:
       - path: google/cloud/storagebatchoperations/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: storagebatchoperations.googleapis.com
       api_description_override: Storage batch operations is a Cloud Storage management feature that performs operations on billions of Cloud Storage objects in a serverless manner.
@@ -5414,9 +4982,6 @@ libraries:
     version: 0.91.0-SNAPSHOT
     apis:
       - path: google/cloud/storageinsights/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: Provides insights capability on Google Cloud Storage
       name_pretty_override: Storage Insights API
@@ -5434,17 +4999,8 @@ libraries:
     version: 2.106.0-SNAPSHOT
     apis:
       - path: google/cloud/tasks/v2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/tasks/v2beta3
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/tasks/v2beta2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     keep:
       - proto-google-cloud-tasks-v2/src/main/java/com/google/cloud/tasks/v2/ProjectName.java
       - proto-google-cloud-tasks-v2beta2/src/main/java/com/google/cloud/tasks/v2beta2/ProjectName.java
@@ -5544,13 +5100,7 @@ libraries:
     version: 0.76.0-SNAPSHOT
     apis:
       - path: google/cloud/telcoautomation/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/telcoautomation/v1alpha1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: APIs to automate 5G deployment and management of cloud infrastructure and network functions.
       name_pretty_override: Telco Automation API
@@ -5569,17 +5119,8 @@ libraries:
     version: 2.107.0-SNAPSHOT
     apis:
       - path: google/cloud/tpu/v2
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/tpu/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/tpu/v2alpha1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: are Google's custom-developed application-specific integrated circuits (ASICs) used to accelerate machine learning workloads.
       name_pretty_override: Cloud TPU
@@ -5610,20 +5151,11 @@ libraries:
     version: 0.3.0-SNAPSHOT
     apis:
       - path: google/cloud/universalledger/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
   - name: valkey
     version: 0.52.0-SNAPSHOT
     apis:
       - path: google/cloud/memorystore/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/memorystore/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: memorystore.googleapis.com
       api_description_override: Memorystore for Valkey is a fully managed Valkey Cluster service for Google Cloud.
@@ -5635,13 +5167,7 @@ libraries:
     version: 0.28.0-SNAPSHOT
     apis:
       - path: google/cloud/vectorsearch/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/vectorsearch/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: vectorsearch.googleapis.com
       api_description_override: The Vector Search API provides a fully-managed, highly performant, and scalable vector database designed to power next-generation search, recommendation, and generative AI applications. It allows you to store, index, and query your data and its corresponding vector embeddings through a simple, intuitive interface. With Vector Search, you can define custom schemas for your data, insert objects with associated metadata, automatically generate embeddings from your data, and perform fast approximate nearest neighbor (ANN) searches to find semantically similar items at scale.
@@ -5665,9 +5191,6 @@ libraries:
     version: 0.108.0-SNAPSHOT
     apis:
       - path: google/cloud/video/livestream/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: transcodes mezzanine live signals into direct-to-consumer streaming formats, including Dynamic Adaptive Streaming over HTTP (DASH/MPEG-DASH), and HTTP Live Streaming (HLS), for multiple device platforms.
       artifact_id: google-cloud-live-stream
@@ -5708,10 +5231,6 @@ libraries:
     version: 0.63.0-SNAPSHOT
     apis:
       - path: google/cloud/visionai/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_id_override: visionai.googleapis.com
       api_description_override: Vertex AI Vision is an AI-powered platform to ingest, analyze and store video data.
@@ -5725,7 +5244,6 @@ libraries:
       - path: google/cloud/vmmigration/v1
         java:
           additional_protos:
-            - path: google/cloud/location/locations.proto
             - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: helps customers migrating VMs to GCP at no additional cost, as well as an extensive ecosystem of partners to help with discovery and assessment, planning, migration, special use cases, and more.
@@ -5735,10 +5253,6 @@ libraries:
     version: 0.100.0-SNAPSHOT
     apis:
       - path: google/cloud/vmwareengine/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: Easily lift and shift your VMware-based applications to Google Cloud without changes to your apps, tools, or processes.
       name_pretty_override: Google Cloud VMware Engine
@@ -5747,9 +5261,6 @@ libraries:
     version: 2.107.0-SNAPSHOT
     apis:
       - path: google/cloud/vpcaccess/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: enables you to connect from a serverless environment on Google Cloud directly to your VPC network. This connection makes it possible for your serverless environment to access resources in your VPC network via internal IP addresses.
       name_pretty_override: Serverless VPC Access
@@ -5789,13 +5300,7 @@ libraries:
     version: 2.106.0-SNAPSHOT
     apis:
       - path: google/cloud/workflows/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
       - path: google/cloud/workflows/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_description_override: allows you to ochestrate and automate Google Cloud and HTTP-based API services with serverless workflows.
       codeowner_team: '@googleapis/aap-dpes'
@@ -5805,16 +5310,10 @@ libraries:
     version: 0.11.0-SNAPSHOT
     apis:
       - path: google/cloud/workloadidentity/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
   - name: workloadmanager
     version: 0.22.0-SNAPSHOT
     apis:
       - path: google/cloud/workloadmanager/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
     java:
       api_id_override: workloadmanager.googleapis.com
       api_description_override: Workload Manager is a service that provides tooling for enterprise workloads to automate the deployment and validation of your workloads against best practices and recommendations.
@@ -5835,15 +5334,7 @@ libraries:
     version: 0.94.0-SNAPSHOT
     apis:
       - path: google/cloud/workstations/v1
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
       - path: google/cloud/workstations/v1beta
-        java:
-          additional_protos:
-            - path: google/cloud/location/locations.proto
-            - path: google/iam/v1/iam_policy.proto
     java:
       api_description_override: Fully managed development environments built to meet the needs of security-sensitive enterprises. It enhances the security of development environments while accelerating developer onboarding and productivity.
       name_pretty_override: Cloud Workstations

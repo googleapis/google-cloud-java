@@ -27,7 +27,9 @@ package com.google.shopping.merchant.accounts.v1;
  * The `User` resource represents a user associated with a Merchant Center
  * account. It is used to manage user permissions and access rights within the
  * account. For more information, see [Frequently asked questions about people
- * and access levels](//support.google.com/merchants/answer/12160472).
+ * and access levels](//support.google.com/merchants/answer/12160472) and
+ * [Control access to your
+ * account](https://developers.google.com/merchant/api/guides/accounts/control-access).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.User}
@@ -376,7 +378,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Required. The [access
-   * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+   * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
    * the user has.
    * </pre>
    *
@@ -399,7 +401,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Required. The [access
-   * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+   * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
    * the user has.
    * </pre>
    *
@@ -419,7 +421,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Required. The [access
-   * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+   * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
    * the user has.
    * </pre>
    *
@@ -440,7 +442,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Required. The [access
-   * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+   * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
    * the user has.
    * </pre>
    *
@@ -460,7 +462,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
    *
    * <pre>
    * Required. The [access
-   * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+   * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
    * the user has.
    * </pre>
    *
@@ -682,7 +684,9 @@ public final class User extends com.google.protobuf.GeneratedMessage
    * The `User` resource represents a user associated with a Merchant Center
    * account. It is used to manage user permissions and access rights within the
    * account. For more information, see [Frequently asked questions about people
-   * and access levels](//support.google.com/merchants/answer/12160472).
+   * and access levels](//support.google.com/merchants/answer/12160472) and
+   * [Control access to your
+   * account](https://developers.google.com/merchant/api/guides/accounts/control-access).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.User}
@@ -1126,7 +1130,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Required. The [access
-     * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+     * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
      * the user has.
      * </pre>
      *
@@ -1148,7 +1152,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Required. The [access
-     * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+     * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
      * the user has.
      * </pre>
      *
@@ -1167,7 +1171,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Required. The [access
-     * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+     * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
      * the user has.
      * </pre>
      *
@@ -1187,7 +1191,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Required. The [access
-     * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+     * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
      * the user has.
      * </pre>
      *
@@ -1215,7 +1219,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Required. The [access
-     * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+     * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
      * the user has.
      * </pre>
      *
@@ -1241,7 +1245,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Required. The [access
-     * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+     * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
      * the user has.
      * </pre>
      *
@@ -1267,7 +1271,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Required. The [access
-     * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+     * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
      * the user has.
      * </pre>
      *
@@ -1289,7 +1293,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Required. The [access
-     * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+     * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
      * the user has.
      * </pre>
      *
@@ -1309,7 +1313,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Required. The [access
-     * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+     * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
      * the user has.
      * </pre>
      *
@@ -1329,7 +1333,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Required. The [access
-     * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+     * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
      * the user has.
      * </pre>
      *
@@ -1353,7 +1357,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Required. The [access
-     * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+     * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
      * the user has.
      * </pre>
      *
@@ -1376,7 +1380,7 @@ public final class User extends com.google.protobuf.GeneratedMessage
      *
      * <pre>
      * Required. The [access
-     * rights](https://support.google.com/merchants/answer/12160472?sjid=6789834943175119429-EU#accesstypes)
+     * rights](https://support.google.com/merchants/answer/12160472#accesstypes)
      * the user has.
      * </pre>
      *

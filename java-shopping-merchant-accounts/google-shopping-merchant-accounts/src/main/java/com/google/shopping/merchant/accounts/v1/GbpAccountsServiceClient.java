@@ -40,6 +40,9 @@ import org.jspecify.annotations.Nullable;
  * Profile (GBP) account settings. This API defines the following resource model: -
  * [GbpAccount][google.shopping.merchant.accounts.v1.GbpAccount]
  *
+ * <p>For more information, see [Link a Google business
+ * profile](https://developers.google.com/merchant/api/guides/accounts/link-business-profile).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *

@@ -91,6 +91,7 @@ public class AccountsServiceClientHttpJsonTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -141,6 +142,7 @@ public class AccountsServiceClientHttpJsonTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -191,6 +193,7 @@ public class AccountsServiceClientHttpJsonTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -255,6 +258,7 @@ public class AccountsServiceClientHttpJsonTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -307,6 +311,7 @@ public class AccountsServiceClientHttpJsonTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -439,6 +444,7 @@ public class AccountsServiceClientHttpJsonTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     mockService.addResponse(expectedResponse);
 
@@ -451,6 +457,7 @@ public class AccountsServiceClientHttpJsonTest {
             .setTestAccount(true)
             .setTimeZone(TimeZone.newBuilder().build())
             .setLanguageCode("languageCode-2092349083")
+            .setHomePageUri("homePageUri-1190271362")
             .build();
     FieldMask updateMask = FieldMask.newBuilder().build();
 
@@ -489,6 +496,7 @@ public class AccountsServiceClientHttpJsonTest {
               .setTestAccount(true)
               .setTimeZone(TimeZone.newBuilder().build())
               .setLanguageCode("languageCode-2092349083")
+              .setHomePageUri("homePageUri-1190271362")
               .build();
       FieldMask updateMask = FieldMask.newBuilder().build();
       client.updateAccount(account, updateMask);

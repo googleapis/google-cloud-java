@@ -16,7 +16,6 @@
 
 package com.google.cloud.spanner;
 
-import static com.google.common.truth.Truth.assertThat;
 import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertFalse;
 import static org.junit.Assert.assertNotEquals;
@@ -24,8 +23,6 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
-import static org.junit.Assume.assumeFalse;
-import static org.junit.Assume.assumeTrue;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.mock;
@@ -35,19 +32,20 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import com.google.api.core.ApiFuture;
-import com.google.api.core.ApiFutures;
 import com.google.api.core.SettableApiFuture;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.grpc.GrpcTransportOptions.ExecutorFactory;
 import com.google.cloud.spanner.SessionClient.SessionConsumer;
 import com.google.cloud.spanner.spi.v1.SpannerRpc;
 import com.google.common.util.concurrent.MoreExecutors;
+import com.google.protobuf.Timestamp;
 import java.lang.reflect.Field;
 import java.time.Clock;
 import java.time.Duration;
 import java.time.Instant;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 import java.util.Map;
 import java.util.concurrent.CountDownLatch;
@@ -66,8 +64,10 @@ import org.junit.runners.JUnit4;
 import org.mockito.ArgumentCaptor;
 import org.mockito.stubbing.Answer;
 
+// Named *UnitTest rather than *ClientTest so Maven's native profile (which includes
+// **/*ClientTest.java) does not run this class, which uses Mockito, under GraalVM native-image.
 @RunWith(JUnit4.class)
-public class MultiplexedSessionDatabaseClientTest {
+public class MultiplexedSessionDatabaseClientUnitTest {
   private static final DatabaseId TEST_DATABASE_ID =
       DatabaseId.of("test-project", "test-instance", "test-database");
 
@@ -78,9 +78,6 @@ public class MultiplexedSessionDatabaseClientTest {
 
   @Test
   public void testMaintainer() {
-    // This fails for the native builds due to the extensive use of reflection.
-    assumeTrue(isJava8());
-
     Instant now = Instant.now();
     Clock clock = mock(Clock.class);
     when(clock.instant()).thenReturn(now);
@@ -128,28 +125,30 @@ public class MultiplexedSessionDatabaseClientTest {
     // Create a client. This should get session1.
     MultiplexedSessionDatabaseClient client =
         new MultiplexedSessionDatabaseClient(sessionClient, clock);
+    try {
+      // Make sure that the client uses the initial session that is created.
+      assertEquals(sessionReference1, client.getCurrentSessionReference());
 
-    // Make sure that the client uses the initial session that is created.
-    assertEquals(client.getCurrentSessionReference(), session1.getSessionReference());
+      // Run the maintainer without advancing the clock. We should still get the same session.
+      client.getMaintainer().maintain();
+      assertEquals(sessionReference1, client.getCurrentSessionReference());
 
-    // Run the maintainer without advancing the clock. We should still get the same session.
-    client.getMaintainer().maintain();
-    assertEquals(client.getCurrentSessionReference(), session1.getSessionReference());
+      // Advance the clock by 1 day. We should still get the same session.
+      when(clock.instant()).thenReturn(now.plus(Duration.ofDays(1)));
+      client.getMaintainer().maintain();
+      assertEquals(sessionReference1, client.getCurrentSessionReference());
 
-    // Advance the clock by 1 day. We should still get the same session.
-    when(clock.instant()).thenReturn(now.plus(Duration.ofDays(1)));
-    client.getMaintainer().maintain();
-    assertEquals(client.getCurrentSessionReference(), session1.getSessionReference());
-
-    // Advance the clock by 8 days. We should now get a new session.
-    when(clock.instant()).thenReturn(now.plus(Duration.ofDays(8)));
-    client.getMaintainer().maintain();
-    assertEquals(client.getCurrentSessionReference(), session2.getSessionReference());
+      // Advance the clock by 8 days. We should now get a new session.
+      when(clock.instant()).thenReturn(now.plus(Duration.ofDays(8)));
+      client.getMaintainer().maintain();
+      assertEquals(sessionReference2, client.getCurrentSessionReference());
+    } finally {
+      client.close();
+    }
   }
 
   @Test
   public void testClosedClientIgnoresInitialSessionThatArrivesAfterClose() {
-    assumeTrue(isJava8());
     Clock clock = mock(Clock.class);
     when(clock.instant()).thenReturn(Instant.now());
     SessionClient sessionClient = mock(SessionClient.class);
@@ -181,23 +180,26 @@ public class MultiplexedSessionDatabaseClientTest {
         .asyncCreateMultiplexedSession(any(SessionConsumer.class));
     MultiplexedSessionDatabaseClient client =
         new MultiplexedSessionDatabaseClient(sessionClient, clock);
-    assertNotNull(consumer.get());
+    try {
+      assertNotNull(consumer.get());
 
-    // The client is closed while its initial session is still being created.
-    client.close();
-    consumer.get().onSessionReady(session);
+      // The client is closed while its initial session is still being created.
+      client.close();
+      consumer.get().onSessionReady(session);
 
-    // The late session is not handed to waiters of the closed client, and the maintainer is not
-    // started for it.
-    SpannerException exception =
-        assertThrows(SpannerException.class, client::getCurrentSessionReference);
-    assertEquals(ErrorCode.FAILED_PRECONDITION, exception.getErrorCode());
-    verify(sessionPoolOptions, never()).getMultiplexedSessionMaintenanceLoopFrequency();
+      // The late session is not handed to waiters of the closed client, and the maintainer is not
+      // started for it.
+      SpannerException exception =
+          assertThrows(SpannerException.class, client::getCurrentSessionReference);
+      assertEquals(ErrorCode.FAILED_PRECONDITION, exception.getErrorCode());
+      verify(sessionPoolOptions, never()).getMultiplexedSessionMaintenanceLoopFrequency();
+    } finally {
+      client.close();
+    }
   }
 
   @Test
   public void testClosedClientIgnoresRefreshedSessionThatArrivesAfterClose() {
-    assumeTrue(isJava8());
     Instant now = Instant.now();
     Clock clock = mock(Clock.class);
     when(clock.instant()).thenReturn(now);
@@ -240,23 +242,25 @@ public class MultiplexedSessionDatabaseClientTest {
         .asyncCreateMultiplexedSession(any(SessionConsumer.class));
     MultiplexedSessionDatabaseClient client =
         new MultiplexedSessionDatabaseClient(sessionClient, clock);
-    assertEquals(sessionReference1, client.getCurrentSessionReference());
+    try {
+      assertEquals(sessionReference1, client.getCurrentSessionReference());
 
-    // The session is due for a refresh, and the refresh is in flight when the client is closed.
-    when(clock.instant()).thenReturn(now.plus(Duration.ofDays(8)));
-    client.getMaintainer().maintain();
-    assertNotNull(refreshConsumer.get());
-    client.close();
-    refreshConsumer.get().onSessionReady(session2);
+      // The session is due for a refresh, and the refresh is in flight when the client is closed.
+      when(clock.instant()).thenReturn(now.plus(Duration.ofDays(8)));
+      client.getMaintainer().maintain();
+      assertNotNull(refreshConsumer.get());
+      client.close();
+      refreshConsumer.get().onSessionReady(session2);
 
-    // The refreshed session of the closed client is ignored.
-    assertEquals(sessionReference1, client.getCurrentSessionReference());
+      // The refreshed session of the closed client is ignored.
+      assertEquals(sessionReference1, client.getCurrentSessionReference());
+    } finally {
+      client.close();
+    }
   }
 
   @Test
   public void testRetryOfInitialSessionIsInstalledBeforeFailureIsPropagated() throws Exception {
-    // Mockito dynamic mock creation is not supported in GraalVM native-image tests.
-    assumeFalse(isNativeImage());
     Clock clock = mock(Clock.class);
     when(clock.instant()).thenReturn(Instant.now());
     SessionClient sessionClient = mock(SessionClient.class);
@@ -334,7 +338,6 @@ public class MultiplexedSessionDatabaseClientTest {
 
   @Test
   public void testCloseDuringFailureNotificationCancelsScheduledRetryWithoutDispatchingRpc() {
-    assumeFalse(isNativeImage());
     Clock clock = mock(Clock.class);
     when(clock.instant()).thenReturn(Instant.now());
     SessionClient sessionClient = mock(SessionClient.class);
@@ -400,7 +403,6 @@ public class MultiplexedSessionDatabaseClientTest {
 
   @Test
   public void testFailureAfterCloseDoesNotScheduleRetry() {
-    assumeFalse(isNativeImage());
     Clock clock = mock(Clock.class);
     when(clock.instant()).thenReturn(Instant.now());
     SessionClient sessionClient = mock(SessionClient.class);
@@ -450,9 +452,34 @@ public class MultiplexedSessionDatabaseClientTest {
   }
 
   @Test
-  @SuppressWarnings("unchecked")
-  public void testGrpcGcpSingleUseDoesNotReserveBitsetChannelHint() throws Exception {
-    assumeTrue(isJava8());
+  public void testGrpcGcpSingleUseDoesNotReserveBitsetChannelHint() {
+    MultiplexedSessionDatabaseClient client = createSingleUseTestClient(/* grpcGcpEnabled= */ true);
+    try {
+      try (ReadContext ignored = client.singleUse()) {
+        assertEquals(0, client.getNumCurrentSingleUseTransactions());
+        assertEquals(0, client.getChannelUsageCardinality());
+      }
+    } finally {
+      client.close();
+    }
+  }
+
+  @Test
+  public void testNonGrpcGcpSingleUseReservesBitsetChannelHint() {
+    MultiplexedSessionDatabaseClient client =
+        createSingleUseTestClient(/* grpcGcpEnabled= */ false);
+    try {
+      try (ReadContext ignored = client.singleUse()) {
+        assertEquals(1, client.getNumCurrentSingleUseTransactions());
+        assertEquals(1, client.getChannelUsageCardinality());
+      }
+    } finally {
+      client.close();
+    }
+  }
+
+  private static MultiplexedSessionDatabaseClient createSingleUseTestClient(
+      boolean grpcGcpEnabled) {
     SessionClient sessionClient = mock(SessionClient.class);
     SpannerImpl spanner = mock(SpannerImpl.class);
     SpannerOptions spannerOptions = mock(SpannerOptions.class);
@@ -467,42 +494,36 @@ public class MultiplexedSessionDatabaseClientTest {
     when(spanner.getTracer()).thenReturn(tracer);
     when(tracer.getCurrentSpan()).thenReturn(span);
     when(spannerOptions.getNumChannels()).thenReturn(4);
-    when(spannerOptions.isGrpcGcpExtensionEnabled()).thenReturn(true);
+    when(spannerOptions.isGrpcGcpExtensionEnabled()).thenReturn(grpcGcpEnabled);
     when(spannerOptions.getSessionPoolOptions()).thenReturn(sessionPoolOptions);
     when(sessionPoolOptions.getMultiplexedSessionMaintenanceDuration())
         .thenReturn(Duration.ofDays(7));
+    when(sessionPoolOptions.getMultiplexedSessionMaintenanceLoopFrequency())
+        .thenReturn(Duration.ofMinutes(10));
     when(sessionPoolOptions.getWaitForMinSessions()).thenReturn(Duration.ZERO);
+    when(sessionPoolOptions.getPoolMaintainerClock())
+        .thenReturn(com.google.cloud.spanner.Clock.INSTANCE);
 
-    MultiplexedSessionDatabaseClient client =
-        new MultiplexedSessionDatabaseClient(sessionClient, Clock.systemUTC());
+    SessionImpl session = mock(SessionImpl.class);
     SessionReference sessionReference =
         new SessionReference(
             "projects/p/instances/i/databases/d/sessions/s1",
             null,
-            com.google.protobuf.Timestamp.getDefaultInstance(),
+            Timestamp.getDefaultInstance(),
             true,
             null);
+    when(session.getSessionReference()).thenReturn(sessionReference);
+    doAnswer(
+            (Answer<?>)
+                invocationOnMock -> {
+                  SessionConsumer consumer = invocationOnMock.getArgument(0);
+                  consumer.onSessionReady(session);
+                  return null;
+                })
+        .when(sessionClient)
+        .asyncCreateMultiplexedSession(any(SessionConsumer.class));
 
-    Field sessionFutureField =
-        MultiplexedSessionDatabaseClient.class.getDeclaredField("multiplexedSessionReference");
-    sessionFutureField.setAccessible(true);
-    @SuppressWarnings("unchecked")
-    AtomicReference<com.google.api.core.ApiFuture<SessionReference>> sessionFutureRef =
-        (AtomicReference<com.google.api.core.ApiFuture<SessionReference>>)
-            sessionFutureField.get(client);
-    sessionFutureRef.set(ApiFutures.immediateFuture(sessionReference));
-
-    java.lang.reflect.Method method =
-        MultiplexedSessionDatabaseClient.class.getDeclaredMethod(
-            "createDirectMultiplexedSessionTransaction", boolean.class);
-    method.setAccessible(true);
-    method.invoke(client, true);
-
-    Field field =
-        MultiplexedSessionDatabaseClient.class.getDeclaredField("numCurrentSingleUseTransactions");
-    field.setAccessible(true);
-    AtomicInteger counter = (AtomicInteger) field.get(client);
-    assertEquals(0, counter.get());
+    return new MultiplexedSessionDatabaseClient(sessionClient, Clock.systemUTC());
   }
 
   @Test
@@ -705,7 +726,6 @@ public class MultiplexedSessionDatabaseClientTest {
 
   @Test
   public void testChannelPrimeSessionSourceLifecycleAndNonBlockingAccessor() throws Exception {
-    assumeTrue(isJava8());
     Clock clock = mock(Clock.class);
     when(clock.instant()).thenReturn(Instant.now());
     SessionClient sessionClient = mock(SessionClient.class);
@@ -735,57 +755,62 @@ public class MultiplexedSessionDatabaseClientTest {
         new MultiplexedSessionDatabaseClient(sessionClient, clock);
     MultiplexedSessionDatabaseClient second =
         new MultiplexedSessionDatabaseClient(sessionClient, clock);
+    try {
+      ArgumentCaptor<SpannerRpc.ChannelPrimeSessionSource> sources =
+          ArgumentCaptor.forClass(SpannerRpc.ChannelPrimeSessionSource.class);
+      verify(rpc, times(2)).registerChannelPrimeSessionSource(sources.capture());
+      assertEquals(Arrays.asList(first, second), sources.getAllValues());
+      // Pending futures yield no session immediately; the accessor never waits for completion.
+      assertNull(first.getChannelPrimeSessionName());
+      assertNull(second.getChannelPrimeSessionName());
 
-    ArgumentCaptor<SpannerRpc.ChannelPrimeSessionSource> sources =
-        ArgumentCaptor.forClass(SpannerRpc.ChannelPrimeSessionSource.class);
-    verify(rpc, times(2)).registerChannelPrimeSessionSource(sources.capture());
-    assertThat(sources.getAllValues()).containsExactly(first, second).inOrder();
-    // Pending futures yield no session immediately; the accessor never waits for completion.
-    assertThat(first.getChannelPrimeSessionName()).isNull();
-    assertThat(second.getChannelPrimeSessionName()).isNull();
+      consumers
+          .get(0)
+          .onSessionCreateFailure(
+              SpannerExceptionFactory.newSpannerException(ErrorCode.PERMISSION_DENIED, "denied"),
+              1);
+      assertNull(first.getChannelPrimeSessionName());
 
-    consumers
-        .get(0)
-        .onSessionCreateFailure(
-            SpannerExceptionFactory.newSpannerException(ErrorCode.PERMISSION_DENIED, "denied"), 1);
-    assertThat(first.getChannelPrimeSessionName()).isNull();
+      Field referenceField =
+          MultiplexedSessionDatabaseClient.class.getDeclaredField("multiplexedSessionReference");
+      referenceField.setAccessible(true);
+      @SuppressWarnings("unchecked")
+      AtomicReference<ApiFuture<SessionReference>> reference =
+          (AtomicReference<ApiFuture<SessionReference>>) referenceField.get(first);
+      SettableApiFuture<SessionReference> cancelled = SettableApiFuture.create();
+      cancelled.cancel(false);
+      reference.set(cancelled);
+      assertNull(first.getChannelPrimeSessionName());
 
-    Field referenceField =
-        MultiplexedSessionDatabaseClient.class.getDeclaredField("multiplexedSessionReference");
-    referenceField.setAccessible(true);
-    @SuppressWarnings("unchecked")
-    AtomicReference<ApiFuture<SessionReference>> reference =
-        (AtomicReference<ApiFuture<SessionReference>>) referenceField.get(first);
-    SettableApiFuture<SessionReference> cancelled = SettableApiFuture.create();
-    cancelled.cancel(false);
-    reference.set(cancelled);
-    assertThat(first.getChannelPrimeSessionName()).isNull();
+      SessionReference initialReference = mock(SessionReference.class);
+      when(initialReference.getName()).thenReturn("initial-session");
+      SessionImpl initialSession = mock(SessionImpl.class);
+      when(initialSession.getSessionReference()).thenReturn(initialReference);
+      consumers.get(1).onSessionReady(initialSession);
+      assertEquals("initial-session", second.getChannelPrimeSessionName());
+      verify(rpc, times(2)).registerChannelPrimeSessionSource(any());
 
-    SessionReference initialReference = mock(SessionReference.class);
-    when(initialReference.getName()).thenReturn("initial-session");
-    SessionImpl initialSession = mock(SessionImpl.class);
-    when(initialSession.getSessionReference()).thenReturn(initialReference);
-    consumers.get(1).onSessionReady(initialSession);
-    assertThat(second.getChannelPrimeSessionName()).isEqualTo("initial-session");
-    verify(rpc, times(2)).registerChannelPrimeSessionSource(any());
+      when(clock.instant()).thenReturn(Instant.now().plus(Duration.ofDays(8)));
+      second.getMaintainer().maintain();
+      SessionReference refreshedReference = mock(SessionReference.class);
+      when(refreshedReference.getName()).thenReturn("refreshed-session");
+      SessionImpl refreshedSession = mock(SessionImpl.class);
+      when(refreshedSession.getSessionReference()).thenReturn(refreshedReference);
+      consumers.get(2).onSessionReady(refreshedSession);
+      assertEquals("refreshed-session", second.getChannelPrimeSessionName());
+      verify(rpc, times(2)).registerChannelPrimeSessionSource(any());
 
-    when(clock.instant()).thenReturn(Instant.now().plus(Duration.ofDays(8)));
-    second.getMaintainer().maintain();
-    SessionReference refreshedReference = mock(SessionReference.class);
-    when(refreshedReference.getName()).thenReturn("refreshed-session");
-    SessionImpl refreshedSession = mock(SessionImpl.class);
-    when(refreshedSession.getSessionReference()).thenReturn(refreshedReference);
-    consumers.get(2).onSessionReady(refreshedSession);
-    assertThat(second.getChannelPrimeSessionName()).isEqualTo("refreshed-session");
-    verify(rpc, times(2)).registerChannelPrimeSessionSource(any());
-
-    first.close();
-    first.close();
-    verify(rpc).unregisterChannelPrimeSessionSource(first);
-    verify(rpc, never()).unregisterChannelPrimeSessionSource(second);
-    second.close();
-    verify(rpc).unregisterChannelPrimeSessionSource(second);
-    assertThat(second.getChannelPrimeSessionName()).isNull();
+      first.close();
+      first.close();
+      verify(rpc).unregisterChannelPrimeSessionSource(first);
+      verify(rpc, never()).unregisterChannelPrimeSessionSource(second);
+      second.close();
+      verify(rpc).unregisterChannelPrimeSessionSource(second);
+      assertNull(second.getChannelPrimeSessionName());
+    } finally {
+      first.close();
+      second.close();
+    }
   }
 
   private SessionClient createSessionClient(SpannerImpl spanner) {
@@ -817,14 +842,6 @@ public class MultiplexedSessionDatabaseClientTest {
 
   private void clearChannelUsage() throws Exception {
     getChannelUsage().clear();
-  }
-
-  private boolean isJava8() {
-    return JavaVersionUtil.getJavaMajorVersion() == 8;
-  }
-
-  private boolean isNativeImage() {
-    return System.getProperty("org.graalvm.nativeimage.imagecode") != null;
   }
 
   private static final class TestExecutorFactory
@@ -869,8 +886,7 @@ public class MultiplexedSessionDatabaseClientTest {
       String name =
           TEST_DATABASE_ID.getName() + "/sessions/mux-" + sessionCounter.incrementAndGet();
       SessionReference reference =
-          new SessionReference(
-              name, null, com.google.protobuf.Timestamp.getDefaultInstance(), true, null);
+          new SessionReference(name, null, Timestamp.getDefaultInstance(), true, null);
       consumer.onSessionReady(new SessionImpl(getSpanner(), reference));
     }
   }
@@ -894,7 +910,7 @@ public class MultiplexedSessionDatabaseClientTest {
           new SessionReference(
               TEST_DATABASE_ID.getName() + "/sessions/mux-late",
               null,
-              com.google.protobuf.Timestamp.getDefaultInstance(),
+              Timestamp.getDefaultInstance(),
               true,
               null);
       consumer.onSessionReady(new SessionImpl(getSpanner(), reference));

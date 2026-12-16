@@ -39,6 +39,11 @@ import org.jspecify.annotations.Nullable;
 /**
  * Service Description: Service to support AccountService API.
  *
+ * <p>For more information, see [Account
+ * relationships](https://developers.google.com/merchant/api/guides/accounts/relationships) and
+ * [Account service
+ * changes](https://developers.google.com/merchant/api/guides/notifications/account-service-changes).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *

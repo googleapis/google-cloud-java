@@ -31,6 +31,11 @@ import org.jspecify.annotations.Nullable;
 /**
  * Service Description: Service to support business info API.
  *
+ * <p>For more information, see [Add your business
+ * information](https://support.google.com/merchants/answer/14286818#add_bus_info) and [Update your
+ * business
+ * information](https://developers.google.com/merchant/api/guides/accounts/create-accounts#update_your_business_information).
+ *
  * <p>This class provides the ability to make remote calls to the backing service through method
  * calls that map to API methods. Sample code to get started:
  *

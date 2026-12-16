@@ -247,6 +247,10 @@ public interface ServiceOrBuilder
    * Optional. Shipping rate group definitions. Only the last one is allowed to
    * have an empty `applicable_shipping_labels`, which means "everything else".
    * The other `applicable_shipping_labels` must not overlap.
+   *
+   * At least one rate group is required for each service passed to
+   * [`InsertShippingSettings`][google.shopping.merchant.accounts.v1.ShippingSettingsService.InsertShippingSettings].
+   * Omitting `rate_groups` for a service fails with `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>
@@ -262,6 +266,10 @@ public interface ServiceOrBuilder
    * Optional. Shipping rate group definitions. Only the last one is allowed to
    * have an empty `applicable_shipping_labels`, which means "everything else".
    * The other `applicable_shipping_labels` must not overlap.
+   *
+   * At least one rate group is required for each service passed to
+   * [`InsertShippingSettings`][google.shopping.merchant.accounts.v1.ShippingSettingsService.InsertShippingSettings].
+   * Omitting `rate_groups` for a service fails with `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>
@@ -277,6 +285,10 @@ public interface ServiceOrBuilder
    * Optional. Shipping rate group definitions. Only the last one is allowed to
    * have an empty `applicable_shipping_labels`, which means "everything else".
    * The other `applicable_shipping_labels` must not overlap.
+   *
+   * At least one rate group is required for each service passed to
+   * [`InsertShippingSettings`][google.shopping.merchant.accounts.v1.ShippingSettingsService.InsertShippingSettings].
+   * Omitting `rate_groups` for a service fails with `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>
@@ -292,6 +304,10 @@ public interface ServiceOrBuilder
    * Optional. Shipping rate group definitions. Only the last one is allowed to
    * have an empty `applicable_shipping_labels`, which means "everything else".
    * The other `applicable_shipping_labels` must not overlap.
+   *
+   * At least one rate group is required for each service passed to
+   * [`InsertShippingSettings`][google.shopping.merchant.accounts.v1.ShippingSettingsService.InsertShippingSettings].
+   * Omitting `rate_groups` for a service fails with `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>
@@ -308,6 +324,10 @@ public interface ServiceOrBuilder
    * Optional. Shipping rate group definitions. Only the last one is allowed to
    * have an empty `applicable_shipping_labels`, which means "everything else".
    * The other `applicable_shipping_labels` must not overlap.
+   *
+   * At least one rate group is required for each service passed to
+   * [`InsertShippingSettings`][google.shopping.merchant.accounts.v1.ShippingSettingsService.InsertShippingSettings].
+   * Omitting `rate_groups` for a service fails with `INVALID_ARGUMENT`.
    * </pre>
    *
    * <code>

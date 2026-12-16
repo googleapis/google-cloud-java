@@ -49,6 +49,10 @@ package com.google.shopping.merchant.accounts.v1;
  * [`TermsOfService`][google.shopping.merchant.accounts.v1.Accepted.terms_of_service]
  * resource.
  * `valid_until` field.
+ *
+ * For more information, see
+ * [Manage Terms of
+ * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.TermsOfServiceAgreementState}
@@ -622,6 +626,10 @@ public final class TermsOfServiceAgreementState extends com.google.protobuf.Gene
    * [`TermsOfService`][google.shopping.merchant.accounts.v1.Accepted.terms_of_service]
    * resource.
    * `valid_until` field.
+   *
+   * For more information, see
+   * [Manage Terms of
+   * Service](https://developers.google.com/merchant/api/guides/accounts/manage-tos-agreements).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.TermsOfServiceAgreementState}

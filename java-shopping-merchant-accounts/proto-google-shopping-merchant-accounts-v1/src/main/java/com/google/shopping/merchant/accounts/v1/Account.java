@@ -24,8 +24,8 @@ package com.google.shopping.merchant.accounts.v1;
  *
  *
  * <pre>
- * The `Account` message represents a business's account within Shopping
- * Ads. It's the primary entity for managing product data, settings, and
+ * The `Account` message represents a business's account within Merchant
+ * Center. It's the primary entity for managing product data, settings, and
  * interactions with Google's services and external providers.
  *
  * Accounts can operate as standalone entities or be part of a advanced account
@@ -37,6 +37,17 @@ package com.google.shopping.merchant.accounts.v1;
  *
  * The `Account` message is the parent entity for many other resources, for
  * example, `AccountRelationship`, `Homepage`, `BusinessInfo` and so on.
+ *
+ * For more information, see [Sign up for Merchant
+ * Center](https://support.google.com/merchants/answer/188924), [Manage
+ * accounts and
+ * settings](https://developers.google.com/merchant/api/guides/accounts/overview),
+ * [Create
+ * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts),
+ * [Create test
+ * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts),
+ * and [Filter accounts you can
+ * access](https://developers.google.com/merchant/api/guides/accounts/filter).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.Account}
@@ -67,6 +78,7 @@ public final class Account extends com.google.protobuf.GeneratedMessage
     name_ = "";
     accountName_ = "";
     languageCode_ = "";
+    homePageUri_ = "";
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -407,6 +419,59 @@ public final class Account extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int HOME_PAGE_URI_FIELD_NUMBER = 8;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object homePageUri_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. URI (typically a URL) of the store's homepage.
+   * </pre>
+   *
+   * <code>string home_page_uri = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The homePageUri.
+   */
+  @java.lang.Override
+  public java.lang.String getHomePageUri() {
+    java.lang.Object ref = homePageUri_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      homePageUri_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. URI (typically a URL) of the store's homepage.
+   * </pre>
+   *
+   * <code>string home_page_uri = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+   *
+   * @return The bytes for homePageUri.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getHomePageUriBytes() {
+    java.lang.Object ref = homePageUri_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      homePageUri_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -442,6 +507,9 @@ public final class Account extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(languageCode_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 7, languageCode_);
     }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(homePageUri_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 8, homePageUri_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -472,6 +540,9 @@ public final class Account extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(languageCode_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(7, languageCode_);
     }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(homePageUri_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(8, homePageUri_);
+    }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
     return size;
@@ -501,6 +572,7 @@ public final class Account extends com.google.protobuf.GeneratedMessage
       if (!getTimeZone().equals(other.getTimeZone())) return false;
     }
     if (!getLanguageCode().equals(other.getLanguageCode())) return false;
+    if (!getHomePageUri().equals(other.getHomePageUri())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -530,6 +602,8 @@ public final class Account extends com.google.protobuf.GeneratedMessage
     }
     hash = (37 * hash) + LANGUAGE_CODE_FIELD_NUMBER;
     hash = (53 * hash) + getLanguageCode().hashCode();
+    hash = (37 * hash) + HOME_PAGE_URI_FIELD_NUMBER;
+    hash = (53 * hash) + getHomePageUri().hashCode();
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -635,8 +709,8 @@ public final class Account extends com.google.protobuf.GeneratedMessage
    *
    *
    * <pre>
-   * The `Account` message represents a business's account within Shopping
-   * Ads. It's the primary entity for managing product data, settings, and
+   * The `Account` message represents a business's account within Merchant
+   * Center. It's the primary entity for managing product data, settings, and
    * interactions with Google's services and external providers.
    *
    * Accounts can operate as standalone entities or be part of a advanced account
@@ -648,6 +722,17 @@ public final class Account extends com.google.protobuf.GeneratedMessage
    *
    * The `Account` message is the parent entity for many other resources, for
    * example, `AccountRelationship`, `Homepage`, `BusinessInfo` and so on.
+   *
+   * For more information, see [Sign up for Merchant
+   * Center](https://support.google.com/merchants/answer/188924), [Manage
+   * accounts and
+   * settings](https://developers.google.com/merchant/api/guides/accounts/overview),
+   * [Create
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/create-accounts),
+   * [Create test
+   * accounts](https://developers.google.com/merchant/api/guides/accounts/test-accounts),
+   * and [Filter accounts you can
+   * access](https://developers.google.com/merchant/api/guides/accounts/filter).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.Account}
@@ -702,6 +787,7 @@ public final class Account extends com.google.protobuf.GeneratedMessage
         timeZoneBuilder_ = null;
       }
       languageCode_ = "";
+      homePageUri_ = "";
       return this;
     }
 
@@ -762,6 +848,9 @@ public final class Account extends com.google.protobuf.GeneratedMessage
       if (((from_bitField0_ & 0x00000040) != 0)) {
         result.languageCode_ = languageCode_;
       }
+      if (((from_bitField0_ & 0x00000080) != 0)) {
+        result.homePageUri_ = homePageUri_;
+      }
       result.bitField0_ |= to_bitField0_;
     }
 
@@ -803,6 +892,11 @@ public final class Account extends com.google.protobuf.GeneratedMessage
       if (!other.getLanguageCode().isEmpty()) {
         languageCode_ = other.languageCode_;
         bitField0_ |= 0x00000040;
+        onChanged();
+      }
+      if (!other.getHomePageUri().isEmpty()) {
+        homePageUri_ = other.homePageUri_;
+        bitField0_ |= 0x00000080;
         onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
@@ -874,6 +968,12 @@ public final class Account extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000040;
                 break;
               } // case 58
+            case 66:
+              {
+                homePageUri_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 66
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -1712,6 +1812,117 @@ public final class Account extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       languageCode_ = value;
       bitField0_ |= 0x00000040;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object homePageUri_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. URI (typically a URL) of the store's homepage.
+     * </pre>
+     *
+     * <code>string home_page_uri = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return The homePageUri.
+     */
+    public java.lang.String getHomePageUri() {
+      java.lang.Object ref = homePageUri_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        homePageUri_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. URI (typically a URL) of the store's homepage.
+     * </pre>
+     *
+     * <code>string home_page_uri = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return The bytes for homePageUri.
+     */
+    public com.google.protobuf.ByteString getHomePageUriBytes() {
+      java.lang.Object ref = homePageUri_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        homePageUri_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. URI (typically a URL) of the store's homepage.
+     * </pre>
+     *
+     * <code>string home_page_uri = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @param value The homePageUri to set.
+     * @return This builder for chaining.
+     */
+    public Builder setHomePageUri(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      homePageUri_ = value;
+      bitField0_ |= 0x00000080;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. URI (typically a URL) of the store's homepage.
+     * </pre>
+     *
+     * <code>string home_page_uri = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearHomePageUri() {
+      homePageUri_ = getDefaultInstance().getHomePageUri();
+      bitField0_ = (bitField0_ & ~0x00000080);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Output only. URI (typically a URL) of the store's homepage.
+     * </pre>
+     *
+     * <code>string home_page_uri = 8 [(.google.api.field_behavior) = OUTPUT_ONLY];</code>
+     *
+     * @param value The bytes for homePageUri to set.
+     * @return This builder for chaining.
+     */
+    public Builder setHomePageUriBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      homePageUri_ = value;
+      bitField0_ |= 0x00000080;
       onChanged();
       return this;
     }

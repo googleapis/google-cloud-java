@@ -28,6 +28,9 @@ package com.google.shopping.merchant.accounts.v1;
  * settings](https://support.google.com/merchants/answer/6069284). The
  * `ShippingSettings` resource lets you retrieve and update the shipping
  * settings of your advanced account and all its associated sub-accounts.
+ *
+ * For more information, see [Manage shipping
+ * settings](https://developers.google.com/merchant/api/guides/accounts/manage-shipping-settings).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.ShippingSettings}
@@ -597,6 +600,9 @@ public final class ShippingSettings extends com.google.protobuf.GeneratedMessage
    * settings](https://support.google.com/merchants/answer/6069284). The
    * `ShippingSettings` resource lets you retrieve and update the shipping
    * settings of your advanced account and all its associated sub-accounts.
+   *
+   * For more information, see [Manage shipping
+   * settings](https://developers.google.com/merchant/api/guides/accounts/manage-shipping-settings).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.ShippingSettings}
