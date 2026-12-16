@@ -23,6 +23,8 @@ import static io.grpc.MethodDescriptor.generateFullMethodName;
  * <pre>
  * Service to support
  * [autofeed](https://support.google.com/merchants/answer/7538732) setting.
+ * For more information, see [Configure Autofeed
+ * settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings).
  * </pre>
  */
 @io.grpc.stub.annotations.GrpcGenerated
@@ -199,6 +201,8 @@ public final class AutofeedSettingsServiceGrpc {
    * <pre>
    * Service to support
    * [autofeed](https://support.google.com/merchants/answer/7538732) setting.
+   * For more information, see [Configure Autofeed
+   * settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings).
    * </pre>
    */
   public interface AsyncService {
@@ -240,6 +244,8 @@ public final class AutofeedSettingsServiceGrpc {
    * <pre>
    * Service to support
    * [autofeed](https://support.google.com/merchants/answer/7538732) setting.
+   * For more information, see [Configure Autofeed
+   * settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings).
    * </pre>
    */
   public abstract static class AutofeedSettingsServiceImplBase
@@ -257,6 +263,8 @@ public final class AutofeedSettingsServiceGrpc {
    * <pre>
    * Service to support
    * [autofeed](https://support.google.com/merchants/answer/7538732) setting.
+   * For more information, see [Configure Autofeed
+   * settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings).
    * </pre>
    */
   public static final class AutofeedSettingsServiceStub
@@ -312,6 +320,8 @@ public final class AutofeedSettingsServiceGrpc {
    * <pre>
    * Service to support
    * [autofeed](https://support.google.com/merchants/answer/7538732) setting.
+   * For more information, see [Configure Autofeed
+   * settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings).
    * </pre>
    */
   public static final class AutofeedSettingsServiceBlockingV2Stub
@@ -362,6 +372,8 @@ public final class AutofeedSettingsServiceGrpc {
    * <pre>
    * Service to support
    * [autofeed](https://support.google.com/merchants/answer/7538732) setting.
+   * For more information, see [Configure Autofeed
+   * settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings).
    * </pre>
    */
   public static final class AutofeedSettingsServiceBlockingStub
@@ -411,6 +423,8 @@ public final class AutofeedSettingsServiceGrpc {
    * <pre>
    * Service to support
    * [autofeed](https://support.google.com/merchants/answer/7538732) setting.
+   * For more information, see [Configure Autofeed
+   * settings](https://developers.google.com/merchant/api/guides/data-sources/manage-various-data-sources#autofeed-settings).
    * </pre>
    */
   public static final class AutofeedSettingsServiceFutureStub

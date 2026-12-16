@@ -29,6 +29,11 @@ package com.google.shopping.merchant.accounts.v1;
  *
  * This message captures key business details such as physical address,
  * customer service contacts, and region-specific identifiers.
+ *
+ * For more information, see [Add your business
+ * information](https://support.google.com/merchants/answer/14286818#add_bus_info)
+ * and [Update your business
+ * information](https://developers.google.com/merchant/api/guides/accounts/create-accounts#update_your_business_information).
  * </pre>
  *
  * Protobuf type {@code google.shopping.merchant.accounts.v1.BusinessInfo}
@@ -694,6 +699,11 @@ public final class BusinessInfo extends com.google.protobuf.GeneratedMessage
    *
    * This message captures key business details such as physical address,
    * customer service contacts, and region-specific identifiers.
+   *
+   * For more information, see [Add your business
+   * information](https://support.google.com/merchants/answer/14286818#add_bus_info)
+   * and [Update your business
+   * information](https://developers.google.com/merchant/api/guides/accounts/create-accounts#update_your_business_information).
    * </pre>
    *
    * Protobuf type {@code google.shopping.merchant.accounts.v1.BusinessInfo}
