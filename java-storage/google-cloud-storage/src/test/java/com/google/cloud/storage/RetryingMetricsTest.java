@@ -33,6 +33,7 @@ import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_TIMEOUT;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_UNAVAILABLE;
 import static com.google.cloud.storage.StorageErrorTypeMapper.STATUS_UNKNOWN;
 import static com.google.common.truth.Truth.assertThat;
+import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
 
 import com.google.api.core.NanoClock;
@@ -43,6 +44,7 @@ import com.google.cloud.storage.Retrying.DefaultRetrier;
 import com.google.cloud.storage.Retrying.Retrier;
 import com.google.cloud.storage.Retrying.RetrierWithAlg;
 import com.google.cloud.storage.Retrying.RetryingDependencies;
+import com.google.common.collect.ImmutableList;
 import io.grpc.Status;
 import io.grpc.StatusRuntimeException;
 import io.opentelemetry.api.common.AttributeKey;
@@ -57,6 +59,7 @@ import java.net.UnknownHostException;
 import java.time.Duration;
 import java.util.Collection;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicReference;
 import java.util.function.UnaryOperator;
 import org.checkerframework.checker.nullness.qual.Nullable;
 import org.junit.Before;
@@ -362,19 +365,47 @@ public final class RetryingMetricsTest {
 
   @Test
   public void run_withCustomMetricsContext_propagatesOtelContextScope() {
-    StorageMetricsContext customContext = StorageMetricsContext.create("GetObject");
-    Context[] observedContext = new Context[1];
+    Context initialContext = Context.current();
 
-    baseRetrier.run(
-        Retrying.neverRetry(),
-        () -> {
-          observedContext[0] = Context.current();
-          return "ok";
-        },
-        Decoder.identity(),
-        customContext);
+    for (Retrier retrier : ImmutableList.of(baseRetrier, Retrier.attemptOnce())) {
+      StorageMetricsContext customContext = StorageMetricsContext.create("GetObject");
+      AtomicReference<Context> observedContext = new AtomicReference<>();
 
-    assertThat(observedContext[0]).isEqualTo(customContext.getOtelContext());
+      retrier.run(
+          Retrying.neverRetry(),
+          () -> {
+            observedContext.set(Context.current());
+            return "ok";
+          },
+          Decoder.identity(),
+          customContext);
+
+      assertRanInScope(retrier, observedContext.get(), customContext, initialContext);
+    }
+  }
+
+  @Test
+  public void run_withCustomMetricsContextOnFailure_restoresOtelContextScope() {
+    Context initialContext = Context.current();
+
+    for (Retrier retrier : ImmutableList.of(baseRetrier, Retrier.attemptOnce())) {
+      StorageMetricsContext customContext = StorageMetricsContext.create("GetObject");
+      AtomicReference<Context> observedOnFailure = new AtomicReference<>();
+
+      assertThrows(
+          StorageException.class,
+          () ->
+              retrier.run(
+                  Retrying.neverRetry(),
+                  () -> {
+                    observedOnFailure.set(Context.current());
+                    throw new StorageException(503, "Unavailable");
+                  },
+                  Decoder.identity(),
+                  customContext));
+
+      assertRanInScope(retrier, observedOnFailure.get(), customContext, initialContext);
+    }
   }
 
   @Test
@@ -547,6 +578,16 @@ public final class RetryingMetricsTest {
     assertThat(point.getCount()).isEqualTo(1L);
     assertThat(point.getAttributes().get(KEY_ERROR_TYPE)).isEqualTo(expectedTerminalStatus);
     return point;
+  }
+
+  private static void assertRanInScope(
+      Retrier retrier, Context observed, StorageMetricsContext ctx, Context initial) {
+    String label = retrier.getClass().getSimpleName();
+    assertWithMessage(label).that(observed).isSameInstanceAs(ctx.getOtelContext());
+    assertWithMessage(label)
+        .that(StorageMetricsContext.fromContext(observed))
+        .isSameInstanceAs(ctx);
+    assertWithMessage(label).that(Context.current()).isSameInstanceAs(initial);
   }
 
   private static @Nullable MetricData findMetric(
