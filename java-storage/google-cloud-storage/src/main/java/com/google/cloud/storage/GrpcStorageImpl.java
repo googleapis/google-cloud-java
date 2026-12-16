@@ -80,6 +80,7 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableSet;
 import com.google.common.collect.Streams;
 import com.google.common.io.ByteStreams;
+import com.google.common.io.CountingInputStream;
 import com.google.common.util.concurrent.MoreExecutors;
 import com.google.iam.v1.GetIamPolicyRequest;
 import com.google.iam.v1.SetIamPolicyRequest;
@@ -297,8 +298,15 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
               .setRequest(req)
               .build();
 
+      CountingInputStream countingStream =
+          metricsContext != null ? new CountingInputStream(inputStreamParam) : null;
       try (UnbufferedWritableByteChannel c = session.open()) {
-        ByteStreams.copy(Channels.newChannel(inputStreamParam), c);
+        ByteStreams.copy(
+            Channels.newChannel(countingStream != null ? countingStream : inputStreamParam), c);
+      } finally {
+        if (countingStream != null) {
+          metricsContext.setRequestBytes(countingStream.getCount());
+        }
       }
       ApiFuture<WriteObjectResponse> responseApiFuture = session.getResult();
       Blob blob = this.getBlob(responseApiFuture);
@@ -363,7 +371,11 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
                       opts.getHasher()),
               MoreExecutors.directExecutor());
       GrpcResumableSession got = session2.get();
-      ResumableOperationResult<@Nullable Object> put = got.put(RewindableContent.of(path));
+      RewindableContent content = RewindableContent.of(path);
+      if (multiContext != null) {
+        multiContext.setRequestBytes(content.getLength());
+      }
+      ResumableOperationResult<@Nullable Object> put = got.put(content);
       Object object = put.getObject();
       if (object == null) {
         // if by some odd chance the put didn't get the Object, query for it
@@ -399,11 +411,14 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
     GrpcCallContext grpcCallContext =
         opts.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
     WriteObjectRequest req = getWriteObjectRequest(blobInfo, opts);
-    // Specifically not in the try-with, so we don't close the provided stream
-    ReadableByteChannel src =
-        Channels.newChannel(firstNonNull(in, new ByteArrayInputStream(ZERO_BYTES)));
+    InputStream inputStreamParam = firstNonNull(in, new ByteArrayInputStream(ZERO_BYTES));
 
     StorageMetricsContext multiContext = startMultiStep("WriteObject");
+    CountingInputStream countingStream =
+        multiContext != null ? new CountingInputStream(inputStreamParam) : null;
+    // Specifically not in the try-with, so we don't close the provided stream
+    ReadableByteChannel src =
+        Channels.newChannel(countingStream != null ? countingStream : inputStreamParam);
     Throwable error = null;
     try {
       ApiFuture<ResumableWrite> start =
@@ -426,6 +441,10 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
         ByteStreams.copy(src, dst);
       } catch (Exception e) {
         throw StorageException.coalesce(e);
+      } finally {
+        if (countingStream != null) {
+          multiContext.setRequestBytes(countingStream.getCount());
+        }
       }
       return getBlob(session.getResult());
     } catch (Throwable t) {
@@ -925,6 +944,9 @@ final class GrpcStorageImpl extends BaseService<StorageOptions>
         optsWithDefaults.grpcMetadataMapper().apply(GrpcCallContext.createDefault());
     WriteObjectRequest req = getWriteObjectRequest(blobInfo, optsWithDefaults);
     Hasher hasher = opts.getHasher();
+    if (metricsContext != null) {
+      metricsContext.setRequestBytes(buf.remaining());
+    }
     GrpcCallContext merge = Utils.merge(grpcCallContext, Retrying.newCallContext(metricsContext));
     RewindableContent content = RewindableContent.of(buf);
     return retrier.run(

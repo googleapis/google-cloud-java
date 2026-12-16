@@ -139,8 +139,14 @@ abstract class BaseStorageWriteChannel<T> implements StorageWriteChannel {
         if (!tmp.isOpen()) {
           return 0;
         }
-        int write = tmp.write(src);
-        return write;
+        int startPosition = src.position();
+        try {
+          return tmp.write(src);
+        } finally {
+          if (metricsContext != null) {
+            metricsContext.addRequestBytes(src.position() - startPosition);
+          }
+        }
       } catch (StorageException e) {
         lastOperationError = e;
         throw new IOException(e);

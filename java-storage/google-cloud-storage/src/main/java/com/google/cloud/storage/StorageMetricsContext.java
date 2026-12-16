@@ -25,6 +25,7 @@ import io.grpc.CallOptions;
 import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.api.common.AttributesBuilder;
+import io.opentelemetry.api.metrics.LongHistogram;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.ContextKey;
 import io.opentelemetry.context.Scope;
@@ -48,6 +49,7 @@ final class StorageMetricsContext {
 
   private static final long HTTP_STATUS_OK = 200L;
   private static final long HTTP_STATUS_UNSET = 0L;
+  private static final String WRITE_OBJECT_OPERATION = "WriteObject";
 
   @Nullable private final StorageClientMetrics metrics;
   private final String operationName;
@@ -220,6 +222,8 @@ final class StorageMetricsContext {
                 .build();
         metrics.getGcpClientRequestDuration().record(getElapsedSeconds(), durationAttributes);
       }
+
+      recordRequestBodySize(metrics, operationAttributes);
     }
   }
 
@@ -275,6 +279,15 @@ final class StorageMetricsContext {
 
   void setNetworkPath(String networkPath) {
     this.networkPath = networkPath;
+  }
+
+  private void recordRequestBodySize(StorageClientMetrics metrics, Attributes operationAttributes) {
+    LongHistogram requestBodySize = metrics.getRequestBodySize();
+    if (requestBodySize != null && WRITE_OBJECT_OPERATION.equals(operationName)) {
+      Attributes bodySizeAttributes =
+          operationAttributes.toBuilder().remove(StorageClientMetrics.KEY_ERROR_TYPE).build();
+      requestBodySize.record(requestBytes.get(), bodySizeAttributes);
+    }
   }
 
   /**
@@ -388,6 +401,10 @@ final class StorageMetricsContext {
 
   long addRequestBytes(long bytes) {
     return requestBytes.addAndGet(bytes);
+  }
+
+  void setRequestBytes(long bytes) {
+    requestBytes.set(bytes);
   }
 
   long getRequestBytes() {
