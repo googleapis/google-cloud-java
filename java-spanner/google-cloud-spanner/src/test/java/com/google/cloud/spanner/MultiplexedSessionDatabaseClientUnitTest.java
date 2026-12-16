@@ -453,6 +453,33 @@ public class MultiplexedSessionDatabaseClientUnitTest {
 
   @Test
   public void testGrpcGcpSingleUseDoesNotReserveBitsetChannelHint() {
+    MultiplexedSessionDatabaseClient client = createSingleUseTestClient(/* grpcGcpEnabled= */ true);
+    try {
+      try (ReadContext ignored = client.singleUse()) {
+        assertEquals(0, client.getNumCurrentSingleUseTransactions());
+        assertEquals(0, client.getChannelUsageCardinality());
+      }
+    } finally {
+      client.close();
+    }
+  }
+
+  @Test
+  public void testNonGrpcGcpSingleUseReservesBitsetChannelHint() {
+    MultiplexedSessionDatabaseClient client =
+        createSingleUseTestClient(/* grpcGcpEnabled= */ false);
+    try {
+      try (ReadContext ignored = client.singleUse()) {
+        assertEquals(1, client.getNumCurrentSingleUseTransactions());
+        assertEquals(1, client.getChannelUsageCardinality());
+      }
+    } finally {
+      client.close();
+    }
+  }
+
+  private static MultiplexedSessionDatabaseClient createSingleUseTestClient(
+      boolean grpcGcpEnabled) {
     SessionClient sessionClient = mock(SessionClient.class);
     SpannerImpl spanner = mock(SpannerImpl.class);
     SpannerOptions spannerOptions = mock(SpannerOptions.class);
@@ -467,7 +494,7 @@ public class MultiplexedSessionDatabaseClientUnitTest {
     when(spanner.getTracer()).thenReturn(tracer);
     when(tracer.getCurrentSpan()).thenReturn(span);
     when(spannerOptions.getNumChannels()).thenReturn(4);
-    when(spannerOptions.isGrpcGcpExtensionEnabled()).thenReturn(true);
+    when(spannerOptions.isGrpcGcpExtensionEnabled()).thenReturn(grpcGcpEnabled);
     when(spannerOptions.getSessionPoolOptions()).thenReturn(sessionPoolOptions);
     when(sessionPoolOptions.getMultiplexedSessionMaintenanceDuration())
         .thenReturn(Duration.ofDays(7));
@@ -496,16 +523,7 @@ public class MultiplexedSessionDatabaseClientUnitTest {
         .when(sessionClient)
         .asyncCreateMultiplexedSession(any(SessionConsumer.class));
 
-    MultiplexedSessionDatabaseClient client =
-        new MultiplexedSessionDatabaseClient(sessionClient, Clock.systemUTC());
-    try {
-      try (ReadContext ignored = client.singleUse()) {
-        assertEquals(0, client.getNumCurrentSingleUseTransactions());
-        assertEquals(0, client.getChannelUsageCardinality());
-      }
-    } finally {
-      client.close();
-    }
+    return new MultiplexedSessionDatabaseClient(sessionClient, Clock.systemUTC());
   }
 
   @Test
