@@ -16,9 +16,8 @@
 # and library owner assignees for unambiguous vertical-library issues.
 name: Deterministic Issue Triage
 
-permissions:
-  contents: read
-  issues: write
+# Enforce least-privilege job-level permissions across all jobs.
+permissions: {}
 
 on:
   issues:
@@ -42,6 +41,9 @@ jobs:
     concurrency:
       group: ${{ github.workflow }}-triage-${{ github.event.issue.number || inputs.issue_number || github.run_id }}
       cancel-in-progress: false
+    permissions:
+      contents: read
+      issues: write
     # Skip bot-triggered events and unrelated label changes (such as priority or
     # type edits) so the workflow only runs on opened issues, API/bigquery-jdbc
     # label additions, or manual dispatch.
