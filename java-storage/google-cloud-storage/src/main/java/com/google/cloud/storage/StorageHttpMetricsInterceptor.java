@@ -87,6 +87,11 @@ import org.jspecify.annotations.Nullable;
  * <p>{@code gcp.storage.client.server.unreached} is recorded when an HTTP response arrives without
  * GFE reachability headers (pre-server transport/auth failures are recorded by {@link
  * StorageMetricsContext}).
+ *
+ * <p>When debug metrics are enabled, {@code gcp.storage.client.stall.duration} records the time
+ * since the last activity (attempt start, completion of execute interceptors, response headers, or
+ * received response bytes) on an HTTP {@code ReadObject} attempt that failed with a socket read
+ * timeout.
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
@@ -165,10 +170,17 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
   public void initialize(HttpRequest request) throws IOException {
     StorageMetricsContext initCtx = StorageMetricsContext.fromContext(Context.current());
     if (initCtx != null) {
-      initCtx.resetHttpResponseReceived();
+      initCtx.resetHttpAttemptState();
     }
     if (delegate != null) {
-      delegate.initialize(request);
+      try {
+        delegate.initialize(request);
+      } catch (Throwable t) {
+        if (initCtx != null) {
+          initCtx.markHttpRequestInitFailed();
+        }
+        throw t;
+      }
     }
 
     HttpExecuteInterceptor existingExec = request.getInterceptor();
@@ -193,10 +205,21 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           }
           StorageMetricsContext ctx = StorageMetricsContext.fromContext(Context.current());
           if (ctx != null) {
-            ctx.resetHttpResponseReceived();
+            ctx.resetHttpAttemptState();
           }
           if (existingExec != null) {
-            existingExec.intercept(req);
+            try {
+              existingExec.intercept(req);
+            } catch (Throwable t) {
+              if (ctx != null) {
+                ctx.markHttpRequestInitFailed();
+              }
+              throw t;
+            }
+          }
+          if (ctx != null) {
+            // Reset activity after auth and internal retries so pre-send latency is not a stall.
+            ctx.markActivity();
           }
           boolean trackBodyWrite = shouldTrackBodyWrite(req);
           bodyWritePending.set(trackBodyWrite);

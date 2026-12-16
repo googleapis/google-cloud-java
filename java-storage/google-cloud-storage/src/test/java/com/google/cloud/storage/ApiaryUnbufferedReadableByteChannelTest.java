@@ -41,7 +41,9 @@ import com.google.cloud.storage.UnbufferedReadableByteChannelSession.UnbufferedR
 import com.google.cloud.storage.spi.v1.AuditingHttpTransport;
 import com.google.common.base.Throwables;
 import com.google.common.collect.ImmutableMap;
+import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
+import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.ByteArrayInputStream;
@@ -49,9 +51,11 @@ import java.io.ByteArrayOutputStream;
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.SequenceInputStream;
+import java.net.SocketTimeoutException;
 import java.nio.ByteBuffer;
 import java.nio.channels.Channels;
 import java.nio.channels.WritableByteChannel;
+import java.time.Duration;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Collection;
@@ -59,6 +63,7 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.atomic.AtomicInteger;
+import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.IntFunction;
 import java.util.function.Predicate;
 import java.util.logging.Handler;
@@ -577,6 +582,186 @@ public final class ApiaryUnbufferedReadableByteChannelTest {
         collected, StorageErrorTypeMapper.STATUS_CHECKSUM_MISMATCH, 0L);
   }
 
+  @Test
+  public void read_openSocketTimeout_recordsStallViaRetrier() throws IOException {
+    InMemoryMetricReader reader = InMemoryMetricReader.create();
+    AtomicLong nanos = new AtomicLong(1_000_000_000L);
+    AtomicInteger openCalls = new AtomicInteger(0);
+    try (SdkMeterProvider provider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build()) {
+      HttpStorageOptions options = createStallOptions(provider, nanos, 2);
+      HttpTransport transport =
+          mockTransport(
+              () -> {
+                if (openCalls.incrementAndGet() == 1) {
+                  nanos.addAndGet(1_200_000_000L);
+                  throw new SocketTimeoutException("open read timed out");
+                }
+                return okResponse(new ByteArrayInputStream(CONTENT_BYTES));
+              });
+      try (ApiaryUnbufferedReadableByteChannel channel =
+          createStallChannel(options, transport, retryIf(t -> true))) {
+        assertThat(channel.read(new ByteBuffer[] {ByteBuffer.allocate(5)}, 0, 1)).isEqualTo(5L);
+      }
+
+      HistogramPointData point =
+          StorageMetricsContextTest.assertStallDuration(reader.collectAllMetrics(), 1L, 1.2);
+      assertThat(point.getAttributes())
+          .isEqualTo(
+              Attributes.builder()
+                  .put(
+                      StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
+                      StorageClientMetrics.SERVICE_STORAGE)
+                  .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
+                  .put(
+                      StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
+                      StorageClientMetrics.ARTIFACT_STORAGE)
+                  .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http")
+                  .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
+                  .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, "ReadObject")
+                  .put(StorageClientMetrics.KEY_RPC_METHOD, "google.storage.v2.Storage/ReadObject")
+                  .put(
+                      StorageClientMetrics.KEY_NETWORK_PATH,
+                      StorageClientMetrics.NETWORK_PATH_CLOUDPATH)
+                  .build());
+    }
+  }
+
+  @Test
+  public void read_retryableMidStreamSocketTimeout_recordsStallOnceAndRetries() throws IOException {
+    InMemoryMetricReader reader = InMemoryMetricReader.create();
+    AtomicLong nanos = new AtomicLong(1_000_000_000L);
+    AtomicInteger openCalls = new AtomicInteger(0);
+    try (SdkMeterProvider provider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build()) {
+      HttpStorageOptions options = createStallOptions(provider, nanos, 2);
+      HttpTransport transport =
+          mockTransport(
+              () -> {
+                if (openCalls.incrementAndGet() == 1) {
+                  InputStream partialThenTimeout =
+                      new SequenceInputStream(
+                          new ByteArrayInputStream(Arrays.copyOf(CONTENT_BYTES, 5)),
+                          new InputStream() {
+                            @Override
+                            public int read() throws IOException {
+                              nanos.addAndGet(800_000_000L);
+                              throw new SocketTimeoutException("retryable mid-stream timeout");
+                            }
+                          });
+                  return okResponse(partialThenTimeout);
+                }
+                return okResponse(
+                    new ByteArrayInputStream(
+                        Arrays.copyOfRange(CONTENT_BYTES, 5, CONTENT_BYTES.length)));
+              });
+      try (ApiaryUnbufferedReadableByteChannel channel =
+          createStallChannel(options, transport, retryIf(t -> true))) {
+        assertThat(channel.read(new ByteBuffer[] {ByteBuffer.allocate(5)}, 0, 1)).isEqualTo(5L);
+        // Simulate 10s of application processing between read() calls; must not inflate stall.
+        nanos.addAndGet(10_000_000_000L);
+        assertThat(channel.read(new ByteBuffer[] {ByteBuffer.allocate(16)}, 0, 1))
+            .isEqualTo(CONTENT_BYTES.length - 5L);
+      }
+
+      Collection<MetricData> collected = reader.collectAllMetrics();
+      StorageMetricsContextTest.assertStallDuration(collected, 1L, 0.8);
+      assertRetriedThenOkAttempts(collected, StorageErrorTypeMapper.STATUS_TIMEOUT, 0L);
+    }
+  }
+
+  @Test
+  public void read_terminalMidStreamSocketTimeout_recordsStallAndError() throws IOException {
+    InMemoryMetricReader reader = InMemoryMetricReader.create();
+    AtomicLong nanos = new AtomicLong(1_000_000_000L);
+    SocketTimeoutException expected = new SocketTimeoutException("terminal mid-stream timeout");
+    try (SdkMeterProvider provider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build()) {
+      HttpStorageOptions options = createStallOptions(provider, nanos, 1);
+      HttpTransport transport =
+          mockTransport(
+              () -> {
+                InputStream terminalTimeout =
+                    new InputStream() {
+                      @Override
+                      public int read() throws IOException {
+                        nanos.addAndGet(500_000_000L);
+                        throw expected;
+                      }
+                    };
+                return okResponse(terminalTimeout);
+              });
+      try (ApiaryUnbufferedReadableByteChannel channel =
+          createStallChannel(options, transport, retryIf(t -> false))) {
+        SocketTimeoutException thrown =
+            assertThrows(
+                SocketTimeoutException.class,
+                () -> channel.read(new ByteBuffer[] {ByteBuffer.allocate(16)}, 0, 1));
+        assertThat(thrown).isSameInstanceAs(expected);
+      }
+
+      Collection<MetricData> collected = reader.collectAllMetrics();
+      StorageMetricsContextTest.assertStallDuration(collected, 1L, 0.5);
+      assertMidStreamTerminalErrorRecorded(collected, StorageErrorTypeMapper.STATUS_TIMEOUT, 0L);
+    }
+  }
+
+  @Test
+  public void read_scatterReadAcrossMultipleSocketReads_refreshesActivityPerRead()
+      throws IOException {
+    InMemoryMetricReader reader = InMemoryMetricReader.create();
+    AtomicLong nanos = new AtomicLong(1_000_000_000L);
+    try (SdkMeterProvider provider =
+        SdkMeterProvider.builder().registerMetricReader(reader).build()) {
+      HttpStorageOptions options = createStallOptions(provider, nanos, 1);
+      HttpTransport transport =
+          mockTransport(
+              () -> {
+                AtomicInteger readCall = new AtomicInteger(0);
+                InputStream multiChunkThenTimeout =
+                    new InputStream() {
+                      @Override
+                      public int read() throws IOException {
+                        byte[] single = new byte[1];
+                        int n = read(single, 0, 1);
+                        return n == -1 ? -1 : (single[0] & 0xFF);
+                      }
+
+                      @Override
+                      public int read(byte[] b, int off, int len) throws IOException {
+                        int call = readCall.incrementAndGet();
+                        if (call == 1) {
+                          nanos.addAndGet(5_000_000_000L);
+                          int copy = Math.min(len, 4);
+                          System.arraycopy(CONTENT_BYTES, 0, b, off, copy);
+                          return copy;
+                        }
+                        if (call == 2) {
+                          nanos.addAndGet(1_000_000_000L);
+                          int copy = Math.min(len, 4);
+                          System.arraycopy(CONTENT_BYTES, 4, b, off, copy);
+                          return copy;
+                        }
+                        nanos.addAndGet(400_000_000L);
+                        throw new SocketTimeoutException("scatter mid-read timeout");
+                      }
+                    };
+                return okResponse(multiChunkThenTimeout);
+              });
+      try (ApiaryUnbufferedReadableByteChannel channel =
+          createStallChannel(options, transport, retryIf(t -> false))) {
+        // One scatter read spanning two 4-byte buffers issues multiple underlying InputStream
+        // reads.
+        ByteBuffer[] dsts = {
+          ByteBuffer.allocate(4), ByteBuffer.allocate(4), ByteBuffer.allocate(8)
+        };
+        assertThrows(SocketTimeoutException.class, () -> channel.read(dsts, 0, dsts.length));
+      }
+
+      StorageMetricsContextTest.assertStallDuration(reader.collectAllMetrics(), 1L, 0.4);
+    }
+  }
+
   /** Reads from a stream whose first body throws {@code firstError} and second succeeds. */
   private static Collection<MetricData> readWithMidStreamException(
       Exception firstError, BasicResultRetryAlgorithm<Object> alg, boolean expectSuccess)
@@ -702,5 +887,67 @@ public final class ApiaryUnbufferedReadableByteChannelTest {
   private interface ChannelRead {
     void accept(ApiaryUnbufferedReadableByteChannel c, InMemoryMetricReader reader)
         throws IOException;
+  }
+
+  @FunctionalInterface
+  private interface ThrowingResponseSupplier {
+    LowLevelHttpResponse execute() throws IOException;
+  }
+
+  private static HttpTransport mockTransport(ThrowingResponseSupplier executor) {
+    return new HttpTransport() {
+      @Override
+      protected LowLevelHttpRequest buildRequest(String method, String url) {
+        return new MockLowLevelHttpRequest() {
+          @Override
+          public LowLevelHttpResponse execute() throws IOException {
+            return executor.execute();
+          }
+        };
+      }
+    };
+  }
+
+  private static HttpStorageOptions createStallOptions(
+      SdkMeterProvider provider, AtomicLong nanos, int maxAttempts) {
+    return StorageOptions.http()
+        .setProjectId("test-project")
+        .setCredentials(NoCredentials.getInstance())
+        .setClock(StorageMetricsContextTest.fakeClock(nanos))
+        .setRetrySettings(
+            RetrySettings.newBuilder()
+                .setInitialRetryDelayDuration(Duration.ZERO)
+                .setMaxRetryDelayDuration(Duration.ZERO)
+                .setMaxAttempts(maxAttempts)
+                .build())
+        .setEnableOtelMetrics(true)
+        .setEnableOtelDebugMetrics(true)
+        .setMeterProvider(provider)
+        .build();
+  }
+
+  private static ApiaryUnbufferedReadableByteChannel createStallChannel(
+      HttpStorageOptions options,
+      HttpTransport transport,
+      BasicResultRetryAlgorithm<Object> retryAlg) {
+    Storage storageClient =
+        new Storage.Builder(
+                transport, GsonFactory.getDefaultInstance(), options.decorateWithMetrics(null))
+            .setApplicationName("test")
+            .build();
+    ApiaryReadRequest req =
+        new ApiaryReadRequest(
+            new StorageObject().setBucket("bucket").setName("blob"),
+            ImmutableMap.of(),
+            ByteRangeSpec.nullRange());
+    StorageMetricsContext ctx =
+        options.getStorageClientMetrics().createMultiStepContext("ReadObject");
+    return new ApiaryUnbufferedReadableByteChannel(
+        req,
+        storageClient,
+        SettableApiFuture.create(),
+        options.createRetrier().withMetricsContext(ctx),
+        retryAlg,
+        Hasher.noop());
   }
 }

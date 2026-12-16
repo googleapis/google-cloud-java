@@ -2362,6 +2362,125 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
+  public void readObject_authExecuteInterceptorDelay_excludedFromStallDuration() throws Exception {
+    StorageClientMetrics debug = debugOptions().getStorageClientMetrics();
+    StorageMetricsContext ctx = debug.createContext("ReadObject");
+    HttpRequestInitializer authSimulatingDelegate =
+        request ->
+            request.setInterceptor(
+                req -> {
+                  // Simulate 5.0s spent refreshing credentials before request execution.
+                  clock.advance(5_000_000_000L);
+                });
+    StorageHttpMetricsInterceptor interceptor =
+        new StorageHttpMetricsInterceptor(authSimulatingDelegate, debug, clock);
+    HttpTransport transport =
+        createTransport(
+            (method, url) -> {
+              clock.advance(300_000_000L);
+              throw new SocketTimeoutException("read timed out");
+            });
+
+    try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
+      HttpRequest req =
+          transport.createRequestFactory(interceptor).buildGetRequest(new GenericUrl(DOWNLOAD_URL));
+      SocketTimeoutException thrown = assertThrows(SocketTimeoutException.class, req::execute);
+      ctx.recordAttemptFailure(thrown);
+    }
+
+    assertStallDuration(1L, 0.3);
+  }
+
+  @Test
+  public void readObject_delegateInitializeTimeout_excludedFromStallDuration() throws Exception {
+    StorageClientMetrics debug = debugOptions().getStorageClientMetrics();
+    StorageMetricsContext ctx = debug.createContext("ReadObject");
+    AtomicInteger initCalls = new AtomicInteger(0);
+    HttpRequestInitializer metadataTimeoutDelegate =
+        request -> {
+          if (initCalls.incrementAndGet() == 1) {
+            // Simulate ComputeEngineCredentials metadata server timeout during initialize().
+            clock.advance(5_000_000_000L);
+            throw new SocketTimeoutException("metadata server timed out");
+          }
+        };
+    StorageHttpMetricsInterceptor interceptor =
+        new StorageHttpMetricsInterceptor(metadataTimeoutDelegate, debug, clock);
+    HttpTransport transport =
+        createTransport(
+            (method, url) -> {
+              clock.advance(300_000_000L);
+              throw new SocketTimeoutException("gcs read timed out");
+            });
+
+    HttpRequestFactory factory = transport.createRequestFactory(interceptor);
+    GenericUrl url = new GenericUrl(DOWNLOAD_URL);
+    try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
+      SocketTimeoutException initTimeout =
+          assertThrows(SocketTimeoutException.class, () -> factory.buildGetRequest(url));
+      ctx.recordAttemptFailure(initTimeout);
+
+      assertThat(histogramPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION))
+          .isEmpty();
+      assertErrorRecorded("metadata timeout", reader, StorageErrorTypeMapper.STATUS_TIMEOUT);
+
+      // Next attempt reaches GCS and stalls for 0.3s -> stall.duration records 0.3s.
+      HttpRequest retryReq = factory.buildGetRequest(url);
+      SocketTimeoutException gcsTimeout =
+          assertThrows(SocketTimeoutException.class, retryReq::execute);
+      ctx.recordAttemptFailure(gcsTimeout);
+    }
+
+    assertStallDuration(1L, 0.3);
+  }
+
+  @Test
+  public void readObject_executeInterceptorTimeout_excludedFromStallDuration() throws Exception {
+    StorageClientMetrics debug = debugOptions().getStorageClientMetrics();
+    StorageMetricsContext ctx = debug.createContext("ReadObject");
+    HttpRequestInitializer execTimeoutDelegate =
+        request ->
+            request.setInterceptor(
+                req -> {
+                  clock.advance(5_000_000_000L);
+                  throw new SocketTimeoutException("token endpoint timed out");
+                });
+    StorageHttpMetricsInterceptor interceptor =
+        new StorageHttpMetricsInterceptor(execTimeoutDelegate, debug, clock);
+    HttpTransport transport = new MockHttpTransport();
+
+    try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
+      HttpRequest req =
+          transport.createRequestFactory(interceptor).buildGetRequest(new GenericUrl(DOWNLOAD_URL));
+      SocketTimeoutException thrown = assertThrows(SocketTimeoutException.class, req::execute);
+      ctx.recordAttemptFailure(thrown);
+    }
+
+    assertThat(histogramPoints(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_STALL_DURATION))
+        .isEmpty();
+    assertErrorRecorded("exec interceptor timeout", reader, StorageErrorTypeMapper.STATUS_TIMEOUT);
+  }
+
+  @Test
+  public void readObject_responseHeaderWaitDelay_excludedFromStallDuration() throws Exception {
+    StorageClientMetrics debug = debugOptions().getStorageClientMetrics();
+    StorageMetricsContext ctx = debug.createContext("ReadObject");
+    StorageHttpMetricsInterceptor interceptor =
+        new StorageHttpMetricsInterceptor(null, debug, clock);
+    HttpTransport transport = createAdvancingTransport(200, 4_000_000_000L);
+
+    try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
+      HttpRequest req =
+          transport.createRequestFactory(interceptor).buildGetRequest(new GenericUrl(DOWNLOAD_URL));
+      req.execute().disconnect();
+      clock.advance(250_000_000L);
+      ctx.recordAttemptFailure(new SocketTimeoutException("mid-stream stall"));
+    }
+
+    assertStallDuration(1L, 0.25);
+  }
+
+  @Test
   public void initialize_contextWrap_propagatesOperationNameToTtfb() throws Exception {
     HttpRequestInitializer interceptor = httpOptions.decorateWithMetrics(null);
     HttpTransport transport = createAdvancingTransport(200, 120_000_000L);
@@ -2436,6 +2555,11 @@ public final class StorageHttpMetricsInterceptorTest {
     assertThat(ttfbPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
         .isEqualTo(operation);
     return ttfbPoint;
+  }
+
+  private void assertStallDuration(long expectedCount, double expectedSum) {
+    StorageMetricsContextTest.assertStallDuration(
+        reader.collectAllMetrics(), expectedCount, expectedSum);
   }
 
   private List<HistogramPointData> durationPoints() {

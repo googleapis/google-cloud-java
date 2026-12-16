@@ -145,6 +145,31 @@ final class StorageErrorTypeMapper {
     return mapThrowable(t, 0);
   }
 
+  /**
+   * Returns {@code true} if {@code t} or a cause in its chain (bounded by {@link #MAX_CAUSE_DEPTH})
+   * is a non-connect {@link SocketTimeoutException}, stopping before an authentication exception so
+   * credential refresh and connect timeouts are not reported as GCS data stalls.
+   */
+  static boolean hasSocketTimeoutCause(@Nullable Throwable t) {
+    Throwable current = t;
+    int depth = 0;
+    while (current != null && depth < MAX_CAUSE_DEPTH) {
+      if (isAuthException(current)) {
+        return false;
+      }
+      if (current instanceof SocketTimeoutException) {
+        return !isConnectTimeout((SocketTimeoutException) current);
+      }
+      Throwable next = current.getCause();
+      if (next == current) {
+        break;
+      }
+      current = next;
+      depth++;
+    }
+    return false;
+  }
+
   static @Nullable String extractRpcStatusCode(@Nullable Throwable t) {
     Throwable curr = t;
     int depth = 0;

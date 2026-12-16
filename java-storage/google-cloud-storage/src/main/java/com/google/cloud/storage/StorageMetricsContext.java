@@ -29,6 +29,10 @@ import io.opentelemetry.api.metrics.LongHistogram;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.ContextKey;
 import io.opentelemetry.context.Scope;
+import java.io.FilterInputStream;
+import java.io.IOException;
+import java.io.InputStream;
+import java.io.OutputStream;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
@@ -62,11 +66,14 @@ final class StorageMetricsContext {
   private final Context otelContext;
   private final Attributes baseAttributes;
   private final boolean recordOperationOnRetrierExit;
+  private final boolean httpReadStallTracked;
   private final AtomicBoolean operationRecorded = new AtomicBoolean(false);
   private final AtomicBoolean httpResponseReceived = new AtomicBoolean(false);
+  private final AtomicBoolean httpRequestInitFailed = new AtomicBoolean(false);
   private final AtomicInteger attemptCount = new AtomicInteger(0);
   private final AtomicLong requestBytes = new AtomicLong(0L);
   private final AtomicLong responseBytes = new AtomicLong(0L);
+  private final AtomicLong lastActivityNanos;
   @Nullable private volatile String networkPath;
 
   private StorageMetricsContext(
@@ -82,9 +89,15 @@ final class StorageMetricsContext {
     this.baseAttributes = requireNonNull(baseAttributes, "baseAttributes cannot be null");
     this.clock = requireNonNull(clock, "clock cannot be null");
     this.startTimeNanos = startTimeNanos;
+    this.lastActivityNanos = new AtomicLong(startTimeNanos);
     this.otelContext =
         requireNonNull(otelContext, "otelContext cannot be null").with(CONTEXT_KEY, this);
     this.recordOperationOnRetrierExit = recordOperationOnRetrierExit;
+    this.httpReadStallTracked =
+        READ_OBJECT_OPERATION.equals(operationName)
+            && isHttpTransport()
+            && metrics != null
+            && metrics.getStallDuration() != null;
   }
 
   static StorageMetricsContext create(
@@ -241,13 +254,9 @@ final class StorageMetricsContext {
       }
 
       if (metrics.getGcpClientRequestDuration() != null) {
-        String rpcMethod = baseAttributes.get(StorageClientMetrics.KEY_RPC_METHOD);
-        if (rpcMethod == null || !rpcMethod.contains("/")) {
-          rpcMethod = "google.storage.v2.Storage/" + operationName;
-        }
         Attributes durationAttributes =
             operationAttributes.toBuilder()
-                .put(StorageClientMetrics.KEY_RPC_METHOD, rpcMethod)
+                .put(StorageClientMetrics.KEY_RPC_METHOD, resolveRpcMethod())
                 .build();
         metrics.getGcpClientRequestDuration().record(getElapsedSeconds(), durationAttributes);
       }
@@ -294,7 +303,7 @@ final class StorageMetricsContext {
     }
     String errorType = StorageErrorTypeMapper.mapThrowable(e);
     recordAttemptFailure(metrics, errorType, e, HTTP_STATUS_UNSET);
-    if ("http".equals(baseAttributes.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+    if (isHttpTransport()
         && !httpResponseReceived.get()
         && StorageErrorTypeMapper.isPreServerErrorType(errorType)
         && StorageErrorTypeMapper.extractHttpStatusCode(e) == null) {
@@ -329,6 +338,7 @@ final class StorageMetricsContext {
                 .build();
         metrics.getErrors().add(1, errorAttributes);
       }
+      recordHttpReadStallIfTimeout(metrics, e, networkPath);
       if (metrics.getAttempts() != null) {
         AttributesBuilder builder =
             attemptBase.toBuilder()
@@ -342,7 +352,8 @@ final class StorageMetricsContext {
 
   /**
    * Records a mid-stream read failure ({@code gcp.storage.client.attempts} and {@code
-   * gcp.storage.client.errors}, plus {@code gcp.storage.client.retries} when retried).
+   * gcp.storage.client.errors}, plus {@code gcp.storage.client.retries} when retried and {@code
+   * gcp.storage.client.stall.duration} for HTTP {@code ReadObject} socket read timeouts).
    */
   void recordMidStreamFailure(Throwable error, boolean retried) {
     if (metrics == null) {
@@ -366,6 +377,119 @@ final class StorageMetricsContext {
         operationName,
         resolveNetworkPath(),
         StorageErrorTypeMapper.mapThrowable(priorError));
+  }
+
+  private void recordHttpReadStallIfTimeout(
+      StorageClientMetrics metrics, @Nullable Throwable e, String networkPath) {
+    if (!httpReadStallTracked
+        || httpRequestInitFailed.get()
+        || !StorageErrorTypeMapper.hasSocketTimeoutCause(e)) {
+      return;
+    }
+    long lastActivity = lastActivityNanos.get();
+    long elapsedNanos = Math.max(0L, clock.nanoTime() - lastActivity);
+    double stallSeconds = elapsedNanos / 1_000_000_000.0;
+    metrics.recordStallDuration(
+        otelContext, stallSeconds, operationName, resolveRpcMethod(), networkPath);
+  }
+
+  void markActivity() {
+    if (!httpReadStallTracked) {
+      return;
+    }
+    lastActivityNanos.set(clock.nanoTime());
+  }
+
+  OutputStream wrapActivityTracking(OutputStream out) {
+    if (!httpReadStallTracked || out instanceof ActivityTrackingOutputStream) {
+      return out;
+    }
+    return new ActivityTrackingOutputStream(out, this);
+  }
+
+  InputStream wrapActivityTracking(InputStream in) {
+    if (!httpReadStallTracked || in instanceof ActivityTrackingInputStream) {
+      return in;
+    }
+    return new ActivityTrackingInputStream(in, this);
+  }
+
+  private static final class ActivityTrackingInputStream extends FilterInputStream {
+    private final StorageMetricsContext metricsContext;
+
+    ActivityTrackingInputStream(InputStream delegate, StorageMetricsContext metricsContext) {
+      super(delegate);
+      this.metricsContext = metricsContext;
+    }
+
+    @Override
+    public int read() throws IOException {
+      int b = in.read();
+      if (b != -1) {
+        metricsContext.markActivity();
+      }
+      return b;
+    }
+
+    @Override
+    public int read(byte[] b) throws IOException {
+      int read = in.read(b);
+      if (read > 0) {
+        metricsContext.markActivity();
+      }
+      return read;
+    }
+
+    @Override
+    public int read(byte[] b, int off, int len) throws IOException {
+      int read = in.read(b, off, len);
+      if (read > 0) {
+        metricsContext.markActivity();
+      }
+      return read;
+    }
+  }
+
+  private static final class ActivityTrackingOutputStream extends OutputStream {
+    private final OutputStream delegate;
+    private final StorageMetricsContext metricsContext;
+
+    ActivityTrackingOutputStream(OutputStream delegate, StorageMetricsContext metricsContext) {
+      this.delegate = delegate;
+      this.metricsContext = metricsContext;
+    }
+
+    @Override
+    public void write(int b) throws IOException {
+      delegate.write(b);
+      metricsContext.markActivity();
+    }
+
+    @Override
+    public void write(byte[] b) throws IOException {
+      delegate.write(b);
+      if (b.length > 0) {
+        metricsContext.markActivity();
+      }
+    }
+
+    @Override
+    public void write(byte[] b, int off, int len) throws IOException {
+      delegate.write(b, off, len);
+      if (len > 0) {
+        metricsContext.markActivity();
+      }
+    }
+
+    @Override
+    public void flush() throws IOException {
+      delegate.flush();
+    }
+
+    @Override
+    public void close() throws IOException {
+      delegate.close();
+    }
   }
 
   void setNetworkPath(String networkPath) {
@@ -453,6 +577,18 @@ final class StorageMetricsContext {
         : StorageClientMetrics.NETWORK_PATH_CLOUDPATH;
   }
 
+  private String resolveRpcMethod() {
+    String rpcMethod = baseAttributes.get(StorageClientMetrics.KEY_RPC_METHOD);
+    if (rpcMethod == null || !rpcMethod.contains("/")) {
+      return "google.storage.v2.Storage/" + operationName;
+    }
+    return rpcMethod;
+  }
+
+  private boolean isHttpTransport() {
+    return "http".equals(baseAttributes.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME));
+  }
+
   private @Nullable String extractRpcStatusCode(@Nullable Throwable e) {
     String fromContext = baseAttributes.get(StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE);
     return fromContext != null ? fromContext : StorageErrorTypeMapper.extractRpcStatusCode(e);
@@ -485,15 +621,22 @@ final class StorageMetricsContext {
     return callContext.withCallOptions(attach(callContext.getCallOptions()));
   }
 
-  void resetHttpResponseReceived() {
+  void resetHttpAttemptState() {
     httpResponseReceived.set(false);
+    httpRequestInitFailed.set(false);
+  }
+
+  void markHttpRequestInitFailed() {
+    httpRequestInitFailed.set(true);
   }
 
   void markHttpResponseReceived() {
     httpResponseReceived.set(true);
+    markActivity();
   }
 
   int incrementAttempts() {
+    markActivity();
     return attemptCount.incrementAndGet();
   }
 

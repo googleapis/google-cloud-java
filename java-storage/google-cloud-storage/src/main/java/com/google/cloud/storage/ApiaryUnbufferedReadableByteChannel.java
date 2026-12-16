@@ -130,6 +130,7 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
       }
 
       long totalRemaining = Buffers.totalRemaining(dsts, offset, length);
+      markMetricsActivity();
       try {
         // According to the contract of Retrying#run it's possible for sbc to be null even after
         // invocation. However, the function we provide is guaranteed to return non-null or throw
@@ -220,6 +221,13 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
     }
   }
 
+  private void markMetricsActivity() {
+    StorageMetricsContext metricsContext = retrier.getMetricsContext();
+    if (metricsContext != null) {
+      metricsContext.markActivity();
+    }
+  }
+
   private void recordMidStreamFailure(Throwable error, boolean retried) {
     StorageMetricsContext metricsContext = takePendingStreamAttempt();
     if (metricsContext != null) {
@@ -252,6 +260,10 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
 
       HttpResponse media = get.executeMedia();
       InputStream content = media.getContent();
+      StorageMetricsContext metricsContext = retrier.getMetricsContext();
+      if (content != null && metricsContext != null) {
+        content = metricsContext.wrapActivityTracking(content);
+      }
 
       Map<String, String> hashes = ChecksumResponseParser.extractHashesFromHeader(media);
       this.expectedCrc32cBase64 = hashes.get("crc32c");
