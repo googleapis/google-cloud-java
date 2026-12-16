@@ -262,12 +262,17 @@ final class StorageMetricsContext {
   }
 
   void recordAttemptFailure(@Nullable StorageClientMetrics metrics, Throwable e) {
-    recordAttemptFailure(
-        metrics,
-        StorageErrorTypeMapper.mapThrowable(e),
-        e,
-        HTTP_STATUS_UNSET,
-        /* checkServerUnreached= */ true);
+    if (metrics == null) {
+      return;
+    }
+    String errorType = StorageErrorTypeMapper.mapThrowable(e);
+    recordAttemptFailure(metrics, errorType, e, HTTP_STATUS_UNSET);
+    if ("http".equals(baseAttributes.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
+        && !httpResponseReceived.get()
+        && StorageErrorTypeMapper.extractHttpStatusCode(e) == null
+        && StorageErrorTypeMapper.isPreServerErrorType(errorType)) {
+      metrics.recordServerUnreached(otelContext, operationName, resolveNetworkPath(), errorType);
+    }
   }
 
   /**
@@ -275,16 +280,14 @@ final class StorageMetricsContext {
    * credential refresh or an {@code IOException}), which {@link Retrying} never observes.
    */
   void recordAttemptFailure(String errorType, long httpStatusCode) {
-    recordAttemptFailure(
-        this.metrics, errorType, null, httpStatusCode, /* checkServerUnreached= */ false);
+    recordAttemptFailure(this.metrics, errorType, null, httpStatusCode);
   }
 
   private void recordAttemptFailure(
       @Nullable StorageClientMetrics metrics,
       String errorType,
       @Nullable Throwable e,
-      long defaultHttpStatus,
-      boolean checkServerUnreached) {
+      long defaultHttpStatus) {
     if (metrics == null) {
       return;
     }
@@ -307,14 +310,6 @@ final class StorageMetricsContext {
         putAttemptStatusCodes(builder, e, StorageErrorTypeMapper.STATUS_UNKNOWN, defaultHttpStatus);
         metrics.getAttempts().add(1, builder.build());
       }
-      if (checkServerUnreached
-          && e != null
-          && "http".equals(baseAttributes.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
-          && !httpResponseReceived.get()
-          && StorageErrorTypeMapper.extractHttpStatusCode(e) == null
-          && StorageErrorTypeMapper.isPreServerErrorType(errorType)) {
-        metrics.recordServerUnreached(otelContext, operationName, networkPath, errorType);
-      }
     }
   }
 
@@ -329,11 +324,7 @@ final class StorageMetricsContext {
     Throwable coalesced = StorageException.coalesce(error);
     // The stream was already open, so a mid-stream failure never counts as server.unreached.
     recordAttemptFailure(
-        metrics,
-        StorageErrorTypeMapper.mapThrowable(coalesced),
-        coalesced,
-        HTTP_STATUS_UNSET,
-        /* checkServerUnreached= */ false);
+        metrics, StorageErrorTypeMapper.mapThrowable(coalesced), coalesced, HTTP_STATUS_UNSET);
     if (retried) {
       recordRetry(metrics, coalesced);
     }

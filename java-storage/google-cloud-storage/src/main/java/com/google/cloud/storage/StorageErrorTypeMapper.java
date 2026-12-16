@@ -25,6 +25,7 @@ import io.grpc.Status;
 import io.grpc.StatusException;
 import io.grpc.StatusRuntimeException;
 import java.io.IOException;
+import java.io.InterruptedIOException;
 import java.net.SocketTimeoutException;
 import java.net.UnknownHostException;
 import java.util.concurrent.CancellationException;
@@ -257,6 +258,10 @@ final class StorageErrorTypeMapper {
         || t instanceof SocketTimeoutException
         || t instanceof TimeoutException) {
       return STATUS_TIMEOUT;
+    }
+
+    if (t instanceof InterruptedIOException) {
+      return STATUS_CANCELLED;
     }
 
     if (t instanceof ApiException) {
