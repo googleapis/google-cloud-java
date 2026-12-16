@@ -79,7 +79,7 @@ libraries:
       product_documentation_override: n/a
       released_version: 1.107.0
   - name: admanager
-    version: 0.65.0
+    version: 1.0.0
     apis:
       - path: google/ads/admanager/v1
     java:
@@ -90,7 +90,7 @@ libraries:
       library_type_override: GAPIC_AUTO
       name_pretty_override: Google Ad Manager API
       product_documentation_override: https://developers.google.com/ad-manager/api/beta
-      released_version: 0.65.0
+      released_version: 1.0.0
   - name: advisorynotifications
     version: 0.95.0
     apis:

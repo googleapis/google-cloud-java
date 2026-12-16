@@ -698,8 +698,8 @@ google-shopping-merchant-datasources:1.34.0:1.34.0
 google-shopping-merchant-conversions:1.34.0:1.34.0
 google-shopping-merchant-lfp:1.34.0:1.34.0
 google-shopping-merchant-notifications:1.34.0:1.34.0
-ad-manager:0.65.0:0.65.0
-proto-ad-manager-v1:0.65.0:0.65.0
+ad-manager:1.0.0:1.0.0
+proto-ad-manager-v1:1.0.0:1.0.0
 google-maps-routeoptimization:0.64.0:0.64.0
 proto-google-maps-routeoptimization-v1:0.64.0:0.64.0
 grpc-google-maps-routeoptimization-v1:0.64.0:0.64.0
