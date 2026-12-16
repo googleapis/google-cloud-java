@@ -352,8 +352,10 @@ final class StorageClientMetrics implements AutoCloseable {
           meter
               .counterBuilder(METRIC_GCP_STORAGE_CLIENT_NETWORK_IO)
               .setDescription(
-                  "Bytes read from and written to the TCP connections to Cloud Storage, by"
-                      + " network.io.direction (receive, transmit). gRPC only.")
+                  "Compressed gRPC message payload bytes exchanged with Cloud Storage via"
+                      + " ClientStreamTracer (excluding gRPC/HTTP/2 framing, header and trailer"
+                      + " metadata, unconsumed inbound HTTP/2 receive-window bytes, and TLS"
+                      + " overhead), by network.io.direction (receive, transmit). gRPC only.")
               .setUnit("By")
               .build();
       this.credentialRefreshDuration =
@@ -525,6 +527,16 @@ final class StorageClientMetrics implements AutoCloseable {
         serverUnreached, otelContext, operationName, networkPath, errorType);
   }
 
+  void recordNetworkIo(
+      Context otelContext, String networkPath, long transmitBytes, long receiveBytes) {
+    LongCounter counter = networkIo;
+    if (counter == null) {
+      return;
+    }
+    addNetworkIo(counter, otelContext, networkPath, NETWORK_IO_DIRECTION_TRANSMIT, transmitBytes);
+    addNetworkIo(counter, otelContext, networkPath, NETWORK_IO_DIRECTION_RECEIVE, receiveBytes);
+  }
+
   private void recordOperationLatency(
       @Nullable DoubleHistogram histogram,
       Context otelContext,
@@ -558,6 +570,19 @@ final class StorageClientMetrics implements AutoCloseable {
             .put(KEY_ERROR_TYPE, errorType)
             .build();
     counter.add(1L, attributes, otelContext);
+  }
+
+  private void addNetworkIo(
+      LongCounter counter, Context otelContext, String networkPath, String direction, long bytes) {
+    if (bytes > 0) {
+      counter.add(
+          bytes,
+          baseAttributes.toBuilder()
+              .put(KEY_NETWORK_PATH, networkPath)
+              .put(KEY_NETWORK_IO_DIRECTION, direction)
+              .build(),
+          otelContext);
+    }
   }
 
   StorageMetricsContext createContext(String operationName) {
