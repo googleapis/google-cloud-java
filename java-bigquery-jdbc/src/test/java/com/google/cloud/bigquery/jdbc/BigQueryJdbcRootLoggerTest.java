@@ -537,7 +537,9 @@ public class BigQueryJdbcRootLoggerTest {
       assertFalse(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.SEVERE));
       parent.setUseParentHandlers(true);
       assertTrue(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.SEVERE));
+      assertNull(BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
       parent.setUseParentHandlers(false);
+      assertEquals(Level.OFF, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
     } finally {
       jvmRoot.setLevel(originalJvmRoot);
     }
