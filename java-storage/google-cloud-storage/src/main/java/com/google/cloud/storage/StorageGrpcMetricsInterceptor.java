@@ -374,10 +374,11 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   /**
    * {@link ClientStreamTracer.Factory} that tracks compressed gRPC message payload bytes per stream
    * via {@link ClientStreamTracer#outboundWireSize} and {@link ClientStreamTracer#inboundWireSize}
-   * (excluding gRPC/HTTP/2 framing, header and trailer metadata, and TLS overhead). Uses the public
-   * gRPC {@link ClientStreamTracer} API rather than hooking {@code grpc-netty-shaded} socket
-   * internals, matching {@code grpc-java} OpenTelemetry conventions, and attributes bytes to each
-   * stream's transport {@code network.path} on {@link ClientStreamTracer#streamClosed}.
+   * (excluding gRPC/HTTP/2 framing, header and trailer metadata, unconsumed inbound HTTP/2
+   * receive-window bytes, and TLS overhead). Uses the public gRPC {@link ClientStreamTracer} API
+   * rather than hooking {@code grpc-netty-shaded} socket internals, matching {@code grpc-java}
+   * OpenTelemetry conventions, and attributes bytes to each stream's transport {@code network.path}
+   * on {@link ClientStreamTracer#streamClosed}.
    */
   private static final class NetworkIoTracerFactory extends ClientStreamTracer.Factory {
     private final StorageClientMetrics metrics;
