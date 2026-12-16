@@ -48,6 +48,7 @@ import io.opentelemetry.api.common.AttributeKey;
 import io.opentelemetry.api.common.Attributes;
 import io.opentelemetry.context.Context;
 import io.opentelemetry.context.ContextKey;
+import io.opentelemetry.context.Scope;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.HistogramPointData;
 import io.opentelemetry.sdk.metrics.data.LongPointData;
@@ -64,7 +65,9 @@ import java.nio.channels.SeekableByteChannel;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Paths;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
@@ -259,6 +262,31 @@ public final class StorageMetricsContextTest {
 
     assertThat(StorageMetricsContext.from((GrpcCallContext) null)).isNull();
     assertThat(StorageMetricsContext.from(GrpcCallContext.createDefault())).isNull();
+  }
+
+  @Test
+  public void enterWatchdogScope_setsRestoresAndNoOpsOutsideScope() {
+    List<Boolean> outerResults = new ArrayList<>();
+    List<Boolean> innerResults = new ArrayList<>();
+
+    // Outside any scope: safe no-op.
+    StorageMetricsContext.notifyWatchdogResult(true);
+
+    try (Scope outerScope = StorageMetricsContext.enterWatchdogScope(outerResults::add)) {
+      try (Scope innerScope = StorageMetricsContext.enterWatchdogScope(innerResults::add)) {
+        StorageMetricsContext.notifyWatchdogResult(true);
+      }
+      assertThat(innerResults).containsExactly(true);
+      assertThat(outerResults).isEmpty();
+
+      StorageMetricsContext.notifyWatchdogResult(false);
+    }
+    assertThat(outerResults).containsExactly(false);
+
+    // After outer scope closes, ThreadLocal is cleared and notifications no-op.
+    StorageMetricsContext.notifyWatchdogResult(true);
+    assertThat(outerResults).containsExactly(false);
+    assertThat(innerResults).containsExactly(true);
   }
 
   @Test

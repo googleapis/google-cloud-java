@@ -28,6 +28,8 @@ import com.google.api.gax.rpc.ApiCallContext;
 import com.google.api.gax.rpc.ApiExceptionFactory;
 import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.ServerStreamingCallable;
+import com.google.api.gax.rpc.Watchdog;
+import com.google.api.gax.rpc.WatchdogTimeoutException;
 import com.google.cloud.NoCredentials;
 import com.google.cloud.storage.GrpcUtils.ZeroCopyServerStreamingCallable;
 import com.google.cloud.storage.Retrying.Retrier;
@@ -38,16 +40,27 @@ import com.google.storage.v2.ObjectChecksums;
 import com.google.storage.v2.ReadObjectRequest;
 import com.google.storage.v2.ReadObjectResponse;
 import io.grpc.Status;
+import io.opentelemetry.context.Scope;
 import io.opentelemetry.sdk.metrics.SdkMeterProvider;
 import io.opentelemetry.sdk.metrics.data.MetricData;
 import io.opentelemetry.sdk.testing.exporter.InMemoryMetricReader;
 import java.io.IOException;
 import java.io.InterruptedIOException;
 import java.nio.ByteBuffer;
+import java.time.Duration;
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.List;
+import java.util.concurrent.CancellationException;
+import java.util.concurrent.CountDownLatch;
+import java.util.concurrent.Executors;
+import java.util.concurrent.Future;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicReference;
+import java.util.function.Consumer;
 import java.util.function.ObjIntConsumer;
 import org.junit.Test;
 
@@ -788,6 +801,152 @@ public final class GapicUnbufferedReadableByteChannelTest {
         collected, StorageErrorTypeMapper.STATUS_CHECKSUM_MISMATCH, "DATA_LOSS");
   }
 
+  @Test
+  public void read_watchdogTimeout_notifiesWatchdogScopeSynchronously() throws IOException {
+    TestApiClock fakeClock = TestApiClock.of(1_000_000_000L, ns -> ns);
+    ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+    List<Boolean> watchdogResults = new ArrayList<>();
+    try (Watchdog watchdog = Watchdog.createDuration(fakeClock, Duration.ofHours(1), scheduler);
+        GapicUnbufferedReadableByteChannel c =
+            newReadChannel(
+                respond -> {
+                  ResponseObserver<ReadObjectResponse> watched =
+                      watchdog.watchDuration(respond, Duration.ofSeconds(1), Duration.ofSeconds(2));
+                  watched.onStart(
+                      TestUtils.onCancelStreamController(
+                          () -> {
+                            try (Scope ignore =
+                                StorageMetricsContext.enterWatchdogScope(watchdogResults::add)) {
+                              watched.onError(new CancellationException("cancelled by watchdog"));
+                            }
+                          }));
+                  fakeClock.advance(Duration.ofMillis(1500));
+                  watchdog.run();
+                })) {
+      StorageException se =
+          assertThrows(StorageException.class, () -> c.read(ByteBuffer.allocate(16)));
+      assertThat(se.getCause()).isInstanceOf(WatchdogTimeoutException.class);
+      assertThat(watchdogResults).containsExactly(true);
+    } finally {
+      scheduler.shutdownNow();
+    }
+  }
+
+  @Test
+  public void read_midStreamWatchdogTimeout_notifiesWatchdogScopeBeforeQueueOffer()
+      throws Exception {
+    ReadObjectResponse response =
+        response(ChecksummedTestContent.of(DataGenerator.base64Characters().genBytes(10)));
+    TestApiClock fakeClock = TestApiClock.of(1_000_000_000L, ns -> ns);
+    ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+    List<Boolean> watchdogResults = new ArrayList<>();
+    CountDownLatch notified = new CountDownLatch(1);
+    AtomicReference<ResponseObserver<ReadObjectResponse>> watchedRef = new AtomicReference<>();
+    AtomicInteger calls = new AtomicInteger(0);
+    try (Watchdog watchdog = Watchdog.createDuration(fakeClock, Duration.ofHours(1), scheduler);
+        GapicUnbufferedReadableByteChannel c =
+            newReadChannel(
+                respond -> {
+                  if (calls.incrementAndGet() > 1) {
+                    respond.onStart(TestUtils.nullStreamController());
+                    respond.onResponse(response);
+                    respond.onComplete();
+                    return;
+                  }
+                  AtomicBoolean cancelled = new AtomicBoolean(false);
+                  ResponseObserver<ReadObjectResponse> watched =
+                      watchdog.watchDuration(respond, Duration.ofSeconds(1), Duration.ofSeconds(2));
+                  watchedRef.set(watched);
+                  watched.onStart(
+                      TestUtils.onCancelStreamController(
+                          () -> {
+                            // The retry cancels the stream again; real gRPC ignores repeat cancels.
+                            if (cancelled.compareAndSet(false, true)) {
+                              try (Scope ignore =
+                                  StorageMetricsContext.enterWatchdogScope(
+                                      result -> {
+                                        watchdogResults.add(result);
+                                        notified.countDown();
+                                      })) {
+                                watched.onError(new CancellationException("cancelled by watchdog"));
+                              }
+                            }
+                          }));
+                  watched.onResponse(response);
+                })) {
+      // Consume the initial response so the observer's open future is resolved.
+      assertThat(c.read(ByteBuffer.allocate(10))).isEqualTo(10);
+
+      // Fill the 2-slot queue so onErrorImpl's queue.offer(t) blocks until drained.
+      ResponseObserver<ReadObjectResponse> watched = watchedRef.get();
+      watched.onResponse(response);
+      watched.onResponse(response);
+
+      fakeClock.advance(Duration.ofMillis(1500));
+      Future<?> watchdogRun = scheduler.submit(watchdog);
+      try {
+        // notifyWatchdogResult(true) must fire while queue.offer(t) is still blocked.
+        assertThat(notified.await(5, TimeUnit.SECONDS)).isTrue();
+        assertThat(watchdogRun.isDone()).isFalse();
+
+        // Drain the 2 queued responses so queue.offer(t) completes.
+        assertThat(c.read(ByteBuffer.allocate(20))).isEqualTo(20);
+        watchdogRun.get(5, TimeUnit.SECONDS);
+      } finally {
+        watchdogRun.cancel(true);
+      }
+
+      // Reading the queued WatchdogTimeoutException triggers a mid-stream retry.
+      assertThat(c.read(ByteBuffer.allocate(10))).isEqualTo(10);
+      assertThat(calls.get()).isEqualTo(2);
+      assertThat(watchdogResults).containsExactly(true);
+    } finally {
+      scheduler.shutdownNow();
+    }
+  }
+
+  @Test
+  public void read_nonWatchdogCancellation_notifiesWatchdogScopeWithFalse() throws IOException {
+    List<Boolean> watchdogResults = new ArrayList<>();
+    try (GapicUnbufferedReadableByteChannel c =
+        newReadChannel(
+            respond -> {
+              respond.onStart(TestUtils.nullStreamController());
+              try (Scope ignore = StorageMetricsContext.enterWatchdogScope(watchdogResults::add)) {
+                respond.onError(new CancellationException("user cancelled"));
+              }
+            })) {
+      StorageException se =
+          assertThrows(StorageException.class, () -> c.read(ByteBuffer.allocate(16)));
+      assertThat(se.getCause()).isInstanceOf(CancellationException.class);
+      assertThat(watchdogResults).containsExactly(false);
+    }
+  }
+
+  @Test
+  public void close_openChannel_notifiesWatchdogScopeWithFalse() throws IOException {
+    ChecksummedTestContent testContent =
+        ChecksummedTestContent.of(DataGenerator.base64Characters().genBytes(10));
+    List<Boolean> watchdogResults = new ArrayList<>();
+    try (GapicUnbufferedReadableByteChannel c =
+        newReadChannel(
+            respond -> {
+              respond.onStart(
+                  TestUtils.onCancelStreamController(
+                      () -> {
+                        try (Scope ignore =
+                            StorageMetricsContext.enterWatchdogScope(watchdogResults::add)) {
+                          respond.onError(new CancellationException("User cancelled stream"));
+                        }
+                      }));
+              respond.onResponse(response(testContent));
+            })) {
+      assertThat(c.read(ByteBuffer.allocate(10))).isEqualTo(10);
+      c.close();
+      assertThat(watchdogResults).containsExactly(false);
+    }
+  }
+
   private static Collection<MetricData> readWithMidStreamError(
       Throwable firstError, ResultRetryAlgorithm<?> alg, boolean expectSuccess) throws IOException {
     ChecksummedTestContent content = ChecksummedTestContent.of(new byte[5]);
@@ -863,6 +1022,27 @@ public final class GapicUnbufferedReadableByteChannelTest {
 
   private static ReadObjectResponse response(ChecksummedTestContent content) {
     return ReadObjectResponse.newBuilder().setChecksummedData(content.asChecksummedData()).build();
+  }
+
+  private static GapicUnbufferedReadableByteChannel newReadChannel(
+      Consumer<ResponseObserver<ReadObjectResponse>> server) {
+    return new GapicUnbufferedReadableByteChannel(
+        SettableApiFuture.create(),
+        new ZeroCopyServerStreamingCallable<>(
+            new ServerStreamingCallable<ReadObjectRequest, ReadObjectResponse>() {
+              @Override
+              public void call(
+                  ReadObjectRequest request,
+                  ResponseObserver<ReadObjectResponse> respond,
+                  ApiCallContext context) {
+                server.accept(respond);
+              }
+            },
+            ResponseContentLifecycleManager.noop()),
+        ReadObjectRequest.getDefaultInstance(),
+        Hasher.noop(),
+        Retrier.attemptOnce(),
+        Retrying.neverRetry());
   }
 
   private static void assertRetriedThenOkAttempts(
