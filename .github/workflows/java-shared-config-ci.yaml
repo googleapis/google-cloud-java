@@ -54,6 +54,8 @@ jobs:
         distribution: temurin
         java-version: 17
         cache: maven
+    # Prefer Google's GCS Maven Central mirror with Maven Central fallback.
+    - uses: ./.github/actions/setup-maven-mirror
     - run: mvn -B -ntp -f java-shared-config/pom.xml install -DskipTests
   required:
     needs: [ filter, validate ]

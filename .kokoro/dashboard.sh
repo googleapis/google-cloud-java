@@ -17,6 +17,9 @@ set -eo pipefail
 
 scriptDir=$(realpath $(dirname "${BASH_SOURCE[0]}"))
 cd ${scriptDir}/..
+# Source common Kokoro helpers and configure ~/.m2/settings.xml to prefer Google's GCS Maven Central mirror.
+source "${scriptDir}/common.sh"
+setup_maven_mirror
 
 outputFile="$scriptDir/../java-cloud-bom/dashboard/target/tmp/output.txt"
 

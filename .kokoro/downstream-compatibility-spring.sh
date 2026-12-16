@@ -22,6 +22,8 @@ set -eox pipefail
 scriptDir=$(realpath "$(dirname "${BASH_SOURCE[0]}")")
 cd "${scriptDir}/.." # cd to the root of this repo
 source "$scriptDir/common.sh"
+# Configure ~/.m2/settings.xml to prefer Google's GCS Maven Central mirror with Maven Central fallback.
+setup_maven_mirror
 
 install_modules "sdk-platform-java"
 cd sdk-platform-java

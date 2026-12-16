@@ -34,6 +34,8 @@ jobs:
         distribution: temurin
         java-version: 11
         cache: maven
+    # Prefer Google's GCS Maven Central mirror with Maven Central fallback.
+    - uses: ./.github/actions/setup-maven-mirror
     - run: java -version
     - name: Install modules locally
       run: mvn install -B -ntp -Pquick-build -DskipTests=true -T 1C

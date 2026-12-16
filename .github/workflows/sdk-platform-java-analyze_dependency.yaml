@@ -56,6 +56,8 @@ jobs:
       uses: stCarolas/setup-maven@07fbbe97d97ef44336b7382563d66743297e442f # v4.5
       with:
         maven-version: 3.8.2
+    # Prefer Google's GCS Maven Central mirror with Maven Central fallback.
+    - uses: ./.github/actions/setup-maven-mirror
     - name: Install dependency analyzer
       shell: bash
       run: |

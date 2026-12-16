@@ -441,6 +441,8 @@ jobs:
         java-version: 11
         distribution: temurin
         cache: maven
+    # Prefer Google's GCS Maven Central mirror with Maven Central fallback.
+    - uses: ./.github/actions/setup-maven-mirror
     - run: mvn -version
     - name: Unit Tests
       run: |
@@ -472,6 +474,8 @@ jobs:
         java-version: 17
         distribution: temurin
         cache: maven
+    # Prefer Google's GCS Maven Central mirror with Maven Central fallback.
+    - uses: ./.github/actions/setup-maven-mirror
     - run: mvn -version
     - name: Unit Tests
       run: |

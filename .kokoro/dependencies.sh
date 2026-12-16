@@ -23,6 +23,8 @@ cd ${scriptDir}/..
 
 # include common functions
 source ${scriptDir}/common.sh
+# Configure ~/.m2/settings.xml to prefer Google's GCS Maven Central mirror with Maven Central fallback.
+setup_maven_mirror
 
 # Print out Java
 java -version
