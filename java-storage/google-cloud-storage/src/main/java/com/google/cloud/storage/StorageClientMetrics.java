@@ -499,15 +499,7 @@ final class StorageClientMetrics implements AutoCloseable {
 
   void recordTtfb(
       Context otelContext, String operationName, double ttfbSeconds, String networkPath) {
-    if (ttfb == null) {
-      return;
-    }
-    Attributes attributes =
-        baseAttributes.toBuilder()
-            .put(KEY_GCP_STORAGE_OPERATION, operationName)
-            .put(KEY_NETWORK_PATH, networkPath)
-            .build();
-    ttfb.record(ttfbSeconds, attributes, otelContext);
+    recordOperationLatency(ttfb, otelContext, operationName, ttfbSeconds, networkPath);
   }
 
   void recordRetry(
@@ -531,6 +523,29 @@ final class StorageClientMetrics implements AutoCloseable {
     Attributes attributes =
         baseAttributes.toBuilder().put(KEY_GCP_STORAGE_OPERATION, operationName).build();
     requestActive.add(delta, attributes, otelContext);
+  }
+
+  void recordServerDuration(
+      Context otelContext, String operationName, double durationSeconds, String networkPath) {
+    recordOperationLatency(
+        serverDuration, otelContext, operationName, durationSeconds, networkPath);
+  }
+
+  private void recordOperationLatency(
+      @Nullable DoubleHistogram histogram,
+      Context otelContext,
+      String operationName,
+      double seconds,
+      String networkPath) {
+    if (histogram == null) {
+      return;
+    }
+    Attributes attributes =
+        baseAttributes.toBuilder()
+            .put(KEY_GCP_STORAGE_OPERATION, operationName)
+            .put(KEY_NETWORK_PATH, networkPath)
+            .build();
+    histogram.record(seconds, attributes, otelContext);
   }
 
   StorageMetricsContext createContext(String operationName) {

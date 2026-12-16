@@ -25,6 +25,7 @@ import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.paging.Page;
 import com.google.cloud.NoCredentials;
 import com.google.common.collect.ImmutableList;
+import com.google.common.primitives.Bytes;
 import com.google.protobuf.ByteString;
 import com.google.storage.v2.BidiWriteObjectRequest;
 import com.google.storage.v2.BidiWriteObjectResponse;
@@ -74,6 +75,8 @@ import java.io.InputStream;
 import java.lang.reflect.Field;
 import java.net.InetAddress;
 import java.net.InetSocketAddress;
+import java.nio.ByteBuffer;
+import java.nio.ByteOrder;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.Collection;
@@ -533,6 +536,85 @@ public final class StorageGrpcMetricsInterceptorTest {
     okCall.close(Status.OK, new Metadata());
     errCall.close(Status.UNAVAILABLE, new Metadata());
     assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+  }
+
+  @Test
+  public void decodeServerDurationSeconds_cases() {
+    assertDecodesServerDuration("valid 125ms", encodeServerStats(0, 0, 125_000_000L), 0.125);
+    assertDecodesServerDuration(
+        "raw LE wire bytes 250ms",
+        new byte[] {0, 0, (byte) 0x80, (byte) 0xB2, (byte) 0xE6, 0x0E, 0, 0, 0, 0},
+        0.25);
+    assertDecodesServerDuration("valid 0ns", encodeServerStats(0, 0, 0L), 0.0);
+    assertDecodesServerDuration("absent trailer", null, -1.0);
+    assertDecodesServerDuration("too short (9 bytes)", new byte[9], -1.0);
+    assertDecodesServerDuration(
+        "trailing fields ignored (13 bytes)",
+        Bytes.concat(encodeServerStats(0, 0, 125_000_000L), new byte[] {1, 0, 7}),
+        0.125);
+    assertDecodesServerDuration("wrong version", encodeServerStats(1, 0, 125_000_000L), -1.0);
+    assertDecodesServerDuration("wrong field id", encodeServerStats(0, 1, 125_000_000L), -1.0);
+    assertDecodesServerDuration(
+        "negative nanos overflow", encodeServerStats(0, 0, Long.MIN_VALUE), -1.0);
+  }
+
+  @Test
+  public void interceptCall_serverDuration_notRecordedWhenDebugDisabled() throws Exception {
+    closeCallWithServerStats(interceptor, Status.OK, encodeServerStats(0, 0, 250_000_000L));
+
+    assertThat(findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION)).isNotNull();
+    assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_DURATION)).isNull();
+  }
+
+  @Test
+  public void interceptCall_serverDuration_notRecordedWhenTrailerAbsent() throws Exception {
+    closeCallWithServerStats(createDebugInterceptor(), Status.OK, null);
+
+    assertThat(findMetric(StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION)).isNotNull();
+    assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_DURATION)).isNull();
+  }
+
+  @Test
+  public void interceptCall_serverDuration_recordsExactSevenAttributesOnValidTrailer()
+      throws Exception {
+    closeCallWithServerStats(
+        createDebugInterceptor(), Status.OK, encodeServerStats(0, 0, 250_000_000L));
+
+    HistogramPointData point = serverDurationPoint();
+    assertThat(point.getSum()).isWithin(1e-6).of(0.25);
+    assertThat(point.getAttributes().asMap())
+        .containsExactly(
+            StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
+            StorageClientMetrics.SERVICE_STORAGE,
+            StorageClientMetrics.KEY_GCP_CLIENT_VERSION,
+            StorageOptions.version(),
+            StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
+            StorageClientMetrics.ARTIFACT_STORAGE,
+            StorageClientMetrics.KEY_RPC_SYSTEM_NAME,
+            "grpc",
+            StorageClientMetrics.KEY_SERVER_ADDRESS,
+            "storage.googleapis.com",
+            StorageClientMetrics.KEY_GCP_STORAGE_OPERATION,
+            "ReadObject",
+            StorageClientMetrics.KEY_NETWORK_PATH,
+            StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+  }
+
+  @Test
+  public void interceptCall_serverDuration_recordsOnNonOkStatus() throws Exception {
+    closeCallWithServerStats(
+        createDebugInterceptor(), Status.UNAVAILABLE, encodeServerStats(0, 0, 250_000_000L));
+
+    HistogramPointData point = serverDurationPoint();
+    assertThat(point.getSum()).isWithin(1e-6).of(0.25);
+  }
+
+  @Test
+  public void interceptCall_serverDuration_recordsZeroNanosTrailer() throws Exception {
+    closeCallWithServerStats(createDebugInterceptor(), Status.OK, encodeServerStats(0, 0, 0L));
+
+    HistogramPointData point = serverDurationPoint();
+    assertThat(point.getSum()).isEqualTo(0.0);
   }
 
   @Test
@@ -1247,6 +1329,53 @@ public final class StorageGrpcMetricsInterceptorTest {
 
   private LongPointData requestActivePoint() {
     return singleLongPoint(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_REQUEST_ACTIVE);
+  }
+
+  private HistogramPointData serverDurationPoint() {
+    MetricData metric = findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_DURATION);
+    assertThat(metric).isNotNull();
+    assertThat(metric.getUnit()).isEqualTo("s");
+    assertThat(metric.getHistogramData().getPoints()).hasSize(1);
+    HistogramPointData point = metric.getHistogramData().getPoints().iterator().next();
+    assertThat(point.getCount()).isEqualTo(1L);
+    return point;
+  }
+
+  private static byte[] encodeServerStats(int version, int fieldId, long nanos) {
+    return ByteBuffer.allocate(10)
+        .order(ByteOrder.LITTLE_ENDIAN)
+        .put((byte) version)
+        .put((byte) fieldId)
+        .putLong(nanos)
+        .array();
+  }
+
+  private static void assertDecodesServerDuration(
+      String label, byte @Nullable [] serverStats, double expectedSeconds) {
+    assertWithMessage(label)
+        .that(
+            StorageGrpcMetricsInterceptor.decodeServerDurationSeconds(
+                serverStatsTrailers(serverStats)))
+        .isWithin(1e-9)
+        .of(expectedSeconds);
+  }
+
+  private static void closeCallWithServerStats(
+      StorageGrpcMetricsInterceptor targetInterceptor, Status status, byte @Nullable [] serverStats)
+      throws Exception {
+    TestClientCall<Void, Void> call = new TestClientCall<>(remoteAddrAttributes("34.126.1.2"));
+    targetInterceptor
+        .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(call))
+        .start(new TestListener<>(), new Metadata());
+    call.close(status, serverStatsTrailers(serverStats));
+  }
+
+  private static Metadata serverStatsTrailers(byte @Nullable [] serverStats) {
+    Metadata trailers = new Metadata();
+    if (serverStats != null) {
+      trailers.put(StorageGrpcMetricsInterceptor.GRPC_SERVER_STATS_BIN_KEY, serverStats);
+    }
+    return trailers;
   }
 
   /**
