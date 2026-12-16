@@ -480,14 +480,17 @@ class UtilTest {
     assertThat(Util.extractTimeout(infMultiplier))
         .isEqualTo(Duration.ofMillis(100 + 10 + 500 + 50 + 500));
 
-    // Negative sub-millisecond durations slip past RetrySettings.build() (.toMillis() < 0 check)
-    RetrySettings negativeSubMs =
-        RetrySettings.newBuilder()
-            .setTotalTimeoutDuration(Duration.ofNanos(-1))
-            .setInitialRpcTimeoutDuration(Duration.ofNanos(-1))
-            .setMaxRpcTimeoutDuration(Duration.ZERO)
-            .build();
-    assertThat(Util.extractTimeout(negativeSubMs)).isNull();
+    // Negative sub-millisecond durations slip past RetrySettings.build() on Java 9+
+    // (Duration.ofNanos(-1).toMillis() == 0 on Java 9+, -1 on Java 8 due to JDK-8054978).
+    if (Duration.ofNanos(-1).toMillis() == 0) {
+      RetrySettings negativeSubMs =
+          RetrySettings.newBuilder()
+              .setTotalTimeoutDuration(Duration.ofNanos(-1))
+              .setInitialRpcTimeoutDuration(Duration.ofNanos(-1))
+              .setMaxRpcTimeoutDuration(Duration.ZERO)
+              .build();
+      assertThat(Util.extractTimeout(negativeSubMs)).isNull();
+    }
 
     // Huge raw totalTimeout (> 292 years, where Duration.toNanos() would throw ArithmeticException)
     RetrySettings hugeTotal =
