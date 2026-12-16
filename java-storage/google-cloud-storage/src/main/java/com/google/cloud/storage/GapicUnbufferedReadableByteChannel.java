@@ -55,7 +55,6 @@ import java.util.concurrent.CancellationException;
 import java.util.concurrent.ExecutionException;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
-import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.function.Supplier;
 import org.checkerframework.checker.nullness.qual.NonNull;
@@ -74,8 +73,10 @@ final class GapicUnbufferedReadableByteChannel
   private final SimpleBlockingQueue<java.lang.Object> queue;
 
   private final AtomicLong fetchOffset;
-  // True while the open stream's attempt is unrecorded; atomic since close() can race read().
-  private final AtomicBoolean streamAttemptPending = new AtomicBoolean();
+  // True while the open stream's attempt is unrecorded; guarded by the createSynchronized wrapper.
+  private boolean streamAttemptPending;
+  // True once drainQueue() polled the open stream's EOF; a trailing queued error is not a failure.
+  private boolean drainedEof;
   private volatile ReadObjectObserver readObjectObserver;
   private volatile boolean open = true;
   private volatile boolean complete = false;
@@ -162,17 +163,17 @@ final class GapicUnbufferedReadableByteChannel
       } catch (InterruptedException e) {
         Thread.currentThread().interrupt();
         InterruptedIOException ioe = new InterruptedIOException();
-        recordMidStreamFailure(ioe, false);
+        recordMidStreamFailure(ioe, /* retried= */ false);
         throw ioe;
       }
       if (take instanceof IOException) {
         IOException ioe = (IOException) take;
         if (alg.shouldRetry(ioe, null)) {
-          recordMidStreamFailure(ioe, true);
+          recordMidStreamFailure(ioe, /* retried= */ true);
           cancelAndDrainCurrentObserver();
           continue;
         } else {
-          recordMidStreamFailure(ioe, false);
+          recordMidStreamFailure(ioe, /* retried= */ false);
           ioe.addSuppressed(new AsyncStorageTaskException());
           throw ioe;
         }
@@ -181,11 +182,11 @@ final class GapicUnbufferedReadableByteChannel
         Throwable throwable = (Throwable) take;
         BaseServiceException coalesce = StorageException.coalesce(throwable);
         if (alg.shouldRetry(coalesce, null)) {
-          recordMidStreamFailure(coalesce, true);
+          recordMidStreamFailure(coalesce, /* retried= */ true);
           cancelAndDrainCurrentObserver();
           continue;
         } else {
-          recordMidStreamFailure(coalesce, false);
+          recordMidStreamFailure(coalesce, /* retried= */ false);
           close();
           throw new IOException(coalesce);
         }
@@ -232,38 +233,47 @@ final class GapicUnbufferedReadableByteChannel
       }
     } finally {
       open = false;
-      recordStreamAttemptSuccess();
       try {
-        if (leftovers != null) {
-          leftovers.close();
-        }
-        ReadObjectObserver obs = readObjectObserver;
-        if (obs != null && !obs.cancellation.isDone()) {
-          obs.cancel();
-          drainQueue();
-          try {
-            // make sure our waiting doesn't lockup permanently
-            obs.cancellation.get(1, TimeUnit.SECONDS);
-          } catch (InterruptedException e) {
-            Thread.currentThread().interrupt();
-            InterruptedIOException ioe = new InterruptedIOException();
-            ioe.initCause(e);
-            ioe.addSuppressed(new AsyncStorageTaskException());
-            throw ioe;
-          } catch (ExecutionException e) {
-            Throwable cause = e;
-            if (e.getCause() != null) {
-              cause = e.getCause();
-            }
-            IOException ioException = new IOException(cause);
-            ioException.addSuppressed(new AsyncStorageTaskException());
-            throw ioException;
-          } catch (TimeoutException ignore) {
-          }
-        }
-      } finally {
-        drainQueue();
+        closeStream();
+      } catch (Throwable e) {
+        recordMidStreamFailure(e, /* retried= */ false);
+        throw e;
       }
+      recordStreamAttemptSuccess();
+    }
+  }
+
+  private void closeStream() throws IOException {
+    try {
+      if (leftovers != null) {
+        leftovers.close();
+      }
+      ReadObjectObserver obs = readObjectObserver;
+      if (obs != null && !obs.cancellation.isDone()) {
+        obs.cancel();
+        drainQueue();
+        try {
+          // make sure our waiting doesn't lockup permanently
+          obs.cancellation.get(1, TimeUnit.SECONDS);
+        } catch (InterruptedException e) {
+          Thread.currentThread().interrupt();
+          InterruptedIOException ioe = new InterruptedIOException();
+          ioe.initCause(e);
+          ioe.addSuppressed(new AsyncStorageTaskException());
+          throw ioe;
+        } catch (ExecutionException e) {
+          Throwable cause = e;
+          if (e.getCause() != null) {
+            cause = e.getCause();
+          }
+          IOException ioException = new IOException(cause);
+          ioException.addSuppressed(new AsyncStorageTaskException());
+          throw ioException;
+        } catch (TimeoutException ignore) {
+        }
+      }
+    } finally {
+      drainQueue();
     }
   }
 
@@ -281,7 +291,14 @@ final class GapicUnbufferedReadableByteChannel
             ResponseContentLifecycleHandle<ReadObjectResponse> handle =
                 read.getResponseContentLifecycleManager().get(resp);
             handle.close();
-          } else if (queueValue == EOF_MARKER || queueValue instanceof Throwable) {
+          } else if (queueValue == EOF_MARKER) {
+            drainedEof = true;
+            break;
+          } else if (queueValue instanceof Throwable) {
+            if (!drainedEof) {
+              // A prefetched error the reader never consumed still fails the stream's attempt.
+              recordMidStreamFailure((Throwable) queueValue, /* retried= */ false);
+            }
             break;
           }
         } catch (IOException e) {
@@ -325,7 +342,9 @@ final class GapicUnbufferedReadableByteChannel
 
   /** Returns the metrics context if the open stream's attempt is not yet recorded, at most once. */
   private @Nullable StorageMetricsContext takePendingStreamAttempt() {
-    return streamAttemptPending.getAndSet(false) ? retrier.getMetricsContext() : null;
+    boolean pending = streamAttemptPending;
+    streamAttemptPending = false;
+    return pending ? retrier.getMetricsContext() : null;
   }
 
   private void cancelAndDrainCurrentObserver() {
@@ -370,7 +389,8 @@ final class GapicUnbufferedReadableByteChannel
                 return tmp;
               },
               Decoder.identity());
-      streamAttemptPending.set(true);
+      streamAttemptPending = true;
+      drainedEof = false;
     }
   }
 
@@ -387,7 +407,7 @@ final class GapicUnbufferedReadableByteChannel
         cumulativeHasher.validateCumulativeChecksum(metadata);
       } catch (UncheckedCumulativeChecksumMismatchException exception) {
         BaseServiceException coalesce = StorageException.coalesce(exception);
-        recordMidStreamFailure(coalesce, false);
+        recordMidStreamFailure(coalesce, /* retried= */ false);
         throw new IOException(coalesce);
       }
     }
