@@ -231,6 +231,7 @@ public final class StorageHttpMetricsInterceptorTest {
     assertMediaDownloadRequest("GET", OBJECT_URL, null, false);
     assertMediaDownloadRequest("GET", "https://storage.googleapis.com", null, false);
     assertMediaDownloadRequest("POST", DOWNLOAD_URL, null, false);
+    assertMediaDownloadRequest("PUT", DOWNLOAD_URL, "GET", false);
   }
 
   @Test
@@ -243,6 +244,7 @@ public final class StorageHttpMetricsInterceptorTest {
     assertMediaUpload(factory, "POST", "/my-b/my-obj?uploadType=resumable", true);
     assertMediaUpload(factory, "POST", "//upload/storage/v1/b/my-b/o", true);
     assertMediaUpload(factory, "PUT", "/my-b/my-obj?upload_id=u1", true);
+    assertMediaUpload(factory, "PUT", "/my-b/my-obj?partNumber=1&uploadId=u1", false);
     assertMediaUpload(factory, "POST", "/storage/v1/b/my-b/o", false);
     assertMediaUpload(factory, "GET", "/upload/storage/v1/b/my-b/o", false);
     assertMediaUpload(factory, "DELETE", "/storage/v1/b/my-b/o/my-obj", false);
@@ -252,14 +254,16 @@ public final class StorageHttpMetricsInterceptorTest {
   public void shouldTrackBodyWrite_cases() throws IOException {
     HttpRequestFactory factory = new MockHttpTransport().createRequestFactory();
     String uploadUrl = "https://storage.googleapis.com/upload/storage/v1/b/my-b/o";
-    String resumableUrl = "https://storage.googleapis.com/my-b/my-obj";
+    String objectUrl = "https://storage.googleapis.com/my-b/my-obj";
     HttpContent nonEmpty = new ByteArrayContent("text/plain", new byte[] {1, 2, 3});
     HttpContent zeroBytes = new ByteArrayContent("application/octet-stream", new byte[0]);
     HttpContent unknownLen = new InputStreamContent(null, new ByteArrayInputStream(new byte[4]));
+    AtomicInteger lengthCalls = new AtomicInteger();
     HttpContent throwingLength =
         new HttpContent() {
           @Override
           public long getLength() throws IOException {
+            lengthCalls.incrementAndGet();
             throw new IOException("length unavailable");
           }
 
@@ -279,15 +283,27 @@ public final class StorageHttpMetricsInterceptorTest {
 
     assertTrackBodyWrite(factory, "POST", uploadUrl + "?uploadType=multipart", nonEmpty, true);
     assertTrackBodyWrite(factory, "POST", uploadUrl + "?uploadType=resumable", nonEmpty, false);
-    assertTrackBodyWrite(factory, "PUT", resumableUrl + "?upload_id=u1", zeroBytes, false);
+    assertTrackBodyWrite(factory, "PUT", objectUrl + "?upload_id=u1", zeroBytes, false);
     assertTrackBodyWrite(
         factory, "PUT", uploadUrl + "?uploadType=resumable&upload_id=u1", nonEmpty, true);
-    assertTrackBodyWrite(factory, "PUT", resumableUrl + "?upload_id=u1", new EmptyContent(), false);
+    assertTrackBodyWrite(factory, "PUT", objectUrl + "?upload_id=u1", new EmptyContent(), false);
     assertTrackBodyWrite(
-        factory, "PUT", resumableUrl + "?upload_id=u1", RewindableContent.empty(), false);
-    assertTrackBodyWrite(factory, "PUT", resumableUrl + "?upload_id=u1", unknownLen, true);
-    assertTrackBodyWrite(factory, "PUT", resumableUrl + "?upload_id=u1", throwingLength, true);
-    assertTrackBodyWrite(factory, "PUT", resumableUrl + "?upload_id=u1", null, false);
+        factory, "PUT", objectUrl + "?upload_id=u1", RewindableContent.empty(), false);
+    assertTrackBodyWrite(factory, "PUT", objectUrl + "?upload_id=u1", unknownLen, true);
+    assertTrackBodyWrite(factory, "PUT", objectUrl + "?upload_id=u1", throwingLength, true);
+    assertTrackBodyWrite(factory, "PUT", objectUrl + "?upload_id=u1", null, false);
+    assertTrackBodyWrite(factory, "PUT", objectUrl + "?partNumber=1&uploadId=u1", nonEmpty, true);
+    assertTrackBodyWrite(factory, "PUT", objectUrl + "?uploadId=u1", nonEmpty, false);
+    assertTrackBodyWrite(factory, "PUT", objectUrl + "?partNumber=1", nonEmpty, false);
+    assertTrackBodyWrite(factory, "POST", objectUrl + "?uploadId=u1", nonEmpty, false);
+    // Encoded bodies skip getLength(), matching HttpRequest.execute().
+    int lengthCallsBeforeEncoded = lengthCalls.get();
+    HttpRequest encoded =
+        factory
+            .buildPutRequest(new GenericUrl(objectUrl + "?upload_id=u1"), throwingLength)
+            .setEncoding(new GZipEncoding());
+    assertThat(StorageHttpMetricsInterceptor.shouldTrackBodyWrite(encoded)).isTrue();
+    assertThat(lengthCalls.get()).isEqualTo(lengthCallsBeforeEncoded);
     assertTrackBodyWrite(
         factory,
         "POST",
@@ -1431,6 +1447,38 @@ public final class StorageHttpMetricsInterceptorTest {
   }
 
   @Test
+  public void initialize_reusedRequest_unwrapsStaleBodyWriteWrappers() throws IOException {
+    HttpRequestInitializer interceptor = httpOptions.decorateWithMetrics(null);
+    // 0.20s body write and 0.10s server wait per execute.
+    HttpContent content = advancingContent(new byte[16], () -> clock.advance(200_000_000L));
+    HttpEncoding encoding = new GZipEncoding();
+    HttpRequest request =
+        createAdvancingTransport(200, 100_000_000L)
+            .createRequestFactory(interceptor)
+            .buildPutRequest(
+                new GenericUrl("https://storage.googleapis.com/my-b/my-obj?upload_id=u1"), content);
+    request.execute();
+    assertThat(request.getContent()).isNotSameInstanceAs(content);
+
+    // With an encoding set, only the encoding is tracked.
+    request.setEncoding(encoding).execute();
+    assertThat(request.getContent()).isSameInstanceAs(content);
+    assertThat(request.getEncoding()).isNotSameInstanceAs(encoding);
+
+    request
+        .setRequestMethod("POST")
+        .setUrl(new GenericUrl("https://storage.googleapis.com/storage/v1/b/my-b/o/my-obj/compose"))
+        .execute();
+    assertThat(request.getEncoding()).isSameInstanceAs(encoding);
+
+    List<HistogramPointData> ttfb = ttfbPoints();
+    // Both upload attempts exclude the 0.20s body write.
+    assertThat(findTtfbPointByOperation(ttfb, "WriteObject").getSum()).isWithin(1e-6).of(0.20);
+    // No stale wrapper resets the TTFB start, so it includes the body write.
+    assertThat(findTtfbPointByOperation(ttfb, "ComposeObject").getSum()).isWithin(1e-6).of(0.30);
+  }
+
+  @Test
   public void initialize_mediaUpload401RefreshRetry_excludesBodyWriteAndRefreshLatency()
       throws IOException {
     HttpRequestInitializer refreshDelegate =
@@ -1542,7 +1590,7 @@ public final class StorageHttpMetricsInterceptorTest {
                         private void advanceOnPostContentFlush() {
                           if (contentWriteFinished.get()
                               && flushClockAdvanced.compareAndSet(false, true)) {
-                            clock.advance(30_000_000L);
+                            clock.advance(TestApiClock.addExact(30_000_000L));
                           }
                         }
                       };
@@ -1571,10 +1619,9 @@ public final class StorageHttpMetricsInterceptorTest {
     request.setEncoding(gzipEncoding);
     request.execute();
 
-    // Neither content nor encoding is double-wrapped on retry.
-    assertThat(attempt1Content.get()).isNotNull();
-    assertThat(attempt1Content.get()).isNotSameInstanceAs(content);
-    assertThat(request.getContent()).isSameInstanceAs(attempt1Content.get());
+    // Only the encoding is wrapped, and it is not double-wrapped on retry.
+    assertThat(attempt1Content.get()).isSameInstanceAs(content);
+    assertThat(request.getContent()).isSameInstanceAs(content);
     assertThat(attempt1Encoding.get()).isNotNull();
     assertThat(attempt1Encoding.get()).isNotSameInstanceAs(gzipEncoding);
     assertThat(request.getEncoding()).isSameInstanceAs(attempt1Encoding.get());

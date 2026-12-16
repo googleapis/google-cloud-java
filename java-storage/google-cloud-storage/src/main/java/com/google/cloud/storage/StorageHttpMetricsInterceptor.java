@@ -53,15 +53,16 @@ import org.jspecify.annotations.Nullable;
  * recorded here end at response headers and exclude streaming body transfer (recording at body
  * close is tracked separately). End-to-end download duration including body transfer is captured by
  * {@code gcp.client.request.duration}. For {@code BatchRequest}s, {@code BatchInterceptor} executes
- * part interceptors after the batch execute interceptor, so batch POST duration includes per-part
- * execute-interceptor work.
+ * part interceptors after the batch execute interceptor, so batch POST duration and TTFB include
+ * per-part execute-interceptor work.
  *
  * <p>{@code gcp.storage.client.ttfb} is recorded here across all HTTP operations and response
  * status codes when response headers arrive, resolving {@code gcp.storage.operation} via {@link
  * StorageMetricsContext#fromContext(Context)} on {@code Context.current()} when active or falling
- * back to route-based resolution. For media uploads with non-empty bodies (excluding resumable
- * session-open POSTs), TTFB is measured from when writing (and encoding, if present) the request
- * body completes, and is skipped if the body write does not complete.
+ * back to route-based resolution. For media uploads and XML multipart part uploads with non-empty
+ * or encoded bodies (excluding resumable session-open POSTs), TTFB is measured from when writing
+ * (and encoding, if present) the request body completes, and is skipped if the body write does not
+ * complete.
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
@@ -157,17 +158,23 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           }
           boolean trackBodyWrite = shouldTrackBodyWrite(req);
           bodyWritePending.set(trackBodyWrite);
-          if (trackBodyWrite) {
-            HttpContent content = req.getContent();
-            if (!(content instanceof BodyWriteTrackingContent)) {
-              req.setContent(
-                  new BodyWriteTrackingContent(content, ttfbStartNanos, bodyWritePending, clock));
-            }
-            HttpEncoding encoding = req.getEncoding();
-            if (encoding != null && !(encoding instanceof BodyWriteTrackingEncoding)) {
-              req.setEncoding(
-                  new BodyWriteTrackingEncoding(encoding, ttfbStartNanos, bodyWritePending, clock));
-            }
+          HttpContent content = req.getContent();
+          HttpEncoding encoding = req.getEncoding();
+          // HttpRequest.execute() writes the content only through the encoding when one is set, so
+          // track exactly one of them, and unwrap stale wrappers when the request is not tracked.
+          boolean trackContent = trackBodyWrite && encoding == null;
+          boolean trackEncoding = trackBodyWrite && encoding != null;
+          if (trackContent && !(content instanceof BodyWriteTrackingContent)) {
+            req.setContent(
+                new BodyWriteTrackingContent(content, ttfbStartNanos, bodyWritePending, clock));
+          } else if (!trackContent && content instanceof BodyWriteTrackingContent) {
+            req.setContent(((BodyWriteTrackingContent) content).delegate);
+          }
+          if (trackEncoding && !(encoding instanceof BodyWriteTrackingEncoding)) {
+            req.setEncoding(
+                new BodyWriteTrackingEncoding(encoding, ttfbStartNanos, bodyWritePending, clock));
+          } else if (!trackEncoding && encoding instanceof BodyWriteTrackingEncoding) {
+            req.setEncoding(((BodyWriteTrackingEncoding) encoding).delegate);
           }
           long nowNanos = clock.nanoTime();
           startTimeNanos.set(nowNanos);
@@ -200,11 +207,11 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
               if (response.getRequest() == req && recorded.compareAndSet(false, true)) {
                 recordResponse(
                     req,
+                    bodyWritePending.get(),
                     startTimeNanos.get(),
                     ttfbStartNanos.get(),
                     endNanos,
-                    response.getStatusCode(),
-                    bodyWritePending.get());
+                    response.getStatusCode());
               }
             }
           }
@@ -221,11 +228,11 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
             if (recorded.compareAndSet(false, true)) {
               recordResponse(
                   request,
+                  bodyWritePending.get(),
                   startTimeNanos.get(),
                   ttfbStartNanos.get(),
                   endNanos,
-                  response.getStatusCode(),
-                  bodyWritePending.get());
+                  response.getStatusCode());
             }
           }
         });
@@ -250,13 +257,18 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
         });
   }
 
+  /**
+   * Callers read {@code skipTtfb} from {@code bodyWritePending} before {@code ttfbStartNanos},
+   * pairing with the body-write wrappers writing {@code ttfbStartNanos} before clearing {@code
+   * bodyWritePending}.
+   */
   private void recordResponse(
       HttpRequest request,
+      boolean skipTtfb,
       long startNanos,
       long ttfbStartNanos,
       long endNanos,
-      int statusCode,
-      boolean skipTtfb) {
+      int statusCode) {
     double durationSeconds = (endNanos - startNanos) / 1_000_000_000.0;
     String urlTemplate = extractUrlTemplate(request.getUrl());
     String errorType =
@@ -359,12 +371,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
     @Override
     public void encode(StreamingContent content, OutputStream out) throws IOException {
-      try {
-        delegate.encode(content, out);
-      } catch (Throwable t) {
-        bodyWritePending.set(true);
-        throw t;
-      }
+      delegate.encode(content, out);
       ttfbStartNanos.set(clock.nanoTime());
       bodyWritePending.set(false);
     }
@@ -403,18 +410,25 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
   @VisibleForTesting
   static boolean shouldTrackBodyWrite(HttpRequest request) {
-    if (!isMediaUploadRequest(request)) {
+    HttpContent content = request.getContent();
+    if (content == null || content instanceof EmptyContent) {
       return false;
     }
     GenericUrl url = request.getUrl();
+    boolean xmlUploadPart =
+        "PUT".equalsIgnoreCase(request.getRequestMethod())
+            && url.getFirst("uploadId") != null
+            && url.getFirst("partNumber") != null;
+    if (!xmlUploadPart && !isMediaUploadRequest(request)) {
+      return false;
+    }
     if ("POST".equalsIgnoreCase(effectiveMethod(request))
         && "resumable".equals(url.getFirst("uploadType"))
         && url.getFirst("upload_id") == null) {
       return false;
     }
-    HttpContent content = request.getContent();
-    if (content == null || content instanceof EmptyContent) {
-      return false;
+    if (request.getEncoding() != null) {
+      return true;
     }
     try {
       return content.getLength() != 0L;
@@ -459,8 +473,14 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
   }
 
   private static String effectiveMethod(HttpRequest request) {
-    String override = request.getHeaders().getFirstHeaderStringValue(MethodOverride.HEADER);
-    return override != null ? override : request.getRequestMethod();
+    String method = request.getRequestMethod();
+    if ("POST".equalsIgnoreCase(method)) {
+      String override = request.getHeaders().getFirstHeaderStringValue(MethodOverride.HEADER);
+      if (override != null) {
+        return override;
+      }
+    }
+    return method;
   }
 
   private static String extractV1UrlTemplate(String rest) {
