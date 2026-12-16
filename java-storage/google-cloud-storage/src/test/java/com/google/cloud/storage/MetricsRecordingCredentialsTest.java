@@ -84,6 +84,7 @@ import java.util.concurrent.Future;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
+import java.util.function.BiConsumer;
 import java.util.function.Function;
 import org.jspecify.annotations.Nullable;
 import org.junit.Before;
@@ -203,22 +204,31 @@ public final class MetricsRecordingCredentialsTest {
 
   @Test
   public void plainOAuth2Credentials_recordsOnlyActualRefreshes() throws Exception {
-    TestOAuth2Credentials delegate = new TestOAuth2Credentials();
-    delegate.onRefresh = () -> clockNanos.addAndGet(200_000_000L);
-    OAuth2Credentials wrapped =
-        (OAuth2Credentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics);
-
-    assertThat(wrapped.getRequestMetadata(STORAGE_URI)).containsKey("Authorization");
+    OAuth2Credentials asyncWrapped = newWrappedOAuth2Credentials(200_000_000L);
     AtomicInteger asyncCompletions = new AtomicInteger();
-    wrapped.getRequestMetadata(
+    asyncWrapped.getRequestMetadata(
         STORAGE_URI, MoreExecutors.directExecutor(), countingCallback(asyncCompletions));
     assertThat(asyncCompletions.get()).isEqualTo(1);
-    wrapped.refreshIfExpired();
-    wrapped.refresh();
+    assertThat(findOnlyPoint(STATUS_OK).getCount()).isEqualTo(1L);
+
+    // Cached sync lookup and refreshIfExpired skip recording; explicit refresh() records.
+    assertThat(asyncWrapped.getRequestMetadata(STORAGE_URI)).containsKey("Authorization");
+    asyncWrapped.refreshIfExpired();
+    assertThat(findOnlyPoint(STATUS_OK).getCount()).isEqualTo(1L);
+    asyncWrapped.refresh();
+    assertThat(findOnlyPoint(STATUS_OK).getCount()).isEqualTo(2L);
+
+    // Fresh instances exercise actual refreshes on refreshIfExpired() and sync getRequestMetadata.
+    OAuth2Credentials refreshIfExpiredWrapped = newWrappedOAuth2Credentials(200_000_000L);
+    refreshIfExpiredWrapped.refreshIfExpired();
+    assertThat(findOnlyPoint(STATUS_OK).getCount()).isEqualTo(3L);
+
+    OAuth2Credentials syncWrapped = newWrappedOAuth2Credentials(200_000_000L);
+    assertThat(syncWrapped.getRequestMetadata(STORAGE_URI)).containsKey("Authorization");
 
     HistogramPointData okPoint = findOnlyPoint(STATUS_OK);
-    assertThat(okPoint.getCount()).isEqualTo(2L);
-    assertThat(okPoint.getSum()).isWithin(0.0001).of(0.4);
+    assertThat(okPoint.getCount()).isEqualTo(4L);
+    assertThat(okPoint.getSum()).isWithin(0.0001).of(0.8);
   }
 
   @Test
@@ -669,41 +679,32 @@ public final class MetricsRecordingCredentialsTest {
 
   @Test
   public void asyncCoalescedFailure_successBetweenWaiters_recordsFailureOnce() {
-    TestGoogleCredentials failing = new TestGoogleCredentials();
-    IOException expectedFailure = new IOException("coalesced async auth error");
-    failing.failureToThrow = expectedFailure;
-    GoogleCredentials wrapped =
-        (GoogleCredentials) MetricsRecordingCredentials.wrap(failing, debugMetrics);
-    List<Runnable> pendingTasks = new ArrayList<>();
-    List<Throwable> observedErrors = new ArrayList<>();
-    RequestMetadataCallback refreshOnFailure =
-        new RequestMetadataCallback() {
-          @Override
-          public void onSuccess(Map<String, List<String>> metadata) {
-            throw new AssertionError("Expected onFailure");
+    runCoalescedFailureWithInterveningAction(
+        new IOException("coalesced async auth error"),
+        (failing, wrapped) -> {
+          failing.failureToThrow = null;
+          try {
+            wrapped.refresh();
+          } catch (IOException e) {
+            throw new AssertionError(e);
           }
-
-          @Override
-          public void onFailure(Throwable exception) {
-            observedErrors.add(exception);
-            failing.failureToThrow = null;
-            try {
-              wrapped.refresh();
-            } catch (IOException e) {
-              throw new AssertionError(e);
-            }
-          }
-        };
-
-    wrapped.getRequestMetadata(STORAGE_URI, pendingTasks::add, refreshOnFailure);
-    wrapped.getRequestMetadata(
-        STORAGE_URI, pendingTasks::add, failureRecordingCallback(observedErrors));
-    assertThat(pendingTasks).hasSize(1);
-    pendingTasks.get(0).run();
-
-    assertThat(observedErrors).containsExactly(expectedFailure, expectedFailure);
+        });
     assertThat(findPointByError(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
     assertThat(findPointByError(STATUS_OK).getCount()).isEqualTo(1L);
+  }
+
+  @Test
+  public void asyncCoalescedFailure_interveningFailedRetryBetweenWaiters_recordsEachFailureOnce() {
+    SocketTimeoutException secondFailure = new SocketTimeoutException("intervening retry timeout");
+    runCoalescedFailureWithInterveningAction(
+        new IOException("first coalesced auth error"),
+        (failing, wrapped) -> {
+          failing.failureToThrow = secondFailure;
+          IOException retryError = assertThrows(IOException.class, wrapped::refresh);
+          assertThat(retryError).isSameInstanceAs(secondFailure);
+        });
+    assertThat(findPointByError(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
+    assertThat(findPointByError(STATUS_TIMEOUT).getCount()).isEqualTo(1L);
   }
 
   @Test
@@ -777,6 +778,44 @@ public final class MetricsRecordingCredentialsTest {
         .setMeterProvider(meterProvider)
         .build()
         .getStorageClientMetrics();
+  }
+
+  private OAuth2Credentials newWrappedOAuth2Credentials(long refreshNanos) {
+    TestOAuth2Credentials delegate = new TestOAuth2Credentials();
+    delegate.onRefresh = () -> clockNanos.addAndGet(refreshNanos);
+    return (OAuth2Credentials) MetricsRecordingCredentials.wrap(delegate, debugMetrics);
+  }
+
+  private void runCoalescedFailureWithInterveningAction(
+      IOException firstFailure,
+      BiConsumer<TestGoogleCredentials, GoogleCredentials> onFirstFailure) {
+    TestGoogleCredentials failing = new TestGoogleCredentials();
+    failing.failureToThrow = firstFailure;
+    GoogleCredentials wrapped =
+        (GoogleCredentials) MetricsRecordingCredentials.wrap(failing, debugMetrics);
+    List<Runnable> pendingTasks = new ArrayList<>();
+    List<Throwable> observedErrors = new ArrayList<>();
+    RequestMetadataCallback firstCallback =
+        new RequestMetadataCallback() {
+          @Override
+          public void onSuccess(Map<String, List<String>> metadata) {
+            throw new AssertionError("Expected onFailure");
+          }
+
+          @Override
+          public void onFailure(Throwable exception) {
+            observedErrors.add(exception);
+            onFirstFailure.accept(failing, wrapped);
+          }
+        };
+
+    wrapped.getRequestMetadata(STORAGE_URI, pendingTasks::add, firstCallback);
+    wrapped.getRequestMetadata(
+        STORAGE_URI, pendingTasks::add, failureRecordingCallback(observedErrors));
+    assertThat(pendingTasks).hasSize(1);
+    pendingTasks.get(0).run();
+
+    assertThat(observedErrors).containsExactly(firstFailure, firstFailure);
   }
 
   private static @Nullable MetricData findRefreshMetric(InMemoryMetricReader metricReader) {

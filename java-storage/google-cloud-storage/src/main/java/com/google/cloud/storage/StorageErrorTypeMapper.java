@@ -250,26 +250,28 @@ final class StorageErrorTypeMapper {
    * Extracts a positive HTTP response status code as a {@link Long} from the causal chain of {@code
    * t} (inspecting {@link StorageException} and {@link HttpResponseException}), bounded by {@link
    * #MAX_CAUSE_DEPTH}, or returns {@code null} if no positive HTTP status code is found or if an
-   * authentication exception is reached first (so token-endpoint HTTP errors are not treated as GCS
-   * responses).
+   * authentication exception appears in the causal chain (so token-endpoint HTTP errors are not
+   * treated as GCS responses).
    */
   static @Nullable Long extractHttpStatusCode(@Nullable Throwable t) {
+    Long statusCode = null;
     Throwable curr = t;
     int depth = 0;
     while (curr != null && depth < MAX_CAUSE_DEPTH) {
       if (isAuthException(curr)) {
         return null;
       }
-      if (curr instanceof StorageException) {
-        int code = ((StorageException) curr).getCode();
-        if (code > 0) {
-          return (long) code;
-        }
-      }
-      if (curr instanceof HttpResponseException) {
-        int code = ((HttpResponseException) curr).getStatusCode();
-        if (code > 0) {
-          return (long) code;
+      if (statusCode == null) {
+        if (curr instanceof StorageException) {
+          int code = ((StorageException) curr).getCode();
+          if (code > 0) {
+            statusCode = (long) code;
+          }
+        } else if (curr instanceof HttpResponseException) {
+          int code = ((HttpResponseException) curr).getStatusCode();
+          if (code > 0) {
+            statusCode = (long) code;
+          }
         }
       }
       Throwable next = curr.getCause();
@@ -279,7 +281,7 @@ final class StorageErrorTypeMapper {
       curr = next;
       depth++;
     }
-    return null;
+    return statusCode;
   }
 
   private static String mapThrowable(@Nullable Throwable t, int depth) {
@@ -304,7 +306,7 @@ final class StorageErrorTypeMapper {
       return STATUS_CHECKSUM_MISMATCH;
     }
 
-    if (t instanceof CancellationException) {
+    if (t instanceof CancellationException || t instanceof InterruptedException) {
       return STATUS_CANCELLED;
     }
 
@@ -431,6 +433,7 @@ final class StorageErrorTypeMapper {
       if (current instanceof WatchdogTimeoutException
           || current instanceof TimeoutException
           || current instanceof CancellationException
+          || current instanceof InterruptedException
           || isChecksumMismatch(current)
           || isAuthException(current)
           || (current instanceof IOException && !(current instanceof HttpResponseException))

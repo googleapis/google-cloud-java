@@ -27,13 +27,16 @@ import com.google.auth.oauth2.GoogleCredentials;
 import com.google.auth.oauth2.OAuth2Credentials;
 import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.cloud.NoCredentials;
+import com.google.common.collect.MapMaker;
 import io.opentelemetry.context.Context;
 import java.io.IOException;
 import java.net.URI;
 import java.util.Collection;
+import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
+import java.util.Set;
 import java.util.concurrent.CancellationException;
 import java.util.concurrent.Executor;
 import java.util.concurrent.atomic.AtomicBoolean;
@@ -323,8 +326,8 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
     private final OAuth2Credentials delegate;
     private final StorageClientMetrics metrics;
     private final AtomicReference<@Nullable AccessToken> lastObservedToken;
-    private final AtomicReference<@Nullable Throwable> lastRecordedFailure =
-        new AtomicReference<>();
+    private final Set<Throwable> recordedFailures =
+        Collections.newSetFromMap(new MapMaker().weakKeys().makeMap());
 
     private RefreshRecorder(OAuth2Credentials delegate, StorageClientMetrics metrics) {
       this.delegate = delegate;
@@ -428,9 +431,10 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
       if (t instanceof IllegalStateException && !(t instanceof CancellationException)) {
         return;
       }
-      // Coalesced waiters of one OAuth2Credentials refresh task all receive the same Throwable;
-      // each failed refresh throws a new one, so the last failure is never cleared.
-      if (lastRecordedFailure.getAndSet(t) == t) {
+      // Coalesced waiters of one OAuth2Credentials refresh task all receive the same Throwable.
+      // A weak-keyed identity set prevents an intervening failed retry from causing remaining
+      // waiters to double-record the first failure, while letting GC reclaim past failures.
+      if (!recordedFailures.add(t)) {
         return;
       }
       record(otelContext, startNanos, StorageErrorTypeMapper.mapAuthErrorType(t));
