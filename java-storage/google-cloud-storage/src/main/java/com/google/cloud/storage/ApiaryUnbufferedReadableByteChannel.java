@@ -29,6 +29,7 @@ import com.google.api.services.storage.Storage;
 import com.google.api.services.storage.Storage.Objects;
 import com.google.api.services.storage.Storage.Objects.Get;
 import com.google.api.services.storage.model.StorageObject;
+import com.google.cloud.BaseServiceException;
 import com.google.cloud.storage.Conversions.Decoder;
 import com.google.cloud.storage.Retrying.Retrier;
 import com.google.cloud.storage.UnbufferedReadableByteChannelSession.UnbufferedReadableByteChannel;
@@ -74,6 +75,8 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
   private ScatteringByteChannel sbc;
   private boolean open;
   private boolean returnEOF;
+  // True while the open stream's attempt is unrecorded; single-threaded like sbc and open.
+  private boolean streamAttemptPending;
   private long totalBytesReadFromNetwork;
 
   // returned X-Goog-Generation header value
@@ -121,7 +124,9 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
     long totalRead = 0;
     do {
       if (sbc == null) {
-        sbc = retrier.run(resultRetryAlgorithm, this::open, Decoder.identity());
+        sbc =
+            retrier.runDeferredAttemptSuccess(resultRetryAlgorithm, this::open, Decoder.identity());
+        streamAttemptPending = true;
       }
 
       long totalRemaining = Buffers.totalRemaining(dsts, offset, length);
@@ -143,6 +148,7 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
 
             hasher.validate(expected, actual);
           }
+          recordStreamAttemptSuccess();
         } else {
           totalRead += read;
           totalBytesReadFromNetwork += read;
@@ -152,16 +158,21 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
         if (resultRetryAlgorithm.shouldRetry(t, null)) {
           // if our retry algorithm COULD allow a retry, continue the loop and allow trying to
           // open the stream again.
+          recordMidStreamFailure(t, /* retried= */ true);
           sbc = null;
         } else if (t instanceof IOException) {
           IOException ioE = (IOException) t;
           if (resultRetryAlgorithm.shouldRetry(StorageException.translate(ioE), null)) {
+            recordMidStreamFailure(ioE, /* retried= */ true);
             sbc = null;
           } else {
+            recordMidStreamFailure(ioE, /* retried= */ false);
             throw ioE;
           }
         } else {
-          throw new IOException(StorageException.coalesce(t));
+          BaseServiceException coalesced = StorageException.coalesce(t);
+          recordMidStreamFailure(coalesced, /* retried= */ false);
+          throw new IOException(coalesced);
         }
       } finally {
         long totalRemainingAfter = Buffers.totalRemaining(dsts, offset, length);
@@ -197,10 +208,37 @@ class ApiaryUnbufferedReadableByteChannel implements UnbufferedReadableByteChann
       }
     } finally {
       open = false;
-      if (sbc != null) {
-        sbc.close();
+      try {
+        if (sbc != null) {
+          sbc.close();
+        }
+      } catch (Throwable e) {
+        recordMidStreamFailure(e, /* retried= */ false);
+        throw e;
       }
+      recordStreamAttemptSuccess();
     }
+  }
+
+  private void recordMidStreamFailure(Throwable error, boolean retried) {
+    StorageMetricsContext metricsContext = takePendingStreamAttempt();
+    if (metricsContext != null) {
+      metricsContext.recordMidStreamFailure(error, retried);
+    }
+  }
+
+  private void recordStreamAttemptSuccess() {
+    StorageMetricsContext metricsContext = takePendingStreamAttempt();
+    if (metricsContext != null) {
+      metricsContext.recordAttemptSuccess();
+    }
+  }
+
+  /** Returns the metrics context if the open stream's attempt is not yet recorded, at most once. */
+  private @Nullable StorageMetricsContext takePendingStreamAttempt() {
+    boolean pending = streamAttemptPending;
+    streamAttemptPending = false;
+    return pending ? retrier.getMetricsContext() : null;
   }
 
   private void setXGoogGeneration(long xGoogGeneration) {

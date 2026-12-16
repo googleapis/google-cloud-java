@@ -45,8 +45,8 @@ import org.jspecify.annotations.NullMarked;
 import org.jspecify.annotations.Nullable;
 
 /**
- * {@link HttpRequestInitializer} that records {@code http.client.request.duration} and {@code
- * gcp.storage.client.ttfb} for outgoing HTTP requests.
+ * {@link HttpRequestInitializer} that records {@code http.client.request.duration}, {@code
+ * gcp.storage.client.ttfb}, and internal-retry metrics for outgoing HTTP requests.
  *
  * <p>Note: {@code google-http-client} invokes {@link HttpResponseInterceptor#interceptResponse}
  * inside {@link HttpRequest#execute()} when the HTTP response headers arrive, so download durations
@@ -62,11 +62,18 @@ import org.jspecify.annotations.Nullable;
  * back to route-based resolution. For media uploads with non-empty bodies (excluding resumable
  * session-open POSTs), TTFB is measured from when writing (and encoding, if present) the request
  * body completes, and is skipped if the body write does not complete.
+ *
+ * <p>When {@code google-http-client} retries a request internally (an {@code IOException} or a
+ * handled {@code 4xx}/{@code 5xx} response such as a {@code 401} credential refresh), the failed
+ * attempt is recorded on {@code gcp.storage.client.retries}, and on {@code
+ * gcp.storage.client.attempts} and {@code gcp.storage.client.errors} when a {@link
+ * StorageMetricsContext} is active. Handled {@code 3xx} redirects are not counted as retries.
  */
 @NullMarked
 final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
 
   private static final long STATUS_CODE_NO_RESPONSE = 0L;
+  private static final long NO_PENDING_RETRY = -1L;
   private static final ImmutableSet<String> OBJECT_SUB_RESOURCES =
       ImmutableSet.of("acl", "compose", "restore");
 
@@ -149,9 +156,16 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
     AtomicLong ttfbStartNanos = new AtomicLong();
     AtomicBoolean bodyWritePending = new AtomicBoolean(false);
     AtomicBoolean recorded = new AtomicBoolean(true);
+    // HTTP status of a failed attempt that google-http-client is about to retry
+    // (STATUS_CODE_NO_RESPONSE for an IOException), recorded once the next attempt starts.
+    AtomicLong pendingRetryStatusCode = new AtomicLong(NO_PENDING_RETRY);
 
     request.setInterceptor(
         req -> {
+          long priorStatusCode = pendingRetryStatusCode.getAndSet(NO_PENDING_RETRY);
+          if (priorStatusCode != NO_PENDING_RETRY) {
+            recordInternalRetry(req, priorStatusCode);
+          }
           if (existingExec != null) {
             existingExec.intercept(req);
           }
@@ -185,9 +199,12 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
               HttpRequest req, HttpResponse response, boolean supportsRetry) throws IOException {
             long endNanos = clock.nanoTime();
             HttpUnsuccessfulResponseHandler before = req.getUnsuccessfulResponseHandler();
+            boolean handled = false;
             try {
-              return delegateHandler != null
-                  && delegateHandler.handleResponse(req, response, supportsRetry);
+              handled =
+                  delegateHandler != null
+                      && delegateHandler.handleResponse(req, response, supportsRetry);
+              return handled;
             } finally {
               // HttpCredentialsAdapter re-runs initialize(req) after a token refresh, which
               // replaces this handler; adopt the new delegate and re-install this wrapper. Skip
@@ -197,7 +214,11 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
                 delegateHandler = current;
                 req.setUnsuccessfulResponseHandler(this);
               }
-              if (response.getRequest() == req && recorded.compareAndSet(false, true)) {
+              boolean ownResponse = response.getRequest() == req;
+              if (handled && supportsRetry && ownResponse && response.getStatusCode() >= 400) {
+                pendingRetryStatusCode.set(response.getStatusCode());
+              }
+              if (ownResponse && recorded.compareAndSet(false, true)) {
                 recordResponse(
                     req,
                     startTimeNanos.get(),
@@ -245,9 +266,32 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
                 extractUrlTemplate(req.getUrl()),
                 StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
           }
-          return existingIoHandler != null
-              && existingIoHandler.handleIOException(req, supportsRetry);
+          boolean handled =
+              existingIoHandler != null && existingIoHandler.handleIOException(req, supportsRetry);
+          if (handled && supportsRetry) {
+            pendingRetryStatusCode.set(STATUS_CODE_NO_RESPONSE);
+          }
+          return handled;
         });
+  }
+
+  private void recordInternalRetry(HttpRequest request, long priorStatusCode) {
+    String errorType =
+        priorStatusCode == STATUS_CODE_NO_RESPONSE
+            ? StorageErrorTypeMapper.STATUS_CONNECTION_ERROR
+            : StorageErrorTypeMapper.mapHttpResponseCode((int) priorStatusCode);
+    Context otelContext = Context.current();
+    StorageMetricsContext ctx = StorageMetricsContext.fromContext(otelContext);
+    if (ctx != null) {
+      // Retrying only sees the final outcome of HttpRequest.execute(), so the failed attempt that
+      // google-http-client retried internally is recorded here.
+      ctx.recordAttemptFailure(errorType, priorStatusCode);
+    }
+    metrics.recordRetry(
+        otelContext,
+        resolveOperationName(request, extractUrlTemplate(request.getUrl()), ctx),
+        StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+        errorType);
   }
 
   private void recordResponse(
