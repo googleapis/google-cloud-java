@@ -1439,6 +1439,20 @@ public final class StorageMetricsContextTest {
   }
 
   @Test
+  public void recordMidStreamFailure_http_doesNotRecordServerUnreached() {
+    Attributes httpBase = Attributes.of(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "http");
+    StorageMetricsContext context = StorageMetricsContext.create(metrics, "ReadObject", httpBase);
+
+    context.recordMidStreamFailure(new IOException("connection reset"), /* retried= */ false);
+
+    Collection<MetricData> collected = reader.collectAllMetrics();
+    assertMidStreamErrorRecorded(collected, StorageErrorTypeMapper.STATUS_CONNECTION_ERROR);
+    assertThat(
+            findMetric(collected, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+        .isNull();
+  }
+
+  @Test
   public void fromContext_returnsNullWhenAbsent() {
     assertThat(StorageMetricsContext.fromContext(Context.root())).isNull();
   }
