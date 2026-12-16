@@ -66,6 +66,8 @@ public class ErrorTypeUtil {
     INTERNAL;
   }
 
+  private static final int MAX_CAUSE_DEPTH = 16;
+
   private static final Set<Class<? extends Throwable>> AUTHENTICATION_EXCEPTION_CLASSES =
       ImmutableSet.of(GeneralSecurityException.class);
 
@@ -233,14 +235,29 @@ public class ErrorTypeUtil {
   }
 
   /**
+   * Checks whether the given Throwable represents a client-side transport failure (timeout,
+   * connection, or authentication error) where no HTTP response was received from the server.
+   *
+   * @param e The Throwable to check.
+   * @return true if the error is a client-side transport error, false otherwise.
+   */
+  static boolean isClientTransportError(Throwable e) {
+    // Unwrap standard execution wrappers before checking client transport error categories.
+    Throwable realError = getRealCause(e);
+    return isClientTimeout(realError)
+        || isClientConnectionError(realError)
+        || isClientAuthenticationError(realError);
+  }
+
+  /**
    * Checks if the given Throwable represents a client-side timeout error. This includes socket
    * timeouts, GAX-specific watchdog timeouts, and deadline exceeded exceptions.
    *
    * @param e The Throwable to check.
    * @return true if the error is a client timeout, false otherwise.
    */
-  static boolean isClientTimeout(Throwable e) {
-    return hasErrorClass(getRealCause(e), CLIENT_TIMEOUT_EXCEPTION_CLASSES);
+  private static boolean isClientTimeout(Throwable e) {
+    return matchesClientErrorClass(e, CLIENT_TIMEOUT_EXCEPTION_CLASSES);
   }
 
   /**
@@ -251,11 +268,50 @@ public class ErrorTypeUtil {
    * @return true if the error is a client connection error, false otherwise.
    */
   private static boolean isClientConnectionError(Throwable e) {
-    return hasErrorClass(e, CLIENT_CONNECTION_EXCEPTIONS);
+    return matchesClientErrorClass(e, CLIENT_CONNECTION_EXCEPTIONS);
   }
 
+  /**
+   * Checks if the given Throwable represents a client-side authentication error.
+   *
+   * @param e The Throwable to check.
+   * @return true if the error is a client authentication error, false otherwise.
+   */
   private static boolean isClientAuthenticationError(Throwable e) {
-    return hasErrorClass(e, AUTHENTICATION_EXCEPTION_CLASSES);
+    return matchesClientErrorClass(e, AUTHENTICATION_EXCEPTION_CLASSES);
+  }
+
+  /**
+   * Checks whether {@code t} matches any class in {@code errorClasses}. When {@code t} is an {@link
+   * ApiException}, walks its cause chain (bounded by {@link #MAX_CAUSE_DEPTH}) because GAX
+   * transport exception factories wrap client-side network and security failures in {@link
+   * ApiException}. Non-{@link ApiException} throwables are checked directly without cause-chain
+   * traversal.
+   *
+   * @param t The Throwable to check.
+   * @param errorClasses A set of class objects to check against.
+   * @return true if a matching error class is found, false otherwise.
+   */
+  private static boolean matchesClientErrorClass(
+      Throwable t, Set<Class<? extends Throwable>> errorClasses) {
+    if (!(t instanceof ApiException)) {
+      return hasErrorClass(t, errorClasses);
+    }
+    // Walk GAX ApiException cause chains (e.g. UnknownException -> UnknownHostException in
+    // HTTP/JSON, or UnavailableException -> StatusRuntimeException -> UnknownHostException in gRPC)
+    // with a depth cap to guard against cyclic cause chains.
+    Throwable current = t;
+    for (int depth = 0; current != null && depth < MAX_CAUSE_DEPTH; depth++) {
+      if (hasErrorClass(current, errorClasses)) {
+        return true;
+      }
+      Throwable cause = current.getCause();
+      if (cause == current) {
+        break;
+      }
+      current = cause;
+    }
+    return false;
   }
 
   /**
