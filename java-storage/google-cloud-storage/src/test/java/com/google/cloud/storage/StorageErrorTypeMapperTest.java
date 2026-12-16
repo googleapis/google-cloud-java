@@ -906,6 +906,25 @@ public final class StorageErrorTypeMapperTest {
   }
 
   @Test
+  public void mapThrowable_interruptedExceptionAndWrappedIoException_mapsToCancelled() {
+    assertThat(StorageErrorTypeMapper.mapThrowable(new InterruptedException("interrupted")))
+        .isEqualTo("CANCELLED");
+    IOException wrappedInterrupt =
+        new IOException("Refresh interrupted", new InterruptedException("interrupted"));
+    assertThat(StorageErrorTypeMapper.mapThrowable(wrappedInterrupt)).isEqualTo("CANCELLED");
+    assertThat(StorageErrorTypeMapper.mapThrowable(StorageException.translate(wrappedInterrupt)))
+        .isEqualTo("CANCELLED");
+    assertThat(
+            StorageErrorTypeMapper.mapGrpcStatus(
+                Status.UNAVAILABLE.withCause(new InterruptedException("interrupted"))))
+        .isEqualTo("CANCELLED");
+    assertThat(
+            StorageErrorTypeMapper.isPreServerErrorType(
+                StorageErrorTypeMapper.mapThrowable(wrappedInterrupt)))
+        .isFalse();
+  }
+
+  @Test
   public void extractHttpStatusCode_stopsAtAuthExceptions() {
     HttpResponseException tokenEndpointError =
         new HttpResponseException.Builder(503, "Token Unavailable", new HttpHeaders()).build();
@@ -920,6 +939,24 @@ public final class StorageErrorTypeMapperTest {
                     "Auth failed",
                     new SigningException("Token endpoint failed", tokenEndpointError))))
         .isNull();
+    StorageException translatedTokenError =
+        StorageException.translate(new TokenEndpointGoogleAuthException());
+    assertThat(translatedTokenError.getCode()).isEqualTo(400);
+    assertThat(StorageErrorTypeMapper.extractHttpStatusCode(translatedTokenError)).isNull();
+    assertThat(StorageErrorTypeMapper.mapThrowable(translatedTokenError))
+        .isEqualTo("AUTHENTICATION_ERROR");
+    assertThat(
+            StorageErrorTypeMapper.extractHttpStatusCode(
+                new StorageException(
+                    401,
+                    "Unauthorized",
+                    new GoogleAuthException("Token refresh failed", tokenEndpointError))))
+        .isNull();
+    // Non-auth StorageException wrapping an HttpResponseException still keeps the outermost code.
+    assertThat(
+            StorageErrorTypeMapper.extractHttpStatusCode(
+                new StorageException(500, "GCS error", tokenEndpointError)))
+        .isEqualTo(500L);
   }
 
   private static WatchdogTimeoutException createWatchdogTimeoutException() throws Exception {
