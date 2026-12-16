@@ -28,7 +28,6 @@ import com.google.api.gax.rpc.ApiCallContext;
 import com.google.api.gax.rpc.ApiExceptionFactory;
 import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.ServerStreamingCallable;
-import com.google.api.gax.rpc.StreamController;
 import com.google.api.gax.rpc.Watchdog;
 import com.google.api.gax.rpc.WatchdogTimeoutException;
 import com.google.cloud.NoCredentials;
@@ -814,7 +813,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
                   ResponseObserver<ReadObjectResponse> watched =
                       watchdog.watchDuration(respond, Duration.ofSeconds(1), Duration.ofSeconds(2));
                   watched.onStart(
-                      onCancelStreamController(
+                      TestUtils.onCancelStreamController(
                           () -> {
                             try (Scope ignore =
                                 StorageMetricsContext.enterWatchdogScope(watchdogResults::add)) {
@@ -859,7 +858,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
                       watchdog.watchDuration(respond, Duration.ofSeconds(1), Duration.ofSeconds(2));
                   watchedRef.set(watched);
                   watched.onStart(
-                      onCancelStreamController(
+                      TestUtils.onCancelStreamController(
                           () -> {
                             // The retry cancels the stream again; real gRPC ignores repeat cancels.
                             if (cancelled.compareAndSet(false, true)) {
@@ -933,7 +932,7 @@ public final class GapicUnbufferedReadableByteChannelTest {
         newReadChannel(
             respond -> {
               respond.onStart(
-                  onCancelStreamController(
+                  TestUtils.onCancelStreamController(
                       () -> {
                         try (Scope ignore =
                             StorageMetricsContext.enterWatchdogScope(watchdogResults::add)) {
@@ -1044,15 +1043,6 @@ public final class GapicUnbufferedReadableByteChannelTest {
         Hasher.noop(),
         Retrier.attemptOnce(),
         Retrying.neverRetry());
-  }
-
-  private static StreamController onCancelStreamController(Runnable onCancel) {
-    return new TestUtils.NullStreamController() {
-      @Override
-      public void cancel() {
-        onCancel.run();
-      }
-    };
   }
 
   private static void assertRetriedThenOkAttempts(

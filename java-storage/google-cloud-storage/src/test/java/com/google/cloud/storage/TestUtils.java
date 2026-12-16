@@ -409,10 +409,19 @@ public final class TestUtils {
     return NullStreamController.INSTANCE;
   }
 
+  static StreamController onCancelStreamController(Runnable onCancel) {
+    return new NullStreamController() {
+      @Override
+      public void cancel() {
+        onCancel.run();
+      }
+    };
+  }
+
   static class NullStreamController implements StreamController {
     private static final NullStreamController INSTANCE = new NullStreamController();
 
-    NullStreamController() {}
+    private NullStreamController() {}
 
     @Override
     public void cancel() {}

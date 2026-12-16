@@ -149,6 +149,9 @@ final class StorageErrorTypeMapper {
     Throwable curr = t;
     int depth = 0;
     while (curr != null && depth < MAX_CAUSE_DEPTH) {
+      if (curr instanceof WatchdogTimeoutException) {
+        return STATUS_CANCELLED;
+      }
       if (curr instanceof StatusRuntimeException) {
         Status status = ((StatusRuntimeException) curr).getStatus();
         if (status != null && status.getCode() != null) {

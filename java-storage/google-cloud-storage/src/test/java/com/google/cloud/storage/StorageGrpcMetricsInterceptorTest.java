@@ -20,15 +20,20 @@ import static com.google.common.truth.Truth.assertThat;
 import static com.google.common.truth.Truth.assertWithMessage;
 import static org.junit.Assert.assertThrows;
 
+import com.google.api.core.ApiClock;
+import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.grpc.GrpcInterceptorProvider;
 import com.google.api.gax.grpc.InstantiatingGrpcChannelProvider;
 import com.google.api.gax.paging.Page;
+import com.google.api.gax.retrying.RetrySettings;
+import com.google.api.gax.rpc.FixedWatchdogProvider;
 import com.google.api.gax.rpc.ResponseObserver;
 import com.google.api.gax.rpc.StreamController;
 import com.google.api.gax.rpc.Watchdog;
 import com.google.api.gax.rpc.WatchdogTimeoutException;
 import com.google.auth.ServiceAccountSigner.SigningException;
 import com.google.cloud.NoCredentials;
+import com.google.cloud.storage.GrpcUtils.ZeroCopyServerStreamingCallable;
 import com.google.common.collect.ImmutableList;
 import com.google.common.primitives.Bytes;
 import com.google.protobuf.ByteString;
@@ -42,8 +47,10 @@ import com.google.storage.v2.ListBucketsResponse;
 import com.google.storage.v2.Object;
 import com.google.storage.v2.ReadObjectRequest;
 import com.google.storage.v2.ReadObjectResponse;
+import com.google.storage.v2.StorageClient;
 import com.google.storage.v2.StorageGrpc;
 import com.google.storage.v2.StorageGrpc.StorageImplBase;
+import com.google.storage.v2.StorageSettings;
 import com.google.storage.v2.WriteObjectRequest;
 import com.google.storage.v2.WriteObjectResponse;
 import io.grpc.Attributes;
@@ -52,6 +59,8 @@ import io.grpc.Channel;
 import io.grpc.ClientCall;
 import io.grpc.ClientInterceptor;
 import io.grpc.ClientStreamTracer;
+import io.grpc.ForwardingClientCall.SimpleForwardingClientCall;
+import io.grpc.ForwardingClientCallListener.SimpleForwardingClientCallListener;
 import io.grpc.Grpc;
 import io.grpc.Metadata;
 import io.grpc.MethodDescriptor;
@@ -61,7 +70,6 @@ import io.opentelemetry.api.metrics.DoubleHistogram;
 import io.opentelemetry.api.metrics.DoubleHistogramBuilder;
 import io.opentelemetry.api.metrics.LongCounter;
 import io.opentelemetry.api.metrics.LongCounterBuilder;
-import io.opentelemetry.api.metrics.LongHistogramBuilder;
 import io.opentelemetry.api.metrics.LongUpDownCounter;
 import io.opentelemetry.api.metrics.LongUpDownCounterBuilder;
 import io.opentelemetry.api.metrics.Meter;
@@ -104,6 +112,7 @@ import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.TimeUnit;
 import java.util.concurrent.TimeoutException;
 import java.util.concurrent.atomic.AtomicBoolean;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.concurrent.atomic.AtomicLong;
 import java.util.concurrent.atomic.AtomicReference;
 import java.util.stream.Collectors;
@@ -1068,7 +1077,7 @@ public final class StorageGrpcMetricsInterceptorTest {
             public void onMessage(Void message) {
               // Simulate client queue blocking inside ReadObjectObserver; lastActivityNanos
               // must update after super.onMessage returns so this 1s is excluded from stall.
-              clock.advance(1_000_000_000L);
+              advanceClock(1_000_000_000L);
               watched.onResponse(message);
             }
 
@@ -1079,16 +1088,14 @@ public final class StorageGrpcMetricsInterceptorTest {
           },
           new Metadata());
       watched.onStart(
-          new TestUtils.NullStreamController() {
-            @Override
-            public void cancel() {
-              stallCall.close(Status.CANCELLED, new Metadata());
-            }
-          });
+          TestUtils.onCancelStreamController(
+              () -> stallCall.close(Status.CANCELLED, new Metadata())));
 
-      clock.advance(1_000_000_000L);
+      advanceClock(1_000_000_000L);
       stallCall.deliverMessage(null);
-      clock.advance(2_500_000_000L);
+      advanceClock(500_000_000L);
+      stallCall.deliverMessage(null);
+      advanceClock(2_500_000_000L);
       watchdog.run();
 
       assertThat(observedBeforeReturn.get()).isTrue();
@@ -1114,7 +1121,7 @@ public final class StorageGrpcMetricsInterceptorTest {
                   .build());
 
       HistogramPointData rpcPoint = rpcCallDurationPoint();
-      assertThat(rpcPoint.getSum()).isWithin(0.0001).of(4.5);
+      assertThat(rpcPoint.getSum()).isWithin(0.0001).of(6.0);
       assertThat(rpcPoint.getAttributes().get(StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE))
           .isEqualTo("CANCELLED");
       assertThat(rpcPoint.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
@@ -1208,11 +1215,9 @@ public final class StorageGrpcMetricsInterceptorTest {
     Mockito.doThrow(new IllegalStateException("meter boom"))
         .when(throwingHist)
         .record(Mockito.anyDouble(), Mockito.any(), Mockito.any());
-    StorageClientMetrics throwingMetrics = metricsWithHistogram(throwingHist);
-    LongUpDownCounter activeCounter = throwingMetrics.getRequestActive();
-    Mockito.doThrow(new IllegalStateException("active release boom"))
-        .when(activeCounter)
-        .add(Mockito.eq(-1L), Mockito.any(), Mockito.any());
+    LongUpDownCounter activeCounter =
+        throwingReleaseCounter(new IllegalStateException("active release boom"));
+    StorageClientMetrics throwingMetrics = mockMeterMetrics(throwingHist, activeCounter);
     StorageGrpcMetricsInterceptor throwingInterceptor =
         new StorageGrpcMetricsInterceptor(throwingMetrics, clock);
     TestClientCall<Void, Void> stallCall =
@@ -1820,6 +1825,199 @@ public final class StorageGrpcMetricsInterceptorTest {
   }
 
   @Test
+  public void fakeServer_readObjectWatchdogTimeout_recordsStallDurationAndAlignedCancelledStatus()
+      throws Exception {
+    ByteString chunk1 = ByteString.copyFromUtf8("hello");
+    ByteString chunk2 = ByteString.copyFromUtf8("world");
+    Object objectMeta =
+        Object.newBuilder()
+            .setBucket("projects/_/buckets/my-bucket")
+            .setName("my-obj")
+            .setGeneration(1L)
+            .setSize(chunk1.size() + chunk2.size())
+            .build();
+    AtomicInteger serverCalls = new AtomicInteger();
+    StorageImplBase stallingService =
+        new StorageImplBase() {
+          @Override
+          public void readObject(
+              ReadObjectRequest request, StreamObserver<ReadObjectResponse> out) {
+            if (serverCalls.incrementAndGet() == 1) {
+              out.onNext(
+                  ReadObjectResponse.newBuilder()
+                      .setMetadata(objectMeta)
+                      .setChecksummedData(ChecksummedData.newBuilder().setContent(chunk1).build())
+                      .setContentRange(ContentRange.newBuilder().setStart(0).build())
+                      .build());
+              // Leave the first stream open so the Watchdog wait timeout aborts it.
+            } else {
+              out.onNext(
+                  ReadObjectResponse.newBuilder()
+                      .setChecksummedData(ChecksummedData.newBuilder().setContent(chunk2).build())
+                      .setContentRange(
+                          ContentRange.newBuilder().setStart(request.getReadOffset()).build())
+                      .build());
+              out.onCompleted();
+            }
+          }
+        };
+
+    AtomicLong fakeNanos = new AtomicLong(1_000_000_000L);
+    ApiClock fakeClock =
+        new ApiClock() {
+          @Override
+          public long nanoTime() {
+            return fakeNanos.get();
+          }
+
+          @Override
+          public long millisTime() {
+            return TimeUnit.NANOSECONDS.toMillis(fakeNanos.get());
+          }
+        };
+    AtomicBoolean advancedOnFirstMessage = new AtomicBoolean(false);
+    CountDownLatch firstMessageRecorded = new CountDownLatch(1);
+    CountDownLatch firstCallClosed = new CountDownLatch(1);
+    CountDownLatch allCallsClosed = new CountDownLatch(2);
+    // User interceptors are registered closer to the transport than StorageGrpcMetricsInterceptor,
+    // so their ClientCall.Listener wraps StorageGrpcMetricsInterceptor's listener and
+    // super.onMessage/onClose returns only after lastActivityNanos and close metrics are recorded.
+    ClientInterceptor completionObserver =
+        new ClientInterceptor() {
+          @Override
+          public <ReqT, RespT> ClientCall<ReqT, RespT> interceptCall(
+              MethodDescriptor<ReqT, RespT> method, CallOptions callOptions, Channel next) {
+            return new SimpleForwardingClientCall<ReqT, RespT>(next.newCall(method, callOptions)) {
+              @Override
+              public void start(Listener<RespT> responseListener, Metadata headers) {
+                super.start(
+                    new SimpleForwardingClientCallListener<RespT>(responseListener) {
+                      @Override
+                      public void onMessage(RespT message) {
+                        if (advancedOnFirstMessage.compareAndSet(false, true)) {
+                          fakeNanos.addAndGet(1_000_000_000L);
+                        }
+                        super.onMessage(message);
+                        firstMessageRecorded.countDown();
+                      }
+
+                      @Override
+                      public void onClose(Status status, Metadata trailers) {
+                        super.onClose(status, trailers);
+                        firstCallClosed.countDown();
+                        allCallsClosed.countDown();
+                      }
+                    },
+                    headers);
+              }
+            };
+          }
+        };
+
+    ScheduledExecutorService scheduler = Executors.newSingleThreadScheduledExecutor();
+    try (FakeServer fakeServer = FakeServer.of(stallingService);
+        Watchdog watchdog = Watchdog.createDuration(fakeClock, Duration.ofHours(1), scheduler)) {
+      GrpcStorageOptions options =
+          fakeServer.getGrpcStorageOptions().toBuilder()
+              .setEnableGrpcClientMetrics(false)
+              .setEnableOtelMetrics(true)
+              .setEnableOtelDebugMetrics(true)
+              .setMeterProvider(meterProvider)
+              .setClock(fakeClock)
+              .setGrpcInterceptorProvider(() -> ImmutableList.of(completionObserver))
+              .setRetrySettings(
+                  RetrySettings.newBuilder()
+                      .setMaxAttempts(2)
+                      .setTotalTimeoutDuration(Duration.ofSeconds(10))
+                      .build())
+              .build();
+      StorageSettings.Builder settingsBuilder = options.getStorageSettings().toBuilder();
+      settingsBuilder.setWatchdogProvider(FixedWatchdogProvider.create(watchdog));
+      settingsBuilder
+          .readObjectSettings()
+          .setWaitTimeoutDuration(Duration.ofSeconds(1))
+          .setIdleTimeoutDuration(Duration.ofMinutes(1));
+      StorageMetricsContext ctx =
+          options.getStorageClientMetrics().createMultiStepContext("ReadObject");
+      try (StorageClient storageClient = StorageClient.create(settingsBuilder.build())) {
+        try (GapicUnbufferedReadableByteChannel channel =
+            new GapicUnbufferedReadableByteChannel(
+                SettableApiFuture.create(),
+                new ZeroCopyServerStreamingCallable<>(
+                    storageClient.readObjectCallable(), ResponseContentLifecycleManager.noop()),
+                ReadObjectRequest.newBuilder()
+                    .setBucket("projects/_/buckets/my-bucket")
+                    .setObject("my-obj")
+                    .build(),
+                Hasher.noop(),
+                options.createRetrier().withMetricsContext(ctx),
+                Retrying.neverRetry())) {
+          ByteBuffer firstBuf = ByteBuffer.allocate(chunk1.size());
+          assertThat(channel.read(firstBuf)).isEqualTo(chunk1.size());
+          assertThat(new String(firstBuf.array(), StandardCharsets.UTF_8)).isEqualTo("hello");
+
+          assertThat(firstMessageRecorded.await(5, TimeUnit.SECONDS)).isTrue();
+          fakeNanos.addAndGet(2_500_000_000L);
+          watchdog.run();
+          assertThat(firstCallClosed.await(5, TimeUnit.SECONDS)).isTrue();
+
+          // Snapshot before the retry begins so attempt-1 metrics are verified in isolation.
+          HistogramPointData stallPoint = stallDurationPoint();
+          assertThat(stallPoint.getSum()).isWithin(0.0001).of(2.5);
+          assertThat(stallPoint.getAttributes().get(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION))
+              .isEqualTo("ReadObject");
+          assertThat(stallPoint.getAttributes().get(StorageClientMetrics.KEY_RPC_METHOD))
+              .isEqualTo("google.storage.v2.Storage/ReadObject");
+          assertThat(stallPoint.getAttributes().get(StorageClientMetrics.KEY_NETWORK_PATH))
+              .isEqualTo(StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
+          assertThat(stallPoint.getAttributes().get(StorageClientMetrics.KEY_SERVER_ADDRESS))
+              .isEqualTo("127.0.0.1");
+
+          HistogramPointData timedOutRpc = rpcCallDurationPoint();
+          assertThat(timedOutRpc.getSum()).isWithin(0.0001).of(3.5);
+          assertThat(
+                  timedOutRpc
+                      .getAttributes()
+                      .get(StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE))
+              .isEqualTo("CANCELLED");
+          assertThat(timedOutRpc.getAttributes().get(StorageClientMetrics.KEY_ERROR_TYPE))
+              .isEqualTo(StorageErrorTypeMapper.STATUS_TIMEOUT);
+          assertThat(findMetric(StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED))
+              .isNull();
+          assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+
+          // +1 byte so read() also consumes EOF_MARKER on this call.
+          ByteBuffer secondBuf = ByteBuffer.allocate(chunk2.size() + 1);
+          assertThat(channel.read(secondBuf)).isEqualTo(chunk2.size());
+          secondBuf.flip();
+          assertThat(StandardCharsets.UTF_8.decode(secondBuf).toString()).isEqualTo("world");
+          assertThat(channel.read(ByteBuffer.allocate(1))).isEqualTo(-1);
+        }
+        assertThat(allCallsClosed.await(5, TimeUnit.SECONDS)).isTrue();
+      }
+    } finally {
+      scheduler.shutdownNow();
+    }
+
+    assertThat(serverCalls.get()).isEqualTo(2);
+    StorageMetricsContextTest.assertRetriedThenOkAttempts(
+        reader.collectAllMetrics(),
+        StorageMetricsContextTest.expectedRetryAttributes(
+                "grpc",
+                StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+                "ReadObject",
+                StorageErrorTypeMapper.STATUS_TIMEOUT)
+            .toBuilder()
+            .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "127.0.0.1")
+            .build(),
+        StorageClientMetrics.KEY_RPC_RESPONSE_STATUS_CODE,
+        "CANCELLED",
+        "OK");
+    assertThat(stallDurationPoint().getSum()).isWithin(0.0001).of(2.5);
+    assertThat(requestActivePoint().getValue()).isEqualTo(0L);
+  }
+
+  @Test
   public void interceptCall_recordRpcCallDurationThrows_stillClosesDelegateListener() {
     DoubleHistogram throwingHistogram = Mockito.mock(DoubleHistogram.class);
     Mockito.doThrow(new RuntimeException("meter failure"))
@@ -2261,35 +2459,12 @@ public final class StorageGrpcMetricsInterceptorTest {
     assertThat(requestActivePoint().getValue()).isEqualTo(0L);
   }
 
-  private static StorageClientMetrics metricsWithHistogram(DoubleHistogram histogram) {
-    DoubleHistogramBuilder mockHistBuilder =
-        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(mockHistBuilder.build()).thenReturn(histogram);
-    Mockito.when(mockHistBuilder.ofLongs())
-        .thenReturn(Mockito.mock(LongHistogramBuilder.class, Mockito.RETURNS_DEEP_STUBS));
-    LongUpDownCounter activeCounter = Mockito.mock(LongUpDownCounter.class);
-    LongUpDownCounterBuilder activeBuilder =
-        Mockito.mock(LongUpDownCounterBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(activeBuilder.build()).thenReturn(activeCounter);
-    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
-    Mockito.when(mockMeter.histogramBuilder(Mockito.anyString())).thenReturn(mockHistBuilder);
-    Mockito.when(mockMeter.upDownCounterBuilder(Mockito.anyString())).thenReturn(activeBuilder);
-    MeterBuilder mockMeterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
-    Mockito.when(mockMeterBuilder.build()).thenReturn(mockMeter);
-    MeterProvider mockMeterProvider = Mockito.mock(MeterProvider.class);
-    Mockito.when(mockMeterProvider.meterBuilder(Mockito.anyString())).thenReturn(mockMeterBuilder);
-    return StorageClientMetrics.create(
-        mockMeterProvider, /* enableOtelMetrics= */ true, /* enableOtelDebugMetrics= */ true);
-  }
-
   /**
-   * Starts a call through an interceptor whose meter returns {@code callDuration}; debug metrics
-   * are enabled with {@code requestActive} when it is non-null.
+   * Builds {@link StorageClientMetrics} whose meter returns {@code callDuration}; debug metrics are
+   * enabled with {@code requestActive} when it is non-null.
    */
-  private TestClientCall<Void, Void> startMockMeterCall(
-      DoubleHistogram callDuration,
-      @Nullable LongUpDownCounter requestActive,
-      TestListener<Void> listener) {
+  private static StorageClientMetrics mockMeterMetrics(
+      DoubleHistogram callDuration, @Nullable LongUpDownCounter requestActive) {
     DoubleHistogramBuilder histBuilder =
         Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
     Mockito.when(histBuilder.build()).thenReturn(callDuration);
@@ -2309,10 +2484,15 @@ public final class StorageGrpcMetricsInterceptorTest {
     Mockito.when(meterBuilder.build()).thenReturn(mockMeter);
     MeterProvider mockProvider = Mockito.mock(MeterProvider.class);
     Mockito.when(mockProvider.meterBuilder(Mockito.anyString())).thenReturn(meterBuilder);
-    StorageClientMetrics mockMetrics =
-        StorageClientMetrics.create(
-            mockProvider, /* enableOtelMetrics= */ true, requestActive != null);
+    return StorageClientMetrics.create(
+        mockProvider, /* enableOtelMetrics= */ true, requestActive != null);
+  }
 
+  private TestClientCall<Void, Void> startMockMeterCall(
+      DoubleHistogram callDuration,
+      @Nullable LongUpDownCounter requestActive,
+      TestListener<Void> listener) {
+    StorageClientMetrics mockMetrics = mockMeterMetrics(callDuration, requestActive);
     TestClientCall<Void, Void> testCall = new TestClientCall<>(Attributes.EMPTY);
     new StorageGrpcMetricsInterceptor(mockMetrics, clock)
         .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(testCall))

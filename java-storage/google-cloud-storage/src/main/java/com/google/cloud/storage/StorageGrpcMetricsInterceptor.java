@@ -248,7 +248,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                   super.onClose(status, trailers);
                 } finally {
                   // No-op if the observer already reported; otherwise records as non-watchdog.
-                  onWatchdogResult.accept(false);
+                  onWatchdogResult.accept(/* watchdogTimedOut= */ false);
                 }
                 onWatchdogResult.rethrowIfFailed();
               }
@@ -287,7 +287,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
                     trailers)) {
                   metrics.recordServerUnreached(otelContext, operationName, networkPath, errorType);
                 }
-                if (watchdogTimedOut) {
+                if (watchdogTimedOut && trackStall) {
                   double stallSeconds =
                       Math.max(0L, endTimeNanos - lastActivityNanos) / 1_000_000_000.0;
                   metrics.recordStallDuration(
@@ -504,19 +504,29 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
         return;
       }
       recorded = true;
+      Throwable primary = null;
       try {
         recordMetrics.accept(watchdogTimedOut);
       } catch (RuntimeException e) {
         deferredFailure = e;
+        primary = e;
+      } catch (Error e) {
+        primary = e;
+        throw e;
       } finally {
         try {
           releaseActive.run();
         } catch (RuntimeException e) {
-          if (deferredFailure == null) {
-            deferredFailure = e;
+          if (primary != null) {
+            primary.addSuppressed(e);
           } else {
-            deferredFailure.addSuppressed(e);
+            deferredFailure = e;
           }
+        } catch (Error e) {
+          if (primary == null) {
+            throw e;
+          }
+          primary.addSuppressed(e);
         }
       }
     }
