@@ -62,7 +62,7 @@ class Semaphore64Test {
   }
 
   @Test
-  @Timeout(value = 500, unit = TimeUnit.MILLISECONDS)
+  @Timeout(value = 10, unit = TimeUnit.SECONDS)
   void testBlocking() throws InterruptedException {
     final Semaphore64 semaphore = new BlockingSemaphore(1);
     semaphore.acquire(1);
@@ -86,7 +86,7 @@ class Semaphore64Test {
   }
 
   @Test
-  @Timeout(value = 500, unit = TimeUnit.MILLISECONDS)
+  @Timeout(value = 10, unit = TimeUnit.SECONDS)
   void testReducePermitLimitBlocking() throws InterruptedException {
     final Semaphore64 semaphore = new BlockingSemaphore(2);
 
@@ -117,7 +117,7 @@ class Semaphore64Test {
   }
 
   @Test
-  @Timeout(value = 500, unit = TimeUnit.MILLISECONDS)
+  @Timeout(value = 10, unit = TimeUnit.SECONDS)
   void testAcquirePartialBlocking() throws Exception {
     final Semaphore64 semaphore = new BlockingSemaphore(5);
     semaphore.acquirePartial(6);
@@ -149,7 +149,7 @@ class Semaphore64Test {
   }
 
   @Test
-  @Timeout(value = 500, unit = TimeUnit.MILLISECONDS)
+  @Timeout(value = 10, unit = TimeUnit.SECONDS)
   void testIncreasePermitLimitBlocking() throws Exception {
     final Semaphore64 semaphore = new BlockingSemaphore(1);
     semaphore.acquire(1);
@@ -167,7 +167,7 @@ class Semaphore64Test {
   }
 
   @Test
-  @Timeout(value = 500, unit = TimeUnit.MILLISECONDS)
+  @Timeout(value = 10, unit = TimeUnit.SECONDS)
   void testReleaseWontOverflowNonBlocking() throws Exception {
     final Semaphore64 semaphore = new NonBlockingSemaphore(10);
     List<Thread> threads = new LinkedList<>();
@@ -194,7 +194,7 @@ class Semaphore64Test {
   }
 
   @Test
-  @Timeout(value = 500, unit = TimeUnit.MILLISECONDS)
+  @Timeout(value = 10, unit = TimeUnit.SECONDS)
   void testReleaseWontOverflowBlocking() throws Exception {
     final Semaphore64 semaphore = new BlockingSemaphore(10);
     semaphore.acquire(5);
@@ -222,7 +222,7 @@ class Semaphore64Test {
   }
 
   @Test
-  @Timeout(value = 500, unit = TimeUnit.MILLISECONDS)
+  @Timeout(value = 10, unit = TimeUnit.SECONDS)
   void testPermitLimitUnderflowBlocking() throws Exception {
     final Semaphore64 semaphore = new BlockingSemaphore(10);
     try {

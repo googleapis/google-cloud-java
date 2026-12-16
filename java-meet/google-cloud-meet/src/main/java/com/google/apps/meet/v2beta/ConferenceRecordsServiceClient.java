@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
  *     ConferenceRecordsServiceClient.create()) {
  *   ConferenceRecordName name = ConferenceRecordName.of("[CONFERENCE_RECORD]");
@@ -341,8 +341,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * ConferenceRecordsServiceSettings to create(). For example:
@@ -354,13 +355,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ConferenceRecordsServiceSettings conferenceRecordsServiceSettings =
  *     ConferenceRecordsServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ConferenceRecordsServiceClient conferenceRecordsServiceClient =
  *     ConferenceRecordsServiceClient.create(conferenceRecordsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conferenceRecordsServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -370,11 +374,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ConferenceRecordsServiceSettings conferenceRecordsServiceSettings =
  *     ConferenceRecordsServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ConferenceRecordsServiceClient conferenceRecordsServiceClient =
  *     ConferenceRecordsServiceClient.create(conferenceRecordsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conferenceRecordsServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -385,11 +392,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ConferenceRecordsServiceSettings conferenceRecordsServiceSettings =
  *     ConferenceRecordsServiceSettings.newHttpJsonBuilder().build();
  * ConferenceRecordsServiceClient conferenceRecordsServiceClient =
  *     ConferenceRecordsServiceClient.create(conferenceRecordsServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * conferenceRecordsServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -459,7 +468,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ConferenceRecordName name = ConferenceRecordName.of("[CONFERENCE_RECORD]");
@@ -489,7 +498,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String name = ConferenceRecordName.of("[CONFERENCE_RECORD]").toString();
@@ -517,7 +526,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetConferenceRecordRequest request =
@@ -537,7 +546,14 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a conference record by conference ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getConferenceRecord(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets a conference record by conference ID.
    *
    * <p>Sample code:
    *
@@ -546,7 +562,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetConferenceRecordRequest request =
@@ -576,7 +592,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListConferenceRecordsRequest request =
@@ -611,7 +627,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListConferenceRecordsRequest request =
@@ -636,7 +652,14 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the conference records. By default, ordered by start time and in descending order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listConferenceRecords(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the conference records. By default, ordered by start time and in descending order.
    *
    * <p>Sample code:
    *
@@ -645,7 +668,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListConferenceRecordsRequest request =
@@ -686,7 +709,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ParticipantName name = ParticipantName.of("[CONFERENCE_RECORD]", "[PARTICIPANT]");
@@ -714,7 +737,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String name = ParticipantName.of("[CONFERENCE_RECORD]", "[PARTICIPANT]").toString();
@@ -741,7 +764,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetParticipantRequest request =
@@ -761,7 +784,13 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a participant by participant ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getParticipant(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets a participant by participant ID.
    *
    * <p>Sample code:
    *
@@ -770,7 +799,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetParticipantRequest request =
@@ -802,7 +831,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ConferenceRecordName parent = ConferenceRecordName.of("[CONFERENCE_RECORD]");
@@ -839,7 +868,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String parent = ConferenceRecordName.of("[CONFERENCE_RECORD]").toString();
@@ -873,7 +902,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListParticipantsRequest request =
@@ -911,7 +940,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListParticipantsRequest request =
@@ -937,7 +966,14 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the participants in a conference record. By default, ordered by join time and in
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listParticipants(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the participants in a conference record. By default, ordered by join time and in
    * descending order. This API supports `fields` as standard parameters like every other API.
    * However, when the `fields` request parameter is omitted, this API defaults to
    * `'participants/&#42;, next_page_token'`.
@@ -949,7 +985,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListParticipantsRequest request =
@@ -991,7 +1027,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ParticipantSessionName name =
@@ -1023,7 +1059,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String name =
@@ -1053,7 +1089,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetParticipantSessionRequest request =
@@ -1076,7 +1112,14 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a participant session by participant session ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getParticipantSession(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets a participant session by participant session ID.
    *
    * <p>Sample code:
    *
@@ -1085,7 +1128,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetParticipantSessionRequest request =
@@ -1121,7 +1164,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ParticipantName parent = ParticipantName.of("[CONFERENCE_RECORD]", "[PARTICIPANT]");
@@ -1159,7 +1202,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String parent = ParticipantName.of("[CONFERENCE_RECORD]", "[PARTICIPANT]").toString();
@@ -1194,7 +1237,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListParticipantSessionsRequest request =
@@ -1233,7 +1276,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListParticipantSessionsRequest request =
@@ -1259,9 +1302,16 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the participant sessions of a participant in a conference record. By default, ordered by
-   * join time and in descending order. This API supports `fields` as standard parameters like every
-   * other API. However, when the `fields` request parameter is omitted this API defaults to
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listParticipantSessions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the participant sessions of a participant in a conference record. By default, ordered
+   * by join time and in descending order. This API supports `fields` as standard parameters like
+   * every other API. However, when the `fields` request parameter is omitted this API defaults to
    * `'participantsessions/&#42;, next_page_token'`.
    *
    * <p>Sample code:
@@ -1271,7 +1321,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListParticipantSessionsRequest request =
@@ -1313,7 +1363,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   RecordingName name = RecordingName.of("[CONFERENCE_RECORD]", "[RECORDING]");
@@ -1341,7 +1391,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String name = RecordingName.of("[CONFERENCE_RECORD]", "[RECORDING]").toString();
@@ -1368,7 +1418,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetRecordingRequest request =
@@ -1388,7 +1438,13 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a recording by recording ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRecording(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets a recording by recording ID.
    *
    * <p>Sample code:
    *
@@ -1397,7 +1453,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetRecordingRequest request =
@@ -1427,7 +1483,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ConferenceRecordName parent = ConferenceRecordName.of("[CONFERENCE_RECORD]");
@@ -1460,7 +1516,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String parent = ConferenceRecordName.of("[CONFERENCE_RECORD]").toString();
@@ -1490,7 +1546,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListRecordingsRequest request =
@@ -1525,7 +1581,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListRecordingsRequest request =
@@ -1550,8 +1606,15 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the recording resources from the conference record. By default, ordered by start time and
-   * in ascending order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRecordings(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the recording resources from the conference record. By default, ordered by start time
+   * and in ascending order.
    *
    * <p>Sample code:
    *
@@ -1560,7 +1623,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListRecordingsRequest request =
@@ -1601,7 +1664,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   TranscriptName name = TranscriptName.of("[CONFERENCE_RECORD]", "[TRANSCRIPT]");
@@ -1629,7 +1692,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String name = TranscriptName.of("[CONFERENCE_RECORD]", "[TRANSCRIPT]").toString();
@@ -1656,7 +1719,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetTranscriptRequest request =
@@ -1676,7 +1739,13 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a transcript by transcript ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTranscript(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets a transcript by transcript ID.
    *
    * <p>Sample code:
    *
@@ -1685,7 +1754,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetTranscriptRequest request =
@@ -1715,7 +1784,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ConferenceRecordName parent = ConferenceRecordName.of("[CONFERENCE_RECORD]");
@@ -1749,7 +1818,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String parent = ConferenceRecordName.of("[CONFERENCE_RECORD]").toString();
@@ -1780,7 +1849,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListTranscriptsRequest request =
@@ -1815,7 +1884,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListTranscriptsRequest request =
@@ -1840,8 +1909,15 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the set of transcripts from the conference record. By default, ordered by start time and
-   * in ascending order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTranscripts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the set of transcripts from the conference record. By default, ordered by start time
+   * and in ascending order.
    *
    * <p>Sample code:
    *
@@ -1850,7 +1926,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListTranscriptsRequest request =
@@ -1896,7 +1972,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   TranscriptEntryName name =
@@ -1932,7 +2008,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String name =
@@ -1966,7 +2042,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetTranscriptEntryRequest request =
@@ -1988,7 +2064,14 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a `TranscriptEntry` resource by entry ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getTranscriptEntry(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets a `TranscriptEntry` resource by entry ID.
    *
    * <p>Note: The transcript entries returned by the Google Meet API might not match the
    * transcription found in the Google Docs transcript file. This can occur when 1) we have
@@ -2002,7 +2085,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetTranscriptEntryRequest request =
@@ -2040,7 +2123,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   TranscriptName parent = TranscriptName.of("[CONFERENCE_RECORD]", "[TRANSCRIPT]");
@@ -2081,7 +2164,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String parent = TranscriptName.of("[CONFERENCE_RECORD]", "[TRANSCRIPT]").toString();
@@ -2119,7 +2202,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListTranscriptEntriesRequest request =
@@ -2160,7 +2243,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListTranscriptEntriesRequest request =
@@ -2185,8 +2268,15 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the structured transcript entries per transcript. By default, ordered by start time and
-   * in ascending order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listTranscriptEntries(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the structured transcript entries per transcript. By default, ordered by start time
+   * and in ascending order.
    *
    * <p>Note: The transcript entries returned by the Google Meet API might not match the
    * transcription found in the Google Docs transcript file. This can occur when 1) we have
@@ -2200,7 +2290,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListTranscriptEntriesRequest request =
@@ -2241,7 +2331,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   SmartNoteName name = SmartNoteName.of("[CONFERENCE_RECORD]", "[SMART_NOTE]");
@@ -2270,7 +2360,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String name = SmartNoteName.of("[CONFERENCE_RECORD]", "[SMART_NOTE]").toString();
@@ -2298,7 +2388,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetSmartNoteRequest request =
@@ -2318,7 +2408,13 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets smart notes by smart note ID.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSmartNote(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Gets smart notes by smart note ID.
    *
    * <p>Sample code:
    *
@@ -2327,7 +2423,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   GetSmartNoteRequest request =
@@ -2357,7 +2453,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ConferenceRecordName parent = ConferenceRecordName.of("[CONFERENCE_RECORD]");
@@ -2390,7 +2486,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   String parent = ConferenceRecordName.of("[CONFERENCE_RECORD]").toString();
@@ -2420,7 +2516,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListSmartNotesRequest request =
@@ -2455,7 +2551,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListSmartNotesRequest request =
@@ -2480,8 +2576,15 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the set of smart notes from the conference record. By default, ordered by start time and
-   * in ascending order.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSmartNotes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ConferenceRecordsServiceSettings}.
+   *
+   * <p>Lists the set of smart notes from the conference record. By default, ordered by start time
+   * and in ascending order.
    *
    * <p>Sample code:
    *
@@ -2490,7 +2593,7 @@ public class ConferenceRecordsServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ConferenceRecordsServiceClient conferenceRecordsServiceClient =
    *     ConferenceRecordsServiceClient.create()) {
    *   ListSmartNotesRequest request =

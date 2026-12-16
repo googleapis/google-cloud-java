@@ -50,8 +50,9 @@ public interface ApiTracer {
 
   /**
    * Asks the underlying implementation to install itself as a thread local. This allows for interop
-   * between clients using gax and external resources to share the same implementation of the
-   * tracing. For example OpenCensus will install a thread local that can read by the GRPC.
+   * between clients using GAX and external resources to share the same tracing context. For
+   * example, an OpenTelemetry tracer can activate its span in the current context so downstream
+   * transports such as gRPC can propagate it.
    */
   default Scope inScope() {
     return () -> {
@@ -210,9 +211,9 @@ public interface ApiTracer {
   ;
 
   /**
-   * A context class to be used with {@link #inScope()} and a try-with-resources block. Closing a
-   * {@link Scope} removes any context that the underlying implementation might've set in {@link
-   * #inScope()}.
+   * A context class to be used with {@link ApiTracer#inScope()} and a try-with-resources block.
+   * Closing a {@link ApiTracer.Scope} removes any context that the underlying implementation
+   * might've set in {@link ApiTracer#inScope()}.
    */
   interface Scope extends AutoCloseable {
     @Override

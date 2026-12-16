@@ -1,0 +1,101 @@
+/*
+ * Copyright 2026 Google LLC
+ *
+ * Licensed under the Apache License, Version 2.0 (the "License");
+ * you may not use this file except in compliance with the License.
+ * You may obtain a copy of the License at
+ *
+ *       http://www.apache.org/licenses/LICENSE-2.0
+ *
+ * Unless required by applicable law or agreed to in writing, software
+ * distributed under the License is distributed on an "AS IS" BASIS,
+ * WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+ * See the License for the specific language governing permissions and
+ * limitations under the License.
+ */
+
+package com.google.cloud.translate.spi.v2;
+
+import static org.junit.Assert.assertEquals;
+
+import com.google.api.client.json.Json;
+import com.google.api.client.testing.http.MockHttpTransport;
+import com.google.api.client.testing.http.MockLowLevelHttpResponse;
+import com.google.auth.oauth2.AccessToken;
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.cloud.ServiceOptions;
+import com.google.cloud.http.HttpTransportOptions;
+import com.google.cloud.translate.TranslateOptions;
+import java.util.Collections;
+import org.junit.Test;
+
+public class HttpTranslateRpcTest {
+
+  @Test
+  public void request_defaultUniverseDomain_targetsGoogleapisHost() {
+    MockHttpTransport transport = mockTransport();
+    TranslateOptions options =
+        baseOptionsBuilder(transport, GoogleCredentials.create(new AccessToken("test-token", null)))
+            .build();
+    HttpTranslateRpc rpc = new HttpTranslateRpc(options);
+
+    rpc.detect(Collections.singletonList("hello"));
+
+    assertEquals(
+        "https://translation.googleapis.com/language/translate/v2/detect?q=hello",
+        transport.getLowLevelHttpRequest().getUrl());
+  }
+
+  @Test
+  public void request_explicitUniverseDomain_targetsConfiguredUniverseHost() {
+    MockHttpTransport transport = mockTransport();
+    GoogleCredentials credentials =
+        GoogleCredentials.newBuilder()
+            .setAccessToken(new AccessToken("test-token", null))
+            .setUniverseDomain("custom.example.com")
+            .build();
+    TranslateOptions options =
+        baseOptionsBuilder(transport, credentials).setUniverseDomain("custom.example.com").build();
+    HttpTranslateRpc rpc = new HttpTranslateRpc(options);
+
+    rpc.detect(Collections.singletonList("hello"));
+
+    assertEquals(
+        "https://translation.custom.example.com/language/translate/v2/detect?q=hello",
+        transport.getLowLevelHttpRequest().getUrl());
+  }
+
+  @Test
+  public void request_explicitCustomHost_targetsCustomHost() {
+    MockHttpTransport transport = mockTransport();
+    TranslateOptions options =
+        baseOptionsBuilder(transport, GoogleCredentials.create(new AccessToken("test-token", null)))
+            .setHost("https://override.example.com")
+            .build();
+    HttpTranslateRpc rpc = new HttpTranslateRpc(options);
+
+    rpc.detect(Collections.singletonList("hello"));
+
+    assertEquals(
+        "https://override.example.com/language/translate/v2/detect?q=hello",
+        transport.getLowLevelHttpRequest().getUrl());
+  }
+
+  private static MockHttpTransport mockTransport() {
+    return new MockHttpTransport.Builder()
+        .setLowLevelHttpResponse(
+            new MockLowLevelHttpResponse()
+                .setContentType(Json.MEDIA_TYPE)
+                .setContent("{\"data\":{}}"))
+        .build();
+  }
+
+  private static TranslateOptions.Builder baseOptionsBuilder(
+      MockHttpTransport transport, GoogleCredentials credentials) {
+    return TranslateOptions.newBuilder()
+        .setCredentials(credentials)
+        .setRetrySettings(ServiceOptions.getNoRetrySettings())
+        .setTransportOptions(
+            HttpTransportOptions.newBuilder().setHttpTransportFactory(() -> transport).build());
+  }
+}

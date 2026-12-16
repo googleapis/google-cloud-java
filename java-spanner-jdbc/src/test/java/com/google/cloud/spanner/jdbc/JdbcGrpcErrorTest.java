@@ -132,7 +132,8 @@ public class JdbcGrpcErrorTest {
       if (!(e.getErrorCode() == ErrorCode.FAILED_PRECONDITION
           && e.getMessage()
               .contains(
-                  "There is/are 1 connection(s) still open. Close all connections before calling closeSpanner()"))) {
+                  "There is/are 1 connection(s) still open. Close all connections before calling"
+                      + " closeSpanner()"))) {
         throw e;
       }
     }

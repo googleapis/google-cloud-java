@@ -430,7 +430,7 @@ class ITOtelGoldenMetrics {
           .isEqualTo("DEADLINE_EXCEEDED");
       assertThat(
               attributes.get(AttributeKey.stringKey(ObservabilityAttributes.ERROR_TYPE_ATTRIBUTE)))
-          .isEqualTo("DEADLINE_EXCEEDED");
+          .isEqualTo("CLIENT_TIMEOUT");
     }
   }
 
@@ -472,7 +472,7 @@ class ITOtelGoldenMetrics {
           .isEqualTo("DEADLINE_EXCEEDED");
       assertThat(
               attributes.get(AttributeKey.stringKey(ObservabilityAttributes.ERROR_TYPE_ATTRIBUTE)))
-          .isEqualTo("504");
+          .isEqualTo("CLIENT_TIMEOUT");
     }
   }
 

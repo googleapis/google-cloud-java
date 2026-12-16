@@ -11,5 +11,6 @@
   "repo_short": "java-network-security",
   "distribution_name": "com.google.cloud:google-cloud-network-security",
   "api_id": "networksecurity.googleapis.com",
-  "library_type": "GAPIC_AUTO"
+  "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://issuetracker.google.com/issues/new?component=1132189\u0026template=1639113"
 }

@@ -48,7 +48,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionalInventoryServiceClient regionalInventoryServiceClient =
  *     RegionalInventoryServiceClient.create()) {
  *   InsertRegionalInventoryRequest request =
@@ -132,8 +132,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RegionalInventoryServiceSettings to create(). For example:
@@ -145,13 +146,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionalInventoryServiceSettings regionalInventoryServiceSettings =
  *     RegionalInventoryServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RegionalInventoryServiceClient regionalInventoryServiceClient =
  *     RegionalInventoryServiceClient.create(regionalInventoryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionalInventoryServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -161,11 +165,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionalInventoryServiceSettings regionalInventoryServiceSettings =
  *     RegionalInventoryServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RegionalInventoryServiceClient regionalInventoryServiceClient =
  *     RegionalInventoryServiceClient.create(regionalInventoryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionalInventoryServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -176,11 +183,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RegionalInventoryServiceSettings regionalInventoryServiceSettings =
  *     RegionalInventoryServiceSettings.newHttpJsonBuilder().build();
  * RegionalInventoryServiceClient regionalInventoryServiceClient =
  *     RegionalInventoryServiceClient.create(regionalInventoryServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionalInventoryServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -253,7 +262,7 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionalInventoryServiceClient regionalInventoryServiceClient =
    *     RegionalInventoryServiceClient.create()) {
    *   ProductName parent = ProductName.of("[ACCOUNT]", "[PRODUCT]");
@@ -314,7 +323,7 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionalInventoryServiceClient regionalInventoryServiceClient =
    *     RegionalInventoryServiceClient.create()) {
    *   String parent = ProductName.of("[ACCOUNT]", "[PRODUCT]").toString();
@@ -372,7 +381,7 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionalInventoryServiceClient regionalInventoryServiceClient =
    *     RegionalInventoryServiceClient.create()) {
    *   ListRegionalInventoriesRequest request =
@@ -411,7 +420,7 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionalInventoryServiceClient regionalInventoryServiceClient =
    *     RegionalInventoryServiceClient.create()) {
    *   ListRegionalInventoriesRequest request =
@@ -436,7 +445,14 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the `RegionalInventory` resources for the given product in your merchant account. The
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRegionalInventories(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionalInventoryServiceSettings}.
+   *
+   * <p>Lists the `RegionalInventory` resources for the given product in your merchant account. The
    * response might contain fewer items than specified by `pageSize`. If `pageToken` was returned in
    * previous request, it can be used to obtain additional results.
    *
@@ -449,7 +465,7 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionalInventoryServiceClient regionalInventoryServiceClient =
    *     RegionalInventoryServiceClient.create()) {
    *   ListRegionalInventoriesRequest request =
@@ -497,7 +513,7 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionalInventoryServiceClient regionalInventoryServiceClient =
    *     RegionalInventoryServiceClient.create()) {
    *   InsertRegionalInventoryRequest request =
@@ -518,7 +534,14 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Inserts a `RegionalInventory` to a given product in your merchant account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code insertRegionalInventory(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionalInventoryServiceSettings}.
+   *
+   * <p>Inserts a `RegionalInventory` to a given product in your merchant account.
    *
    * <p>Replaces the full `RegionalInventory` resource if an entry with the same
    * [`region`][google.shopping.merchant.inventories.v1.RegionalInventory.region] already exists for
@@ -534,7 +557,7 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionalInventoryServiceClient regionalInventoryServiceClient =
    *     RegionalInventoryServiceClient.create()) {
    *   InsertRegionalInventoryRequest request =
@@ -568,7 +591,7 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionalInventoryServiceClient regionalInventoryServiceClient =
    *     RegionalInventoryServiceClient.create()) {
    *   RegionalInventoryName name = RegionalInventoryName.of("[ACCOUNT]", "[PRODUCT]", "[REGION]");
@@ -625,7 +648,7 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionalInventoryServiceClient regionalInventoryServiceClient =
    *     RegionalInventoryServiceClient.create()) {
    *   String name = RegionalInventoryName.of("[ACCOUNT]", "[PRODUCT]", "[REGION]").toString();
@@ -680,7 +703,7 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionalInventoryServiceClient regionalInventoryServiceClient =
    *     RegionalInventoryServiceClient.create()) {
    *   DeleteRegionalInventoryRequest request =
@@ -700,7 +723,14 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified `RegionalInventory` resource from the given product in your merchant
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteRegionalInventory(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionalInventoryServiceSettings}.
+   *
+   * <p>Deletes the specified `RegionalInventory` resource from the given product in your merchant
    * account. It might take up to an hour for the `RegionalInventory` to be deleted from the
    * specific product. Once you have received a successful delete response, wait for that period
    * before attempting a delete again.
@@ -712,7 +742,7 @@ public class RegionalInventoryServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionalInventoryServiceClient regionalInventoryServiceClient =
    *     RegionalInventoryServiceClient.create()) {
    *   DeleteRegionalInventoryRequest request =

@@ -196,7 +196,8 @@ class GrpcCallableFactoryTest {
       try {
         SpanName spanName = SpanName.of(GrpcCallableFactory.getApiTracerContext(descriptor));
         Truth.assertWithMessage(
-                "Invalid method descriptor should not have a valid span name: %s should not generate the spanName: %s",
+                "Invalid method descriptor should not have a valid span name: %s should not"
+                    + " generate the spanName: %s",
                 invalidName, spanName)
             .fail();
       } catch (IllegalArgumentException e) {

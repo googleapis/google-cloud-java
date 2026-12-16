@@ -3044,6 +3044,17 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
     /**
      * Use if signature version should be V2. This is the default if neither this or {@code
      * withV4Signature()} is called.
+     *
+     * <p>Warning: The legacy V2 signing process isn't considered secure and lacks the security
+     * protections of V4 signing. For stronger security, use the <a
+     * href="https://cloud.google.com/storage/docs/access-control/signed-urls">V4 signing
+     * process</a> via {@link #withV4Signature()} instead and migrate any existing V2 signed URL
+     * workflows to V4.
+     *
+     * @see <a href="https://cloud.google.com/storage/docs/authentication/canonical-requests">
+     *     Canonical Requests</a>
+     * @see <a href="https://cloud.google.com/storage/docs/access-control/signed-urls-v2">V2 Signing
+     *     Process</a>
      */
     @TransportCompatibility(Transport.HTTP)
     public static SignUrlOption withV2Signature() {
@@ -3155,10 +3166,11 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
     /**
      * Use if the URL should contain additional query parameters.
      *
-     * <p>Warning: For V2 Signed URLs, it is possible for query parameters to be altered after the
-     * URL has been signed, as the parameters are not used to compute the signature. The V4 signing
-     * method should be preferred when supplying additional query parameters, as the parameters
-     * cannot be added, removed, or otherwise altered after a V4 signature is generated.
+     * <p>Warning: The legacy V2 signing process isn't considered secure and lacks the security
+     * protections of V4 signing. For stronger security, use the <a
+     * href="https://cloud.google.com/storage/docs/access-control/signed-urls">V4 signing
+     * process</a> via {@link #withV4Signature()} instead and migrate any existing V2 signed URL
+     * workflows to V4.
      *
      * @see <a href="https://cloud.google.com/storage/docs/authentication/canonical-requests">
      *     Canonical Requests</a>
@@ -4785,6 +4797,12 @@ public interface Storage extends Service<StorageOptions>, AutoCloseable {
    *   <li>The credentials passed to {@link StorageOptions}
    *   <li>The default credentials, if no credentials were passed to {@link StorageOptions}
    * </ol>
+   *
+   * <p>Warning: By default, {@code signUrl} uses V2 signing. The legacy V2 signing process isn't
+   * considered secure and lacks the security protections of V4 signing. For stronger security, use
+   * the <a href="https://cloud.google.com/storage/docs/access-control/signed-urls">V4 signing
+   * process</a> via {@link SignUrlOption#withV4Signature()} instead and migrate any existing V2
+   * signed URL workflows to V4.
    *
    * <p>Example of creating a signed URL that is valid for 1 week, using the default credentials for
    * signing the URL, the default signing method (V2), and the default URL style (path-style):

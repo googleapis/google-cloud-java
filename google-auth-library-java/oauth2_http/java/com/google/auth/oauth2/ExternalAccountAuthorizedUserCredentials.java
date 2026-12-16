@@ -134,8 +134,8 @@ public class ExternalAccountAuthorizedUserCredentials extends GoogleCredentials 
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
-   * to {@see <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}.
+   * to <a
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param credentialsStream the stream with the credential definition
    * @return the credential defined by the credentialsStream
@@ -153,8 +153,8 @@ public class ExternalAccountAuthorizedUserCredentials extends GoogleCredentials 
    * external source for authentication to Google Cloud Platform, you must validate it before
    * providing it to any Google API or library. Providing an unvalidated credential configuration to
    * Google APIs can compromise the security of your systems and data. For more information, refer
-   * to {@see <a
-   * href="https://cloud.google.com/docs/authentication/external/externally-sourced-credentials">documentation</a>}.
+   * to <a
+   * href="https://docs.cloud.google.com/docs/authentication/client-libraries#external-credentials">documentation</a>.
    *
    * @param credentialsStream the stream with the credential definition
    * @param transportFactory the HTTP transport factory used to create the transport to get access
@@ -389,6 +389,7 @@ public class ExternalAccountAuthorizedUserCredentials extends GoogleCredentials 
             .create()
             .createRequestFactory()
             .buildPostRequest(new GenericUrl(tokenUrl), new UrlEncodedContent(tokenRequest));
+    request.setFollowRedirects(false);
     // Disable automatic logging by google-http-java-client to prevent leakage of sensitive tokens.
     // Client Library Debug Logging via LoggingUtils is used instead.
     request.setLoggingEnabled(false);

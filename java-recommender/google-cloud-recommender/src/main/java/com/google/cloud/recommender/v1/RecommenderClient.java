@@ -51,7 +51,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
  *   InsightName name =
  *       InsightName.ofProjectLocationInsightTypeInsightName(
@@ -328,8 +328,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of RecommenderSettings to
  * create(). For example:
@@ -341,12 +342,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RecommenderSettings recommenderSettings =
  *     RecommenderSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * RecommenderClient recommenderClient = RecommenderClient.create(recommenderSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * recommenderClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -356,10 +360,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RecommenderSettings recommenderSettings =
  *     RecommenderSettings.newBuilder().setEndpoint(myEndpoint).build();
  * RecommenderClient recommenderClient = RecommenderClient.create(recommenderSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * recommenderClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -370,9 +377,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * RecommenderSettings recommenderSettings = RecommenderSettings.newHttpJsonBuilder().build();
  * RecommenderClient recommenderClient = RecommenderClient.create(recommenderSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * recommenderClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -439,7 +448,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   InsightTypeName parent =
    *       InsightTypeName.ofProjectLocationInsightTypeName(
@@ -492,7 +501,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String parent =
    *       InsightTypeName.ofProjectLocationInsightTypeName(
@@ -543,7 +552,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListInsightsRequest request =
    *       ListInsightsRequest.newBuilder()
@@ -580,7 +589,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListInsightsRequest request =
    *       ListInsightsRequest.newBuilder()
@@ -607,7 +616,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists insights for the specified Cloud Resource. Requires the recommender.&#42;.list IAM
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listInsights(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Lists insights for the specified Cloud Resource. Requires the recommender.&#42;.list IAM
    * permission for the specified insight type.
    *
    * <p>Sample code:
@@ -617,7 +633,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListInsightsRequest request =
    *       ListInsightsRequest.newBuilder()
@@ -660,7 +676,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   InsightName name =
    *       InsightName.ofProjectLocationInsightTypeInsightName(
@@ -690,7 +706,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       InsightName.ofProjectLocationInsightTypeInsightName(
@@ -720,7 +736,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetInsightRequest request =
    *       GetInsightRequest.newBuilder()
@@ -742,8 +758,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the requested insight. Requires the recommender.&#42;.get IAM permission for the specified
-   * insight type.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInsight(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link RecommenderSettings}.
+   *
+   * <p>Gets the requested insight. Requires the recommender.&#42;.get IAM permission for the
+   * specified insight type.
    *
    * <p>Sample code:
    *
@@ -752,7 +774,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetInsightRequest request =
    *       GetInsightRequest.newBuilder()
@@ -787,7 +809,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   InsightName name =
    *       InsightName.ofProjectLocationInsightTypeInsightName(
@@ -831,7 +853,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       InsightName.ofProjectLocationInsightTypeInsightName(
@@ -876,7 +898,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkInsightAcceptedRequest request =
    *       MarkInsightAcceptedRequest.newBuilder()
@@ -900,9 +922,16 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks the Insight State as Accepted. Users can use this method to indicate to the Recommender
-   * API that they have applied some action based on the insight. This stops the insight content
-   * from being updated.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code markInsightAccepted(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Marks the Insight State as Accepted. Users can use this method to indicate to the
+   * Recommender API that they have applied some action based on the insight. This stops the insight
+   * content from being updated.
    *
    * <p>MarkInsightAccepted can be applied to insights in ACTIVE state. Requires the
    * recommender.&#42;.update IAM permission for the specified insight.
@@ -914,7 +943,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkInsightAcceptedRequest request =
    *       MarkInsightAcceptedRequest.newBuilder()
@@ -948,7 +977,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommenderName parent =
    *       RecommenderName.ofProjectLocationRecommenderName(
@@ -1002,7 +1031,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String parent =
    *       RecommenderName.ofProjectLocationRecommenderName(
@@ -1054,7 +1083,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommenderName parent =
    *       RecommenderName.ofProjectLocationRecommenderName(
@@ -1145,7 +1174,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String parent =
    *       RecommenderName.ofProjectLocationRecommenderName(
@@ -1233,7 +1262,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListRecommendationsRequest request =
    *       ListRecommendationsRequest.newBuilder()
@@ -1271,7 +1300,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListRecommendationsRequest request =
    *       ListRecommendationsRequest.newBuilder()
@@ -1299,8 +1328,15 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists recommendations for the specified Cloud Resource. Requires the recommender.&#42;.list IAM
-   * permission for the specified recommender.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listRecommendations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Lists recommendations for the specified Cloud Resource. Requires the recommender.&#42;.list
+   * IAM permission for the specified recommender.
    *
    * <p>Sample code:
    *
@@ -1309,7 +1345,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   ListRecommendationsRequest request =
    *       ListRecommendationsRequest.newBuilder()
@@ -1354,7 +1390,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommendationName name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1386,7 +1422,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1416,7 +1452,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetRecommendationRequest request =
    *       GetRecommendationRequest.newBuilder()
@@ -1438,7 +1474,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the requested recommendation. Requires the recommender.&#42;.get IAM permission for the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRecommendation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Gets the requested recommendation. Requires the recommender.&#42;.get IAM permission for the
    * specified recommender.
    *
    * <p>Sample code:
@@ -1448,7 +1491,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetRecommendationRequest request =
    *       GetRecommendationRequest.newBuilder()
@@ -1484,7 +1527,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationDismissedRequest request =
    *       MarkRecommendationDismissedRequest.newBuilder()
@@ -1508,7 +1551,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Mark the Recommendation State as Dismissed. Users can use this method to indicate to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * markRecommendationDismissed(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Mark the Recommendation State as Dismissed. Users can use this method to indicate to the
    * Recommender API that an ACTIVE recommendation has to be marked back as DISMISSED.
    *
    * <p>MarkRecommendationDismissed can be applied to recommendations in ACTIVE state.
@@ -1522,7 +1572,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationDismissedRequest request =
    *       MarkRecommendationDismissedRequest.newBuilder()
@@ -1563,7 +1613,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommendationName name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1612,7 +1662,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1662,7 +1712,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationClaimedRequest request =
    *       MarkRecommendationClaimedRequest.newBuilder()
@@ -1686,7 +1736,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks the Recommendation State as Claimed. Users can use this method to indicate to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * markRecommendationClaimed(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Marks the Recommendation State as Claimed. Users can use this method to indicate to the
    * Recommender API that they are starting to apply the recommendation themselves. This stops the
    * recommendation content from being updated. Associated insights are frozen and placed in the
    * ACCEPTED state.
@@ -1703,7 +1760,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationClaimedRequest request =
    *       MarkRecommendationClaimedRequest.newBuilder()
@@ -1745,7 +1802,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommendationName name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1794,7 +1851,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1844,7 +1901,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationSucceededRequest request =
    *       MarkRecommendationSucceededRequest.newBuilder()
@@ -1869,7 +1926,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks the Recommendation State as Succeeded. Users can use this method to indicate to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * markRecommendationSucceeded(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Marks the Recommendation State as Succeeded. Users can use this method to indicate to the
    * Recommender API that they have applied the recommendation themselves, and the operation was
    * successful. This stops the recommendation content from being updated. Associated insights are
    * frozen and placed in the ACCEPTED state.
@@ -1886,7 +1950,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationSucceededRequest request =
    *       MarkRecommendationSucceededRequest.newBuilder()
@@ -1928,7 +1992,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommendationName name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -1977,7 +2041,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       RecommendationName.ofProjectLocationRecommenderRecommendationName(
@@ -2027,7 +2091,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationFailedRequest request =
    *       MarkRecommendationFailedRequest.newBuilder()
@@ -2051,7 +2115,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Marks the Recommendation State as Failed. Users can use this method to indicate to the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * markRecommendationFailed(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Marks the Recommendation State as Failed. Users can use this method to indicate to the
    * Recommender API that they have applied the recommendation themselves, and the operation failed.
    * This stops the recommendation content from being updated. Associated insights are frozen and
    * placed in the ACCEPTED state.
@@ -2068,7 +2139,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   MarkRecommendationFailedRequest request =
    *       MarkRecommendationFailedRequest.newBuilder()
@@ -2103,7 +2174,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommenderConfigName name =
    *       RecommenderConfigName.ofProjectLocationRecommenderName(
@@ -2149,7 +2220,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       RecommenderConfigName.ofProjectLocationRecommenderName(
@@ -2194,7 +2265,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetRecommenderConfigRequest request =
    *       GetRecommenderConfigRequest.newBuilder()
@@ -2216,7 +2287,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the requested Recommender Config. There is only one instance of the config for each
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getRecommenderConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Gets the requested Recommender Config. There is only one instance of the config for each
    * Recommender.
    *
    * <p>Sample code:
@@ -2226,7 +2304,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetRecommenderConfigRequest request =
    *       GetRecommenderConfigRequest.newBuilder()
@@ -2258,7 +2336,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   RecommenderConfig recommenderConfig = RecommenderConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2292,7 +2370,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   UpdateRecommenderConfigRequest request =
    *       UpdateRecommenderConfigRequest.newBuilder()
@@ -2313,7 +2391,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a Recommender Config. This will create a new revision of the config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateRecommenderConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Updates a Recommender Config. This will create a new revision of the config.
    *
    * <p>Sample code:
    *
@@ -2322,7 +2407,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   UpdateRecommenderConfigRequest request =
    *       UpdateRecommenderConfigRequest.newBuilder()
@@ -2354,7 +2439,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   InsightTypeConfigName name =
    *       InsightTypeConfigName.ofProjectLocationInsightTypeName(
@@ -2400,7 +2485,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   String name =
    *       InsightTypeConfigName.ofProjectLocationInsightTypeName(
@@ -2445,7 +2530,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetInsightTypeConfigRequest request =
    *       GetInsightTypeConfigRequest.newBuilder()
@@ -2467,7 +2552,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the requested InsightTypeConfig. There is only one instance of the config for each
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getInsightTypeConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Gets the requested InsightTypeConfig. There is only one instance of the config for each
    * InsightType.
    *
    * <p>Sample code:
@@ -2477,7 +2569,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   GetInsightTypeConfigRequest request =
    *       GetInsightTypeConfigRequest.newBuilder()
@@ -2509,7 +2601,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   InsightTypeConfig insightTypeConfig = InsightTypeConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2543,7 +2635,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   UpdateInsightTypeConfigRequest request =
    *       UpdateInsightTypeConfigRequest.newBuilder()
@@ -2564,7 +2656,14 @@ public class RecommenderClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an InsightTypeConfig change. This will create a new revision of the config.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateInsightTypeConfig(...)}
+   * on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RecommenderSettings}.
+   *
+   * <p>Updates an InsightTypeConfig change. This will create a new revision of the config.
    *
    * <p>Sample code:
    *
@@ -2573,7 +2672,7 @@ public class RecommenderClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RecommenderClient recommenderClient = RecommenderClient.create()) {
    *   UpdateInsightTypeConfigRequest request =
    *       UpdateInsightTypeConfigRequest.newBuilder()

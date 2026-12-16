@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
  *   DiscoveredResourcesTopologyName name =
  *       DiscoveredResourcesTopologyName.of("[PROJECT]", "[LOCATION]");
@@ -203,8 +203,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of AppTopologySettings to
  * create(). For example:
@@ -216,12 +217,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * AppTopologySettings appTopologySettings =
  *     AppTopologySettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * AppTopologyClient appTopologyClient = AppTopologyClient.create(appTopologySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * appTopologyClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -231,10 +235,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * AppTopologySettings appTopologySettings =
  *     AppTopologySettings.newBuilder().setEndpoint(myEndpoint).build();
  * AppTopologyClient appTopologyClient = AppTopologyClient.create(appTopologySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * appTopologyClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -245,9 +252,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * AppTopologySettings appTopologySettings = AppTopologySettings.newHttpJsonBuilder().build();
  * AppTopologyClient appTopologyClient = AppTopologyClient.create(appTopologySettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * appTopologyClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -315,7 +324,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   DiscoveredResourcesTopologyName name =
    *       DiscoveredResourcesTopologyName.of("[PROJECT]", "[LOCATION]");
@@ -356,7 +365,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   String name = DiscoveredResourcesTopologyName.of("[PROJECT]", "[LOCATION]").toString();
    *   List<String> topologyDomains = new ArrayList<>();
@@ -396,7 +405,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   GenerateDiscoveredResourcesTopologyRequest request =
    *       GenerateDiscoveredResourcesTopologyRequest.newBuilder()
@@ -418,9 +427,16 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generate the topology for all resources in the given project. If the project represents an [app
-   * boundary](https://cloud.google.com/app-hub/docs/reference/rest/v1/Boundary), the topology is
-   * generated for all resources in the boundary.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code
+   * generateDiscoveredResourcesTopology(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AppTopologySettings}.
+   *
+   * <p>Generate the topology for all resources in the given project. If the project represents an
+   * [app boundary](https://cloud.google.com/app-hub/docs/reference/rest/v1/Boundary), the topology
+   * is generated for all resources in the boundary.
    *
    * <p>Sample code:
    *
@@ -429,7 +445,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   GenerateDiscoveredResourcesTopologyRequest request =
    *       GenerateDiscoveredResourcesTopologyRequest.newBuilder()
@@ -462,7 +478,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   SchemaName name = SchemaName.of("[PROJECT]", "[LOCATION]", "[DOMAIN]");
    *   Schema response = appTopologyClient.getSchema(name);
@@ -492,7 +508,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   String name = SchemaName.of("[PROJECT]", "[LOCATION]", "[DOMAIN]").toString();
    *   Schema response = appTopologyClient.getSchema(name);
@@ -521,7 +537,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   GetSchemaRequest request =
    *       GetSchemaRequest.newBuilder()
@@ -540,7 +556,13 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the schema for the specified topology domain. The schema defines the NodeTypes and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSchema(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AppTopologySettings}.
+   *
+   * <p>Retrieves the schema for the specified topology domain. The schema defines the NodeTypes and
    * EdgeTypes that are supported in GenerateDiscoveredResourcesTopology requests and responses for
    * a given domain.
    *
@@ -551,7 +573,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   GetSchemaRequest request =
    *       GetSchemaRequest.newBuilder()
@@ -579,7 +601,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   SchemaName name = SchemaName.of("[PROJECT]", "[LOCATION]", "[DOMAIN]");
    *   for (NodeType element : appTopologyClient.exploreSchema(name).iterateAll()) {
@@ -610,7 +632,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   String name = SchemaName.of("[PROJECT]", "[LOCATION]", "[DOMAIN]").toString();
    *   for (NodeType element : appTopologyClient.exploreSchema(name).iterateAll()) {
@@ -640,7 +662,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   ExploreSchemaRequest request =
    *       ExploreSchemaRequest.newBuilder()
@@ -675,7 +697,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   ExploreSchemaRequest request =
    *       ExploreSchemaRequest.newBuilder()
@@ -701,7 +723,14 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Explores the topology schema starting from given node types or label names up to a specified
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code exploreSchema(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AppTopologySettings}.
+   *
+   * <p>Explores the topology schema starting from given node types or label names up to a specified
    * hop depth.
    *
    * <p>Sample code:
@@ -711,7 +740,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   ExploreSchemaRequest request =
    *       ExploreSchemaRequest.newBuilder()
@@ -751,7 +780,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   DomainName name = DomainName.of("[PROJECT]", "[LOCATION]", "[DOMAIN]");
    *   Domain response = appTopologyClient.getDomain(name);
@@ -779,7 +808,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   String name = DomainName.of("[PROJECT]", "[LOCATION]", "[DOMAIN]").toString();
    *   Domain response = appTopologyClient.getDomain(name);
@@ -806,7 +835,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   GetDomainRequest request =
    *       GetDomainRequest.newBuilder()
@@ -825,7 +854,13 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves the specified topology domain.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDomain(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AppTopologySettings}.
+   *
+   * <p>Retrieves the specified topology domain.
    *
    * <p>Sample code:
    *
@@ -834,7 +869,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   GetDomainRequest request =
    *       GetDomainRequest.newBuilder()
@@ -862,7 +897,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (Domain element : appTopologyClient.listDomains(parent).iterateAll()) {
@@ -895,7 +930,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (Domain element : appTopologyClient.listDomains(parent).iterateAll()) {
@@ -925,7 +960,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   ListDomainsRequest request =
    *       ListDomainsRequest.newBuilder()
@@ -958,7 +993,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   ListDomainsRequest request =
    *       ListDomainsRequest.newBuilder()
@@ -981,7 +1016,14 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists the topology domains available in a specific location. Only `global` location is
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDomains(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AppTopologySettings}.
+   *
+   * <p>Lists the topology domains available in a specific location. Only `global` location is
    * supported.
    *
    * <p>Sample code:
@@ -991,7 +1033,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   ListDomainsRequest request =
    *       ListDomainsRequest.newBuilder()
@@ -1041,7 +1083,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1086,7 +1128,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1111,7 +1153,14 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link AppTopologySettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>This method lists locations based on the resource scope provided inthe
    * [ListLocationsRequest.name][google.cloud.location.ListLocationsRequest.name] field:
@@ -1132,7 +1181,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -1171,7 +1220,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = appTopologyClient.getLocation(request);
@@ -1187,7 +1236,13 @@ public class AppTopologyClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link AppTopologySettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -1196,7 +1251,7 @@ public class AppTopologyClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (AppTopologyClient appTopologyClient = AppTopologyClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = appTopologyClient.getLocationCallable().futureCall(request);

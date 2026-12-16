@@ -40,6 +40,8 @@ libraryDependencies += "com.google.cloud" % "google-cloud-bigquery-jdbc" % "LATE
 
 See the [Authentication][authentication] section in the base directory's README.
 
+For custom universe domain deployments, configure the target universe domain via the `universeDomain=<domain>` JDBC connection URL property, `DataSource.setUniverseDomain("<domain>")`, or the `GOOGLE_CLOUD_UNIVERSE_DOMAIN` environment variable (`GOOGLE_CLOUD_UNIVERSE_DOMAIN` configures client endpoints only and does not override credentials). Self-describing JSON credentials (Service Account JSON keys, External Account JSON files, and Application Default Credentials) always retain their own embedded `universe_domain`. When inline External Account / Workload Identity Federation (`OAuthType=4` with `BYOID_*` properties) is used without an explicit `BYOID_TokenUri`, the driver derives `https://sts.<universeDomain>/v1/token` when `universeDomain` is explicitly set (otherwise defaulting to `https://sts.googleapis.com/v1/token`).
+
 ## Authorization
 
 The client application making API calls must be granted [authorization scopes][auth-scopes] required for the desired BigQuery JDBC APIs, and the authenticated principal must have the [IAM role(s)][predefined-iam-roles] required to access GCP resources using the BigQuery JDBC API calls.
@@ -87,11 +89,23 @@ variable > JDBC connection property.
 Due to its global nature, client-side usage telemetry connection properties
 exhibit the following lifecycle behaviors:
 
-* Opt-Out Control: If client-side usage telemetry is disabled at any point using
-a connection property (`EnableDiagnosticTelemetry=0`), environment variable,
-or system property, the service immediately shuts down and remains permanently
-off for the remainder of the JVM lifecycle. It will only restart when
-the JVM restarts.
+* Opt-Out Control: Once the effective telemetry setting (resolved with the
+priority above; within connection-level sources—URL, `Properties`, and
+`DataSource` setters—an explicit opt-out takes precedence) evaluates to
+disabled, the service immediately shuts down without flushing buffered metrics
+and remains permanently off for the remainder of the JVM lifecycle. It will
+only restart when the JVM restarts.
+* Automatic Suppression: Diagnostic telemetry is automatically and permanently
+disabled for the remainder of the JVM lifecycle if any connection configures a
+non-default `universeDomain` (via connection property, `DataSource` setter,
+`GOOGLE_CLOUD_UNIVERSE_DOMAIN`, or credential universe), `EndpointOverrides`,
+or `PrivateServiceConnectUris`.
+* Proxy and SSL TrustStore Propagation: Diagnostic telemetry reuses the
+connection's HTTP proxy (`ProxyHost`/`ProxyPort`/`ProxyUid`/`ProxyPwd`) and
+`SSLTrustStore` transport profile. If a subsequent established connection in
+the same JVM uses a conflicting proxy or SSL TrustStore profile, telemetry
+shuts down without flushing and remains permanently off for the remainder of
+the JVM lifecycle.
 
 #### Configuration Keys
 

@@ -47,7 +47,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (ReferenceListServiceClient referenceListServiceClient =
  *     ReferenceListServiceClient.create()) {
  *   ReferenceListName name =
@@ -162,8 +162,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of ReferenceListServiceSettings
  * to create(). For example:
@@ -175,13 +176,16 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * ReferenceListServiceSettings referenceListServiceSettings =
  *     ReferenceListServiceSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * ReferenceListServiceClient referenceListServiceClient =
  *     ReferenceListServiceClient.create(referenceListServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * referenceListServiceClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -191,11 +195,14 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * ReferenceListServiceSettings referenceListServiceSettings =
  *     ReferenceListServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
  * ReferenceListServiceClient referenceListServiceClient =
  *     ReferenceListServiceClient.create(referenceListServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * referenceListServiceClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -206,11 +213,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * ReferenceListServiceSettings referenceListServiceSettings =
  *     ReferenceListServiceSettings.newHttpJsonBuilder().build();
  * ReferenceListServiceClient referenceListServiceClient =
  *     ReferenceListServiceClient.create(referenceListServiceSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * referenceListServiceClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -277,7 +286,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   ReferenceListName name =
@@ -307,7 +316,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   String name =
@@ -337,7 +346,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   GetReferenceListRequest request =
@@ -360,7 +369,14 @@ public class ReferenceListServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a single reference list.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getReferenceList(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReferenceListServiceSettings}.
+   *
+   * <p>Gets a single reference list.
    *
    * <p>Sample code:
    *
@@ -369,7 +385,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   GetReferenceListRequest request =
@@ -401,7 +417,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -435,7 +451,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -467,7 +483,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   ListReferenceListsRequest request =
@@ -503,7 +519,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   ListReferenceListsRequest request =
@@ -529,7 +545,14 @@ public class ReferenceListServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists a collection of reference lists.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listReferenceLists(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReferenceListServiceSettings}.
+   *
+   * <p>Lists a collection of reference lists.
    *
    * <p>Sample code:
    *
@@ -538,7 +561,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   ListReferenceListsRequest request =
@@ -580,7 +603,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   InstanceName parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]");
@@ -622,7 +645,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   String parent = InstanceName.of("[PROJECT]", "[LOCATION]", "[INSTANCE]").toString();
@@ -664,7 +687,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   CreateReferenceListRequest request =
@@ -686,7 +709,14 @@ public class ReferenceListServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new reference list.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createReferenceList(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReferenceListServiceSettings}.
+   *
+   * <p>Creates a new reference list.
    *
    * <p>Sample code:
    *
@@ -695,7 +725,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   CreateReferenceListRequest request =
@@ -727,7 +757,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   ReferenceList referenceList = ReferenceList.newBuilder().build();
@@ -767,7 +797,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   UpdateReferenceListRequest request =
@@ -788,7 +818,14 @@ public class ReferenceListServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an existing reference list.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateReferenceList(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReferenceListServiceSettings}.
+   *
+   * <p>Updates an existing reference list.
    *
    * <p>Sample code:
    *
@@ -797,7 +834,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   UpdateReferenceListRequest request =
@@ -828,7 +865,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   VerifyReferenceListRequest request =
@@ -851,7 +888,14 @@ public class ReferenceListServiceClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * VerifyReferenceList validates list content and returns line errors, if any.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code verifyReferenceList(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link ReferenceListServiceSettings}.
+   *
+   * <p>VerifyReferenceList validates list content and returns line errors, if any.
    *
    * <p>Sample code:
    *
@@ -860,7 +904,7 @@ public class ReferenceListServiceClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (ReferenceListServiceClient referenceListServiceClient =
    *     ReferenceListServiceClient.create()) {
    *   VerifyReferenceListRequest request =

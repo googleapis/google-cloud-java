@@ -19,7 +19,6 @@ package com.google.cloud.functions.v2beta.samples;
 // [START cloudfunctions_v2beta_generated_FunctionService_Create_SetEndpoint_sync]
 import com.google.cloud.functions.v2beta.FunctionServiceClient;
 import com.google.cloud.functions.v2beta.FunctionServiceSettings;
-import com.google.cloud.functions.v2beta.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,11 +31,14 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     FunctionServiceSettings functionServiceSettings =
         FunctionServiceSettings.newBuilder().setEndpoint(myEndpoint).build();
     FunctionServiceClient functionServiceClient =
         FunctionServiceClient.create(functionServiceSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    functionServiceClient.close();
   }
 }
 // [END cloudfunctions_v2beta_generated_FunctionService_Create_SetEndpoint_sync]

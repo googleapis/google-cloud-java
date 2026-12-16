@@ -58,7 +58,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
  *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
  *   Asset asset = Asset.newBuilder().build();
@@ -161,7 +161,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAssetAsync(DeleteAssetRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAssetAsync(AssetName name)
  *           <li><p> deleteAssetAsync(String name)
@@ -275,7 +275,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createIndexAsync(CreateIndexRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createIndexAsync(CorpusName parent, Index index, String indexId)
  *           <li><p> createIndexAsync(String parent, Index index, String indexId)
@@ -295,7 +295,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateIndexAsync(UpdateIndexRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateIndexAsync(Index index, FieldMask updateMask)
  *      </ul>
@@ -353,7 +353,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteIndexAsync(DeleteIndexRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteIndexAsync(IndexName name)
  *           <li><p> deleteIndexAsync(String name)
@@ -373,7 +373,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCorpusAsync(CreateCorpusRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCorpusAsync(String parent, Corpus corpus)
  *      </ul>
@@ -948,7 +948,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createIndexEndpointAsync(CreateIndexEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createIndexEndpointAsync(LocationName parent, IndexEndpoint indexEndpoint, String indexEndpointId)
  *           <li><p> createIndexEndpointAsync(String parent, IndexEndpoint indexEndpoint, String indexEndpointId)
@@ -1007,7 +1007,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> updateIndexEndpointAsync(UpdateIndexEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> updateIndexEndpointAsync(IndexEndpoint indexEndpoint, FieldMask updateMask)
  *      </ul>
@@ -1026,7 +1026,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteIndexEndpointAsync(DeleteIndexEndpointRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteIndexEndpointAsync(IndexEndpointName name)
  *           <li><p> deleteIndexEndpointAsync(String name)
@@ -1076,7 +1076,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> createCollectionAsync(CreateCollectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> createCollectionAsync(CorpusName parent, Collection collection, String collectionId)
  *           <li><p> createCollectionAsync(String parent, Collection collection, String collectionId)
@@ -1096,7 +1096,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteCollectionAsync(DeleteCollectionRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteCollectionAsync(CollectionName name)
  *           <li><p> deleteCollectionAsync(String name)
@@ -1255,8 +1255,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of WarehouseSettings to create().
  * For example:
@@ -1268,12 +1269,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * WarehouseSettings warehouseSettings =
  *     WarehouseSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * WarehouseClient warehouseClient = WarehouseClient.create(warehouseSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * warehouseClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -1283,10 +1287,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * WarehouseSettings warehouseSettings =
  *     WarehouseSettings.newBuilder().setEndpoint(myEndpoint).build();
  * WarehouseClient warehouseClient = WarehouseClient.create(warehouseSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * warehouseClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -1297,9 +1304,11 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * WarehouseSettings warehouseSettings = WarehouseSettings.newHttpJsonBuilder().build();
  * WarehouseClient warehouseClient = WarehouseClient.create(warehouseSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * warehouseClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -1389,7 +1398,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   Asset asset = Asset.newBuilder().build();
@@ -1429,7 +1438,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   Asset asset = Asset.newBuilder().build();
@@ -1469,7 +1478,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateAssetRequest request =
    *       CreateAssetRequest.newBuilder()
@@ -1490,7 +1499,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an asset inside corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAsset(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Creates an asset inside corpus.
    *
    * <p>Sample code:
    *
@@ -1499,7 +1514,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateAssetRequest request =
    *       CreateAssetRequest.newBuilder()
@@ -1528,7 +1543,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   Asset asset = Asset.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -1559,7 +1574,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateAssetRequest request =
    *       UpdateAssetRequest.newBuilder()
@@ -1579,7 +1594,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an asset inside corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAsset(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Updates an asset inside corpus.
    *
    * <p>Sample code:
    *
@@ -1588,7 +1609,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateAssetRequest request =
    *       UpdateAssetRequest.newBuilder()
@@ -1616,7 +1637,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AssetName name = AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]");
    *   Asset response = warehouseClient.getAsset(name);
@@ -1644,7 +1665,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]").toString();
@@ -1672,7 +1693,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetAssetRequest request =
    *       GetAssetRequest.newBuilder()
@@ -1692,7 +1713,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reads an asset inside corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAsset(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Reads an asset inside corpus.
    *
    * <p>Sample code:
    *
@@ -1701,7 +1728,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetAssetRequest request =
    *       GetAssetRequest.newBuilder()
@@ -1729,7 +1756,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   for (Asset element : warehouseClient.listAssets(parent).iterateAll()) {
@@ -1759,7 +1786,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   for (Asset element : warehouseClient.listAssets(parent).iterateAll()) {
@@ -1788,7 +1815,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -1821,7 +1848,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -1844,7 +1871,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists an list of assets inside corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAssets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Lists an list of assets inside corpus.
    *
    * <p>Sample code:
    *
@@ -1853,7 +1887,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListAssetsRequest request =
    *       ListAssetsRequest.newBuilder()
@@ -1885,6 +1919,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Deletes asset inside corpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1892,7 +1936,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AssetName name = AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]");
    *   warehouseClient.deleteAssetAsync(name).get();
@@ -1901,7 +1945,6 @@ public class WarehouseClient implements BackgroundResource {
    *
    * @param name Required. The name of the asset to delete. Format:
    *     `projects/{project_number}/locations/{location}/corpora/{corpus}/assets/{asset}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteAssetMetadata> deleteAssetAsync(
       @Nullable AssetName name) {
@@ -1914,6 +1957,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Deletes asset inside corpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1921,7 +1974,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]").toString();
@@ -1931,7 +1984,6 @@ public class WarehouseClient implements BackgroundResource {
    *
    * @param name Required. The name of the asset to delete. Format:
    *     `projects/{project_number}/locations/{location}/corpora/{corpus}/assets/{asset}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteAssetMetadata> deleteAssetAsync(String name) {
     DeleteAssetRequest request = DeleteAssetRequest.newBuilder().setName(name).build();
@@ -1942,6 +1994,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Deletes asset inside corpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -1949,7 +2011,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -1961,7 +2023,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteAssetMetadata> deleteAssetAsync(
       DeleteAssetRequest request) {
@@ -1970,7 +2031,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes asset inside corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAssetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes asset inside corpus.
    *
    * <p>Sample code:
    *
@@ -1979,7 +2049,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -2000,7 +2070,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes asset inside corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAssetAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Deletes asset inside corpus.
    *
    * <p>Sample code:
    *
@@ -2009,7 +2087,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteAssetRequest request =
    *       DeleteAssetRequest.newBuilder()
@@ -2036,6 +2114,16 @@ public class WarehouseClient implements BackgroundResource {
    * to show "Include Google-provided role grants", search for "Cloud Vision AI Service Agent") and
    * grant the read access of the cloud storage files to that service account.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2043,7 +2131,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UploadAssetRequest request =
    *       UploadAssetRequest.newBuilder()
@@ -2056,7 +2144,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UploadAssetResponse, UploadAssetMetadata> uploadAssetAsync(
       UploadAssetRequest request) {
@@ -2065,13 +2152,22 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Upload asset by specifing the asset Cloud Storage uri. For video warehouse, it requires users
-   * who call this API have read access to the cloud storage file. Once it is uploaded, it can be
-   * retrieved by GenerateRetrievalUrl API which by default, only can retrieve cloud storage files
-   * from the same project of the warehouse. To allow retrieval cloud storage files that are in a
-   * separate project, it requires to find the vision ai service account (Go to IAM, check checkbox
-   * to show "Include Google-provided role grants", search for "Cloud Vision AI Service Agent") and
-   * grant the read access of the cloud storage files to that service account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code uploadAssetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Upload asset by specifing the asset Cloud Storage uri. For video warehouse, it requires
+   * users who call this API have read access to the cloud storage file. Once it is uploaded, it can
+   * be retrieved by GenerateRetrievalUrl API which by default, only can retrieve cloud storage
+   * files from the same project of the warehouse. To allow retrieval cloud storage files that are
+   * in a separate project, it requires to find the vision ai service account (Go to IAM, check
+   * checkbox to show "Include Google-provided role grants", search for "Cloud Vision AI Service
+   * Agent") and grant the read access of the cloud storage files to that service account.
    *
    * <p>Sample code:
    *
@@ -2080,7 +2176,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UploadAssetRequest request =
    *       UploadAssetRequest.newBuilder()
@@ -2102,13 +2198,21 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Upload asset by specifing the asset Cloud Storage uri. For video warehouse, it requires users
-   * who call this API have read access to the cloud storage file. Once it is uploaded, it can be
-   * retrieved by GenerateRetrievalUrl API which by default, only can retrieve cloud storage files
-   * from the same project of the warehouse. To allow retrieval cloud storage files that are in a
-   * separate project, it requires to find the vision ai service account (Go to IAM, check checkbox
-   * to show "Include Google-provided role grants", search for "Cloud Vision AI Service Agent") and
-   * grant the read access of the cloud storage files to that service account.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code uploadAssetAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Upload asset by specifing the asset Cloud Storage uri. For video warehouse, it requires
+   * users who call this API have read access to the cloud storage file. Once it is uploaded, it can
+   * be retrieved by GenerateRetrievalUrl API which by default, only can retrieve cloud storage
+   * files from the same project of the warehouse. To allow retrieval cloud storage files that are
+   * in a separate project, it requires to find the vision ai service account (Go to IAM, check
+   * checkbox to show "Include Google-provided role grants", search for "Cloud Vision AI Service
+   * Agent") and grant the read access of the cloud storage files to that service account.
    *
    * <p>Sample code:
    *
@@ -2117,7 +2221,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UploadAssetRequest request =
    *       UploadAssetRequest.newBuilder()
@@ -2147,7 +2251,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GenerateRetrievalUrlRequest request =
    *       GenerateRetrievalUrlRequest.newBuilder()
@@ -2168,7 +2272,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates a signed url for downloading the asset. For video warehouse, please see comment of
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateRetrievalUrl(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Generates a signed url for downloading the asset. For video warehouse, please see comment of
    * UploadAsset about how to allow retrieval of cloud storage files in a different project.
    *
    * <p>Sample code:
@@ -2178,7 +2289,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GenerateRetrievalUrlRequest request =
    *       GenerateRetrievalUrlRequest.newBuilder()
@@ -2201,6 +2312,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Analyze asset to power search capability.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2208,7 +2329,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnalyzeAssetRequest request =
    *       AnalyzeAssetRequest.newBuilder()
@@ -2220,7 +2341,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AnalyzeAssetResponse, AnalyzeAssetMetadata> analyzeAssetAsync(
       AnalyzeAssetRequest request) {
@@ -2229,7 +2349,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Analyze asset to power search capability.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code analyzeAssetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Analyze asset to power search capability.
    *
    * <p>Sample code:
    *
@@ -2238,7 +2367,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnalyzeAssetRequest request =
    *       AnalyzeAssetRequest.newBuilder()
@@ -2259,7 +2388,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Analyze asset to power search capability.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code analyzeAssetAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Analyze asset to power search capability.
    *
    * <p>Sample code:
    *
@@ -2268,7 +2405,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnalyzeAssetRequest request =
    *       AnalyzeAssetRequest.newBuilder()
@@ -2289,6 +2426,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Index one asset for search. Supported corpus type: Corpus.Type.VIDEO_ON_DEMAND
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2296,7 +2443,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexAssetRequest request =
    *       IndexAssetRequest.newBuilder()
@@ -2310,7 +2457,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IndexAssetResponse, IndexAssetMetadata> indexAssetAsync(
       IndexAssetRequest request) {
@@ -2319,7 +2465,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Index one asset for search. Supported corpus type: Corpus.Type.VIDEO_ON_DEMAND
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code indexAssetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Index one asset for search. Supported corpus type: Corpus.Type.VIDEO_ON_DEMAND
    *
    * <p>Sample code:
    *
@@ -2328,7 +2483,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexAssetRequest request =
    *       IndexAssetRequest.newBuilder()
@@ -2351,7 +2506,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Index one asset for search. Supported corpus type: Corpus.Type.VIDEO_ON_DEMAND
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code indexAssetAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Index one asset for search. Supported corpus type: Corpus.Type.VIDEO_ON_DEMAND
    *
    * <p>Sample code:
    *
@@ -2360,7 +2523,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexAssetRequest request =
    *       IndexAssetRequest.newBuilder()
@@ -2383,6 +2546,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Remove one asset's index data for search. Supported corpus type: Corpus.Type.VIDEO_ON_DEMAND
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2390,7 +2563,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   RemoveIndexAssetRequest request =
    *       RemoveIndexAssetRequest.newBuilder()
@@ -2404,7 +2577,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<RemoveIndexAssetResponse, RemoveIndexAssetMetadata>
       removeIndexAssetAsync(RemoveIndexAssetRequest request) {
@@ -2413,7 +2585,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Remove one asset's index data for search. Supported corpus type: Corpus.Type.VIDEO_ON_DEMAND
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code removeIndexAssetAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Remove one asset's index data for search. Supported corpus type: Corpus.Type.VIDEO_ON_DEMAND
    *
    * <p>Sample code:
    *
@@ -2422,7 +2603,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   RemoveIndexAssetRequest request =
    *       RemoveIndexAssetRequest.newBuilder()
@@ -2446,7 +2627,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Remove one asset's index data for search. Supported corpus type: Corpus.Type.VIDEO_ON_DEMAND
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code removeIndexAssetAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Remove one asset's index data for search. Supported corpus type: Corpus.Type.VIDEO_ON_DEMAND
    *
    * <p>Sample code:
    *
@@ -2455,7 +2644,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   RemoveIndexAssetRequest request =
    *       RemoveIndexAssetRequest.newBuilder()
@@ -2485,7 +2674,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexName index = IndexName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[INDEX]");
    *   for (IndexedAsset element : warehouseClient.viewIndexedAssets(index).iterateAll()) {
@@ -2517,7 +2706,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String index =
    *       IndexName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[INDEX]").toString();
@@ -2548,7 +2737,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ViewIndexedAssetsRequest request =
    *       ViewIndexedAssetsRequest.newBuilder()
@@ -2582,7 +2771,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ViewIndexedAssetsRequest request =
    *       ViewIndexedAssetsRequest.newBuilder()
@@ -2608,7 +2797,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists assets inside an index.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code viewIndexedAssets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Lists assets inside an index.
    *
    * <p>Sample code:
    *
@@ -2617,7 +2813,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ViewIndexedAssetsRequest request =
    *       ViewIndexedAssetsRequest.newBuilder()
@@ -2652,6 +2848,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Creates an Index under the corpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2659,7 +2865,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   Index index = Index.newBuilder().build();
@@ -2676,7 +2882,6 @@ public class WarehouseClient implements BackgroundResource {
    *     index. If the user does not specify this value, it will be generated by system.
    *     <p>This value should be up to 63 characters, and valid characters are /[a-z][0-9]-/. The
    *     first character must be a letter, the last could be a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Index, CreateIndexMetadata> createIndexAsync(
       @Nullable CorpusName parent, Index index, String indexId) {
@@ -2693,6 +2898,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Creates an Index under the corpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2700,7 +2915,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   Index index = Index.newBuilder().build();
@@ -2717,7 +2932,6 @@ public class WarehouseClient implements BackgroundResource {
    *     index. If the user does not specify this value, it will be generated by system.
    *     <p>This value should be up to 63 characters, and valid characters are /[a-z][0-9]-/. The
    *     first character must be a letter, the last could be a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Index, CreateIndexMetadata> createIndexAsync(
       String parent, Index index, String indexId) {
@@ -2734,6 +2948,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Creates an Index under the corpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2741,7 +2965,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateIndexRequest request =
    *       CreateIndexRequest.newBuilder()
@@ -2754,7 +2978,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Index, CreateIndexMetadata> createIndexAsync(
       CreateIndexRequest request) {
@@ -2763,7 +2986,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an Index under the corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createIndexAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an Index under the corpus.
    *
    * <p>Sample code:
    *
@@ -2772,7 +3004,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateIndexRequest request =
    *       CreateIndexRequest.newBuilder()
@@ -2794,7 +3026,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an Index under the corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createIndexAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Creates an Index under the corpus.
    *
    * <p>Sample code:
    *
@@ -2803,7 +3043,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateIndexRequest request =
    *       CreateIndexRequest.newBuilder()
@@ -2826,6 +3066,16 @@ public class WarehouseClient implements BackgroundResource {
    * Updates an Index under the corpus. Users can perform a metadata-only update or trigger a full
    * index rebuild with different update_mask values.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2833,7 +3083,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   Index index = Index.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -2847,7 +3097,6 @@ public class WarehouseClient implements BackgroundResource {
    *     resource, not the full request. A field of the resource will be overwritten if it is in the
    *     mask. Empty field mask is not allowed. If the mask is "&#42;", it triggers a full update of
    *     the index, and also a whole rebuild of index data.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Index, UpdateIndexMetadata> updateIndexAsync(
       Index index, FieldMask updateMask) {
@@ -2861,6 +3110,16 @@ public class WarehouseClient implements BackgroundResource {
    * Updates an Index under the corpus. Users can perform a metadata-only update or trigger a full
    * index rebuild with different update_mask values.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -2868,7 +3127,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateIndexRequest request =
    *       UpdateIndexRequest.newBuilder()
@@ -2880,7 +3139,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Index, UpdateIndexMetadata> updateIndexAsync(
       UpdateIndexRequest request) {
@@ -2889,8 +3147,17 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an Index under the corpus. Users can perform a metadata-only update or trigger a full
-   * index rebuild with different update_mask values.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateIndexAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an Index under the corpus. Users can perform a metadata-only update or trigger a
+   * full index rebuild with different update_mask values.
    *
    * <p>Sample code:
    *
@@ -2899,7 +3166,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateIndexRequest request =
    *       UpdateIndexRequest.newBuilder()
@@ -2920,8 +3187,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an Index under the corpus. Users can perform a metadata-only update or trigger a full
-   * index rebuild with different update_mask values.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateIndexAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Updates an Index under the corpus. Users can perform a metadata-only update or trigger a
+   * full index rebuild with different update_mask values.
    *
    * <p>Sample code:
    *
@@ -2930,7 +3205,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateIndexRequest request =
    *       UpdateIndexRequest.newBuilder()
@@ -2958,7 +3233,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexName name = IndexName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[INDEX]");
    *   Index response = warehouseClient.getIndex(name);
@@ -2986,7 +3261,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       IndexName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[INDEX]").toString();
@@ -3014,7 +3289,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetIndexRequest request =
    *       GetIndexRequest.newBuilder()
@@ -3034,7 +3309,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets the details of a single Index under a Corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIndex(...)} on this client
+   * and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Gets the details of a single Index under a Corpus.
    *
    * <p>Sample code:
    *
@@ -3043,7 +3324,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetIndexRequest request =
    *       GetIndexRequest.newBuilder()
@@ -3071,7 +3352,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   for (Index element : warehouseClient.listIndexes(parent).iterateAll()) {
@@ -3103,7 +3384,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   for (Index element : warehouseClient.listIndexes(parent).iterateAll()) {
@@ -3132,7 +3413,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListIndexesRequest request =
    *       ListIndexesRequest.newBuilder()
@@ -3164,7 +3445,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListIndexesRequest request =
    *       ListIndexesRequest.newBuilder()
@@ -3187,7 +3468,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * List all Indexes in a given Corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIndexes(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>List all Indexes in a given Corpus.
    *
    * <p>Sample code:
    *
@@ -3196,7 +3484,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListIndexesRequest request =
    *       ListIndexesRequest.newBuilder()
@@ -3228,6 +3516,16 @@ public class WarehouseClient implements BackgroundResource {
    * Delete a single Index. In order to delete an index, the caller must make sure that it is not
    * deployed to any index endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3235,7 +3533,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexName name = IndexName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[INDEX]");
    *   warehouseClient.deleteIndexAsync(name).get();
@@ -3244,7 +3542,6 @@ public class WarehouseClient implements BackgroundResource {
    *
    * @param name Required. The name of the index to delete. Format:
    *     `projects/{project_number}/locations/{location}/corpora/{corpus}/indexes/{index}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteIndexMetadata> deleteIndexAsync(
       @Nullable IndexName name) {
@@ -3258,6 +3555,16 @@ public class WarehouseClient implements BackgroundResource {
    * Delete a single Index. In order to delete an index, the caller must make sure that it is not
    * deployed to any index endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3265,7 +3572,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       IndexName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[INDEX]").toString();
@@ -3275,7 +3582,6 @@ public class WarehouseClient implements BackgroundResource {
    *
    * @param name Required. The name of the index to delete. Format:
    *     `projects/{project_number}/locations/{location}/corpora/{corpus}/indexes/{index}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteIndexMetadata> deleteIndexAsync(String name) {
     DeleteIndexRequest request = DeleteIndexRequest.newBuilder().setName(name).build();
@@ -3287,6 +3593,16 @@ public class WarehouseClient implements BackgroundResource {
    * Delete a single Index. In order to delete an index, the caller must make sure that it is not
    * deployed to any index endpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3294,7 +3610,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteIndexRequest request =
    *       DeleteIndexRequest.newBuilder()
@@ -3306,7 +3622,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteIndexMetadata> deleteIndexAsync(
       DeleteIndexRequest request) {
@@ -3315,7 +3630,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single Index. In order to delete an index, the caller must make sure that it is not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteIndexAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Delete a single Index. In order to delete an index, the caller must make sure that it is not
    * deployed to any index endpoint.
    *
    * <p>Sample code:
@@ -3325,7 +3649,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteIndexRequest request =
    *       DeleteIndexRequest.newBuilder()
@@ -3346,7 +3670,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Delete a single Index. In order to delete an index, the caller must make sure that it is not
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteIndexAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Delete a single Index. In order to delete an index, the caller must make sure that it is not
    * deployed to any index endpoint.
    *
    * <p>Sample code:
@@ -3356,7 +3688,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteIndexRequest request =
    *       DeleteIndexRequest.newBuilder()
@@ -3377,6 +3709,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Creates a corpus inside a project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3384,7 +3726,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = "parent-995424086";
    *   Corpus corpus = Corpus.newBuilder().build();
@@ -3394,7 +3736,6 @@ public class WarehouseClient implements BackgroundResource {
    *
    * @param parent Required. Form: `projects/{project_number}/locations/{location_id}`
    * @param corpus Required. The corpus to be created.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Corpus, CreateCorpusMetadata> createCorpusAsync(
       String parent, Corpus corpus) {
@@ -3407,6 +3748,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Creates a corpus inside a project.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3414,7 +3765,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateCorpusRequest request =
    *       CreateCorpusRequest.newBuilder()
@@ -3426,7 +3777,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Corpus, CreateCorpusMetadata> createCorpusAsync(
       CreateCorpusRequest request) {
@@ -3435,7 +3785,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a corpus inside a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCorpusAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a corpus inside a project.
    *
    * <p>Sample code:
    *
@@ -3444,7 +3803,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateCorpusRequest request =
    *       CreateCorpusRequest.newBuilder()
@@ -3465,7 +3824,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a corpus inside a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCorpusAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Creates a corpus inside a project.
    *
    * <p>Sample code:
    *
@@ -3474,7 +3841,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateCorpusRequest request =
    *       CreateCorpusRequest.newBuilder()
@@ -3502,7 +3869,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName name = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   Corpus response = warehouseClient.getCorpus(name);
@@ -3529,7 +3896,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   Corpus response = warehouseClient.getCorpus(name);
@@ -3555,7 +3922,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetCorpusRequest request =
    *       GetCorpusRequest.newBuilder()
@@ -3574,7 +3941,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets corpus details inside a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCorpus(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Gets corpus details inside a project.
    *
    * <p>Sample code:
    *
@@ -3583,7 +3956,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetCorpusRequest request =
    *       GetCorpusRequest.newBuilder()
@@ -3610,7 +3983,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   Corpus corpus = Corpus.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -3639,7 +4012,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateCorpusRequest request =
    *       UpdateCorpusRequest.newBuilder()
@@ -3659,7 +4032,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a corpus in a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCorpus(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Updates a corpus in a project.
    *
    * <p>Sample code:
    *
@@ -3668,7 +4047,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateCorpusRequest request =
    *       UpdateCorpusRequest.newBuilder()
@@ -3696,7 +4075,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = "parent-995424086";
    *   for (Corpus element : warehouseClient.listCorpora(parent).iterateAll()) {
@@ -3724,7 +4103,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListCorporaRequest request =
    *       ListCorporaRequest.newBuilder()
@@ -3757,7 +4136,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListCorporaRequest request =
    *       ListCorporaRequest.newBuilder()
@@ -3781,7 +4160,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all corpora in a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCorpora(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Lists all corpora in a project.
    *
    * <p>Sample code:
    *
@@ -3790,7 +4176,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListCorporaRequest request =
    *       ListCorporaRequest.newBuilder()
@@ -3829,7 +4215,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName name = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   warehouseClient.deleteCorpus(name);
@@ -3856,7 +4242,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   warehouseClient.deleteCorpus(name);
@@ -3882,7 +4268,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteCorpusRequest request =
    *       DeleteCorpusRequest.newBuilder()
@@ -3901,7 +4287,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a corpus only if its empty. Returns empty response.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteCorpus(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Deletes a corpus only if its empty. Returns empty response.
    *
    * <p>Sample code:
    *
@@ -3910,7 +4302,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteCorpusRequest request =
    *       DeleteCorpusRequest.newBuilder()
@@ -3930,6 +4322,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Analyzes a corpus.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -3937,7 +4339,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnalyzeCorpusRequest request =
    *       AnalyzeCorpusRequest.newBuilder()
@@ -3948,7 +4350,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<AnalyzeCorpusResponse, AnalyzeCorpusMetadata> analyzeCorpusAsync(
       AnalyzeCorpusRequest request) {
@@ -3957,7 +4358,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Analyzes a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code analyzeCorpusAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Analyzes a corpus.
    *
    * <p>Sample code:
    *
@@ -3966,7 +4376,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnalyzeCorpusRequest request =
    *       AnalyzeCorpusRequest.newBuilder()
@@ -3986,7 +4396,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Analyzes a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code analyzeCorpusAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Analyzes a corpus.
    *
    * <p>Sample code:
    *
@@ -3995,7 +4413,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnalyzeCorpusRequest request =
    *       AnalyzeCorpusRequest.newBuilder()
@@ -4022,7 +4440,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   DataSchema dataSchema = DataSchema.newBuilder().build();
@@ -4055,7 +4473,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   DataSchema dataSchema = DataSchema.newBuilder().build();
@@ -4085,7 +4503,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateDataSchemaRequest request =
    *       CreateDataSchemaRequest.newBuilder()
@@ -4105,7 +4523,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates data schema inside corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createDataSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Creates data schema inside corpus.
    *
    * <p>Sample code:
    *
@@ -4114,7 +4539,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateDataSchemaRequest request =
    *       CreateDataSchemaRequest.newBuilder()
@@ -4142,7 +4567,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DataSchema dataSchema = DataSchema.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -4176,7 +4601,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateDataSchemaRequest request =
    *       UpdateDataSchemaRequest.newBuilder()
@@ -4196,7 +4621,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates data schema inside corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateDataSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Updates data schema inside corpus.
    *
    * <p>Sample code:
    *
@@ -4205,7 +4637,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateDataSchemaRequest request =
    *       UpdateDataSchemaRequest.newBuilder()
@@ -4233,7 +4665,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DataSchemaName name =
    *       DataSchemaName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[DATA_SCHEMA]");
@@ -4262,7 +4694,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       DataSchemaName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[DATA_SCHEMA]")
@@ -4291,7 +4723,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetDataSchemaRequest request =
    *       GetDataSchemaRequest.newBuilder()
@@ -4312,7 +4744,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets data schema inside corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getDataSchema(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Gets data schema inside corpus.
    *
    * <p>Sample code:
    *
@@ -4321,7 +4759,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetDataSchemaRequest request =
    *       GetDataSchemaRequest.newBuilder()
@@ -4350,7 +4788,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DataSchemaName name =
    *       DataSchemaName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[DATA_SCHEMA]");
@@ -4379,7 +4817,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       DataSchemaName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[DATA_SCHEMA]")
@@ -4408,7 +4846,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteDataSchemaRequest request =
    *       DeleteDataSchemaRequest.newBuilder()
@@ -4429,7 +4867,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes data schema inside corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteDataSchema(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Deletes data schema inside corpus.
    *
    * <p>Sample code:
    *
@@ -4438,7 +4883,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteDataSchemaRequest request =
    *       DeleteDataSchemaRequest.newBuilder()
@@ -4467,7 +4912,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   for (DataSchema element : warehouseClient.listDataSchemas(parent).iterateAll()) {
@@ -4499,7 +4944,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   for (DataSchema element : warehouseClient.listDataSchemas(parent).iterateAll()) {
@@ -4528,7 +4973,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListDataSchemasRequest request =
    *       ListDataSchemasRequest.newBuilder()
@@ -4560,7 +5005,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListDataSchemasRequest request =
    *       ListDataSchemasRequest.newBuilder()
@@ -4584,7 +5029,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists a list of data schemas inside corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listDataSchemas(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Lists a list of data schemas inside corpus.
    *
    * <p>Sample code:
    *
@@ -4593,7 +5045,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListDataSchemasRequest request =
    *       ListDataSchemasRequest.newBuilder()
@@ -4632,7 +5084,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AssetName parent = AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]");
    *   Annotation annotation = Annotation.newBuilder().build();
@@ -4673,7 +5125,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent =
    *       AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]").toString();
@@ -4715,7 +5167,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateAnnotationRequest request =
    *       CreateAnnotationRequest.newBuilder()
@@ -4737,7 +5189,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates annotation inside asset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createAnnotation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Creates annotation inside asset.
    *
    * <p>Sample code:
    *
@@ -4746,7 +5205,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateAnnotationRequest request =
    *       CreateAnnotationRequest.newBuilder()
@@ -4776,7 +5235,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnnotationName name =
    *       AnnotationName.of(
@@ -4806,7 +5265,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       AnnotationName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]", "[ANNOTATION]")
@@ -4835,7 +5294,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetAnnotationRequest request =
    *       GetAnnotationRequest.newBuilder()
@@ -4857,7 +5316,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Reads annotation inside asset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getAnnotation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Reads annotation inside asset.
    *
    * <p>Sample code:
    *
@@ -4866,7 +5331,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetAnnotationRequest request =
    *       GetAnnotationRequest.newBuilder()
@@ -4896,7 +5361,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AssetName parent = AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]");
    *   for (Annotation element : warehouseClient.listAnnotations(parent).iterateAll()) {
@@ -4928,7 +5393,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent =
    *       AssetName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]").toString();
@@ -4958,7 +5423,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListAnnotationsRequest request =
    *       ListAnnotationsRequest.newBuilder()
@@ -4992,7 +5457,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListAnnotationsRequest request =
    *       ListAnnotationsRequest.newBuilder()
@@ -5018,7 +5483,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists a list of annotations inside asset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listAnnotations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Lists a list of annotations inside asset.
    *
    * <p>Sample code:
    *
@@ -5027,7 +5499,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListAnnotationsRequest request =
    *       ListAnnotationsRequest.newBuilder()
@@ -5068,7 +5540,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   Annotation annotation = Annotation.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5102,7 +5574,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateAnnotationRequest request =
    *       UpdateAnnotationRequest.newBuilder()
@@ -5122,7 +5594,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates annotation inside asset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateAnnotation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Updates annotation inside asset.
    *
    * <p>Sample code:
    *
@@ -5131,7 +5610,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateAnnotationRequest request =
    *       UpdateAnnotationRequest.newBuilder()
@@ -5159,7 +5638,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AnnotationName name =
    *       AnnotationName.of(
@@ -5189,7 +5668,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       AnnotationName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[ASSET]", "[ANNOTATION]")
@@ -5218,7 +5697,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteAnnotationRequest request =
    *       DeleteAnnotationRequest.newBuilder()
@@ -5240,7 +5719,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes annotation inside asset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteAnnotation(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Deletes annotation inside asset.
    *
    * <p>Sample code:
    *
@@ -5249,7 +5735,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteAnnotationRequest request =
    *       DeleteAnnotationRequest.newBuilder()
@@ -5281,7 +5767,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   BidiStream<IngestAssetRequest, IngestAssetResponse> bidiStream =
    *       warehouseClient.ingestAssetCallable().call();
@@ -5312,7 +5798,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ClipAssetRequest request =
    *       ClipAssetRequest.newBuilder()
@@ -5333,8 +5819,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Supported by STREAM_VIDEO corpus type. Generates clips for downloading. The api takes in a time
-   * range, and generates a clip of the first content available after start_time and before
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code clipAsset(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Supported by STREAM_VIDEO corpus type. Generates clips for downloading. The api takes in a
+   * time range, and generates a clip of the first content available after start_time and before
    * end_time, which may overflow beyond these bounds. Returned clips are truncated if the total
    * size of the clips are larger than 100MB.
    *
@@ -5345,7 +5837,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ClipAssetRequest request =
    *       ClipAssetRequest.newBuilder()
@@ -5375,7 +5867,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GenerateHlsUriRequest request =
    *       GenerateHlsUriRequest.newBuilder()
@@ -5397,7 +5889,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Generates a uri for an HLS manifest. The api takes in a collection of time ranges, and
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code generateHlsUri(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Generates a uri for an HLS manifest. The api takes in a collection of time ranges, and
    * generates a URI for an HLS manifest that covers all the requested time ranges.
    *
    * <p>Sample code:
@@ -5407,7 +5905,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GenerateHlsUriRequest request =
    *       GenerateHlsUriRequest.newBuilder()
@@ -5433,6 +5931,16 @@ public class WarehouseClient implements BackgroundResource {
    * Imports assets (images plus annotations) from a meta file on cloud storage. Each row in the
    * meta file is corresponding to an image (specified by a cloud storage uri) and its annotations.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -5440,7 +5948,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ImportAssetsRequest request =
    *       ImportAssetsRequest.newBuilder()
@@ -5451,7 +5959,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<ImportAssetsResponse, ImportAssetsMetadata> importAssetsAsync(
       ImportAssetsRequest request) {
@@ -5460,7 +5967,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports assets (images plus annotations) from a meta file on cloud storage. Each row in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code importAssetsAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Imports assets (images plus annotations) from a meta file on cloud storage. Each row in the
    * meta file is corresponding to an image (specified by a cloud storage uri) and its annotations.
    *
    * <p>Sample code:
@@ -5470,7 +5986,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ImportAssetsRequest request =
    *       ImportAssetsRequest.newBuilder()
@@ -5490,7 +6006,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Imports assets (images plus annotations) from a meta file on cloud storage. Each row in the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code importAssetsAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Imports assets (images plus annotations) from a meta file on cloud storage. Each row in the
    * meta file is corresponding to an image (specified by a cloud storage uri) and its annotations.
    *
    * <p>Sample code:
@@ -5500,7 +6024,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ImportAssetsRequest request =
    *       ImportAssetsRequest.newBuilder()
@@ -5535,7 +6059,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   SearchConfig searchConfig = SearchConfig.newBuilder().build();
@@ -5584,7 +6108,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   SearchConfig searchConfig = SearchConfig.newBuilder().build();
@@ -5633,7 +6157,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateSearchConfigRequest request =
    *       CreateSearchConfigRequest.newBuilder()
@@ -5654,7 +6178,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a search configuration inside a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSearchConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Creates a search configuration inside a corpus.
    *
    * <p>Please follow the rules below to create a valid CreateSearchConfigRequest. --- General Rules
    * --- 1. Request.search_config_id must not be associated with an existing SearchConfig. 2.
@@ -5671,7 +6202,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateSearchConfigRequest request =
    *       CreateSearchConfigRequest.newBuilder()
@@ -5709,7 +6240,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchConfig searchConfig = SearchConfig.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -5753,7 +6284,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateSearchConfigRequest request =
    *       UpdateSearchConfigRequest.newBuilder()
@@ -5773,7 +6304,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a search configuration inside a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSearchConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Updates a search configuration inside a corpus.
    *
    * <p>Please follow the rules below to create a valid UpdateSearchConfigRequest. --- General Rules
    * --- 1. Request.search_configuration.name must already exist. 2. Request must contain at least
@@ -5790,7 +6328,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateSearchConfigRequest request =
    *       UpdateSearchConfigRequest.newBuilder()
@@ -5819,7 +6357,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchConfigName name =
    *       SearchConfigName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_CONFIG]");
@@ -5848,7 +6386,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       SearchConfigName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_CONFIG]")
@@ -5877,7 +6415,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetSearchConfigRequest request =
    *       GetSearchConfigRequest.newBuilder()
@@ -5899,7 +6437,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a search configuration inside a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSearchConfig(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Gets a search configuration inside a corpus.
    *
    * <p>Sample code:
    *
@@ -5908,7 +6452,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetSearchConfigRequest request =
    *       GetSearchConfigRequest.newBuilder()
@@ -5942,7 +6486,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchConfigName name =
    *       SearchConfigName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_CONFIG]");
@@ -5976,7 +6520,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       SearchConfigName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_CONFIG]")
@@ -6009,7 +6553,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteSearchConfigRequest request =
    *       DeleteSearchConfigRequest.newBuilder()
@@ -6031,7 +6575,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a search configuration inside a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSearchConfig(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Deletes a search configuration inside a corpus.
    *
    * <p>For a DeleteSearchConfigRequest to be valid, Request.search_configuration.name must already
    * exist.
@@ -6043,7 +6594,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteSearchConfigRequest request =
    *       DeleteSearchConfigRequest.newBuilder()
@@ -6073,7 +6624,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   for (SearchConfig element : warehouseClient.listSearchConfigs(parent).iterateAll()) {
@@ -6105,7 +6656,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   for (SearchConfig element : warehouseClient.listSearchConfigs(parent).iterateAll()) {
@@ -6135,7 +6686,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListSearchConfigsRequest request =
    *       ListSearchConfigsRequest.newBuilder()
@@ -6167,7 +6718,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListSearchConfigsRequest request =
    *       ListSearchConfigsRequest.newBuilder()
@@ -6191,7 +6742,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all search configurations inside a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSearchConfigs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Lists all search configurations inside a corpus.
    *
    * <p>Sample code:
    *
@@ -6200,7 +6758,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListSearchConfigsRequest request =
    *       ListSearchConfigsRequest.newBuilder()
@@ -6240,7 +6798,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   SearchHypernym searchHypernym = SearchHypernym.newBuilder().build();
@@ -6279,7 +6837,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   SearchHypernym searchHypernym = SearchHypernym.newBuilder().build();
@@ -6318,7 +6876,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateSearchHypernymRequest request =
    *       CreateSearchHypernymRequest.newBuilder()
@@ -6339,7 +6897,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a SearchHypernym inside a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code createSearchHypernym(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Creates a SearchHypernym inside a corpus.
    *
    * <p>Sample code:
    *
@@ -6348,7 +6913,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateSearchHypernymRequest request =
    *       CreateSearchHypernymRequest.newBuilder()
@@ -6379,7 +6944,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchHypernym searchHypernym = SearchHypernym.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -6415,7 +6980,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateSearchHypernymRequest request =
    *       UpdateSearchHypernymRequest.newBuilder()
@@ -6435,7 +7000,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a SearchHypernym inside a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateSearchHypernym(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Updates a SearchHypernym inside a corpus.
    *
    * <p>Sample code:
    *
@@ -6444,7 +7016,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateSearchHypernymRequest request =
    *       UpdateSearchHypernymRequest.newBuilder()
@@ -6474,7 +7046,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchHypernymName name =
    *       SearchHypernymName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_HYPERNYM]");
@@ -6505,7 +7077,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       SearchHypernymName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_HYPERNYM]")
@@ -6534,7 +7106,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetSearchHypernymRequest request =
    *       GetSearchHypernymRequest.newBuilder()
@@ -6556,7 +7128,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a SearchHypernym inside a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getSearchHypernym(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Gets a SearchHypernym inside a corpus.
    *
    * <p>Sample code:
    *
@@ -6565,7 +7144,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetSearchHypernymRequest request =
    *       GetSearchHypernymRequest.newBuilder()
@@ -6596,7 +7175,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchHypernymName name =
    *       SearchHypernymName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_HYPERNYM]");
@@ -6627,7 +7206,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       SearchHypernymName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[SEARCH_HYPERNYM]")
@@ -6657,7 +7236,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteSearchHypernymRequest request =
    *       DeleteSearchHypernymRequest.newBuilder()
@@ -6679,7 +7258,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a SearchHypernym inside a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code deleteSearchHypernym(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Deletes a SearchHypernym inside a corpus.
    *
    * <p>Sample code:
    *
@@ -6688,7 +7274,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteSearchHypernymRequest request =
    *       DeleteSearchHypernymRequest.newBuilder()
@@ -6718,7 +7304,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   for (SearchHypernym element : warehouseClient.listSearchHypernyms(parent).iterateAll()) {
@@ -6750,7 +7336,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   for (SearchHypernym element : warehouseClient.listSearchHypernyms(parent).iterateAll()) {
@@ -6780,7 +7366,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListSearchHypernymsRequest request =
    *       ListSearchHypernymsRequest.newBuilder()
@@ -6813,7 +7399,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListSearchHypernymsRequest request =
    *       ListSearchHypernymsRequest.newBuilder()
@@ -6837,7 +7423,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists SearchHypernyms inside a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listSearchHypernyms(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Lists SearchHypernyms inside a corpus.
    *
    * <p>Sample code:
    *
@@ -6846,7 +7439,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListSearchHypernymsRequest request =
    *       ListSearchHypernymsRequest.newBuilder()
@@ -6886,7 +7479,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchAssetsRequest request =
    *       SearchAssetsRequest.newBuilder()
@@ -6923,7 +7516,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchAssetsRequest request =
    *       SearchAssetsRequest.newBuilder()
@@ -6952,7 +7545,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search media asset.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchAssets(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Search media asset.
    *
    * <p>Sample code:
    *
@@ -6961,7 +7561,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchAssetsRequest request =
    *       SearchAssetsRequest.newBuilder()
@@ -7004,7 +7604,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchIndexEndpointRequest request =
    *       SearchIndexEndpointRequest.newBuilder()
@@ -7040,7 +7640,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchIndexEndpointRequest request =
    *       SearchIndexEndpointRequest.newBuilder()
@@ -7067,7 +7667,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search a deployed index endpoint (IMAGE corpus type only).
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchIndexEndpoint(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Search a deployed index endpoint (IMAGE corpus type only).
    *
    * <p>Sample code:
    *
@@ -7076,7 +7683,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   SearchIndexEndpointRequest request =
    *       SearchIndexEndpointRequest.newBuilder()
@@ -7112,6 +7719,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Creates an IndexEndpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7119,7 +7736,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   IndexEndpoint indexEndpoint = IndexEndpoint.newBuilder().build();
@@ -7136,7 +7753,6 @@ public class WarehouseClient implements BackgroundResource {
    *     IndexEndpoint id will be autogenerated.
    *     <p>This value should be up to 63 characters, and valid characters are a-z, 0-9 and dash
    *     (-). The first character must be a letter, the last must be a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IndexEndpoint, CreateIndexEndpointMetadata> createIndexEndpointAsync(
       @Nullable LocationName parent, IndexEndpoint indexEndpoint, String indexEndpointId) {
@@ -7153,6 +7769,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Creates an IndexEndpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7160,7 +7786,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   IndexEndpoint indexEndpoint = IndexEndpoint.newBuilder().build();
@@ -7177,7 +7803,6 @@ public class WarehouseClient implements BackgroundResource {
    *     IndexEndpoint id will be autogenerated.
    *     <p>This value should be up to 63 characters, and valid characters are a-z, 0-9 and dash
    *     (-). The first character must be a letter, the last must be a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IndexEndpoint, CreateIndexEndpointMetadata> createIndexEndpointAsync(
       String parent, IndexEndpoint indexEndpoint, String indexEndpointId) {
@@ -7194,6 +7819,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Creates an IndexEndpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7201,7 +7836,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateIndexEndpointRequest request =
    *       CreateIndexEndpointRequest.newBuilder()
@@ -7214,7 +7849,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IndexEndpoint, CreateIndexEndpointMetadata> createIndexEndpointAsync(
       CreateIndexEndpointRequest request) {
@@ -7223,7 +7857,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an IndexEndpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createIndexEndpointAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates an IndexEndpoint.
    *
    * <p>Sample code:
    *
@@ -7232,7 +7875,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateIndexEndpointRequest request =
    *       CreateIndexEndpointRequest.newBuilder()
@@ -7255,7 +7898,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates an IndexEndpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createIndexEndpointAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Creates an IndexEndpoint.
    *
    * <p>Sample code:
    *
@@ -7264,7 +7915,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateIndexEndpointRequest request =
    *       CreateIndexEndpointRequest.newBuilder()
@@ -7294,7 +7945,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexEndpointName name = IndexEndpointName.of("[PROJECT]", "[LOCATION]", "[INDEX_ENDPOINT]");
    *   IndexEndpoint response = warehouseClient.getIndexEndpoint(name);
@@ -7321,7 +7972,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name = IndexEndpointName.of("[PROJECT]", "[LOCATION]", "[INDEX_ENDPOINT]").toString();
    *   IndexEndpoint response = warehouseClient.getIndexEndpoint(name);
@@ -7347,7 +7998,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetIndexEndpointRequest request =
    *       GetIndexEndpointRequest.newBuilder()
@@ -7367,7 +8018,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets an IndexEndpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getIndexEndpoint(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Gets an IndexEndpoint.
    *
    * <p>Sample code:
    *
@@ -7376,7 +8034,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetIndexEndpointRequest request =
    *       GetIndexEndpointRequest.newBuilder()
@@ -7405,7 +8063,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   LocationName parent = LocationName.of("[PROJECT]", "[LOCATION]");
    *   for (IndexEndpoint element : warehouseClient.listIndexEndpoints(parent).iterateAll()) {
@@ -7436,7 +8094,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = LocationName.of("[PROJECT]", "[LOCATION]").toString();
    *   for (IndexEndpoint element : warehouseClient.listIndexEndpoints(parent).iterateAll()) {
@@ -7465,7 +8123,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListIndexEndpointsRequest request =
    *       ListIndexEndpointsRequest.newBuilder()
@@ -7499,7 +8157,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListIndexEndpointsRequest request =
    *       ListIndexEndpointsRequest.newBuilder()
@@ -7524,7 +8182,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists all IndexEndpoints in a project.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listIndexEndpoints(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Lists all IndexEndpoints in a project.
    *
    * <p>Sample code:
    *
@@ -7533,7 +8198,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListIndexEndpointsRequest request =
    *       ListIndexEndpointsRequest.newBuilder()
@@ -7567,6 +8232,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Updates an IndexEndpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7574,7 +8249,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexEndpoint indexEndpoint = IndexEndpoint.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -7589,7 +8264,6 @@ public class WarehouseClient implements BackgroundResource {
    *     to the resource, not the full request. A field of the resource will be overwritten if it is
    *     in the mask. Empty field mask is not allowed. If the mask is "&#42;", then this is a full
    *     replacement of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IndexEndpoint, UpdateIndexEndpointMetadata> updateIndexEndpointAsync(
       IndexEndpoint indexEndpoint, FieldMask updateMask) {
@@ -7605,6 +8279,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Updates an IndexEndpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7612,7 +8296,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateIndexEndpointRequest request =
    *       UpdateIndexEndpointRequest.newBuilder()
@@ -7624,7 +8308,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<IndexEndpoint, UpdateIndexEndpointMetadata> updateIndexEndpointAsync(
       UpdateIndexEndpointRequest request) {
@@ -7633,7 +8316,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an IndexEndpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code updateIndexEndpointAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Updates an IndexEndpoint.
    *
    * <p>Sample code:
    *
@@ -7642,7 +8334,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateIndexEndpointRequest request =
    *       UpdateIndexEndpointRequest.newBuilder()
@@ -7664,7 +8356,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates an IndexEndpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code updateIndexEndpointAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Updates an IndexEndpoint.
    *
    * <p>Sample code:
    *
@@ -7673,7 +8373,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateIndexEndpointRequest request =
    *       UpdateIndexEndpointRequest.newBuilder()
@@ -7695,6 +8395,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Deletes an IndexEndpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7702,7 +8412,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   IndexEndpointName name = IndexEndpointName.of("[PROJECT]", "[LOCATION]", "[INDEX_ENDPOINT]");
    *   warehouseClient.deleteIndexEndpointAsync(name).get();
@@ -7710,7 +8420,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteIndexEndpointMetadata> deleteIndexEndpointAsync(
       @Nullable IndexEndpointName name) {
@@ -7725,6 +8434,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Deletes an IndexEndpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7732,7 +8451,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name = IndexEndpointName.of("[PROJECT]", "[LOCATION]", "[INDEX_ENDPOINT]").toString();
    *   warehouseClient.deleteIndexEndpointAsync(name).get();
@@ -7740,7 +8459,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param name Required. Name of the resource.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteIndexEndpointMetadata> deleteIndexEndpointAsync(
       String name) {
@@ -7753,6 +8471,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Deletes an IndexEndpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7760,7 +8488,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteIndexEndpointRequest request =
    *       DeleteIndexEndpointRequest.newBuilder()
@@ -7772,7 +8500,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteIndexEndpointMetadata> deleteIndexEndpointAsync(
       DeleteIndexEndpointRequest request) {
@@ -7781,7 +8508,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an IndexEndpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteIndexEndpointAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes an IndexEndpoint.
    *
    * <p>Sample code:
    *
@@ -7790,7 +8526,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteIndexEndpointRequest request =
    *       DeleteIndexEndpointRequest.newBuilder()
@@ -7811,7 +8547,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes an IndexEndpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteIndexEndpointAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Deletes an IndexEndpoint.
    *
    * <p>Sample code:
    *
@@ -7820,7 +8564,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteIndexEndpointRequest request =
    *       DeleteIndexEndpointRequest.newBuilder()
@@ -7842,6 +8586,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Deploys an Index to IndexEndpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7849,7 +8603,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeployIndexRequest request =
    *       DeployIndexRequest.newBuilder()
@@ -7862,7 +8616,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<DeployIndexResponse, DeployIndexMetadata> deployIndexAsync(
       DeployIndexRequest request) {
@@ -7871,7 +8624,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deploys an Index to IndexEndpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deployIndexAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deploys an Index to IndexEndpoint.
    *
    * <p>Sample code:
    *
@@ -7880,7 +8642,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeployIndexRequest request =
    *       DeployIndexRequest.newBuilder()
@@ -7902,7 +8664,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deploys an Index to IndexEndpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deployIndexAsync(...)} on this client and configure
+   * <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Deploys an Index to IndexEndpoint.
    *
    * <p>Sample code:
    *
@@ -7911,7 +8681,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeployIndexRequest request =
    *       DeployIndexRequest.newBuilder()
@@ -7933,6 +8703,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Undeploys an Index from IndexEndpoint.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -7940,7 +8720,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UndeployIndexRequest request =
    *       UndeployIndexRequest.newBuilder()
@@ -7952,7 +8732,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<UndeployIndexResponse, UndeployIndexMetadata> undeployIndexAsync(
       UndeployIndexRequest request) {
@@ -7961,7 +8740,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeploys an Index from IndexEndpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code undeployIndexAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Undeploys an Index from IndexEndpoint.
    *
    * <p>Sample code:
    *
@@ -7970,7 +8758,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UndeployIndexRequest request =
    *       UndeployIndexRequest.newBuilder()
@@ -7991,7 +8779,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Undeploys an Index from IndexEndpoint.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code undeployIndexAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Undeploys an Index from IndexEndpoint.
    *
    * <p>Sample code:
    *
@@ -8000,7 +8796,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UndeployIndexRequest request =
    *       UndeployIndexRequest.newBuilder()
@@ -8021,6 +8817,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Creates a collection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8028,7 +8834,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   Collection collection = Collection.newBuilder().build();
@@ -8046,7 +8852,6 @@ public class WarehouseClient implements BackgroundResource {
    *     generated by system.
    *     <p>This value should be up to 55 characters, and valid characters are /[a-z][0-9]-/. The
    *     first character must be a letter, the last could be a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collection, CreateCollectionMetadata> createCollectionAsync(
       @Nullable CorpusName parent, Collection collection, String collectionId) {
@@ -8063,6 +8868,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Creates a collection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8070,7 +8885,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   Collection collection = Collection.newBuilder().build();
@@ -8088,7 +8903,6 @@ public class WarehouseClient implements BackgroundResource {
    *     generated by system.
    *     <p>This value should be up to 55 characters, and valid characters are /[a-z][0-9]-/. The
    *     first character must be a letter, the last could be a letter or a number.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collection, CreateCollectionMetadata> createCollectionAsync(
       String parent, Collection collection, String collectionId) {
@@ -8105,6 +8919,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Creates a collection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8112,7 +8936,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateCollectionRequest request =
    *       CreateCollectionRequest.newBuilder()
@@ -8125,7 +8949,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Collection, CreateCollectionMetadata> createCollectionAsync(
       CreateCollectionRequest request) {
@@ -8134,7 +8957,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a collection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code createCollectionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Creates a collection.
    *
    * <p>Sample code:
    *
@@ -8143,7 +8975,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateCollectionRequest request =
    *       CreateCollectionRequest.newBuilder()
@@ -8165,7 +8997,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a collection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code createCollectionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Creates a collection.
    *
    * <p>Sample code:
    *
@@ -8174,7 +9014,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CreateCollectionRequest request =
    *       CreateCollectionRequest.newBuilder()
@@ -8196,6 +9036,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Deletes a collection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8203,7 +9053,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CollectionName name =
    *       CollectionName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[COLLECTION]");
@@ -8213,7 +9063,6 @@ public class WarehouseClient implements BackgroundResource {
    *
    * @param name Required. The name of the collection to delete. Format:
    *     `projects/{project_number}/locations/{location}/corpora/{corpus}/collections/{collection}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteCollectionMetadata> deleteCollectionAsync(
       @Nullable CollectionName name) {
@@ -8226,6 +9075,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Deletes a collection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8233,7 +9092,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       CollectionName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[COLLECTION]")
@@ -8244,7 +9103,6 @@ public class WarehouseClient implements BackgroundResource {
    *
    * @param name Required. The name of the collection to delete. Format:
    *     `projects/{project_number}/locations/{location}/corpora/{corpus}/collections/{collection}`
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteCollectionMetadata> deleteCollectionAsync(String name) {
     DeleteCollectionRequest request = DeleteCollectionRequest.newBuilder().setName(name).build();
@@ -8255,6 +9113,16 @@ public class WarehouseClient implements BackgroundResource {
   /**
    * Deletes a collection.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -8262,7 +9130,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteCollectionRequest request =
    *       DeleteCollectionRequest.newBuilder()
@@ -8275,7 +9143,6 @@ public class WarehouseClient implements BackgroundResource {
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Empty, DeleteCollectionMetadata> deleteCollectionAsync(
       DeleteCollectionRequest request) {
@@ -8284,7 +9151,16 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a collection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteCollectionAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}, and keep this client open until the operation completes.
+   *
+   * <p>Deletes a collection.
    *
    * <p>Sample code:
    *
@@ -8293,7 +9169,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteCollectionRequest request =
    *       DeleteCollectionRequest.newBuilder()
@@ -8315,7 +9191,15 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes a collection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteCollectionAsync(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a>
+   * or <a href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * WarehouseSettings}.
+   *
+   * <p>Deletes a collection.
    *
    * <p>Sample code:
    *
@@ -8324,7 +9208,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   DeleteCollectionRequest request =
    *       DeleteCollectionRequest.newBuilder()
@@ -8353,7 +9237,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CollectionName name =
    *       CollectionName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[COLLECTION]");
@@ -8382,7 +9266,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String name =
    *       CollectionName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[COLLECTION]")
@@ -8411,7 +9295,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetCollectionRequest request =
    *       GetCollectionRequest.newBuilder()
@@ -8432,7 +9316,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets a collection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getCollection(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Gets a collection.
    *
    * <p>Sample code:
    *
@@ -8441,7 +9331,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetCollectionRequest request =
    *       GetCollectionRequest.newBuilder()
@@ -8470,7 +9360,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   Collection collection = Collection.newBuilder().build();
    *   FieldMask updateMask = FieldMask.newBuilder().build();
@@ -8508,7 +9398,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateCollectionRequest request =
    *       UpdateCollectionRequest.newBuilder()
@@ -8528,7 +9418,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Updates a collection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code updateCollection(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Updates a collection.
    *
    * <p>Sample code:
    *
@@ -8537,7 +9434,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   UpdateCollectionRequest request =
    *       UpdateCollectionRequest.newBuilder()
@@ -8565,7 +9462,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CorpusName parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]");
    *   for (Collection element : warehouseClient.listCollections(parent).iterateAll()) {
@@ -8597,7 +9494,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String parent = CorpusName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]").toString();
    *   for (Collection element : warehouseClient.listCollections(parent).iterateAll()) {
@@ -8626,7 +9523,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListCollectionsRequest request =
    *       ListCollectionsRequest.newBuilder()
@@ -8658,7 +9555,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListCollectionsRequest request =
    *       ListCollectionsRequest.newBuilder()
@@ -8682,7 +9579,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists collections inside a corpus.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listCollections(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Lists collections inside a corpus.
    *
    * <p>Sample code:
    *
@@ -8691,7 +9595,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListCollectionsRequest request =
    *       ListCollectionsRequest.newBuilder()
@@ -8730,7 +9634,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CollectionItem item = CollectionItem.newBuilder().build();
    *   AddCollectionItemResponse response = warehouseClient.addCollectionItem(item);
@@ -8756,7 +9660,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AddCollectionItemRequest request =
    *       AddCollectionItemRequest.newBuilder()
@@ -8775,7 +9679,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Adds an item into a Collection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code addCollectionItem(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Adds an item into a Collection.
    *
    * <p>Sample code:
    *
@@ -8784,7 +9695,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   AddCollectionItemRequest request =
    *       AddCollectionItemRequest.newBuilder()
@@ -8813,7 +9724,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CollectionItem item = CollectionItem.newBuilder().build();
    *   RemoveCollectionItemResponse response = warehouseClient.removeCollectionItem(item);
@@ -8840,7 +9751,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   RemoveCollectionItemRequest request =
    *       RemoveCollectionItemRequest.newBuilder()
@@ -8860,7 +9771,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Removes an item from a collection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code removeCollectionItem(...)} on
+   * this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Removes an item from a collection.
    *
    * <p>Sample code:
    *
@@ -8869,7 +9787,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   RemoveCollectionItemRequest request =
    *       RemoveCollectionItemRequest.newBuilder()
@@ -8898,7 +9816,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   CollectionName collection =
    *       CollectionName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[COLLECTION]");
@@ -8932,7 +9850,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   String collection =
    *       CollectionName.of("[PROJECT_NUMBER]", "[LOCATION]", "[CORPUS]", "[COLLECTION]")
@@ -8964,7 +9882,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ViewCollectionItemsRequest request =
    *       ViewCollectionItemsRequest.newBuilder()
@@ -8999,7 +9917,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ViewCollectionItemsRequest request =
    *       ViewCollectionItemsRequest.newBuilder()
@@ -9025,7 +9943,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * View items inside a collection.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code viewCollectionItems(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>View items inside a collection.
    *
    * <p>Sample code:
    *
@@ -9034,7 +9959,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ViewCollectionItemsRequest request =
    *       ViewCollectionItemsRequest.newBuilder()
@@ -9076,7 +10001,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -9109,7 +10034,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -9133,7 +10058,14 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Lists information about the supported locations for this service.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code listLocations(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link WarehouseSettings}.
+   *
+   * <p>Lists information about the supported locations for this service.
    *
    * <p>Sample code:
    *
@@ -9142,7 +10074,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   ListLocationsRequest request =
    *       ListLocationsRequest.newBuilder()
@@ -9181,7 +10113,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   Location response = warehouseClient.getLocation(request);
@@ -9197,7 +10129,13 @@ public class WarehouseClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Gets information about a location.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code getLocation(...)} on this
+   * client and configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries
+   * or timeouts</a> through {@link WarehouseSettings}.
+   *
+   * <p>Gets information about a location.
    *
    * <p>Sample code:
    *
@@ -9206,7 +10144,7 @@ public class WarehouseClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (WarehouseClient warehouseClient = WarehouseClient.create()) {
    *   GetLocationRequest request = GetLocationRequest.newBuilder().setName("name3373707").build();
    *   ApiFuture<Location> future = warehouseClient.getLocationCallable().futureCall(request);

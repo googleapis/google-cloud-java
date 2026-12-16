@@ -18,13 +18,23 @@ package com.google.cloud.bigquery.jdbc;
 
 import com.google.cloud.bigquery.BigQuery;
 import com.google.cloud.bigquery.BigQueryOptions;
+import com.google.cloud.bigquery.jdbc.telemetry.v1.TelemetryTestUtils;
 import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
+import com.google.gson.JsonObject;
 import java.lang.reflect.Method;
 import java.sql.Connection;
 import java.sql.DriverManager;
+import org.junit.jupiter.api.AfterEach;
 
 public class BigQueryJdbcBaseTest {
+
+  protected static final String CUSTOM_UNIVERSE_DOMAIN = "custom-universe.example.com";
+
+  @AfterEach
+  public void resetDiagnosticTelemetry() {
+    TelemetryTestUtils.reset();
+  }
 
   // This is a fake pkcs8 key generated specifically for unittests
   protected static final String fake_pkcs8_key =
@@ -59,7 +69,7 @@ public class BigQueryJdbcBaseTest {
         return (BigQuery) method.invoke(unwrapped);
       }
     } catch (Throwable e) {
-      // ignore for some set of tests; Proxy/TPC tests will fail if it doesn't work.
+      // ignore for some set of tests; Proxy/universe-domain tests will fail if it doesn't work.
     }
     return BigQueryOptions.getDefaultInstance().getService();
   }
@@ -100,5 +110,32 @@ public class BigQueryJdbcBaseTest {
 
   protected static URIBuilder getUriOAuthExternal() {
     return getBaseUri().append("OAuthType", 4).append("OAuthPvtKey", fake_pkcs8_key);
+  }
+
+  static JsonObject buildServiceAccountJson(String email, String projectId, String universeDomain) {
+    JsonObject json = new JsonObject();
+    json.addProperty("type", "service_account");
+    json.addProperty("project_id", projectId);
+    json.addProperty("private_key_id", "key-id-" + email);
+    json.addProperty("private_key", fake_pkcs8_key);
+    json.addProperty("client_email", email);
+    json.addProperty("client_id", "123456");
+    if (universeDomain != null) {
+      json.addProperty("universe_domain", universeDomain);
+    }
+    return json;
+  }
+
+  protected static JsonObject serviceAccountJson(String universeDomain) {
+    JsonObject saJson = new JsonObject();
+    saJson.addProperty("type", "service_account");
+    saJson.addProperty("project_id", "test-project");
+    saJson.addProperty("private_key_id", "test-key-id");
+    saJson.addProperty("private_key", fake_pkcs8_key);
+    saJson.addProperty("client_email", "test-sa@test-project.iam.gserviceaccount.com");
+    saJson.addProperty("client_id", "123456789");
+    saJson.addProperty("token_uri", "https://oauth2." + universeDomain + "/token");
+    saJson.addProperty("universe_domain", universeDomain);
+    return saJson;
   }
 }

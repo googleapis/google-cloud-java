@@ -55,6 +55,7 @@ public final class TwoLeggedOAuth extends com.google.protobuf.GeneratedMessage
     clientSecret_ = "";
     clientId_ = "";
     tokenUrl_ = "";
+    clientSecretSecretVersion_ = "";
   }
 
   public static final com.google.protobuf.Descriptors.Descriptor getDescriptor() {
@@ -235,6 +236,67 @@ public final class TwoLeggedOAuth extends com.google.protobuf.GeneratedMessage
     }
   }
 
+  public static final int CLIENT_SECRET_SECRET_VERSION_FIELD_NUMBER = 4;
+
+  @SuppressWarnings("serial")
+  private volatile java.lang.Object clientSecretSecretVersion_ = "";
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Secret Manager secret version for the client secret.
+   * This field is mutually exclusive with `client_secret`. If both are
+   * provided, the request will fail.
+   * </pre>
+   *
+   * <code>
+   * string client_secret_secret_version = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The clientSecretSecretVersion.
+   */
+  @java.lang.Override
+  public java.lang.String getClientSecretSecretVersion() {
+    java.lang.Object ref = clientSecretSecretVersion_;
+    if (ref instanceof java.lang.String) {
+      return (java.lang.String) ref;
+    } else {
+      com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+      java.lang.String s = bs.toStringUtf8();
+      clientSecretSecretVersion_ = s;
+      return s;
+    }
+  }
+
+  /**
+   *
+   *
+   * <pre>
+   * Optional. Secret Manager secret version for the client secret.
+   * This field is mutually exclusive with `client_secret`. If both are
+   * provided, the request will fail.
+   * </pre>
+   *
+   * <code>
+   * string client_secret_secret_version = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+   * </code>
+   *
+   * @return The bytes for clientSecretSecretVersion.
+   */
+  @java.lang.Override
+  public com.google.protobuf.ByteString getClientSecretSecretVersionBytes() {
+    java.lang.Object ref = clientSecretSecretVersion_;
+    if (ref instanceof java.lang.String) {
+      com.google.protobuf.ByteString b =
+          com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+      clientSecretSecretVersion_ = b;
+      return b;
+    } else {
+      return (com.google.protobuf.ByteString) ref;
+    }
+  }
+
   private byte memoizedIsInitialized = -1;
 
   @java.lang.Override
@@ -258,6 +320,9 @@ public final class TwoLeggedOAuth extends com.google.protobuf.GeneratedMessage
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(tokenUrl_)) {
       com.google.protobuf.GeneratedMessage.writeString(output, 3, tokenUrl_);
     }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(clientSecretSecretVersion_)) {
+      com.google.protobuf.GeneratedMessage.writeString(output, 4, clientSecretSecretVersion_);
+    }
     getUnknownFields().writeTo(output);
   }
 
@@ -275,6 +340,9 @@ public final class TwoLeggedOAuth extends com.google.protobuf.GeneratedMessage
     }
     if (!com.google.protobuf.GeneratedMessage.isStringEmpty(tokenUrl_)) {
       size += com.google.protobuf.GeneratedMessage.computeStringSize(3, tokenUrl_);
+    }
+    if (!com.google.protobuf.GeneratedMessage.isStringEmpty(clientSecretSecretVersion_)) {
+      size += com.google.protobuf.GeneratedMessage.computeStringSize(4, clientSecretSecretVersion_);
     }
     size += getUnknownFields().getSerializedSize();
     memoizedSize = size;
@@ -295,6 +363,7 @@ public final class TwoLeggedOAuth extends com.google.protobuf.GeneratedMessage
     if (!getClientSecret().equals(other.getClientSecret())) return false;
     if (!getClientId().equals(other.getClientId())) return false;
     if (!getTokenUrl().equals(other.getTokenUrl())) return false;
+    if (!getClientSecretSecretVersion().equals(other.getClientSecretSecretVersion())) return false;
     if (!getUnknownFields().equals(other.getUnknownFields())) return false;
     return true;
   }
@@ -312,6 +381,8 @@ public final class TwoLeggedOAuth extends com.google.protobuf.GeneratedMessage
     hash = (53 * hash) + getClientId().hashCode();
     hash = (37 * hash) + TOKEN_URL_FIELD_NUMBER;
     hash = (53 * hash) + getTokenUrl().hashCode();
+    hash = (37 * hash) + CLIENT_SECRET_SECRET_VERSION_FIELD_NUMBER;
+    hash = (53 * hash) + getClientSecretSecretVersion().hashCode();
     hash = (29 * hash) + getUnknownFields().hashCode();
     memoizedHashCode = hash;
     return hash;
@@ -455,6 +526,7 @@ public final class TwoLeggedOAuth extends com.google.protobuf.GeneratedMessage
       clientSecret_ = "";
       clientId_ = "";
       tokenUrl_ = "";
+      clientSecretSecretVersion_ = "";
       return this;
     }
 
@@ -500,6 +572,9 @@ public final class TwoLeggedOAuth extends com.google.protobuf.GeneratedMessage
       if (((from_bitField0_ & 0x00000004) != 0)) {
         result.tokenUrl_ = tokenUrl_;
       }
+      if (((from_bitField0_ & 0x00000008) != 0)) {
+        result.clientSecretSecretVersion_ = clientSecretSecretVersion_;
+      }
     }
 
     @java.lang.Override
@@ -528,6 +603,11 @@ public final class TwoLeggedOAuth extends com.google.protobuf.GeneratedMessage
       if (!other.getTokenUrl().isEmpty()) {
         tokenUrl_ = other.tokenUrl_;
         bitField0_ |= 0x00000004;
+        onChanged();
+      }
+      if (!other.getClientSecretSecretVersion().isEmpty()) {
+        clientSecretSecretVersion_ = other.clientSecretSecretVersion_;
+        bitField0_ |= 0x00000008;
         onChanged();
       }
       this.mergeUnknownFields(other.getUnknownFields());
@@ -574,6 +654,12 @@ public final class TwoLeggedOAuth extends com.google.protobuf.GeneratedMessage
                 bitField0_ |= 0x00000004;
                 break;
               } // case 26
+            case 34:
+              {
+                clientSecretSecretVersion_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 34
             default:
               {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
@@ -932,6 +1018,137 @@ public final class TwoLeggedOAuth extends com.google.protobuf.GeneratedMessage
       checkByteStringIsUtf8(value);
       tokenUrl_ = value;
       bitField0_ |= 0x00000004;
+      onChanged();
+      return this;
+    }
+
+    private java.lang.Object clientSecretSecretVersion_ = "";
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Secret Manager secret version for the client secret.
+     * This field is mutually exclusive with `client_secret`. If both are
+     * provided, the request will fail.
+     * </pre>
+     *
+     * <code>
+     * string client_secret_secret_version = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The clientSecretSecretVersion.
+     */
+    public java.lang.String getClientSecretSecretVersion() {
+      java.lang.Object ref = clientSecretSecretVersion_;
+      if (!(ref instanceof java.lang.String)) {
+        com.google.protobuf.ByteString bs = (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        clientSecretSecretVersion_ = s;
+        return s;
+      } else {
+        return (java.lang.String) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Secret Manager secret version for the client secret.
+     * This field is mutually exclusive with `client_secret`. If both are
+     * provided, the request will fail.
+     * </pre>
+     *
+     * <code>
+     * string client_secret_secret_version = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return The bytes for clientSecretSecretVersion.
+     */
+    public com.google.protobuf.ByteString getClientSecretSecretVersionBytes() {
+      java.lang.Object ref = clientSecretSecretVersion_;
+      if (ref instanceof String) {
+        com.google.protobuf.ByteString b =
+            com.google.protobuf.ByteString.copyFromUtf8((java.lang.String) ref);
+        clientSecretSecretVersion_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Secret Manager secret version for the client secret.
+     * This field is mutually exclusive with `client_secret`. If both are
+     * provided, the request will fail.
+     * </pre>
+     *
+     * <code>
+     * string client_secret_secret_version = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The clientSecretSecretVersion to set.
+     * @return This builder for chaining.
+     */
+    public Builder setClientSecretSecretVersion(java.lang.String value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      clientSecretSecretVersion_ = value;
+      bitField0_ |= 0x00000008;
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Secret Manager secret version for the client secret.
+     * This field is mutually exclusive with `client_secret`. If both are
+     * provided, the request will fail.
+     * </pre>
+     *
+     * <code>
+     * string client_secret_secret_version = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @return This builder for chaining.
+     */
+    public Builder clearClientSecretSecretVersion() {
+      clientSecretSecretVersion_ = getDefaultInstance().getClientSecretSecretVersion();
+      bitField0_ = (bitField0_ & ~0x00000008);
+      onChanged();
+      return this;
+    }
+
+    /**
+     *
+     *
+     * <pre>
+     * Optional. Secret Manager secret version for the client secret.
+     * This field is mutually exclusive with `client_secret`. If both are
+     * provided, the request will fail.
+     * </pre>
+     *
+     * <code>
+     * string client_secret_secret_version = 4 [(.google.api.field_behavior) = OPTIONAL, (.google.api.resource_reference) = { ... }
+     * </code>
+     *
+     * @param value The bytes for clientSecretSecretVersion to set.
+     * @return This builder for chaining.
+     */
+    public Builder setClientSecretSecretVersionBytes(com.google.protobuf.ByteString value) {
+      if (value == null) {
+        throw new NullPointerException();
+      }
+      checkByteStringIsUtf8(value);
+      clientSecretSecretVersion_ = value;
+      bitField0_ |= 0x00000008;
       onChanged();
       return this;
     }

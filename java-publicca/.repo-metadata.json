@@ -12,5 +12,6 @@
   "distribution_name": "com.google.cloud:google-cloud-publicca",
   "api_id": "publicca.googleapis.com",
   "library_type": "GAPIC_AUTO",
+  "issue_tracker": "https://cloud.google.com/certificate-manager/docs/getting-support",
   "rpc_documentation": "https://cloud.google.com/certificate-manager/docs/reference/public-ca/rpc"
 }

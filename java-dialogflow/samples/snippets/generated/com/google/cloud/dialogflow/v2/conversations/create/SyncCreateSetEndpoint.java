@@ -19,7 +19,6 @@ package com.google.cloud.dialogflow.v2.samples;
 // [START dialogflow_v2_generated_Conversations_Create_SetEndpoint_sync]
 import com.google.cloud.dialogflow.v2.ConversationsClient;
 import com.google.cloud.dialogflow.v2.ConversationsSettings;
-import com.google.cloud.dialogflow.v2.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     ConversationsSettings conversationsSettings =
         ConversationsSettings.newBuilder().setEndpoint(myEndpoint).build();
     ConversationsClient conversationsClient = ConversationsClient.create(conversationsSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    conversationsClient.close();
   }
 }
 // [END dialogflow_v2_generated_Conversations_Create_SetEndpoint_sync]

@@ -62,7 +62,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create()) {
  *   SearchCatalogsRequest request =
  *       SearchCatalogsRequest.newBuilder()
@@ -137,8 +137,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of PrivateCatalogSettings to
  * create(). For example:
@@ -150,12 +151,15 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * PrivateCatalogSettings privateCatalogSettings =
  *     PrivateCatalogSettings.newBuilder()
  *         .setCredentialsProvider(FixedCredentialsProvider.create(myCredentials))
  *         .build();
  * PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create(privateCatalogSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * privateCatalogClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -165,10 +169,13 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * PrivateCatalogSettings privateCatalogSettings =
  *     PrivateCatalogSettings.newBuilder().setEndpoint(myEndpoint).build();
  * PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create(privateCatalogSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * privateCatalogClient.close();
  * }</pre>
  *
  * <p>To use REST (HTTP1.1/JSON) transport (instead of gRPC) for sending and receiving requests over
@@ -179,10 +186,12 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * PrivateCatalogSettings privateCatalogSettings =
  *     PrivateCatalogSettings.newHttpJsonBuilder().build();
  * PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create(privateCatalogSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * privateCatalogClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -251,7 +260,7 @@ public class PrivateCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create()) {
    *   SearchCatalogsRequest request =
    *       SearchCatalogsRequest.newBuilder()
@@ -285,7 +294,7 @@ public class PrivateCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create()) {
    *   SearchCatalogsRequest request =
    *       SearchCatalogsRequest.newBuilder()
@@ -310,7 +319,14 @@ public class PrivateCatalogClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search [Catalog][google.cloud.privatecatalog.v1beta1.Catalog] resources that consumers have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchCatalogs(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateCatalogSettings}.
+   *
+   * <p>Search [Catalog][google.cloud.privatecatalog.v1beta1.Catalog] resources that consumers have
    * access to, within the scope of the consumer cloud resource hierarchy context.
    *
    * <p>Sample code:
@@ -320,7 +336,7 @@ public class PrivateCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create()) {
    *   SearchCatalogsRequest request =
    *       SearchCatalogsRequest.newBuilder()
@@ -362,7 +378,7 @@ public class PrivateCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create()) {
    *   SearchProductsRequest request =
    *       SearchProductsRequest.newBuilder()
@@ -396,7 +412,7 @@ public class PrivateCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create()) {
    *   SearchProductsRequest request =
    *       SearchProductsRequest.newBuilder()
@@ -421,7 +437,14 @@ public class PrivateCatalogClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search [Product][google.cloud.privatecatalog.v1beta1.Product] resources that consumers have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchProducts(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateCatalogSettings}.
+   *
+   * <p>Search [Product][google.cloud.privatecatalog.v1beta1.Product] resources that consumers have
    * access to, within the scope of the consumer cloud resource hierarchy context.
    *
    * <p>Sample code:
@@ -431,7 +454,7 @@ public class PrivateCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create()) {
    *   SearchProductsRequest request =
    *       SearchProductsRequest.newBuilder()
@@ -473,7 +496,7 @@ public class PrivateCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create()) {
    *   SearchVersionsRequest request =
    *       SearchVersionsRequest.newBuilder()
@@ -507,7 +530,7 @@ public class PrivateCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create()) {
    *   SearchVersionsRequest request =
    *       SearchVersionsRequest.newBuilder()
@@ -532,7 +555,14 @@ public class PrivateCatalogClient implements BackgroundResource {
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Search [Version][google.cloud.privatecatalog.v1beta1.Version] resources that consumers have
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code searchVersions(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link PrivateCatalogSettings}.
+   *
+   * <p>Search [Version][google.cloud.privatecatalog.v1beta1.Version] resources that consumers have
    * access to, within the scope of the consumer cloud resource hierarchy context.
    *
    * <p>Sample code:
@@ -542,7 +572,7 @@ public class PrivateCatalogClient implements BackgroundResource {
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create()) {
    *   SearchVersionsRequest request =
    *       SearchVersionsRequest.newBuilder()

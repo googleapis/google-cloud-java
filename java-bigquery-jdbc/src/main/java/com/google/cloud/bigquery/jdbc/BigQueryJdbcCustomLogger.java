@@ -17,11 +17,13 @@
 package com.google.cloud.bigquery.jdbc;
 
 import java.util.function.Supplier;
+import java.util.logging.Handler;
 import java.util.logging.Level;
 import java.util.logging.LogRecord;
 import java.util.logging.Logger;
 
 public class BigQueryJdbcCustomLogger extends Logger {
+  private volatile boolean hasOwnHandlers;
 
   protected BigQueryJdbcCustomLogger(String name, String resourceBundleName) {
     super(name, resourceBundleName);
@@ -30,6 +32,42 @@ public class BigQueryJdbcCustomLogger extends Logger {
 
   public BigQueryJdbcCustomLogger(String name) {
     this(name, null);
+  }
+
+  @Override
+  public synchronized void addHandler(Handler handler) throws SecurityException {
+    super.addHandler(handler);
+    this.hasOwnHandlers = getHandlers().length > 0;
+  }
+
+  @Override
+  public synchronized void removeHandler(Handler handler) throws SecurityException {
+    super.removeHandler(handler);
+    this.hasOwnHandlers = getHandlers().length > 0;
+  }
+
+  @Override
+  public boolean isLoggable(Level level) {
+    if (!isSuperLoggable(level)) {
+      return false;
+    }
+    return isLoggableAfterSuper(level, BigQueryJdbcMdc.getConnectionContext());
+  }
+
+  boolean isSuperLoggable(Level level) {
+    return level != null && super.isLoggable(level);
+  }
+
+  boolean isLoggableAfterSuper(Level level, ConnectionLogContext context) {
+    if (this.getLevel() != null
+        || this.hasOwnHandlers
+        || BigQueryJdbcRootLogger.hasExternalHandler()) {
+      return true;
+    }
+    if (context != null && context.hasExplicitLevel()) {
+      return context.isLoggable(level);
+    }
+    return true;
   }
 
   private void logWithCaller(Level level, Supplier<String> msgSupplier) {
@@ -116,6 +154,7 @@ public class BigQueryJdbcCustomLogger extends Logger {
           || className.equals("com.google.cloud.bigquery.jdbc.BigQueryJdbcResultSetLogger")
           || className.startsWith("com.google.cloud.bigquery.jdbc.BigQueryJdbcRootLogger")
           || className.equals("com.google.cloud.bigquery.jdbc.PerConnectionFileHandler")
+          || className.startsWith("com.google.cloud.bigquery.jdbc.PerConnectionFileHandler$")
           || className.equals(BigQueryJdbcLogRecord.class.getName());
     }
   }

@@ -22,6 +22,8 @@ import static org.junit.Assert.assertNotEquals;
 import static org.junit.Assume.assumeTrue;
 
 import com.google.api.gax.rpc.PermissionDeniedException;
+import com.google.auth.oauth2.GoogleCredentials;
+import com.google.auth.oauth2.ServiceAccountCredentials;
 import com.google.auto.value.AutoValue;
 import com.google.cloud.ServiceOptions;
 import com.google.cloud.pubsub.v1.*;
@@ -33,6 +35,7 @@ import com.google.iam.v1.SetIamPolicyRequest;
 import com.google.iam.v1.TestIamPermissionsRequest;
 import com.google.protobuf.ByteString;
 import com.google.pubsub.v1.*;
+import java.io.IOException;
 import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
@@ -114,40 +117,47 @@ public class ITPubSubTest {
   }
 
   @Test
-  public void testTopicPolicy() {
+  public void testTopicPolicy() throws IOException {
+    GoogleCredentials credentials = GoogleCredentials.getApplicationDefault();
+    assumeTrue(
+        "testTopicPolicy requires ServiceAccountCredentials",
+        credentials instanceof ServiceAccountCredentials);
+    String member = "serviceAccount:" + ((ServiceAccountCredentials) credentials).getClientEmail();
+
     TopicName topicName =
         TopicName.newBuilder()
             .setProject(projectId)
             .setTopic(formatForTest("testing-topic-policy"))
             .build();
     topicAdminClient.createTopic(topicName);
+    try {
+      Policy policy =
+          topicAdminClient.getIamPolicy(
+              GetIamPolicyRequest.newBuilder().setResource(topicName.toString()).build());
+      Binding binding =
+          Binding.newBuilder().setRole("roles/pubsub.viewer").addMembers(member).build();
 
-    Policy policy =
-        topicAdminClient.getIamPolicy(
-            GetIamPolicyRequest.newBuilder().setResource(topicName.toString()).build());
-    Binding binding =
-        Binding.newBuilder().setRole("roles/viewer").addMembers("allAuthenticatedUsers").build();
+      Policy newPolicy =
+          topicAdminClient.setIamPolicy(
+              SetIamPolicyRequest.newBuilder()
+                  .setResource(topicName.toString())
+                  .setPolicy(policy.toBuilder().addBindings(binding).build())
+                  .build());
+      assertThat(newPolicy.getBindingsList()).contains(binding);
 
-    Policy newPolicy =
-        topicAdminClient.setIamPolicy(
-            SetIamPolicyRequest.newBuilder()
-                .setResource(topicName.toString())
-                .setPolicy(policy.toBuilder().addBindings(binding).build())
-                .build());
-    assertThat(newPolicy.getBindingsList()).contains(binding);
-
-    String permissionName = "pubsub.topics.get";
-    List<String> permissions =
-        topicAdminClient
-            .testIamPermissions(
-                TestIamPermissionsRequest.newBuilder()
-                    .setResource(topicName.toString())
-                    .addAllPermissions(Collections.singletonList(permissionName))
-                    .build())
-            .getPermissionsList();
-    assertThat(permissions).contains(permissionName);
-
-    topicAdminClient.deleteTopic(topicName);
+      String permissionName = "pubsub.topics.get";
+      List<String> permissions =
+          topicAdminClient
+              .testIamPermissions(
+                  TestIamPermissionsRequest.newBuilder()
+                      .setResource(topicName.toString())
+                      .addAllPermissions(Collections.singletonList(permissionName))
+                      .build())
+              .getPermissionsList();
+      assertThat(permissions).contains(permissionName);
+    } finally {
+      topicAdminClient.deleteTopic(topicName);
+    }
   }
 
   @Test

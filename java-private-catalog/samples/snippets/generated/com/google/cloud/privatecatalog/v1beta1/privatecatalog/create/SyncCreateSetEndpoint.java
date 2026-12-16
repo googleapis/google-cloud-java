@@ -19,7 +19,6 @@ package com.google.cloud.privatecatalog.v1beta1.samples;
 // [START cloudprivatecatalog_v1beta1_generated_PrivateCatalog_Create_SetEndpoint_sync]
 import com.google.cloud.privatecatalog.v1beta1.PrivateCatalogClient;
 import com.google.cloud.privatecatalog.v1beta1.PrivateCatalogSettings;
-import com.google.cloud.privatecatalog.v1beta1.myEndpoint;
 
 public class SyncCreateSetEndpoint {
 
@@ -32,10 +31,13 @@ public class SyncCreateSetEndpoint {
     // It will require modifications to work:
     // - It may require correct/in-range values for request initialization.
     // - It may require specifying regional endpoints when creating the service client as shown in
-    // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+    String myEndpoint = "my-endpoint:443";
     PrivateCatalogSettings privateCatalogSettings =
         PrivateCatalogSettings.newBuilder().setEndpoint(myEndpoint).build();
     PrivateCatalogClient privateCatalogClient = PrivateCatalogClient.create(privateCatalogSettings);
+    // Reuse the client across requests, and close it on application shutdown.
+    privateCatalogClient.close();
   }
 }
 // [END cloudprivatecatalog_v1beta1_generated_PrivateCatalog_Create_SetEndpoint_sync]

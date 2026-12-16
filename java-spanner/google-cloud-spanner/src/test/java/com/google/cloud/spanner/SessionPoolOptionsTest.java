@@ -22,7 +22,6 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertThrows;
 import static org.junit.Assert.assertTrue;
 import static org.junit.Assert.fail;
-import static org.junit.Assume.assumeFalse;
 
 import com.google.cloud.spanner.SessionPoolOptions.InactiveTransactionRemovalOptions;
 import java.time.Duration;
@@ -282,73 +281,25 @@ public class SessionPoolOptionsTest {
   }
 
   @Test
-  public void testUseMultiplexedSession() {
-    assumeFalse(TestHelper.isMultiplexSessionDisabled());
-    // skip these tests since this configuration can have dual behaviour in different test-runners
-    assumeFalse(SessionPoolOptions.newBuilder().build().getUseMultiplexedSession());
-    assertEquals(false, SessionPoolOptions.newBuilder().build().getUseMultiplexedSession());
-    assertEquals(
-        true,
-        SessionPoolOptions.newBuilder()
-            .setUseMultiplexedSession(true)
-            .build()
-            .getUseMultiplexedSession());
-    assertEquals(
-        false,
-        SessionPoolOptions.newBuilder()
-            .setUseMultiplexedSession(true)
-            .setUseMultiplexedSession(false)
-            .build()
-            .getUseMultiplexedSession());
-  }
+  public void testMultiplexedSessionAlwaysEnabled() {
+    SessionPoolOptions defaultOptions = SessionPoolOptions.newBuilder().build();
+    assertTrue(defaultOptions.getUseMultiplexedSession());
+    assertTrue(defaultOptions.getUseMultiplexedSessionBlindWrite());
+    assertTrue(defaultOptions.getUseMultiplexedSessionForRW());
+    assertTrue(defaultOptions.getUseMultiplexedSessionPartitionedOps());
 
-  @Test
-  public void testUseMultiplexedSessionForRW() {
-    // skip these tests since this configuration can have dual behaviour in different test-runners
-    assumeFalse(TestHelper.isMultiplexSessionDisabled());
-    assumeFalse(
-        Boolean.parseBoolean(System.getenv("GOOGLE_CLOUD_SPANNER_MULTIPLEXED_SESSIONS_FOR_RW")));
-    assumeFalse(SessionPoolOptions.newBuilder().build().getUseMultiplexedSession());
-    assumeFalse(SessionPoolOptions.newBuilder().build().getUseMultiplexedSessionForRW());
-
-    // Verify default client behavior for multiplexed sessions in R/W transactions
-    assertEquals(false, SessionPoolOptions.newBuilder().build().getUseMultiplexedSessionForRW());
-
-    // Client will use multiplexed sessions for R/W transactions if both the fields are set to true.
-    assertEquals(
-        true,
-        SessionPoolOptions.newBuilder()
-            .setUseMultiplexedSession(true)
-            .setUseMultiplexedSessionForRW(true)
-            .build()
-            .getUseMultiplexedSessionForRW());
-    // Client will not use multiplexed sessions for R/W transactions, since one of the field is set
-    // to false.
-    assertEquals(
-        false,
-        SessionPoolOptions.newBuilder()
-            .setUseMultiplexedSession(true)
-            .setUseMultiplexedSessionForRW(false)
-            .build()
-            .getUseMultiplexedSessionForRW());
-    // Client will not use multiplexed sessions for R/W transactions, since one of the field is set
-    // to false.
-    assertEquals(
-        false,
-        SessionPoolOptions.newBuilder()
-            .setUseMultiplexedSession(false)
-            .setUseMultiplexedSessionForRW(true)
-            .build()
-            .getUseMultiplexedSessionForRW());
-    // Client will not use multiplexed sessions for R/W transactions, since both the fields are set
-    // to false.
-    assertEquals(
-        false,
+    SessionPoolOptions disabledAttempt =
         SessionPoolOptions.newBuilder()
             .setUseMultiplexedSession(false)
             .setUseMultiplexedSessionForRW(false)
-            .build()
-            .getUseMultiplexedSessionForRW());
+            .setUseMultiplexedSessionPartitionedOps(false)
+            .build();
+    assertTrue(disabledAttempt.getUseMultiplexedSession());
+    assertTrue(disabledAttempt.getUseMultiplexedSessionBlindWrite());
+    assertTrue(disabledAttempt.getUseMultiplexedSessionForRW());
+    assertTrue(disabledAttempt.getUseMultiplexedSessionPartitionedOps());
+    assertEquals(defaultOptions, disabledAttempt);
+    assertEquals(defaultOptions.hashCode(), disabledAttempt.hashCode());
   }
 
   @Test
@@ -374,14 +325,6 @@ public class SessionPoolOptionsTest {
   @Test
   public void testToBuilder() {
     assertToBuilderRoundtrip(SessionPoolOptions.newBuilder().build());
-    assertToBuilderRoundtrip(
-        SessionPoolOptions.newBuilder()
-            .setUseMultiplexedSession(ThreadLocalRandom.current().nextBoolean())
-            .build());
-    assertToBuilderRoundtrip(
-        SessionPoolOptions.newBuilder()
-            .setUseMultiplexedSessionForRW(ThreadLocalRandom.current().nextBoolean())
-            .build());
     assertToBuilderRoundtrip(
         SessionPoolOptions.newBuilder()
             .setMinSessions(ThreadLocalRandom.current().nextInt(400))

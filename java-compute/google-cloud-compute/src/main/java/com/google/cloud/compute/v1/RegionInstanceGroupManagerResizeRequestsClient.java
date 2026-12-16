@@ -50,7 +50,7 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
  * try (RegionInstanceGroupManagerResizeRequestsClient
  *     regionInstanceGroupManagerResizeRequestsClient =
  *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -83,7 +83,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> cancelAsync(CancelRegionInstanceGroupManagerResizeRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> cancelAsync(String project, String region, String instanceGroupManager, String resizeRequest)
  *      </ul>
@@ -102,7 +102,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> deleteAsync(DeleteRegionInstanceGroupManagerResizeRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> deleteAsync(String project, String region, String instanceGroupManager, String resizeRequest)
  *      </ul>
@@ -139,7 +139,7 @@ import org.jspecify.annotations.Nullable;
  *      <ul>
  *           <li><p> insertAsync(InsertRegionInstanceGroupManagerResizeRequestRequest request)
  *      </ul>
- *      <p>Methods that return long-running operations have "Async" method variants that return `OperationFuture`, which is used to track polling of the service.</p>
+ *      <p>Methods that return long-running operations have "Async" method variants that return <a href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>, which is used to track polling of the service.</p>
  *      <ul>
  *           <li><p> insertAsync(String project, String region, String instanceGroupManager, InstanceGroupManagerResizeRequest instanceGroupManagerResizeRequestResource)
  *      </ul>
@@ -174,8 +174,9 @@ import org.jspecify.annotations.Nullable;
  * <p>See the individual methods for example code.
  *
  * <p>Many parameters require resource names to be formatted in a particular way. To assist with
- * these names, this class includes a format method for each type of name, and additionally a parse
- * method to extract the individual identifiers contained within names that are returned.
+ * these names, generated resource name classes (ending in {@code Name}) provide static {@code of},
+ * {@code format}, {@code parse}, and {@code isParsableFrom} methods to construct, validate, and
+ * extract individual identifiers from resource names.
  *
  * <p>This class can be customized by passing in a custom instance of
  * RegionInstanceGroupManagerResizeRequestsSettings to create(). For example:
@@ -187,7 +188,8 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * GoogleCredentials myCredentials = GoogleCredentials.getApplicationDefault();
  * RegionInstanceGroupManagerResizeRequestsSettings
  *     regionInstanceGroupManagerResizeRequestsSettings =
  *         RegionInstanceGroupManagerResizeRequestsSettings.newBuilder()
@@ -196,6 +198,8 @@ import org.jspecify.annotations.Nullable;
  * RegionInstanceGroupManagerResizeRequestsClient regionInstanceGroupManagerResizeRequestsClient =
  *     RegionInstanceGroupManagerResizeRequestsClient.create(
  *         regionInstanceGroupManagerResizeRequestsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionInstanceGroupManagerResizeRequestsClient.close();
  * }</pre>
  *
  * <p>To customize the endpoint:
@@ -205,7 +209,8 @@ import org.jspecify.annotations.Nullable;
  * // It will require modifications to work:
  * // - It may require correct/in-range values for request initialization.
  * // - It may require specifying regional endpoints when creating the service client as shown in
- * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+ * String myEndpoint = "my-endpoint:443";
  * RegionInstanceGroupManagerResizeRequestsSettings
  *     regionInstanceGroupManagerResizeRequestsSettings =
  *         RegionInstanceGroupManagerResizeRequestsSettings.newBuilder()
@@ -214,6 +219,8 @@ import org.jspecify.annotations.Nullable;
  * RegionInstanceGroupManagerResizeRequestsClient regionInstanceGroupManagerResizeRequestsClient =
  *     RegionInstanceGroupManagerResizeRequestsClient.create(
  *         regionInstanceGroupManagerResizeRequestsSettings);
+ * // Reuse the client across requests, and close it on application shutdown.
+ * regionInstanceGroupManagerResizeRequestsClient.close();
  * }</pre>
  *
  * <p>Please refer to the GitHub repository's samples for more quickstart code snippets.
@@ -283,6 +290,16 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * Cancels the specified resize request. Cancelled resize request no longer waits for the
    * resources to be provisioned. Cancel is only possible for requests that are in accepted state.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -290,7 +307,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -311,7 +328,6 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    *     RFC1035 or be a resource ID.
    * @param resizeRequest The name of the resize request to cancel. Name should conform to RFC1035
    *     or be a resource ID.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> cancelAsync(
       String project, String region, String instanceGroupManager, String resizeRequest) {
@@ -330,6 +346,16 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * Cancels the specified resize request. Cancelled resize request no longer waits for the
    * resources to be provisioned. Cancel is only possible for requests that are in accepted state.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -337,7 +363,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -355,7 +381,6 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> cancelAsync(
       CancelRegionInstanceGroupManagerResizeRequestRequest request) {
@@ -364,7 +389,17 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels the specified resize request. Cancelled resize request no longer waits for the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code cancelAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstanceGroupManagerResizeRequestsSettings}, and keep this client open until the
+   * operation completes.
+   *
+   * <p>Cancels the specified resize request. Cancelled resize request no longer waits for the
    * resources to be provisioned. Cancel is only possible for requests that are in accepted state.
    *
    * <p>Sample code:
@@ -374,7 +409,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -403,7 +438,15 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Cancels the specified resize request. Cancelled resize request no longer waits for the
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code cancelAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstanceGroupManagerResizeRequestsSettings}.
+   *
+   * <p>Cancels the specified resize request. Cancelled resize request no longer waits for the
    * resources to be provisioned. Cancel is only possible for requests that are in accepted state.
    *
    * <p>Sample code:
@@ -413,7 +456,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -442,6 +485,16 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * Deletes the specified, inactive resize request. Requests that are still active cannot be
    * deleted. Deleting request does not delete instances that were provisioned previously.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -449,7 +502,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -470,7 +523,6 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    *     RFC1035 or be a resource ID.
    * @param resizeRequest The name of the resize request to delete. Name should conform to RFC1035
    *     or be a resource ID.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       String project, String region, String instanceGroupManager, String resizeRequest) {
@@ -489,6 +541,16 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * Deletes the specified, inactive resize request. Requests that are still active cannot be
    * deleted. Deleting request does not delete instances that were provisioned previously.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -496,7 +558,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -514,7 +576,6 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> deleteAsync(
       DeleteRegionInstanceGroupManagerResizeRequestRequest request) {
@@ -523,7 +584,17 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified, inactive resize request. Requests that are still active cannot be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code deleteAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstanceGroupManagerResizeRequestsSettings}, and keep this client open until the
+   * operation completes.
+   *
+   * <p>Deletes the specified, inactive resize request. Requests that are still active cannot be
    * deleted. Deleting request does not delete instances that were provisioned previously.
    *
    * <p>Sample code:
@@ -533,7 +604,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -562,7 +633,15 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Deletes the specified, inactive resize request. Requests that are still active cannot be
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code deleteAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstanceGroupManagerResizeRequestsSettings}.
+   *
+   * <p>Deletes the specified, inactive resize request. Requests that are still active cannot be
    * deleted. Deleting request does not delete instances that were provisioned previously.
    *
    * <p>Sample code:
@@ -572,7 +651,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -607,7 +686,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -652,7 +731,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -678,7 +757,13 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Returns all of the details about the specified resize request.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * for invoking this RPC directly. For most use cases, prefer {@code get(...)} on this client and
+   * configure <a href="https://docs.cloud.google.com/java/docs/client-retries">retries or
+   * timeouts</a> through {@link RegionInstanceGroupManagerResizeRequestsSettings}.
+   *
+   * <p>Returns all of the details about the specified resize request.
    *
    * <p>Sample code:
    *
@@ -687,7 +772,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -715,6 +800,16 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
   /**
    * Creates a new Resize Request that starts provisioning VMs immediately or queues VM creation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -722,7 +817,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -744,7 +839,6 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * @param instanceGroupManager Name of the managed instance group to which the resize request is
    *     scoped. Name should conform to RFC1035 or be a resource ID.
    * @param instanceGroupManagerResizeRequestResource The body resource for this request
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       String project,
@@ -765,6 +859,16 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
   /**
    * Creates a new Resize Request that starts provisioning VMs immediately or queues VM creation.
    *
+   * <p>Starts this long-running operation asynchronously and returns an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>
+   * that polls for completion while this client remains open. Operation failures surface through
+   * {@code get()} as an {@code ExecutionException} (typically wrapping an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.ApiException">ApiException</a>),
+   * and <a href="https://docs.cloud.google.com/java/docs/long-running-operations">polling
+   * timeouts</a> throw {@code CancellationException}. Calling {@code get(timeout, unit)} stops only
+   * local waiting, and {@code cancel(boolean)} stops only local polling without cancelling the
+   * server-side operation.
+   *
    * <p>Sample code:
    *
    * <pre>{@code
@@ -772,7 +876,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -791,7 +895,6 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * }</pre>
    *
    * @param request The request object containing all of the parameters for the API call.
-   * @throws com.google.api.gax.rpc.ApiException if the remote call fails
    */
   public final OperationFuture<Operation, Operation> insertAsync(
       InsertRegionInstanceGroupManagerResizeRequestRequest request) {
@@ -800,7 +903,17 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Resize Request that starts provisioning VMs immediately or queues VM creation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.OperationCallable">OperationCallable</a>
+   * for invoking this long-running operation and polling it through an <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.longrunning.OperationFuture">OperationFuture</a>.
+   * For most use cases, prefer {@code insertAsync(...)} on this client, configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstanceGroupManagerResizeRequestsSettings}, and keep this client open until the
+   * operation completes.
+   *
+   * <p>Creates a new Resize Request that starts provisioning VMs immediately or queues VM creation.
    *
    * <p>Sample code:
    *
@@ -809,7 +922,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -839,7 +952,15 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Creates a new Resize Request that starts provisioning VMs immediately or queues VM creation.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that starts this long-running operation and returns the initial operation object without
+   * polling. For most use cases, prefer {@code insertAsync(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/long-running-operations">polling</a> or <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries</a> through {@link
+   * RegionInstanceGroupManagerResizeRequestsSettings}.
+   *
+   * <p>Creates a new Resize Request that starts provisioning VMs immediately or queues VM creation.
    *
    * <p>Sample code:
    *
@@ -848,7 +969,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -884,7 +1005,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -927,7 +1048,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -966,7 +1087,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {
@@ -996,7 +1117,14 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
 
   // AUTO-GENERATED DOCUMENTATION AND METHOD.
   /**
-   * Retrieves a list of Resize Requests that are contained in the managed instance group.
+   * Returns an immutable <a
+   * href="https://docs.cloud.google.com/java/docs/reference/gax/latest/com.google.api.gax.rpc.UnaryCallable">UnaryCallable</a>
+   * that fetches a single unpaged response without automatic pagination. For most use cases, prefer
+   * {@code list(...)} on this client and configure <a
+   * href="https://docs.cloud.google.com/java/docs/client-retries">retries or timeouts</a> through
+   * {@link RegionInstanceGroupManagerResizeRequestsSettings}.
+   *
+   * <p>Retrieves a list of Resize Requests that are contained in the managed instance group.
    *
    * <p>Sample code:
    *
@@ -1005,7 +1133,7 @@ public class RegionInstanceGroupManagerResizeRequestsClient implements Backgroun
    * // It will require modifications to work:
    * // - It may require correct/in-range values for request initialization.
    * // - It may require specifying regional endpoints when creating the service client as shown in
-   * // https://cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
+   * // https://docs.cloud.google.com/java/docs/setup#configure_endpoints_for_the_client_library
    * try (RegionInstanceGroupManagerResizeRequestsClient
    *     regionInstanceGroupManagerResizeRequestsClient =
    *         RegionInstanceGroupManagerResizeRequestsClient.create()) {

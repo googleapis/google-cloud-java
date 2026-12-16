@@ -31,20 +31,27 @@ import io.grpc.HttpConnectProxiedSocketAddress;
 import io.grpc.ProxiedSocketAddress;
 import io.grpc.ProxyDetector;
 import io.grpc.netty.shaded.io.grpc.netty.GrpcSslContexts;
+import io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder;
 import io.grpc.netty.shaded.io.netty.handler.ssl.SslContext;
 import java.io.FileInputStream;
 import java.io.IOException;
 import java.net.InetSocketAddress;
 import java.net.SocketAddress;
+import java.nio.file.InvalidPathException;
+import java.nio.file.Paths;
 import java.security.GeneralSecurityException;
 import java.security.KeyStore;
 import java.security.Provider;
 import java.util.HashMap;
+import java.util.Locale;
 import java.util.Map;
+import java.util.Optional;
 import java.util.regex.Pattern;
 import javax.net.ssl.SSLContext;
 import javax.net.ssl.SSLSocket;
+import javax.net.ssl.TrustManager;
 import javax.net.ssl.TrustManagerFactory;
+import javax.net.ssl.X509TrustManager;
 import org.apache.hc.client5.http.auth.AuthScope;
 import org.apache.hc.client5.http.auth.UsernamePasswordCredentials;
 import org.apache.hc.client5.http.impl.DefaultAuthenticationStrategy;
@@ -64,32 +71,34 @@ final class BigQueryJdbcProxyUtility {
       new BigQueryJdbcCustomLogger(BigQueryJdbcProxyUtility.class.getName());
   static final String validPortRegex =
       "^([1-9][0-9]{0,3}|[1-5][0-9]{4}|6[0-4][0-9]{3}|65[0-4][0-9]{2}|655[0-2][0-9]|6553[0-5])$";
+  private static final Pattern VALID_PORT_PATTERN = Pattern.compile(validPortRegex);
   private static final String[] DEFAULT_CONSCRYPT_NAMED_GROUPS =
       new String[] {"X25519MLKEM768", "MLKEM1024", "X25519", "secp256r1", "secp384r1"};
-  private static final Provider CONSCRYPT_PROVIDER = createConscryptProvider();
-  private static final HttpTransport DEFAULT_TRANSPORT =
-      HttpJsonConscryptUtils.configureConscryptSecurityProvider(new NetHttpTransport.Builder())
-          .build();
 
-  private BigQueryJdbcProxyUtility() {}
+  private static final class DefaultTransportHolder {
+    private static final HttpTransport INSTANCE =
+        HttpJsonConscryptUtils.configureConscryptSecurityProvider(new NetHttpTransport.Builder())
+            .build();
+  }
 
-  private static Provider createConscryptProvider() {
-    try {
-      return Conscrypt.newProvider();
-    } catch (SecurityException | LinkageError t) {
-      LOG.fine(
-          "Conscrypt native library unavailable, falling back to default SSL provider: "
-              + t.getMessage());
-      return null;
+  static final class SslConfig {
+    final SSLContext sslContext;
+    final X509TrustManager trustManager;
+
+    SslConfig(SSLContext sslContext, X509TrustManager trustManager) {
+      this.sslContext = sslContext;
+      this.trustManager = trustManager;
     }
   }
 
+  private BigQueryJdbcProxyUtility() {}
+
   private static SSLConnectionSocketFactory createSslConnectionSocketFactory(
-      SSLContext sslContext) {
+      SSLContext sslContext, boolean useConscrypt) {
     return new SSLConnectionSocketFactory(sslContext) {
       @Override
       protected void prepareSocket(SSLSocket socket) throws IOException {
-        if (Conscrypt.isConscrypt(socket)) {
+        if (useConscrypt && Conscrypt.isConscrypt(socket)) {
           try {
             Conscrypt.setNamedGroups(socket, DEFAULT_CONSCRYPT_NAMED_GROUPS);
           } catch (Exception e) {
@@ -100,67 +109,183 @@ final class BigQueryJdbcProxyUtility {
     };
   }
 
-  static Map<String, String> parseProxyProperties(DataSource ds, String callerClassName) {
-    LOG.finest("++enter++\t" + callerClassName);
-    Map<String, String> proxyProperties = new HashMap<>();
-    String proxyHost = ds.getProxyHost();
-    if (proxyHost != null) {
-      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, proxyHost);
+  /**
+   * Builds an {@link SslConfig} from an optional custom TrustStore file and optional JCA {@link
+   * Provider}. A {@code null} {@code sslTrustStorePath} initializes the trust manager with the
+   * platform default trust store; a {@code null} {@code sslProvider} uses the default JDK TLS
+   * provider.
+   */
+  static SslConfig createSslConfig(
+      String sslTrustStorePath,
+      String sslTrustStorePassword,
+      String sslTrustStoreType,
+      String sslTrustStoreProvider,
+      Provider sslProvider) {
+    try {
+      TrustManagerFactory trustManagerFactory =
+          createTrustManagerFactory(
+              sslTrustStorePath,
+              sslTrustStorePassword,
+              sslTrustStoreType,
+              sslTrustStoreProvider,
+              sslProvider);
+      TrustManager[] trustManagers = trustManagerFactory.getTrustManagers();
+      X509TrustManager x509TrustManager = findX509TrustManager(trustManagers);
+
+      SSLContext sslContext =
+          sslProvider != null
+              ? SSLContext.getInstance("TLS", sslProvider)
+              : SSLContext.getInstance("TLS");
+      sslContext.init(null, trustManagers, null);
+      return new SslConfig(sslContext, x509TrustManager);
+    } catch (IOException | GeneralSecurityException e) {
+      String resolvedType = resolveTrustStoreType(sslTrustStoreType);
+      throw new BigQueryJdbcRuntimeException(
+          String.format(
+              "Failed to configure SSL TrustStore (path=%s, type=%s)",
+              sslTrustStorePath, resolvedType),
+          e);
     }
-    String proxyPort = ds.getProxyPort();
-    if (proxyPort != null) {
-      if (!Pattern.compile(validPortRegex).matcher(proxyPort).find()) {
-        IllegalArgumentException ex =
-            new IllegalArgumentException(
-                String.format(
-                    "Illegal port number provided %s. Please provide a valid port number.",
-                    proxyPort));
-        LOG.severe(ex.getMessage(), ex);
-        throw ex;
-      }
-      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, proxyPort);
-    }
-    String proxyUid = ds.getProxyUid();
-    if (proxyUid != null) {
-      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, proxyUid);
-    }
-    String proxyPwd = ds.getProxyPwd();
-    if (proxyPwd != null) {
-      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, proxyPwd);
+  }
+
+  private static TrustManagerFactory createTrustManagerFactory(
+      String sslTrustStorePath,
+      String sslTrustStorePassword,
+      String sslTrustStoreType,
+      String sslTrustStoreProvider,
+      Provider trustManagerProvider)
+      throws IOException, GeneralSecurityException {
+    TrustManagerFactory trustManagerFactory =
+        trustManagerProvider != null
+            ? TrustManagerFactory.getInstance(
+                TrustManagerFactory.getDefaultAlgorithm(), trustManagerProvider)
+            : TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
+
+    if (sslTrustStorePath == null) {
+      trustManagerFactory.init((KeyStore) null);
+      return trustManagerFactory;
     }
 
+    try (FileInputStream trustStoreStream = new FileInputStream(sslTrustStorePath)) {
+      KeyStore trustStore = loadKeyStore(sslTrustStoreType, sslTrustStoreProvider);
+      char[] trustStorePasswordChars =
+          sslTrustStorePassword != null ? sslTrustStorePassword.toCharArray() : null;
+      trustStore.load(trustStoreStream, trustStorePasswordChars);
+      trustManagerFactory.init(trustStore);
+      return trustManagerFactory;
+    }
+  }
+
+  private static X509TrustManager findX509TrustManager(TrustManager[] trustManagers)
+      throws GeneralSecurityException {
+    for (TrustManager trustManager : trustManagers) {
+      if (trustManager instanceof X509TrustManager) {
+        return (X509TrustManager) trustManager;
+      }
+    }
+    throw new GeneralSecurityException("No X509TrustManager found in configured TrustStore");
+  }
+
+  private static boolean containsWhitespace(String value) {
+    for (int i = 0; i < value.length(); i++) {
+      if (Character.isWhitespace(value.charAt(i))) {
+        return true;
+      }
+    }
+    return false;
+  }
+
+  static Map<String, String> parseProxyProperties(DataSource ds, String callerClassName) {
+    LOG.finest("++enter++\t" + callerClassName);
+    String validationError =
+        validateProxyProperties(
+            ds.getProxyHost(), ds.getProxyPort(), ds.getProxyUid(), ds.getProxyPwd());
+    if (validationError != null) {
+      IllegalArgumentException ex = new IllegalArgumentException(validationError);
+      LOG.severe(ex.getMessage(), ex);
+      throw ex;
+    }
+    return buildProxyPropertiesMap(
+        ds.getProxyHost(), ds.getProxyPort(), ds.getProxyUid(), ds.getProxyPwd());
+  }
+
+  /**
+   * Validates and extracts proxy properties without logging {@code SEVERE} errors. Returns {@link
+   * Optional#empty()} if the proxy configuration is incomplete or invalid.
+   */
+  static Optional<Map<String, String>> tryParseProxyProperties(DataSource ds) {
+    String validationError =
+        validateProxyProperties(
+            ds.getProxyHost(), ds.getProxyPort(), ds.getProxyUid(), ds.getProxyPwd());
+    if (validationError != null) {
+      return Optional.empty();
+    }
+    return Optional.of(
+        buildProxyPropertiesMap(
+            ds.getProxyHost(), ds.getProxyPort(), ds.getProxyUid(), ds.getProxyPwd()));
+  }
+
+  private static String validateProxyProperties(
+      String proxyHost, String proxyPort, String proxyUid, String proxyPwd) {
+    if (proxyHost != null) {
+      String trimmedHost = normalizeProxyHost(proxyHost);
+      if (trimmedHost.isEmpty() || containsWhitespace(trimmedHost)) {
+        return "ProxyHost cannot be empty or contain whitespace when specified.";
+      }
+    }
+    if (proxyPort != null && !VALID_PORT_PATTERN.matcher(proxyPort).find()) {
+      return String.format(
+          "Illegal port number provided %s. Please provide a valid port number.", proxyPort);
+    }
     boolean isMissingProxyHostOrPortWhenProxySet =
         (proxyHost == null && proxyPort != null) || (proxyHost != null && proxyPort == null);
     if (isMissingProxyHostOrPortWhenProxySet) {
-      IllegalArgumentException ex =
-          new IllegalArgumentException(
-              "Both ProxyHost and ProxyPort parameters need to be specified. No defaulting behavior"
-                  + " occurs.");
-      LOG.severe(ex.getMessage(), ex);
-      throw ex;
+      return "Both ProxyHost and ProxyPort parameters need to be specified. No defaulting behavior"
+          + " occurs.";
     }
     boolean isMissingProxyUidOrPwdWhenAuthSet =
         (proxyUid == null && proxyPwd != null) || (proxyUid != null && proxyPwd == null);
     if (isMissingProxyUidOrPwdWhenAuthSet) {
-      IllegalArgumentException ex =
-          new IllegalArgumentException(
-              "Both ProxyUid and ProxyPwd parameters need to be specified for authentication.");
-      LOG.severe(ex.getMessage(), ex);
-      throw ex;
+      return "Both ProxyUid and ProxyPwd parameters need to be specified for authentication.";
     }
     boolean isProxyAuthSetWithoutProxySettings = proxyUid != null && proxyHost == null;
     if (isProxyAuthSetWithoutProxySettings) {
-      IllegalArgumentException ex =
-          new IllegalArgumentException(
-              "Proxy authentication provided via connection string with no proxy host or port set.");
-      LOG.severe(ex.getMessage(), ex);
-      throw ex;
+      return "Proxy authentication provided via connection string with no proxy host or port set.";
+    }
+    return null;
+  }
+
+  private static Map<String, String> buildProxyPropertiesMap(
+      String proxyHost, String proxyPort, String proxyUid, String proxyPwd) {
+    Map<String, String> proxyProperties = new HashMap<>();
+    if (proxyHost != null) {
+      proxyProperties.put(
+          BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME, normalizeProxyHost(proxyHost));
+    }
+    if (proxyPort != null) {
+      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME, proxyPort);
+    }
+    if (proxyUid != null) {
+      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME, proxyUid);
+    }
+    if (proxyPwd != null) {
+      proxyProperties.put(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME, proxyPwd);
     }
     return proxyProperties;
   }
 
   static Map<String, String> parseProxyProperties(String URL, String callerClassName) {
     return parseProxyProperties(DataSource.fromUrl(URL), callerClassName);
+  }
+
+  static boolean hasProxy(Map<String, String> proxyProperties) {
+    return proxyProperties.containsKey(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME)
+        && proxyProperties.containsKey(BigQueryJdbcUrlUtility.PROXY_PORT_PROPERTY_NAME);
+  }
+
+  static boolean hasProxyAuth(Map<String, String> proxyProperties) {
+    return proxyProperties.containsKey(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME)
+        && proxyProperties.containsKey(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME);
   }
 
   static HttpTransportOptions getHttpTransportOptions(
@@ -174,9 +299,7 @@ final class BigQueryJdbcProxyUtility {
       String callerClassName) {
     LOG.finest("++enter++\t" + callerClassName);
 
-    boolean hasProxyOrSsl =
-        proxyProperties.containsKey(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME)
-            || sslTrustStorePath != null;
+    boolean hasProxyOrSsl = hasProxy(proxyProperties) || sslTrustStorePath != null;
 
     HttpTransportOptions.Builder httpTransportOptionsBuilder =
         BigQueryOptions.getDefaultHttpTransportOptions().toBuilder();
@@ -190,7 +313,7 @@ final class BigQueryJdbcProxyUtility {
               sslTrustStoreProvider,
               callerClassName));
     } else {
-      httpTransportOptionsBuilder.setHttpTransportFactory(() -> DEFAULT_TRANSPORT);
+      httpTransportOptionsBuilder.setHttpTransportFactory(() -> DefaultTransportHolder.INSTANCE);
     }
 
     if (connectTimeout != null) {
@@ -203,6 +326,27 @@ final class BigQueryJdbcProxyUtility {
     return httpTransportOptionsBuilder.build();
   }
 
+  /**
+   * Builds a dedicated {@link HttpTransport} configured with the given proxy and SSL TrustStore
+   * settings. Callers own the returned transport and are responsible for shutting it down.
+   */
+  static HttpTransport createCustomHttpTransport(
+      Map<String, String> proxyProperties,
+      String sslTrustStorePath,
+      String sslTrustStorePassword,
+      String sslTrustStoreType,
+      String sslTrustStoreProvider,
+      String callerClassName) {
+    return getHttpTransportFactory(
+            proxyProperties,
+            sslTrustStorePath,
+            sslTrustStorePassword,
+            sslTrustStoreType,
+            sslTrustStoreProvider,
+            callerClassName)
+        .create();
+  }
+
   private static HttpTransportFactory getHttpTransportFactory(
       Map<String, String> proxyProperties,
       String sslTrustStorePath,
@@ -212,10 +356,7 @@ final class BigQueryJdbcProxyUtility {
       String callerClassName) {
     LOG.finest("++enter++\t" + callerClassName);
     HttpClientBuilder httpClientBuilder = HttpClients.custom();
-    boolean explicitProxySet =
-        proxyProperties.containsKey(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME);
-
-    if (explicitProxySet) {
+    if (hasProxy(proxyProperties)) {
       HttpHost proxyHostDetails =
           new HttpHost(
               proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME),
@@ -227,60 +368,41 @@ final class BigQueryJdbcProxyUtility {
     }
     httpClientBuilder.useSystemProperties();
 
+    Provider conscryptProvider = HttpJsonConscryptUtils.getConscryptProvider();
     if (sslTrustStorePath != null) {
-      try (FileInputStream trustStoreStream = new FileInputStream(sslTrustStorePath)) {
-        KeyStore trustStore = loadKeyStore(sslTrustStoreType, sslTrustStoreProvider);
-        char[] trustStorePasswordChars =
-            sslTrustStorePassword != null ? sslTrustStorePassword.toCharArray() : null;
-        trustStore.load(trustStoreStream, trustStorePasswordChars);
-
-        TrustManagerFactory trustManagerFactory =
-            CONSCRYPT_PROVIDER != null
-                ? TrustManagerFactory.getInstance(
-                    TrustManagerFactory.getDefaultAlgorithm(), CONSCRYPT_PROVIDER)
-                : TrustManagerFactory.getInstance(TrustManagerFactory.getDefaultAlgorithm());
-        trustManagerFactory.init(trustStore);
-
-        SSLContext sslContext =
-            CONSCRYPT_PROVIDER != null
-                ? SSLContext.getInstance("TLS", CONSCRYPT_PROVIDER)
-                : SSLContext.getInstance("TLS");
-        sslContext.init(null, trustManagerFactory.getTrustManagers(), null);
-
-        SSLConnectionSocketFactory sslSocketFactory = createSslConnectionSocketFactory(sslContext);
-        httpClientBuilder.setConnectionManager(
-            PoolingHttpClientConnectionManagerBuilder.create()
-                .setSSLSocketFactory(sslSocketFactory)
-                .build());
-      } catch (IOException | GeneralSecurityException e) {
-        throw new BigQueryJdbcRuntimeException(
-            "Failed to configure SSL TrustStore for HTTP transport", e);
-      }
-    } else if (CONSCRYPT_PROVIDER != null) {
+      SslConfig sslConfig =
+          createSslConfig(
+              sslTrustStorePath,
+              sslTrustStorePassword,
+              sslTrustStoreType,
+              sslTrustStoreProvider,
+              conscryptProvider);
+      configureHttpClientSsl(httpClientBuilder, sslConfig.sslContext, conscryptProvider != null);
+    } else if (conscryptProvider != null) {
       try {
-        TrustManagerFactory trustManagerFactory =
-            TrustManagerFactory.getInstance(
-                TrustManagerFactory.getDefaultAlgorithm(), CONSCRYPT_PROVIDER);
-        trustManagerFactory.init((KeyStore) null);
-        SSLContext sslContext = SSLContext.getInstance("TLS", CONSCRYPT_PROVIDER);
-        sslContext.init(null, trustManagerFactory.getTrustManagers(), null);
-        SSLConnectionSocketFactory sslSocketFactory = createSslConnectionSocketFactory(sslContext);
-        httpClientBuilder.setConnectionManager(
-            PoolingHttpClientConnectionManagerBuilder.create()
-                .setSSLSocketFactory(sslSocketFactory)
-                .build());
-      } catch (GeneralSecurityException e) {
+        SslConfig sslConfig = createSslConfig(null, null, null, null, conscryptProvider);
+        configureHttpClientSsl(httpClientBuilder, sslConfig.sslContext, true);
+      } catch (BigQueryJdbcRuntimeException e) {
         LOG.fine(
             "Failed to configure Conscrypt SSLContext for proxy HTTP transport. Falling back to"
                 + " default SSLContext: "
                 + e.getMessage());
       }
     }
-    addAuthToProxyIfPresent(proxyProperties, httpClientBuilder, callerClassName);
 
     CloseableHttpClient httpClient = httpClientBuilder.build();
     final HttpTransport httpTransport = new Apache5HttpTransport(httpClient);
     return () -> httpTransport;
+  }
+
+  private static void configureHttpClientSsl(
+      HttpClientBuilder httpClientBuilder, SSLContext sslContext, boolean useConscrypt) {
+    SSLConnectionSocketFactory sslSocketFactory =
+        createSslConnectionSocketFactory(sslContext, useConscrypt);
+    httpClientBuilder.setConnectionManager(
+        PoolingHttpClientConnectionManagerBuilder.create()
+            .setSSLSocketFactory(sslSocketFactory)
+            .build());
   }
 
   private static void addAuthToProxyIfPresent(
@@ -288,9 +410,7 @@ final class BigQueryJdbcProxyUtility {
       HttpClientBuilder closeableHttpClientBuilder,
       String callerClassName) {
     LOG.finest("++enter++\t" + callerClassName);
-    if (proxyProperties.containsKey(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME)
-        && proxyProperties.containsKey(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME)) {
-
+    if (hasProxyAuth(proxyProperties)) {
       AuthScope authScope =
           new AuthScope(
               proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME),
@@ -307,7 +427,7 @@ final class BigQueryJdbcProxyUtility {
       proxyCredentialsProvider.setCredentials(authScope, usernamePasswordCredentials);
       closeableHttpClientBuilder.setDefaultCredentialsProvider(proxyCredentialsProvider);
       closeableHttpClientBuilder.setProxyAuthenticationStrategy(
-          DefaultAuthenticationStrategy.INSTANCE); // order of challenge? so it will show up
+          DefaultAuthenticationStrategy.INSTANCE);
     }
   }
 
@@ -319,67 +439,96 @@ final class BigQueryJdbcProxyUtility {
       String sslTrustStoreProvider,
       String callerClassName) {
     LOG.finest("++enter++\t" + callerClassName);
-    boolean hasProxy = proxyProperties.containsKey(BigQueryJdbcUrlUtility.PROXY_HOST_PROPERTY_NAME);
+    boolean hasProxy = hasProxy(proxyProperties);
     boolean hasSsl = sslTrustStorePath != null;
 
     if (!hasProxy && !hasSsl) {
       return null;
     }
 
-    TransportChannelProvider transportChannelProvider =
-        defaultGrpcTransportProviderBuilder()
-            .setChannelConfigurator(
-                managedChannelBuilder -> {
-                  if (hasProxy) {
-                    managedChannelBuilder.proxyDetector(
-                        new ProxyDetector() {
-                          @Override
-                          public ProxiedSocketAddress proxyFor(SocketAddress socketAddress) {
-                            return getHttpConnectProxiedSocketAddress(
-                                (InetSocketAddress) socketAddress, proxyProperties);
-                          }
-                        });
-                  }
-                  if (hasSsl
-                      && managedChannelBuilder
-                          instanceof io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder) {
-                    try (FileInputStream trustStoreStream =
-                        new FileInputStream(sslTrustStorePath)) {
-                      KeyStore trustStore = loadKeyStore(sslTrustStoreType, sslTrustStoreProvider);
-                      char[] trustStorePasswordChars =
-                          sslTrustStorePassword != null
-                              ? sslTrustStorePassword.toCharArray()
-                              : null;
-                      trustStore.load(trustStoreStream, trustStorePasswordChars);
+    return defaultGrpcTransportProviderBuilder()
+        .setChannelConfigurator(
+            managedChannelBuilder -> {
+              if (hasProxy) {
+                managedChannelBuilder.proxyDetector(
+                    new ProxyDetector() {
+                      @Override
+                      public ProxiedSocketAddress proxyFor(SocketAddress socketAddress) {
+                        return getHttpConnectProxiedSocketAddress(
+                            (InetSocketAddress) socketAddress, proxyProperties);
+                      }
+                    });
+              }
+              if (hasSsl && managedChannelBuilder instanceof NettyChannelBuilder) {
+                try {
+                  TrustManagerFactory trustManagerFactory =
+                      createTrustManagerFactory(
+                          sslTrustStorePath,
+                          sslTrustStorePassword,
+                          sslTrustStoreType,
+                          sslTrustStoreProvider,
+                          null);
+                  SslContext grpcSslContext =
+                      GrpcSslContexts.forClient().trustManager(trustManagerFactory).build();
+                  ((NettyChannelBuilder) managedChannelBuilder).sslContext(grpcSslContext);
+                } catch (IOException | GeneralSecurityException e) {
+                  String resolvedType = resolveTrustStoreType(sslTrustStoreType);
+                  throw new BigQueryJdbcRuntimeException(
+                      String.format(
+                          "Failed to configure SSL TrustStore for GRPC channel (path=%s, type=%s)",
+                          sslTrustStorePath, resolvedType),
+                      e);
+                }
+              }
+              return managedChannelBuilder;
+            })
+        .build();
+  }
 
-                      TrustManagerFactory trustManagerFactory =
-                          TrustManagerFactory.getInstance(
-                              TrustManagerFactory.getDefaultAlgorithm());
-                      trustManagerFactory.init(trustStore);
+  static String normalizeProxyHost(String host) {
+    if (host == null) {
+      return null;
+    }
+    return host.trim().toLowerCase(Locale.ROOT);
+  }
 
-                      SslContext grpcSslContext =
-                          GrpcSslContexts.forClient().trustManager(trustManagerFactory).build();
-                      ((io.grpc.netty.shaded.io.grpc.netty.NettyChannelBuilder)
-                              managedChannelBuilder)
-                          .sslContext(grpcSslContext);
+  static String normalizeTrustStoreType(String type) {
+    return resolveTrustStoreType(type).toLowerCase(Locale.ROOT);
+  }
 
-                    } catch (IOException | GeneralSecurityException e) {
-                      throw new BigQueryJdbcRuntimeException(
-                          "Failed to configure SSL TrustStore for GRPC channel", e);
-                    }
-                  }
-                  return managedChannelBuilder;
-                })
-            .build();
-    return transportChannelProvider;
+  static String normalizeTrustStoreProvider(String provider) {
+    if (provider == null) {
+      return null;
+    }
+    String trimmed = provider.trim();
+    return trimmed.isEmpty() ? null : trimmed;
+  }
+
+  static String normalizeTrustStorePath(String path) {
+    if (path == null) {
+      return null;
+    }
+    String trimmed = path.trim();
+    if (trimmed.isEmpty()) {
+      return null;
+    }
+    try {
+      return Paths.get(trimmed).toRealPath().toString();
+    } catch (IOException | InvalidPathException | SecurityException e) {
+      return trimmed;
+    }
+  }
+
+  private static String resolveTrustStoreType(String type) {
+    return (type != null && !type.trim().isEmpty()) ? type.trim() : KeyStore.getDefaultType();
   }
 
   private static KeyStore loadKeyStore(String type, String provider)
       throws GeneralSecurityException {
-    String resolvedType =
-        (type != null && !type.trim().isEmpty()) ? type.trim() : KeyStore.getDefaultType();
-    return (provider != null && !provider.trim().isEmpty())
-        ? KeyStore.getInstance(resolvedType, provider.trim())
+    String resolvedType = resolveTrustStoreType(type);
+    String normalizedProvider = normalizeTrustStoreProvider(provider);
+    return normalizedProvider != null
+        ? KeyStore.getInstance(resolvedType, normalizedProvider)
         : KeyStore.getInstance(resolvedType);
   }
 
@@ -392,8 +541,7 @@ final class BigQueryJdbcProxyUtility {
         HttpConnectProxiedSocketAddress.newBuilder()
             .setProxyAddress(new InetSocketAddress(proxyHost, proxyPort))
             .setTargetAddress(socketAddress);
-    if (proxyProperties.containsKey(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME)
-        && proxyProperties.containsKey(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME)) {
+    if (hasProxyAuth(proxyProperties)) {
       builder.setUsername(proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_USER_ID_PROPERTY_NAME));
       builder.setPassword(proxyProperties.get(BigQueryJdbcUrlUtility.PROXY_PASSWORD_PROPERTY_NAME));
     }

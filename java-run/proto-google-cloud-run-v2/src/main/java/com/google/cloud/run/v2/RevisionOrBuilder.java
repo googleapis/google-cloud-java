@@ -1119,6 +1119,77 @@ public interface RevisionOrBuilder
    *
    *
    * <pre>
+   * Output only. Status information for each of the specified containers. The
+   * status includes the resolved digest for specified images.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  java.util.List<com.google.cloud.run.v2.ContainerStatus> getContainerStatusesList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Status information for each of the specified containers. The
+   * status includes the resolved digest for specified images.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.cloud.run.v2.ContainerStatus getContainerStatuses(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Status information for each of the specified containers. The
+   * status includes the resolved digest for specified images.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  int getContainerStatusesCount();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Status information for each of the specified containers. The
+   * status includes the resolved digest for specified images.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  java.util.List<? extends com.google.cloud.run.v2.ContainerStatusOrBuilder>
+      getContainerStatusesOrBuilderList();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. Status information for each of the specified containers. The
+   * status includes the resolved digest for specified images.
+   * </pre>
+   *
+   * <code>
+   * repeated .google.cloud.run.v2.ContainerStatus container_statuses = 35 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.cloud.run.v2.ContainerStatusOrBuilder getContainerStatusesOrBuilder(int index);
+
+  /**
+   *
+   *
+   * <pre>
    * Output only. Reserved for future use.
    * </pre>
    *

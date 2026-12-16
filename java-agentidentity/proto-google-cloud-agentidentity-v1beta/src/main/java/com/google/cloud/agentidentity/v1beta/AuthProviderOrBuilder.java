@@ -570,4 +570,50 @@ public interface AuthProviderOrBuilder
    * @return The bytes of the workloadIds at the given index.
    */
   com.google.protobuf.ByteString getWorkloadIdsBytes(int index);
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The IAM principal identifiers for this auth provider's
+   * resource identity, used to represent this resource in IAM policies.
+   * </pre>
+   *
+   * <code>
+   * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return Whether the policyMember field is set.
+   */
+  boolean hasPolicyMember();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The IAM principal identifiers for this auth provider's
+   * resource identity, used to represent this resource in IAM policies.
+   * </pre>
+   *
+   * <code>
+   * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   *
+   * @return The policyMember.
+   */
+  com.google.iam.v1.ResourcePolicyMember getPolicyMember();
+
+  /**
+   *
+   *
+   * <pre>
+   * Output only. The IAM principal identifiers for this auth provider's
+   * resource identity, used to represent this resource in IAM policies.
+   * </pre>
+   *
+   * <code>
+   * .google.iam.v1.ResourcePolicyMember policy_member = 13 [(.google.api.field_behavior) = OUTPUT_ONLY];
+   * </code>
+   */
+  com.google.iam.v1.ResourcePolicyMemberOrBuilder getPolicyMemberOrBuilder();
 }

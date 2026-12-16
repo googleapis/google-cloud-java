@@ -206,8 +206,11 @@ public class JdbcPreparedStatementWithMockedServerTest {
   @Test
   public void testInsertUntypedNullValues() throws SQLException {
     String sql =
-        "insert into all_nullable_types (ColInt64, ColFloat64, ColBool, ColString, ColBytes, ColDate, ColTimestamp, ColNumeric, ColJson, ColInt64Array, ColFloat64Array, ColBoolArray, ColStringArray, ColBytesArray, ColDateArray, ColTimestampArray, ColNumericArray, ColJsonArray) "
-            + "values (@p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9, @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18)";
+        "insert into all_nullable_types (ColInt64, ColFloat64, ColBool, ColString, ColBytes,"
+            + " ColDate, ColTimestamp, ColNumeric, ColJson, ColInt64Array, ColFloat64Array,"
+            + " ColBoolArray, ColStringArray, ColBytesArray, ColDateArray, ColTimestampArray,"
+            + " ColNumericArray, ColJsonArray) values (@p1, @p2, @p3, @p4, @p5, @p6, @p7, @p8, @p9,"
+            + " @p10, @p11, @p12, @p13, @p14, @p15, @p16, @p17, @p18)";
     mockSpanner.putStatementResult(
         StatementResult.query(
             Statement.of(sql),
@@ -421,10 +424,11 @@ public class JdbcPreparedStatementWithMockedServerTest {
       for (int type : new int[] {Types.OTHER, Types.NULL}) {
         try (PreparedStatement statement =
             connection.prepareStatement(
-                "insert into all_nullable_types ("
-                    + "ColInt64, ColFloat64, ColBool, ColString, ColBytes, ColDate, ColTimestamp, ColNumeric, ColJson, "
-                    + "ColInt64Array, ColFloat64Array, ColBoolArray, ColStringArray, ColBytesArray, ColDateArray, ColTimestampArray, ColNumericArray, ColJsonArray) "
-                    + "values (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
+                "insert into all_nullable_types (ColInt64, ColFloat64, ColBool, ColString,"
+                    + " ColBytes, ColDate, ColTimestamp, ColNumeric, ColJson, ColInt64Array,"
+                    + " ColFloat64Array, ColBoolArray, ColStringArray, ColBytesArray, ColDateArray,"
+                    + " ColTimestampArray, ColNumericArray, ColJsonArray) values (?, ?, ?, ?, ?, ?,"
+                    + " ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)")) {
           for (int param = 1;
               param <= statement.getParameterMetaData().getParameterCount();
               param++) {
