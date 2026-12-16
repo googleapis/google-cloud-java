@@ -546,6 +546,8 @@ public final class RetryingMetricsTest {
     assertThat(bound.getMetricsContext()).isSameInstanceAs(ctx);
     assertThat(bound.withAlg(Retrying.alwaysRetry()).getMetricsContext()).isSameInstanceAs(ctx);
     assertThat(new HttpRetrier(bound).getMetricsContext()).isSameInstanceAs(ctx);
+    assertThat(new HttpRetrier(bound).withAlg(Retrying.alwaysRetry()).getMetricsContext())
+        .isSameInstanceAs(ctx);
     assertThat(Retrier.attemptOnce().getMetricsContext()).isNull();
   }
 
@@ -553,7 +555,9 @@ public final class RetryingMetricsTest {
   public void runDeferredAttemptSuccess_recordsFailedAttemptsButNotOkAttempt() {
     AtomicInteger attemptCounter = new AtomicInteger(0);
     Retrier retrier =
-        new HttpRetrier(baseRetrier).withMetricsContext(StorageMetricsContext.create("ReadObject"));
+        new HttpRetrier(baseRetrier)
+            .withMetricsContext(metrics.createMultiStepContext("ReadObject"))
+            .withAlg(Retrying.alwaysRetry());
     String result =
         retrier.runDeferredAttemptSuccess(
             Retrying.alwaysRetry(),
@@ -570,6 +574,7 @@ public final class RetryingMetricsTest {
     assertAttr(METRIC_GCP_STORAGE_CLIENT_ATTEMPTS, KEY_ERROR_TYPE, STATUS_OK, 0L);
     assertAttr(METRIC_GCP_STORAGE_CLIENT_ERRORS, KEY_ERROR_TYPE, STATUS_UNAVAILABLE, 1L);
     assertAttr(METRIC_GCP_STORAGE_CLIENT_RETRIES, KEY_ERROR_TYPE, STATUS_UNAVAILABLE, 1L);
+    assertAttr(METRIC_GCP_STORAGE_CLIENT_OPERATIONS, KEY_GCP_STORAGE_OPERATION, "ReadObject", 0L);
   }
 
   @Test
