@@ -137,9 +137,6 @@ final class StorageErrorTypeMapper {
       case 504:
         return STATUS_DEADLINE_EXCEEDED;
       default:
-        if (statusCode >= 400 && statusCode < 600) {
-          return String.valueOf(statusCode);
-        }
         return STATUS_UNKNOWN;
     }
   }

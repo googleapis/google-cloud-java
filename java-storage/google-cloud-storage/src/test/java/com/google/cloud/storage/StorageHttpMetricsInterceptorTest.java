@@ -2082,20 +2082,27 @@ public final class StorageHttpMetricsInterceptorTest {
               throw new IOException("Broken pipe");
             });
 
-    HttpRequest request =
-        createEarlyResponseTransport(412, 50_000_000L)
-            .createRequestFactory(interceptor)
-            .buildPostRequest(
-                new GenericUrl(
-                    "https://storage.googleapis.com/upload/storage/v1/b/my-b/o?uploadType=media"),
-                failingContent);
-    request.setThrowExceptionOnExecuteError(false);
-    request.execute();
+    StorageMetricsContext ctx = metrics.createContext("WriteObject");
+    try (Scope ignore = ctx.getOtelContext().makeCurrent()) {
+      HttpRequest request =
+          createEarlyResponseTransport(412, 50_000_000L)
+              .createRequestFactory(interceptor)
+              .buildPostRequest(
+                  new GenericUrl(
+                      "https://storage.googleapis.com/upload/storage/v1/b/my-b/o?uploadType=media"),
+                  failingContent);
+      request.setThrowExceptionOnExecuteError(false);
+      request.execute();
+      // The response was received, so the body-write IOException is not counted as unreached.
+      ctx.recordAttemptFailure(new IOException("Broken pipe"));
+    }
 
     List<HistogramPointData> durations = durationPoints();
     assertThat(durations).hasSize(1);
     assertPoint(durations, 412L, 1L, 0.25, "FAILED_PRECONDITION");
     assertThat(ttfbPoints()).isEmpty();
+    assertServerUnreachedRecorded(
+        "skipTtfb without server markers", reader, "WriteObject", "FAILED_PRECONDITION");
   }
 
   @Test

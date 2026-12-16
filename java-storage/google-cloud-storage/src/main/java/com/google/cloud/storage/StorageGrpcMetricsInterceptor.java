@@ -65,8 +65,8 @@ import org.jspecify.annotations.Nullable;
  * without a well-formed trailer record nothing.
  *
  * <p>{@code gcp.storage.client.server.unreached} is recorded when a call closes without
- * server-reachability markers (CloudPath: client aborts excluded; DirectPath: pre-server failures
- * only).
+ * server-reachability markers (CloudPath and unknown: client aborts excluded; DirectPath:
+ * pre-server failures only).
  */
 @NullMarked
 final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
@@ -194,11 +194,12 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
 
                   metrics.recordRpcCallDuration(
                       otelContext, durationSeconds, rpcMethod, statusCode, networkPath, errorType);
-                  boolean hasServerDuration = false;
+                  // Null when debug metrics are disabled and the trailer has not been decoded.
+                  @Nullable Boolean hasServerDuration = null;
                   if (metrics.getServerDuration() != null) {
                     double serverDurationSeconds = decodeServerDurationSeconds(trailers);
-                    if (serverDurationSeconds >= 0.0) {
-                      hasServerDuration = true;
+                    hasServerDuration = serverDurationSeconds >= 0.0;
+                    if (hasServerDuration) {
                       metrics.recordServerDuration(
                           otelContext, operationName, serverDurationSeconds, networkPath);
                     }
@@ -331,7 +332,7 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
   private static boolean isServerUnreached(
       String networkPath,
       String errorType,
-      boolean hasServerDuration,
+      @Nullable Boolean hasServerDuration,
       boolean receivedServerHeaders,
       boolean headerHasGfeMarker,
       Metadata trailers) {
@@ -341,11 +342,12 @@ final class StorageGrpcMetricsInterceptor implements ClientInterceptor {
           && trailers.keys().isEmpty();
     }
     return !isAmbiguousClientAbort(errorType)
-        && !hasServerDuration
+        && !Boolean.TRUE.equals(hasServerDuration)
         && !headerHasGfeMarker
         && !hasNonEmptyMetadata(trailers, UPLOADER_UPLOAD_ID_KEY)
         && !hasNonEmptyMetadata(trailers, GFE_SERVICE_TIME_KEY)
-        && decodeServerDurationSeconds(trailers) < 0.0;
+        // Decode the trailer only if onClose did not already decode it.
+        && (hasServerDuration != null || decodeServerDurationSeconds(trailers) < 0.0);
   }
 
   private static boolean isAmbiguousClientAbort(String errorType) {

@@ -765,6 +765,22 @@ public final class StorageGrpcMetricsInterceptorTest {
         null,
         null);
     assertServerUnreached(
+        "cp reached via 0ns server stats bin",
+        cloudPathAttrs,
+        null,
+        serverStatsTrailers(encodeServerStats(0, 0, 0L)),
+        Status.UNAVAILABLE,
+        null,
+        null);
+    assertServerUnreached(
+        "cp malformed server stats bin treated as absent",
+        cloudPathAttrs,
+        null,
+        serverStatsTrailers(new byte[] {0, 0, 1}),
+        Status.UNAVAILABLE,
+        StorageClientMetrics.NETWORK_PATH_CLOUDPATH,
+        StorageErrorTypeMapper.STATUS_UNAVAILABLE);
+    assertServerUnreached(
         "cp reached via gfe service time header",
         cloudPathAttrs,
         headerWithGfeTime,
@@ -1505,6 +1521,10 @@ public final class StorageGrpcMetricsInterceptorTest {
     return allMetrics.stream().filter(m -> m.getName().equals(name)).findFirst().orElse(null);
   }
 
+  /**
+   * Asserts {@code server.unreached} for one close, with debug metrics both disabled and enabled
+   * (when enabled, the decoded {@code grpc-server-stats-bin} result is reused).
+   */
   private void assertServerUnreached(
       String label,
       Attributes attrs,
@@ -1513,45 +1533,49 @@ public final class StorageGrpcMetricsInterceptorTest {
       Status status,
       @Nullable String expectedNetworkPath,
       @Nullable String expectedErrorType) {
-    InMemoryMetricReader caseReader = InMemoryMetricReader.create();
-    try (SdkMeterProvider caseProvider =
-        SdkMeterProvider.builder().registerMetricReader(caseReader).build()) {
-      StorageClientMetrics caseMetrics =
-          grpcOptions()
-              .setEnableOtelMetrics(true)
-              .setMeterProvider(caseProvider)
-              .build()
-              .getStorageClientMetrics();
-      TestClientCall<Void, Void> testCall = new TestClientCall<>(attrs);
-      new StorageGrpcMetricsInterceptor(caseMetrics, clock)
-          .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(testCall))
-          .start(new TestListener<>(), new Metadata());
-      if (headers != null) {
-        testCall.receiveHeaders(headers);
-      }
-      testCall.close(status, trailers);
+    for (boolean debugMetrics : ImmutableList.of(false, true)) {
+      String caseLabel = label + (debugMetrics ? " (debug)" : "");
+      InMemoryMetricReader caseReader = InMemoryMetricReader.create();
+      try (SdkMeterProvider caseProvider =
+          SdkMeterProvider.builder().registerMetricReader(caseReader).build()) {
+        StorageClientMetrics caseMetrics =
+            grpcOptions()
+                .setEnableOtelMetrics(true)
+                .setEnableOtelDebugMetrics(debugMetrics)
+                .setMeterProvider(caseProvider)
+                .build()
+                .getStorageClientMetrics();
+        TestClientCall<Void, Void> testCall = new TestClientCall<>(attrs);
+        new StorageGrpcMetricsInterceptor(caseMetrics, clock)
+            .interceptCall(READ_OBJECT_METHOD, CallOptions.DEFAULT, new TestChannel(testCall))
+            .start(new TestListener<>(), new Metadata());
+        if (headers != null) {
+          testCall.receiveHeaders(headers);
+        }
+        testCall.close(status, trailers);
 
-      Collection<MetricData> allMetrics = caseReader.collectAllMetrics();
-      MetricData callDuration =
-          findMetric(allMetrics, StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
-      assertWithMessage(label).that(callDuration).isNotNull();
-      assertWithMessage(label).that(callDuration.getHistogramData().getPoints()).hasSize(1);
-      MetricData unreached =
-          findMetric(allMetrics, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
-      if (expectedErrorType == null) {
-        assertWithMessage(label).that(unreached).isNull();
-        return;
+        Collection<MetricData> allMetrics = caseReader.collectAllMetrics();
+        MetricData callDuration =
+            findMetric(allMetrics, StorageClientMetrics.METRIC_RPC_CLIENT_CALL_DURATION);
+        assertWithMessage(caseLabel).that(callDuration).isNotNull();
+        assertWithMessage(caseLabel).that(callDuration.getHistogramData().getPoints()).hasSize(1);
+        MetricData unreached =
+            findMetric(allMetrics, StorageClientMetrics.METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED);
+        if (expectedErrorType == null) {
+          assertWithMessage(caseLabel).that(unreached).isNull();
+          continue;
+        }
+        assertWithMessage(caseLabel).that(unreached).isNotNull();
+        assertWithMessage(caseLabel).that(unreached.getUnit()).isEqualTo("{request}");
+        assertWithMessage(caseLabel).that(unreached.getLongSumData().getPoints()).hasSize(1);
+        LongPointData point = unreached.getLongSumData().getPoints().iterator().next();
+        assertWithMessage(caseLabel).that(point.getValue()).isEqualTo(1L);
+        assertWithMessage(caseLabel)
+            .that(point.getAttributes())
+            .isEqualTo(
+                StorageMetricsContextTest.expectedRetryAttributes(
+                    "grpc", expectedNetworkPath, "ReadObject", expectedErrorType));
       }
-      assertWithMessage(label).that(unreached).isNotNull();
-      assertWithMessage(label).that(unreached.getUnit()).isEqualTo("{request}");
-      assertWithMessage(label).that(unreached.getLongSumData().getPoints()).hasSize(1);
-      LongPointData point = unreached.getLongSumData().getPoints().iterator().next();
-      assertWithMessage(label).that(point.getValue()).isEqualTo(1L);
-      assertWithMessage(label)
-          .that(point.getAttributes())
-          .isEqualTo(
-              StorageMetricsContextTest.expectedRetryAttributes(
-                  "grpc", expectedNetworkPath, "ReadObject", expectedErrorType));
     }
   }
 

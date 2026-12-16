@@ -269,8 +269,8 @@ final class StorageMetricsContext {
     recordAttemptFailure(metrics, errorType, e, HTTP_STATUS_UNSET);
     if ("http".equals(baseAttributes.get(StorageClientMetrics.KEY_RPC_SYSTEM_NAME))
         && !httpResponseReceived.get()
-        && StorageErrorTypeMapper.extractHttpStatusCode(e) == null
-        && StorageErrorTypeMapper.isPreServerErrorType(errorType)) {
+        && StorageErrorTypeMapper.isPreServerErrorType(errorType)
+        && StorageErrorTypeMapper.extractHttpStatusCode(e) == null) {
       metrics.recordServerUnreached(otelContext, operationName, resolveNetworkPath(), errorType);
     }
   }

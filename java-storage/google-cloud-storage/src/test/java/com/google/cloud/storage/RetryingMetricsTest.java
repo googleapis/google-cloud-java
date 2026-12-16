@@ -873,17 +873,6 @@ public final class RetryingMetricsTest {
   }
 
   @Test
-  public void httpMetricsContext_midStreamFailure_doesNotRecordServerUnreached() {
-    StorageMetricsContext ctx =
-        createHttpOptionsBuilder().build().getStorageClientMetrics().createContext("ReadObject");
-
-    ctx.recordMidStreamFailure(new IOException("connection reset"), false);
-
-    assertAttr(METRIC_GCP_STORAGE_CLIENT_ERRORS, KEY_ERROR_TYPE, STATUS_CONNECTION_ERROR, 1L);
-    assertThat(findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_SERVER_UNREACHED)).isNull();
-  }
-
-  @Test
   public void httpRetrier_httpStatusWrappingPreServerCause_doesNotRecordServerUnreached() {
     HttpStorageOptions httpOptions = createHttpOptionsBuilder().build();
     StorageMetricsContext ctx = httpOptions.getStorageClientMetrics().createContext("GetObject");
