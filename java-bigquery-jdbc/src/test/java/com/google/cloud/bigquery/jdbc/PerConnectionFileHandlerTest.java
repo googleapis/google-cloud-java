@@ -566,7 +566,7 @@ public class PerConnectionFileHandlerTest {
     ConnectionLogContext connCtx =
         new ConnectionLogContext("rotc-uuid", ConnectionLogContext.ALL_VALUE);
     assertEquals(ConnectionLogContext.ALL_VALUE, connCtx.levelValue());
-    connCtx.setLevelValue(ConnectionLogContext.OFF_VALUE);
+    connCtx.disarm();
     assertEquals(ConnectionLogContext.OFF_VALUE, connCtx.levelValue());
     assertEquals("rotc-uuid", connCtx.toString());
     assertNull(ConnectionLogContext.extractFromParameters(null));
@@ -854,7 +854,7 @@ public class PerConnectionFileHandlerTest {
 
       assertEquals(0, BigQueryJdbcRootLogger.activeConnectionCount());
       assertEquals(0, countManagedRootFileHandlers());
-      assertEquals(Level.OFF, BigQueryJdbcRootLogger.getRootLogger().getLevel());
+      assertEquals(Level.OFF, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
       for (String id : leakedIds) {
         assertFalse(BigQueryJdbcRootLogger.isConnectionActive(id));
       }

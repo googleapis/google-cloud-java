@@ -31,9 +31,10 @@ final class ConnectionLogContext {
 
   private final String connectionId;
   private final Path preConnectDir;
-  private final boolean explicitLevel;
+  private final boolean filtersByLevel;
   private final boolean inheritsExternalLevel;
   private volatile int levelValue;
+  private volatile boolean closed;
 
   ConnectionLogContext(String connectionId, int levelValue) {
     this(
@@ -48,12 +49,12 @@ final class ConnectionLogContext {
       String connectionId,
       int levelValue,
       Path preConnectDir,
-      boolean explicitLevel,
+      boolean filtersByLevel,
       boolean inheritsExternalLevel) {
     this.connectionId = connectionId;
     this.levelValue = levelValue;
     this.preConnectDir = preConnectDir;
-    this.explicitLevel = explicitLevel;
+    this.filtersByLevel = filtersByLevel;
     this.inheritsExternalLevel = inheritsExternalLevel;
   }
 
@@ -69,7 +70,7 @@ final class ConnectionLogContext {
   static ConnectionLogContext inheritExternal(String connectionId) {
     return new ConnectionLogContext(
         Objects.requireNonNull(connectionId, "connectionId cannot be null"),
-        ALL_VALUE,
+        OFF_VALUE,
         null,
         true,
         true);
@@ -87,29 +88,34 @@ final class ConnectionLogContext {
     return preConnectDir;
   }
 
-  boolean hasExplicitLevel() {
-    return explicitLevel;
+  boolean filtersByLevel() {
+    return filtersByLevel;
   }
 
   int levelValue() {
     return levelValue;
   }
 
-  void setLevelValue(int levelValue) {
-    this.levelValue = levelValue;
+  void disarm() {
+    this.closed = true;
+    this.levelValue = OFF_VALUE;
   }
 
   boolean isLoggable(Level level) {
-    if (level == null || levelValue == OFF_VALUE) {
+    if (level == null) {
       return false;
     }
     if (inheritsExternalLevel) {
-      return BigQueryJdbcRootLogger.isExternalLevelLoggable(level);
+      return !closed && BigQueryJdbcRootLogger.isExternalLevelLoggable(level);
     }
-    if (levelValue == ALL_VALUE) {
+    int current = levelValue;
+    if (current == OFF_VALUE) {
+      return false;
+    }
+    if (current == ALL_VALUE) {
       return true;
     }
-    return level.intValue() >= levelValue;
+    return level.intValue() >= current;
   }
 
   static ConnectionLogContext extractFromParameters(LogRecord record) {

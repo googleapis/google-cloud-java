@@ -30,7 +30,6 @@ import static org.mockito.Mockito.withSettings;
 import com.google.api.MonitoredResource;
 import com.google.api.core.SettableApiFuture;
 import com.google.api.gax.rpc.UnaryCallable;
-import com.google.cloud.bigquery.jdbc.utils.TestUtilities;
 import com.google.cloud.bigquery.jdbc.utils.URIBuilder;
 import com.google.cloud.logging.v2.LoggingClient;
 import com.google.logging.type.LogSeverity;
@@ -71,7 +70,7 @@ public class OpenTelemetryJulHandlerTest {
   @RegisterExtension
   static final OpenTelemetryExtension otelTesting = OpenTelemetryExtension.create();
 
-  private static final Logger logger = Logger.getLogger("com.google.cloud.bigquery");
+  private static final Logger logger = BigQueryJdbcRootLogger.getRootLogger();
   private static final MonitoredResource TEST_RESOURCE =
       MonitoredResource.newBuilder().setType("global").putLabels("project_id", "p").build();
   private Level originalLevel;
@@ -453,10 +452,7 @@ public class OpenTelemetryJulHandlerTest {
   }
 
   private static URIBuilder baseConnectionUri() {
-    return new URIBuilder(TestUtilities.getBaseConnectionUrl())
-        .append("OAuthType", 2)
-        .append("OAuthAccessToken", "RedactedToken")
-        .append("ProjectId", "test-project");
+    return BigQueryJdbcBaseTest.getUriOAuthToken().append("ProjectId", "test-project");
   }
 
   @Test
@@ -473,7 +469,7 @@ public class OpenTelemetryJulHandlerTest {
         new BigQueryJdbcCustomLogger("com.google.cloud.bigquery.jdbc.RuntimeOtelTest");
     try (Connection conn = driver.connect(baseUrl, otelProps)) {
       String connId = conn.unwrap(BigQueryConnection.class).getConnectionId();
-      assertEquals(Level.OFF, logger.getLevel());
+      assertEquals(Level.OFF, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
       assertTrue(otelTesting.getLogRecords().isEmpty());
       assertFalse(Files.exists(unusedLogDir));
 
@@ -484,7 +480,7 @@ public class OpenTelemetryJulHandlerTest {
               .put(BigQueryJdbcOpenTelemetry.CONNECTION_ID_BAGGAGE_KEY, connId)
               .build();
 
-      // Raising JUL level at runtime enables OTel export immediately without activating file logs.
+      // Raising JUL level at runtime enables OTel export without creating disk logs.
       logger.setLevel(Level.FINE);
       try (Scope scope = baggage.makeCurrent();
           BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(connId)) {
@@ -493,50 +489,35 @@ public class OpenTelemetryJulHandlerTest {
         rsLogger.finestTrace("next", "runtime-rs-finest-should-drop");
         rsLogger.fineTrace("next", "runtime-rs-fine-should-export");
       }
-
       List<LogRecordData> exported = otelTesting.getLogRecords();
       assertEquals(2, exported.size());
       assertEquals("runtime-fine-should-export", exported.get(0).getBody().asString());
       assertEquals("runtime-rs-fine-should-export", exported.get(1).getBody().asString());
       assertFalse(Files.exists(unusedLogDir));
 
-      // Opening and closing a sibling non-OTel connection must not clobber the runtime level.
+      // A sibling non-OTel connection must not clobber the runtime level, and a subsequent OTel
+      // connection immediately exports connect logs at that preserved level.
       try (Connection plainSibling = driver.connect(baseUrl, new Properties())) {
         assertFalse(plainSibling.isClosed());
       }
       assertEquals(Level.FINE, logger.getLevel());
-      assertFalse(Files.exists(unusedLogDir));
+      try (Connection secondOtel = driver.connect(baseUrl, otelProps)) {
+        assertFalse(secondOtel.isClosed());
+      }
+      assertTrue(
+          otelTesting.getLogRecords().stream()
+              .anyMatch(r -> r.getBody().asString().contains("Driver info :")));
 
       // Lowering back to OFF immediately stops OTel export.
       logger.setLevel(Level.OFF);
+      int countAtOff = otelTesting.getLogRecords().size();
       try (Scope scope = baggage.makeCurrent();
           BigQueryJdbcMdc.MdcCloseable mdc = BigQueryJdbcMdc.registerInstance(connId)) {
         customLogger.severe("runtime-off-should-drop");
       }
-      assertEquals(2, otelTesting.getLogRecords().size());
+      assertEquals(countAtOff, otelTesting.getLogRecords().size());
+      assertFalse(Files.exists(unusedLogDir));
     }
-  }
-
-  @Test
-  public void testPreConnectSetLevelSurvivesNonOtelConnectionAndExportsToOtel() throws Exception {
-    BigQueryJdbcRootLogger.resetForTest();
-    String baseUrl = baseConnectionUri().toString();
-    BigQueryDriver driver = new BigQueryDriver();
-
-    logger.setLevel(Level.INFO);
-    try (Connection plainConn = driver.connect(baseUrl, new Properties())) {
-      assertFalse(plainConn.isClosed());
-    }
-    assertEquals(Level.INFO, logger.getLevel());
-
-    Properties otelProps = new Properties();
-    otelProps.put("customOpenTelemetry", otelTesting.getOpenTelemetry());
-    try (Connection otelConn = driver.connect(baseUrl, otelProps)) {
-      assertFalse(otelConn.isClosed());
-    }
-    assertTrue(
-        otelTesting.getLogRecords().stream()
-            .anyMatch(r -> r.getBody().asString().contains("Driver info :")));
   }
 
   @Test
@@ -560,7 +541,10 @@ public class OpenTelemetryJulHandlerTest {
     try (Connection otelConn = driver.connect(otelUrl, otelProps);
         Connection verboseConn = driver.connect(verboseUrl, new Properties())) {
       assertFalse(verboseConn.isClosed());
-      assertEquals(Level.FINEST, logger.getLevel());
+      assertEquals(Level.FINEST, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
+
+      // Save-and-restore on parent logger during an active LogLevel=7 connection must not latch.
+      logger.setLevel(logger.getLevel());
 
       String otelConnId = otelConn.unwrap(BigQueryConnection.class).getConnectionId();
       Baggage baggage =
@@ -574,6 +558,11 @@ public class OpenTelemetryJulHandlerTest {
         logger.info("direct-jul-info-should-drop");
       }
 
+      assertTrue(otelTesting.getLogRecords().isEmpty());
+    }
+    assertEquals(Level.OFF, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
+    try (Connection postCloseOtelConn = driver.connect(otelUrl, otelProps)) {
+      assertFalse(postCloseOtelConn.isClosed());
       assertTrue(otelTesting.getLogRecords().isEmpty());
     }
   }

@@ -161,7 +161,7 @@ public class BigQueryJdbcRootLoggerTest {
     BigQueryJdbcRootLogger.registerConnection(connInfoOther, "3", dirOther.toString());
     BigQueryJdbcRootLogger.registerConnection(connOff, "0", dirOff.toString());
 
-    assertEquals(Level.FINEST, BigQueryJdbcRootLogger.getRootLogger().getLevel());
+    assertEquals(Level.FINEST, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
     assertEquals(2, countManagedFileHandlers());
 
     BigQueryJdbcCustomLogger customLogger =
@@ -217,10 +217,10 @@ public class BigQueryJdbcRootLoggerTest {
     assertTrue(readConnectionLog(dirShared, "aaaa").contains("A-after-B-closed"));
 
     BigQueryJdbcRootLogger.closeConnectionHandler(connFinest);
-    assertEquals(Level.INFO, BigQueryJdbcRootLogger.getRootLogger().getLevel());
+    assertEquals(Level.INFO, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
     BigQueryJdbcRootLogger.closeConnectionHandler(connInfoOther);
     BigQueryJdbcRootLogger.closeConnectionHandler(connOff);
-    assertEquals(Level.OFF, BigQueryJdbcRootLogger.getRootLogger().getLevel());
+    assertEquals(Level.OFF, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
     assertEquals(0, countManagedFileHandlers());
   }
 
@@ -445,9 +445,7 @@ public class BigQueryJdbcRootLoggerTest {
     rootLogger.setLevel(Level.INFO);
     try {
       String url =
-          new URIBuilder(TestUtilities.getBaseConnectionUrl())
-              .append("OAuthType", 2)
-              .append("OAuthAccessToken", "RedactedToken")
+          BigQueryJdbcBaseTest.getUriOAuthToken()
               .append("ProjectId", "test-project")
               .append("LogPath", omittedDir.toString())
               .toString();
@@ -462,10 +460,12 @@ public class BigQueryJdbcRootLoggerTest {
 
         // Lowering the external level must not stay pinned by an omitted-LogLevel connection.
         rootLogger.setLevel(Level.OFF);
+        int recordsBeforeSecond = externalRecords.size();
         try (Connection second = driver.connect(url, new Properties())) {
           assertFalse(second.isClosed());
-          assertEquals(Level.OFF, rootLogger.getLevel());
+          assertEquals(Level.OFF, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
         }
+        assertEquals(recordsBeforeSecond, externalRecords.size());
       }
       assertEquals(0, countManagedFileHandlers());
       assertFalse(Files.exists(omittedDir));
@@ -475,39 +475,107 @@ public class BigQueryJdbcRootLoggerTest {
   }
 
   @Test
-  public void testExternalLevelLoggableBoundariesAndPostCloseDisarm() {
-    Logger rootLogger = BigQueryJdbcRootLogger.getRootLogger();
-    String connId = "ffff6666-0000-0000-0000-000000000006";
-    BigQueryJdbcRootLogger.registerConnection(connId, null, null);
-    ConnectionLogContext ctx = BigQueryJdbcRootLogger.getConnectionContext(connId);
-    assertNotNull(ctx);
+  public void testSaveAndRestoreParentLevelAndExternalBoundaries(@TempDir Path tempDir)
+      throws Exception {
+    BigQueryDriver driver = new BigQueryDriver();
+    Logger parent = driver.getParentLogger();
+    String verboseUrl =
+        BigQueryJdbcBaseTest.getUriOAuthToken()
+            .append("ProjectId", "test-project")
+            .append("LogLevel", "7")
+            .append("LogPath", tempDir.toString())
+            .toString();
+
+    String connId;
+    try (Connection conn = driver.connect(verboseUrl, new Properties())) {
+      connId = conn.unwrap(BigQueryConnection.class).getConnectionId();
+      assertNull(parent.getLevel());
+      assertEquals(Level.FINEST, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
+      assertTrue(Logger.getLogger("com.google.cloud.bigquery.ChildCheck").isLoggable(Level.FINEST));
+
+      // Save-and-restore must not latch FINEST; external OFF must not silence active LogLevel=7.
+      Level saved = parent.getLevel();
+      parent.setLevel(saved);
+      parent.setLevel(Level.OFF);
+      assertEquals(Level.FINEST, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
+      BigQueryJdbcCustomLogger activeLogger =
+          new BigQueryJdbcCustomLogger("com.google.cloud.bigquery.jdbc.ActiveFileLogTest");
+      try (BigQueryJdbcMdc.MdcCloseable ignored = BigQueryJdbcMdc.registerInstance(connId)) {
+        activeLogger.finest("active-finest-survives-external-off");
+      }
+      parent.setLevel(saved);
+    }
+    assertEquals(Level.OFF, BigQueryJdbcRootLogger.getEffectiveRootLevelForTest());
+    assertTrue(
+        readConnectionLog(tempDir, connId.substring(0, 4))
+            .contains("active-finest-survives-external-off"));
+
+    // Verify omitted-LogLevel inheritance, explicit LogLevel=0 override, disarm, and parent level.
+    String omittedId = "ffff6666-0000-0000-0000-000000000006";
+    String explicitOffId = "ffff7777-0000-0000-0000-000000000007";
+    BigQueryJdbcRootLogger.registerConnection(omittedId, null, null);
+    BigQueryJdbcRootLogger.registerConnection(explicitOffId, "0", null);
+    ConnectionLogContext omittedCtx = BigQueryJdbcRootLogger.getConnectionContext(omittedId);
+    ConnectionLogContext offCtx = BigQueryJdbcRootLogger.getConnectionContext(explicitOffId);
 
     assertFalse(BigQueryJdbcRootLogger.isExternalLevelLoggable(null));
     assertFalse(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.OFF));
+    parent.setLevel(Level.INFO);
+    assertFalse(omittedCtx.isLoggable(Level.FINE));
+    assertTrue(omittedCtx.isLoggable(Level.INFO));
+    parent.setLevel(Level.ALL);
+    assertTrue(omittedCtx.isLoggable(Level.ALL));
+    assertFalse(offCtx.isLoggable(Level.SEVERE));
+    BigQueryJdbcRootLogger.closeConnectionHandler(omittedId);
+    assertFalse(omittedCtx.isLoggable(Level.SEVERE));
 
-    rootLogger.setLevel(Level.OFF);
-    assertFalse(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.OFF));
-    assertFalse(ctx.isLoggable(Level.SEVERE));
+    Logger jvmRoot = Logger.getLogger("");
+    Level originalJvmRoot = jvmRoot.getLevel();
+    jvmRoot.setLevel(Level.INFO);
+    try {
+      parent.setLevel(null);
+      assertFalse(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.SEVERE));
+      parent.setUseParentHandlers(true);
+      assertTrue(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.SEVERE));
+      parent.setUseParentHandlers(false);
+    } finally {
+      jvmRoot.setLevel(originalJvmRoot);
+    }
+  }
 
-    rootLogger.setLevel(Level.INFO);
-    assertFalse(ctx.isLoggable(Level.FINE));
-    assertTrue(ctx.isLoggable(Level.INFO));
+  @Test
+  public void testPlainLoggerFallbackTracksExternalChanges() {
+    Logger syntheticParent = Logger.getAnonymousLogger();
+    syntheticParent.setLevel(Level.INFO);
+    Logger plain = Logger.getAnonymousLogger();
+    plain.setParent(syntheticParent);
+    plain.setUseParentHandlers(false);
+    plain.setLevel(Level.FINE);
+    BigQueryJdbcRootLogger.PlainLoggerLevelState state =
+        new BigQueryJdbcRootLogger.PlainLoggerLevelState(plain);
 
-    rootLogger.setLevel(Level.ALL);
-    assertTrue(ctx.isLoggable(Level.FINEST));
-    assertFalse(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.OFF));
+    state.applyManagedLevelLocked(false, Level.FINEST);
+    assertTrue(state.isExternalLevelLoggable(Level.FINE));
+    assertFalse(state.isExternalLevelLoggable(Level.FINEST));
 
-    // Closing permanently disarms an omitted-LogLevel context even when root level is ALL.
-    BigQueryJdbcRootLogger.closeConnectionHandler(connId);
-    assertFalse(ctx.isLoggable(Level.SEVERE));
+    // Equal-level fallback limit: setting external level equal to managed FINEST restores FINE.
+    plain.setLevel(Level.FINEST);
+    state.captureExternalLevelLocked();
+    state.applyManagedLevelLocked(false, Level.OFF);
+    assertEquals(Level.FINE, plain.getLevel());
 
-    // Inherited parent level applies when external handler delegation is enabled and level is null.
-    rootLogger.setLevel(null);
-    assertFalse(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.SEVERE));
-    rootLogger.setUseParentHandlers(true);
-    assertTrue(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.SEVERE));
-    rootLogger.setUseParentHandlers(false);
-    assertFalse(BigQueryJdbcRootLogger.isExternalLevelLoggable(Level.SEVERE));
+    // Distinct external level is visible immediately via the seqlock read and survives close.
+    plain.setLevel(Level.INFO);
+    assertFalse(state.isExternalLevelLoggable(Level.FINE));
+    assertTrue(state.isExternalLevelLoggable(Level.INFO));
+    state.captureExternalLevelLocked();
+    state.applyManagedLevelLocked(false, Level.OFF);
+    assertEquals(Level.INFO, plain.getLevel());
+
+    state.resetLocked(Level.OFF);
+    plain.setLevel(null);
+    plain.setUseParentHandlers(true);
+    assertTrue(state.isExternalLevelLoggable(Level.SEVERE));
   }
 
   private static int countManagedFileHandlers() {
