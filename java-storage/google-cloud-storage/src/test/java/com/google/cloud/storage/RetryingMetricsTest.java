@@ -578,57 +578,30 @@ public final class RetryingMetricsTest {
   }
 
   @Test
-  public void retriedCall_viaStorageOptions_recordsExactRetryAttributes() {
-    GrpcStorageOptions options =
-        StorageOptions.grpc()
-            .setProjectId("test-project")
-            .setCredentials(NoCredentials.getInstance())
-            .setRetrySettings(RETRY_SETTINGS)
-            .setEnableOtelMetrics(true)
-            .setEnableGrpcClientMetrics(false)
-            .setMeterProvider(provider)
-            .build();
-    StorageMetricsContext ctx = options.getStorageClientMetrics().createContext("GetObject");
-    ctx.setNetworkPath(StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
-    Retrier bound = options.createRetrier().withMetricsContext(ctx);
+  public void grpcRetry_withDirectPath_recordsExactRetryAttributes() {
+    assertRetryRecordsExactAttributes(
+        createGrpcOptionsBuilder().build(),
+        StorageClientMetrics.NETWORK_PATH_DIRECTPATH,
+        "grpc",
+        StorageClientMetrics.NETWORK_PATH_DIRECTPATH);
+  }
 
-    AtomicInteger attempts = new AtomicInteger(0);
-    String result =
-        bound.run(
-            Retrying.alwaysRetry(),
-            () -> {
-              if (attempts.incrementAndGet() == 1) {
-                throw new StorageException(503, "Unavailable");
-              }
-              return "ok";
-            },
-            Decoder.identity());
-    assertThat(result).isEqualTo("ok");
+  @Test
+  public void grpcRetry_withoutNetworkPath_recordsUnknownNetworkPath() {
+    assertRetryRecordsExactAttributes(
+        createGrpcOptionsBuilder().build(),
+        null,
+        "grpc",
+        StorageClientMetrics.NETWORK_PATH_UNKNOWN);
+  }
 
-    MetricData retriesMetric = findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_RETRIES);
-    assertThat(retriesMetric).isNotNull();
-    assertThat(retriesMetric.getUnit()).isEqualTo("{retry}");
-    assertThat(retriesMetric.getLongSumData().getPoints()).hasSize(1);
-    LongPointData point = retriesMetric.getLongSumData().getPoints().iterator().next();
-    assertThat(point.getValue()).isEqualTo(1L);
-    assertThat(point.getAttributes())
-        .isEqualTo(
-            Attributes.builder()
-                .put(
-                    StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
-                    StorageClientMetrics.SERVICE_STORAGE)
-                .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
-                .put(
-                    StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
-                    StorageClientMetrics.ARTIFACT_STORAGE)
-                .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, "grpc")
-                .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
-                .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, "GetObject")
-                .put(
-                    StorageClientMetrics.KEY_NETWORK_PATH,
-                    StorageClientMetrics.NETWORK_PATH_DIRECTPATH)
-                .put(StorageClientMetrics.KEY_ERROR_TYPE, STATUS_UNAVAILABLE)
-                .build());
+  @Test
+  public void httpRetry_withoutNetworkPath_recordsCloudPath() {
+    assertRetryRecordsExactAttributes(
+        createHttpOptionsBuilder().build(),
+        null,
+        "http",
+        StorageClientMetrics.NETWORK_PATH_CLOUDPATH);
   }
 
   private void assertCreateRetrierWiresMetricsWhenEnabled(StorageOptions options) {
@@ -664,6 +637,73 @@ public final class RetryingMetricsTest {
     assertThat(result).isEqualTo(expectedResult);
     assertThat(attempts.get()).isEqualTo(2);
     assertThat(collect()).isEmpty();
+  }
+
+  private GrpcStorageOptions.Builder createGrpcOptionsBuilder() {
+    return StorageOptions.grpc()
+        .setProjectId("test-project")
+        .setCredentials(NoCredentials.getInstance())
+        .setRetrySettings(RETRY_SETTINGS)
+        .setEnableOtelMetrics(true)
+        .setEnableGrpcClientMetrics(false)
+        .setMeterProvider(provider);
+  }
+
+  private HttpStorageOptions.Builder createHttpOptionsBuilder() {
+    return StorageOptions.http()
+        .setProjectId("test-project")
+        .setCredentials(NoCredentials.getInstance())
+        .setRetrySettings(RETRY_SETTINGS)
+        .setEnableOtelMetrics(true)
+        .setMeterProvider(provider);
+  }
+
+  private void assertRetryRecordsExactAttributes(
+      StorageOptions options,
+      @Nullable String networkPath,
+      String expectedRpcSystem,
+      String expectedNetworkPath) {
+    StorageMetricsContext ctx = options.getStorageClientMetrics().createContext("GetObject");
+    if (networkPath != null) {
+      ctx.setNetworkPath(networkPath);
+    }
+    Retrier bound = options.createRetrier().withMetricsContext(ctx);
+
+    AtomicInteger attempts = new AtomicInteger(0);
+    String result =
+        bound.run(
+            Retrying.alwaysRetry(),
+            () -> {
+              if (attempts.incrementAndGet() == 1) {
+                throw new StorageException(503, "Unavailable");
+              }
+              return "ok";
+            },
+            Decoder.identity());
+    assertThat(result).isEqualTo("ok");
+
+    MetricData retriesMetric = findMetric(collect(), METRIC_GCP_STORAGE_CLIENT_RETRIES);
+    assertThat(retriesMetric).isNotNull();
+    assertThat(retriesMetric.getUnit()).isEqualTo("{retry}");
+    assertThat(retriesMetric.getLongSumData().getPoints()).hasSize(1);
+    LongPointData point = retriesMetric.getLongSumData().getPoints().iterator().next();
+    assertThat(point.getValue()).isEqualTo(1L);
+    assertThat(point.getAttributes())
+        .isEqualTo(
+            Attributes.builder()
+                .put(
+                    StorageClientMetrics.KEY_GCP_CLIENT_SERVICE,
+                    StorageClientMetrics.SERVICE_STORAGE)
+                .put(StorageClientMetrics.KEY_GCP_CLIENT_VERSION, StorageOptions.version())
+                .put(
+                    StorageClientMetrics.KEY_GCP_CLIENT_ARTIFACT,
+                    StorageClientMetrics.ARTIFACT_STORAGE)
+                .put(StorageClientMetrics.KEY_RPC_SYSTEM_NAME, expectedRpcSystem)
+                .put(StorageClientMetrics.KEY_SERVER_ADDRESS, "storage.googleapis.com")
+                .put(StorageClientMetrics.KEY_GCP_STORAGE_OPERATION, "GetObject")
+                .put(StorageClientMetrics.KEY_NETWORK_PATH, expectedNetworkPath)
+                .put(StorageClientMetrics.KEY_ERROR_TYPE, STATUS_UNAVAILABLE)
+                .build());
   }
 
   private Collection<MetricData> collect() {
