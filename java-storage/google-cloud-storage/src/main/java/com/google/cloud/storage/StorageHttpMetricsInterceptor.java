@@ -772,6 +772,16 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
       delegateRequest.setStreamingContent(getStreamingContent());
       return delegateRequest.execute();
     }
+
+    static void disconnectSuppressing(@Nullable LowLevelHttpResponse response, Throwable primary) {
+      if (response != null) {
+        try {
+          response.disconnect();
+        } catch (Throwable suppressed) {
+          primary.addSuppressed(suppressed);
+        }
+      }
+    }
   }
 
   private static final class ActiveRequestHttpTransport extends ForwardingHttpTransport {
@@ -863,13 +873,7 @@ final class StorageHttpMetricsInterceptor implements HttpRequestInitializer {
           release();
           return response;
         } catch (Throwable t) {
-          if (response != null) {
-            try {
-              response.disconnect();
-            } catch (Throwable suppressed) {
-              t.addSuppressed(suppressed);
-            }
-          }
+          disconnectSuppressing(response, t);
           releaseSuppressing(t);
           throw t;
         }

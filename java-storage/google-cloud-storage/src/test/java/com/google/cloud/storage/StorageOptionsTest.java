@@ -586,10 +586,14 @@ public final class StorageOptionsTest {
               SdkMeterProvider.builder().registerMetricReader(reader).build();
           StorageOptions options =
               builder.setEnableOtelMetrics(true).setMeterProvider(mockOwnedProvider).build();
+          assertThat(options.acquireStorageClientMetrics()).isNotNull();
           StorageClientMetrics metrics =
-              StorageClientMetrics.create(mockOwnedProvider, mockOwnedProvider, true, true);
+              StorageClientMetrics.create(
+                  mockOwnedProvider,
+                  mockOwnedProvider,
+                  /* enableOtelMetrics= */ true,
+                  /* enableOtelDebugMetrics= */ true);
           metricsField.set(options, metrics);
-          assertThat(options.acquireStorageClientMetrics()).isSameInstanceAs(metrics);
           assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
 
           options.releaseStorageClientMetrics(metrics);
@@ -597,7 +601,9 @@ public final class StorageOptionsTest {
           assertThat(reader.shutdownCalled.get()).isTrue();
           assertThat(options.hasInitializedStorageClientMetrics()).isFalse();
           // Unlike closeStorageClientMetrics(), release allows subsequent re-initialization.
-          assertThat(options.getStorageClientMetrics()).isNotNull();
+          StorageClientMetrics reinitialized = options.getStorageClientMetrics();
+          assertThat(reinitialized).isNotNull();
+          assertThat(reinitialized).isNotSameInstanceAs(metrics);
           assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
         });
   }

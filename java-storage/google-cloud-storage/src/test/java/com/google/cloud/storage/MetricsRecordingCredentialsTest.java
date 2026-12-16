@@ -64,6 +64,10 @@ import com.google.common.collect.ImmutableList;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.util.concurrent.MoreExecutors;
 import io.opentelemetry.api.common.Attributes;
+import io.opentelemetry.api.metrics.DoubleHistogram;
+import io.opentelemetry.api.metrics.DoubleHistogramBuilder;
+import io.opentelemetry.api.metrics.Meter;
+import io.opentelemetry.api.metrics.MeterBuilder;
 import io.opentelemetry.api.metrics.MeterProvider;
 import io.opentelemetry.api.trace.Span;
 import io.opentelemetry.api.trace.SpanContext;
@@ -110,11 +114,16 @@ import org.jspecify.annotations.Nullable;
 import org.junit.Before;
 import org.junit.Test;
 import org.junit.function.ThrowingRunnable;
+import org.mockito.Mockito;
 
 public final class MetricsRecordingCredentialsTest {
 
   private static final URI STORAGE_URI = URI.create("https://storage.googleapis.com");
   private static final String CE_TOKEN_JSON = "{\"access_token\":\"ce-token\",\"expires_in\":3600}";
+  private static final MeterProvider THROWING_METER_PROVIDER =
+      name -> {
+        throw new AssertionError("metrics should not be initialized");
+      };
 
   private InMemoryMetricReader reader;
   private SdkMeterProvider provider;
@@ -789,13 +798,8 @@ public final class MetricsRecordingCredentialsTest {
   public void httpGetScopedCredentials_returnsUnwrappedWithoutInitializingMetrics()
       throws Exception {
     TestGoogleCredentials creds = new TestGoogleCredentials();
-    MeterProvider throwingMeterProvider =
-        name -> {
-          throw new AssertionError("metrics should not be initialized");
-        };
-
     HttpStorageOptions lazyOptions =
-        httpDebugBuilder(creds).setMeterProvider(throwingMeterProvider).build();
+        httpDebugBuilder(creds).setMeterProvider(THROWING_METER_PROVIDER).build();
 
     Credentials publicScoped = lazyOptions.getScopedCredentials();
     assertThat(lazyOptions.getCredentials()).isSameInstanceAs(creds);
@@ -871,14 +875,10 @@ public final class MetricsRecordingCredentialsTest {
   public void httpInitializer_debugDisabled_passesThroughWithoutInitializingMetrics()
       throws Exception {
     TestGoogleCredentials creds = new TestGoogleCredentials();
-    MeterProvider throwingMeterProvider =
-        name -> {
-          throw new AssertionError("metrics should not be initialized");
-        };
     HttpStorageOptions httpStdOptions =
         httpDebugBuilder(creds)
             .setEnableOtelDebugMetrics(false)
-            .setMeterProvider(throwingMeterProvider)
+            .setMeterProvider(THROWING_METER_PROVIDER)
             .build();
 
     assertThat(httpStdOptions.getScopedCredentials()).isSameInstanceAs(creds);
@@ -989,6 +989,7 @@ public final class MetricsRecordingCredentialsTest {
     GrpcStorageOptions grpcComputeOptions = grpcDebugBuilder(computeCreds).build();
 
     // The quota project probe performs the first token refresh.
+    assertThat(grpcComputeOptions.getCredentials()).isSameInstanceAs(computeCreds);
     Credentials providerCreds =
         grpcComputeOptions.getStorageSettings().getCredentialsProvider().getCredentials();
     assertThat(providerCreds).isInstanceOf(ComputeEngineCredentials.class);
@@ -1067,7 +1068,7 @@ public final class MetricsRecordingCredentialsTest {
                 ::refresh);
     assertFailureMapsErrorType(
         "MDS SocketTimeoutException",
-        IOException.class,
+        SocketTimeoutException.class,
         STATUS_TIMEOUT,
         metrics ->
             MetricsRecordingCredentials.wrapComputeEngine(
@@ -1080,12 +1081,102 @@ public final class MetricsRecordingCredentialsTest {
                             })),
                     metrics)
                 ::refresh);
+    assertFailureMapsErrorType(
+        "MDS CancellationException",
+        CancellationException.class,
+        STATUS_CANCELLED,
+        metrics ->
+            MetricsRecordingCredentials.wrapComputeEngine(
+                    computeEngineCredentials(
+                        createJsonTransport(
+                            200,
+                            CE_TOKEN_JSON,
+                            () -> {
+                              throw new CancellationException("refresh cancelled");
+                            })),
+                    metrics)
+                ::refresh);
+  }
+
+  @Test
+  public void wrapComputeEngine_getStatusCodeFailure_disconnectsResponseAndRecordsError()
+      throws Exception {
+    LowLevelHttpResponse raw = Mockito.mock(LowLevelHttpResponse.class);
+    Mockito.when(raw.getStatusCode()).thenThrow(new IOException("status read failed"));
+    MockHttpTransport transport =
+        new MockHttpTransport() {
+          @Override
+          public LowLevelHttpRequest buildRequest(String method, String url) {
+            return new MockLowLevelHttpRequest() {
+              @Override
+              public LowLevelHttpResponse execute() {
+                return raw;
+              }
+            };
+          }
+        };
+    ComputeEngineCredentials recordingCreds =
+        MetricsRecordingCredentials.wrapComputeEngine(
+            computeEngineCredentials(transport), debugMetrics);
+
+    IOException thrown = assertThrows(IOException.class, recordingCreds::refresh);
+    assertThat(thrown).hasMessageThat().contains("status read failed");
+    Mockito.verify(raw).disconnect();
+    assertThat(findOnlyPoint(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
+  }
+
+  @Test
+  public void wrapComputeEngine_throwingMeterOnSuccess_disconnectsResponse() {
+    RuntimeException meterFailure = new RuntimeException("meter failure");
+    DoubleHistogram throwingHistogram = throwingRefreshHistogram(meterFailure);
+    MockLowLevelHttpResponse raw =
+        new MockLowLevelHttpResponse()
+            .setStatusCode(200)
+            .setContentType("application/json")
+            .setContent(CE_TOKEN_JSON);
+    ComputeEngineCredentials recordingCreds =
+        MetricsRecordingCredentials.wrapComputeEngine(
+            computeEngineCredentials(
+                new MockHttpTransport.Builder().setLowLevelHttpResponse(raw).build()),
+            throwingRefreshMetrics(throwingHistogram));
+
+    RuntimeException thrown = assertThrows(RuntimeException.class, recordingCreds::refresh);
+    assertThat(thrown).isSameInstanceAs(meterFailure);
+    assertThat(raw.isDisconnected()).isTrue();
+    Mockito.verify(throwingHistogram)
+        .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
+  }
+
+  @Test
+  public void wrapComputeEngine_throwingMeterOnFailure_preservesPrimaryException() {
+    RuntimeException meterFailure = new RuntimeException("meter failure");
+    DoubleHistogram throwingHistogram = throwingRefreshHistogram(meterFailure);
+    SocketTimeoutException timeout = new SocketTimeoutException("metadata server timed out");
+    ComputeEngineCredentials recordingCreds =
+        MetricsRecordingCredentials.wrapComputeEngine(
+            computeEngineCredentials(
+                createJsonTransport(
+                    200,
+                    CE_TOKEN_JSON,
+                    () -> {
+                      throw timeout;
+                    })),
+            throwingRefreshMetrics(throwingHistogram));
+
+    SocketTimeoutException thrown =
+        assertThrows(SocketTimeoutException.class, recordingCreds::refresh);
+    assertThat(thrown).isSameInstanceAs(timeout);
+    assertThat(thrown.getSuppressed()).asList().containsExactly(meterFailure);
+    Mockito.verify(throwingHistogram)
+        .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
   }
 
   @Test
   public void wrapComputeEngine_returnsSameInstanceWhenDebugDisabledOrAlreadyRecording() {
     ComputeEngineCredentials computeCreds =
         computeEngineCredentials(createJsonTransport(200, CE_TOKEN_JSON));
+    assertThat(MetricsRecordingCredentials.wrapComputeEngine(computeCreds, /* metrics= */ null))
+        .isSameInstanceAs(computeCreds);
     assertThat(
             MetricsRecordingCredentials.wrapComputeEngine(
                 computeCreds, createMetrics(/* debug= */ false)))
@@ -1105,7 +1196,8 @@ public final class MetricsRecordingCredentialsTest {
     GrpcStorageOptions options = grpcDebugBuilder(failingCreds).build();
     assertThat(options.hasInitializedStorageClientMetrics()).isFalse();
 
-    assertThrows(IOException.class, options::getStorageSettings);
+    IOException thrown = assertThrows(IOException.class, options::getStorageSettings);
+    assertThat(thrown).hasMessageThat().isEqualTo("probe network error");
     assertThat(options.hasInitializedStorageClientMetrics()).isFalse();
     assertThat(findOnlyPoint(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
 
@@ -1126,6 +1218,7 @@ public final class MetricsRecordingCredentialsTest {
     IllegalStateException thrown =
         assertThrows(IllegalStateException.class, freshOptions::getService);
     assertThat(thrown).hasCauseThat().isInstanceOf(IOException.class);
+    assertThat(thrown.getCause()).hasMessageThat().isEqualTo("probe network error");
     assertThat(freshOptions.hasInitializedStorageClientMetrics()).isFalse();
     assertThat(findOnlyPoint(STATUS_AUTHENTICATION_ERROR).getCount()).isEqualTo(1L);
 
@@ -1155,7 +1248,10 @@ public final class MetricsRecordingCredentialsTest {
     assertThat(preInitOptions.getStorageClientMetrics()).isNotNull();
     assertThat(preInitOptions.hasInitializedStorageClientMetrics()).isTrue();
 
-    assertThrows(IllegalStateException.class, preInitOptions::getService);
+    IllegalStateException thrown =
+        assertThrows(IllegalStateException.class, preInitOptions::getService);
+    assertThat(thrown).hasCauseThat().isInstanceOf(IOException.class);
+    assertThat(thrown.getCause()).hasMessageThat().isEqualTo("probe network error");
     assertThat(preInitOptions.hasInitializedStorageClientMetrics()).isTrue();
   }
 
@@ -1174,6 +1270,7 @@ public final class MetricsRecordingCredentialsTest {
 
     IllegalStateException thrown = assertThrows(IllegalStateException.class, options::getService);
     assertThat(thrown).hasCauseThat().isInstanceOf(IOException.class);
+    assertThat(thrown.getCause()).hasMessageThat().isEqualTo("post-resolve factory failure");
     assertThat(options.hasInitializedStorageClientMetrics()).isFalse();
 
     assertThat(options.getStorageSettings().getCredentialsProvider().getCredentials())
@@ -1217,6 +1314,9 @@ public final class MetricsRecordingCredentialsTest {
             assertThrows(ExecutionException.class, () -> firstCall.get(10, TimeUnit.SECONDS));
         assertThat(thrown).hasCauseThat().isInstanceOf(IllegalStateException.class);
         assertThat(thrown.getCause()).hasCauseThat().isInstanceOf(IOException.class);
+        assertThat(thrown.getCause().getCause())
+            .hasMessageThat()
+            .isEqualTo("first caller factory failure");
         assertThat(options.hasInitializedStorageClientMetrics()).isTrue();
       } finally {
         secondStorage.close();
@@ -1279,6 +1379,29 @@ public final class MetricsRecordingCredentialsTest {
         .setUniverseDomain("googleapis.com")
         .setHttpTransportFactory(() -> transport)
         .build();
+  }
+
+  private static DoubleHistogram throwingRefreshHistogram(RuntimeException failure) {
+    DoubleHistogram histogram = Mockito.mock(DoubleHistogram.class);
+    Mockito.doThrow(failure)
+        .when(histogram)
+        .record(Mockito.anyDouble(), Mockito.any(), Mockito.any(Context.class));
+    return histogram;
+  }
+
+  private StorageClientMetrics throwingRefreshMetrics(DoubleHistogram refreshHistogram) {
+    DoubleHistogramBuilder histBuilder =
+        Mockito.mock(DoubleHistogramBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(histBuilder.build()).thenReturn(refreshHistogram);
+    Meter mockMeter = Mockito.mock(Meter.class, Mockito.RETURNS_DEEP_STUBS);
+    Mockito.when(
+            mockMeter.histogramBuilder(METRIC_GCP_STORAGE_CLIENT_AUTH_CREDENTIAL_REFRESH_DURATION))
+        .thenReturn(histBuilder);
+    MeterBuilder meterBuilder = Mockito.mock(MeterBuilder.class, Mockito.RETURNS_SELF);
+    Mockito.when(meterBuilder.build()).thenReturn(mockMeter);
+    MeterProvider mockProvider = Mockito.mock(MeterProvider.class);
+    Mockito.when(mockProvider.meterBuilder(Mockito.anyString())).thenReturn(meterBuilder);
+    return createMetrics(mockProvider, /* debug= */ true);
   }
 
   private StorageClientMetrics createMetrics(boolean debug) {

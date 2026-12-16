@@ -533,24 +533,37 @@ final class MetricsRecordingCredentials extends GoogleCredentials {
     public @Nullable LowLevelHttpResponse execute() throws IOException {
       Context otelContext = Context.current();
       long startNanos = metrics.getClock().nanoTime();
-      LowLevelHttpResponse response;
+      LowLevelHttpResponse response = null;
       int statusCode;
       try {
         response = super.execute();
         statusCode = response != null ? response.getStatusCode() : 0;
       } catch (IOException | RuntimeException e) {
-        recordDuration(
-            metrics, otelContext, startNanos, StorageErrorTypeMapper.mapAuthErrorType(e));
+        disconnectSuppressing(response, e);
+        try {
+          recordDuration(
+              metrics, otelContext, startNanos, StorageErrorTypeMapper.mapAuthErrorType(e));
+        } catch (Throwable suppressed) {
+          e.addSuppressed(suppressed);
+        }
+        throw e;
+      } catch (Error e) {
+        disconnectSuppressing(response, e);
         throw e;
       }
       // ComputeEngineCredentials reads the status itself and fails the refresh on any non-200.
-      recordDuration(
-          metrics,
-          otelContext,
-          startNanos,
-          statusCode == HttpStatusCodes.STATUS_CODE_OK
-              ? StorageErrorTypeMapper.STATUS_OK
-              : StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
+      try {
+        recordDuration(
+            metrics,
+            otelContext,
+            startNanos,
+            statusCode == HttpStatusCodes.STATUS_CODE_OK
+                ? StorageErrorTypeMapper.STATUS_OK
+                : StorageErrorTypeMapper.STATUS_AUTHENTICATION_ERROR);
+      } catch (Throwable t) {
+        disconnectSuppressing(response, t);
+        throw t;
+      }
       return response;
     }
   }
